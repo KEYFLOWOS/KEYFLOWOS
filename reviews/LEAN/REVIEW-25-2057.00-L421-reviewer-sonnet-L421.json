@@ -1,0 +1,35 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L421",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-2057.00-L421.json",
+    "sha256": "85a1617e8252348edd5089baa7e43b1771d53595e161acb2545075a96fe7e1c9"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "2c6d598f431d1ebf7bbc12624e55d4bb6192310e3166b63aa6a710f0a422d9fd"
+  },
+  "result": "PASS",
+  "checked": "25-2057.00 (special education teachers, middle school): hash matched the brief; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script: all 40 tasks (task_statements.csv:7061-7100; 36 Core, 4 Supplemental), ids, exact wording, type, importance, row numbers, all 40 'above N' ranks, 360 rating rows (61805-62164), 24 software rows (20243-20266, Hot Y 7, In Demand Y 0), description line 347 and relevance.csv:347 (24.7, tier C) reproduce. All 200 path:line cites resolve at 2923f089ca; key ones read: approval-request.service.ts type map (nine types) and assertMayCreateApprovalRequest (operations write files any type; PO at expenses write), approval.controller.ts:134-135, assertSlotFree (same staff member overlap refused; staff-less service is the resource, so a group session is one booking, not one per pupil), compose-modal.tsx (one email per recipient, SendGmailMessageDto to/subject/htmlBody, EmailEditor rich-text toolbar), review-solicitation.service.ts (email scheduled when the contact has one), contact-form Age Group (UNDER_18 = Under 18) and Status (Lead, Prospect, Client, Lost), crm-access.ts 42-49 and 215-220, 'Only their book', approvals page form fields, policy-engine 178-183 and 216-221, plans.ts (products 25/100, warehouses 1/3, staff 1/5), archetype-packs school_academy STANDARD, crm-timeline non-PHI guard, OQ-ALB-01 (WORK-LEDGER.json:9270) and OQ-A2-03 (:9190), D-395 and D-263 in BUILD-MAP-001.md. Recount by script: 0 covered, 3 partial (6745, 6777, 6768), 37 missing, as stated. No partial rests on D-381 or an unruled owner question (contacts, notes, stock, PO requests, bookings); no pupil disability, IEP, assessment or test result, therapy, assistive device, placement or other special-needs datum enters KEYFLOW, no session, service or record is named after one (neutral titles and Service names, the clinical rows are missing and say so), and the private-provider frame cites L033 FU-ATLAS-PUBLIC-BODY-SCOPE with L073 point (0). Sibling claim verified by script against the certified L406 (25-2055), L414r2 (25-2051), L415 (25-2056) and L383 (25-2058) payloads (sha256 equal to certified.py): tasks sharing exact text (2 each with L406, L414r2, L415; 32 with L383) have the same status, a fuzzy sweep at ratio >=0.7 finds 0 departures, and the notes' pair counts 16/16, 13/13, 17/17 at ratio >=0.85 reproduce. All 120 'certified Lnnn row N' precedent cites (status, occupation, task text) match the certified payloads; the 10 departures from certified 25-2 rows at ratio >=0.6 (6767, 6744, 6765, 6756, 6762 vs L288, L286r2, L389, L396) are exactly the ones the dossier names and explains (operations write for the generator, pre-LC-D55c L288). Term search reproduced exactly (IEPs? 0, individuali[sz]ed education 0, special needs 0, special education 0, disabilit 0, middle school 0, mainstream 0, vocational 0, assistive 2, braille 3); onboarding replay reproduces (special education scores 1.1 for pet_care via 'cat' and 1.1 for childcare, earlier template wins; middle school, special needs school and learning support centre fall to consulting); emit search finds 0 emit lines. The document generator is used only by the head (operations write); the teacher holds operations read. Sampled well over 15 absolute-word sentences against the code, all hold. No law, board, licence, standard or 'regulated' claim; health data is not called regulated; T&T notes UNVERIFIED. No truncated string.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 6762's followUp says lesson plans per course and unit are point (1) of the L252 amendment, but that point holds learning objectives (the parenthesis says so); a syllabus is L239's point (1).",
+      "fix": "Say 'learning objectives per course and unit' only, or cite the L239 amendment."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 6774 cites L029 FU-ATLAS-SHIFT-ROTA for a staff duty rota; the L029 file holds a crew-rota amendment, the base draft is L004.",
+      "fix": "Name L004 as the base draft."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent counts were checked at the atlas commit the author names; later ledgers may move the corpus. origin/main has also moved past the pin (9282fff); cites were read at 2923f089ca as the brief requires.",
+      "fix": "None."
+    }
+  ],
+  "followupVerdicts": {
+    "followups.json": "PASS. rows [] and amendsDrafts [] on the file; no new row and no amendment, so nothing to test for novelty. Every gap either dossier names as held is held by a draft that exists in the named certified drive file and says what the row claims: FU-ATLAS-WORK-ORDER (L082 vehicle record, L057 point 3 typed bench results, L223 readings per test point and certificate, L024 point 5 sign-off), FU-ATLAS-RECORD-FILING (L011), FU-ATLAS-EQUIPMENT-REGISTER (L059 point 2 service log, L003), FU-ATLAS-PARTS-CATALOG (L031), FU-ATLAS-SUPPLIER-BILL-DETAIL (L023), FU-ATLAS-STUDENT-RECORD (L068, L073 points 0-6, L252 point 1), FU-ATLAS-MEETING-SCHEDULE (L013), FU-ATLAS-WORK-ASSIGNMENT (L012), FU-ATLAS-STAFF-FILE (L004), FU-ATLAS-SLOT-CAPACITY (L003), FU-ATLAS-SHIFT-ROTA (L029), FU-ATLAS-NON-PHI-GUARD-REACH (L194), FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L280), FU-ATLAS-PUBLIC-BODY-SCOPE (L033). Counts reproduce: WORK-LEDGER at the pin 106 in_flight, 361 follow_ups, 171 owner_queue; 866 follow-up files and 757 FU- objects (this batch excluded); special.?(education|needs) 7 objects in 7 files, vocational 2, automotive 2 (FU-ATLAS-WORK-ORDER in L114, L148), prototypes? 4, test results? 22 objects, and 0 for the other patterns. Minor: origin/main has moved on from the pin (ls-remote shows 9282fff); the ledger count is as at the pin."
+  }
+}

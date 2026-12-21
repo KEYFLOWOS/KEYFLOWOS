@@ -1,0 +1,35 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L421",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-3027.01-L421.json",
+    "sha256": "59243bb1236029a1d11d0514fe747a6d37038fc83b3342ffcc8753b15ec38f32"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "2c6d598f431d1ebf7bbc12624e55d4bb6192310e3166b63aa6a710f0a422d9fd"
+  },
+  "result": "PASS",
+  "checked": "17-3027.01 (automotive engineering technicians): hash matched the brief; lean_check LEAN_OK, lane_check LANE_OK. O*NET by script against the pinned CSVs: all 18 tasks (task_statements.csv:4108-4125, 18 Core), ids, exact wording, type, importance, row numbers, the 18 'above N' ranks, 162 rating rows (35525-35686), 11 software rows (15347-15357, Hot Y 4, In Demand Y 0), description line 202 and relevance.csv:202 (24.6, tier C) all reproduce. All 171 path:line cites resolve on 2923f089ca (git archive of the pin) and the key ones were read: documents.controller.ts:21 operations write, bookings.controller.ts:170-179 and 204-208, booking-form.tsx:245 (staff required), saveSiteAssets operations write with assertCapabilitiesOwner (owner only), Asset Registry fields and @HiddenModuleWrites('assets','content'), TimeLogWidget in the booking drawer (TimeCostEntry, not the hidden time_entries table), create-event-dialog payload (no contact, staff, assignee or attendee), event-drawer Mark done, nine custom-field types, six BookingStatus values, REASON_CODES (six), plans.ts (warehouses 1/3, products 25/100), policy-engine tier 2, approval type map, v1-modules keys for fixed_assets, continental_ops, procurement, suppliers. Recount by script: 0 covered, 2 partial (16606, 16598), 16 missing, as stated. Precedents: all 25 'certified Lnnn row N (text; occ, status, ledger)' cites checked by script against the certified payloads (sha256 of L402, L347r2, L170c2, L284 match certified.py): 0 mismatches; partials 16606 (vs L402 10882, L347r2 20513, L170c2 1465) and 16598 (vs L347r2 3647, and 'order replacement parts' 49-2098 11773 and 'order parts' 11-9199.09 15812 partial) are consistent; a ratio >=0.55 sweep over the certified 17-/49-/51-/13-/19-/11-9199 payloads found no status departure. Neither partial rests on D-381 or an unruled owner question (booking notes, contact notes, stock, bills). Term search reproduced exactly (3,438 files; automotive 1; vehicles? 9 lines in 7 files; dynamometer|dyno 0; fuel efficiency 0; test results? 2); emit search finds 0 emit lines for the claimed prefixes and ownedEvents is [] (calendar_event.* is not matched by /^calendar\\./, line 88, as stated); onboarding replay reproduces (technician scores 1.1 for trades; the other phrases fall to consulting). Sampled over 20 absolute-word sentences against the code, all hold: no v1 upload against a contact, booking or generated document (every file input and use-upload caller read; only receipt, payment evidence, logo, avatar, KEY chat, imports and marketing media); bill door takes no lines (CreateBillDto); no Gmail attachment (SendGmailMessageDto); Procurement and Suppliers deferred; Compliance register owner-only; document generator used only by the owner, who holds operations write; the technician holds no operations write and no revenue write (time logging) as stated. No law, board, licence, standard or 'regulated' claim is made; T&T notes are UNVERIFIED and name nothing. No truncated string, parentheses balance.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "approvals row 'Release a test report to the client' names an 'Engineer or owner' approver, but no Engineer role is in roleAccess; the product text is correct (a member with operations write can set the document status).",
+      "fix": "Say 'owner (or an engineer granted operations write)' or add the role."
+    },
+    {
+      "severity": "minor",
+      "text": "The no-upload-filed wording holds for uploads; a generated document can also link or import a Google Drive file (documents.controller.ts drive-link and import-from-drive).",
+      "fix": "Optionally say 'no upload' only, as the L416 review also noted."
+    },
+    {
+      "severity": "minor",
+      "text": "origin/main has moved on from the pinned 2923f089ca (ls-remote shows 9282fff); every cite was read at the pin as the brief requires, not at the new head.",
+      "fix": "None needed for the pin; the recorder may note it."
+    }
+  ],
+  "followupVerdicts": {
+    "followups.json": "PASS. rows [] and amendsDrafts [] on the file; no new row and no amendment, so nothing to test for novelty. Every gap either dossier names as held is held by a draft that exists in the named certified drive file and says what the row claims: FU-ATLAS-WORK-ORDER (L082 vehicle record, L057 point 3 typed bench results, L223 readings per test point and certificate, L024 point 5 sign-off), FU-ATLAS-RECORD-FILING (L011), FU-ATLAS-EQUIPMENT-REGISTER (L059 point 2 service log, L003), FU-ATLAS-PARTS-CATALOG (L031), FU-ATLAS-SUPPLIER-BILL-DETAIL (L023), FU-ATLAS-STUDENT-RECORD (L068, L073 points 0-6, L252 point 1), FU-ATLAS-MEETING-SCHEDULE (L013), FU-ATLAS-WORK-ASSIGNMENT (L012), FU-ATLAS-STAFF-FILE (L004), FU-ATLAS-SLOT-CAPACITY (L003), FU-ATLAS-SHIFT-ROTA (L029), FU-ATLAS-NON-PHI-GUARD-REACH (L194), FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L280), FU-ATLAS-PUBLIC-BODY-SCOPE (L033). Counts reproduce: WORK-LEDGER at the pin 106 in_flight, 361 follow_ups, 171 owner_queue; 866 follow-up files and 757 FU- objects (this batch excluded); special.?(education|needs) 7 objects in 7 files, vocational 2, automotive 2 (FU-ATLAS-WORK-ORDER in L114, L148), prototypes? 4, test results? 22 objects, and 0 for the other patterns. Minor: origin/main has moved on from the pin (ls-remote shows 9282fff); the ledger count is as at the pin."
+  }
+}

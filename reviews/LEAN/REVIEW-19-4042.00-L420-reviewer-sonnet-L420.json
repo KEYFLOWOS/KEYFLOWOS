@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L420",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4042.00-L420.json",
+  "sha256": "571add13c374e77a27bb1e74b5fc73258d9d15747d0b9e3916ee3ae340b24c58"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "08a6c87c5b76baedb4906c3571fa7477bf13d1361315951c5b283850064de476"
+ },
+ "result": "PASS",
+ "checked": "19-4042.00 Environmental Science and Protection Technicians, Including Health. All three payload hashes matched the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: all 25 tasks (20 Core, 5 Supplemental) with id, exact text, type and IM value against task_statements.csv:5181-5205 and task_ratings rows (225 rows, 45128-45352); all 25 'above N' ranks recomputed (0 wrong); all 30 software rows 17793-17822 (11 Hot Technology, 3 In Demand); occupation_data:261; relevance.csv:261 tier C and allocation line 425 (read at atlas d441c7a). Product at 2923f089ca (origin/main, unchanged): resolved all 91 path:line cites with git show and read each line (booking routes at bookings write, booking.created/completed emitters, contact note at crm write with 10000 limit and authorId, nine custom-field types, SendGmailMessageDto with only to/subject/htmlBody, Staff and owner presets with connect none, owner-only equipment register save at reusable-capabilities.controller.ts:423-431 and :103-111, inventory add/adjust with the six reasons and the Manual-note rule, Free 1 / Flow 3 warehouses, approval types and filing levels, policy-engine tiers 2 and 3, Autonomy and Authority Grant labels, document SOP type). v1 gate: Compliance, Inventory, Calendar, Approvals and the contact Gmail composer are not in V1_HIDDEN_MODULES routes; deferred modules (projects, fixed assets, procurement, suppliers, portal) count on no row. Term searches re-run on my own archive of the pin (3,438 files): pollut 4 lines/4 files, contaminat 1, calibrat 170 lines/35 files, asbestos, laborator, microscop, photomicrograph, hazardous and sanitar 0 each, all reproduce; the emit search for the 20 stems finds exactly the 2 SITE_* lines; ownedEvents is empty with no prefix claimed, so no prefix without an emitter. Recounted 25 rows = 0 covered, 2 partial (1549, 1561), 23 missing. All 53 certified 'Lxxx row N (statement; occ, status)' precedent labels checked by sha256-matched payload (L186c1, L404r2, L300, L323, L412, L414r3, L294, L374r2, L378 among them): status and occupation match for every one. Partials tested hard: 1549 (record data and report) and 1561 (maintain files) follow L404r2 15218, L186c1 10842/10831, L374r2 18478, L294 5574 and L414r3 12952; neither uses the document generator or an AI feature, neither rests on D-381 or an unruled owner question; 1561's personnel-exposure part is explicitly kept outside KEYFLOW and no person's health datum, session or record is placed or named after one (OQ-ALB-01); 20869 (outbreaks of disease) is missing, as the L300 row 16879. Absolute-word sentences scanned by script (about 40 hits) and 18 checked against code or CSV, among them 'no v1 upload is filed against a contact, a booking or a generated document' (upload sites listed: only receipts, payments, logo, avatar, chat, product, import and scan; none against those records), the Staff preset levels, the 170/35 calibrat count, 'no attachment' in the Gmail DTO, 'the owner check also passes a super-admin'. Uploads list says 'not a complete list'; field lists say 'including'; custom-field types nine. No role uses the document generator (operations read for the technician). No law, board, licence, standard or 'regulated' claim is made; ttNote and licensing are UNVERIFIED and name none. Journey: no staff-less booking step, no DNC claim. followups.json (hash matched): rows is empty (no new row). The one amendment, of L033 FU-ATLAS-PUBLIC-BODY-SCOPE (a public health inspection service), is new: my own search of every drive/LEAN-L*-followups*.json and every followups*.json in lean-L0*..L4* other than L420 (866 files) finds 0 hits for 'public health inspect', 'outbreak', 'food poisoning' and 'health regulations', 'sanitar' only in L269 (sewers) and L308 (well seal), 'health inspect' and closure orders only in the L398 food/plant-health inspectorate amendment, and 'public health' only in L142/L243/L244/L247 amendments of other subjects; WORK-LEDGER.json at 2923f089ca (106 in_flight, 361 follow_ups, 171 owner_queue, counted by script) has 0 hits for the same terms. The base draft FU-ATLAS-PUBLIC-BODY-SCOPE exists in drive/LEAN-L033-followups.json; every other referenced draft id (23 ids) was found in the named batch files. No claim of law or body is made.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 1549/journey: the dossier says the report is emailed and 'kept as a note' on the client; that note is typed by hand (no automatic timeline entry is claimed), which is correct as written.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent statements and counts are stated at atlas d441c7a; atlas HEAD has since moved (811a52d). Every figure reproduces at the named commit, so this is not a hold.",
+   "fix": "None needed."
+  }
+ ]
+}
