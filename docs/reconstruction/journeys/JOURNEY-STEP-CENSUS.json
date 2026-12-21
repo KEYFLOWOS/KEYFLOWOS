@@ -1145,7 +1145,7 @@
   {
    "id": "D1",
    "file": "d-quote-deposit.spec.ts",
-   "line": 299,
+   "line": 305,
    "title": "D1 KEY on: a pasted WhatsApp message drafts the quote lines from the real catalog",
    "tags": [
     "@ai-on"
@@ -1166,7 +1166,7 @@
   {
    "id": "D1",
    "file": "d-quote-deposit.spec.ts",
-   "line": 313,
+   "line": 319,
    "title": "D1 KEY off: the manual New quote form builds the same quote from the catalog",
    "tags": [],
    "owners": [],
@@ -1197,7 +1197,7 @@
   {
    "id": "D2",
    "file": "d-quote-deposit.spec.ts",
-   "line": 354,
+   "line": 360,
    "title": "D2 edit a draft quote",
    "tags": [],
    "owners": [],
@@ -1232,7 +1232,7 @@
   {
    "id": "D3",
    "file": "d-quote-deposit.spec.ts",
-   "line": 373,
+   "line": 515,
    "title": "D3 'WhatsApp' opens the customer's own number with the /quote/<token> link; 'Copy link' works; no Gmail needed",
    "tags": [],
    "owners": [],
@@ -1267,7 +1267,7 @@
   {
    "id": "D4",
    "file": "d-quote-deposit.spec.ts",
-   "line": 411,
+   "line": 553,
    "title": "D4 the customer's quote page shows the business name and logo, the lines, subtotal, discount, tax and total",
    "tags": [],
    "owners": [],
@@ -1302,7 +1302,7 @@
   {
    "id": "D5",
    "file": "d-quote-deposit.spec.ts",
-   "line": 442,
+   "line": 584,
    "title": "D5 the customer accepts naming the terms version; the owner sees the acceptance on Today",
    "tags": [],
    "owners": [],
@@ -1339,7 +1339,7 @@
   {
    "id": "D6",
    "file": "d-quote-deposit.spec.ts",
-   "line": 473,
+   "line": 615,
    "title": "D6 Convert on the accepted quote creates an invoice carrying the lines, tax, discount and notes",
    "tags": [],
    "owners": [],
@@ -1374,7 +1374,7 @@
   {
    "id": "D7",
    "file": "d-quote-deposit.spec.ts",
-   "line": 507,
+   "line": 649,
    "title": "D7 a deposit counts in Owed and Revenue on Today, Sales and Money",
    "tags": [],
    "owners": [],
@@ -1415,7 +1415,7 @@
   {
    "id": "D8",
    "file": "d-quote-deposit.spec.ts",
-   "line": 550,
+   "line": 692,
    "title": "D8 a part-paid invoice offers Record balance and Remind",
    "tags": [],
    "owners": [],
@@ -1450,7 +1450,7 @@
   {
    "id": "D9",
    "file": "d-quote-deposit.spec.ts",
-   "line": 562,
+   "line": 704,
    "title": "D9 bulk Void never deletes a quote",
    "tags": [],
    "owners": [],
