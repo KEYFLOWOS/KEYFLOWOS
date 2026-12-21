@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L510",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-19-4051.00-L510.json",
+  "sha256": "5de0456981b56b56472c663f9bbf4bb6090e2deecdb81da63987be0e2f7fb842"
+ },
+ "result": "PASS",
+ "checked": "Nuclear Technicians: sha256 matched; lean_check LEAN_OK, lane_check LANE_OK; dutyscan's ROWCOUNT advisory 16 vs 18 is only the blank-Task-Type tasks 22327/22328, whose texts equal L483 rows 7605/7604. By my script against the O*NET CSVs: 16 rated tasks (7 Core, 9 Supplemental) with text, type, IM, file lines, order and ranks; 144 rating rows; 13 software rows with flags; description; related occupations and indexes; no emerging task; relevance and lane lines. Product cites read from a git archive of 8a79663928. 16 rows, all missing; no task statement names keeping a record. No radiation dose, exposure or worker health datum is stored or implied; OQ-ALB-01 id at line 9294; D-360, D-395, D-396 lines read. No nuclear rule or licence stated as fact; L200 carries no partial. All named precedent rows matched by script (status, text, ledger, payload sha256). Consistency with L483, L503 and the other named siblings. Term (3,431 files), WORK-LEDGER (106/361/171, 0 hits), emit (0; booking 14), onboarding replay and follow-up index patterns reproduced. L033 with its L433 and L420 amendments and L200 with L438 read in their files. Journey, roleAccess, approvals, ownedEvents (none), licensing checked; bracket and string-end scan clean apart from regex false positives; absolute-word sentences sampled by script. followups.json (sha256 9cbbc9061da71dccf7420480527224f30f49504d3ef15ba6385a1d96b299f5ce; rows [] and amendsDrafts [], so no newness or base-draft check applies): the no-new-row, no-amendment statement for this occupation is accepted.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "scopeStatement, notes.followUps and followups.json paraphrase the L438 amendment as naming 'a contractor supplying operators on shifts'; the draft says operators and gaugers supplied to a client's storage terminal or tank farm. The nuclear contractor audience rests on L200 question (1) (O&M contractor at a generating plant) and L433, neither of which names a technician supplier to a research reactor or accelerator.",
+   "fix": "Quote L438 with its terminal or tank farm limit and say which part of the audience L200 and L433 cover."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22312 followUp says a facility's own clearance records stay with the operator 'as point (2) of the L433 amendment' proposes; point (2) names operating, dose, test and environmental records, not clearance records.",
+   "fix": "Say operating records, or mark the extension to clearance records as this author's reading."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey steps tag the quote and booking step and the month-end invoice step with duty 22308 (follow operational policies), which neither step performs. A priced shift booking marked Complete also drafts an invoice, which the month-end invoicing step does not mention.",
+   "fix": "Note that these steps are commercial context, and mention the draft invoice per completed shift."
+  },
+  {
+   "severity": "note",
+   "text": "timing.note is shared by both dossiers and describes changes to 51-4191.00 rows (12088, 12106, 12102) inside this file.",
+   "fix": "None required."
+  }
+ ]
+}

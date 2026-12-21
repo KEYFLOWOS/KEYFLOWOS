@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L510",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "4950f7eee0d750bf38493807d2d13ec66d8f4419557a90029e1e8a7e5b00d932"
+ },
+ "result": "PASS",
+ "checked": "followups-r2.json diffed against followups.json (sha256 9cbbc906...): rows and amendsDrafts stay empty, so no newness or base-draft check applies. The narrowed hold of row 12088 read against L046, L207 and L083 in their files; the three-entry search reproduced (0). L200 question (1) and the L438 amendment's storage terminal or tank farm wording read in their files; the L433 amendment searched for technician and contractor wording. WORK-LEDGER at 8a79663928: 106 in_flight, 361 follow_ups, 171 owner_queue, and both term searches give 0. Follow-up term searches rerun on the drafts now on disk with the stated hit results; the 965 files and 789 entries reproduce for files dated up to r1's end (967 files now, 789 entries). String-end, bracket and punctuation scan clean.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The 965 files and 789 entries in checkedAgainst are the r1 run's counts, carried into r2 (the r2 generator did not rerun fuidx.py); the text does say the counts grow.",
+   "fix": "Label them as the r1 run."
+  }
+ ]
+}

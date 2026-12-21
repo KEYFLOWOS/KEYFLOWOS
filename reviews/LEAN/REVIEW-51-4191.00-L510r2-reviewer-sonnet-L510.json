@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L510",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4191.00-L510r2.json",
+  "sha256": "fdba4eb42f20ccc53d0c2fccf01f8d3636bf7e2af72821ce7602634c47b20325"
+ },
+ "result": "PASS",
+ "checked": "Delta review of r2 of Heat Treating Equipment Setters, Operators, and Tenders against r1 (sha256 1e435013...) and the r1 HOLD. A key-by-key diff by script: batch, journey[4].step, journeyNote, notes.followUps, row 12088 product and followUp, records[5].basis, revision and timing; the content changes are all listed in revision.changes; no status changed (1 partial, 22 missing, 23 rows). lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK (ROWCOUNT 16 of 18 on 19-4051.00 only). Held sentence: L046 points (1) and (5) and L207 point (1) read in drive/LEAN-L046-followups.json and drive/LEAN-L207-followups.json; L083 point (2) read in drive/LEAN-L083-followups.json; the quench/unchanged/lock/closed/immutable/sealed/read-only search of those three entries gives 0 matches, with and without a word boundary. Pin 8a79663928 by git show: assertSlotFree staff overlap at bookings.service.ts:1366-1380 and its call on in-app create; booking.completed and the auto invoice at 719 and 734; issueFinalInvoice conditions (contact, service price, balance, existing invoice) and the DRAFT status in createInvoiceForService. String-end, bracket and punctuation scan: no truncation (the two punctuation hits are file extensions).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Earlier HOLD reason fixed: the row, notes.followUps, records[5].basis and followups-r2.json now say the gap is held only in part and name the quench per load and the unchanged day chart as held by no draft. The three earlier minor findings (overlapping bookings, L046 point (3) and the order limit, the journey's commercial step) are fixed.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "timing.finalCheckUtc is now a zero-length r2 span, while timing.note's carried-over r1 sentences still describe what finalCheckUtc covered.",
+   "fix": "In a later revision, label those sentences as the r1 final check."
+  }
+ ]
+}

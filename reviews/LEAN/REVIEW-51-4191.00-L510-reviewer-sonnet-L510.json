@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L510",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4191.00-L510.json",
+  "sha256": "1e435013f8d3ea1b3fa9ee66f57079be064c8d40a2593e76f3b0e79f2a67c2d8"
+ },
+ "result": "HOLD",
+ "checked": "Heat Treating Equipment Setters, Operators, and Tenders: sha256 matched; lean_check LEAN_OK, lane_check LANE_OK. By my script against the O*NET CSVs: 23 tasks (8 Core, 15 Supplemental) with text, type, IM, file lines, order and ranks; 207 rating rows; 5 software rows with flags; description; related occupations and indexes; no emerging task; relevance and lane lines. Product cites read from a git archive of 8a79663928, including booking notes and statuses, calendar create and both event drawers (the one that edits a description is not imported by any page), contact notes, equipment register, Staff preset. 23 rows, 1 partial (12088), 22 missing by script; 12088 is partial on recording only and agrees with L471 10160, L498 10316, L493 10219, L467 10115, L463 10102; missing rows agree with the 51-4 siblings. All named precedent rows matched by script. Term, WORK-LEDGER, emit and onboarding results reproduced. L046, its L207 and L083 amendments, L097 and L003 read in their files, and every PRODUCTION-ORDER entry on disk searched. Journey, roleAccess, approvals, licensing, ownedEvents (none) checked; bracket and string-end scan clean apart from regex false positives; absolute-word sentences sampled by script. followups.json (sha256 9cbbc9061da71dccf7420480527224f30f49504d3ef15ba6385a1d96b299f5ce; rows [] and amendsDrafts [], so no newness or base-draft check applies): HOLD on its statement that row 12088's gap is held.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Part of a gap called held is held by no cited draft. Row 12088's 'Not held' and the record 'Furnace load record as fields' include 'the day's chart closed and kept unchanged' and the quench as a typed value. notes.followUps says the gap of row 12088 is held by L046 points (1), (3) and (5) with point (1) of its L207 amendment (followups.json checkedAgainst and rowsNote say the same, and amendsDraftsNote says a furnace load adds no new point). L046 (production order, materials per unit, stock movements, schedule, report) has no closing or locking of readings; L207 point (1) holds readings with time, unit or vessel and limit, flagged, but nothing kept unchanged; L083 (cited in the record basis) holds inspections and non-conformance. None names a quench, and a search of every FU-ATLAS-PRODUCTION-ORDER entry on disk for unchanged, locked, closed, immutable, sealed, read-only or quench finds nothing. Only the certificate is carved out as not drafted.",
+   "fix": "Either amend L046 with the new points (a load record closed and kept unchanged; the quench recorded per load), or state in the row followUp, notes.followUps, the record basis and followups.json that these two elements are not held by any draft and are not drafted, and why."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12088 and the journey have each customer job booked with the operator as staff. In-app booking refuses an overlapping slot for the same staff member (bookings.service.ts, assertSlotFree), so concurrent or overlapping jobs of one operator cannot each be booked; the row does not say so (calendar events and contact notes remain).",
+   "fix": "State the limit beside the booking-notes route."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12088 followUp cites L046 point (3) (issuing materials from stock and adding made goods to stock), which holds nothing of this gap, the workpiece being the customer's and not stock. L207 flags against the limit the plant sets, while the row names the limits the order sets.",
+   "fix": "Cite points (1) and (5) only, and note the order-limit difference."
+  },
+  {
+   "severity": "minor",
+   "text": "The invoicing journey step is tagged duty 12088 (recording furnace times), which it does not perform. Marking a priced job booking Complete also drafts an invoice, which the journey does not mention.",
+   "fix": "Mark the step as commercial context and mention the draft."
+  }
+ ]
+}
