@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L514",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4021.00-L514.json",
+  "sha256": "c5c909117e2adbbabd10a7f440be337a2ad0d5aa09c0c4a9e8d3f5d98d8d1a46"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "dad05631cc2607d9f62e2f1712dd8ecfeec6a4c1bd96e0f44eefb87f3c9b4ea9"
+ },
+ "result": "HOLD",
+ "checked": "51-4021.00 only. Hash matched the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 16 tasks (task_statements.csv:16069-16084, 13 Core, 3 Supplemental), text, type, IM, row cites, order and ranks match; 144 rating rows (141203-141346); 8 software rows (Hot 6, In Demand 0); description row 847; related rows 15622-15641; 0 emerging tasks; relevance row 847; scope row 652. Recount: 0 covered, 1 partial (8488), 15 missing. Product pin 31d2a6d2f5cf0f3aa000a7f2e3ac330088051fbe, read from a git archive (nothing checked out); git diff --name-only 9eefd3ea76..31d2a6d2f5 lists 11 files (commerce and public pay/invoice/quote web pages, their tests, use-app-layout.ts), none cited, so no cited line moved. Atlas precedents read at ca324f1 (543 lean ledgers). Cited lines printed by script and read. 8488: the task names a stock the business keeps; stock product, Inventory door, Add Stock, adjust reasons, Excel import and the stockMovement writers read; storefront write reaches them. 54 'certified <batch> row' mentions matched payload, sha256, ledger, status and task text; the extra rows named in 8474 and 8487 and the sibling partial rows listed by script. L004 note, L046, L381, L017, L003 drafts and MD-INV-BATCH-EXPIRY-SERVER/WEB read at their files or the pin. Recounted with my own regex: 3,431 files, 0 lines for extru, resins, hoppers, pellet, pigments; WORK-LEDGER 106/361/171, 0 rows; emit 3 and 14; onboarding replay; follow-up index 567 files, 789 entries. Absolute-word sentences listed by script and sampled against code (stock whole units, no batch on InventoryStock, operator roles, approvals, events); bracket and string-end scan clean.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "records[2].fields[2] ('Stock of materials') says 'each movement with one of six reasons including Initial Stock Count, a note, and the member who made it'. False on all three counts. Only the manual Adjust path takes the six reasons (inventory-command-center.tsx:1965-1972). The page's own Add Stock writes a movement with reasonCode SET and no note (marketplace.service.ts:592, 643-659). The Excel import writes EXCEL_IMPORT with a note and no createdBy (same function, line 186-187 and 656-658). Transfers write TRANSFER (3194-3197), purchase-order receipts PO_RECEIPT, shipping SHIP, sheet sync SHEET_SYNC and delivery notes SALE. A note is required only for a Manual Adjustment (marketplace.controller.ts:630).",
+   "fix": "Say: 'each manual adjustment with one of six reasons including Initial Stock Count, a note (required for Manual Adjustment) and the member who made it; other movements, such as a new stock record or an Excel import, carry their own reason codes'. Check the same wording in the 8488 row (its adjustment sentence is correct as scoped)."
+  },
+  {
+   "severity": "minor",
+   "text": "The Inventory page's Add Stock sends only product, location and opening quantity (inventory/page.tsx:157-163). A reorder level and a cost per unit are set from that page by the Excel import on the Spreadsheets tab (Reorder Level, Cost Per Unit columns; marketplace.service.ts:3304-3328), which row 8488 does not say.",
+   "fix": "Name the Excel import as the path for the reorder level and cost per unit."
+  },
+  {
+   "severity": "minor",
+   "text": "'a stock record at or below its reorder level shows a Low Stock badge': at zero the badge is Out of Stock (inventory-command-center.tsx:96-101).",
+   "fix": "Say 'above zero and at or below'."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote calls 'L489, L491, L493, L498, L509 to L511' 51-4 siblings; L509 is 51-9161.00 (and L509r2 51-9023.00), not 51-4.",
+   "fix": "Drop L509 from the 51-4 list."
+  },
+  {
+   "severity": "minor",
+   "text": "MD-INV-BATCH-EXPIRY-SERVER and MD-INV-BATCH-WEB exist at the pin (status todo) but are Phase 7 medical-domain enterprise items; a manufacturing shop's batch need rests on their general scope line.",
+   "fix": "Optionally say they are medical-domain plan items."
+  }
+ ]
+}

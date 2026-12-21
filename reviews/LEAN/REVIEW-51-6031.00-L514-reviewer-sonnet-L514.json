@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L514",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-6031.00-L514.json",
+  "sha256": "38cf89d54cac2a2a110f3d39d0846613e3ae8befc1db5265cfb50b2cc3dd0572"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "dad05631cc2607d9f62e2f1712dd8ecfeec6a4c1bd96e0f44eefb87f3c9b4ea9"
+ },
+ "result": "PASS",
+ "checked": "51-6031.00 only. Hash matched the brief; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 26 tasks (task_statements.csv:16656-16681, 17 Core, 9 Supplemental), text, type, IM, row cites, order and ranks match; 234 rating rows (146477-146710); 6 software rows (Hot 4, In Demand 0); description row 876; related rows 16182-16201; 0 emerging tasks; relevance row 876; scope row 653. Recount: 0 covered, 1 partial (12155), 25 missing. Product pin 31d2a6d2f5cf0f3aa000a7f2e3ac330088051fbe, read from a git archive (nothing checked out); git diff --name-only 9eefd3ea76..31d2a6d2f5 lists 11 files (commerce and public pay/invoice/quote web pages, their tests, use-app-layout.ts), none cited, so no cited line moved. Atlas precedents read at ca324f1 (543 lean ledgers). Cited lines printed and read; booking notes update, completion invoice path, booking drawer notes, calendar create and drawer (description read-only; patches send status or times), contact notes, nine custom-field types, team presets and the Schedule-hub condition read. 12155 is partial on recording only; the other 25 tested against the rating rule; no fabric or thread counted as stock. 84 'certified <batch> row' mentions matched payload, sha256, ledger, status and task text; L512 14172 and L513 14195 drafts read. L046 (1),(3),(5), L304 (1), L381 (1) and L017 read in their files. Recounted with my own regex: 0 lines for sew, fabric/textile, bobbins; stitch 5 in 5; garment/apparel 1; seamstress/tailor 18 in 16; WORK-LEDGER 1 row (FU-L-070); emit 0 and 14; onboarding replay; follow-up index sew 12 and garment 5 with each matched word read. Absolute-word sentences listed by script and sampled; bracket and string-end scan clean.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "toolsNote says the quantities are kept in 'booking notes, calendar events or contact notes by an operator', but the operator holds crm read and cannot write contact notes (roleAccess, and row 12155 says the owner writes them).",
+   "fix": "Say contact notes are written by the owner."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says each of booking notes, calendar events, contact notes and Text custom fields is 'reached from a v1 page named on the row'; the row names no web page for the custom fields (controller and DTO only).",
+   "fix": "Name the contact form or drop custom fields from that sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 4: booking notes are one field that an edit replaces, so each shift's entry has to be added to the existing text.",
+   "fix": "Say the operator appends to the notes."
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L514",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4021.00-L514r2.json",
+  "sha256": "0c052267a1640594d4801afff5ea243dbc664bd8ce9c1f34d99ddcd5ba8eccbe"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "dad05631cc2607d9f62e2f1712dd8ecfeec6a4c1bd96e0f44eefb87f3c9b4ea9"
+ },
+ "priorReview": "REVIEW-51-4021.00-L514-reviewer-sonnet-L514.json",
+ "result": "PASS",
+ "checked": "Delta review of 51-4021.00 r2 against r1 (c5c90911). Hashes matched; followups.json unchanged. Key-by-key diff by script: changed keys are batch, revision, notes.followUps, productGaps 8488 (product, followUp), productGapsNote, records[2].basis, records[2].fields[1] and [2], records[6].basis; all listed in revision.changes; no O*NET value and no status changed. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK (with the 51-6031.00 payload); bracket and string-end scan clean; recount 16 rows, 0 covered, 1 partial (8488), 15 missing. Read with git show at 31d2a6d2f5: inventory/page.tsx:142-167 (Add Stock body) and :213; marketplace.service.ts:573-659, 3039-3070, 3194-3197, 3280-3342; marketplace.controller.ts:189-196, 621-632, 636-645, 666-672; inventory-command-center.tsx:95-106, 272, 415-465, 1965-1972 and the Add Stock buttons; reasonCode writers in apps/server modules; getInventoryAlerts in fulfillment-po-inventory.delegate.ts; MD-INV-BATCH-EXPIRY-SERVER and MD-INV-BATCH-WEB in PROGRAMME-PLAN-001.json (phase 7, MED-DOMAIN-ENTERPRISE, todo). L510r2 (51-4191.00) certification confirmed at atlas ca324f1 (ledger A557). The r1 HOLD is fixed: the six reasons are limited to manual adjustments, the note is required only for Manual Adjustment, and SET, EXCEL_IMPORT and TRANSFER are stated as the code writes them. The four r1 minor findings are addressed. O*NET facts, unchanged rows, follow-up novelty and searches were not re-run; the r1 review covered them.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 8488 says Add Stock 'writes one movement with the reason SET'. An unchanged quantity writes none (marketplace.service.ts:643-644), including a new record at 0, which is the prompt's default (page.tsx:157).",
+   "fix": "Say 'writes one movement when the quantity changes'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8488 says 'so the six reasons and the member belong to a manual adjustment'. The member is also stored on SET and TRANSFER movements (marketplace.service.ts:654-655, 3194-3197), as the same sentence says for SET.",
+   "fix": "Say 'so the six reasons belong to a manual adjustment'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8488's badge sentence ends 'at zero an Out of Stock badge ... and appears on the page's alerts'. The alerts skip a record with no reorder level (getInventoryAlerts: 'if (!stock.reorderAt) continue') and use quantity less reserved; such a record at zero shows the badge but no alert.",
+   "fix": "Say 'a record with a reorder level also appears on the alerts'."
+  }
+ ]
+}
