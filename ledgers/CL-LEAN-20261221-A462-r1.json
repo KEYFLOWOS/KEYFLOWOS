@@ -1,0 +1,269 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A462-r1",
+  "ledgerSequence": "A462",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L416 and L417",
+  "timestampUtc": "2026-12-21T08:11:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L416",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-3023.00",
+    "51-6011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-3023.00",
+      "title": "Electrical and Electronic Engineering Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L416",
+      "authorBatch": "L416",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-3023.00-L416.json",
+        "sha256": "0685d54bfbebb22b224475e38dec133346aaf494bd92005f284d7ae7dca53b68",
+        "bytes": 101204,
+        "driveFileId": "1cav6Cm6JiR4UpHfnMh6TO9TAWBJBwWWb",
+        "receiptFile": "LEAN-17-3023.00-L416-receipt.json",
+        "receiptSha256": "aee356d713889a5de7342b6c452d088dbbed3949ad92c4bf0646ae15784dd736",
+        "receiptDriveFileId": "1E_nliIZNz9g_j5xWJ7gWDOCGsMBgCmr9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-3023.00-L416-reviewer-sonnet-L416.json",
+        "sha256": "d69a21eef8ed41279861e66230ee54335baccd0dd15af9cdad49610d567895b4",
+        "branchPath": "reviews/LEAN/REVIEW-17-3023.00-L416-reviewer-sonnet-L416.json",
+        "driveFileId": "1yFtETFrEU2aSbn48Dj6lhkjirpvvVYm0",
+        "receiptFile": "REVIEW-17-3023.00-L416-reviewer-sonnet-L416-receipt.json",
+        "receiptSha256": "621e09a643da9cd2ad4c9d6b91469f9e10837be08ab01f8d476b7526d07d6392",
+        "receiptDriveFileId": "1K625aJeeFz0-qlrHQ4rVh9qFHQRHUG65",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-17-3023.00-L416.json), the only revision for this occupation in the batch folder, whose review (REVIEW-17-3023.00-L416-reviewer-sonnet-L416.json) is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.tier C, score 25.2, research/RP-DOSSIER-PURPOSE/relevance.csv:195; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:408, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 17-3023.00: 28 rows: 0 covered, 3 partial (21984, 21989, 21992), 25 missing (21981, 21978, 21982, 21975, 21979, 21988, 21977, 21986, 21987, 21985, 21993, 21980, 21983, 21998, 21996, 21997, 21999, 22004, 21976, 21991, 21990, 22000, 21994, 21995, 22001). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L416, batch 'L416', as found. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416, model claude-sonnet-5-5, as found. The review also carries the follow-up verdict on followups.json (followupsPayload sha256 ec2dc020b9e82e7de5a310bfb4d10b8d298f07c975aa7202e9a12bebf66f6c82). Not a supersession: 17-3023.00 was never lean-certified before.",
+        "counts": {
+          "rows": 28,
+          "covered": 0,
+          "partial": 3,
+          "missing": 25,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "21984",
+              "21989",
+              "21992"
+            ],
+            "missing": [
+              "21981",
+              "21978",
+              "21982",
+              "21975",
+              "21979",
+              "21988",
+              "21977",
+              "21986",
+              "21987",
+              "21985",
+              "21993",
+              "21980",
+              "21983",
+              "21998",
+              "21996",
+              "21997",
+              "21999",
+              "22004",
+              "21976",
+              "21991",
+              "21990",
+              "22000",
+              "21994",
+              "21995",
+              "22001"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Read before rating, each matched by sha256 against the ledger that certifies it (ledmap.py in /home/user/work/scratch/L416gen): the certified dossiers of the minor groups 51-6xxx and 17-3xxx listed by certified.py at atlas 6b3d737 (51-6xxx: L212c1 51-6041.00, sha256 ecb87d595d0a00533322d2a1ee473dd5849148c8d0f3aea4314606c6e6cd9978, CL-LEAN-20261217-A306-r1.json; L091c3 51-6052.00, sha256 1e1cc4f5251c924c7c3391a21183ac2ebbc93d71bf710ece2da6e83f1fda265f, CL-LEAN-20261217-A292-r1.json; 17-3xxx: L402 17-3021.00, sha256 ba362e44027e7ef8a9c6dde2bf58b95f21fe3d2892cf63a628918d7eb37da391, CL-LEAN-20261221-A447-r1.json; L170c2 17-3022.00, sha256 7ca3b784eaa56aae7cbf2809e117da870727c87d6cba966883e681dd31bc7b94, CL-LEAN-20261217-A295-r1.json; L347r2 17-3025.00, sha256 fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f, CL-LEAN-20261218-A401-r1.json), and closely related occupations from related_occupations.csv that certified.py lists: for laundry workers L237c1 53-7061.00 (sha256 0438a74431eb100f91a1a53ea895369974df86572ae9f00fd999a95ec8516c1f, CL-LEAN-20261217-A307-r1.json) and L086c2 37-2012.00 (sha256 25d705d62466eed957e97937869a272d8beab07122c64b92d869d6b9be8b8a53, CL-LEAN-20261217-A302-r1.json), with L260 37-2011.00 (sha256 102fc6e07be7fc9a6d604d6bbbc1fbc0a91ebc60a82f99049537eeac89325b9d, CL-LEAN-20261217-A288-r1.json) for cleaning rows; for the technicians L274 49-2094.00 (sha256 4a24dc0990cec7b5abd36792aaf6add598eb2ea55a9452aeec9c7c71bb20dfda, CL-LEAN-20261218-A325-r1.json). L237c1, L086c2 and L274 were downloaded from Drive and matched by sha256 before use. Every 'Lnnn row N' named in a row gives the statement and status read by script from that certified payload (c416.P).",
+        "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] review: notes.precedentsUsed contains copy-pasted laundry-worker text ('for laundry workers L237c1 53-7061 and L086c2 37-2012...'). The cited precedents and ledgers are valid. Fix suggested: Reword the note for this occupation.",
+          "[minor] review: Row 21996 text contains the cryptic phrase '(HOLDS FROM L264-L394)'. Fix suggested: Replace it with a plain statement that the row follows the lessons on coordinating rows.",
+          "[minor] review: The owner's Asset Registry use needs content write (the controller carries @HiddenModuleWrites('assets','content')), which roleAccess does not list. The Owner preset is admin, so the claim is not false. Fix suggested: Add content write to the Owner roleAccess line.",
+          "[minor] review: scopeStatement says utility and government technicians are outside v1's audience as drafted in L033 FU-ATLAS-PUBLIC-BODY-SCOPE. L033 covers courts, municipal corporations and licensing agencies; utilities are L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE, an unruled owner question. Fix suggested: Cite L200 for utilities and say it is unruled.",
+          "[minor] review: Row 22004 (maintenance standards) is missing, while certified siblings L365 16566 and L346r2 16229 rate 'develop standards' partial via the document generator. Other siblings (L253c1 1402, L284 1431) rate planning rows missing, so the corpus is split and the row is defensible under the rule. The departure is not named. Fix suggested: Name the departure or note the split.",
+          "[minor] review: A generated document can link a Google Drive file, so the no-upload-filed claim holds for uploads only (earlier reviewers made the same note). Fix suggested: Optionally add 'upload' as the qualifier.",
+          "[info] review follow-up verdict: {\"FU-ATLAS-ITEM-CUSTODY (amendment)\": \"PASS. Base drafted by L004 (drive/LEAN-L004-followups.json, exists, no r2/r3, FU-INDEX amendsDrafts empty). All 15 existing ITEM-CUSTODY entries read (L004, L007, L008, L021, L042, L047, L049, L073, L074, L077, L093, L106, L121, L196, L231). Point (1) per-commercial-account lot counted out and back by type with shortages/extras and rewash/rejects is new: 0 hits across 840 FU entries in 860 files for rewash, linens, dry-clean; L035, L195 and L074 are neighbours, not holders. Point (2) per-article outcome at return with the customer told before collection is new in its specifics; it is adjacent to L024 point (5), L094 point (4) and L095 point (4), which the amendment does not name (minor). Author search counts reproduce.\"}"
+        ]
+      }
+    },
+    {
+      "id": "51-6011.00",
+      "title": "Laundry and Dry-Cleaning Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L416",
+      "authorBatch": "L416",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-6011.00-L416.json",
+        "sha256": "da800528bddcdc85619250d2e7638d4a08c7558d81cdc6ff7b5b4ef7a384565b",
+        "bytes": 69006,
+        "driveFileId": "1sXlLWLkd5M6_SNZEAk6fFzIcnSNGqB9Z",
+        "receiptFile": "LEAN-51-6011.00-L416-receipt.json",
+        "receiptSha256": "8bcc581f76514f99e8e7a98aaf25b27c8184818a3114bf56e6eb61699fd29644",
+        "receiptDriveFileId": "1021Xaa5pbpgxIeHsvklu8CQVOgVVqsOp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-6011.00-L416-reviewer-sonnet-L416.json",
+        "sha256": "213e3ff0de2e464520578227e9d079c6e21eb2edf189f612d3af352eeeb6c48a",
+        "branchPath": "reviews/LEAN/REVIEW-51-6011.00-L416-reviewer-sonnet-L416.json",
+        "driveFileId": "1qeTRhE50G3K5ljnYZAB4XzJJul5vwiX3",
+        "receiptFile": "REVIEW-51-6011.00-L416-reviewer-sonnet-L416-receipt.json",
+        "receiptSha256": "6b9480aeecb7e515b82a34bcd18e3a3e54213aa706bf8d96eeeff57e600c885f",
+        "receiptDriveFileId": "1IrMaaGNvsLyEdZbkCs2iZdWUML2arMQx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-6011.00-L416.json), the only revision for this occupation in the batch folder, whose review (REVIEW-51-6011.00-L416-reviewer-sonnet-L416.json) is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.tier C, score 25.3, research/RP-DOSSIER-PURPOSE/relevance.csv:874; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json:407, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 51-6011.00: 32 rows: 0 covered, 0 partial (), 32 missing (12125, 12124, 12121, 12119, 12118, 12120, 12123, 12127, 12135, 12126, 12139, 12117, 12136, 12133, 12131, 12122, 12144, 12138, 12129, 12142, 12143, 12128, 12146, 12141, 12130, 12137, 12148, 12132, 12145, 12147, 12140, 12134). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L416, batch 'L416', as found. Reviewer session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416, model claude-sonnet-5-5, as found. The review also carries the follow-up verdict on followups.json (followupsPayload sha256 ec2dc020b9e82e7de5a310bfb4d10b8d298f07c975aa7202e9a12bebf66f6c82). Not a supersession: 51-6011.00 was never lean-certified before. All 32 rows are rated missing; the departures from certified L091c3 51-6052.00 rows 12182/12184 and L086c2 37-2012.00 row 9567 (rated partial there) are disclosed in the payload and judged by the reviewer consistent with the rating rule (LC-D55c), not a hold.",
+        "counts": {
+          "rows": 32,
+          "covered": 0,
+          "partial": 0,
+          "missing": 32,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "12125",
+              "12124",
+              "12121",
+              "12119",
+              "12118",
+              "12120",
+              "12123",
+              "12127",
+              "12135",
+              "12126",
+              "12139",
+              "12117",
+              "12136",
+              "12133",
+              "12131",
+              "12122",
+              "12144",
+              "12138",
+              "12129",
+              "12142",
+              "12143",
+              "12128",
+              "12146",
+              "12141",
+              "12130",
+              "12137",
+              "12148",
+              "12132",
+              "12145",
+              "12147",
+              "12140",
+              "12134"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Read before rating, each matched by sha256 against the ledger that certifies it (ledmap.py in /home/user/work/scratch/L416gen): the certified dossiers of the minor groups 51-6xxx and 17-3xxx listed by certified.py at atlas 6b3d737 (51-6xxx: L212c1 51-6041.00, sha256 ecb87d595d0a00533322d2a1ee473dd5849148c8d0f3aea4314606c6e6cd9978, CL-LEAN-20261217-A306-r1.json; L091c3 51-6052.00, sha256 1e1cc4f5251c924c7c3391a21183ac2ebbc93d71bf710ece2da6e83f1fda265f, CL-LEAN-20261217-A292-r1.json; 17-3xxx: L402 17-3021.00, sha256 ba362e44027e7ef8a9c6dde2bf58b95f21fe3d2892cf63a628918d7eb37da391, CL-LEAN-20261221-A447-r1.json; L170c2 17-3022.00, sha256 7ca3b784eaa56aae7cbf2809e117da870727c87d6cba966883e681dd31bc7b94, CL-LEAN-20261217-A295-r1.json; L347r2 17-3025.00, sha256 fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f, CL-LEAN-20261218-A401-r1.json), and closely related occupations from related_occupations.csv that certified.py lists: for laundry workers L237c1 53-7061.00 (sha256 0438a74431eb100f91a1a53ea895369974df86572ae9f00fd999a95ec8516c1f, CL-LEAN-20261217-A307-r1.json) and L086c2 37-2012.00 (sha256 25d705d62466eed957e97937869a272d8beab07122c64b92d869d6b9be8b8a53, CL-LEAN-20261217-A302-r1.json), with L260 37-2011.00 (sha256 102fc6e07be7fc9a6d604d6bbbc1fbc0a91ebc60a82f99049537eeac89325b9d, CL-LEAN-20261217-A288-r1.json) for cleaning rows; for the technicians L274 49-2094.00 (sha256 4a24dc0990cec7b5abd36792aaf6add598eb2ea55a9452aeec9c7c71bb20dfda, CL-LEAN-20261218-A325-r1.json). L237c1, L086c2 and L274 were downloaded from Drive and matched by sha256 before use. Every 'Lnnn row N' named in a row gives the statement and status read by script from that certified payload (c416.P).",
+        "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] review: Certified siblings L091c3 12182/12184 and L086c2 9567/9561 look over-rated under the LC-D55c rule (physical or clinical acts rated partial on booking/invoice context). 51-6011's all-missing rating is the rule-consistent one and the departure from 12184 and 9567 is disclosed; it is not a hold. Fix suggested: Consider a corrective revision of those sibling rows so the corpus stops splitting; no change to this dossier.",
+          "[minor] review: Invoice and stock record field lists are written as descriptive mappings without 'including', so they read as complete lists. The fields shown do match the schema. Fix suggested: Add 'including' before the field lists.",
+          "[minor] review: Precedent 51-6093.00 (L410r2, ledger A456, commit 6fd0da9) was certified after atlas 6b3d737. The count matches at its named commit, so it is not a hold. Fix suggested: None required; optionally name the commit.",
+          "[info] review follow-up verdict: {\"FU-ATLAS-ITEM-CUSTODY (amendment)\": \"PASS. Base drafted by L004 (drive/LEAN-L004-followups.json, exists, no r2/r3, FU-INDEX amendsDrafts empty). All 15 existing ITEM-CUSTODY entries read (L004, L007, L008, L021, L042, L047, L049, L073, L074, L077, L093, L106, L121, L196, L231). Point (1) per-commercial-account lot counted out and back by type with shortages/extras and rewash/rejects is new: 0 hits across 840 FU entries in 860 files for rewash, linens, dry-clean; L035, L195 and L074 are neighbours, not holders. Point (2) per-article outcome at return with the customer told before collection is new in its specifics; it is adjacent to L024 point (5), L094 point (4) and L095 point (4), which the amendment does not name (minor). Author search counts reproduce.\"}"
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L416",
+        "file": "LEAN-L416-followups.json",
+        "sourceFile": "followups.json (batch folder L416; r1, the only followups file of the batch)",
+        "sha256": "ec2dc020b9e82e7de5a310bfb4d10b8d298f07c975aa7202e9a12bebf66f6c82",
+        "driveFileId": "1S8ShkODupXztd9NmyB84SqWwjgZG3vch",
+        "receiptFile": "LEAN-L416-followups-receipt.json",
+        "receiptSha256": "2eb41d7da2213cdcdfae8318c6960b4e739c06a034438da950aeacdf08304a18",
+        "receiptDriveFileId": "1YH4aB93VoKZv_rRpidXw4I2WgZCArhWo",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L416",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-51-6011.00-L416-reviewer-sonnet-L416.json",
+          "sha256": "213e3ff0de2e464520578227e9d079c6e21eb2edf189f612d3af352eeeb6c48a",
+          "branchPath": "reviews/LEAN/REVIEW-51-6011.00-L416-reviewer-sonnet-L416.json",
+          "driveFileId": "1qeTRhE50G3K5ljnYZAB4XzJJul5vwiX3",
+          "receiptFile": "REVIEW-51-6011.00-L416-reviewer-sonnet-L416-receipt.json",
+          "receiptSha256": "6b9480aeecb7e515b82a34bcd18e3a3e54213aa706bf8d96eeeff57e600c885f",
+          "receiptDriveFileId": "1IrMaaGNvsLyEdZbkCs2iZdWUML2arMQx",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416",
+          "payloadSha256": "ec2dc020b9e82e7de5a310bfb4d10b8d298f07c975aa7202e9a12bebf66f6c82"
+        },
+        "reviewAlso": [
+          "REVIEW-17-3023.00-L416-reviewer-sonnet-L416.json"
+        ],
+        "note": "followups.json r1: rows [] and 1 amendment: FU-ATLAS-ITEM-CUSTODY (base L004, with its L007, L042 and L121 amendments), from LEAN-51-6011.00-L416: laundry pieces counted out and back per commercial account, with shortages, extras, rewash and rejects, and the outcome per returned article beside the L007 condition on receipt, with the customer told before collection. Draft only; nothing is filed on KEYFLOWOS main. Both L416 reviews name this followups sha256; the FU-ATLAS-ITEM-CUSTODY verdict is PASS in each (point (1) new; point (2) new in its specifics, adjacent to L024 point (5), L094 point (4) and L095 point (4), not named: reviewer minor)."
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "See batchNotes."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L416 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A461-r1.json: both occupations certified from r1 (PASS), no HOLD in either folder. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository) (the batch's product pin 2923f089ca).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L416 (both payloads and followups.json). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416, model claude-sonnet-5-5; recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L416 and L417 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 17-3023.00: 28 rows: 0 covered, 3 partial (21984, 21989, 21992), 25 missing; 51-6011.00: 32 rows: 0 covered, 0 partial, 32 missing (duty ids per entry).",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): 17-3023.00: precedentsUsed holds copy-pasted laundry-worker text (cited precedents valid); row 21996 contains the phrase '(HOLDS FROM L264-L394)'; Owner's Asset Registry use needs content write, absent from the Owner roleAccess line (Owner preset is admin, so not false); scopeStatement cites L033 for utilities where L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE (unruled) is the holder; row 22004 (maintenance standards) is missing while certified siblings L365 16566 and L346r2 16229 rate 'develop standards' partial (departure not named); a generated document can link a Google Drive file, so the no-upload claim holds for uploads only. 51-6011.00: invoice and stock field lists lack 'including'; precedent 51-6093.00 (L410r2, A456) certified after atlas 6b3d737 (count matches at its commit); the point (2) amendment text does not name the adjacent L024 (5), L094 (4) and L095 (4).",
+    "Owner consistency note (reviewer, 51-6011.00): the certified corpus is split on 'develop standards/procedures' rows (partial versus missing) and certified siblings L091c3 12182/12184 and L086c2 9567/9561 look over-rated under LC-D55c; the reviewer suggests a corrective revision of those sibling rows, with no change to this dossier. Not acted on by this recorder; raised for the owner.",
+    "New follow-up rows: none (rows []). Amendments: 1, of L004 FU-ATLAS-ITEM-CUSTODY (from 51-6011.00): laundry pieces counted out and back per commercial account with shortages, rewash and rejects; outcome per returned article. Draft only, not filed on main.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; all were copied byte-exact to /home/claude/up/L416 and uploaded to Drive Claude/ (follow-up file as LEAN-L416-followups.json; two payloads, two reviews), each read back byte-exact (sha256 equal) and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L416/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 694,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) before this ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 696
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

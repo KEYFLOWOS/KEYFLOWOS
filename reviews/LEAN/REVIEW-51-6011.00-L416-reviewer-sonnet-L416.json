@@ -1,0 +1,35 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-51-6011.00-L416.json",
+    "sha256": "da800528bddcdc85619250d2e7638d4a08c7558d81cdc6ff7b5b4ef7a384565b"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "ec2dc020b9e82e7de5a310bfb4d10b8d298f07c975aa7202e9a12bebf66f6c82"
+  },
+  "result": "PASS",
+  "checked": "51-6011.00 (laundry and dry-cleaning machine operators): payload and followups hashes match the brief; lean_check LEAN_OK and lane_check LANE_OK. All 32 tasks, IDs, wording, Core/Supplemental type, importance, 'above N' ranks (288 rating rows) and 11 software rows (Hot=4, InDemand=0) reproduce against the pinned CSVs; description and relevance 25.3 tier C match. 57 full-path cites and shorthand cites read with git show 2923f089ca and support the claims (invoice/stock/booking/contact schemas, Staff preset, approvals, commerce/crm/bookings/marketplace routes, v1-modules gate). Recount by script: 0 covered, 0 partial, 32 missing, matches. All 90 precedent citations match text, status and ledger. Judged each departure from L091c3 12182/12184 and L086c2 9567 on the rating rule: 12117 marking is missing and 12182 names a record on tags; 12146 mending and 12148 vacuum/air-hose cleaning are physical acts, with booking context only; reverse error tested on 12119/12117/12126 (consistent with 53-7064 3212 missing, 53-6021 20835 names log tags), no task names keeping a record or schedule. Searched 3,438 files: laundr, dry-clean, garment, stain, detergent, solvent, starch, claim tag all 0 lines; onboarding matcher replay reproduces. Sampled well over 15 absolute-word sentences, all hold. ownedEvents [] ok; no emitter claim; no law/licence/regulated claim; no document generator role claim.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Certified siblings L091c3 12182/12184 and L086c2 9567/9561 look over-rated under the LC-D55c rule (physical or clinical acts rated partial on booking/invoice context). 51-6011's all-missing rating is the rule-consistent one and the departure from 12184 and 9567 is disclosed; it is not a hold.",
+      "fix": "Consider a corrective revision of those sibling rows so the corpus stops splitting; no change to this dossier."
+    },
+    {
+      "severity": "minor",
+      "text": "Invoice and stock record field lists are written as descriptive mappings without 'including', so they read as complete lists. The fields shown do match the schema.",
+      "fix": "Add 'including' before the field lists."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent 51-6093.00 (L410r2, ledger A456, commit 6fd0da9) was certified after atlas 6b3d737. The count matches at its named commit, so it is not a hold.",
+      "fix": "None required; optionally name the commit."
+    }
+  ],
+  "followupVerdicts": {
+    "FU-ATLAS-ITEM-CUSTODY (amendment)": "PASS. Base drafted by L004 (drive/LEAN-L004-followups.json, exists, no r2/r3, FU-INDEX amendsDrafts empty). All 15 existing ITEM-CUSTODY entries read (L004, L007, L008, L021, L042, L047, L049, L073, L074, L077, L093, L106, L121, L196, L231). Point (1) per-commercial-account lot counted out and back by type with shortages/extras and rewash/rejects is new: 0 hits across 840 FU entries in 860 files for rewash, linens, dry-clean; L035, L195 and L074 are neighbours, not holders. Point (2) per-article outcome at return with the customer told before collection is new in its specifics; it is adjacent to L024 point (5), L094 point (4) and L095 point (4), which the amendment does not name (minor). Author search counts reproduce."
+  }
+}

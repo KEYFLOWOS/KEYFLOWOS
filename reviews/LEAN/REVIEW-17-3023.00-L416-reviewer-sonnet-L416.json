@@ -1,0 +1,50 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L416",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-17-3023.00-L416.json",
+    "sha256": "0685d54bfbebb22b224475e38dec133346aaf494bd92005f284d7ae7dca53b68"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "ec2dc020b9e82e7de5a310bfb4d10b8d298f07c975aa7202e9a12bebf66f6c82"
+  },
+  "result": "PASS",
+  "checked": "17-3023.00 (electrical and electronic equipment technicians): payload and followups hashes match the brief; lean_check LEAN_OK and lane_check LANE_OK. All 28 tasks, IDs, wording, type, importance, 'above N' ranks (252 rating rows) and 103 software rows (Hot=25, InDemand=3) reproduce against the pinned CSVs; description and relevance 25.2 tier C match; 5 Excel/Outlook/POS tool-row cites correct. 100 full-path cites read with git show 2923f089ca and support the claims (equipment register saveSiteAssets operations write with owner check, Asset Registry fields and content-write decorator, TimeLogWidget booking-drawer panel, calendar create-event fields, documents.controller operations write, v1-modules keys for projects/procurement/suppliers/assets/legal). Recount by script: 0 covered, 3 partial (21984, 21989, 21992), 25 missing, matches. Tested the 3 partials against L274 892/894, L402 10882 and L347r2 3641/3647: each rests on a ruled record duty and stays consistent; 21996 departs from L274 893 but the wording genuinely differs; 21986 and 21993 missing are consistent. No row denies time records and the Time logged panel is described correctly (row 21989, journey step 5, records, roleAccess). Document generator: only the Owner (operations write) uses it; technician does not. ownedEvents [] ok. Searches: schematic 0; electrical 1; electronic 5; plc 1 line; onboarding replay reproduces. Sampled well over 15 absolute-word sentences, all hold, including the no-v1-upload-filed claim for web v1. No unsourced law, licence or regulated claim; T&T notes are marked UNVERIFIED.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "notes.precedentsUsed contains copy-pasted laundry-worker text ('for laundry workers L237c1 53-7061 and L086c2 37-2012...'). The cited precedents and ledgers are valid.",
+      "fix": "Reword the note for this occupation."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 21996 text contains the cryptic phrase '(HOLDS FROM L264-L394)'.",
+      "fix": "Replace it with a plain statement that the row follows the lessons on coordinating rows."
+    },
+    {
+      "severity": "minor",
+      "text": "The owner's Asset Registry use needs content write (the controller carries @HiddenModuleWrites('assets','content')), which roleAccess does not list. The Owner preset is admin, so the claim is not false.",
+      "fix": "Add content write to the Owner roleAccess line."
+    },
+    {
+      "severity": "minor",
+      "text": "scopeStatement says utility and government technicians are outside v1's audience as drafted in L033 FU-ATLAS-PUBLIC-BODY-SCOPE. L033 covers courts, municipal corporations and licensing agencies; utilities are L200 FU-ATLAS-UTILITY-OPERATOR-SCOPE, an unruled owner question.",
+      "fix": "Cite L200 for utilities and say it is unruled."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22004 (maintenance standards) is missing, while certified siblings L365 16566 and L346r2 16229 rate 'develop standards' partial via the document generator. Other siblings (L253c1 1402, L284 1431) rate planning rows missing, so the corpus is split and the row is defensible under the rule. The departure is not named.",
+      "fix": "Name the departure or note the split."
+    },
+    {
+      "severity": "minor",
+      "text": "A generated document can link a Google Drive file, so the no-upload-filed claim holds for uploads only (earlier reviewers made the same note).",
+      "fix": "Optionally add 'upload' as the qualifier."
+    }
+  ],
+  "followupVerdicts": {
+    "FU-ATLAS-ITEM-CUSTODY (amendment)": "PASS. Base drafted by L004 (drive/LEAN-L004-followups.json, exists, no r2/r3, FU-INDEX amendsDrafts empty). All 15 existing ITEM-CUSTODY entries read (L004, L007, L008, L021, L042, L047, L049, L073, L074, L077, L093, L106, L121, L196, L231). Point (1) per-commercial-account lot counted out and back by type with shortages/extras and rewash/rejects is new: 0 hits across 840 FU entries in 860 files for rewash, linens, dry-clean; L035, L195 and L074 are neighbours, not holders. Point (2) per-article outcome at return with the customer told before collection is new in its specifics; it is adjacent to L024 point (5), L094 point (4) and L095 point (4), which the amendment does not name (minor). Author search counts reproduce."
+  }
+}
