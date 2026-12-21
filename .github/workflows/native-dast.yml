@@ -117,11 +117,43 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Restore cached Prisma client and workspace packages
+        id: ws_cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            node_modules/.pnpm/@prisma+client@*/node_modules/.prisma
+            packages/shared/dist
+            packages/db/dist
+            packages/api/dist
+          key: ws-prisma-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/shared/package.json', 'packages/shared/tsconfig*.json', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/db/package.json', 'packages/db/tsconfig*.json', 'packages/api/src/**', 'packages/api/package.json', 'packages/api/tsconfig*.json') }}
+
       - name: Generate Prisma client
-        run: pnpm db:generate
+        env:
+          WS_CACHE_HIT: ${{ steps.ws_cache.outputs.cache-hit }}
+        run: |
+          if [ "${WS_CACHE_HIT:-}" != "true" ]; then
+            pnpm db:generate
+          else
+            echo "Prisma client restored from exact ws-prisma-v1 cache."
+          fi
 
       - name: Build workspace packages
-        run: pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build
+        env:
+          WS_CACHE_HIT: ${{ steps.ws_cache.outputs.cache-hit }}
+        run: |
+          if [ "${WS_CACHE_HIT:-}" != "true" ]; then
+            pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build
+          else
+            echo "Workspace packages restored from exact ws-prisma-v1 cache."
+          fi
+
+      - name: Restore cached server dist
+        id: server_dist_cache
+        uses: actions/cache@v6
+        with:
+          path: apps/server/dist
+          key: server-dist-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/api/src/**', 'apps/server/src/**', 'apps/server/package.json', 'apps/server/tsconfig*.json') }}
 
       - name: Build server
         # The server type-check needs ~4.1 GB of heap on main itself (measured
@@ -129,7 +161,13 @@ jobs:
         # died mid-build. This raises the ceiling only; no check is skipped.
         env:
           NODE_OPTIONS: --max-old-space-size=6144
-        run: cd apps/server && pnpm run build
+          SERVER_DIST_CACHE_HIT: ${{ steps.server_dist_cache.outputs.cache-hit }}
+        run: |
+          if [ "${SERVER_DIST_CACHE_HIT:-}" != "true" ] || [ ! -f apps/server/dist/main.js ]; then
+            cd apps/server && pnpm run build
+          else
+            echo "Server dist restored from exact server-dist-v1 cache."
+          fi
 
       - name: Apply migrations
         run: pnpm db:deploy
