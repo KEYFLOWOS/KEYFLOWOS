@@ -1050,6 +1050,10 @@ jobs:
           path: apps/server/dist
           key: server-dist-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/api/src/**', 'apps/server/src/**', 'apps/server/package.json', 'apps/server/tsconfig*.json') }}
 
+      - name: Refresh mtime of exact-Merkle restored server dist
+        if: steps.server_dist_cache.outputs.cache-hit == 'true'
+        run: test -f apps/server/dist/main.js && touch apps/server/dist/main.js
+
       - name: Build server
         if: steps.server_dist_cache.outputs.cache-hit != 'true'
         env:
