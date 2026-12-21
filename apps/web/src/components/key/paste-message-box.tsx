@@ -237,9 +237,15 @@ function onTypedDate(now: Date, typedYear: string, month: number, day: number): 
  * a date).
  */
 function readDate(text: string, now: Date): Date | null {
-  const found: Array<{ at: number; date: Date | null }> = [];
-  const each = (re: RegExp, read: (m: RegExpExecArray) => Date | null) => {
-    for (const m of text.matchAll(new RegExp(re.source, "g"))) found.push({ at: m.index ?? 0, date: read(m as RegExpExecArray) });
+  const found: Array<{ at: number; date: Date | null; isNextWeekday?: boolean }> = [];
+  const each = (re: RegExp, read: (m: RegExpExecArray) => Date | null, isNext?: (m: RegExpExecArray) => boolean) => {
+    for (const m of text.matchAll(new RegExp(re.source, "g"))) {
+      found.push({
+        at: m.index ?? 0,
+        date: read(m as RegExpExecArray),
+        isNextWeekday: isNext ? isNext(m as RegExpExecArray) : false,
+      });
+    }
   };
   each(/\btoday\b/, () => addDays(now, 0));
   each(/\btomorrow\b/, () => addDays(now, 1));
@@ -262,15 +268,32 @@ function readDate(text: string, now: Date): Date | null {
     if (m[3] === undefined) return upcoming(now, month, day);
     return onTypedDate(now, m[3], month, day);
   });
-  each(/\b(?:next\s+)?([a-z]+)\b/, (m) => {
-    const hit = WEEKDAYS.find(([re]) => re.test(m[1]));
-    if (!hit) return null;
-    // The coming one; the same weekday as today means next week's.
-    return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
-  });
+  each(
+    /\b(next\s+)?([a-z]+)\b/,
+    (m) => {
+      const hit = WEEKDAYS.find(([re]) => re.test(m[2]));
+      if (!hit) return null;
+      // The coming one (owner ruling D-409, OQ-KPB-NEXT-DAY); the same weekday as today means next week's.
+      return addDays(now, (hit[1] - now.getDay() + 7) % 7 || 7);
+    },
+    (m) => Boolean(m[1]),
+  );
   const negated = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
-  const first = found.filter((f) => f.date && !negated(f.at)).sort((x, y) => x.at - y.at)[0];
-  return first?.date ?? null;
+  const ordered = found.filter((f): f is { at: number; date: Date; isNextWeekday?: boolean } => f.date !== null).sort((x, y) => x.at - y.at);
+  const refusedYmds = new Set<string>();
+  for (const entry of ordered) {
+    if (negated(entry.at)) {
+      refusedYmds.add(ymd(entry.date));
+      continue;
+    }
+    // FU-KPB-NEXT-DAY (D-409): when an earlier refusal ruled out the coming occurrence ("not this friday, next friday"),
+    // "next <day>" advances one week past the refused date instead of returning the refused day.
+    if (entry.isNextWeekday && refusedYmds.has(ymd(entry.date))) {
+      return addDays(entry.date, 7);
+    }
+    return entry.date;
+  }
+  return null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -395,8 +418,15 @@ function readTime(text: string, spans: Span[]): string | null {
     found.push({ at, time });
   }
   for (const m of text.matchAll(new RegExp(BARE_HOUR.source, "g"))) {
-    const h = Number(m[1] ?? m[2]);
-    const at = h >= 1 && h <= 12 ? pickHalf(h, 0, spans, null) : null;
+    const raw = m[1] ?? m[2];
+    const h = Number(raw);
+    let at: number | null = null;
+    if (raw.startsWith("0")) {
+      // FU-KPB-BARE-ZERO-HOUR: a leading zero ("at 09") is 24-hour as written, matching "09:00".
+      at = h >= 0 && h <= 23 && inside(spans, h * 60) ? h * 60 : null;
+    } else if (h >= 1 && h <= 12) {
+      at = pickHalf(h, 0, spans, null);
+    }
     found.push({ at: m.index ?? 0, time: at === null ? null : hhmm(at) });
   }
   const refused = (at: number) => REFUSED_BEFORE.test(text.slice(Math.max(0, at - 40), at));
@@ -571,7 +601,14 @@ export function PasteMessageBox({ businessId: givenBusinessId, products, onDraft
  * at the price the form will give it (the catalog's for a catalog product, else the drafted price).
  */
 export function subtotalWithDraft(
-  formLines: Array<{ quantity: string; unitPrice: string; description?: string; productId?: string }>,
+  formLines: Array<{
+    quantity: string;
+    unitPrice: string;
+    description?: string;
+    productId?: string;
+    isNewItem?: boolean;
+    newItemName?: string;
+  }>,
   draftLines: DraftLine[],
   products: Array<Pick<Product, "id" | "price">>,
 ): number {
@@ -585,7 +622,17 @@ export function subtotalWithDraft(
     return Number.isFinite(a) ? a : 0;
   };
   let total = 0;
-  for (const l of formLines) total += line(l.quantity, l.unitPrice);
+  for (const l of formLines) {
+    // FU-KPB-DISCOUNT-COUNT: when form lines carry description fields, count only lines that save
+    // (a non-blank description/newItemName and a non-blank price), matching handleSave.
+    if (l.description !== undefined || l.newItemName !== undefined) {
+      const name = l.isNewItem
+        ? (l.newItemName?.trim() || l.description?.trim() || "")
+        : (l.description?.trim() || "");
+      if (!name || !String(l.unitPrice ?? "").trim()) continue;
+    }
+    total += line(l.quantity, l.unitPrice);
+  }
   for (const l of draftLines) {
     const product = l.productId ? products.find((p) => p.id === l.productId) : undefined;
     total += line(l.quantity, product ? product.price : l.unitPrice);
