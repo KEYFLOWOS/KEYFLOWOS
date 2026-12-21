@@ -5,7 +5,7 @@ import { resolve } from 'path';
 config({ path: resolve(process.cwd(), '../../.env') });
 import { NestFactory } from '@nestjs/core';
 import { configureNestApp } from './app-bootstrap';
-import { ensureValidServerEnv, assertNoDevAuthBypass } from './core/config/env';
+import { ensureValidServerEnv, assertNoDevAuthBypass, formatKeySafeModeBootLog } from './core/config/env';
 import { resolveProcessRole, shouldRunHttpServer } from './core/config/process-role';
 import { listenWithIpv4Fallback } from './listen-host';
 import { getReleaseVersion } from '@keyflow/shared/release-version';
@@ -35,6 +35,9 @@ async function bootstrap() {
   // boot in EVERY environment so they don't silently expect dev auto-login
   // and end up with a half-authenticated session instead.
   assertNoDevAuthBypass(process.env);
+
+  // RR-KEY-SAFE-MODE: log entry/exit with flag value on every boot.
+  console.log(formatKeySafeModeBootLog(process.env));
 
   // Twelve-Factor process bulkhead (DM-02): all | api | worker.
   const processRole = resolveProcessRole(process.env);
