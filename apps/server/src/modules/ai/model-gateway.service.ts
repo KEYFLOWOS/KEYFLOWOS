@@ -11,6 +11,9 @@ import {
 } from './ai-output-contracts';
 import { LLMCostService, priceFor, costStatusFor, computeTokenCost, type CostStatus } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
+import { REDIS_CLIENT } from '../../core/redis/redis.constants';
+import { AI_CAPACITY_CODE, AI_CAPACITY_HUMAN_MESSAGE, AiCapacityExceededException, LlmAdmissionController, isAiCapacityException, type AdmissionRedisLike } from './llm-admission';
+export { AI_CAPACITY_CODE, AI_CAPACITY_HUMAN_MESSAGE, AiCapacityExceededException, LlmAdmissionController, isAiCapacityException };
 import {
   traceGatewayAttemptError,
   traceGatewayAttemptUsage,
@@ -264,7 +267,7 @@ export interface StreamChunk {
   fallbackProvider?: AiProvider;
   error?: string;
   /** On an error chunk emitted because no provider could be dispatched to (R0-07) or hard AI budget cap was reached (L4-P3). */
-  code?: AiUnavailableCode | 'ai_budget_cap_exceeded';
+  code?: AiUnavailableCode | 'ai_budget_cap_exceeded' | typeof AI_CAPACITY_CODE;
   /** V1-24: on the error chunk of a dispatch refused because KEY_DISABLED is set. */
   reason?: AiDisabledReason;
 }
@@ -837,14 +840,18 @@ export class ModelGatewayService {
   /** RR-OPENSOURCE-PROVIDER-SPLIT: warn at most once per gateway instance when deprecated 'opensource' alias is resolved. */
   private opensourceAliasWarned = false;
 
+  private readonly admission: LlmAdmissionController;
+
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     private readonly llmCost: LLMCostService,
     private readonly langfuse: LangfuseService,
     @Optional() @Inject(MODEL_LIFECYCLE_CATALOG_TOKEN) lifecycleCatalog?: readonly ModelLifecycleEntry[],
     @Optional() @Inject(FederatedInferenceAdapter) private readonly federatedAdapter?: FederatedInferenceAdapter,
+    @Optional() @Inject(REDIS_CLIENT) redis?: AdmissionRedisLike,
   ) {
     this.lifecycleCatalog = lifecycleCatalog ?? MODEL_LIFECYCLE_CATALOG;
+    this.admission = new LlmAdmissionController(redis);
     // A MISSING KEY MUST NOT TAKE THE WHOLE SERVER DOWN.
     //
     // The OpenAI SDK throws from its own constructor when apiKey is undefined.
@@ -1048,6 +1055,8 @@ export class ModelGatewayService {
           llmJustification: request.llmJustification,
         });
 
+    const admissionSlot = await this.admission.acquire(request.businessId);
+    try {
     if (!this.routingTableLoaded) {
       await this.loadRoutingConfig();
     }
@@ -1233,6 +1242,9 @@ export class ModelGatewayService {
       });
     }
     throw finalError;
+    } finally {
+      await admissionSlot.release();
+    }
   }
 
   /**
@@ -1445,6 +1457,10 @@ export class ModelGatewayService {
           llmJustification: request.llmJustification,
         });
 
+    const acquired = await this.admission.acquireOrStreamError(request.businessId);
+    if (!acquired.ok) { yield acquired.errorChunk; return; }
+    const admissionSlot = acquired.slot;
+    try {
     if (!this.routingTableLoaded) {
       await this.loadRoutingConfig();
     }
@@ -1644,6 +1660,9 @@ export class ModelGatewayService {
       fallbackUsed,
       fallbackProvider,
     };
+    } finally {
+      await admissionSlot.release();
+    }
   }
 
   private async *callProviderStream(

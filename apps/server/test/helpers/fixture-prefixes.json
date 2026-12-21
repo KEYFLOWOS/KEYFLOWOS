@@ -1989,6 +1989,10 @@
       "reason": "Spawns main.ts with KEYFLOW_DEV_AUTH_BYPASS set and asserts the boot guard exits; touches no rows."
     },
     {
+      "file": "apps/server/test/llm-admission.integration.test.ts",
+      "reason": "Exercises LlmAdmissionController and ModelGatewayService against real Redis keys (cleaned up via DEL); touches no Postgres database rows."
+    },
+    {
       "file": "apps/server/test/schema-sync-path.integration.test.ts",
       "reason": "creates and drops its own throwaway database; writes no rows in the shared database"
     },
