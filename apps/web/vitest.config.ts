@@ -1,10 +1,28 @@
 import { defineConfig } from "vitest/config";
-import { BaseSequencer } from "vitest/node";
+import { BaseSequencer, type TestSpecification } from "vitest/node";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { createLptVitestSequencer } from "../../scripts/ci/plan-vitest-shards.mjs";
+import { loadTimingsMap, normalizePosixRel, selectLptShard } from "../../scripts/ci/plan-vitest-shards.mjs";
 
-const LptWebSequencer = createLptVitestSequencer(BaseSequencer);
+class LptWebSequencer extends BaseSequencer {
+  async shard(files: TestSpecification[]): Promise<TestSpecification[]> {
+    const shardCfg = this.ctx.config.shard;
+    if (!shardCfg || !Number.isInteger(shardCfg.count) || shardCfg.count <= 1) {
+      return files;
+    }
+    const { defaultMs, files: timings } = loadTimingsMap();
+    const items = files.map((spec) => ({
+      key: normalizePosixRel(spec.moduleId),
+      value: spec,
+    }));
+    return selectLptShard(items, {
+      shardIndex: shardCfg.index,
+      shardCount: shardCfg.count,
+      timings,
+      defaultMs,
+    });
+  }
+}
 
 export default defineConfig({
   plugins: [react()],
