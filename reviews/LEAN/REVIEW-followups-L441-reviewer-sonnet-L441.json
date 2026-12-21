@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L441",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "a425246f0cee3b409821a1aea68b61966c25e818aa84eb216ad50dcd80f07292"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a425246f0cee3b409821a1aea68b61966c25e818aa84eb216ad50dcd80f07292"
+ },
+ "result": "PASS",
+ "checked": "followups.json for L441: rows [] and one amendsDrafts entry, FU-ATLAS-PRODUCTION-ORDER (dossier LEAN-51-9162.00-L441: (1) a prove-out state per part-program revision with the fault found and the revision that fixes it; (2) open orders grouped into one run by shared material and machine setup); nothing amended for 19-1029.01. Hash matches the brief. WHAT THE PRODUCT ALREADY DOES, first, as read at fb4768ed73: a Product has no machine, program, revision or prove-out field (schema.prisma:3472-3526); no model for a production or work order (0 models by script); a generated document keeps versions from generation and each AI tweak (documents.service.ts:314, 439-446) and one status Draft, In Review, Approved or Archived (page.tsx:909-912), with no machine, trial result or fault; a trial run can only be a calendar event with a title and description (create-event-dialog.tsx:165-174), which has Mark done (event-drawer.tsx:324-329); a quote line holds a free-text description (QuoteItem, schema.prisma:3594-3599). The amendment says all of this under 'Today, as read', at the end of its text, as L046 and L381 do. NEW: base draft FU-ATLAS-PRODUCTION-ORDER is row 1 of drive/LEAN-L046-followups.json (the only L046 file in drive and in FU-INDEX.json, whose note says it was revised in L046r2; no r2 or r3 file exists). By script over 887 follow-up files and 774 FU entries (drive/LEAN-L*-followups*.json plus lean-L*/followups*.json except this batch and L442; 888 files now because lean-L442/followups.json landed at 12:09 UTC, after the author's 12:03; the 774 entries are unchanged and L442 touches none of this): 43 entries mention PRODUCTION-ORDER and 17 carry the id (the base and 16 amendments, among them L076, L083, L085, L089, L137, L207, L209, L263 (also in lean-L263), L266, L304, L317 and its r2, L328, L363, L381). Terms by script over all entries: 'prove-out', 'trial run', 'program revision', 'part program', 'cutter list', 'set-up sheet', 'instruction sheet', 'shop order', 'same material/setup', 'setup time', 'group(ed|ing) ... orders', 'nesting': 0 entries each; 'CNC|numerical control' 1 (the L381 amendment: program name and version with a setup per product); 'proven' 3 (L079, L161 'proven from both sides' and L169 'provenance', unrelated). I scanned every amendment of the draft by script (release, approve, yield, lot, sample, together, combine, gang, cutting plan, trial and similar words) and read L046, L083, L085, L089, L328 and L381 in full: L083 holds an inspection per batch, a non-conformance with hold, rework, scrap or release and a corrective action at batch level; L381 holds a setup per product and step with program name and version, revised not overwritten, and a production order naming its setup revision; L328 holds a bar schedule and a cutting plan from stock bars inside one job; L085 holds a print job ticket per job; the L304 (standard rate per product and step) and L363 (moulds, cure period and release date of a cast batch) texts contain no prove-out or grouping wording; none holds a state per program revision or grouping of orders into one run, and the amendment names L381, L083, L046 points (1) and (4), L230 point (2), L036 and L011 as not restated, each as they read. Searches of the atlas for prove-out find 0 files. WORK-LEDGER at fb4768ed73 and at the current origin/main (identical counts: 106 in_flight, 361 follow_ups, 171 owner_queue = 638): 'cnc|numerical control', 'prove-?out|program revision', 'production order', 'part program', 'bioinformatic', 'genetic', 'genomic' 0 rows; 'tooling' 1 row, FU-L-029, a closed journey-census gate item. Task quotes 11963, 11960, 11964, 11971 match the CSV exactly with Core type and importance 4.39, 4.19, 3.81, 3.82; task_statements rows 17693, 17697, 17701, 17700 are right. Every draft the dossiers name as holding a gap exists in the file named and says what is cited: L003 FU-ATLAS-EQUIPMENT-REGISTER, L011 FU-ATLAS-RECORD-FILING, L023 FU-ATLAS-SUPPLIER-BILL-DETAIL, L031 FU-ATLAS-PARTS-CATALOG, L033 FU-ATLAS-PUBLIC-BODY-SCOPE with the L167 amendment part (b), L036 FU-ATLAS-DELIVERABLE-REVISION with the L048 amendment, L046, L381 points (1) and (2), L083 point (2). Counts in checkedAgainst (106/361/171, 887 files, 774 entries, 43, 1, 3) reproduce. The amendment makes no legal claim: T&T rules on program or prove-out records are UNVERIFIED and unnamed. The other gaps of both dossiers are held by existing drafts or are acts with no record of their own (rating rule), so no new row is needed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The amendment lists task ids 11963, 11960, 11964, 11971 and the rows 17693, 17697, 17700, 17701 in numeric order, so the pairing reads 11964 with 17700 although 11964 is row 17701 and 11971 is row 17700.",
+   "fix": "List the rows in the order of the ids (17693, 17697, 17701, 17700)."
+  },
+  {
+   "severity": "minor",
+   "text": "'Today, as read' comes at the end of the amendment, after the proposal, as in the L046 base and the L381 amendment. If the owner wants what the product already does stated first, move it to the front.",
+   "fix": "Optional reorder."
+  },
+  {
+   "severity": "info",
+   "text": "The amendment is additive and new: no prior entry or WORK-LEDGER row holds a prove-out state per program revision or the grouping of orders by material and setup. The fields in (1) and (2) are labelled trade practice UNVERIFIED.",
+   "fix": "none"
+  }
+ ]
+}

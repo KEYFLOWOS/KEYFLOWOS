@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L441",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1029.01-L441.json",
+  "sha256": "75e687031a10a2dfd4e5e38551281edd89b3f3b969e148181fcd14fe4bc316f3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a425246f0cee3b409821a1aea68b61966c25e818aa84eb216ad50dcd80f07292"
+ },
+ "result": "PASS",
+ "checked": "LEAN-19-1029.01-L441.json (hash matches the brief; lean_check prints LEAN_OK and lane_check LANE_OK). O*NET by script against the pinned CSVs: all 20 task ids, texts, types (16 Core, 4 Supplemental), IM importances, task_statements rows 4311-4330 and task_ratings rows (occupation rows 37352-37531, 180), the importance ordering and every 'above N' rank in the selection note, all 93 software rows (example, category, Hot 48, In Demand 17, rows 15738-15830), occupation_data.csv:215 and the description summary, relevance.csv line 215 (tier C, 21.6), 0 emerging_tasks rows: all match. Cites: all 100 unique full-path cites resolve on fb4768ed73 (0 missing, 0 out of range) and I read the cited lines, plus the short-name cites (documents.service.ts:504-508, 517-524; documents-tab.tsx:291-295, 654-656; create-event-dialog.tsx:165-174; event-drawer.tsx:324-329; team/page.tsx:113-126; approval-request.service.ts:15-25; policy-engine.ts:174-184, 212-222). Rows: recounted by script 20 rows, 0 covered, 1 partial (16792), 19 missing, as stated. All 55 'certified Lxxx row N (text; occ, status, CL-ledger)' precedent mentions were opened by script in the certified payloads (matched by sha256 to the ledger): row id, wording, status and ledger name match in every case; the 13 payloads in notes.precedentsUsed match their ledger sha256 and file names, and every occupation used in a row is listed there and vice versa. Reverse check against certified L438 (15-2099.01): L438's partials 17714 (change log) and 17711 (user manuals) have no matching task in 19-1029.01 (no task names a change log or manual), L438's report row 17717 is partial and 16792 is partial; every other shared kind (confer 17710/17722, analyse 17709, database 17706/17707, algorithms 17713, software and web tools 17715/17712, testing 17718, keep abreast 17716, train 17719) is missing in both, so there is no reverse error. 16792 against L343 20865, L432 9021 (both partial on the same Gmail send, the 'each recipient a contact' wording is L432's) and L167c2 1496 (missing, no client): consistent; the partial rests on the Gmail send at revenue write (no AI), not on D-381, the generator or any owner question; no health or genetic datum enters any row, record, journey or note and the service is named neutrally (OQ-ALB-01 at WORK-LEDGER.json:9270 read, D-395 at BUILD-MAP-001.md:1400-1401 and D-381 at :1386 read). Every missing row is an analysis, programming, database, conferring, teaching, supervising, testing or attending act with no record of its own, so none is a missed partial. Absolute-word scan by script over the author's text: 69 sentences; I checked at least 15 against the code, among them: Gmail send has no attachment (SendGmailMessageDto is to, subject, htmlBody only), DocumentInstance has no contact field, the calendar dialog posts no contact, staff, assignee or attendee, Staff preset gives bookings write and settings/team/ai/connect none, connect none for every role, Projects/Procurement/Suppliers are in V1_HIDDEN_MODULES (v1-modules.ts:515, 661, 679) and are never counted as coverage, Approved is refused while a review is pending, expense creation has no approval step, 0 lines for bioinformatic*, genetic*, genomic*, machine learning|data mining. Term search reproduced exactly: 3,439 files; sequencing 5 lines in 4 files; proteins? 3 lines in 3 files; cnc and g-code 0. Onboarding replay reproduced: 'bioinformatics research' and 'genomics data analysis' fall back to Consulting, 'bioinformatics consulting' matches Consulting (2.2). ownedEvents [] is honest; the four emit searches reproduce exactly (4 lines, 1 line 'document.extracted', 14 'booking' lines) and calendar_event.* is not matched by /^calendar\\./ (event-emitter-flow-bridge.service.ts:88). roleAccess: no role uses the document generator without operations write (owner-scientist holds it; the technician stays on the Staff preset and never generates). Approvals, the nine approval types and their filing levels, the Tier 2 and Tier 3 limits, Max daily spend (enforced on KEY) and Authority Grants Max Amount (stored, not enforced for members) are true. T&T and licensing make no law, board, standard or regulated-data claim: every one is UNVERIFIED and unnamed; the only product citation is the regulatedIndustry checklist item (trinidad-compliance-rules.ts:60-67), which names no body. Follow-ups: no new row and no amendment for this occupation; the gaps it names as held (L036 FU-ATLAS-DELIVERABLE-REVISION and its L048 amendment, L011 FU-ATLAS-RECORD-FILING, L033 FU-ATLAS-PUBLIC-BODY-SCOPE with its L167 amendment part (b)) exist in the drive files named and say what is cited. Precedent counts: 9 certified 19-1 payloads reproduce at a2c978d and e4e9351; 0 of the task statements equal any row statement of the 372 local payloads (script).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "precedentCountNote says 'At atlas a2c978d, certified.py lists 739 ids'. By script on the ledgers of each commit the count is 737 at a2c978d and 556bfd9 and 739 at 751f83d, 42ccd1e and e4e9351; the ledger CL-LEAN-20261221-A484-r1.json (L438) first exists at 751f83d, after a2c978d. The count reproduces at e4e9351, which the brief names as valid, so it is not a hold. The 9 certified 19-1 payloads reproduce at both commits. The figure '370 local copies' depends on the disk, as the note says (372 on disk now: the 370 plus the two L438 payloads).",
+   "fix": "Say e4e9351 (or 751f83d) for the 739 and for the use of the L438 ledger; the timing note's 'moved from dc32158 to a2c978d when L438 was certified' has the same slip."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16792 lists 'each recipient a contact created at crm write'. The Gmail composer also accepts a typed address ('Press Enter to add', compose-modal.tsx:630), so a recipient need not be a contact. The wording is identical to certified L432 row 9021, so it is not a hold, and no status rests on it.",
+   "fix": "Say 'each recipient can be a contact created at crm write, or a typed address'."
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] third field line 'a generated document with its type, title, context, tone and status' is not complete (DocumentInstance also holds versions, effective and expiry dates, health status and a drive file) and does not say 'including'.",
+   "fix": "Write 'including its type, title, context, tone and status'."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement names public hospitals' research as a public body's own work and cites part (b) of the L167 amendment of L033; part (b) covers public research institutes and the research of public universities, while a public hospital is part (d) (its wards, staff and records). It is a scope remark, not a held gap, so no row depends on it.",
+   "fix": "Cite parts (b) and (d), or drop 'public hospitals'."
+  },
+  {
+   "severity": "info",
+   "text": "Verified true and not repeated as findings: hashes match the brief; LEAN_OK and LANE_OK; counts 20 rows, 0/1/19; O*NET facts; all 100 full-path cites; 55 precedent mentions; term, emit and onboarding scripts; no health or genetic datum and no clinical record named after a test, condition, gene or result; no partial on D-381 or an unruled question; no hidden module counted as coverage; the L438 reverse-error check is clean.",
+   "fix": "none"
+  }
+ ]
+}

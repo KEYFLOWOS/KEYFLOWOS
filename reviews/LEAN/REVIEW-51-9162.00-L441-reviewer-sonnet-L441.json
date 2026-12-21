@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L441",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9162.00-L441.json",
+  "sha256": "f755d535b501a1e62c28f1d03ffb266c905bbaf57e4db2cedaca67acf13e2d61"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a425246f0cee3b409821a1aea68b61966c25e818aa84eb216ad50dcd80f07292"
+ },
+ "result": "PASS",
+ "checked": "LEAN-51-9162.00-L441.json (hash matches the brief; lean_check LEAN_OK; lane_check LANE_OK). O*NET by script against the pinned CSVs: all 16 task ids, texts, types (14 Core, 2 Supplemental), IM importances, task_statements rows 17691-17706, task_ratings rows (155666-155809, 144), the ordering and every 'above N' rank, all 78 software rows (Hot 9, In Demand 6, rows 31048-31125), occupation_data.csv:929 and its summary, relevance.csv line 929 (tier C, 21.6), 0 emerging_tasks rows: all match. Cites: all full-path cites of the dossier resolve on fb4768ed73 (0 missing, 0 out of range) and I read the lines, including bills.controller.ts:26-31 and 51-56 (no approval step), expenses.controller.ts:163-168, marketplace.controller.ts:189-196 and 621-632 (reason required, note for MANUAL), the six REASON_CODES (inventory-command-center.tsx:1965-1972), InventoryStock.quantity Int and reorderAt/costPerUnit and StockMovement.createdBy (schema.prisma:5870-5895), Expense.contactId, plans.ts warehouses 1 (Free, :360) and 3 (Flow, :408), CONTACT_RELATIONSHIP_TYPES 'SUPPLIER', nav-config.ts:219-223 (Inventory in the Sales hub at revenue), the document generator (documents.controller.ts:21 operations write; status select page.tsx:909-912; sop type document-taxonomy.ts:224), the equipment register (reusable-capabilities.controller.ts:423-431, owner-checked). Recount by script: 16 rows, 0 covered, 2 partial (24013, 11970), 14 missing, as stated. All 37 certified-row mentions were opened by script in the certified payloads (sha256 to the ledger): row, wording, status and ledger match each time; the 16 payloads in notes.precedentsUsed match their ledger sha256 and file names, and used and listed sets are equal. Partials against the rating rule and siblings: 24013 (Order tooling for jobs) names buying and a v1 page keeps the bill, expense and stock, as certified L426 24060 and 22097 and L410 12245 (all partial) and 51-9195.05 row 15126 'order additional supplies' (partial); 11970 (Write instruction sheets and cutter lists) names a written document the generator drafts at operations write with settings read, which the programmer role holds, as L283 1274 and L438 17711 (partial); the encoding of tapes is rated missing within the row (11966). I scanned all certified 51-4 and 51-9 rows (L417, L434, L426, 51-9071/9195 and the others) for order, purchase, instruction, document and record wording: no sibling rates a matching ordering or written-sheet task missing, and every programming, set-up, measuring, inspecting, drafting, planning (11971 against L419r2 3663 missing; L024c1 2912 and L256 19432 partial name schedules, this task names none) and maintenance (20922) row is missing as in L417, L434, L283 and L381. No partial rests on D-381, an unruled question or an LC-D57 engine; Procurement, Suppliers and Projects are in V1_HIDDEN_MODULES (v1-modules.ts:661, 679, 515) and are never counted. Absolute-word scan by script: 43 sentences, at least 15 checked against the code: Product has no machine, program, revision or prove-out field (schema.prisma:3472-3526), 0 models matching production or work order, QuoteItem.description free text, 'cnc|numerical control' and 'g-code' 0 lines and 'cutter lists' 2 lines in 2 files (software tool lists), the Staff preset and connect none, expense and bill creation need no approval, Approved refused while a review is pending, calendar dialog posts no contact or assignee, 'purchaseOrder.received' is the deferred module's. Searches reproduced exactly: 3,439 files; emit search 6 lines (bill.created, bill.paid, inventory.out, inventory.low, a template inventory. event, purchaseOrder.received) and 14 'booking' lines; WORK-LEDGER at the pin and at the current origin/main (106 in_flight, 361 follow_ups, 171 owner_queue; 'cnc|numerical control' 0, 'prove-?out|program revision' 0, 'tooling' 1 = FU-L-029, a closed gate item). Onboarding replay reproduced: 'cnc machine shop' and 'machine shop' reach Retail by 'shop' (1.1), 'cnc programming' and 'cnc programmer' fall back to Consulting. roleAccess: the programmer holds operations write and settings read for the generator and expenses write for bills, all above the Staff preset, and the dossier says it could then also decide approvals (honest); ownedEvents [] is honest; approvals and the nine types are true; T&T, licensing, safety and machinery: UNVERIFIED and unnamed, no law, board, standard or regulated data claim. Precedent counts: 10 certified 51-9 payloads and 2 certified 51-4 reproduce at a2c978d and e4e9351. The L441 amendment is reviewed in the follow-up review.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Same slip as the other dossier: precedentCountNote and the timing note put the 739-id count and the L438 ledger at atlas a2c978d; at a2c978d the count is 737 and A484 is absent (first present at 751f83d). It reproduces at e4e9351, which the brief names as valid; the 10 certified 51-9 and 2 certified 51-4 payloads reproduce at both. '370 local copies' is disk-dependent as labelled (372 now).",
+   "fix": "Name e4e9351 or 751f83d."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 24013 lists 'Not held: a purchase order and what is ordered but not yet received' beside 'a Purchase Order approval request can be filed at expenses write'. Both are true (the request is an approval record, not an order with receiving), but a reader may take them as conflicting.",
+   "fix": "Add 'the request is an approval record, not an order'."
+  },
+  {
+   "severity": "info",
+   "text": "Verified true and not repeated: hashes, LEAN_OK, LANE_OK, O*NET facts, counts (16 rows, 0/2/14), all cites, 37 precedent mentions, partials 24013 and 11970 consistent with L426, L410, L283, L438 and with the 51-4 and 51-9 siblings, every other row missing under the rating rule, no hidden module counted, no legal or regulated claim.",
+   "fix": "none"
+  }
+ ]
+}
