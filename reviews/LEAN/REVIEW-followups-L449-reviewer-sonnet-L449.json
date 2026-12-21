@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "14b0cba173ec71b5400942fbaf19f744042412f0d4107690c23fd9a40c748ba9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "rows 0 and amendsDrafts 0, as stated; the farmworker dossier names L003 and the roof bolter dossier names L003 for a fault log that lives in the L017/L041 amendments (see the 47-5043 review).",
+   "fix": "Optional wording only."
+  }
+ ],
+ "checked": "Hash 14b0cba1 verified. rows [] and amendsDrafts [] (both counts true), so no newness or base-draft test applies. Reproduced by script over 898 followups files in drive/LEAN-L*-followups*.json and lean-L*/followups*.json (782 FU objects): 0 hits each for roof bolt, rock bolt, methane, roof and rib, brand mark, ear tag; torque 1 (L182 FU-ATLAS-WORK-ORDER), tension 1 (L210 FU-ATLAS-WORK-ORDER), withdrawal period 1 (L070), paddock 3 (L070, L264 x2). WORK-LEDGER at 75bb624226: 106/361/171 rows, 0 hits for methane, coal, mining, ventilat, roof bolt, livestock, farm, animal, herd, veterin, poultry. Every holder named on the rows exists in the file named and holds the subject: L070 (points 3-6) with L226, L264, L331, L380 r2, L412 amendments; L022 with L065, L098, L306, L409r2; L004; L045; L003; L011; L061 with L169; L097 with L319 (air readings for confined-space permit only); L033; L031; MD-INV-BATCH-EXPIRY-SERVER and MD-INV-BATCH-WEB at PROGRAMME-PLAN-001.json:17576, 17638. Rows 21019, 21023 and 13418 name no record, so no row is owed. Statement of no new rows is consistent with the rating rule. String scan of 13 strings: no unclosed bracket, no cut list; the ': .' hit is the text describing the scan."
+}

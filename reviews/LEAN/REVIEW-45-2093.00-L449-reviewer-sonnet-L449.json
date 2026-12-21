@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-2093.00-L449.json",
+  "sha256": "35ea60f7f290380945b14316136fc46b616b9457a8260a20f6f0897bd86cbef8"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "scopeStatement says the partial rows rest on 'pages any v1 business reaches (calendar events, stock, expenses and invoices)'. The Schedule hub, which holds the calendar door, is dropped for a business set to sell products only (nav-config.ts:466-468; default is both). The frame is a farm selling goods, so the calendar door may be absent. Partial 13426 still stands on expenses, stock and invoices and on L409r2 8238, and the calendar route is not in V1_HIDDEN_MODULES.",
+   "fix": "Add one clause: a business set to sell products only has no Schedule hub door to the calendar (as the L375r2 and L371 dossiers say)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13410 ('feed and water livestock and monitor food and water supplies') is rated missing with stock as context only; precedents that name checking supplies and ordering (L035 4467, L256 19437) are partial. Here no ordering or record is named and the author gives the reasoning (monitoring is an inspecting act), consistent with L409r2 8232 and L449's own 13421 partial.",
+   "fix": "None required; judgement is stated."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13415 differs from certified L070c3 21379 (inspect facilities and equipment, perform maintenance; partial). The author states the difference; the missing rating follows L409r2 8240 and L122c2 23358 and the LC-D55c rule.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (11 certified 47-5 payloads, 2 certified 45-2 payloads) were stated at atlas 70255da1f6; the atlas checkout has since moved to 11064c8 and certified.py still lists the same 11 and 2, so the counts hold at both.",
+   "fix": "None needed."
+  }
+ ],
+ "checked": "Hash 35ea60f7 verified; lean_check LEAN_OK and lane_check LANE_OK rerun. O*NET: all 19 tasks (task_statements.csv:13527-13545; 10 Core, 9 Supplemental), text, type, IM values and rating rows (118487-118657, 171 rows), software rows 28550-28557 (Hot Y on 3, In Demand Y on 0), occupation_data:703 and 0 emerging rows reproduced by script; ranks match. productGaps recount: 19 rows, 0 covered, 2 partial (13421, 13426), 17 missing with the listed ids: exact. Precedents (sha256 of L409r2, L398r2, L122c2, L070c3, L022c1, L106c2, L065c2, L056c1, L097c3, L434, L318, L321 matched to certified.py): all 42 'certified row N (statement; occ, status, ledger)' claims match payload statement and status; the L022c1 and L065c2 row statuses named in reverse checks (5072, 5075, 5079, 5081, 5082, 20132, 4311, 4322, 4324, 4328, 4320) verified, and L022c1 partials rest on booked pet-care service as stated. Partials 13421 (order feed; L409r2 21080, L122c2 23363, L022c1 5081 partial) and 13426 (maintain growth, feeding, production, cost records; L409r2 8238, L070c3 21380, L106c2 7995 partial) match same-minor-group precedent; neither rests on an unruled owner question (calendar, expenses, stock, invoices are v1 pages; Procurement/Suppliers deferred and not counted; batch/expiry only as planned items MD-INV-BATCH-*, PROGRAMME-PLAN-001.json:17576, 17638 verified). The 17 missing animal-care, physical, clinical and inspecting rows match L409r2 (8232, 8233, 8234, 8236, 8240, 8241, 8248, 8251, 21081, 21082) and L122c2 rows. Clinical restraint holds: no diagnosis, dose, test result or health datum enters KEYFLOW; OQ-ALB-01 at WORK-LEDGER.json:9270 and D-395/D-396 at BUILD-MAP-001.md:1400-1401 verified. Rows 13418 (marking) names no record; no draft holds a brand mark (searches reproduced: brand mark, ear tag 0; withdrawal period 1 = L070; paddock 3 = L070, L264 x2). Holders opened and read: L070 FU-ATLAS-FARM-PRODUCTION-RECORD points (3)-(6) text matches; L264 amendment (paddock, grazing record, range improvements point 3); L122 amendment aquaculture counts per pond or tank, named in the L412 draftBatch (followups sha d980b82b verified); L022 base, L065 clinical boundary and L409 semen-lot amendments; L004 recipe portions; L045 chemical lines; L003 register; L011 filing. Term search (16 patterns over 3,431 files): all 0 except 'breed' 1 at industry-templates.ts:249, reproduced; emit search 0 and 3 (inventory.low at fulfillment-po-inventory.delegate.ts:69) reproduced; WORK-LEDGER 0 hits reproduced; onboarding replay: livestock, goat and poultry farm fall back to Consulting; animal farm and cattle ranch match pet_care at 1.1. Calendar dialog fields (create-event-dialog.tsx:165-174 plus lines 175-176), Mark done (event-drawer.tsx:324-329), Staff bookings write, bills route, expense client select, product create at revenue write, exports of inventory, expenses, invoices and contacts all verified. 38 cited files resolved at the pin. Absolute-word sentences scanned (62 hits; 20+ checked); no named law, board, licence or regulated-data claim. Unclosed-bracket, ': .' and mid-list scan over all 342 strings: clean (the only ': .' is the scan's own description)."
+}

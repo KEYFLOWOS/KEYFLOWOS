@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5043.00-L449.json",
+  "sha256": "3bac40c20778e682e2fe63d03dc62093d88f83bfb593f9d4687d955209826052"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 21018 followUp says a fault that takes a machine out of service until repaired is 'the service log of L003 FU-ATLAS-EQUIPMENT-REGISTER'. The L003 base row holds condition and a service log with next service due; the out-of-service fault log is in the L017 and L041 amendments of the same draft. The draft id is right, the attribution is loose.",
+   "fix": "Name the L017 fault-log and L041 defect-report amendments beside L003."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4889 and the journey cite 'booking.completed' only as belonging to whoever books; ownedEvents is correctly empty (0 emitters for the mining prefixes, 14 for booking, reproduced).",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts (11 certified 47-5 payloads, 2 certified 45-2 payloads) were stated at atlas 70255da1f6; the atlas checkout has since moved to 11064c8 and certified.py still lists the same 11 and 2, so the counts hold at both.",
+   "fix": "None needed."
+  }
+ ],
+ "checked": "Hash 3bac40c2 verified; lean_check LEAN_OK and lane_check LANE_OK rerun. O*NET: all 14 tasks (task_statements.csv:14695-14708, ids, text, Core), IM values and rating rows (128945-129070, 126 rows), software rows 29319-29320 (Hot/In Demand N), occupation_data:769, emerging_tasks:282-283 (New, 07/2017) and every 'above N' rank re-derived by script: exact. All 14 productGaps are missing; recount 0/0/14 matches. Reverse check against all 11 certified 47-5 payloads (sha256 matched to certified.py; L266 47-5051 downloaded from Drive and read: 9 rows, all missing; L434 has 0 partials): the 30 'certified row N (statement; occ, status, ledger)' claims match payload statement and status exactly; the 11 partials in 47-5 siblings (L169c2 15194/23502, L321 9899, L224c1 8301, L132c2 7083, L158c2 9910/9920/23491, L308 13686/13680/13692) all name records, reports, inventory or review, none of which a roof bolter task does; a token-similarity scan of the 14 tasks against ~9,500 certified rows found no same-statement row with another status. Rows 21019 (methane test), 21023 (bolt tension test) name no record; confirmed nothing held by any draft (followups search for roof bolt, rock bolt, methane, roof or rib, torque 1 (L182), tension 1 (L210) reproduced). 31 cited files resolved at pin 75bb624226 via git show/archive (no checkout); I read the lines behind Staff/Owner presets (team/page.tsx:113-126), Compliance equipment panel and owner-only save (reusable-capabilities.controller.ts:103-111, 423-431), InventoryStock fields, six adjustment reasons and Manual note rule (marketplace.controller.ts:629-630), Low/Out of Stock badges, plans warehouses 1/3/-1, nine approval types, approval form fields, policy-engine tiers 2 and 3, Booking status six values, v1-modules procurement/suppliers defer-v1plus, use-app-layout dormant gate: all true. Hidden modules: none of the cited pages is in V1_HIDDEN_MODULES; no row counts a hidden module as coverage. Term search over 3,431 files for the ten patterns: 0 each, reproduced; emit search 0 and 14 reproduced; WORK-LEDGER 106/361/171 rows and 0 hits reproduced; onboarding replay: both phrases score 1.1 on Home Trades (trades). Absolute-word sentences (62 hits scanned; 20+ checked against code): document generator needs operations write and no role here uses it; 'no step books a staff-less resource in-app' true (booking-form.tsx:245); roof bolter holds Staff preset so files no approval type; no law, board, licence or 'regulated' claim is named (ttNote and licensing UNVERIFIED). Unclosed-bracket, ': .' and mid-list scan over all 262 strings: clean."
+}

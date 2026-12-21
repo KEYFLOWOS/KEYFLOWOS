@@ -1,0 +1,240 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A494-r1",
+  "ledgerSequence": "A494",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L449",
+  "timestampUtc": "2026-12-21T14:06:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L449",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "45-2093.00",
+    "47-5043.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "45-2093.00",
+      "title": "Farmworkers, Farm, Ranch, and Aquacultural Animals",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L449",
+      "authorBatch": "L449",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-45-2093.00-L449.json",
+        "sha256": "35ea60f7f290380945b14316136fc46b616b9457a8260a20f6f0897bd86cbef8",
+        "bytes": 77961,
+        "driveFileId": "1ueuH32gcgZ8LL-j5a4s8MpkNrYRjaZ3W",
+        "receiptFile": "LEAN-45-2093.00-L449-receipt.json",
+        "receiptSha256": "ea53b13c5f9351b2e256433e7366ed8a2ab2dcb2dbb9fcb2081d6d405a544935",
+        "receiptDriveFileId": "1gn84t0D3ekQ3XeP8Aoq9oQImvM0evzDI"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-45-2093.00-L449-reviewer-sonnet-L449.json",
+        "sha256": "4b8f66a0cf6f72f99603fc21fa635939de91e1b0df5e608f042d25e68a3fbd01",
+        "branchPath": "reviews/LEAN/REVIEW-45-2093.00-L449-reviewer-sonnet-L449.json",
+        "driveFileId": "1rIaShgRjgRkWkjmPiZAvXrgQAxLbn78_",
+        "receiptFile": "REVIEW-45-2093.00-L449-reviewer-sonnet-L449-receipt.json",
+        "receiptSha256": "a518ec747d111884840e0218c2ac3ead7069eb6e72d173102148633ce8ce5145",
+        "receiptDriveFileId": "1An2Vlb4x4Uu2fOZ4XAsvPxLkWnxeo2c5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-45-2093.00-L449.json), the only revision for this occupation in the batch folder, whose review (REVIEW-45-2093.00-L449-reviewer-sonnet-L449.json) is a PASS (no HOLD on the dossier, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:703 (row of 45-2093.00: score 20.6, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll (:483), read on the atlas checkout at 70255da1f6; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json there, and certified.py there lists no payload for 45-2093.00), taken under LC-D60 and LC-D65; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 45-2093.00: 19 rows: 0 covered (none), 2 partial (13421, 13426), 17 missing (13410, 13419, 13412, 13413, 13418, 13411, 13424, 13415, 13416, 13417, 13414, 13420, 13430, 13422, 13425, 13427, 13428). Batch followups.json r1 is named in the follow-up block of this ledger. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L449, batch 'L449', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449, model claude-sonnet-5-5, as found. Not a supersession: 45-2093.00 was never lean-certified before.",
+        "counts": {
+          "rows": 19,
+          "covered": 0,
+          "partial": 2,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "13421",
+              "13426"
+            ],
+            "missing": [
+              "13410",
+              "13419",
+              "13412",
+              "13413",
+              "13418",
+              "13411",
+              "13424",
+              "13415",
+              "13416",
+              "13417",
+              "13414",
+              "13420",
+              "13430",
+              "13422",
+              "13425",
+              "13427",
+              "13428"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 70255da1f6, each read from a local copy whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L449gen): L409r2 (45-2021.00, LEAN-45-2021.00-L409r2.json, sha256 4c2298151c9b06785f9a1e6b37f2f4da5f6627a3b3dbc1af3657fc08a599b425, certified by CL-LEAN-20261221-A455-r1.json); L122c2 (45-1011.00, LEAN-45-1011.00-L122c2.json, sha256 8df4de75663770d0ddc765a577f695d050572284bde8ca85928483513eed45de, certified by CL-LEAN-20261217-A303-r1.json); L070c3 (11-9013.00, LEAN-11-9013.00-L070c3.json, sha256 2bfc3b261fa715bef1891a72073a39c65593ad8df335d29bba2ded4635d4d1fa, certified by CL-LEAN-20261217-A296-r1.json); L022c1 (39-2021.00, LEAN-39-2021.00-L022c1.json, sha256 cb1d86142b4a503eb53b55defd9c4557277f77f57b6e9bb29a442eec085cabe4, certified by CL-LEAN-20261217-A267-r1.json); L106c2 (39-2011.00, LEAN-39-2011.00-L106c2.json, sha256 7a287abf7b9a08a247492111005d093cb594a1a67dca779f5ce1ba3020ea9a3d, certified by CL-LEAN-20261217-A302-r1.json); L065c2 (31-9096.00, LEAN-31-9096.00-L065c2.json, sha256 c5f4de688b04c82f3a23efde08402e92b7e4eccb1869e3881bb000aeb171e955, certified by CL-LEAN-20261217-A301-r1.json); L398r2 (45-2011.00, LEAN-45-2011.00-L398r2.json, sha256 ee0f9e6cbfcdf1dd0ff65438f5a1d6c71161cd10c4df270a5b022db330876a6e, certified by CL-LEAN-20261221-A444-r1.json); L434 (47-5041.00, LEAN-47-5041.00-L434.json, sha256 3423f1f965ca06dc25aa7bddb31d6892084bed131312a607b7ac08bd0f6cca80, certified by CL-LEAN-20261221-A480-r1.json); L318 (47-5081.00, LEAN-47-5081.00-L318.json, sha256 b7a3aba07e4154bfe392b2a3928d05c4cda28ecdad963ee0826db8198685d007, certified by CL-LEAN-20261218-A366-r1.json); L321 (47-5011.00, LEAN-47-5011.00-L321.json, sha256 6c17217ec6273050f9313e066d98041d22b608f6084cf86f2710722208592fe9, certified by CL-LEAN-20261218-A369-r1.json); L056c1 (11-3013.00, LEAN-11-3013.00-L056c1.json, sha256 23dfd9f901e14681b9045bfb396ed885af8dde26a0f4d360d3d9314f50be35be, certified by CL-LEAN-20261217-A308-r1.json); L097c3 (11-9199.09, LEAN-11-9199.09-L097c3.json, sha256 b63b6ca515d28d19a18692958eca1683326042deab506ae8cfd9020c13a30063, certified by CL-LEAN-20261217-A310-r1.json).",
+        "keyflowosPin": "KEYFLOWOS 75bb624226 (origin/main 75bb62422630fbbfac0b44dc79a2389737de9eca, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: scopeStatement says the partial rows rest on 'pages any v1 business reaches (calendar events, stock, expenses and invoices)'. The Schedule hub, which holds the calendar door, is dropped for a business set to sell products only (nav-config.ts:466-468; default is both). The frame is a farm selling goods, so the calendar door may be absent. Partial 13426 still stands on expenses, stock and invoices and on L409r2 8238, and the calendar route is not in V1_HIDDEN_MODULES. Fix suggested: Add one clause: a business set to sell products only has no Schedule hub door to the calendar (as the L375r2 and L371 dossiers say).",
+          "[minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: Row 13410 ('feed and water livestock and monitor food and water supplies') is rated missing with stock as context only; precedents that name checking supplies and ordering (L035 4467, L256 19437) are partial. Here no ordering or record is named and the author gives the reasoning (monitoring is an inspecting act), consistent with L409r2 8232 and L449's own 13421 partial. Fix suggested: None required; judgement is stated.",
+          "[minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: Row 13415 differs from certified L070c3 21379 (inspect facilities and equipment, perform maintenance; partial). The author states the difference; the missing rating follows L409r2 8240 and L122c2 23358 and the LC-D55c rule. Fix suggested: None.",
+          "[minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: Precedent counts (11 certified 47-5 payloads, 2 certified 45-2 payloads) were stated at atlas 70255da1f6; the atlas checkout has since moved to 11064c8 and certified.py still lists the same 11 and 2, so the counts hold at both. Fix suggested: None needed."
+        ],
+        "followUps": "No new row and no amendment: the record gaps are held by existing drafts, each opened in its file and named on the rows: point (6) of L070 FU-ATLAS-FARM-PRODUCTION-RECORD (owned livestock) with its points (3), (4) and (5), its L264 amendment (grazing and range improvements) and the certified L412 amendment's draftBatch naming the L122 aquaculture counts; L022 FU-ATLAS-ANIMAL-RECORD with its L065 amendment (the clinical boundary) and the certified L409 amendment (semen lots); L004 FU-ATLAS-RECIPE-STOCK (portions from stock); L045 FU-ATLAS-PESTICIDE-USE-RECORD (chemical lines); L003 FU-ATLAS-EQUIPMENT-REGISTER (service log); and the planned MD-INV-BATCH-EXPIRY-SERVER and MD-INV-BATCH-WEB. Row 13418 says plainly that no draft found by the follow-up search (followups.json checkedAgainst) names a brand mark, and that the grade the L070 draft names belongs to a harvest or production entry, not to a live animal; no new row is drafted for it because the task names no record."
+      }
+    },
+    {
+      "id": "47-5043.00",
+      "title": "Roof Bolters, Mining",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L449",
+      "authorBatch": "L449",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-5043.00-L449.json",
+        "sha256": "3bac40c20778e682e2fe63d03dc62093d88f83bfb593f9d4687d955209826052",
+        "bytes": 55134,
+        "driveFileId": "1mSiWa17VPTkkkbdXz9ekzcSP5TAZCHh1",
+        "receiptFile": "LEAN-47-5043.00-L449-receipt.json",
+        "receiptSha256": "4ef9f37504259c21ce0aa387ba48d18da25f4343ed14cd2ead77a92bd22d318b",
+        "receiptDriveFileId": "1Q0gfSHQKKFq3Y_-nMkmCrqVjvlKlDw7v"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5043.00-L449-reviewer-sonnet-L449.json",
+        "sha256": "264f5f8eb28de2d8ed6970cf7888467c00fa0b24fbda8fdc9d4b78134f94ae91",
+        "branchPath": "reviews/LEAN/REVIEW-47-5043.00-L449-reviewer-sonnet-L449.json",
+        "driveFileId": "1ldLzbCmsGQig93VHi_QemtwvjicIMVDb",
+        "receiptFile": "REVIEW-47-5043.00-L449-reviewer-sonnet-L449-receipt.json",
+        "receiptSha256": "91bd224eebedacca70b285b07059a71dda63951ef647af426f220947766229a0",
+        "receiptDriveFileId": "1xFmuQo4ORncUmDusOTbMvL183tEswukp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-47-5043.00-L449.json), the only revision for this occupation in the batch folder, whose review (REVIEW-47-5043.00-L449-reviewer-sonnet-L449.json) is a PASS (no HOLD on the dossier, no earlier review, no revision field), so notes.holdReview and notes.priorReview do not apply. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:769 (row of 47-5043.00: score 20.7, tier C); LC-D65 tier C, listed in scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll (:482), read on the atlas checkout at 70255da1f6; not in leanCertifiedIds or depthCertifiedIds of state/ATLAS-STATE.json there, and certified.py there lists no payload for 47-5043.00), taken under LC-D60 and LC-D65; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 47-5043.00: 14 rows: 0 covered (none), 0 partial (none), 14 missing (4889, 21017, 4894, 21018, 21019, 4890, 21020, 21021, 21022, 21023, 4893, 4895, 4891, 4897). Batch followups.json r1 is named in the follow-up block of this ledger. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L449, batch 'L449', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449, model claude-sonnet-5-5, as found. Not a supersession: 47-5043.00 was never lean-certified before.",
+        "counts": {
+          "rows": 14,
+          "covered": 0,
+          "partial": 0,
+          "missing": 14,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "4889",
+              "21017",
+              "4894",
+              "21018",
+              "21019",
+              "4890",
+              "21020",
+              "21021",
+              "21022",
+              "21023",
+              "4893",
+              "4895",
+              "4891",
+              "4897"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each the current certified payload of its id as python3 /home/user/work/scratch/certified.py names it (latest ledger entry wins), on the atlas checkout at 70255da1f6, each read from a local copy whose sha256 matches the ledger, asserted by script before use (common.py in /home/user/work/scratch/L449gen): L434 (47-5041.00, LEAN-47-5041.00-L434.json, sha256 3423f1f965ca06dc25aa7bddb31d6892084bed131312a607b7ac08bd0f6cca80, certified by CL-LEAN-20261221-A480-r1.json); L169c2 (47-5044.00, LEAN-47-5044.00-L169c2.json, sha256 7116a4793e32da22bbbe649624f18afa2e03cc57fcaf811abdef49af05b5a3be, certified by CL-LEAN-20261217-A305-r1.json); L308 (47-5023.00, LEAN-47-5023.00-L308.json, sha256 e1df626621c51266f5936d40f91eddbb548f9ee5ba3f919efce0b7e7d1211556, certified by CL-LEAN-20261218-A358-r1.json); L158c2 (47-5032.00, LEAN-47-5032.00-L158c2.json, sha256 1bc23eb93c002487506eee6e16f55557743cc742053d470d91ed6957959c919b, certified by CL-LEAN-20261217-A305-r1.json); L359 (47-5022.00, LEAN-47-5022.00-L359.json, sha256 0ad0c821dbf7618ae3d3ad0db399e1de3ae06a11460f14813a295ddc33debadc, certified by CL-LEAN-20261218-A405-r1.json); L132c2 (47-5013.00, LEAN-47-5013.00-L132c2.json, sha256 d522f1202a9ed595fe4c38c8b8d865e003da2efb1f30d8e8374b33e00f8499c2, certified by CL-LEAN-20261217-A304-r1.json); L224c1 (47-5012.00, LEAN-47-5012.00-L224c1.json, sha256 73c6154654564d29687de7b4d2eba6bfb8cbcd731be6078c25fcd1d209160326, certified by CL-LEAN-20261217-A304-r1.json); L321 (47-5011.00, LEAN-47-5011.00-L321.json, sha256 6c17217ec6273050f9313e066d98041d22b608f6084cf86f2710722208592fe9, certified by CL-LEAN-20261218-A369-r1.json); L166c2 (47-5071.00, LEAN-47-5071.00-L166c2.json, sha256 83e20a7d2307d6fbbe40ad9b340a212dfd8e191ddda5f65db7d35c17562fc117, certified by CL-LEAN-20261217-A309-r1.json); L318 (47-5081.00, LEAN-47-5081.00-L318.json, sha256 b7a3aba07e4154bfe392b2a3928d05c4cda28ecdad963ee0826db8198685d007, certified by CL-LEAN-20261218-A366-r1.json).",
+        "keyflowosPin": "KEYFLOWOS 75bb624226 (origin/main 75bb62422630fbbfac0b44dc79a2389737de9eca, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] REVIEW-47-5043.00-L449-reviewer-sonnet-L449: Row 21018 followUp says a fault that takes a machine out of service until repaired is 'the service log of L003 FU-ATLAS-EQUIPMENT-REGISTER'. The L003 base row holds condition and a service log with next service due; the out-of-service fault log is in the L017 and L041 amendments of the same draft. The draft id is right, the attribution is loose. Fix suggested: Name the L017 fault-log and L041 defect-report amendments beside L003.",
+          "[minor] REVIEW-47-5043.00-L449-reviewer-sonnet-L449: Row 4889 and the journey cite 'booking.completed' only as belonging to whoever books; ownedEvents is correctly empty (0 emitters for the mining prefixes, 14 for booking, reproduced). Fix suggested: None.",
+          "[minor] REVIEW-47-5043.00-L449-reviewer-sonnet-L449: Precedent counts (11 certified 47-5 payloads, 2 certified 45-2 payloads) were stated at atlas 70255da1f6; the atlas checkout has since moved to 11064c8 and certified.py still lists the same 11 and 2, so the counts hold at both. Fix suggested: None needed."
+        ],
+        "followUps": "No new row and no amendment: every row is an act with no record of its own (rating rule), and the drafts nearest the records around them are named on the rows (L011 FU-ATLAS-RECORD-FILING, L003 FU-ATLAS-EQUIPMENT-REGISTER, L061 FU-ATLAS-SITE-DIARY with its L169 amendment, L033 FU-ATLAS-PUBLIC-BODY-SCOPE); rows 21019 and 21022 say plainly that the nearest drafts (the L319 amendment of L097 FU-ATLAS-PERMIT-TO-WORK; the L169 amendment of L061 FU-ATLAS-SITE-DIARY) do not hold them, and row 21023 that no draft found holds a bolt tension test."
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L449",
+        "file": "LEAN-L449-followups.json",
+        "sourceFile": "followups.json (batch folder L449; the only followups file, accepted by the PASS review), uploaded as LEAN-L449-followups.json",
+        "sha256": "14b0cba173ec71b5400942fbaf19f744042412f0d4107690c23fd9a40c748ba9",
+        "bytes": 6370,
+        "driveFileId": "1YkcqtMBvifXa56eHbWZBgqNeL0kMITpj",
+        "receiptFile": "LEAN-L449-followups-receipt.json",
+        "receiptSha256": "7a4a69299c0e739c2d964d63a9f385fdf2d4c0be38020e9e6c7ac589b9015814",
+        "receiptDriveFileId": "1PLw53TS-_Y8BRedwtN82wiZGwpgZHSSL",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L449",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-followups-L449-reviewer-sonnet-L449.json",
+          "sha256": "4535c16d15963d7231c02dea7108bfa4b61d36b0d7d4636a6310f246865c41e9",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L449-reviewer-sonnet-L449.json",
+          "driveFileId": "14tNn_PE1N1-dNHWC84VRAunGjf1GdoO0",
+          "receiptFile": "REVIEW-followups-L449-reviewer-sonnet-L449-receipt.json",
+          "receiptSha256": "af18c61ec2102a434c050fd3be1696701f6c64b6b7dd0df0b673c699fc13fc63",
+          "receiptDriveFileId": "1RlH0vvJbSfukJpmZ_0vhbYGhhpx2CN3n",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+          "payloadSha256": "14b0cba173ec71b5400942fbaf19f744042412f0d4107690c23fd9a40c748ba9",
+          "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+        },
+        "reviewAlso": [
+          {
+            "model": "claude-sonnet-5-5",
+            "result": "PASS",
+            "file": "REVIEW-45-2093.00-L449-reviewer-sonnet-L449.json",
+            "sha256": "4b8f66a0cf6f72f99603fc21fa635939de91e1b0df5e608f042d25e68a3fbd01",
+            "branchPath": "reviews/LEAN/REVIEW-45-2093.00-L449-reviewer-sonnet-L449.json",
+            "driveFileId": "1rIaShgRjgRkWkjmPiZAvXrgQAxLbn78_",
+            "receiptFile": "REVIEW-45-2093.00-L449-reviewer-sonnet-L449-receipt.json",
+            "receiptSha256": "a518ec747d111884840e0218c2ac3ead7069eb6e72d173102148633ce8ce5145",
+            "receiptDriveFileId": "1An2Vlb4x4Uu2fOZ4XAsvPxLkWnxeo2c5",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+            "note": "dossier review; its payload sha256 is the dossier's own"
+          },
+          {
+            "model": "claude-sonnet-5-5",
+            "result": "PASS",
+            "file": "REVIEW-47-5043.00-L449-reviewer-sonnet-L449.json",
+            "sha256": "264f5f8eb28de2d8ed6970cf7888467c00fa0b24fbda8fdc9d4b78134f94ae91",
+            "branchPath": "reviews/LEAN/REVIEW-47-5043.00-L449-reviewer-sonnet-L449.json",
+            "driveFileId": "1ldLzbCmsGQig93VHi_QemtwvjicIMVDb",
+            "receiptFile": "REVIEW-47-5043.00-L449-reviewer-sonnet-L449-receipt.json",
+            "receiptSha256": "91bd224eebedacca70b285b07059a71dda63951ef647af426f220947766229a0",
+            "receiptDriveFileId": "1xFmuQo4ORncUmDusOTbMvL183tEswukp",
+            "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449",
+            "note": "dossier review; its payload sha256 is the dossier's own"
+          }
+        ],
+        "notes": [
+          "followups.json r1: 0 new rows (rows is empty), 0 amendments (amendsDrafts is empty). PASS in the followups review.",
+          "Cites pinned to KEYFLOWOS 75bb624226. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New follow-up rows: 0. Amendments: 0. PASS in the followups review (payload sha256 14b0cba1). Nothing is filed on KEYFLOWOS main."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L449 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A493-r1.json: 45-2093.00 and 47-5043.00 both certified from r1 (PASS on the only revision; no HOLD, no earlier review, no revision field), so no holdReview or priorReview applies. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 75bb624226 (origin/main 75bb62422630fbbfac0b44dc79a2389737de9eca, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L449 (both payloads and followups.json; batch 'L449'). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L449, model claude-sonnet-5-5 (both dossier reviews and the followups review); recorder session session_017o9EBhgSujo8htk3tDp9Gr/recorder-L449 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 45-2093.00: 19 rows: 0 covered (none), 2 partial (13421, 13426), 17 missing (13410, 13419, 13412, 13413, 13418, 13411, 13424, 13415, 13416, 13417, 13414, 13420, 13430, 13422, 13425, 13427, 13428) ; 47-5043.00: 14 rows: 0 covered (none), 0 partial (none), 14 missing (4889, 21017, 4894, 21018, 21019, 4890, 21020, 21021, 21022, 21023, 4893, 4895, 4891, 4897)",
+    "New follow-up rows: 0. Amendments: 0.",
+    "Uploaded to Drive Claude/ with receipts and byte-exact readback (each file hashed in full and matching its source before upload and again on readback): both payloads, followups.json (as LEAN-L449-followups.json), the three reviews, and a receipt for each (receipts also kept in /home/user/work/lean-L449/receipts/; receipts read back too). The ledger and its receipt were uploaded after this file was written.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): [minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: scopeStatement says the partial rows rest on 'pages any v1 business reaches (calendar events, stock, expenses and invoices)'. The Schedule hub, which holds the calendar door, is dropped for a business set to sell products only (nav-config.ts:466-468; default is both). The frame is a farm selling goods, so the calendar door may be absent. Partial 13426 still stands on expenses, stock and invoices and on L409r2 8238, and the calendar route is not in V1_HIDDEN_MODULES. Fix suggested: Add one clause: a business set to sell products only has no Schedule hub door to the calendar (as the L375r2 and L371 dossiers say). || [minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: Row 13410 ('feed and water livestock and monitor food and water supplies') is rated missing with stock as context only; precedents that name checking supplies and ordering (L035 4467, L256 19437) are partial. Here no ordering or record is named and the author gives the reasoning (monitoring is an inspecting act), consistent with L409r2 8232 and L449's own 13421 partial. Fix suggested: None required; judgement is stated. || [minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: Row 13415 differs from certified L070c3 21379 (inspect facilities and equipment, perform maintenance; partial). The author states the difference; the missing rating follows L409r2 8240 and L122c2 23358 and the LC-D55c rule. Fix suggested: None. || [minor] REVIEW-45-2093.00-L449-reviewer-sonnet-L449: Precedent counts (11 certified 47-5 payloads, 2 certified 45-2 payloads) were stated at atlas 70255da1f6; the atlas checkout has since moved to 11064c8 and certified.py still lists the same 11 and 2, so the counts hold at both. Fix suggested: None needed. || [minor] REVIEW-47-5043.00-L449-reviewer-sonnet-L449: Row 21018 followUp says a fault that takes a machine out of service until repaired is 'the service log of L003 FU-ATLAS-EQUIPMENT-REGISTER'. The L003 base row holds condition and a service log with next service due; the out-of-service fault log is in the L017 and L041 amendments of the same draft. The draft id is right, the attribution is loose. Fix suggested: Name the L017 fault-log and L041 defect-report amendments beside L003. || [minor] REVIEW-47-5043.00-L449-reviewer-sonnet-L449: Row 4889 and the journey cite 'booking.completed' only as belonging to whoever books; ownedEvents is correctly empty (0 emitters for the mining prefixes, 14 for booking, reproduced). Fix suggested: None. || [minor] REVIEW-47-5043.00-L449-reviewer-sonnet-L449: Precedent counts (11 certified 47-5 payloads, 2 certified 45-2 payloads) were stated at atlas 70255da1f6; the atlas checkout has since moved to 11064c8 and certified.py still lists the same 11 and 2, so the counts hold at both. Fix suggested: None needed. || [minor] REVIEW-followups-L449: rows 0 and amendsDrafts 0, as stated; the farmworker dossier names L003 and the roof bolter dossier names L003 for a fault log that lives in the L017/L041 amendments (see the 47-5043 review). Fix suggested: Optional wording only."
+  ]
+}
