@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "f10738c236ff14655b808233783ca67a9df5e85f6eb12ced3a76f1b363494916"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r2.json against followups.json (a92cb2e2...). Hash matches. Script diff shows only batch, revision, writtenUtc.revisionUtc, rows[0].source and rows[0].title changed; no amendments (amendsDrafts still empty). New text of FU-ATLAS-GEODATA-REGISTER: part (2) now narrowed to permitted-use and pass-on terms as fields, the link to supplier, data set and clients, and a reminder to a named member, and 'Today' states what the Asset Registry covers. Every new cite read at 6b50cc4fe6: nav-config.ts:286 (Business Genome), genome-quick-launcher.tsx:35, business-genome-tab.tsx:160 and 385-387, asset-registry-panel.tsx:31-42 (ten types incl. License, Contract, Software), 110-118 and 220-233 ('Upcoming expirations'), BusinessAsset schema 839-856, business-assets.controller.ts:19 (content write), business-assets.service.ts:69-79 (asset.expiring_soon with reminder 30 days before, on create only), :111 (update emits asset.updated and no reminder), :163-167 (risks within 30 days), business-command-center.service.ts:382 and 624-646, temporal-flow.controller.ts:93-95, api/temporal-flow.ts:125-126 (reminders called from the temporal-flow page), v1-modules.ts:854-858 (flow_hubs, route /app/temporal-flow, deferred), document-taxonomy.ts:291 (Content Licensing Agreement). The claims are accurately hedged (no delivery to a member claimed; other readers of temporal events not traced). The source-line change is correct: row 18258 'Integrate other geospatial data sources into projects.' is Core, importance 4.44, task_statements.csv:4766, and its followUp names the draft, as does 18270 (4.60, :4764); 18257 no longer cited. The other checks from the r1 review (newness against 829 FU entries and WORK-LEDGER, model search, cites) are unchanged by the diff.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 18260's followUp in the 19-2099.01 dossier still reads 'licence terms and end date' for the draft; the draft's part (2) is now narrower. Not a false statement.",
+   "fix": "Optional wording tweak if that dossier is ever revised."
+  }
+ ]
+}

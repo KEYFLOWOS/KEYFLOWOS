@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "e2673aa2df8531e581c89e4180f52099732cf69b2ce67b137ba658880f74ed24"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r2.json against followups.json (edce8ab9...). Hash verified. Script diff: only rowsNote and the new revision object differ; rows stays [] and amendsDrafts is unchanged (one amendment of L022 FU-ATLAS-ANIMAL-RECORD, verified new and with its base in drive/LEAN-L022-followups.json in the first review). rowsNote now holds 'feed issued from stock' with L070 point (3), which names it, and L001 only as the booking-side draft sharing the movement. All other drafts named were verified in the first review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verdict: no new row; the one amendment is new; the L001 attribution is corrected.",
+   "fix": "None."
+  }
+ ]
+}

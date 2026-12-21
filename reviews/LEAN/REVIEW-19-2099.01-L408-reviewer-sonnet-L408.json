@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-2099.01-L408.json",
+  "sha256": "e4a7b80149a3f6794c986d8a24756e497c4e2062c284d8674f78377d3947ac1e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a92cb2e2143ec82454f707882c2d57747cdaa3933ec38551b72a5eb45beaba6c"
+ },
+ "result": "PASS",
+ "checked": "19-2099.01 Remote Sensing Scientists and Technologists (tier C, relevance.csv:238 score 25.8 product 8, LC-D65 tierCAll lane file line 391 at atlas 0cd867b; not in leanCertifiedIds or depthCertifiedIds). All three hashes match the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 24 tasks (task_statements.csv:4764-4787, 24 Core, 0 Supplemental), each text, type, IM value and both row numbers; the 'above N' ranks and descending-IM order; 89 software rows (software_skills.csv:16904-16992, Hot Y 56, In Demand Y 1 = Python); every software row cited by number (16931, 16979, 16949, 16988, 16958, 16977, 16944, 16975, 16960, 16930, 16941); description occupation_data.csv:238. Product: all 57 distinct path:line cites resolved on a git archive of 6b50cc4fe6 (every line inside its file) and the key ones read: documents.controller.ts:21 and 72-73 (the lone role-bearing statement, the dossier gives no role the generator and says so), crm.controller.ts:600-606 and 1042-1045, create-note.dto.ts:6 (10,000), the nine custom-field types, crm-constants Lead/Prospect/Client/Lost, commerce.controller 914-922, 1253-1260, 1291-1298, 1588-1590 (revenue write; Gmail DTO has to, subject and htmlBody only), compose-modal 402-412, email-editor toolbar, calendar create dialog (no contact, staff, assignee or attendee) and Mark done (event-drawer 302-306), expenses 163-168 and the Client select (1002-1008), approvals 15-25 and 134-135, policy-engine 176-184 and 214-222, Staff preset (team/page.tsx:113-126), nav-config 279 and 338-339, v1-modules 514-520, 768-772, 805-814, schema lines 2728, 3285, 3707, 4955, 4977, 7033 (DocumentInstance has no contact link). Reproduced by script: 3,438 files and every term-search count (0 for remote sens, satellite, geospatial, raster, land cover; imagery 3 lines in 3 named files; lidar 6 lines, imported only by its own test); 446 models and the map (5) and geo (2) matches with their line numbers; the emit search (0); the onboarding replay for all seven phrases (consulting fallback, consult, drone, spa tie); WORK-LEDGER at 6b50cc4fe6 (106, 361, 171, 0 hits for each term, also 0 on current origin/main). Gap counts recounted: 24 rows, 0 covered, 2 partial (18260, 18259), 22 missing. All 92 'Lnnn row N (occ, status, ledger)' labels across the batch were verified against the certified payloads by sha256 (statement, status, ledger file all match). Partials tested hard against the rating rule and the precedents L384 3523, L244c1 22227, L294 5574, L248c2 24022 and L300 19978: both are record or written-report halves, the data, maps, slides and presenting are missing within the row, none rests on an owner question. All 22 missing rows are analysis, processing, planning, directing, conferring, attending, research, training, equipment, fieldwork or inspecting acts. About 90 absolute-word sentences extracted by script and the product ones checked (Gmail no attachment, no upload filed against a contact, booking or generated document, calendar dialog fields, no staff-less booking step, no role uses generator or Asset Registry, model-name search, ownedEvents none). No law, board, licence, standard or regulated data is named; ttNote and licensing are UNVERIFIED and state nothing. No clinical datum or session. Follow-up row: see the separate followups review.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 18260 (and its followUp, the records basis and ownedEventsNote) never mention the Asset Registry (Settings > Business profile > Business Genome > assets, reachable in v1). Its LICENSE and SOFTWARE types hold a name, provider, identifier, a free-text owner and one expiry date, and create raises an asset.expiring_soon event dated 30 days before the expiry (business-assets.service.ts:69-78; asset-registry-panel.tsx:37, 106-118), and the Command Center lists assets expiring within 30 days (business-command-center.service.ts:622-650). The row says a licence end date can only be a custom field. Not false and the partial stands, but the row should add it.",
+   "fix": "Add the Asset Registry License entry (one expiry date, 30-day reminder, not linked to a contact or data set) to row 18260's 'What v1 pages do' and soften the followUp wording 'licence terms and end date' to match the repaired draft."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18260 is a borderline partial: the keeping of documentation is typed into free-text contact notes. It matches the certified precedents L384 row 3523 and L244c1 row 22227 (partial) and the split is stated, so it is accepted.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Record field lists ('name, company, phone and email') are not marked 'including'; the contact form holds more. The certified L400r2 and L397 dossiers use the same style.",
+   "fix": "Optional: write 'fields including ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json source line names task 18257 as a basis of the draft, but row 18257's followUp says 'Not drafted'; rowsNote names 18270 and 18258 instead.",
+   "fix": "Optional: align the source line with rowsNote."
+  }
+ ],
+ "followupsNote": "Follow-ups: see REVIEW-followups-L408-reviewer-sonnet-L408.json (HOLD: FU-ATLAS-GEODATA-REGISTER does not say what the Asset Registry already covers)."
+}

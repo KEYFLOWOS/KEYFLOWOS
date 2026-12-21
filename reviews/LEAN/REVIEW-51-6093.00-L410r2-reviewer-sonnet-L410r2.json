@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6093.00-L410r2.json",
+  "sha256": "387261d2728c4afaec3f7d8d4a8d38b358580e8e8e56a3974b601ef44cf545f1"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "88f818b90d41fa808513db16f00386a200d6a434bd8e098374d59fb4213cdb11"
+ },
+ "result": "PASS",
+ "checked": "Delta review of the 51-6093.00 revision. Hashes matched; lean_check LEAN_OK, lane_check LANE_OK on r2. Diffed r1 and r2 by script: the changed paths are exactly the 12 listed in revision.changes (rows 14237 and 14238, records 1 and 4, journey step 4, roleAccess 6 and 7, scopeStatement, productGapsNote, plus the revision and timing.revisionUtc fields); nothing else moved, O*NET parts untouched. Recounted: 22 rows, 1 covered (14237), 1 partial (14238), 20 missing, as productGapsNote states. Read on pin 2923f089ca: time-log-widget.tsx (totals 95-96, form body 100-111, entry list), booking-detail-drawer.tsx:850-856 (TimeLogWidget refType BOOKING), billing-detail-modal.tsx:677-684 (quote and invoice), leverage.controller.ts:88-125 (read at revenue read, write at revenue write, user stored), time-cost.service.ts:113-116 (contact inferred from the booking), contact-insight-card.tsx:144-146 (contact rollup), schema.prisma:9634-9649 (TimeCostEntry: minutes, costRate, costAmount, notes, userId, staffId, contactId); all match the text. Covered test: task 14237 is 'Maintain records of time required to perform each job.' The duty names no member, period or invoice; the panel records minutes, rate, cost and notes per booking and totals them, so the whole duty is done. The Staff preset's revenue read (team/page.tsx:126) means logging needs a revenue write grant; roleAccess says so, as other certified covered rows do. Certified siblings with time-record rows (L075c3 23563, L132c2 7083, L096c2 8592, L224c1 8301) are partial because their statements add materials, faults, reporting or billing; none is a plain per-job time record, and the dossier says why it does not follow L075c3. Rows 14238, records, journey, roleAccess, scopeStatement and productGapsNote checked for any leftover 'not held / no page' wording on time: none remains. Remainder (staff member on the entry, per member totals, invoice lines, estimate against actual) is stated as outside the duty.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 14237 covered is sound. A limit worth stating, already in the row: entries name the signed-in user, not a chosen upholsterer (the form sends no staffId), which matters only if a supervisor logs for someone else; the O*NET statement does not ask for that.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Row 14237 still cites the L024 point (4) amendment for the remainder and says its premise predates the panel; acceptable as a reference. The hold of r1 is resolved: no false 'no page adds up hours per job' remains.",
+   "fix": "None. Optional: recorder may note the L024 premise on the draft."
+  }
+ ]
+}

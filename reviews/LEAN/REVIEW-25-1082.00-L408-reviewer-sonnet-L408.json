@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1082.00-L408.json",
+  "sha256": "5abf22e3143e9c0af25176f7605d5478dd7fff54808bd26e31048c04b7e0a567"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a92cb2e2143ec82454f707882c2d57747cdaa3933ec38551b72a5eb45beaba6c"
+ },
+ "result": "HOLD",
+ "checked": "25-1082.00 Library Science Teachers, Postsecondary (tier C, relevance.csv:323 score 25.8 product 0, LC-D65 tierCAll lane file line 392 at atlas 0cd867b; not in leanCertifiedIds or depthCertifiedIds). All three hashes match the brief. lean_check printed LEAN_OK and lane_check LANE_OK. O*NET by script: all 25 tasks (task_statements.csv:6410-6434, 22 Core and 3 Supplemental), each text, type, IM value and both row numbers; the 'above N' ranks (Supplemental ranked against Core) and the Core-then-Supplemental order; 49 software rows (software_skills.csv:19578-19626, Hot Y 15, In Demand Y 0); description occupation_data.csv:323. Product: all 77 distinct path:line cites resolved on a git archive of 6b50cc4fe6 and the key ones read: documents.controller.ts:21 and 72-73, the Outputs tab and generator form (profile/page.tsx:74; documents-tab.tsx:291-295), nav-config 279 (settings door) and 339, status options (documents page 909-912), approval refusal without identity (documents.service 493-500, 516-526), email to the asker or the first member (781-836), the Proposal Template (document-taxonomy.ts:206) and 0 lines for syllab or handout, crm 738-743 and 1042-1045, bookings.service 1241-1256 and 1366-1380 (clash by staff member, or by service when none), booking-form.tsx:245 (staff member required), public booking page staffId (book/[slug]/page.tsx:971), plans.ts 343, 397, 360, 408 (inside the Free and Flow blocks), Availability schema 3834-3845, bookings.controller 204-207, 539-542, 595-597, flow.listener reminder window 23-25 h, do-not-contact refusal (transactional-email 505-508), expenses and bills controllers, inventory add (storefront write) and the six reason codes, v1-modules 222-231, 661-665, 679-683, 768-772. Role access: the Lecturer holds operations write and settings read for the generator (Staff preset has settings none, operations read), the Owner or administrator holds operations write; no role uses the generator without operations write. Reproduced by script: the term search (3,438 files; 0 for library science, syllab, lecturer, guest speaker, bibliograph; online course 1 line at seed.service.ts:497), the emit search (0; 'training.' and 'course.' also 0 emitters), the onboarding replay (all four phrases to the consulting fallback), WORK-LEDGER (106, 361, 171; 0 hits). Counts recounted: 25 rows, 0 covered, 7 partial (6171, 6181, 6178, 6185, 6188, 6183, 6184), 18 missing. Precedent counts recomputed from the 20 certified 25-1 payloads at atlas 0cd867b by exact statement: every stated count matches except task 6172 (see findings); the eight differing rows (L364r2 6103, 6101, 6119, 6114 and L291 6125, 6131, 6140, 6143) are the right ones. All 92 'Lnnn row N' labels across the batch were verified against the certified payloads (statement, status, ledger). All 7 partials tested hard against the rating rule and their precedents (6178 19 of 19, 6183 19 of 19, 6185 9 of 9, 6171 15 of 17, 6181 17 of 19, 6188 17 of 19, 6184 16 of 18); the four written-material partials rest on the generator at operations write (LC-D64 split rule 2) and the two missing dissenters are the D-381 health-teaching rows, which do not apply; no partial rests on the unruled fee-charging-college question. The 18 missing rows are teaching, assessing, supervising, planning, advising, research, conferring, attending and recruiting acts. About 90 absolute-word sentences extracted by script and the product ones checked (a booking cannot hold one student's place in a shared class, in-app form needs a staff member, no upload filed against a contact, booking or document, generator document has no contact link, one custom-field value per contact, no syllabus or handout type, no emitter for the hinted prefixes). No law, board, licence, accreditation body, standard or regulated data is named; ttNote and licensing are UNVERIFIED and state nothing; no clinical datum.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "productGapsNote states task 6172 (prepare and deliver lectures to undergraduate or graduate students) as 'missing (18 of 18 agree)'. By the labelled method (lower-cased, letters and spaces only, the lecture task cut before ' such as') recounted at atlas 0cd867b over the 20 certified 25-1 dossiers it is 19 of 19, all missing. The missed row is 25-1043.00 L239c1 row 5824 ('on topics, such as forest resource policy ...'), which prec.py drops because it splits on ' on topics such as ' and L239c1 has a comma. Row 6172's own text already cites L239c1 row 5824, so the status is right but the stated count does not reproduce as labelled. Every other per-task count (the other 20 tasks) reproduces exactly.",
+   "fix": "Change 6172 to 'missing (19 of 19 agree)' in productGapsNote (and fix the prec.py split so the label matches). No status changes."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says the emit search 'finds no emitter' for the hinted 'training.' prefix, but 'training' is not among the searched prefixes. I searched it separately and there is no emitter, so the claim is true; only the wording is loose.",
+   "fix": "Optional: add 'training' to the searched prefix list or word it as a separate check."
+  },
+  {
+   "severity": "minor",
+   "text": "Record field lists (for example 'name, phone and email') are not marked 'including'. The certified L400r2 and L397 use the same style.",
+   "fix": "Optional: write 'fields including ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "derivedFrom lists the 20 certified 25-1 dossiers at atlas 0cd867b; 25-1065.00 (L399r3) was recorded later (A446) and is not in the set, as the author named the commit. Counts match at that commit.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Partials 6178, 6183 and 6185 sit on a fee-charging college whose v1 audience is an open owner question (L068). The dossier says no partial rests on it, and the certified L239c1 and L400r2 rate the same rows partial on the same pages, so it is accepted.",
+   "fix": "None required."
+  }
+ ],
+ "followupsNote": "This dossier adds no row of its own to followups.json; every gap it names as held is held by a draft that exists in drive/ with the part cited (L068 parts 1-4, L239 amendment points 1-2, L002 with its L003 amendment, L049 point 4 with the L183 amendment, L132 part 3, L023, L013, L004), checked by script and by reading."
+}

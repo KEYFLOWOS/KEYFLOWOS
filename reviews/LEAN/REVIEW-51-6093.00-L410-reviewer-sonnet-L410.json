@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6093.00-L410.json",
+  "sha256": "d26cb486d50d44529fea5bb77b2caf6d99a70e9079479217f506564c312a3558"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6bb953ac7b51b0184f25a365467c0cb2a4b24ab0ebd880c3555434f4341fe3b8"
+ },
+ "result": "HOLD",
+ "checked": "Upholsterers 51-6093.00 only. Hashes of payload and followups.json matched the brief. lean_check (pinned O*NET folder) LEAN_OK; lane_check LANE_OK. O*NET by script: all 22 tasks at task_statements.csv:16876-16897 with exact text, ID and Core/Supplemental type (12 Core, 10 Supplemental), the 22 IM values and their task_ratings rows (occupation rows 148457-148654, 198), every 'above N' rank in coreDutiesSelectionNote, order (Core first, importance descending), the 8 software rows 30563-30570 (Hot Y on 7, In Demand Y on 0), occupation_data.csv:887, relevance.csv:887 tier C, tierCAll lane file line 395. Gap counts recounted by script: 22 rows, 0 covered, 2 partial (14237, 14238), 20 missing, same order as the duties. Pin 2923f089ca read with git show/archive in /home/user/KEYFLOWOS (no checkout). All 144 full-path cites resolve to lines inside the file; I read the key ones (bookings, quote, contact note, stock, calendar dialog and drawer, approvals map, Staff preset, policy-engine tiers, plans warehouses, v1-modules time_tracking and continental_ops). Precedents: located the 7 certified payloads by sha256 and checked all 61 'Lnnn row N (text; occupation, status, ledger)' mentions against them by script: statement and status match every time (L212c1, L091c3, L381, L075c3, L186c3, L262c1, L071c3). Searches reproduced: 0 lines for 'upholster' and 3 for 'furniture' in .ts/.tsx/.prisma under apps and packages (tests excluded). Absolute-word sentences (no, only, cannot, nothing, none, never, alone) listed by script, 46 in this dossier, and the product ones checked against code: Staff preset levels, connect none for every role, calendar dialog fields, delivery notes under continental_ops, stock booking path, nine approval types. Searched the web app for time capture and found the TimeLogWidget, which the dossier does not mention (see findings). Followups: no row, no amendment for this dossier; every draft named on a row was opened in its file and read.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim on task 14237 (maintain records of time required for each job). Row 14237 says 'Not held: hours worked per job and per member as figures that add up per job, per member or per period, or that become invoice lines'; records says 'Time per job (not held as a record)'; scopeStatement says 'No v1 page adds up hours per job'; the journey and the Upholsterer roleAccess row say the time is typed into booking notes. v1 has a Time logged widget on the booking detail drawer: apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:851-855 renders TimeLogWidget with refType BOOKING (also on quotes and invoices, apps/web/src/app/app/commerce/components/billing-detail-modal.tsx:677-682). apps/web/src/app/app/commerce/components/time-log-widget.tsx lists the entries of the job, takes minutes, an optional hourly rate and notes ('Log time'), and shows the total minutes and cost per job (lines 95-96, 138-144, 192). It posts to POST commerce/businesses/:businessId/time-cost at revenue write and reads at revenue read (apps/server/src/modules/commerce/leverage.controller.ts:89-90, 106-125); the server stores the acting user, and the web form sends no staff member. It is outside the deferred time_tracking module (V1_HIDDEN_MODULES 'time_tracking' routes /app/time-tracking only, v1-modules.ts:235-242), so it is reachable in v1. The same omission was a minor note in L176 and L234 reviews, but there it sat inside 'not held' labels; here it is stated as an absolute and the row rests on it (certified L363 names the widget).",
+   "fix": "Name the widget in row 14237, records, scopeStatement, journey and roleAccess (log and read time need revenue write and revenue read; the Staff preset has read only). Re-rate 14237 on what the page does itself: the job's minutes, rate, cost and notes are kept and totalled per job; say precisely what is still missing (a staff member picker on the form, totals per member or per period on a web page, hours becoming invoice lines, estimate against actual) and keep the follow-up reference only for that remainder. Choose covered or partial and say why."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 14238 says 'Not held: the build-up behind the price (yards of fabric at their cost and hours of labour), since a quote line holds a price, not a cost'. The quote detail carries the same Time logged widget with refType QUOTE (billing-detail-modal.tsx:677-682), so hours of labour with a rate and cost can be logged against the quote. A quote line does hold no cost, but the sentence as written is false for labour. The row's partial status under LC-D63b is correct (a customer estimate kept as a quote); only the 'not held' wording is wrong.",
+   "fix": "Reword: labour minutes and cost can be logged on the quote (TimeLogWidget, QUOTE) but not as lines of the quote, and fabric cost per line is not held; keep the L110 FU-ATLAS-ESTIMATE-BUILDUP reference for the rest."
+  },
+  {
+   "severity": "note",
+   "text": "The L024 amendment of FU-ATLAS-WORK-ORDER point (4), cited on 14237, says 'labour hours are not recorded' (written at an older pin). The remainder it asks for (hours per technician, as lines that become the invoice, estimate against actual) can still stand, but the dossier should not repeat the premise.",
+   "fix": "Word the follow-up as the remainder after the widget. No new draft row is needed if the author keeps it referenced."
+  },
+  {
+   "severity": "note",
+   "text": "L091c3 row 12184 (fit, alter, repair, make clothing) is still partial in its certified payload; the dossier discloses this in productGapsNote and rates its own physical rows missing like L212c1. I checked that this reading matches the rating rule and the L212c1 rows; no hold.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no action: all other statuses (2 partial, 20 missing) against the rating rule and the L212c1, L091c3 and L381 precedents; 14238 partial under LC-D63b (quote the customer accepts at its public link, commerce.controller.ts:1253-1260, acceptedAt schema.prisma:3567); roleAccess, approvals (nine types and filing levels, approval.controller.ts:134-135, Max Approval tiers policy-engine.ts:178-183, 216-221); ownedEvents empty with a true note (calendar_event.* not matched by /^calendar\\./, bridge line 88); T&T and licensing UNVERIFIED with no law, body or standard named; no clinical datum; no document generator use; every list says 'including' where not complete (custom-field types nine, dialog fields).",
+   "fix": "None."
+  }
+ ]
+}

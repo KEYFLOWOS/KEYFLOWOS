@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-1082.00-L408r2.json",
+  "sha256": "99c2f40a2795c29e7e367990fd84981d8892d27012f4829b10fa971d335d6812"
+ },
+ "result": "PASS",
+ "checked": "Delta review of the 25-1082.00 L408r2 revision against r1 (5abf22e3...). Hash matches. lean_check LEAN_OK, lane_check LANE_OK on r2. A recursive script diff of r1 and r2 shows exactly: batch (L408 to L408r2), revision (added), timing.revisionUtc (added) and productGapsNote; nothing else changed (coreDuties, productGaps rows, roles, approvals, records, journey, notes identical). A character diff of productGapsNote shows only two edits: '8' to '9' twice (task 6172 'missing (18 of 18 agree)' to '19 of 19') and the inserted label words 'runs of spaces collapsed, then '. Recomputed independently from the 20 certified 25-1 payloads at atlas 0cd867b by the labelled method: 6172 is 19 of 19 missing (adds 25-1043.00 L239c1 row 5824); every other per-task count (20087, 6173, 6171, 6176, 6175, 6181, 6178, 6180, 6185, 6182, 6179, 6188, 6186, 6183, 6184, 6189, 6187, 6190, 6191, 6192) still reproduces, and 20088, 20089, 20090, 21123 still have no same-text row. The revision field lists each change and names the r1 sha256, and its changes match the diff. No status changed, so the earlier checks of cites, role access, O*NET and partials stand.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The earlier minor notes (record field lists without 'including'; 'training.' wording in ownedEventsNote) are unchanged and not required.",
+   "fix": "None required."
+  }
+ ]
+}

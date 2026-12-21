@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-2021.00-L409r2.json",
+  "sha256": "4c2298151c9b06785f9a1e6b37f2f4da5f6627a3b3dbc1af3657fc08a599b425"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e2673aa2df8531e581c89e4180f52099732cf69b2ce67b137ba658880f74ed24"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 45-2021.00 r2 against r1 (hash 269e16f4...). Hashes verified. A recursive script diff of r1 and r2 shows only three paths differ: the new revision object, productGaps[0].followUp (row 8232) and productGaps[3].followUp (row 21080); the revision.changes list names exactly those two rows. Both followUps now attribute 'feed issued from stock' to L070 FU-ATLAS-FARM-PRODUCTION-RECORD point (3); I confirmed in drive/LEAN-L070-followups.json that point (3) reads 'dated operations and inputs against a batch ... feeding, treatments ... inputs issued from stock' and that its note calls issuing stock to a batch the same issue-to-job movement L001 asks for, so L001 is named correctly as the booking-side draft only. lean_check LEAN_OK, lane_check LANE_OK rerun on r2. Status, counts and all other rows are unchanged from the r1 review, in which they were verified.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The earlier minor notes (Movements tab field list without 'including'; 'predate LC-D55c' wording for L070c3 21382 and 21383; amendment wording 'doses') are unchanged and remain non-blocking.",
+   "fix": "Optional."
+  }
+ ]
+}

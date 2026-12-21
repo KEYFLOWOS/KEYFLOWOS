@@ -1,0 +1,285 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A455-r1",
+  "ledgerSequence": "A455",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L408, L409 and L410",
+  "timestampUtc": "2026-12-21T07:31:49Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L409",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "33-9099.02",
+    "45-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-9099.02",
+      "title": "Retail Loss Prevention Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L409",
+      "authorBatch": "L409",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-33-9099.02-L409.json",
+        "sha256": "d997c99980ea4e4a5c35e56bec55df2acaa1d81d68435f5e3fb10ca5cf6f289d",
+        "bytes": 69600,
+        "driveFileId": "1o-iXJTRyFpSgyLo20V7ZYicANia1CImC",
+        "receiptFile": "LEAN-33-9099.02-L409-receipt.json",
+        "receiptSha256": "f5efd579f62b56ddf67de659e2c397d295f846fd2da947d37054f623a0801181",
+        "receiptDriveFileId": "16orMLXnukGdxZUtFQq6Dyh1_45JKHj6j"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-9099.02-L409-reviewer-sonnet-L409.json",
+        "sha256": "3deb8128e75c07b30ea544b07ccfe075cccf5cecf489dc686a3d244f357bba0e",
+        "branchPath": "reviews/LEAN/REVIEW-33-9099.02-L409-reviewer-sonnet-L409.json",
+        "driveFileId": "1UXtjfadXAmnM2o9gAsTjEqOwDW2Uvif-",
+        "receiptSha256": "da16a1b4b05ed19f416d431d054ac1230171d3068951d7ca098581db27c0535f",
+        "receiptDriveFileId": "1eS4xFrSybFcWFWbJVXy9AB3FrtcNccP3",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-33-9099.02-L409.json), the only revision in the batch folder, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.tier C, score 25.8; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 33-9099.02: 21 rows: 0 covered, 4 partial (17565, 17567, 17578, 17570), 17 missing (17561, 17560, 17575, 17573, 17563, 17568, 17566, 17569, 17562, 17574, 17579, 17572, 17577, 17580, 17571, 17564, 17576). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED, no law, body or regulator named; data about suspected persons is held outside by L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE (owner ruling first); the emerging task on drone surveillance is not rated. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L409, batch 'L409', as found. Not a supersession: 33-9099.02 was never lean-certified before.",
+        "counts": {
+          "rows": 21,
+          "covered": 0,
+          "partial": 4,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "17565",
+              "17567",
+              "17578",
+              "17570"
+            ],
+            "missing": [
+              "17561",
+              "17560",
+              "17575",
+              "17573",
+              "17563",
+              "17568",
+              "17566",
+              "17569",
+              "17562",
+              "17574",
+              "17579",
+              "17572",
+              "17577",
+              "17580",
+              "17571",
+              "17564",
+              "17576"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L409; as the author names them (derivedFrom): rows written for this occupation; the shared product sentences (document generator, calendar events, stock adjustments and movements, approvals) reuse wordings of the certified L302 (33-9032.00), L272 (33-9021.00) and L059c3 (11-9199.08) rows and of the L407 batch at the same pin; precedent counts stated at atlas ff82ca5 and reproduced by the reviewer",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[note] Row 17565 (and 45-2021.00 row 8245) says the Inventory Movements tab 'lists movements with product, type, warehouse, reason code and note' without 'including'. The tab also shows the quantity change and the date (inventory-command-center.tsx:1137-1142). The claim that it does not show who made each one is true.",
+          "[note] Row 17565 cites certified L059c3 row 15794 (perform or direct inventory investigations in response to shrink results, partial) as a precedent for partial, while the same dossier rates investigating acts missing and says the L059c3 partials on monitoring, auditing, training and administering 'predate LC-D55c'. L059c3 was in fact revised after LC-D55c (c2 applied LC-D55c item ...",
+          "[note] Row 17578 (identify and report safety concerns) is partial on the reporting half. It is consistent with the same minor group (L150c2 11120 and 11121, L391 5045 partial) but the corpus also rates 'monitor and notify' rows missing (L122c2 23343, L261r2 14723, L065c2 4306), so the owner could rate it missing. Accepted: the report can be written down on a page a user reaches, an...",
+          "[note] Rows 17565 and 17567 reference only the L059 amendment of FU-ATLAS-INCIDENT. The L005 amendment of the same draft (theft and shoplifting incidents linked to the Theft / Loss stock adjustment, drive/LEAN-L005-followups.json) names the same gap more directly and is not cited; the followups.json search counts it (shoplift 1) but the rows do not.",
+          "[note] Precedent counts are stated at atlas ff82ca5 and match there. The atlas has moved (HEAD f290dce, 2 commits later, neither changes the certified lean set for the ids used) and KEYFLOWOS origin/main is now 2923f08; the dossier correctly reads the pin 6b50cc4fe6 it names."
+        ]
+      }
+    },
+    {
+      "id": "45-2021.00",
+      "title": "Animal Breeders",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L409",
+      "authorBatch": "L409",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-45-2021.00-L409r2.json",
+        "sha256": "4c2298151c9b06785f9a1e6b37f2f4da5f6627a3b3dbc1af3657fc08a599b425",
+        "bytes": 63939,
+        "driveFileId": "1PBrLd81zLCVu0p-vq7cFVp7W8Q8BNNUg",
+        "receiptFile": "LEAN-45-2021.00-L409r2-receipt.json",
+        "receiptSha256": "db244f530c39177c54d739a5d2edf7962ac602c9ab7c38f3c5a8221bea1029ad",
+        "receiptDriveFileId": "1AnIeW-_SjfmhxJ-F7K01Qhe8RsR5rEVd"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-45-2021.00-L409r2-reviewer-sonnet-L409r2.json",
+        "sha256": "b2a3069903da9d0c95260177b812821e8f68d6175ba2a823adaaf1c6a2de9d0e",
+        "branchPath": "reviews/LEAN/REVIEW-45-2021.00-L409r2-reviewer-sonnet-L409r2.json",
+        "driveFileId": "1ouQhOpaTMEB9WqWk3P3EIqJoQqHFPeZv",
+        "receiptSha256": "794f3a637a960ab22ed2e35144bb66e6fb1b642ba18aa469514dfd8cd4675dfd",
+        "receiptDriveFileId": "1dHGs3gGfWjZXHfEVj83x9fnsEk6JW_XY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-45-2021.00-L409r2.json), the highest revision, whose latest review (a delta review of r2 against r1) is a PASS. Tier C (relevance.tier C, score 25.8, relevance.csv:699; LC-D65 tierCAll lane file line 394); lane_check prints LANE_OK and lean_check LEAN_OK, rerun by this recorder on r2. The r1 payload (LEAN-45-2021.00-L409.json, sha256 269e16f488f70726f1cde1665de40b520f637ae854eed1e5ca677abacf93ecb8, batch 'L409', uploaded to Drive with a receipt, not certified) was HELD by reviewer-sonnet-L409. Why HOLD: 'feed issued from stock' was attributed to L001 FU-ATLAS-SERVICE-CONSUMPTION on row 21080, row 8232 and the followups.json rowsNote, but L001 covers stock used in a booked service and names no feed, animals or pens; the draft that holds it is L070 FU-ATLAS-FARM-PRODUCTION-RECORD point (3) ('feeding, treatments ... inputs issued from stock'), whose note calls issuing stock to a batch the same issue-to-job movement L001 asks for. What changed in r2 (revision of L409, r 2, per its revision.changes): the followUp of rows 8232 and 21080 now attributes feed issued from stock to L070 point (3), with L001 named only as the booking-side movement L070's note says it shares; nothing else (the delta review's script diff finds only the revision object and those two followUps). No status changed (r1 and r2 both: 21 rows: 0 covered, 4 partial (21080, 8238, 8246, 8245), 17 missing (8232, 8237, 8236, 8235, 8233, 8240, 8251, 8234, 21081, 21082, 8249, 8248, 8241, 8243, 8239, 8247, 8250); recorder's recount of r1: 0 covered, 4 partial, 17 missing). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); no clinical datum enters KEYFLOW; ttNote and licensing UNVERIFIED. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L409 and batch 'L409' (as r1); the r2 reviews declare reviewerSession session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409r2 (the r1 reviews reviewer-sonnet-L409; the brief names reviewer-sonnet-L409), recorded as found. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 45-2021.00 was never lean-certified before.",
+        "counts": {
+          "rows": 21,
+          "covered": 0,
+          "partial": 4,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "21080",
+              "8238",
+              "8246",
+              "8245"
+            ],
+            "missing": [
+              "8232",
+              "8237",
+              "8236",
+              "8235",
+              "8233",
+              "8240",
+              "8251",
+              "8234",
+              "21081",
+              "21082",
+              "8249",
+              "8248",
+              "8241",
+              "8243",
+              "8239",
+              "8247",
+              "8250"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L409; as the author names them (derivedFrom): rows written for this occupation; the shared product sentences (calendar events, stock adjustments and movements, expenses, quotes and invoices) reuse wordings of the L407 batch at the same pin and of the certified L022c1, L065c2 and L070c3 rows; L106c2 row 7992 and L122c2 row 23343 for feeding and observing animals; L059c3 and L070c3 rows 21382 and 21383 named on rows 8235 and 8246",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "The r1 hold (feed issued from stock attributed to L001 instead of L070 point (3)) was repaired in r2 and stays in the r1 HOLD review; r1 notes that r2 did not change stay as backlog there and are repeated here:",
+          "[note] Rows 8235 and 8246 say certified L070c3 rows 21382 and 21383 (partial) 'predate LC-D55c'. L070c3 was revised after LC-D55c (c2 LC-D62c, 2026-12-15; c3 LC-D63, live 2026-12-17); those rows were not re-rated by the LC-D55c pass. The rating of 8235 (missing) and 8246 (partial on the sale's record) is defensible either way.",
+          "[note] Row 8246 is the closest partial to the rule. 'Arrange for sale' is arranging and negotiating; most certified negotiate rows are missing after LC-D55c (L215c1 16040, L170c2 20966, L355 14581), while 'sell' rows are partial (L065c2 4332, L022c1 5093, L060c1 10725). The row states that finding a buyer and agreeing terms are missing and rates only the quote, invoice and payment ...",
+          "[note] The amendment says 'doses received, held and used' for semen while the scope says no 'dose' datum about an animal enters KEYFLOW. The doses are units of stock, not medicine given, but the word can be read as the clinical one. The lot-as-stock idea also overlaps in design with L040 FU-ATLAS-PRODUCE-INTAKE (a stock lot carrying provenance forward to use) and planned MD-INV-BAT...",
+          "[note] The earlier minor notes (Movements tab field list without 'including'; 'predate LC-D55c' wording for L070c3 21382 and 21383; amendment wording 'doses') are unchanged and remain non-blocking."
+        ],
+        "holdReview": {
+          "file": "REVIEW-45-2021.00-L409-reviewer-sonnet-L409.json",
+          "result": "HOLD",
+          "sha256": "6f8f5372aa332fc24715736782b8ef75b27b8cb65aca42f65e361188ebb55754",
+          "payloadSha256": "269e16f488f70726f1cde1665de40b520f637ae854eed1e5ca677abacf93ecb8",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409",
+          "branchPath": "reviews/LEAN/REVIEW-45-2021.00-L409-reviewer-sonnet-L409.json",
+          "driveFileId": "1-zsO0-s_qADNvXPFqb91kkWK3h_dcwDj",
+          "receiptSha256": "5a3f71e5504368bf3ddad3a7c4c8151880f27b742b0e9b62929bdee0f32fe0cc",
+          "receiptDriveFileId": "1-MYStCMb8ZR6iXKzBgnx6CBCParaJBhM"
+        },
+        "fixReview": {
+          "file": "REVIEW-45-2021.00-L409r2-reviewer-sonnet-L409r2.json",
+          "result": "PASS",
+          "sha256": "b2a3069903da9d0c95260177b812821e8f68d6175ba2a823adaaf1c6a2de9d0e",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409r2",
+          "payloadSha256": "4c2298151c9b06785f9a1e6b37f2f4da5f6627a3b3dbc1af3657fc08a599b425"
+        },
+        "r1Payload": {
+          "file": "LEAN-45-2021.00-L409.json",
+          "sha256": "269e16f488f70726f1cde1665de40b520f637ae854eed1e5ca677abacf93ecb8",
+          "driveFileId": "1NWCK4bg7J6zxQqr7jbGPI8BPwD5n0f67",
+          "receiptSha256": "de885b86b84d0ec3af473d2b98e4d022149210ae12673966bbae2acc57bacb16",
+          "receiptDriveFileId": "1U9WB6QWqtpCQzoVuVI0wJ5ZiGlIzd8PX"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L409",
+        "file": "LEAN-L409-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L409; the r2 revision of followups.json, the file of record, accepted by the PASS review named; followups.json (r1, sha256 edce8ab9c45a5faa76ffadf549bb362b31a1da37c8d0a48f1d7d072b3f9af0fb, uploaded as LEAN-L409-followups.json, Drive 1FVVOk9VZGLDvEW-ydeBvz0niYJatshqV, receipt 1WhUOiIPa8pDTcKyd7TsLkemeTT7iARfO) was checked inside the payload reviews, held there on its rowsNote attribution of feed issued from stock to L001, and is superseded)",
+        "sha256": "e2673aa2df8531e581c89e4180f52099732cf69b2ce67b137ba658880f74ed24",
+        "driveFileId": "15USJ99zsAu2IPGJvduBCm_kPmChnPjpz",
+        "receiptFile": "LEAN-L409-followups-r2-receipt.json",
+        "receiptSha256": "d73b89a8032607850633e85da4871cbd523871729f4667fbe861f5be89f32a32",
+        "receiptDriveFileId": "1xZ9HmqkFLiqRd4TbZfCdzmdJ1RFRKKE_",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L409",
+        "review": {
+          "file": "REVIEW-followups-L409r2-reviewer-sonnet-L409r2.json",
+          "result": "PASS",
+          "sha256": "5af27b1ef05fec42c7c79cadd3df00624a8485c7643409333d0879a082577c07",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409r2",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "e2673aa2df8531e581c89e4180f52099732cf69b2ce67b137ba658880f74ed24",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L409r2-reviewer-sonnet-L409r2.json",
+          "driveFileId": "1_N5ytEwcssTe5CuF47cOE0RAhDJzb1lB",
+          "receiptSha256": "7fa76b13cf00e27605c648744714fad4d135d4933a25e2c0dec4c6350298f256",
+          "receiptDriveFileId": "1LIZYgcfOST4vJIYnnVkdxes04YtH5ksa"
+        },
+        "r1File": {
+          "file": "LEAN-L409-followups.json",
+          "sha256": "edce8ab9c45a5faa76ffadf549bb362b31a1da37c8d0a48f1d7d072b3f9af0fb",
+          "driveFileId": "1FVVOk9VZGLDvEW-ydeBvz0niYJatshqV",
+          "receiptSha256": "68481f5d777d3680e456392f0411c5df830a5ca387f291ec7fad9bc31371b90e",
+          "receiptDriveFileId": "1WhUOiIPa8pDTcKyd7TsLkemeTT7iARfO",
+          "review": {
+            "file": "REVIEW-45-2021.00-L409-reviewer-sonnet-L409.json",
+            "result": "HOLD",
+            "note": "followups.json named in followupsPayload of both r1 payload reviews; held in the 45-2021.00 review on the rowsNote attribution; the 33-9099.02 review (PASS) checked it too"
+          }
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row (rows []). ONE amendment (draft only) of L022 FU-ATLAS-ANIMAL-RECORD (with its L065 and L098 amendments; none names semen or insemination): semen specimen lots as stock (donor sire, collection or purchase date, units received, held and used, storage place) and each insemination as a breeding entry naming the female, the date, the lot used and who did it, the unit leaving the lot's stock; the lot's laboratory measures left out unless the owner rules otherwise; from LEAN-45-2021.00-L409 tasks 8245, 8243 and 8235. New and with its base draft in drive/LEAN-L022-followups.json, as verified by the reviewer.",
+          "followups-r2.json (batch 'L409') changes only the rowsNote and adds the revision object: feed issued from stock is point (3) of L070 FU-ATLAS-FARM-PRODUCTION-RECORD, with L001 FU-ATLAS-SERVICE-CONSUMPTION named only as the booking-side movement it shares; rows stays [] and the amendment is unchanged. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L409: NO new row and ONE amendment (L022 FU-ATLAS-ANIMAL-RECORD, semen lots as stock and the insemination naming the lot). Both followups.json (r1) and followups-r2.json were uploaded with receipts; followups-r2.json is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L409 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A453-r1.json (tier C, the latest model) and, for an r2 after a HOLD, CL-LEAN-20261217-A271-r1.json (L243): 33-9099.02 certified from its r1 (PASS); 45-2021.00 certified from its r2 (a delta review PASS) after a r1 HOLD kept as notes.holdReview; relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L409 (all payloads, followups.json and followups-r2.json, batch 'L409'). Reviewers, as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409 (33-9099.02 PASS, 45-2021.00 r1 HOLD), session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409r2 (45-2021.00 r2 PASS, followups-r2 PASS), model claude-sonnet-5-5 throughout; recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L408, L409 and L410 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 33-9099.02: 21 rows: 0 covered, 4 partial (17565, 17567, 17578, 17570), 17 missing (17561, 17560, 17575, 17573, 17563, 17568, 17566, 17569, 17562, 17574, 17579, 17572, 17577, 17580, 17571, 17564, 17576). 45-2021.00: 21 rows: 0 covered, 4 partial (21080, 8238, 8246, 8245), 17 missing (8232, 8237, 8236, 8235, 8233, 8240, 8251, 8234, 21081, 21082, 8249, 8248, 8241, 8243, 8239, 8247, 8250).",
+    "Follow-up rows: NO new row. ONE amendment: L022 FU-ATLAS-ANIMAL-RECORD (semen lots as stock; insemination names the lot). Held by the drafts named on each row: every other gap (the 33-9099.02 gaps by the L059 amendments of L003 FU-ATLAS-INCIDENT, L035, L059 FU-ATLAS-STOCK-COUNT-SHRINK and FU-ATLAS-LOSS-EXCEPTION-REPORT, L272; the 45-2021.00 gaps by L070 FU-ATLAS-FARM-PRODUCTION-RECORD points (3) and (6), L022 with L065, planned MD-INV-BATCH-EXPIRY-SERVER and MD-INV-BATCH-WEB).",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): the Inventory Movements tab field list on rows 17565 and 8245 lacks 'including' (the tab also shows quantity change and date, inventory-command-center.tsx:1137-1142); the wording 'predate LC-D55c' for L059c3 and L070c3 rows 21382 and 21383 (they were not re-rated by the LC-D55c pass; ratings stand); row 17565 could rate against L007c2 661 and L391 5045 instead of the L059c3 investigation row; row 17578 partial on the reporting half, which the corpus could rate missing (L122c2 23343, L261r2 14723, L065c2 4306); the L005 amendment of FU-ATLAS-INCIDENT not cited on rows 17565 and 17567; in the L022 amendment 'doses' for semen units could be read as clinical (suggest 'straws or units of semen') and the lot design could share L040 FU-ATLAS-PRODUCE-INTAKE; rows 8246 and 8238 closest to the rule, accepted.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; all were copied byte-exact to /home/claude/up/L409 and uploaded to Drive Claude/ (follow-up files as LEAN-L409-followups.json and LEAN-L409-followups-r2.json; the three payload revisions, four reviews, receipts), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L409/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 680,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) before this ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 682
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

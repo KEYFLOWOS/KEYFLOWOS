@@ -1,0 +1,291 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A456-r1",
+  "ledgerSequence": "A456",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L408, L409 and L410",
+  "timestampUtc": "2026-12-21T07:31:49Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L410",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "51-7032.00",
+    "51-6093.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-7032.00",
+      "title": "Patternmakers, Wood",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L410",
+      "authorBatch": "L410",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-7032.00-L410.json",
+        "sha256": "869e730a8c89da4e74973f1ba18d8cffa3c96a53a54f321f19863832848e44ef",
+        "bytes": 63521,
+        "driveFileId": "1JCkkWT9X8SfrJC3a3fySEYVCRWoF5hwU",
+        "receiptFile": "LEAN-51-7032.00-L410-receipt.json",
+        "receiptSha256": "21a56fe793a68e1d306e09c99fe3cc44e368d585d0b133f3b67b5b3fd1a34697",
+        "receiptDriveFileId": "17B_HEdyc4nmFOc0dNtswlV2h-uetqtkX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-7032.00-L410-reviewer-sonnet-L410.json",
+        "sha256": "c8e24edbb41ce801d62b80aa7be409c764d50fbb543cf00f0062a379058742d8",
+        "branchPath": "reviews/LEAN/REVIEW-51-7032.00-L410-reviewer-sonnet-L410.json",
+        "driveFileId": "1qHyyE7M-31yFTFW8mzQ828M3MB9I9BYO",
+        "receiptSha256": "af4b2223dcf73e0447cf4d4b833ba23bdf92fcb1416c3640618864721a65a7c2",
+        "receiptDriveFileId": "1Ced5CR3Qk_iLFCrX_BUGellP6Be6vH5h",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-7032.00-L410.json), the only revision for this occupation in the batch folder, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.tier C, score 25.8, relevance.csv:892; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 51-7032.00: 20 rows: 0 covered, 2 partial (12244, 12245), 18 missing (12230, 12235, 12231, 12234, 12247, 12232, 12236, 12233, 12240, 12246, 12239, 12243, 12241, 12237, 12238, 12242, 12249, 12248). Both partials are the record itself (the pattern records and the related record row), rated as certified L091c3 12182, L075c3 23563 and L186c3 8583; no partial rests on an unruled owner question; row 12246 (estimate costs) missing as internal costing, arguable under LC-D63b and stated. Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED, no law, standard, body or regulator named. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L410, batch 'L410', as found. Not a supersession: 51-7032.00 was never lean-certified before.",
+        "counts": {
+          "rows": 20,
+          "covered": 0,
+          "partial": 2,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "12244",
+              "12245"
+            ],
+            "missing": [
+              "12230",
+              "12235",
+              "12231",
+              "12234",
+              "12247",
+              "12232",
+              "12236",
+              "12233",
+              "12240",
+              "12246",
+              "12239",
+              "12243",
+              "12241",
+              "12237",
+              "12238",
+              "12242",
+              "12249",
+              "12248"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L410; as the author names them (notes.precedentsUsed): the three certified dossiers of minor groups 51-6xxx and 51-7xxx listed by certified.py at atlas 40fd068, L212c1 (51-6041.00), L091c3 (51-6052.00) and L381 (51-7042.00), and for record, estimate and inventory rows L075c3 (49-9021.00), L186c3 (53-1042.00), L262c1 (47-2121.00) and L071c3 (49-2098.00), each matched by sha256; L363 FU-ATLAS-PRODUCTION-ORDER point (1) named for the amendment",
+        "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[note] Followups verdict: no new row; one amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER (patterns as register units) is NEW, not a duplicate of the L363 amendment of FU-ATLAS-PRODUCTION-ORDER point (1). L363 point (1) is a mould or pattern as tooling tied to the product a workshop casts, with its casts counted, repairs (date, member) and retirement. The L410 amendment adds what L36...",
+          "[note] sources.product says 'No LC-D57 engine file is cited for a covered or partial row (LC-D62a)'. Row 12244 (partial) cites apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:103-111, 423-431, which lane_check treats as an engine path. The rule is met because the same row cites the v1 page that reaches it (settings/compliance/workspace-assets-and-state-pane...",
+          "[note] Row 12246 (estimate costs for patternmaking jobs) is rated missing as internal costing. It is arguable under LC-D63b, whose operational test treats a job estimate as a customer estimate, and the sibling row 14238 in the other dossier is partial. The author's distinction (14238 names providing estimates to customers; 12246 names costs) is stated and consistent with certified ...",
+          "[note] Row 12244 partial and row 12245 partial are sound: the duty is the record itself (L091c3 12182, L075c3 23563 and L186c3 8583 are partial in the certified payloads); the partial on 12244 does not rest on an unruled owner question; no clinical datum; T&T and licensing UNVERIFIED with no law or body named; no role uses the document generator; ownedEvents empty with a true note;..."
+        ]
+      }
+    },
+    {
+      "id": "51-6093.00",
+      "title": "Upholsterers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L410",
+      "authorBatch": "L410",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-6093.00-L410r2.json",
+        "sha256": "387261d2728c4afaec3f7d8d4a8d38b358580e8e8e56a3974b601ef44cf545f1",
+        "bytes": 65959,
+        "driveFileId": "1GpixnKwnsXSrUQIE70MtrDgI6wA2maC0",
+        "receiptFile": "LEAN-51-6093.00-L410r2-receipt.json",
+        "receiptSha256": "8cecf25cabd787c6f1e9c723e5b52a9b8170b341d6347b5bf244d5beda647218",
+        "receiptDriveFileId": "1sTGgvf1prPqkfKPQN2ypekNZoIm-O3Oi"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-6093.00-L410r2-reviewer-sonnet-L410r2.json",
+        "sha256": "7718f72930169312c96fac7943b3b4870de7736de475a75671c4f54c9a48c846",
+        "branchPath": "reviews/LEAN/REVIEW-51-6093.00-L410r2-reviewer-sonnet-L410r2.json",
+        "driveFileId": "1r_vpHU8imiQoDaQnjTlUIhZHX0E5mVu4",
+        "receiptSha256": "591d477c1f4fee9597d4290dfd6d1f0a3276085f5f83b6bf7ad67acd785c0d0d",
+        "receiptDriveFileId": "1ejf_YLjsXnskWVKmkQoTBKy8R3NYVyVE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-51-6093.00-L410r2.json), the highest revision, whose latest review (a delta review of r2 against r1) is a PASS. Tier C (relevance.tier C, score 25.8, relevance.csv:887; LC-D65 tier C, every remaining tier C code, lane file line 395); lane_check prints LANE_OK and lean_check LEAN_OK, rerun by this recorder on r2. The r1 payload (LEAN-51-6093.00-L410.json, sha256 d26cb486d50d44529fea5bb77b2caf6d99a70e9079479217f506564c312a3558, batch 'L410', uploaded to Drive with a receipt, not certified) was HELD by reviewer-sonnet-L410. Why HOLD: (1) false product claim on task 14237 (maintain records of time required for each job): row 14237, the records, scopeStatement, journey and Upholsterer roleAccess said no v1 page adds up hours per job and the time is typed into booking notes, while v1 has the Time logged panel (time-log-widget.tsx; booking-detail-drawer.tsx:850-856, refType BOOKING; billing-detail-modal.tsx:677-684, quote and invoice) which keeps minutes, an optional hourly rate, cost and notes per job and totals them, posts at revenue write and reads at revenue read, outside the deferred time_tracking module; (2) row 14238 said the build-up behind the price (hours of labour) is not held, false for labour since the quote detail carries the same panel. What changed in r2 (revision of L410, r 2, per its revision.changes, 12 items): row 14237 re-rated partial to COVERED on what the panel does (the duty names no member, period or invoice; the remainder, staff member on the entry, totals per member, invoice lines and estimate against actual, is stated as outside the duty and referenced to the L024 amendment point (4), whose premise predates the panel); row 14238 stays partial under LC-D63b with its 'not held' sentence corrected (labour minutes, rate and cost can be logged on the quote but not as quote lines; fabric cost per line stays not held); records, journey step 4, roleAccess (revenue write to log time), scopeStatement and productGapsNote corrected. The delta review diffed r1 and r2 by script (exactly the 12 listed paths) and passed it. Statuses: r1 0 covered, 2 partial, 20 missing; r2 22 rows: 1 covered (14237), 1 partial (14238), 20 missing (14228, 14236, 14229, 14235, 14233, 14230, 14245, 14243, 14232, 14231, 14239, 14242, 14234, 14246, 14240, 14247, 14241, 14244, 14249, 14248). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L410 and batch 'L410' (as r1); the r2 reviews declare reviewerSession session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410r2 (the r1 reviews reviewer-sonnet-L410; the brief names reviewer-sonnet-L410), recorded as found. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 51-6093.00 was never lean-certified before.",
+        "counts": {
+          "rows": 22,
+          "covered": 1,
+          "partial": 1,
+          "missing": 20,
+          "dutyIds": {
+            "covered": [
+              "14237"
+            ],
+            "partial": [
+              "14238"
+            ],
+            "missing": [
+              "14228",
+              "14236",
+              "14229",
+              "14235",
+              "14233",
+              "14230",
+              "14245",
+              "14243",
+              "14232",
+              "14231",
+              "14239",
+              "14242",
+              "14234",
+              "14246",
+              "14240",
+              "14247",
+              "14241",
+              "14244",
+              "14249",
+              "14248"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L410; as the author names them (notes.precedentsUsed): the three certified dossiers of minor groups 51-6xxx and 51-7xxx listed by certified.py at atlas 40fd068, L212c1 (51-6041.00), L091c3 (51-6052.00) and L381 (51-7042.00), and for record, estimate and inventory rows L075c3 (49-9021.00), L186c3 (53-1042.00), L262c1 (47-2121.00) and L071c3 (49-2098.00); L075c3 23563, L132c2 7083, L096c2 8592 and L224c1 8301 checked by the reviewer as time-record siblings rated partial because their statements add materials, faults, reporting or billing; L363 names the Time logged widget",
+        "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "The r1 holds (row 14237 and its records, scope, journey and roleAccess text denying the Time logged panel; row 14238 'not held' wording) were repaired in r2 and stay in the r1 HOLD review; r1 notes that r2 did not change stay as backlog there:",
+          "[note] The L024 amendment of FU-ATLAS-WORK-ORDER point (4), cited on 14237, says 'labour hours are not recorded' (written at an older pin). The remainder it asks for (hours per technician, as lines that become the invoice, estimate against actual) can still stand, but the dossier should not repeat the premise.",
+          "[note] L091c3 row 12184 (fit, alter, repair, make clothing) is still partial in its certified payload; the dossier discloses this in productGapsNote and rates its own physical rows missing like L212c1. I checked that this reading matches the rating rule and the L212c1 rows; no hold.",
+          "[note] Checked and correct, no action: all other statuses (2 partial, 20 missing) against the rating rule and the L212c1, L091c3 and L381 precedents; 14238 partial under LC-D63b (quote the customer accepts at its public link, commerce.controller.ts:1253-1260, acceptedAt schema.prisma:3567); roleAccess, approvals (nine types and filing levels, approval.controller.ts:134-135, Max App...",
+          "[note] Row 14237 covered is sound. A limit worth stating, already in the row: entries name the signed-in user, not a chosen upholsterer (the form sends no staffId), which matters only if a supervisor logs for someone else; the O*NET statement does not ask for that.",
+          "[note] Row 14237 still cites the L024 point (4) amendment for the remainder and says its premise predates the panel; acceptable as a reference. The hold of r1 is resolved: no false 'no page adds up hours per job' remains."
+        ],
+        "holdReview": {
+          "file": "REVIEW-51-6093.00-L410-reviewer-sonnet-L410.json",
+          "result": "HOLD",
+          "sha256": "90a6f11046034c32720189458127efa5ba7a8e8e86efb1eef5dc0d45ecdfbc8b",
+          "payloadSha256": "d26cb486d50d44529fea5bb77b2caf6d99a70e9079479217f506564c312a3558",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410",
+          "branchPath": "reviews/LEAN/REVIEW-51-6093.00-L410-reviewer-sonnet-L410.json",
+          "driveFileId": "13J3GPZ8xemqa4zbI0qUSDwdwfxnwAa9q",
+          "receiptSha256": "2200b27f4866a7b9e97117042a0d13f14bd1bdde36454dfa3b2c2cb80081066e",
+          "receiptDriveFileId": "15KTcPjUDtPn4CebtWYxOlESFBRdnzY9N"
+        },
+        "fixReview": {
+          "file": "REVIEW-51-6093.00-L410r2-reviewer-sonnet-L410r2.json",
+          "result": "PASS",
+          "sha256": "7718f72930169312c96fac7943b3b4870de7736de475a75671c4f54c9a48c846",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410r2",
+          "payloadSha256": "387261d2728c4afaec3f7d8d4a8d38b358580e8e8e56a3974b601ef44cf545f1"
+        },
+        "r1Payload": {
+          "file": "LEAN-51-6093.00-L410.json",
+          "sha256": "d26cb486d50d44529fea5bb77b2caf6d99a70e9079479217f506564c312a3558",
+          "driveFileId": "1LJezxU-D6RyXvqQw-UD0q-WOA-RnwTHQ",
+          "receiptSha256": "6dfaaaae38bfa78a4a1e32a4663da424c5b93c8d470819034a643860aee95e9d",
+          "receiptDriveFileId": "16e9E6viEIozGZKz4tNJP86tdvP3i0z2c"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L410",
+        "file": "LEAN-L410-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L410; the r2 revision of followups.json, the file of record, accepted by the PASS review named; followups.json (r1, sha256 6bb953ac7b51b0184f25a365467c0cb2a4b24ab0ebd880c3555434f4341fe3b8, uploaded as LEAN-L410-followups.json, Drive 1i6PcrYzdge6xBv2DXS-4Z0tRYF3Twpt2, receipt 1JKe45speAz2-ZT0KkWuJRPm0D793ixDA) was checked PASS in both r1 payload reviews and is superseded only in its rowsNote phrase on time per job)",
+        "sha256": "88f818b90d41fa808513db16f00386a200d6a434bd8e098374d59fb4213cdb11",
+        "driveFileId": "1WzVCSUGkxSEfYU1haVfQeCoGTIs1dYeK",
+        "receiptFile": "LEAN-L410-followups-r2-receipt.json",
+        "receiptSha256": "6c1872b90882e37e198b82f161c79b34c390a7643742bdc221d9daceb57db1f3",
+        "receiptDriveFileId": "11wD5gRI4BYHNTqsjuOhNZdLRmcMeI02c",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L410",
+        "review": {
+          "file": "REVIEW-followups-L410r2-reviewer-sonnet-L410r2.json",
+          "result": "PASS",
+          "sha256": "b51e01d52d366e994b9eda2ebf5cdc338fc796d2606028991e6440572572c4b8",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410r2",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "88f818b90d41fa808513db16f00386a200d6a434bd8e098374d59fb4213cdb11",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L410r2-reviewer-sonnet-L410r2.json",
+          "driveFileId": "19sytcOKn-VOt-JtkduAUO2ALQXSUM8tY",
+          "receiptSha256": "8b065f3c347398970c4d20e2752fe9fb9c05aa245a911a4f5b18089356550abf",
+          "receiptDriveFileId": "1q0JkA3B9pfu0bPvUcJd-JI5TSAjP9DWS"
+        },
+        "r1File": {
+          "file": "LEAN-L410-followups.json",
+          "sha256": "6bb953ac7b51b0184f25a365467c0cb2a4b24ab0ebd880c3555434f4341fe3b8",
+          "driveFileId": "1i6PcrYzdge6xBv2DXS-4Z0tRYF3Twpt2",
+          "receiptSha256": "2a0206205818393a50682f2b7a071accb1c5227e7683d3005f8c756ee04abfda",
+          "receiptDriveFileId": "1JKe45speAz2-ZT0KkWuJRPm0D793ixDA",
+          "review": {
+            "files": [
+              "REVIEW-51-7032.00-L410-reviewer-sonnet-L410.json",
+              "REVIEW-51-6093.00-L410-reviewer-sonnet-L410.json"
+            ],
+            "result": "PASS",
+            "note": "followups.json named in followupsPayload of both r1 payload reviews; the 51-7032.00 review (PASS) gives the follow-up verdict (no new row; the amendment new, not a duplicate of L363 point (1)); the 51-6093.00 r1 HOLD is on the payload, not the follow-ups"
+          }
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "NO new row (rows []). ONE amendment (draft only) of L003 FU-ATLAS-EQUIPMENT-REGISTER (with its L041, L072 and L096 amendments; none names patterns, moulds, core boxes, jigs or tooling): wooden patterns as units of the register (number, the casting they make with the customer's part number and drawing revision, owner shop or customer contact sharing the L074 ITEM-CUSTODY owner, material, allowances, loose pieces and core boxes as one unit, colour code, rack and bay, issue and return, a printable list per customer), from LEAN-51-7032.00-L410 rows 12244, 12243, 12236, 12239, 12249 and 12248. Additive to point (1) of the L363 amendment of L046 FU-ATLAS-PRODUCTION-ORDER and sharing one tooling record with it; new, base draft exists (verified by the reviewer).",
+          "followups-r2.json (batch 'L410') changes only the rowsNote (hours per member as invoice lines, beyond the time per job the booking's Time logged panel already keeps, are held by the L024 amendment of FU-ATLAS-WORK-ORDER point (4)) and adds the revision block; rows stays [] and the L003 amendment is byte-identical. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L410: NO new row and ONE amendment (L003 FU-ATLAS-EQUIPMENT-REGISTER, wooden patterns as register units). Both followups.json (r1, PASS) and followups-r2.json (PASS, rowsNote phrase only) were uploaded with receipts; followups-r2.json is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L410 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A453-r1.json (tier C, the latest model) and, for an r2 after a HOLD, CL-LEAN-20261217-A271-r1.json (L243): 51-7032.00 certified from its r1 (PASS); 51-6093.00 certified from its r2 (a delta review PASS) after a r1 HOLD kept as notes.holdReview; relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository) (the batch's product pin 2923f089ca).",
+    "COVERED ROW: 51-6093.00 row 14237 ('Maintain records of time required to perform each job.') is rated COVERED at r2, on the v1 Time logged panel of the booking drawer, quote and invoice detail (time-log-widget.tsx), after the r1 HOLD; it is the first covered row since the 2026-12-21 restart (as the coordinator's brief states; this recorder found no covered count in the leanCertified entries of the earlier CL-LEAN-20261221 ledgers, A441 to A453).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L410 (all payloads, followups.json and followups-r2.json, batch 'L410'). Reviewers, as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410 (51-7032.00 PASS, 51-6093.00 r1 HOLD), session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410r2 (51-6093.00 r2 PASS, followups-r2 PASS), model claude-sonnet-5-5 throughout; recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L408, L409 and L410 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 51-7032.00: 20 rows: 0 covered, 2 partial (12244, 12245), 18 missing (12230, 12235, 12231, 12234, 12247, 12232, 12236, 12233, 12240, 12246, 12239, 12243, 12241, 12237, 12238, 12242, 12249, 12248). 51-6093.00: 22 rows: 1 covered (14237), 1 partial (14238), 20 missing (14228, 14236, 14229, 14235, 14233, 14230, 14245, 14243, 14232, 14231, 14239, 14242, 14234, 14246, 14240, 14247, 14241, 14244, 14249, 14248).",
+    "Follow-up rows: NO new row. ONE amendment: L003 FU-ATLAS-EQUIPMENT-REGISTER (wooden patterns as units of the register). Held by the drafts named on each row: every other gap (hours per member as invoice lines by the L024 amendment of FU-ATLAS-WORK-ORDER point (4); fabric and trims per job by its L091 amendment; the cost build-up by L110 FU-ATLAS-ESTIMATE-BUILDUP; L004, L006, L001, L023, L003).",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): 51-7032.00 sources.product says no engine file is cited for a covered or partial row, but row 12244 cites reusable-capabilities.controller.ts together with the v1 page that reaches it (LC-D62a met; wording only); row 12246 (estimate costs) missing, arguable under LC-D63b, could name the quote Time logged widget beside the cost per unit; the recorder may cross-reference the L363 and L410 tooling amendments so one record is built. 51-6093.00 row 14237 entries name the signed-in user, not a chosen upholsterer (no staffId sent), a limit already in the row; the row still cites the L024 point (4) amendment whose premise ('labour hours are not recorded', written at an older pin) predates the panel; L091c3 row 12184 still partial in its certified payload, disclosed in productGapsNote.",
+    "CORPUS NOTE, owner correction candidate: certified dossiers that say no v1 page records or totals time per job, and the L024 amendment of FU-ATLAS-WORK-ORDER point (4) saying labour hours are not recorded, may be false, since the Time logged panel (TimeLogWidget, refType BOOKING, QUOTE and invoice) exists at 6b50cc4fe6 and later (the L410 reviewer saw it also at 2923f089ca). The same omission was a minor note in the L176 and L234 reviews; certified L363 names the widget. Not checked or re-rated here; listed for the owner.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; all were copied byte-exact to /home/claude/up/L410 and uploaded to Drive Claude/ (follow-up files as LEAN-L410-followups.json and LEAN-L410-followups-r2.json; the three payload revisions, four reviews, receipts), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L410/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 682,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) before this ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 684
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

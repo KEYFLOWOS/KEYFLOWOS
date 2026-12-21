@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-7032.00-L410.json",
+  "sha256": "869e730a8c89da4e74973f1ba18d8cffa3c96a53a54f321f19863832848e44ef"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6bb953ac7b51b0184f25a365467c0cb2a4b24ab0ebd880c3555434f4341fe3b8"
+ },
+ "result": "PASS",
+ "checked": "Patternmakers, Wood 51-7032.00 only. Hashes of payload and followups.json matched. lean_check with the pinned O*NET folder LEAN_OK; lane_check LANE_OK. O*NET by script: all 20 tasks at task_statements.csv:16954-16973 (19 Core, 1 Supplemental) with exact text, ID and type, the IM values and their task_ratings rows (occupation rows 149159-149338, 180), all 'above N' ranks, ordering, the 7 software rows 30588-30594 (Hot Y on 4, In Demand Y on 0; AutoCAD, Geomagic Design X, PowerMILL, Mastercam, Outlook names read), occupation_data.csv:892, relevance.csv:892 tier C, lane file line 396. Recounted by script: 20 rows, 0 covered, 2 partial (12244, 12245), 18 missing. Pin 2923f089ca read with git show/archive in /home/user/KEYFLOWOS (no checkout). All 185 full-path cites resolve; read the key ones, in particular the Compliance equipment register: assertCapabilitiesOwner (reusable-capabilities.controller.ts:103-111) lets only an OWNER membership (business-owner.ts:28-39) or SUPER_ADMIN through, and PUT assets (:423-431) calls it, so 'only the business owner saves' is true, with the super-admin exception the dossier states; the form fields (workspace-assets-and-state-panel.tsx:118-127), the Asset Registry form fields (asset-registry-panel.tsx:110-118, no location or history column, metadata Json not sent), content write via HiddenModuleWrites (business-assets.controller.ts:19), the six stock-adjustment reasons (inventory-command-center.tsx:1965-1971), reason and Manual note rule (marketplace.controller.ts:621-632), approval filing map, Staff preset. All 61 precedent mentions checked against the certified payloads by sha256 (statements and statuses match). Searches reproduced: 0 lines for 'foundry|foundries' and 0 for 'patternmak' under apps and packages. Absolute-word sentences listed by script (50 hits) and the product ones checked against code. Followups.json: WORK-LEDGER at 2923f089ca counted by script, 106 in_flight, 361 follow_ups, 171 owner_queue; 'tooling|jig|foundry|upholster' finds 1 row (FU-L-029), 'pattern' 7 rows, timesheet, job cost and custody 0 rows, as stated; the 16-entry follow-up search reproduced (9 drafts); 'upholster' 1 and 'furniture' 2 reproduced; the L175 and L196 'pattern' hits are search-description words. The L003 base draft FU-ATLAS-EQUIPMENT-REGISTER exists in drive/LEAN-L003-followups.json (single file) and the L041, L072, L096 amendments name no pattern, mould or tooling.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Followups verdict: no new row; one amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER (patterns as register units) is NEW, not a duplicate of the L363 amendment of FU-ATLAS-PRODUCTION-ORDER point (1). L363 point (1) is a mould or pattern as tooling tied to the product a workshop casts, with its casts counted, repairs (date, member) and retirement. The L410 amendment adds what L363 lacks for a jobbing shop: customer-owned patterns (owner as a contact, sharing the L074 ITEM-CUSTODY owner), the casting's part number and drawing revision, allowances, loose pieces and core boxes as one unit, colour code, rack and bay, issue and return to an operator or foundry, and a printable list per customer. It overlaps L363 only on repair history (point 2), says so, and states it shares one tooling record with L363. The base draft exists in the file it names. PASS.",
+   "fix": "None. Optional: the recorder may cross-reference the two amendments so one tooling record is built."
+  },
+  {
+   "severity": "note",
+   "text": "sources.product says 'No LC-D57 engine file is cited for a covered or partial row (LC-D62a)'. Row 12244 (partial) cites apps/server/src/modules/capabilities/reusable-capabilities.controller.ts:103-111, 423-431, which lane_check treats as an engine path. The rule is met because the same row cites the v1 page that reaches it (settings/compliance/workspace-assets-and-state-panel.tsx and compliance/page.tsx:134), and lane_check prints LANE_OK, so the rating is fine; only the sentence is inaccurate.",
+   "fix": "Reword to: an engine file is cited on row 12244 only together with the v1 page that reaches it (LC-D62a)."
+  },
+  {
+   "severity": "note",
+   "text": "Row 12246 (estimate costs for patternmaking jobs) is rated missing as internal costing. It is arguable under LC-D63b, whose operational test treats a job estimate as a customer estimate, and the sibling row 14238 in the other dossier is partial. The author's distinction (14238 names providing estimates to customers; 12246 names costs) is stated and consistent with certified L091c3 row 12191 (missing) and with the D63 consistency pass, which leaves such cost-estimate rows 'arguable, unchanged' (13743, 2854). Not a hold. For context the quote detail also has a Time logged widget with refType QUOTE (billing-detail-modal.tsx:677-682) that keeps labour minutes and cost against a quote; the row does not say labour is unrecorded, so it is not a false claim.",
+   "fix": "Optional: name the quote time log beside the cost per unit on the stock row."
+  },
+  {
+   "severity": "note",
+   "text": "Row 12244 partial and row 12245 partial are sound: the duty is the record itself (L091c3 12182, L075c3 23563 and L186c3 8583 are partial in the certified payloads); the partial on 12244 does not rest on an unruled owner question; no clinical datum; T&T and licensing UNVERIFIED with no law or body named; no role uses the document generator; ownedEvents empty with a true note; the Patternmaker roleAccess (content write, settings read, storefront write, expenses write) is honest about grants above the Staff preset.",
+   "fix": "None."
+  }
+ ]
+}

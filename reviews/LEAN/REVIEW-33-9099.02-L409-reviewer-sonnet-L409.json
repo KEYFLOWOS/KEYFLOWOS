@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9099.02-L409.json",
+  "sha256": "d997c99980ea4e4a5c35e56bec55df2acaa1d81d68435f5e3fb10ca5cf6f289d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "edce8ab9c45a5faa76ffadf549bb362b31a1da37c8d0a48f1d7d072b3f9af0fb"
+ },
+ "result": "PASS",
+ "checked": "33-9099.02 Retail Loss Prevention Specialists (tier C, relevance.csv:556 score 25.8, LC-D65 tierCAll lane file line 393 at atlas ff82ca5). Hashes verified before reading. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 21 tasks (task_statements.csv:10881-10901, 20 Core, 1 Supplemental), every Task ID, text, type, IM value and both row numbers reproduce; IM rows 94952-95140 (189); the 'above N' ranks all reproduce; software_skills.csv:25138-25152 (15 rows, Hot Y on 8, In Demand none); occupation_data.csv:556; emerging_tasks.csv:223 (1 row, correctly not rated). Product: every path:line cite (80 distinct files) resolved with git show 6b50cc4fe6, all lines inside the files; I read the stock adjust route and six reason codes (marketplace.controller.ts:621-632; inventory-command-center.tsx:1965-1972), StockMovement and Payment.recordedBy, adjustInventory (no event emitted), the Movements tab (no member shown), the Low Stock badge and Alerts tab, the 100-newest limit, plans.ts (Free 1, Flow 3, KEY Assistant -1 stock locations), the Incident Report and Risk Assessment and Inventory Management Policy types (document-taxonomy.ts:281-282, 303), documents.controller.ts:21 (operations write), the generate and status routes, DocumentInstance (no contact or case link), documents.service.ts:235 and 514-525, the document page status options and Drive/email/download/print buttons, the calendar dialog body (no contact, staff, assignee or attendee) and Mark done, nav-config.ts:219-223, 245, 279-282, 339, team/page.tsx:110-128 presets, approval-request.service.ts:15-25 (nine types), approval.controller.ts:134-135, policy-engine thresholds, the Autonomy and Authority Grants labels, the Gmail send route, and the V1 gate lines. roleAccess is honest: the specialist who uses the generator holds operations write and settings read; no role uses the generator without operations write. ownedEvents is empty; I reran the emit search over apps/server/src (1,669 .ts files, spec and test paths excluded) for the stated prefixes and found 0 lines; the inventory. emitters named are real. Searches reproduced exactly: 3,438 .ts/.tsx/.prisma files; shoplift, loss prevention, cctv, semen, pedigree, livestock, litter, estrus, sire, hutch 0; theft 3, surveillance 4, investigation 4, breed 1, kennel 2 with the same files and lines; the onboarding matcher replay (loss prevention to Events, retail loss prevention and store detective to Retail, security and asset protection to Consulting). Rating: recounted by script, 0 covered, 4 partial (17565, 17567, 17570, 17578), 17 missing, as stated. All 8 partials of the batch were tested against the rating rule (see the 45-2021.00 review for its 4): 17567 and 17570 are the record or report itself (certified L302 2134, L272 13095, L215c1 16053/16046 partial) and rest on a generated incident report with no person named; 17565 and 17578 are partial on the writing-down half only; every investigating, surveillance, inspecting, auditing, conferring, court, training and supervising row is missing. All 83 'Lnnn row N (statement; occupation, status)' precedent citations across both dossiers matched their certified payloads (statement and status) at ff82ca5; same minor group 33-9 precedents (L306, L272, L302, L150c2, L391, L252) read and consistent. No law, police power, licence, board, standard or 'regulated' claim is named anywhere (ttNote and licensing UNVERIFIED), and no partial rests on data about a suspect; I confirmed L272 FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE exists in drive/LEAN-L272-followups.json as an owner-ruling-first draft and no owner decision or ledger on disk rules it. Absolute words: scanned every no/none/nothing/cannot/never/only sentence in the author text (about 60) and checked 25 against the code, the CSVs, the certified payloads or the draft files; all hold. No string is cut off. Follow-ups (followups.json): rows [] is correct for this dossier; every gap it names as held is held by the draft cited (read in /home/user/work/drive: L059 FU-ATLAS-INCIDENT amendment points 1-6 incl. police report with number, STOCK-COUNT-SHRINK, LOSS-EXCEPTION-REPORT item 3, EQUIPMENT-REGISTER amendment, ROUTINE-CHECKLIST amendment; L035 INCIDENT hazard report; L011 RECORD-FILING; L272 INVESTIGATION-SUBJECT-SCOPE). WORK-LEDGER.json searched at both 6b50cc4fe6 and the current origin/main (2923f08): 106 in_flight, 361 follow_ups, 171 owner_queue rows, 0 rows for semen, breed, livestock, loss prevention, shoplift, incident, animal, veterin, farm, theft or surveillance, 11 for shrink; the draft-file counts (849 files; loss prevention 4, breed 3, pedigree 1, shoplift 1, semen 0) reproduce.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 17565 (and 45-2021.00 row 8245) says the Inventory Movements tab 'lists movements with product, type, warehouse, reason code and note' without 'including'. The tab also shows the quantity change and the date (inventory-command-center.tsx:1137-1142). The claim that it does not show who made each one is true.",
+   "fix": "Write 'with fields including product, type, warehouse, reason code, note, quantity change and date'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 17565 cites certified L059c3 row 15794 (perform or direct inventory investigations in response to shrink results, partial) as a precedent for partial, while the same dossier rates investigating acts missing and says the L059c3 partials on monitoring, auditing, training and administering 'predate LC-D55c'. L059c3 was in fact revised after LC-D55c (c2 applied LC-D55c item A185 to row 15786 only; c3 is LC-D63, live 2026-12-17); those rows were not in the LC-D55c pass (CL-CORRECTION-D55C-r1.json lists 11-9199.08 only for A185 and the investigation row 15800 as excluded), not 'earlier than' it. The rating itself follows the rule and is not wrong.",
+   "fix": "Say 'were not re-rated by the LC-D55c pass' instead of 'predate LC-D55c', and rate 17565 with L007c2 661 and L391 5045 (complete and maintain records, partial) rather than the investigation row."
+  },
+  {
+   "severity": "note",
+   "text": "Row 17578 (identify and report safety concerns) is partial on the reporting half. It is consistent with the same minor group (L150c2 11120 and 11121, L391 5045 partial) but the corpus also rates 'monitor and notify' rows missing (L122c2 23343, L261r2 14723, L065c2 4306), so the owner could rate it missing. Accepted: the report can be written down on a page a user reaches, and the dossier states what is not held.",
+   "fix": "None required; optionally name the missing-rated monitor-and-notify rows as the reverse check."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 17565 and 17567 reference only the L059 amendment of FU-ATLAS-INCIDENT. The L005 amendment of the same draft (theft and shoplifting incidents linked to the Theft / Loss stock adjustment, drive/LEAN-L005-followups.json) names the same gap more directly and is not cited; the followups.json search counts it (shoplift 1) but the rows do not.",
+   "fix": "Optionally add the L005 amendment to the followUp of 17565 and 17567."
+  },
+  {
+   "severity": "note",
+   "text": "Precedent counts are stated at atlas ff82ca5 and match there. The atlas has moved (HEAD f290dce, 2 commits later, neither changes the certified lean set for the ids used) and KEYFLOWOS origin/main is now 2923f08; the dossier correctly reads the pin 6b50cc4fe6 it names.",
+   "fix": "None."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L409",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-2021.00-L409.json",
+  "sha256": "269e16f488f70726f1cde1665de40b520f637ae854eed1e5ca677abacf93ecb8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "edce8ab9c45a5faa76ffadf549bb362b31a1da37c8d0a48f1d7d072b3f9af0fb"
+ },
+ "result": "HOLD",
+ "checked": "45-2021.00 Animal Breeders (tier C, relevance.csv:699 score 25.8, LC-D65 tierCAll lane file line 394 at ff82ca5). Hashes verified before reading. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 21 tasks (task_statements.csv:13457-13477, 9 Core and 12 Supplemental), every Task ID, text, type, IM value and both row numbers reproduce; IM rows 117866-118054 (189); the 21 'above N' ranks reproduce; software_skills.csv:28505-28526 (22 rows, Hot Y on 12, In Demand none; BirdStud, Uni-Stud, ZooEasy, KinTraks and Breedtrak rows present); occupation_data.csv:699; emerging_tasks.csv 0 rows for this id. Product: all path:line cites resolved at 6b50cc4fe6 and read: the adjust route and six reason codes, StockMovement (whole-unit Int), set-stock route at storefront write, owned-warehouse check, plans.ts (25 products on Free; 1, 3 and unlimited stock locations), Expense.contactId and the expense and bill routes at expenses write, product, quote, convert, invoice and payment routes at revenue write, the quote-accept terms-version check and acceptedAt, the CRM contact route, the calendar dialog body and Mark done, the Staff preset, the approval types and levels, Procurement in V1_HIDDEN_MODULES with the dormant-flag condition (v1-modules.ts:121, 661-665; use-app-layout.ts:218-226; nav-config.ts:245), and D-395 and OQ-ALB-01 (WORK-LEDGER.json:9270). No role uses the document generator, and none is said to; ownedEvents is empty and my emit search (1,669 server .ts files) finds 0 lines for animal, breed, litter, semen, insemination, livestock, herd, pet, feed, heat, mating, birth, kennel. Searches reproduced exactly: the term search (3,438 files) gives 0 for semen, pedigree, livestock, litter, estrus, sire, hutch, shoplift, loss prevention, cctv and 1 breed, 2 kennel, 3 theft, 4 surveillance, 4 investigation at the stated lines; WORK-LEDGER at 6b50cc4fe6 and at current origin/main finds 0 rows each for animal, veterin, pet, farm, breed, semen; the onboarding matcher replay gives animal breeder, dog breeder and cattle breeding to Pet Grooming & Care and livestock breeder, stud farm, poultry hatchery, goat farm to Consulting. Rating: recounted by script, 0 covered, 4 partial (21080, 8238, 8246, 8245), 17 missing, as stated. All 4 partials tested against the rating rule: 21080 (purchase recorded and stock kept, with L022c1 5081, L065c2 21195, L122c2 23363 partial), 8238 and 8245 (the record is the duty; free-text calendar events, product descriptions and stock notes; same kind as L022c1 5078 and L106c2 7995 partial, with the contrary L065c2 4322 missing stated), 8246 (the sale's quote, invoice and payment; the negotiating half is stated as missing). Every physical, clinical, laboratory, inspecting, judgement and performing row is missing. No clinical datum enters KEYFLOW (no diagnosis, medicine given, dose, test result; semen quality, concentration and motility left out; no expected birth date, per D-395 and the author brief), and no record or service is named after one. No law, board, licence or 'regulated' claim is named (ttNote and licensing UNVERIFIED). All 83 precedent citations in the two dossiers matched their certified payloads (statement and status) at ff82ca5; 45-2 has only 45-2011.00 (L398r2) certified, correctly named. Absolute words: all no/none/nothing/cannot/never/only sentences scanned (about 50) and about 20 checked against the code and files; all hold apart from the finding below. No string is cut off. Follow-ups: the one amendment of L022 FU-ATLAS-ANIMAL-RECORD is correct and new. The base row exists in drive/LEAN-L022-followups.json (the only L022 follow-up file, so it is the latest), with the L065 and L098 amendments read. A script over every FU entry and amendment in 849 follow-up files (drive plus every lean-L*/followups*.json other than L409, nested ids included) finds 0 for semen, insemina, straw and artificial insem, and no draft holds a semen specimen lot as stock or a lot-to-insemination link (L065 point 2 has only dated breeding entries 'mating with which animal'; L070 point 6 breeding and births; L040 lot is produce intake). Its cites (marketplace.service.ts:603-606, schema.prisma:5891, marketplace.controller.ts:621-632, calendar.controller.ts:448-451, PROGRAMME-PLAN-001.json:17576 todo, BUILD-MAP-001.md:1400) are true. rows [] is right. All other drafts named as holding a gap were read and hold it, EXCEPT the L001 FU-ATLAS-SERVICE-CONSUMPTION attribution in the finding below.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Gap held by a draft that does not name it. Row 21080 followUp says 'feed issued from stock is L001 FU-ATLAS-SERVICE-CONSUMPTION', row 8232 followUp says 'feed issued from stock L001 FU-ATLAS-SERVICE-CONSUMPTION', and followups.json rowsNote says the same. The gap in 21080 is 'feed issued to a pen or animal leaving stock without a hand adjustment' for a breeder's own animals. The L001 draft (drive/LEAN-L001r2-followups.json) is 'Stock used in a service: no booking path writes a StockMovement ... products used on a client never reduce stock', a service-to-product usage list applied on booking completion. It does not name feed, animals, pens or issue to anything but a booking. The draft that does name it is L070 FU-ATLAS-FARM-PRODUCTION-RECORD point (3) ('feeding, treatments ... inputs issued from stock'), whose note says issuing stock to a batch is the same issue-to-job movement L001 asks for; the feeding plan is L022 FU-ATLAS-ANIMAL-RECORD.",
+   "fix": "In row 21080 followUp, row 8232 followUp and followups.json rowsNote, name L070 FU-ATLAS-FARM-PRODUCTION-RECORD point (3) (inputs issued from stock, feeding) as the draft that holds it, and mention L001 only as the booking-side issue-from-stock movement that L070's note says it shares. Changing followups.json changes its hash; the reviewer re-check covers it."
+  },
+  {
+   "severity": "note",
+   "text": "Row 8245 (and 33-9099.02 row 17565) lists what the Movements tab shows as 'product, type, warehouse, reason code and note' without 'including'; the tab also shows quantity change and date (inventory-command-center.tsx:1137-1142).",
+   "fix": "Write 'fields including ...'."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 8235 and 8246 say certified L070c3 rows 21382 and 21383 (partial) 'predate LC-D55c'. L070c3 was revised after LC-D55c (c2 LC-D62c, 2026-12-15; c3 LC-D63, live 2026-12-17); those rows were not re-rated by the LC-D55c pass. The rating of 8235 (missing) and 8246 (partial on the sale's record) is defensible either way.",
+   "fix": "Say 'were not re-rated by the LC-D55c pass'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 8246 is the closest partial to the rule. 'Arrange for sale' is arranging and negotiating; most certified negotiate rows are missing after LC-D55c (L215c1 16040, L170c2 20966, L355 14581), while 'sell' rows are partial (L065c2 4332, L022c1 5093, L060c1 10725). The row states that finding a buyer and agreeing terms are missing and rates only the quote, invoice and payment record, which a reachable page does. Accepted. Row 8238 likewise rests on free text only and the contrary certified row L065c2 4322 (missing) is stated; accepted on L022c1 5078 and L106c2 7995.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "The amendment says 'doses received, held and used' for semen while the scope says no 'dose' datum about an animal enters KEYFLOW. The doses are units of stock, not medicine given, but the word can be read as the clinical one. The lot-as-stock idea also overlaps in design with L040 FU-ATLAS-PRODUCE-INTAKE (a stock lot carrying provenance forward to use) and planned MD-INV-BATCH-EXPIRY-SERVER, which the amendment names only for batch and expiry.",
+   "fix": "Write 'straws or units of semen' for doses, and add that the lot should share the L040 lot design."
+  }
+ ]
+}

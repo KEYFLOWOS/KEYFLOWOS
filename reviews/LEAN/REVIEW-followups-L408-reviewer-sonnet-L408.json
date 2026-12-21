@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "a92cb2e2143ec82454f707882c2d57747cdaa3933ec38551b72a5eb45beaba6c"
+ },
+ "result": "HOLD",
+ "checked": "followups.json of batch L408 (hash matches the brief): one new row FU-ATLAS-GEODATA-REGISTER, no amendments (amendsDrafts is empty, so no base draft to check). Newness: re-indexed 848 follow-up files (drive/LEAN-L*-followups*.json and lean-L*/followups*.json, lean-L408, L409 and L410 excluded) into 829 FU entries and reproduced every count in checkedAgainst (satellite, imagery, data sets, online course, guest speaker, library science, source log 0; remote sens 2; geospatial 1; GIS 6 in the five named drafts; licence terms/end/expir 1 = L060 BROADCAST-PROGRAMME-LOG); also searched dataset, survey data, asset registry (23 drafts) and licence (28 drafts): none holds a register of acquired geospatial data sets with terms of use, client link and delivered products. The nearest drafts (L128/L167 NATURE-SURVEY, L169 COLLECTION-REGISTER, L060 part 3, the uncertified L406 RESEARCH-SOURCE-LOG, read) are correctly distinguished. WORK-LEDGER.json counted at 6b50cc4fe6 and on current origin/main (106 in_flight, 361 follow_ups, 171 owner_queue; 0 hits for remote sens, geospatial, satellite, imagery, GIS, data set, dataset, licence, survey data, asset registry, library science, lecturer, syllab). FU-INDEX.json (214 entries) has no data-set, geospatial or imagery title. Row shape matches WORK-LEDGER follow_ups. Cites in the row: crm.controller.ts:1042-1045, create-note.dto.ts:6, ContactNote.authorId 3285, @@unique 2728, expenses.controller 163-168, expense form 1002-1008, Expense.contactId 4977 all read and correct; model search reproduced (446 models; none containing carto, layer, parcel, survey, gis, spatial, aerial, imag, raster, satellite, sensor, dataset; 5 map and 2 geo matches with the stated line numbers); the O*NET task lines (4767, 4764, 4773) and importance values match. Both dossiers' 'held by' references (19 drafts) exist in drive/ and carry the named parts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "FU-ATLAS-GEODATA-REGISTER part (2) asks for the date a data licence ends 'with a reminder to a named member before that date', and its 'Today, as read on the pin' lists only a Date custom field, a contact note and an expense. It does not say what the Asset Registry already covers. The registry (Settings > Business profile > Business Genome > assets, v1-reachable) has LICENSE, SOFTWARE and CONTRACT types holding a name, provider, identifier, a free-text owner and one expiry date; creating an entry with an expiry date raises an asset.expiring_soon event dated 30 days before (apps/server/src/modules/business-assets/business-assets.service.ts:69-78; apps/web/src/app/app/profile/components/business-genome/asset-registry-panel.tsx:37, 106-118), and the Command Center lists assets expiring within 30 days (business-command-center.service.ts:622-650). Other certified drafts state this (L084 COMPLIANCE-OBLIGATIONS, L172 CLIENT-ASSET-VERIFICATION, L099 STAFF-FILE, L329 PRODUCT-REGULATORY-FILE, L177 CASTING-BREAKDOWN). As written the row presents a licence end date with a reminder as wholly missing.",
+   "fix": "Add the Asset Registry License entry (one expiry date, 30-day reminder, free-text owner, not linked to a supplier contact, a data set or a client) to 'Today', and narrow part (2) to what it lacks: the permitted-use and pass-on-to-client terms, the link to the supplier and the data set, and a reminder to a named member. Optionally note the generated Content Licensing Agreement (document-taxonomy.ts:291) for the terms text."
+  },
+  {
+   "severity": "minor",
+   "text": "The row's source line names task 18257 as a basis, but 18257's followUp says 'Not drafted' and rowsNote names rows 18270 and 18258.",
+   "fix": "Optional: align."
+  }
+ ],
+ "dossierResults": {
+  "LEAN-19-2099.01-L408.json": "PASS",
+  "LEAN-25-1082.00-L408.json": "HOLD (one count)"
+ }
+}

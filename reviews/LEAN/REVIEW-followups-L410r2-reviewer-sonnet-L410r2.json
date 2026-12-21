@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L410r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "88f818b90d41fa808513db16f00386a200d6a434bd8e098374d59fb4213cdb11"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r2.json against followups.json (sha 6bb953ac...). JSON diff by script: only rowsNote changed, plus the revisionUtc stamp and a revision block that names the base file and its sha256 and lists the one change. The rowsNote now says hours per member as invoice lines, beyond the time per job the booking's Time logged panel keeps, are held by the L024 amendment point (4); that matches the dossier row 14237 follow-up and the draft text. rows stays empty and the L003 FU-ATLAS-EQUIPMENT-REGISTER patterns amendment is byte-identical, so my earlier verdict stands (new, additive to L363 point 1, base draft exists). Counts and searches in checkedAgainst are unchanged and were reproduced earlier.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verdict: no new row; the one amendment (patterns as units of the register) is unchanged and new. rowsNote wording is now true.",
+   "fix": "None."
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A454-r1",
+  "ledgerSequence": "A454",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L408, L409 and L410",
+  "timestampUtc": "2026-12-21T07:31:49Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L408",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-2099.01",
+    "25-1082.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-2099.01",
+      "title": "Remote Sensing Scientists and Technologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L408",
+      "authorBatch": "L408",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-2099.01-L408.json",
+        "sha256": "e4a7b80149a3f6794c986d8a24756e497c4e2062c284d8674f78377d3947ac1e",
+        "bytes": 82951,
+        "driveFileId": "1IMHpTHGVo97v6TceNQSe1504I-tA44z9",
+        "receiptFile": "LEAN-19-2099.01-L408-receipt.json",
+        "receiptSha256": "95b042b814792a60f93bdf3c410defc4b8c6f7121e3ee93c13b247b30b45b923",
+        "receiptDriveFileId": "1U8alArgiO3MWZHg8h6rAz0AOMIRSuUvk"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-2099.01-L408-reviewer-sonnet-L408.json",
+        "sha256": "b1e7f114fde76ae5324d592d8775640b9c1c81b038a14357405114adba73ce49",
+        "branchPath": "reviews/LEAN/REVIEW-19-2099.01-L408-reviewer-sonnet-L408.json",
+        "driveFileId": "1xPyS1LwoRkPpuHxDMdjuQTPhARL6vb-y",
+        "receiptSha256": "126bd2bd3deab028aa017931f42cab49a236e6d3b079719c9ccb79202fc81651",
+        "receiptDriveFileId": "1HYQme3Dkd5A-KH_f0D6M9Tq54ccAEbRA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-2099.01-L408.json), the only revision in the batch folder, whose review is a PASS (no HOLD, no earlier review, no revision field). Tier C (relevance.tier C, score 25.8, research/RP-DOSSIER-PURPOSE/relevance.csv:238; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll, line 391); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19-2099.01: 24 rows: 0 covered, 2 partial (18260, 18259), 22 missing (18270, 18256, 18258, 18265, 18267, 18261, 18262, 18257, 18264, 18271, 18277, 18276, 18263, 18273, 18266, 18275, 19774, 18268, 18269, 18274, 19773, 18272). Rated for a scientist or technologist in a small private remote sensing and GIS consultancy in Trinidad and Tobago by author judgement (scopeStatement; UNVERIFIED); ttNote and licensing UNVERIFIED, no law, standard, body or regulator named. The partial rows rest on contacts, notes, custom fields, expenses and Gmail emails any v1 business can reach; none rests on an owner question. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L408, batch 'L408', as found. Not a supersession: 19-2099.01 was never lean-certified before.",
+        "counts": {
+          "rows": 24,
+          "covered": 0,
+          "partial": 2,
+          "missing": 22,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "18260",
+              "18259"
+            ],
+            "missing": [
+              "18270",
+              "18256",
+              "18258",
+              "18265",
+              "18267",
+              "18261",
+              "18262",
+              "18257",
+              "18264",
+              "18271",
+              "18277",
+              "18276",
+              "18263",
+              "18273",
+              "18266",
+              "18275",
+              "19774",
+              "18268",
+              "18269",
+              "18274",
+              "19773",
+              "18272"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L408; as the author names them (notes.precedentsUsed): LEAN-17-1021.00-L384 (cartographers and photogrammetrists, closest, rows 3516-3524 and 3527); the certified 19-2 dossiers at atlas 0cd867b, L248c2 (19-2043.00), L300 (19-2041.03) and L323 (19-2041.02); L056c1 (11-3013.00), L097c3 (11-9199.09) and L153c2 (25-4022.00) for single rows; each payload matched by its sha256; the uncertified L404 draft of 19-2041.00 was not used",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[minor] Row 18260 (and its followUp, the records basis and ownedEventsNote) never mention the Asset Registry (Settings > Business profile > Business Genome > assets, reachable in v1). Its LICENSE and SOFTWARE types hold a name, provider, identifier, a free-text owner and one expiry date, and create raises an asset.expiring_soon event dated 30 days before the expiry (business-assets....",
+          "[minor] Row 18260 is a borderline partial: the keeping of documentation is typed into free-text contact notes. It matches the certified precedents L384 row 3523 and L244c1 row 22227 (partial) and the split is stated, so it is accepted.",
+          "[minor] Record field lists ('name, company, phone and email') are not marked 'including'; the contact form holds more. The certified L400r2 and L397 dossiers use the same style.",
+          "[minor] followups.json source line names task 18257 as a basis of the draft, but row 18257's followUp says 'Not drafted'; rowsNote names 18270 and 18258 instead."
+        ]
+      }
+    },
+    {
+      "id": "25-1082.00",
+      "title": "Library Science Teachers, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L408",
+      "authorBatch": "L408",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-25-1082.00-L408r2.json",
+        "sha256": "99c2f40a2795c29e7e367990fd84981d8892d27012f4829b10fa971d335d6812",
+        "bytes": 85550,
+        "driveFileId": "1Q88Is2cC0u6vdFf2Dm89YBr8XMMZ8ncJ",
+        "receiptFile": "LEAN-25-1082.00-L408r2-receipt.json",
+        "receiptSha256": "5bf0adfd61fa2322d2f1d9235720dea2bef3a350b4772c6f46e3de4204335e49",
+        "receiptDriveFileId": "1NVTa2CnqdGe1NjMQiaB9q5FLaGLc39ud"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-1082.00-L408r2-reviewer-sonnet-L408r2.json",
+        "sha256": "fac2010cead60a3d368905162237fe8b2261acc8092deb2cdfd85cee1da9a1ee",
+        "branchPath": "reviews/LEAN/REVIEW-25-1082.00-L408r2-reviewer-sonnet-L408r2.json",
+        "driveFileId": "1OA1ttDibGFpGSrNovPrs2NYx9zRUfdUQ",
+        "receiptSha256": "c0da2975fc7adbfb334f3fcc736dc861202db9e9853f3d6c9c92675764e59ac4",
+        "receiptDriveFileId": "1WFtIwfZ6oJqyj7CCe55dEEaTmhR0BHEg",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-25-1082.00-L408r2.json), the highest revision, whose latest review (a delta review of r2 against r1) is a PASS. Tier C (relevance.tier C, score 25.8, relevance.csv:323; LC-D65 tierCAll lane file line 392); lane_check prints LANE_OK and lean_check LEAN_OK, rerun by this recorder on r2. The r1 payload (LEAN-25-1082.00-L408.json, sha256 5abf22e3143e9c0af25176f7605d5478dd7fff54808bd26e31048c04b7e0a567, batch 'L408', uploaded to Drive with a receipt, not certified) was HELD by reviewer-sonnet-L408. Why HOLD: productGapsNote gave task 6172 (prepare and deliver lectures) as 'missing (18 of 18 agree)', but by the labelled method over the 20 certified 25-1 dossiers at atlas 0cd867b it is 19 of 19: prec.py split the lecture statement on ' on topics such as ' before removing punctuation, so L239c1 row 5824 ('on topics, such as ...') was dropped; the row's own text already cited L239c1 row 5824, so the status was right and only the stated count was wrong. What changed in r2 (revision of L408, r 2, per its revision.changes): productGapsNote 6172 now 'missing (19 of 19 agree)'; the method label gains 'runs of spaces collapsed, then'; batch L408 becomes L408r2, timing.revisionUtc and the revision field added; every other per-task count was recomputed and is unchanged. The same reviewer family rechecked r2 as a delta (script diff of r1 and r2: only batch, revision, timing.revisionUtc and productGapsNote differ; all changes listed) and passed it. No status changed (r1 and r2 both: 25 rows: 0 covered, 7 partial (6171, 6181, 6178, 6185, 6188, 6183, 6184), 18 missing (20087, 6173, 20088, 6172, 6176, 6175, 6180, 6182, 20089, 6179, 20090, 6186, 6189, 6187, 6190, 6191, 21123, 6192); recorder's recount of r1: 0 covered, 7 partial, 18 missing). Rated for a lecturer at a small private, fee-charging postsecondary college in Trinidad and Tobago by author judgement (scopeStatement; UNVERIFIED); whether fee-charging colleges are in v1's audience is the owner question of L068 FU-ATLAS-STUDENT-RECORD, and no partial rests on it; no education, accreditation, library, privacy or labour law, body or regulator is named. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L408 and batch 'L408r2' (the r1 payload batch 'L408'); the r2 reviews declare reviewerSession session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408r2 (the r1 reviews reviewer-sonnet-L408; the brief names reviewer-sonnet-L408), recorded as found. The r1 HOLD review is kept as notes.holdReview. Not a supersession: 25-1082.00 was never lean-certified before.",
+        "counts": {
+          "rows": 25,
+          "covered": 0,
+          "partial": 7,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "6171",
+              "6181",
+              "6178",
+              "6185",
+              "6188",
+              "6183",
+              "6184"
+            ],
+            "missing": [
+              "20087",
+              "6173",
+              "20088",
+              "6172",
+              "6176",
+              "6175",
+              "6180",
+              "6182",
+              "20089",
+              "6179",
+              "20090",
+              "6186",
+              "6189",
+              "6187",
+              "6190",
+              "6191",
+              "21123",
+              "6192"
+            ]
+          }
+        },
+        "precedents": "new dossier, batch L408; as the author names them (notes.precedentsUsed): the 20 certified 25-1 dossiers listed in derivedFrom, read at atlas 0cd867b (L296 25-1011.00, L267, L299, L387, L239c1, L394, L378, L400r2, L377, L364r2, L291, L368r2, L324, L366, L395, L397, L289, L382r2, L357, L348), with L400r2 (25-1061.00), L397 (25-1122.00) and L239c1 (25-1043.00) closest; L153c2 (25-4022.00, librarians) as the related occupation and L389 (25-2031.00, row 6665) for row 21123; the per-task 'N of M agree' counts recomputed by the reviewer",
+        "keyflowosPin": "KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "The r1 hold (the 6172 count, 18 of 18 against 19 of 19) was repaired in r2 and stays in the r1 HOLD review; r1 minors that r2 did not change stay as backlog there: record field lists without 'including' (the L400r2 and L397 style); the ownedEventsNote wording on the 'training.' prefix (true, only loosely worded); 25-1065.00 (L399r3, recorded later in A446) not in the 20-dossier set, counts match at the named commit; partials 6178, 6183 and 6185 sit on the open L068 fee-charging-college question but are rated partial on pages any v1 business can reach, as certified L239c1 and L400r2 do.",
+          "[minor] The earlier minor notes (record field lists without 'including'; 'training.' wording in ownedEventsNote) are unchanged and not required."
+        ],
+        "holdReview": {
+          "file": "REVIEW-25-1082.00-L408-reviewer-sonnet-L408.json",
+          "result": "HOLD",
+          "sha256": "563bf5e8a2135abc659bf62e51346edcdb8cd9c6e8352643cdc6d422d0a65d5a",
+          "payloadSha256": "5abf22e3143e9c0af25176f7605d5478dd7fff54808bd26e31048c04b7e0a567",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408",
+          "branchPath": "reviews/LEAN/REVIEW-25-1082.00-L408-reviewer-sonnet-L408.json",
+          "driveFileId": "1kB5sJldbpxs9oBeBI1vr4MGH5XGTEmIM",
+          "receiptSha256": "ec69319f0c5f8a8946c2b0d78bc741a6c0bdf7ce81d8d936d7f184415d9ff1ee",
+          "receiptDriveFileId": "1Xe-_5hOtsfiIYx2_mU8Ko4_CE_S2dww_"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-1082.00-L408r2-reviewer-sonnet-L408r2.json",
+          "result": "PASS",
+          "sha256": "fac2010cead60a3d368905162237fe8b2261acc8092deb2cdfd85cee1da9a1ee",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408r2",
+          "payloadSha256": "99c2f40a2795c29e7e367990fd84981d8892d27012f4829b10fa971d335d6812"
+        },
+        "r1Payload": {
+          "file": "LEAN-25-1082.00-L408.json",
+          "sha256": "5abf22e3143e9c0af25176f7605d5478dd7fff54808bd26e31048c04b7e0a567",
+          "driveFileId": "1I9p0xaFFsHps8OPIc2j8C3L_TvmhugJM",
+          "receiptSha256": "3fe6f40a7459a00f7a6d681d1858777fa41665f43816a659018045a8e76129ad",
+          "receiptDriveFileId": "1CCdT02dlF-QlVHmcb4D9r6zfMf9_ALe1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L408",
+        "file": "LEAN-L408-followups-r2.json",
+        "sourceFile": "followups-r2.json (batch folder L408; the r2 revision of followups.json, the file of record, accepted by the PASS review named; followups.json (r1, sha256 a92cb2e2143ec82454f707882c2d57747cdaa3933ec38551b72a5eb45beaba6c, uploaded as LEAN-L408-followups.json, Drive 1ceFFdm3rLhcYaBsksCh1BeZEo8Co5aJT, receipt 1HldVo6COhX5wSYBigR9Wlpd2TQ_ZwO6X) was HELD and is superseded)",
+        "sha256": "f10738c236ff14655b808233783ca67a9df5e85f6eb12ced3a76f1b363494916",
+        "driveFileId": "144nRiSJOBSUtpcSwZ5U6VD3k13e3F-pU",
+        "receiptFile": "LEAN-L408-followups-r2-receipt.json",
+        "receiptSha256": "ad159f1da4afa2eb2e9fe0e2d0e1c44ccf2c6d8a93cece365cd80c48e7534e19",
+        "receiptDriveFileId": "1rx_0TCz3IZ9HLoMh8J6U1GrfyY0BoCdO",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L408",
+        "review": {
+          "file": "REVIEW-followups-L408r2-reviewer-sonnet-L408r2.json",
+          "result": "PASS",
+          "sha256": "239cda3dfb4116feb8240b59871f12201f49be00ec1fa9facffbf93cd5cea5ca",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408r2",
+          "model": "claude-sonnet-5-5",
+          "payloadSha256": "f10738c236ff14655b808233783ca67a9df5e85f6eb12ced3a76f1b363494916",
+          "branchPath": "reviews/LEAN/REVIEW-followups-L408r2-reviewer-sonnet-L408r2.json",
+          "driveFileId": "1h0AZBCFEp2VnLTZpgN5SCszivBGkoijo",
+          "receiptSha256": "47d2fe35d1446c16f4d79ea578faa43e8c562f39e0f3be3c9f5a2480efe2ce62",
+          "receiptDriveFileId": "1mjZkt8FDYIkjtw86vuFRo8TSCCkz63Gs"
+        },
+        "r1File": {
+          "file": "LEAN-L408-followups.json",
+          "sha256": "a92cb2e2143ec82454f707882c2d57747cdaa3933ec38551b72a5eb45beaba6c",
+          "driveFileId": "1ceFFdm3rLhcYaBsksCh1BeZEo8Co5aJT",
+          "receiptSha256": "7dec2dc1d272c20fded739ba665df18b908ea0cc3493b87dd2b834d26452b856",
+          "receiptDriveFileId": "1HldVo6COhX5wSYBigR9Wlpd2TQ_ZwO6X",
+          "review": {
+            "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408",
+            "result": "HOLD",
+            "file": "REVIEW-followups-L408-reviewer-sonnet-L408.json",
+            "sha256": "bc656e9755f52482a9916fb6b9a058ea4cfbb480b85349585903f38117627ac3",
+            "branchPath": "reviews/LEAN/REVIEW-followups-L408-reviewer-sonnet-L408.json",
+            "driveFileId": "13VaJchZO3FkLwMYqvo_jvOpB3oRnTmsO",
+            "receiptSha256": "3e4842f1e8e626489d5ad6d2d73166769832b64d6848f5d09962b94473114848",
+            "receiptDriveFileId": "1MeW_VGOEPzay71kQChfxe_tXKQSxo6Hd",
+            "note": "HOLD: FU-ATLAS-GEODATA-REGISTER part (2) presented a licence end date with a reminder as wholly missing, while the v1-reachable Asset Registry already keeps one expiry date per License entry and raises asset.expiring_soon on create"
+          }
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "ONE new row: FU-ATLAS-GEODATA-REGISTER (for 19-2099.01 row 18260, named also on rows 18270 and 18258): a register of the data sets and imagery a consultancy buys or receives with their terms of use (permitted use and pass-on to clients as fields), the link to the supplier, the data set and the clients served, and a reminder to a named member. As narrowed in r2: the Asset Registry (Settings > Business profile > Business Genome) already keeps one expiry date per License entry, lists it and raises asset.expiring_soon 30 days ahead on create, and the Content Licensing Agreement document type exists (cites at 6b50cc4fe6 read by the reviewer); no delivery to a named member is claimed.",
+          "NO amendment (amendsDrafts []): the 'geospatial' onboarding case is already in the L384 amendment of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING. The 25-1082.00 gaps are held by drafts named on its rows (L068, L239 amendment, L002 with L003, L049 point 4 with L183, L132 part 3, L023, L013, L004).",
+          "followups-r2.json (batch 'L408r2') changes only batch, revision, writtenUtc.revisionUtc, rows[0].source (names rows 18270 and 18258 in place of 18257, whose followUp says 'Not drafted') and rows[0].title (part (2) narrowed, 'Today' states what the Asset Registry covers). Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One block for batch L408: ONE new row (FU-ATLAS-GEODATA-REGISTER) and no amendment. Both followups.json (r1, HELD) and followups-r2.json (PASS) were uploaded with receipts; followups-r2.json is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L408 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A453-r1.json (tier C, the latest model), CL-LEAN-20261218-A440-r1.json and, for an r2 after a HOLD, CL-LEAN-20261217-A271-r1.json (L243): 19-2099.01 certified from its r1 (PASS); 25-1082.00 certified from its r2 (a delta review PASS) after a r1 HOLD kept as notes.holdReview; relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 6b50cc4fe6 (origin/main 6b50cc4fe602d93af5608f3b6e12b499bf928d06, commit time 2026-12-20 08:05:39 UTC, merge of PR #868 'feat/rr-key-run-budget-and-approval-honesty'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L408 (all three payloads, followups.json and followups-r2.json; batch 'L408' on r1 files, 'L408r2' on the r2 payload and followups-r2.json). Reviewers, as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408 (19-2099.01 PASS, 25-1082.00 r1 HOLD, followups r1 HOLD), session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L408r2 (25-1082.00 r2 PASS, followups-r2 PASS), model claude-sonnet-5-5 throughout; recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L408, L409 and L410 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 19-2099.01: 24 rows: 0 covered, 2 partial (18260, 18259), 22 missing (18270, 18256, 18258, 18265, 18267, 18261, 18262, 18257, 18264, 18271, 18277, 18276, 18263, 18273, 18266, 18275, 19774, 18268, 18269, 18274, 19773, 18272). 25-1082.00: 25 rows: 0 covered, 7 partial (6171, 6181, 6178, 6185, 6188, 6183, 6184), 18 missing (20087, 6173, 20088, 6172, 6176, 6175, 6180, 6182, 20089, 6179, 20090, 6186, 6189, 6187, 6190, 6191, 21123, 6192).",
+    "Follow-up rows: ONE new row, FU-ATLAS-GEODATA-REGISTER (data sets with their terms of use, clients and a licence reminder, beyond the Asset Registry's one expiry date and 30-day event). Amendments: none. Held by the drafts named on each row: every other gap.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): 19-2099.01 row 18260 (and its followUp wording 'licence terms and end date', still so after the r2 narrowing of the draft) does not name the Asset Registry License entry (one expiry date, 30-day reminder), not false and the partial stands; row 18260 a borderline partial matching L384 3523 and L244c1 22227; record field lists without 'including' on both dossiers; followups.json source line naming task 18257 (fixed in r2); 25-1082.00 'training.' emit-search wording; 25-1065.00 (L399r3) outside the 20-dossier set; partials 6178, 6183 and 6185 on the open L068 question.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; all were copied byte-exact to /home/claude/up/L408 and uploaded to Drive Claude/ (follow-up files as LEAN-L408-followups.json and LEAN-L408-followups-r2.json; the three payload revisions, five reviews, receipts), each read back byte-exact and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L408/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 678,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) before this ledger"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 680
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
