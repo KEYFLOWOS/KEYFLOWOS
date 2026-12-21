@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L452",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-4032.00-L452.json",
+  "sha256": "c8a13fd8466263a2be85752033fe6dc8a280e3023e645108b4abee5694610ca8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6d8738f1f94ea98d809489cc5c3d12fb6417859c3e7c93985c1a47c4dc20ce85"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "All 17 rows missing: tested each against the rating rule and reversed against L417 (51-4034.00, lathe operators, 18 rows all missing, including replace or sharpen tools 11999, inspect samples 11991, study blueprints 11992), L434 (51-4192.00, all missing) and L441 (51-9162.00): L441's only partials are ordering tooling (24013) and writing instruction sheets (11970), which this occupation has no task for. No task names a record or schedule the operator keeps; 11978 (change worn tools) and 11990 (sharpen) are physical, 11974/11988 are measuring and inspecting. No row should be partial.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 'the owner converts the accepted quote to an invoice and records the payment at revenue write (commerce.controller.ts:914-921)': lines 914-921 are POST businesses/:businessId/invoices (createInvoice, revenue write). The convert route is POST quotes/:quoteId/convert at commerce.controller.ts:1361 and a payment is a different route. Scope level (revenue write) is right.",
+   "fix": "Cite :1361 for the conversion and the payment route for the payment; no status changes."
+  },
+  {
+   "severity": "minor",
+   "text": "derivedFrom names L417, L381, L434 and the uncertified-by-reading 49-9041.00 L211c1 from O*NET's related list, but not L308 (47-5023.00 Earth Drillers), also certified and also in that list. Its record rows (13680, 13686) have no counterpart task here and its drilling and verifying rows are missing, so no rating is affected.",
+   "fix": "Optional: add L308 to derivedFrom."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'no role uses the Asset Registry' while rows 11982 and the owner's operations-write line name the Settings > Compliance equipment register (reusable-capabilities.controller.ts:423-431, owner only) as context. Wording only; both statements are true of what the rows do.",
+   "fix": "Optional: say 'no row relies on the equipment register'."
+  }
+ ],
+ "checked": "Hashes verified. lean_check LEAN_OK and lane_check LANE_OK for 51-4032.00. O*NET re-derived by script: all 17 tasks (16 Core, 1 Supplemental; ids, text, types, IM values, task_statements.csv:16147-16163 and rating rows), ordering, all 17 'above N' ranks, 6 software rows (30209-30214, hot 4, in demand 0), occupation_data.csv:851, related list 15702-15721 (certified members L417, L381, L434, 49-9041 L211c1 match the author's list; L308 not named); relevance.csv:851 tier C 20.2, CL-LANE-ALLOCATION:489. productGaps recounted: 0 covered, 0 partial, 17 missing. Cites resolved at de88c013c0 (git show, no checkout); read crm 600-607/1042-1046, quote 1291-1298/1254-1260, invoice 914-921, Product and StockMovement schema, stock-adjust reasons (six), inventory page, plans 360/408, trinidad-compliance-rules 60-67, approval types 15-25, policy-engine 174-184/212-222, autonomy 156, KEY AI 886, equipment register panel 119-125 and controller 423-431. Verified the dossier's 25 'certified Lxxx row N' citations (part of the 72 unique ones checked across both dossiers) for status and row against local payloads matched by sha256 (0 bad). Reproduced term search (boring 0, spindles 0, calipers/micrometers 0, coolants 0, drill 25 lines in 7 files, split 19+1+1+1+1+1+1), emit search (3 inventory lines, 14 booking), WORK-LEDGER searches (0 for machine shop; 5 production/work-order rows all unrelated), onboarding replay ('machine shop' and 'drilling and boring machine shop' -> Retail via 'shop'). Follow-up searches (drill press, boring mill, sharpen, coolant, dial indicator and zero reference all 0) reproduce. Row 11978 and 11982 stock and register text is context only and true (the movement log is read through GET inventory/movements with no write claim). ownedEvents empty, no prefix claimed, no phantom emitter. Roles: operator on the Staff preset needs nothing above it since no row is partial; no generator use. No law, board, licence, standard or regulated claim named; ttNote and licensing UNVERIFIED. Absolute-word sentences scanned by script (about 50 hits in this dossier) and sampled against code; string scan found no unclosed bracket, trailing ': .' or mid-list cut.",
+ "followUpVerdicts": {
+  "followups.json": "PASS: no new row and no amendment; L046 FU-ATLAS-PRODUCTION-ORDER with the L083 point (2) and L381 point (1) amendments, L011 FU-ATLAS-RECORD-FILING and L003 FU-ATLAS-EQUIPMENT-REGISTER exist and hold what the rows say; every other row is an act with no record (rating rule). Search counts reproduce."
+ }
+}

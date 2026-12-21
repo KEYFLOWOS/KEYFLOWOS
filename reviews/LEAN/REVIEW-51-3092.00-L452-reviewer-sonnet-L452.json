@@ -1,0 +1,55 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L452",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-3092.00-L452.json",
+  "sha256": "a225b4dea745b85892da73a5c7082bb93814539674e753be120a14be73f1effe"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6d8738f1f94ea98d809489cc5c3d12fb6417859c3e7c93985c1a47c4dc20ce85"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 4919 (productGaps[0].product) says the stock movement log is 'read through GET inventory/movements (marketplace.controller.ts:613), which needs storefront write and so stays with the owner'. False at the pin de88c013c0: the handler at :613 carries no @RequireModuleScope (the adjust route at :621-623 does; the class only runs ModuleScopeGuard, which returns true when a handler declares no requirement, module-scope.guard.ts:93-94), and HiddenModuleWrites gates only POST/PUT/PATCH/DELETE. Any member can read the log, and a Staff batchmaker reaches it from the Inventory page, whose door is revenue read, which roleAccess already gives them. Only the adjustment (POST inventory/adjust, :621-632) and Add Stock Record (:189-196) need storefront write. A false product claim about who can read the batch record.",
+   "fix": "Rewrite to say the movement log is read through GET inventory/movements (:613), which declares no module scope, so a member who opens the Inventory page at revenue read can read it, while writing a movement needs storefront write and stays with the owner. Check that roleAccess (batchmaker storefront read / revenue read) and the 4919 context sentence agree; no rating change."
+  },
+  {
+   "severity": "minor",
+   "text": "4919 partial tested hard: record production and test data per batch is a record duty and v1 keeps part of it (calendar event description at bookings write, which Staff holds; booking notes; contact note; one contact custom field value; stock additions and removals as movements with reason, note and member). Same basis as certified L317r2 11927, L428 14591, L443 14610, L209c1 8791 (all partial, statuses and ledgers verified by script). The calendar free text is the weakest part but the stock movements carry the record without it. Accepted.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "4934 partial (examine, feel, taste and document the results) rests only on 'document the results' as free text; the examining and tasting are named missing within the row, as the certified L424r2 16616, L101c3 4294 and L317r2 20819 rated, with reverse checks L386 19492 and L278 7485 (both missing, verified). Arguable but consistent; accepted.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "4936 partial (formulate or modify recipes) is the weakest partial: the task does not name a document, the generator drafts text with an AI model from the owner's context, and only the owner (or a head batchmaker given operations write plus settings read) can use it. The row says all this, the roleAccess is honest (Staff holds operations read only, documents.controller.ts:21 needs operations write) and it matches certified L317r2 11931, L025c1 1101, L061c2 11137 and L103c3 4166, under LC-D64(2). Accepted; revisit only if the lineage is re-ruled.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 'the owner converts the accepted quote to an invoice and records the payment at revenue write (commerce.controller.ts:914-921)': lines 914-921 are POST businesses/:businessId/invoices (createInvoice, revenue write). The convert route is POST quotes/:quoteId/convert at commerce.controller.ts:1361 and a payment is a different route. Scope level (revenue write) is right.",
+   "fix": "Cite :1361 for the conversion and the payment route for the payment; no status changes."
+  },
+  {
+   "severity": "minor",
+   "text": "Context the dossier omits: Settings > Compliance (nav-config.ts:292) has a 'FEFO Lots & UOM' workbench tab, but it posts three hard-coded sample lots (capability-engines-workbench.tsx:188-218) and the web app never calls PUT reusable-capabilities/lots, so 'no batch, lot or weight' on stock and 'planned, not built' hold. Worth one context clause, as L317r2 gave it.",
+   "fix": "Optional."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts and row statuses all match their named ledgers at atlas 3a67fc9 (72 'certified Lxxx row N' citations re-checked, 0 bad; 30 occupation/ledger pairs, 0 bad). Later ledgers moving the corpus would not make them wrong.",
+   "fix": "None."
+  }
+ ],
+ "checked": "Hashes of both payloads and followups.json verified. lean_check (pinned O*NET 31 CSVs) printed LEAN_OK and lane_check LANE_OK for 51-3092.00. O*NET re-derived by my own script: all 25 tasks (ids, text, Core 14 / Supplemental 11, IM values, task_statements.csv:16027-16051 and task_ratings row numbers), ordering, every 'above N' rank (25 of 25), 3 software rows (30182-30184, hot 1, in demand 0), occupation_data.csv:844, related list 15582-15601; relevance.csv:844 tier C 20.3 and CL-LANE-ALLOCATION:488. Recounted productGaps: 0 covered, 3 partial (4919, 4934, 4936), 22 missing, as stated. 246 path:line cites in both dossiers (88 unique) resolved at de88c013c0 with git show (no checkout); read the key ones: calendar create 448-451 and dialog 165-174, Mark done 324-329, Staff preset 113-114/126, documents.controller.ts:21 (operations write), status options 909-912, approval types 15-25, policy-engine 174-184/212-222, plans.ts 360/408, StockMovement and InventoryStock fields, 3 reason lists, custom field types (nine), v1-modules.ts procurement/suppliers deferred, trinidad-compliance-rules 60-67. Reproduced by script: term search (3,431 files; pasteuri/homogeni 0, ingredients 3, recipes 12 in 10 files, batch 443 in 94, drill 25 in 7), emit search (3 lines inventory.*, booking 14), WORK-LEDGER search (0 on six patterns, 5 on production/work orders), follow-up draft searches (0,0,0,0,0,0,0,1,2,7), onboarding replay of all four phrases, model-name search (no production order, work order, batch or recipe model). Verified 72 precedent citations for status and row against local payloads matched by sha256 and the 30 ledger names. Tested 4919, 4934, 4936 against the rating rule and siblings (L317r2, L209c1, L089c3); found the movement-log claim false (see hold). Sampled more than 30 of the 119 absolute-word sentences found by script in both dossiers against the code. Roles: 4936 relies on operations write plus settings read for the owner only. ownedEvents empty, no prefix claimed. No law, board, licence or regulated claim named; ttNote and licensing UNVERIFIED. String scan: no unclosed bracket, trailing ': .' or mid-list cut.",
+ "followUpVerdicts": {
+  "followups.json": "PASS: no new row and no amendment; every held gap checks: L046 FU-ATLAS-PRODUCTION-ORDER points (1)-(3),(5),(2); L083 amendment points (1)-(3); L137 point (4); L207 point (1); L317 amendment points (1),(2); L040 FU-ATLAS-PRODUCE-INTAKE points (1),(2); L004 FU-ATLAS-RECIPE-STOCK; L003 ROUTINE-CHECKLIST and EQUIPMENT-REGISTER; MD-INV-BATCH-EXPIRY-SERVER, MD-INV-RECALL-SERVER and MD-INV-BATCH-WEB exist at the cited PROGRAMME-PLAN-001 lines. Search counts reproduce."
+ }
+}

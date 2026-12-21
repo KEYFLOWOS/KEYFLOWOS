@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L452",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6d8738f1f94ea98d809489cc5c3d12fb6417859c3e7c93985c1a47c4dc20ce85"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-51-4032.00-L452.json",
+  "sha256": "c8a13fd8466263a2be85752033fe6dc8a280e3023e645108b4abee5694610ca8"
+ },
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Unchanged by r2 (not revised; r1 PASS stands). Hash re-verified; lean_check LEAN_OK and lane_check LANE_OK re-run.",
+   "fix": "None."
+  }
+ ],
+ "checked": "Delta round: verified sha256 of LEAN-51-4032.00-L452.json (c8a13fd8...) and followups.json equal to r1; re-ran lean_check (LEAN_OK) and lane_check (LANE_OK) for 51-4032.00. No content change since r1, so the r1 review of this dossier stands. I did not repeat the 51-3092.00 row-4919/4934 code checks here since they do not touch this dossier.",
+ "followUpVerdicts": {
+  "followups.json": "PASS (unchanged from r1; hash 6d8738f1 verified): no new row, no amendment; held-gap and count checks of the r1 review stand."
+ }
+}

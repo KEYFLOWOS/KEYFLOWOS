@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L452",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6d8738f1f94ea98d809489cc5c3d12fb6417859c3e7c93985c1a47c4dc20ce85"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-51-3092.00-L452r2.json",
+  "sha256": "005f7fd561c94570b486ca0f18f392799ce28d381cefb9ec457a0ba0c29edbe6"
+ },
+ "findings": [
+  {
+   "severity": "info",
+   "text": "r1 HOLD reason (row 4919: GET inventory/movements needs storefront write) is fixed. At pin de88c013c0, marketplace.controller.ts:613 (@Get inventory/movements) and :181 (@Get inventory) carry no @RequireModuleScope, while adjust (:621-623) and upsert (:189-196) do; module-scope.guard.ts:93-94 returns true when a handler names no requirement. inventory-command-center.tsx:87 is the Movements tab and :302-304 fetches inventory/movements; nav-config.ts:219,223 puts Inventory under the Sales hub (module revenue); Staff preset is read on revenue (team/page.tsx:114,126). The corrected rows 4919 and 4934, both roleAccess 'why' texts and roleAccessNote are true and consistent: a Staff batchmaker reads the log at revenue read, writing a movement needs storefront write.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "Journey step 4 fixed: POST quotes/:quoteId/convert is commerce.controller.ts:1360-1361 (RequireModuleScope revenue write, @Post), POST invoices/:invoiceId/payments is :2027-2028 (revenue write, @Post) - both lines read at the pin.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts and statuses cited in 4919/4934 match their named ledgers (verified in r1); later ledgers moving the corpus do not make them wrong.",
+   "fix": "None."
+  }
+ ],
+ "checked": "Verified sha256 of LEAN-51-3092.00-L452r2.json and followups.json. lean_check printed LEAN_OK and lane_check LANE_OK on the r2 payload. Flattened JSON diff of r1 vs r2 by script: changes are exactly batch id, journey[4].step, productGaps[0] and [13] product text, roleAccess[7] and [8] why, roleAccessNote, and the new revision/timing.r2 blocks; revision.changes (7 entries) lists every one. Recounted productGaps statuses: 22 missing, 3 partial, 0 covered, identical to r1 and to the stated counts; no status changed. Read at de88c013c0 with git show: marketplace.controller.ts 176-196, 608-634 and controller guard line 48; module-scope.guard.ts 85-100; inventory-command-center.tsx 85-89, 300-306, 1133; nav-config.ts 217-225; commerce.controller.ts 1358-1362, 2025-2029 and route-line grep; team/page.tsx 113-114,126. String scan of every string for unbalanced brackets or a cut ending: none (the only ': .' hit is the text describing the scan itself; the 'document generator' ending is a complete clause). Absolute-word claims in the changed text ('declares no module scope', 'stays with the owner') checked against the code. Everything else is unchanged from r1, whose full review found no other hold.",
+ "followUpVerdicts": {
+  "followups.json": "PASS (unchanged from r1; hash 6d8738f1 verified): no new row, no amendment; held-gap and count checks of the r1 review stand."
+ }
+}
