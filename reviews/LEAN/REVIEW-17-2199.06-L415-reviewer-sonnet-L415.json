@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L415",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2199.06-L415.json",
+  "sha256": "d8dff4020ca31ba6c11a27bb454e0bd7e721b9fd4c0aa495cd056f7bd4e579fb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c6f438bc4f0610d603eb621a879b2ad7147ade3707c597b34d05b39dac03dcdf"
+ },
+ "result": "HOLD",
+ "checked": "17-2199.06 (Microsystems Engineers). Hashes of both payloads and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by an independent script on the pinned CSVs: 31 task ids, texts, Task Types (8 Core, 17 Supplemental, 6 untyped), IM importance (25 rated), task_statements and task_ratings row numbers (3690-3720; 31898-32122, 225 rows), all 89 software rows with Hot Technology (30 Y) and In Demand (0 Y), occupation_data:183, relevance.csv:183 and 0 emerging_tasks rows all match; the six untyped tasks (19656-19661) carry null taskType and importance exactly as the certified L244c1 (revision of L244r2) does, and the importance ranks ('above N', 25 of them) and ordering reproduce. All 248 path:line cites resolve at 2923f089ca (git show; none out of range); key cites read: documents.controller.ts:21 (HiddenModuleWrites legal, operations), documents-tab.tsx:291-295 and :654-656 (type, title, context, tone), page.tsx:909-912 (Draft/In Review/Approved/Archived) and :725 (.txt download), documents.service.ts:516-526, document-taxonomy.ts:224/301/302/305, uploads.controller.ts:9-22 (allow-list written with 'includes'), commerce-actions.dto.ts:117-128, approvals/page.tsx:152-160 and the Purchase Order option, approval-request.service.ts:15-25,145-161, quotes public accept :1260-1269, v1-modules.ts:515-520 (Projects deferred, not counted), schema ContactNote/ContactTask/DocumentInstance (no contact field). Term-search counts reproduced by script over 3,438 files (MEMS 0 ... patents 4, BOMs 2, specifications 10 lines in 7 files); onboarding replay reproduced (design -> Consulting 1.1; 'microsystems engineering' -> fallback); the ownedEvents emit search reproduces at 0 and no prefix is claimed. All 67 precedent citations ('certified Lnnn row N (text; occ, status, ledger)') matched against the certified payloads (sha256 equal to the ledgers) for row existence, occupation, text and status: 67 of 67 agree. Statuses recounted by script: 0 covered, 7 partial, 24 missing, as stated. Absolute-word sentences scanned (83 hits) and 20 tested against code: no CAD type in the allow-list, no upload filed against a contact or generated document, no patent/invention/bill-of-materials/schematic line in document-taxonomy.ts, Gmail send has no attachment, PO request has no item or amount field, no Asset Registry use, journeyNote, Staff preset levels, calendar dialog fields; all true. No legal, board, licence or 'regulated' claim is made (ttNote and licensing UNVERIFIED). roleAccess is honest: every role that uses the generator holds operations write and settings read; ownedEvents [] honest. Seven partials tested against the rating rule and certified 17-2 precedents by script: 16492, 16502, 16489, 16488, 16487 stand on the cited same-group partials (L253c1 1403, L284 1429, L365 16566/16573, L277 20197, L401r2 16538, L373 21906). 16500 and 16501 do not: see the hold.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Rows 16500 (develop or validate materials characterization procedures such as thermal withstand, fatigue, notch sensitivity, abrasion or hardness tests) and 16501 (develop or validate product-specific test protocols, acceptance thresholds or inspection tools) are rated partial on 'writing the procedure with the document generator'. Neither task names a document. The certified 17-2 row L284 1431 (17-2141.00, 'Design test control apparatus or equipment or develop procedures for testing products', missing, CL-LEAN-20261218-A334-r1.json) rates developing test procedures missing as 'design and test planning ... planning rows are missing even where a document can describe the plan', naming the same Standard Operating Procedure workaround. L253c1 1402 (17-2112.00, 'Formulate sampling procedures and designs and develop forms and instructions for recording, evaluating and reporting quality and reliability data', missing, A293) is the same. Neither is cited in either row, and the rows' 'differs from' sibling is L277 1379 only, so the disagreement with two certified rows of the same minor group is unexplained. Certified rows of other groups agree with L284 1431: L358r2 14763 (15-1299.01, develop testing routines and procedures, missing), L230r5 14638 (15-1253.00, design test plans, scenarios, scripts or procedures, missing), L300 16890 (19-2041.03, develop or test protocols, missing). The partial precedents used (L365 16566, L277 20197) name standards, SOPs or documentation; 16500 and 16501 name test methods, thresholds and inspection tools, which are engineering and planning acts (rating rule). Under LC-D64 only the tasks that name a written document (16492, 16502, 16489, 16488) fit.",
+   "fix": "Rate 16500 and 16501 missing, naming L284 1431 and L253c1 1402 as the rating precedents and the Standard Operating Procedure / Quality Control Checklist drafts as context only; or keep either partial and say, naming L284 1431 and L253c1 1402, why it differs. Then restate the counts everywhere they appear (5 partial and 26 missing if both change: productGapsNote first sentence and its list of document-naming rows; roleAccess Engineer operations why 'tasks ... 16500, 16501'; records basis lists 16500, 16501) and re-run lean_check and lane_check."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16502 ('formal documentation ... quality control protocols, process control checklists, data collection, or reporting') is partial on the writing and names no sibling that differs; L253c1 1402 (missing, forms and instructions for recording quality data) is the nearest same-group row. It stands because the task names formal documentation, but the row should say so.",
+   "fix": "Add L253c1 1402 to the 'differs from' clause of 16502."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'an emit call whose event name starts with ...' finds 0 lines; the script (evmap.py) matches only .emit('literal. A business event is also emitted with an eventType: field (calendar-action-intelligence.service.ts:61-63), and an outbound webhook event 'test.ping' exists (webhook-dispatcher.service.ts:132, 144, not a business-event emit). The 0 reproduces for the literal .emit pattern and the empty ownedEvents is honest.",
+   "fix": "Say 'an .emit(\"name...\") call with a string literal' in the label."
+  },
+  {
+   "severity": "minor",
+   "text": "Draft-index counts in followups.json (858 files, 751 entries) are now 859 and 752 because another batch landed; the file says they grow. Every pattern count in it reproduces. followups.json rows and amendsDrafts are empty and the holder drafts name the gaps (see checked in followups verdict below).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: followups.json: rows [] and amendsDrafts [] both empty, so no newness or base-draft check applies; each gap the dossiers name as held was opened in its holder. WORK-LEDGER.json at 2923f089ca: 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce, and all 17 searched patterns find 0 rows. Draft index rebuilt by script over drive/LEAN-L*-followups*.json and lean-L*/followups*.json (L415 excluded): now 859 files and 752 entries (the file says 858 and 751 at 07:26 UTC and says counts grow); every pattern count reproduces (IEPs?, mainstream, MEMS, microsystem, microelectromechanical, wafer, schematic, test protocols?, characterization, failure analys, statistical process, vendor qualif, customer documentation: 0; elementary 1; special.?(education|needs) 7; disabilit 4; bills? of materials? 2; patent 2; invention 2). Holders read: L068 FU-ATLAS-STUDENT-RECORD parts (1) programmes and courses and (4) results; L073 amendment points (0) to (7), (6) special needs and support plan behind an owner ruling, (4) behaviour record; L252 amendment point (1) learning objectives; the other cited ids exist in the files named (21 files, all present). Verdict: no new row is needed and none is claimed.",
+   "fix": "none"
+  }
+ ]
+}

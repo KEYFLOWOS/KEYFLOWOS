@@ -1,0 +1,360 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261221-A460-r1",
+ "ledgerSequence": "A460",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L414 and L415",
+ "timestampUtc": "2026-12-21T07:53:59Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L414",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "25-2051.00",
+  "19-4061.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "25-2051.00",
+   "title": "Special Education Teachers, Preschool",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L414",
+   "authorBatch": "L414",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-25-2051.00-L414r2.json",
+    "sha256": "f3a7f4ce4682d6562460979543026ef6046ccdbf4bd7f746300b4369c0300de0",
+    "bytes": 98715,
+    "driveFileId": "1Jsp9nokhddkr4tidtUn6QM9CNQaCqn3E",
+    "receiptFile": "LEAN-25-2051.00-L414r2-receipt.json",
+    "receiptSha256": "d6e19a5438f1e8586164b83cd98707dddb962c793f36b29d48d1c56dbc39be99",
+    "receiptDriveFileId": "1cJ0CQZSc1V-3dgxp86h3HXWsF_OBY8WF"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r2",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-25-2051.00-L414r2-reviewer-sonnet-L414r2.json",
+    "sha256": "02a1918b9b3351b998c3866f75c45868d513e008ca7b90b5f42e7233e46de303",
+    "branchPath": "reviews/LEAN/REVIEW-25-2051.00-L414r2-reviewer-sonnet-L414r2.json",
+    "driveFileId": "1QgjCVN93mXrKn52_-mbNhVd5gHtE2D_v",
+    "receiptFile": "REVIEW-25-2051.00-L414r2-reviewer-sonnet-L414r2-receipt.json",
+    "receiptSha256": "384225a09000b8366ef510de7b174853bc04b52757ca5ed5a0d02c9cbad9d262",
+    "receiptDriveFileId": "1MlippRvTrM5shwRD-xSbtgZPjqSMsIdY",
+    "findingsBacklog": "minor findings stay in the review files as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload (LEAN-25-2051.00-L414r2.json), the highest revision, whose latest review (REVIEW-25-2051.00-L414r2-reviewer-sonnet-L414r2.json) is a PASS (delta recheck on r2). The r1 payload (LEAN-25-2051.00-L414.json, sha256 cea4bbdbf3baea56c1d4375e03cc2e4997464e2c6e1f311384f2b5a16b5b5134, uploaded to Drive with a receipt, not certified) was PASSED by reviewer-sonnet-L414 with minors (kept as notes.priorReview). No HOLD for this occupation. Why r2: wording only (the revision field), made after the r1 review: the L406 sibling dossiers were certified by CL-LEAN-20261221-A452-r1.json after r1 was written, so the r1 'ledger pending' wording was stale (derivedFrom, scopeStatement, notes.followUpFilesNote, batch field). No row, status or count changed: the r2 delta review diffed r1 against r2 by script and the recorder's own diff of the two payloads finds all 36 statuses identical. Tier C (relevance.tier C, score 25.5, research/RP-DOSSIER-PURPOSE/relevance.csv:344; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 25-2051.00: 36 rows: 0 covered, 4 partial (19093, 19097, 19096, 19091), 32 missing (19068, 19065, 19085, 19064, 19084, 19067, 19079, 19094, 19074, 19076, 19082, 19090, 19073, 19072, 19098, 19075, 19087, 19086, 19069, 19070, 19066, 19063, 19083, 19077, 19071, 19092, 19088, 19095, 19089, 19080, 19078, 19081). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L414, batch 'L414r2', as found. Reviewer sessions as found: r2 review session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r2 (the certifying review), r1 review reviewer-sonnet-L414; model claude-sonnet-5-5 in both. Not a supersession: 25-2051.00 was never lean-certified before.",
+    "counts": {
+     "rows": 36,
+     "covered": 0,
+     "partial": 4,
+     "missing": 32,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "19093",
+       "19097",
+       "19096",
+       "19091"
+      ],
+      "missing": [
+       "19068",
+       "19065",
+       "19085",
+       "19064",
+       "19084",
+       "19067",
+       "19079",
+       "19094",
+       "19074",
+       "19076",
+       "19082",
+       "19090",
+       "19073",
+       "19072",
+       "19098",
+       "19075",
+       "19087",
+       "19086",
+       "19069",
+       "19070",
+       "19066",
+       "19063",
+       "19083",
+       "19077",
+       "19071",
+       "19092",
+       "19088",
+       "19095",
+       "19089",
+       "19080",
+       "19078",
+       "19081"
+      ]
+     }
+    },
+    "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each payload the current certified payload of its id named by python3 /home/user/work/scratch/certified.py (latest ledger wins), found in /home/user/work/payloads/ or downloaded from its Drive file (L146c1 and L271r2 this session, by the exact blob path the download returned), matched by sha256 before use (prec.py asserts each hash), and the certifying ledger read for the id in its leanCertified list: L383 (25-2058.00, LEAN-25-2058.00-L383.json, sha256 140877065c3a220d1d3ba4561025c73ebdbca4444134caab7a6683c069c5068f, certified by CL-LEAN-20261218-A431-r1.json); L312 (25-2012.00, LEAN-25-2012.00-L312.json, sha256 fbf7687af3ac9d9e54d9e365d398f1f8ec4640034cbfcb7a01bcfa792ca10fa0, certified by CL-LEAN-20261218-A362-r1.json); L288 (25-2021.00, LEAN-25-2021.00-L288.json, sha256 d4c5b9c7ab1ce9f15c46e022e8119bb80c912315135982dc5182de38b3ce3c03, certified by CL-LEAN-20261218-A337-r1.json); L396 (25-2032.00, LEAN-25-2032.00-L396.json, sha256 1ab1e654655db6568666549bb85aa6665cb1c1920cae5e4a916923cad4279739, certified by CL-LEAN-20261221-A442-r1.json); L389 (25-2031.00, LEAN-25-2031.00-L389.json, sha256 bfb3c6ec7f204d2dd7010e9b144ff0ad922282ae6b43f6bcbe9ac4566e23a4c3, certified by CL-LEAN-20261218-A436-r1.json); L286r2 (25-2023.00, LEAN-25-2023.00-L286r2.json, sha256 e1ede56d15781fac5f6280cd046f701c4f1dd0cd6bd070a378c0784fca6f7fce, certified by CL-LEAN-20261218-A342-r1.json); L220c1 (25-9042.00, LEAN-25-9042.00-L220c1.json, sha256 9048eb093eef695bfa80f4b5a1a70ee467333457d5ee5ecd5436d83cba5b6f3f, certified by CL-LEAN-20261217-A294-r1.json); L045c1 (39-9011.00, LEAN-39-9011.00-L045c1.json, sha256 d24d5bc16084b6f5365c033a3c2a5c054398880fc9a975c97baec64cddbc6b4e, certified by CL-LEAN-20261217-A268-r1.json). No corpus count is stated. Ledger statuses were read at atlas commit 6b3d737. The 25-2 dossiers named are those certified.py lists for prefix 25-2 that were read here (L383, L312, L288, L396, L389, L286r2), with L220c1 (25-9042.00) and L045c1 (39-9011.00) for the reverse error.",
+    "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+    "minorFindings": [
+     "[note] r2 review N1: Wording-only revision, correctly scoped and listed; no row, status or count changed.",
+     "[note] r1 review (priorReview) N1: No wrong fact, false product claim or missing field found. Counts (36 tasks, 36/0, ranks, 0/4/32, 3,438 files, term hits, 12 software rows, Hot 5) reproduce as labelled.",
+     "[minor] r1 review (priorReview) M1: derivedFrom, notes.followUpFilesNote and the sibling references call the L406 dossiers 'reviewed but not yet certified, ledger pending'. CL-LEAN-20261221-A452-r1.json now certifies 25-2055.00-L406 (sha256 1789f18d...) and 19-3093.00-L406; the wording is stale. Statuses of all rows with the same O*NET text as 25-2055.00-L406 are equal.",
+     "[minor] r1 review (priorReview) M2: A booking for a child's family with the assistant as staff member, under a neutral Service name, still shows that the child receives one-to-one support; the dossier hides the name, not the arrangement. Certified L383 and L406 do the same and the name is neutral (OQ-ALB-01), so this is a note.",
+     "[minor] r1 review (priorReview) M3: Consistency with the 19-4061.00 dossier of the same batch: here children are contacts with attendance notes (partial 19093, 19097) with no owner ruling needed beyond point (6); 19-4061.00 refuses the same ground for study participants. The two dossiers should state the same rule once H1 of the 19-4061.00 review is repaired."
+    ],
+    "priorReview": {
+     "file": "REVIEW-25-2051.00-L414-reviewer-sonnet-L414.json",
+     "result": "PASS",
+     "sha256": "a656934255aed275929c97cf25b32e22d576a55d70394479dec3c2e84740b80d",
+     "payloadSha256": "cea4bbdbf3baea56c1d4375e03cc2e4997464e2c6e1f311384f2b5a16b5b5134",
+     "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414",
+     "model": "claude-sonnet-5-5",
+     "branchPath": "reviews/LEAN/REVIEW-25-2051.00-L414-reviewer-sonnet-L414.json",
+     "driveFileId": "13LSGwf2HMRWaeliUxssklaKT3YcBNBjS",
+     "receiptFile": "REVIEW-25-2051.00-L414-reviewer-sonnet-L414-receipt.json",
+     "receiptSha256": "de535856f0f09cb500ed8268fc90b23c4ee1d53b8c6864c135f814cc80dac36f",
+     "receiptDriveFileId": "1oe3-48lI8zGfc0HbbriO4dU8Q1HleFVX"
+    }
+   }
+  },
+  {
+   "id": "19-4061.00",
+   "title": "Social Science Research Assistants",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L414",
+   "authorBatch": "L414",
+   "relevanceTier": "C",
+   "payload": {
+    "file": "LEAN-19-4061.00-L414r3.json",
+    "sha256": "be0ac72d722492cbd803fa3e146e4c679259d9612658426afc4c19c32b5f38b9",
+    "bytes": 92544,
+    "driveFileId": "1IshWbL4cqp6hzdxf83lZuFteJF-MyJvg",
+    "receiptFile": "LEAN-19-4061.00-L414r3-receipt.json",
+    "receiptSha256": "f07f624ab196076b35efd04e8be6b6fc68b66ce9853253b160fedf4abbf07720",
+    "receiptDriveFileId": "1igwR2e95iKXc2dB-Dt7_MTk6BkFt2M0Z"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r3",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-19-4061.00-L414r3-reviewer-sonnet-L414r3.json",
+    "sha256": "8af0827984ddf28bd9f14788b97409edb7edb5f664024e461e781bfe68f5856f",
+    "branchPath": "reviews/LEAN/REVIEW-19-4061.00-L414r3-reviewer-sonnet-L414r3.json",
+    "driveFileId": "1WB95wJQlnIhGr4Ik4K8pm9HQOaCfkNfR",
+    "receiptFile": "REVIEW-19-4061.00-L414r3-reviewer-sonnet-L414r3-receipt.json",
+    "receiptSha256": "fd7619e532d6aa060efafbc67eb9d42144950fc1bb83b87cce3e18c371652ad6",
+    "receiptDriveFileId": "1ZIRcqNExRKVed5rw9-MdMmhbGGOmNaES",
+    "findingsBacklog": "minor findings stay in the review files as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r3 payload (LEAN-19-4061.00-L414r3.json), the highest revision, whose latest review (REVIEW-19-4061.00-L414r3-reviewer-sonnet-L414r3.json) is a PASS (delta recheck on r3, diffed against r2). The r1 payload (LEAN-19-4061.00-L414.json, sha256 8b7de5edb03b5cce83a8571699e9486448c5f9bcab418174f9c3245b7910ad59) was HELD by reviewer-sonnet-L414 and the r2 payload (LEAN-19-4061.00-L414r2.json, sha256 56f28881ac5f1ff3e88e0e1d0d2bd4614b9a3627deb8e821f93b241225b5036c) was HELD by reviewer-sonnet-L414r2; both were uploaded to Drive with receipts and not certified; both HOLD reviews are kept as notes.holdReview. Why the holds happened and what changed: r1 rated the data, scheduling and tracking rows missing on a premise that came from an orchestrator instruction (research participants' data kept out of KEYFLOW until the owner rules), not from an owner ruling; that instruction has since been withdrawn, and the reviewer found the certified siblings (L271r2, L314, L406) rate the same ground partial. r2 re-rated nine rows partial but three of them rested on stored participants' answers, an open owner question (L271), which a partial may not do. r3 rests no partial on stored answers (details in notes.holdReview.why). Tier C (relevance.tier C, score 25.5, research/RP-DOSSIER-PURPOSE/relevance.csv:266; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19-4061.00: 22 rows: 0 covered, 9 partial (12956, 12952, 12962, 12967, 12968, 12969, 12972, 12965, 12970), 13 missing (12963, 12953, 12957, 12955, 12959, 12960, 12961, 12954, 12966, 12958, 12964, 12971, 12973). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L414, batch 'L414r3' (r1 'L414', r2 'L414r2'), as found. Reviewer sessions as found: the certifying r3 review is by session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r3 (the brief names reviewer-sonnet-L414; each review file names its own session and the entry records the certifying review's), the holds by reviewer-sonnet-L414 (r1) and reviewer-sonnet-L414r2 (r2); model claude-sonnet-5-5 in all. Not a supersession: 19-4061.00 was never lean-certified before.",
+    "counts": {
+     "rows": 22,
+     "covered": 0,
+     "partial": 9,
+     "missing": 13,
+     "dutyIds": {
+      "covered": [],
+      "partial": [
+       "12956",
+       "12952",
+       "12962",
+       "12967",
+       "12968",
+       "12969",
+       "12972",
+       "12965",
+       "12970"
+      ],
+      "missing": [
+       "12963",
+       "12953",
+       "12957",
+       "12955",
+       "12959",
+       "12960",
+       "12961",
+       "12954",
+       "12966",
+       "12958",
+       "12964",
+       "12971",
+       "12973"
+      ]
+     }
+    },
+    "precedents": "As named by the author in the certified payload (notes.precedentsUsed): Precedents read, each payload the current certified payload of its id named by python3 /home/user/work/scratch/certified.py (latest ledger wins), found in /home/user/work/payloads/ or downloaded from its Drive file (L146c1, L271r2, L104c3, L013c1 and L042c2 this session, by the exact blob path each download returned), matched by sha256 before use (prec.py asserts each hash), and the certifying ledger read for the id in its leanCertified list: L271r2 (19-3041.00, LEAN-19-3041.00-L271r2.json, sha256 3821577d3ad0ec7a3026790c662eb636d4a125b981891ebd3606d497fcfc334c, certified by CL-LEAN-20261218-A324-r1.json); L314 (19-3022.00, LEAN-19-3022.00-L314.json, sha256 92bff942241ccde08dd4e2a4a67f52c4f086fb06ae03ba4066db725655de6a62, certified by CL-LEAN-20261218-A364-r1.json); L146c1 (43-9111.00, LEAN-43-9111.00-L146c1.json, sha256 4a6ab11ef8030356f2af1977840dc42e43aa439a40b4ac6eb7264ca9696e9d38, certified by CL-LEAN-20261216-A258-r1.json); L372 (15-2041.01, LEAN-15-2041.01-L372.json, sha256 855e5d21f3d7ccfbded06fd25417561c8dc117b7b0f6f9dd72a6665323276816, certified by CL-LEAN-20261218-A419-r1.json); L400 (19-3032.00, LEAN-19-3032.00-L400.json, sha256 3c9389f7476ab127f910e9b8fc9c783622fb6649e4ede301a99f333e14ee9e9f, certified by CL-LEAN-20261221-A445-r1.json); L294 (19-4071.00, LEAN-19-4071.00-L294.json, sha256 e884931ef38b69336f248987d8c9e7e8f14b8dfed34074544d4c28395e62f1d5, certified by CL-LEAN-20261218-A341-r1.json); L374r2 (19-4092.00, LEAN-19-4092.00-L374r2.json, sha256 ade32f87a3f98e0b62d4ef9c92e996c86b6957b16455b83ac2ba2c08ac94c968, certified by CL-LEAN-20261218-A424-r1.json); L383 (25-2058.00, LEAN-25-2058.00-L383.json, sha256 140877065c3a220d1d3ba4561025c73ebdbca4444134caab7a6683c069c5068f, certified by CL-LEAN-20261218-A431-r1.json); L220c1 (25-9042.00, LEAN-25-9042.00-L220c1.json, sha256 9048eb093eef695bfa80f4b5a1a70ee467333457d5ee5ecd5436d83cba5b6f3f, certified by CL-LEAN-20261217-A294-r1.json); L406 (19-3093.00, LEAN-19-3093.00-L406.json, sha256 8db50573c1ed15cc47f51582416ac3c8deedc3c831f641229585fd4510d5a154, certified by CL-LEAN-20261221-A452-r1.json); L237c2 (25-3041.00, LEAN-25-3041.00-L237c2.json, sha256 e54cce02509daac8018bfb73abb63e8e48346e8294b2ab60b3147975d6778b04, certified by CL-LEAN-20261217-A311-r1.json); L013c1 (43-6014.00, LEAN-43-6014.00-L013c1.json, sha256 e0c1b8bbd73941f2869af7f8751ddab00dcfb687ad3b5dc8af6790d3d766d411, certified by CL-LEAN-20261217-A269-r1.json); L104c3 (21-1013.00, LEAN-21-1013.00-L104c3.json, sha256 ef7cb3b32acdd8d38bbaca109f2d623040702673ccbb138ba9becb97d26d6edd, certified by CL-LEAN-20261217-A311-r1.json); L060c1 (53-6031.00, LEAN-53-6031.00-L060c1.json, sha256 dcf9c36e88bea917472d123b4545769aad29ae2e67fc3a332dd71b32ff26c3df, certified by CL-LEAN-20261217-A307-r1.json); L189c1 (13-1151.00, LEAN-13-1151.00-L189c1.json, sha256 2d864c0e4fc72ba02c343fd75de141d6321df33fbe7d416da313a9bc43d8b1ca, certified by CL-LEAN-20261217-A293-r1.json); L042c2 (39-9041.00, LEAN-39-9041.00-L042c2.json, sha256 e874c15c783423a6cfdd3bf9ffdc8b8ac4feeb8be5c6aac3e49fba8a0b010e1c, certified by CL-LEAN-20261218-A313-r1.json). No corpus count is stated. Ledger statuses were read at atlas commit 756a170. The 19-4 dossiers certified.py lists (L294, 19-4071.00; L374r2, 19-4092.00) were read for the minor group; neither is a research assistant role, and L374r2 is named here only as read.",
+    "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+    "minorFindings": [
+     "[note] r3 review N1: The r2 holds are repaired; the dossier is consistent with the rule that no partial rests on stored participant answers.",
+     "[minor] r3 review M1: 12969 still allows dated contact notes (free text up to 10,000 characters); the row limits them to status and follow-up reasons, which is author wording the product does not enforce.",
+     "[minor] r3 review M2: 12964 is missing while L314 7548 is partial on answers in custom fields; the dossier says so and gives the open owner question as the reason, which is the stated rule.",
+     "OWNER NOTE (not a finding of the dossier): certified L271r2 5467 and L314 7548 and 7550 rate rows partial on stored participant answers (answers in contact custom fields, interview notes as contact notes), which the L271 open owner question (who may read participants' answers) leaves unruled; this dossier does not rate on that ground (12964 is missing, 12962 and 12967 rest on records and a calendar event), so the corpus is not uniform. Listed for the owner; not re-rated here.",
+     "The r1 minors M1-M4 and the r2 minors M1-M3 (in the holdReview files): their substance was repaired in r2 and r3 (r2 timing field, 12969 and 12965 wording) or stays as backlog in those review files."
+    ],
+    "holdReview": {
+     "reviews": [
+      {
+       "file": "REVIEW-19-4061.00-L414-reviewer-sonnet-L414.json",
+       "result": "HOLD",
+       "sha256": "833293fc3fa3d6d8b5549ae4501e75ecfe014e67ffa89c02557138e205b6e329",
+       "payloadSha256": "8b7de5edb03b5cce83a8571699e9486448c5f9bcab418174f9c3245b7910ad59",
+       "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414",
+       "model": "claude-sonnet-5-5",
+       "branchPath": "reviews/LEAN/REVIEW-19-4061.00-L414-reviewer-sonnet-L414.json",
+       "driveFileId": "1HKE7T9h7tfTF_vEFRovQKP06bW2XyU68",
+       "receiptFile": "REVIEW-19-4061.00-L414-reviewer-sonnet-L414-receipt.json",
+       "receiptSha256": "b5c74c77c2c252680c099c5fa1f8b42a6cc0759594a59b9c325662a620da8489",
+       "receiptDriveFileId": "1AAzZDU1xmPzDuSN3geu6mcKoFOLjIYQA"
+      },
+      {
+       "file": "REVIEW-19-4061.00-L414r2-reviewer-sonnet-L414r2.json",
+       "result": "HOLD",
+       "sha256": "d6b96d6c81cfec7f56e26a96455bcfa37dcf53f55588b05b3d5a82a9d9b2ebb8",
+       "payloadSha256": "56f28881ac5f1ff3e88e0e1d0d2bd4614b9a3627deb8e821f93b241225b5036c",
+       "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r2",
+       "model": "claude-sonnet-5-5",
+       "branchPath": "reviews/LEAN/REVIEW-19-4061.00-L414r2-reviewer-sonnet-L414r2.json",
+       "driveFileId": "1Nh4IqEQveopym2cXnYjIL10MXvPlHtO1",
+       "receiptFile": "REVIEW-19-4061.00-L414r2-reviewer-sonnet-L414r2-receipt.json",
+       "receiptSha256": "4317d34347e9d4cc95fc81adb18f0cc5e459c5a4f139a81aff54df89912cafd5",
+       "receiptDriveFileId": "10Muw2Rv2IYL2gEwUtuml7tOIhxmiZX86"
+      }
+     ],
+     "why": "TWO HOLDS. r1 (HOLD by reviewer-sonnet-L414; findings H1-H4): the dossier's data, scheduling and tracking block was rated missing on the premise that research data about study participants stays outside KEYFLOW until the owner rules, which the author took from an orchestrator instruction at authoring time and not from an owner ruling (that instruction has since been withdrawn). The reviewer found no decision in /home/atlas/decisions saying so, found L068 FU-ATLAS-STUDY-ADMIN misread (its owner question is whether a clinical research site is in v1's audience, with the L271 amendment opening non-clinical studies), and found certified siblings rating the same ground partial (L271r2 5467 and 5468, L314 7548, 7550, 7555, 7556, L406 3733). Rows 12968 (recruit and schedule), 12967 (interview) and 12969 (tracking and follow-up) were held for re-rating; r1 counts 0 covered, 1 partial (12972), 21 missing. r2 (HOLD by reviewer-sonnet-L414r2; findings H1, H2): the r2 repair moved nine rows from missing to partial (12956, 12952, 12962, 12967, 12968, 12969, 12964, 12965, 12970; counts 0/10/12), but 12962 (data entry), 12964 (coding) and 12967 (interview) were partial only on participants' answers typed into contact custom fields and interview notes written as contact notes, while the same rows said who may read those answers is the open L271 owner question (L271 amendment of L019 FU-ATLAS-QUESTIONNAIRE); a partial may not rest on an unruled question. r3 (PASS) re-rated on ground that stores no answers: 12962 partial on participant and client records and supply and spending records only; 12967 partial on the interview time as a booking or calendar event only; 12964 partial -> missing; 12965 partial on definitions and code lists only; 12969 on status, follow-up tasks, calendar events and dated notes of status, not answers; 12952 and 12956 on participant contact records; journey step 4 and records[3] no longer hold notes or answers; productGapsNote now says stored answers are not rated while the L271 question is open. Final counts 0 covered, 9 partial, 13 missing.",
+     "r1PayloadSha256": "8b7de5edb03b5cce83a8571699e9486448c5f9bcab418174f9c3245b7910ad59",
+     "r2PayloadSha256": "56f28881ac5f1ff3e88e0e1d0d2bd4614b9a3627deb8e821f93b241225b5036c"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "files": [
+   {
+    "batch": "L414",
+    "file": "LEAN-L414-followups-r3.json",
+    "sourceFile": "followups-r3.json (batch folder L414; the file of record: the highest followups file, accepted by a PASS review; supersedes followups.json and followups-r2.json, both also PASS and uploaded)",
+    "sha256": "40dc9db39b8fb67ebdb0dcaf0eec701b3ca9243dcc37bd420c6d6f11df708a0e",
+    "driveFileId": "1_YQBqZ2BJjjSZ03BBL_vv2m2n2OeEFHW",
+    "receiptFile": "LEAN-L414-followups-r3-receipt.json",
+    "receiptSha256": "2ad036af772196558c3e8298eba8e96ea4dac988fc8cef2f10624df4bb839062",
+    "receiptDriveFileId": "1204LnwEmccna2yt9f9EsjZr9zED0hUVy",
+    "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L414",
+    "review": {
+     "file": "REVIEW-followups-L414r3-reviewer-sonnet-L414r3.json",
+     "result": "PASS",
+     "sha256": "7140111ce80e11ad98f9ce48675d85beea6da77a085fd08e0106a3912aed885c",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r3",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "40dc9db39b8fb67ebdb0dcaf0eec701b3ca9243dcc37bd420c6d6f11df708a0e",
+     "branchPath": "reviews/LEAN/REVIEW-followups-L414r3-reviewer-sonnet-L414r3.json",
+     "driveFileId": "1nFUJPLXgA3Ul-YWSogS0GVgpGPbinhgl",
+     "receiptFile": "REVIEW-followups-L414r3-reviewer-sonnet-L414r3-receipt.json",
+     "receiptSha256": "a8b2fe4fe5e6891080f87e8fddcab9291ac0baa38a98a48ca89622cf623e2fc2",
+     "receiptDriveFileId": "1csBH-O6QVa66JDBI4--oBpKWCMzqTydd"
+    },
+    "note": "FILE OF RECORD. Only amendsDrafts and revision differ from r2; the only text change is the amendment's 'Today' clause, which now cites LEAN-19-4061.00-L414r3 and names dated notes of status and contact tasks as held, with answers not rated as held until the owner rules. Its amendsDrafts[0].dossier pointer still names LEAN-19-4061.00-L414r2; the reviewer accepted it as a pointer (r2 and r3 are one lineage and the amendment's content is the Today text; review minor M1), and it is recorded as found, file not edited."
+   },
+   {
+    "batch": "L414",
+    "file": "LEAN-L414-followups-r2.json",
+    "sourceFile": "followups-r2.json (batch folder L414; PASS, superseded by followups-r3.json)",
+    "sha256": "10de066338891e446478a80414fce01395654bd58ff9624511d1ed83dbea87fc",
+    "driveFileId": "13ygNoKP2Lsfl_GKZObsXYqw7f6UdEEU3",
+    "receiptFile": "LEAN-L414-followups-r2-receipt.json",
+    "receiptSha256": "6be5660e0fdabd933e099b89bbb8226c199c8200219f2d120d013d039838bc3a",
+    "receiptDriveFileId": "1FePJNDtFGGGmXtdZyouNU-2875jINRK0",
+    "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L414",
+    "review": {
+     "file": "REVIEW-followups-L414r2-reviewer-sonnet-L414r2.json",
+     "result": "PASS",
+     "sha256": "800f8f07e9a88418d5cb57bf4d1b4027b95c1b8d69d7f7b5fe2221cfd3a3b508",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r2",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "10de066338891e446478a80414fce01395654bd58ff9624511d1ed83dbea87fc",
+     "branchPath": "reviews/LEAN/REVIEW-followups-L414r2-reviewer-sonnet-L414r2.json",
+     "driveFileId": "1lqV7NUxKhvkqTNchr__IMyKk_3qfpDB0",
+     "receiptFile": "REVIEW-followups-L414r2-reviewer-sonnet-L414r2-receipt.json",
+     "receiptSha256": "04d42061288c3728d048e18bb3164b80d7b350e0bf2d4e8d744afee1bd9f4c08",
+     "receiptDriveFileId": "1N-6su4BExCDb3dr4FfYKOgJXyQ5oGCyi"
+    },
+    "note": "Superseded by followups-r3.json; uploaded with receipt and review. Replaced the r1 'only if the owner rules that participants may be held at all' condition by the non-clinical scope the L271 amendment already opens."
+   },
+   {
+    "batch": "L414",
+    "file": "LEAN-L414-followups.json",
+    "sourceFile": "followups.json (batch folder L414; r1, PASS, superseded by followups-r3.json)",
+    "sha256": "0e226b9004e239558af6198d8c4eaaa3fc40c6068f33c6a64742e690a95b857f",
+    "driveFileId": "18YUWQbvLHoyth8hGLoib4a1mKClSIFAf",
+    "receiptFile": "LEAN-L414-followups-receipt.json",
+    "receiptSha256": "bfde31d2ff81186419db3b2933376bfd40533ecacc7fbb4e876cbabe3440c0bc",
+    "receiptDriveFileId": "1HmIz64Fis2DM237-CLV_ggWR5m_pBreL",
+    "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L414",
+    "review": {
+     "file": "REVIEW-followups-L414-reviewer-sonnet-L414.json",
+     "result": "PASS",
+     "sha256": "cf511328694d4da21dacafeb0b28549fec5f4721b871a5c42513608343f8c8f5",
+     "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414",
+     "model": "claude-sonnet-5-5",
+     "payloadSha256": "0e226b9004e239558af6198d8c4eaaa3fc40c6068f33c6a64742e690a95b857f",
+     "branchPath": "reviews/LEAN/REVIEW-followups-L414-reviewer-sonnet-L414.json",
+     "driveFileId": "1ITRtnHZcx_NAHnPCpMmkmmtdWV7Rzjtf",
+     "receiptFile": "REVIEW-followups-L414-reviewer-sonnet-L414-receipt.json",
+     "receiptSha256": "7a3166f0b9c52ee96c55ff7b5b300ffff96a4a415ce26bb794c05552702762f5",
+     "receiptDriveFileId": "13507880Pbt0USk82tXCc5vaWjyNf5-fT"
+    },
+    "note": "Superseded by followups-r3.json; uploaded with receipt and review."
+   }
+  ],
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "See batchNotes."
+  ]
+ },
+ "batchNotes": [
+  "ONE ledger records lean batch L414 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A459-r1.json and, for revisions after reviews, CL-LEAN-20261217-A271-r1.json (r2 after a HOLD with a prior PASS): 25-2051.00 certified from r2 (r1 PASS kept as notes.priorReview); 19-4061.00 certified from r3 (r1 HOLD and r2 HOLD kept as notes.holdReview). relevanceTier 'C' on each entry. No supersession.",
+  "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (run by this recorder from /home/user/atlas); the earlier revisions were also checked LEAN_OK and LANE_OK and were not certified.",
+  "Pin: KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository) (the batch's product pin 2923f089ca).",
+  "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L414 (all payloads and the three followups files). Reviewers as found in each review file: reviewer-sonnet-L414 (r1 reviews, followups r1), reviewer-sonnet-L414r2 (r2 reviews, followups r2), reviewer-sonnet-L414r3 (19-4061.00 r3 review, followups r3), all model claude-sonnet-5-5; recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L414 and L415 (this session). No session is two of these.",
+  "Counts (from each certified file, by script): 25-2051.00: 36 rows: 0 covered, 4 partial (19093, 19097, 19096, 19091), 32 missing (19068, 19065, 19085, 19064, 19084, 19067, 19079, 19094, 19074, 19076, 19082, 19090, 19073, 19072, 19098, 19075, 19087, 19086, 19069, 19070, 19066, 19063, 19083, 19077, 19071, 19092, 19088, 19095, 19089, 19080, 19078, 19081); 19-4061.00: 22 rows: 0 covered, 9 partial (12956, 12952, 12962, 12967, 12968, 12969, 12972, 12965, 12970), 13 missing (12963, 12953, 12957, 12955, 12959, 12960, 12961, 12954, 12966, 12958, 12964, 12971, 12973).",
+  "Follow-ups: NO new row. ONE amendment (draft only) of L068 FU-ATLAS-STUDY-ADMIN (with its L271 amendment) from LEAN-19-4061.00: (1) numbers screened per study, with a screening outcome per participant code, (2) a non-clinical participant's sessions and follow-ups kept under the study code, (3) participant reimbursements per study and code; who may read participants' answers stays an owner question (L271 amendment of L019 FU-ATLAS-QUESTIONNAIRE). followups-r3.json is the file of record (r1 and r2 also PASS, uploaded as LEAN-L414-followups.json and LEAN-L414-followups-r2.json). The 25-2051.00 dossier needs no new row (held by L068 FU-ATLAS-STUDENT-RECORD with the L073 amendment, L045 CHILDCARE-DAY, L012, L003). Nothing is filed on KEYFLOWOS main.",
+  "Reviewer minors left as backlog (in the review files, payloads not edited): 25-2051.00 r1 minors M1 (stale 'ledger pending' wording, fixed in r2), M2 (a neutral Service name for an assistant's support booking still shows the arrangement; revisit when OQ-ALB-01 and point (6) of the L073 amendment are ruled) and M3 (consistency between the children-as-contacts rating here and the study-participants rating in 19-4061.00; r3 of 19-4061.00 now rates participants as contacts on the same ground); 19-4061.00 r3 minors M1 (12969 dated notes are free text up to 10,000 characters, 'status not answers' is author wording the product does not enforce) and M2 (12964 missing while L314 7548 is partial on answers; revisit when the owner rules); followups minors M1 (amendment framing, repaired in r2), M2 (say 'numbers screened' only: still repeats the enrolled count held by part (1) of L068/L271) and the stale notes.finalCheck clause about the 'participant rule shortened to a pointer'.",
+  "OWNER NOTE: certified L271r2 5467 and L314 7548 and 7550 rate rows partial on stored participant answers (contact custom fields, interview notes as contact notes), which the L271 open question (who may read participants' answers) leaves unruled; the corpus therefore rates that ground partial in L271r2 and L314 and not in L414 19-4061.00 r3. Not re-rated here; listed for the owner.",
+  "Inputs verified: every file was hashed in full and matched the sha256 its review names; all were copied byte-exact to /home/claude/up/L414 and uploaded to Drive Claude/ (follow-up files as LEAN-L414-followups.json, LEAN-L414-followups-r2.json and LEAN-L414-followups-r3.json; five payload revisions, eight reviews), each read back byte-exact (sha256 equal) and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L414/receipts/. The ledger's own Drive upload and receipt are listed in ledgers/MANIFEST.json (driveId)."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 690,
+   "source": "state/ATLAS-STATE.json (tools/atlas_state.py) before this ledger"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 692
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

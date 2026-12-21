@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r3",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4061.00-L414r3.json",
+  "sha256": "be0ac72d722492cbd803fa3e146e4c679259d9612658426afc4c19c32b5f38b9"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 19-4061.00 r3 (hash be0ac72d... matched). lean_check LEAN_OK and lane_check LANE_OK re-run. Diffed r2 vs r3 by script: changed fields batch, timing, scopeStatement, records, journey, productGaps, productGapsNote, roleAccess, revision, each listed in revision.changes (timing now listed); changed rows 12952, 12962, 12967, 12968, 12969, 12965 (status unchanged) and 12964 (partial -> missing), exactly as listed; no other row differs. Recount by script: 22 rows, 0 covered, 9 partial (12956, 12952, 12962, 12967, 12968, 12969, 12972, 12965, 12970), 13 missing, matching productGapsNote. Every product cite in r3 resolves on 2923f089ca (191 cites); all 38 precedent references reproduce. No partial rests on stored answers: 12962 rests on participant and client records and supply and expense records, answers and data rows listed not held; 12967 on the interview time as a booking or calendar event only, notes and answers not held; 12965 on custom-field definitions and code lists, no answer entered; 12964 is missing; 12969 on stage, follow-up tasks, calendar events and dated notes of status, not answers; 12952 and 12956 on participant contact records, with answers listed not held; records[3] and journey step 4 no longer hold notes or answers; roleAccess crm write names status notes, tasks and definitions, with settings read for Custom Fields. productGapsNote now says stored answers are not rated while the L271 question is open, and no longer contradicts the rows. O*NET fields unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "id": "N1",
+   "text": "The r2 holds are repaired; the dossier is consistent with the rule that no partial rests on stored participant answers.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "id": "M1",
+   "text": "12969 still allows dated contact notes (free text up to 10,000 characters); the row limits them to status and follow-up reasons, which is author wording the product does not enforce.",
+   "fix": "None required; keep the 'not answers' wording."
+  },
+  {
+   "severity": "minor",
+   "id": "M2",
+   "text": "12964 is missing while L314 7548 is partial on answers in custom fields; the dossier says so and gives the open owner question as the reason, which is the stated rule.",
+   "fix": "None; revisit when the owner rules."
+  }
+ ]
+}

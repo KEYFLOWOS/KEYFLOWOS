@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2051.00-L414r2.json",
+  "sha256": "f3a7f4ce4682d6562460979543026ef6046ccdbf4bd7f746300b4369c0300de0"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 25-2051.00 r2 (hash f3a7f4ce... matched). lean_check LEAN_OK and lane_check LANE_OK re-run. Diffed r1 vs r2 by script: only batch, derivedFrom, scopeStatement, notes and revision changed; every productGaps row, status (0 covered, 4 partial, 32 missing), coreDuties, roleAccess, journey, records and approvals are byte-equal to r1, and all four changed fields are listed in revision.changes. 'Ledger pending' wording is gone; the L406 sibling is named as certified by CL-LEAN-20261221-A452-r1.json with sha256 1789f18db10fe06e938701c3947c483003fe1cab60bcd5116b48f2d8f2f4de90, which equals the ledger entry for 25-2055.00-L406. Cites and precedent references re-run (98 references across both r2 dossiers reproduce); O*NET unchanged. The r1 minor notes (neutral Service name still shows a support arrangement) stand unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "id": "N1",
+   "text": "Wording-only revision, correctly scoped and listed; no row, status or count changed.",
+   "fix": "none"
+  }
+ ]
+}

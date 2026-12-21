@@ -1,0 +1,67 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4061.00-L414.json",
+  "sha256": "8b7de5edb03b5cce83a8571699e9486448c5f9bcab418174f9c3245b7910ad59"
+ },
+ "result": "HOLD",
+ "checked": "Social Science Research Assistants 19-4061.00. Hash matched; lean_check LEAN_OK and lane_check LANE_OK re-run. O*NET by script against the pinned CSVs: 22 tasks at task_statements.csv:5285-5306 (10 Core, 12 Supplemental), every Task ID, text, type, IM value and both row numbers equal, Core first then descending IM, every 'above N' rank reproduced; ratings rows 45848-46045 (198); software_skills.csv:17910-17942 (33 rows, Hot 23, In Demand 5, every example, category and flag equal); occupation_data.csv:266; relevance.csv:266 (25.5, C). All cites resolved on 2923f089ca by script (314 cites in both dossiers and followups.json, no file or line out of range) and the ones this dossier rests on were read: documents.controller.ts:21 (@HiddenModuleWrites('legal','operations')), approval-request.service.ts:15-25 and 105-161 (nine types, filing at the domain write or operations write), approval.controller.ts:134-135 (decide at operations write), commerce.controller.ts:1588-1590 (Gmail send at revenue write), compose-modal.tsx:402-409 and SendGmailMessageDto (to, subject, htmlBody), team/page.tsx:113-127 (Staff preset: bookings write, settings/team/ai none, connect none, read elsewhere), nav-config.ts:219,223,279,282,339, marketplace.controller.ts:189-191 and 621-631, plans.ts products 25/100 and warehouses 1/3, the six stock-adjust reasons, Add Stock Record, expenses.controller.ts:163-168, expenses/page.tsx:95-96, expense-form-sidesheet.tsx:984-1000 (Project picker only with projects), v1-modules.ts Projects 515-519 and Procurement and Suppliers 661-681 (deferred, not counted), calendar.controller.ts:448-450 and create-event-dialog.tsx:165-174 (no contact, staff, assignee or attendee), consent.service.ts:31, policy-engine.ts:178-183 and 216-221, autonomy page :156 and ai page :886, documents-tab.tsx generator inputs, schema Booking.contactId/staffId. Term search re-run: 3,438 files; every 0 and the stipends? count of 4 reproduce; evmap search for study/research/participant/... emit names finds 0, ownedEvents [] is honest; WORK-LEDGER 106/361/171 rows and 'research' 29 rows reproduce; onboarding matcher replayed (the four research phrases fall back to Consulting, 'research consultancy' scores 1.1). Rating recount by script: 22 rows, 0 covered, 1 partial (12972), 21 missing, as stated. All 92 precedent citations (batch, row, task text, occupation, status, certifying ledger) reproduce from the current certified payloads and ledgers. 12972 (partial) rests on stock and expenses, ruled ground; roleAccess is honest (generator and Gmail only with the principal, who holds operations write and revenue write). No law, board, licence or 'regulated' claim is named. Absolute-word scan: 79 sentences read, the cite-backed ones verified; none false. HOLD is for the ratings: the dossier's blocking premise is wrong and three rows are rated missing against the certified corpus (findings H1-H4).",
+ "findings": [
+  {
+   "severity": "hold",
+   "id": "H1",
+   "text": "Wrong premise behind the whole data/scheduling/tracking block. scopeStatement, ttNote, productGapsNote and ~14 rows say research data about study participants stays outside KEYFLOW 'until the owner rules' and that 'no partial may rest on that unruled question', citing (a) the L271 amendment of L019 FU-ATLAS-QUESTIONNAIRE and (b) L068 FU-ATLAS-STUDY-ADMIN as asking 'whether a study participant may be a KEYFLOW contact at all'. (b) is misread: the L068 draft is 'Non-clinical administration of a sponsored clinical study at a research site' and its owner ruling is whether a clinical research site is in v1's audience and what health data (D-395, D-396); the L271 amendment of the same draft opens part (1) for non-clinical studies without waiting on that ruling. (a) asks who may read answers in a NEW proposed record, not whether today's contacts, notes and custom fields may hold a respondent. The certified corpus rates partial on exactly that ground while both drafts stood open: L271r2 5467 and 5468 (A324), L314 7548, 7550, 7555, 7556 (A364) and L406 3733 'interview people ... record oral histories' (A452, certified today: narrator as contact, interview as dated contact note, interview time as calendar event). No owner ruling in /home/user/atlas/decisions says research data stays outside KEYFLOW (grep for respondent, study participant, research participant finds only the A324 ledger). The 'outside KEYFLOW' rule is the dossier's own scope choice, not a ruling, and it is stricter than any certified precedent.",
+   "fix": "Remove the claim that L068 asks whether participants may be contacts and that no partial may rest on 'that unruled question'; state the rating on the rating rule and the certified rows instead (as L271r2 and L314 do, naming that respondents sit among the clients). Re-rate H2-H4 and recompute the counts in productGapsNote."
+  },
+  {
+   "severity": "hold",
+   "id": "H2",
+   "text": "Row 12968 'Recruit and schedule research participants' is rated missing, but scheduling is keeping a schedule, which the rating rule counts as the duty itself. Certified rows rate scheduling partial: L237 17020 'Schedule tutoring appointments with students or their parents', L013c1 2801 'Schedule and confirm appointments for clients', L314 7556 (interviews booked with interviewers assigned), L189c1 95. It can rest on ruled ground with no participant datum at all: a session slot is a calendar event at bookings write under a neutral title (calendar.controller.ts:448-450; create-event-dialog.tsx:165-174 sends no contact, staff member or attendee), marked done in its drawer (event-drawer.tsx:302-306); a lab room is a Service with no staff member, bookable from the public booking page (bookings.service.ts:1366-1373; book/[slug]/page.tsx:966), though the in-app form needs a staff member (booking-form.tsx:245). The row's text 'A booking or calendar event for a participant is not offered as a workaround' contradicts L314 7556 and L406 3733, which rate on bookings and calendar events. Recruiting (outreach, judgement) stays missing within the row.",
+   "fix": "Rate 12968 partial on the schedule half (calendar event or booking, no participant named), list recruiting and naming the participant as not held, and name L237 17020, L013c1 2801 and L314 7556 as siblings."
+  },
+  {
+   "severity": "hold",
+   "id": "H3",
+   "text": "Row 12967 'Administer standardized tests to research subjects, or interview them to collect research data' is rated missing although the interview half is the same words as L314 7550 and L271r2 5467 (partial, rated on recording what interviews collect as contact notes of up to 10,000 characters, crm.controller.ts:1042-1046, create-note.dto.ts:6, and contact custom fields) and L406 3733 (partial, certified today). The only reason given for the difference is the unruled-participant premise (H1). The standardized-test half can stay 'not held' within a partial row (no test result enters KEYFLOW, OQ-ALB-01), as L314 keeps its fieldwork half missing within a partial row.",
+   "fix": "Rate 12967 partial on the interview record, keep tests and results out, and say so; name L314 7550, L271r2 5467 and L406 3733."
+  },
+  {
+   "severity": "hold",
+   "id": "H4",
+   "text": "Row 12969 'Track research participants, and perform any necessary follow-up tasks' is rated missing because it 'would put the participant into the client list before the ruling'. Keeping the status and the follow-up due is the duty itself; certified L104r2 9193 'Follow up on results of counseling programs and clients' adjustments' and L060 10723 'follow up periodically ... reminders of services due' are partial on contact notes, status and reminders, and the same ground carries L271r2 5467. It also has a ruled-ground form with no participant named: a follow-up due as a calendar event with a neutral title, marked done in its drawer (event-drawer.tsx:302-306). The row's followUp then names 'point (2) of the L414 amendment' as the only remedy, which is right for the remainder but not for the row status.",
+   "fix": "Rate 12969 partial (follow-ups as calendar events marked done, and contact status or notes if the dossier accepts respondents as contacts as L271r2 does); keep per-participant status by study code in the follow-up draft."
+  },
+  {
+   "severity": "minor",
+   "id": "M1",
+   "text": "Rows 12962, 12956, 12964 and 12952 (and the wording of 12954, 12966) give the same unruled-participant premise as the reason they differ from certified partial rows L314 7548, L146c1 9789, 9792, 9795 and L294 5574. Some of them may stay missing (L372 16259 rates a study database missing, and a custom field holds one value per contact and field, schema.prisma:2728), but the stated reason must be that, not an owner question that the corpus does not treat as blocking. 12954 informed consent can stay missing (conferring act; no certified precedent partial).",
+   "fix": "Restate each reason on the rating rule and the certified rows, or re-rate consistently with L314 7548 and L146c1."
+  },
+  {
+   "severity": "minor",
+   "id": "M2",
+   "text": "Row 12970 'Allocate and manage laboratory space and resources' is rated missing as 'a planning and allocating judgement; the task names no record'. The corpus rates allocating or scheduling rooms partial where a room can be a Service with no staff member (certified L189c1 95; L042c1 6983 'Assign rooms to students' was partial in the c1 payload read here, the current c2 payload is not on disk), and an overlapping booking of that Service is refused (bookings.service.ts:1366-1373). The dossier does not say a room cannot be booked, so this is a note, but the row should say why it differs.",
+   "fix": "Say why 12970 is not partial on a staff-less Service as certified L189c1 95 is, or re-rate; note that the in-app booking form requires a staff member (booking-form.tsx:245)."
+  },
+  {
+   "severity": "minor",
+   "id": "M3",
+   "text": "derivedFrom, notes.followUpFilesNote and the scope text call the L406 sibling dossiers 'reviewed but not yet certified, ledger pending'. CL-LEAN-20261221-A452-r1.json now certifies 19-3093.00-L406 (sha256 8db50573...) and 25-2055.00-L406; wording is stale.",
+   "fix": "Update to 'certified (ledger A452)'; and L406 3733 becomes a citable precedent for H3."
+  },
+  {
+   "severity": "minor",
+   "id": "M4",
+   "text": "followups.json checkedAgainst counts reproduce as labelled (rows and amendsDrafts only): 'protocols?' finds 5. The L244 follow-up file keeps its entries under the key 'followUps', which that indexer does not read; indexing every FU- object finds 7 (adds FU-ATLAS-PUBLIC-BODY-SCOPE in L244, a treatment-plan protocol). No effect on any verdict.",
+   "fix": "Index every FU- object, not only rows and amendsDrafts, in future batches."
+  },
+  {
+   "severity": "note",
+   "id": "N1",
+   "text": "Verified and correct: O*NET facts, ranks, tool counts, 22/10/12 counts, 33/23/5 software counts, the 0/1/21 recount (to be redone after H2-H4), term-search counts, the matcher replay, all 92 precedent references, roleAccess (document generator and Gmail send only with the principal), approvals (nine types, filing levels, decide at operations write, refund and discount tiers), ownedEvents [] (no emitter for any study, research, participant, subject, survey, questionnaire, protocol, consent, respondent or lab prefix), and the absence of any named law, board or licence. 12972 partial rests on stock and expenses only.",
+   "fix": "none"
+  }
+ ]
+}

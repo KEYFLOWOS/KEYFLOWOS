@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r3",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r3.json",
+  "sha256": "40dc9db39b8fb67ebdb0dcaf0eec701b3ca9243dcc37bd420c6d6f11df708a0e"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r3.json (hash 40dc9db3... matched). Diffed r2 vs r3 by script: only amendsDrafts and revision changed, and the only text change is the amendment's 'Today' clause, which now cites LEAN-19-4061.00-L414r3 and names dated notes of status and contact tasks as held, with answers not rated as held until the owner rules; points (1)-(3), the base draft (FU-ATLAS-STUDY-ADMIN in drive/LEAN-L068-followups.json with the L271 amendment as the only earlier one) and the rows [] are unchanged from the r2 check. The new 'Today' matches r3's rows. Cites resolve (191 across r3 files, 0 bad).",
+ "findings": [
+  {
+   "severity": "minor",
+   "id": "M1",
+   "text": "amendsDrafts[0].dossier still reads LEAN-19-4061.00-L414r2 while the Today text cites L414r3. Acceptable (a pointer; r2 and r3 are one lineage and the amendment's content is the Today text), but it should name r3 for the recorder.",
+   "fix": "Change to LEAN-19-4061.00-L414r3."
+  },
+  {
+   "severity": "minor",
+   "id": "M2",
+   "text": "Carry-over from r2: notes.finalCheck sentence about 'the participant rule shortened to a pointer' is stale, and point (1) still repeats the enrolled count held by part (1).",
+   "fix": "Drop the clause; say 'numbers screened'."
+  }
+ ]
+}

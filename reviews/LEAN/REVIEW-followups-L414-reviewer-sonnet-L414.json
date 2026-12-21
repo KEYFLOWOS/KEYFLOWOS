@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "0e226b9004e239558af6198d8c4eaaa3fc40c6068f33c6a64742e690a95b857f"
+ },
+ "result": "PASS",
+ "checked": "Follow-ups L414. Hash matched. No new row (rows []); one amendment of FU-ATLAS-STUDY-ADMIN. Base draft exists: FU-ATLAS-STUDY-ADMIN is in drive/LEAN-L068-followups.json (batch 'L068 r2', the latest file of L068; no r3) and its L271 amendment is in drive/LEAN-L271-followups.json. Searched every FU- object (not only rows and amendsDrafts) in 454 follow-up files (drive/LEAN-L*-followups*.json and lean-L*/followups*.json, receipts and lean-L414 excluded) case-insensitively with no letter, digit or underscore before the pattern: stipends?, incentives?, honorari(a|um), mainstream, research assistants?, laboratory space|lab space find 0; research participants/subjects|study participants 1 (QUESTIONNAIRE, L314 file); study codes|participant codes 1 (L271 amendment); informed consent 1 (STUDY-ADMIN, L068); reimburs 2 (EXPENSE-CLAIM L006, ENGAGEMENT-RECORD L050), neither a payment to a participant; follow-up visits 1 (CONTRACT-ADMINISTRATION); FU-ATLAS-STUDY-ADMIN 4 objects (L068, L271 x2 incl. the QUESTIONNAIRE amendment, L314), so the L271 entry is the only earlier amendment of the draft. 'protocols?' finds 5 as labelled over rows and amendsDrafts. WORK-LEDGER.json at 2923f089ca: 106 in_flight, 361 follow_ups, 171 owner_queue; stipends?, participants?, eligib, screening, reimburs, preschool and special (education|needs) find 0 rows each; 'research' finds 29, none a study record. FU-ATLAS-SCREENING-PROGRAMME (L119, a cinema) and FU-ATLAS-PROGRAMME-PARTICIPATION (L078, with L101 and L231) read: neither holds a screening outcome per participant code, a non-clinical participant's sessions under a study code, or a payment to a participant. Today-clauses checked: expenses.controller.ts:163-168, Expense fields (schema.prisma:4941-4977), expenses/page.tsx:95-96 ('reimbursable'/'reimbursed' label), expense-form-sidesheet.tsx:984-1000, v1-modules.ts:515-519, Booking.contactId/staffId, create-event-dialog.tsx:165-174, consent.service.ts:31; term counts 0, 0, 0 reproduce. The 25-2051.00 dossier needs no new row (record held by L068 FU-ATLAS-STUDENT-RECORD with the L073 amendment, L045 CHILDCARE-DAY, L012, L003).",
+ "findings": [
+  {
+   "severity": "note",
+   "id": "N1",
+   "text": "The amendment is new, additive, names an existing base in the file it names, and its counts reproduce as labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "id": "M1",
+   "text": "The amendment is framed 'only if the owner rules that participants may be held at all'. That mirrors the premise rejected in the 19-4061.00 review (H1). The amendment itself stays valid (a screening outcome per study code, sessions and follow-ups kept off the client list, reimbursements per study and code are not held by any draft), but its framing, and the row followUp texts for 12966, 12968, 12969 and 12972 that cite it, must be re-read after the 19-4061.00 repair: if 12968 and 12969 become partial, 'Today' should say what the calendar event and contact note hold and the amendment names only the remainder.",
+   "fix": "Re-check after the dossier repair; soften 'only if the owner rules' to the owner question the L271 amendment really leaves (who reads answers)."
+  },
+  {
+   "severity": "minor",
+   "id": "M2",
+   "text": "Point (1) ('numbers screened and enrolled counted per study against the target of part (1)') overlaps part (1) of L068/L271, which already holds the count enrolled against the target; only the screened count is new.",
+   "fix": "Say 'numbers screened' only."
+  }
+ ]
+}

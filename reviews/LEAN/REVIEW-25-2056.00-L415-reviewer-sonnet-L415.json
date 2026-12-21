@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L415",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2056.00-L415.json",
+  "sha256": "283a4669cd7e14c32d60533cb5a82bb2ca9d1c157d6daf6bb00a38badc747e77"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c6f438bc4f0610d603eb621a879b2ad7147ade3707c597b34d05b39dac03dcdf"
+ },
+ "result": "PASS",
+ "checked": "25-2056.00 (Special Education Teachers, Elementary School). Hash of the payload and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by an independent script on the pinned CSVs: 30 task ids, texts, Task Type (30 Core, 0 untyped), IM importance (30), row numbers (task_statements 7031-7060; task_ratings 61535-61804, 270 rows), 21 software rows (20222-20242) with Hot Technology (5 Y) and In Demand (0 Y), occupation_data:346 and relevance.csv:346 (25.4, tier C) all match; 0 emerging_tasks rows. All 141 path:line cites resolve at 2923f089ca; read: team/page.tsx:113-114,122-127 (Staff preset), :570-589 (grid), :615 ('Only their book'), calendar.controller.ts:448-450 and create-event-dialog.tsx:165-174 (no contact, staff, assignee, attendee), event-drawer.tsx:302-306 (Mark done), crm.controller.ts:601-607,1042-1046, create-note.dto.ts:6 (10,000), crm-access.ts:42-49,215-220, contact-form.tsx:718-730, schema ContactNote 3281-3288 and the contactId+definitionId unique at 2728, custom-field-definition.dto.ts:3-13 (nine types, dossier says 'nine'), commerce.controller.ts:914-921,1588-1590, policy-engine.ts:178-183,216-221, industry-templates.ts:246,264,295-309 (replay reproduced: special education -> Pet Grooming 1.1 tie with childcare; elementary/primary/learning support -> Consulting fallback). Term-search counts reproduced over 3,438 files (IEP, individualised education, special needs, special education, disability, elementary, primary school, mainstream 0; assistive 2; braille 3, lines read). All 61 precedent citations matched against the certified payloads (sha256 equal to the ledgers; L383, L312, L288, L396, L389, L286r2): row, occupation, text and status agree, 61 of 61. Statuses recounted: 0 covered, 1 partial (22374), 29 missing, as stated. SIBLING CONSISTENCY with certified L406 (25-2055.00, sha 1789f18d, ledger A452) and in-review L414 (25-2051.00, /home/user/work/lean-L414/): every task text shared or near-identical (22 tasks pair with an L406 task and 22 with an L414 task at difflib ratio > 0.6, normalised text; 21 of 21 at raw ratio >= 0.89 with L406) has the same status; the only partial in this dossier (22374 student records) is partial in both siblings (L406 22342, L414 19093); L406's other partials (22351 assignments for assistants, 22335 inventory of supplies) and L414's (19097 reports, 19096, 19091) have no task of the same text in this occupation (best match 0.52 and 0.44, both missing here for a different task); the four tasks with no sibling (22369, 22372, 22362, 22373) agree with L383/L288/L396 rows. No unexplained disagreement. The partial rests on contacts, notes and custom fields only; no D-381 or unruled owner question; no clinical or special-needs datum enters KEYFLOW and no session or record is named after one (OQ-ALB-01 is about neutral service names, cited as the naming rule as in the siblings). Document-generator rows 22384, 22385, 22368 are missing because the teacher holds operations read, consistent with L406 22353/22354/22338 and L383; roleAccess does not let a role use the generator without operations write. Absolute-word sentences scanned (82 hits), 18 tested against code, all true (calendar dialog fields, Gmail send fields and no attachment, Staff preset, none for connect, document no contact field, 'only for a member who holds operations write', uploads, term counts). No legal, board, licence, health-law or 'regulated' claim is made; ttNote and licensing UNVERIFIED. ownedEvents [] honest (emit search reproduced at 0). Journey and approvals read against the code; moneyLimit null with Max Approval Tier limits cited correctly.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "derivedFrom and notes.siblingsNote say L406 was 'not yet certified at atlas e67f4ac' and that L414 had no payload on disk. True at the named commit (A452 was recorded after e67f4ac, atlas dcd5352, 03:20 -0400), but L406 is now certified (CL-LEAN-20261221-A452-r1.json) and the L414 payload now exists; I read both and the statuses agree. It also says the 21 shared tasks rate alike without naming the match threshold (21 at raw difflib ratio >= 0.89; 17 identical texts).",
+   "fix": "Optional: say L406 is certified in A452 (after e67f4ac), name the threshold, and cite L414 as in review with the agreeing partial 19093."
+  },
+  {
+   "severity": "minor",
+   "text": "22362 (confer to plan lessons) is missing following L383 6809 and L312 6523 and says why it departs from L288 6554 (partial); consistent with LC-D55c. Noted as the one row with an explicit reverse precedent.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: followups.json: rows [] and amendsDrafts [] both empty, so no newness or base-draft check applies; each gap the dossiers name as held was opened in its holder. WORK-LEDGER.json at 2923f089ca: 106 in_flight, 361 follow_ups, 171 owner_queue rows reproduce, and all 17 searched patterns find 0 rows. Draft index rebuilt by script over drive/LEAN-L*-followups*.json and lean-L*/followups*.json (L415 excluded): now 859 files and 752 entries (the file says 858 and 751 at 07:26 UTC and says counts grow); every pattern count reproduces (IEPs?, mainstream, MEMS, microsystem, microelectromechanical, wafer, schematic, test protocols?, characterization, failure analys, statistical process, vendor qualif, customer documentation: 0; elementary 1; special.?(education|needs) 7; disabilit 4; bills? of materials? 2; patent 2; invention 2). Holders read: L068 FU-ATLAS-STUDENT-RECORD parts (1) programmes and courses and (4) results; L073 amendment points (0) to (7), (6) special needs and support plan behind an owner ruling, (4) behaviour record; L252 amendment point (1) learning objectives; the other cited ids exist in the files named (21 files, all present). Verdict: no new row is needed and none is claimed.",
+   "fix": "none"
+  }
+ ]
+}

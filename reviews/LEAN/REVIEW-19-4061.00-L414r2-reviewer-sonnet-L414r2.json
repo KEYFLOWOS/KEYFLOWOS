@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4061.00-L414r2.json",
+  "sha256": "56f28881ac5f1ff3e88e0e1d0d2bd4614b9a3627deb8e821f93b241225b5036c"
+ },
+ "result": "HOLD",
+ "checked": "Delta review of 19-4061.00 r2 (hash 56f28881... matched). lean_check LEAN_OK and lane_check LANE_OK re-run. Diffed r1 vs r2 by script: changed fields batch, derivedFrom, timing, scopeStatement, records, journey, journeyNote, ttNote, productGaps, productGapsNote, roleAccess, roleAccessNote, approvals, ownedEventsNote, notes, revision; all 9 status changes (12956, 12952, 12962, 12967, 12968, 12969, 12964, 12965, 12970 missing->partial) and all six reason-only rewrites (12963, 12957, 12959, 12954, 12966, 12972) are listed in revision.changes (the timing change is not listed: minor). O*NET fields unchanged and re-verified (22 tasks, 10/12, IM, rows, 33 software rows). Recount by script: 22 rows, 0 covered, 10 partial, 12 missing, as stated. All 98 precedent citations in both r2 files (row, task text, occupation, status, ledger) reproduce; the new cites (402 across r2 files) all resolve on 2923f089ca and were read: Data quality scan crm.controller.ts:966-968 and the 180-day stale default, contact import file route :1493-1495, contact tasks :1279-1282 and tasks/page.tsx:64, Settings > Custom Fields (settings/layout.tsx:28), Structured Custom Fields section (contact-form.tsx:1048), free-text Lifecycle Stage (:862), Select options (schema.prisma:2700), the staff-less Service clash (bookings.service.ts:1380) and the public page's staffId||undefined (book/[slug]/page.tsx:971), and the Do Not Contact refusal (transactional-email.service.ts:506). roleAccess: crm write and settings read are stated as per-member grants above the Staff preset (crm read, settings none), the document generator still needs operations write and is not given; honest. Term searches unchanged (0). 12970 (staff-less Service as the lab room, in-app form needs a staff member), 12952 and 12956 (participants as contact records; custom fields hold one value per contact and field, data tables left out as L372 16259) and 12965 (setting up the questions as custom-field definitions) follow their cited precedents (L189c1 95, L042c2 6983, L294 5574, L146c1 9792 and 9795, L271r2 5468, L314 7555) and rest on contact, definition or booking records, not on stored answers. HOLD is only for the partials that need participants' answers stored (findings H1, H2).",
+ "findings": [
+  {
+   "severity": "hold",
+   "id": "H1",
+   "text": "Rows 12962 (data entry), 12964 (coding) and 12967 (interview) are partial only because answers are typed into contact custom fields and interview summaries are written as contact notes (12962: 'each answer typed into business-defined contact custom fields'; 12964: 'each answer is typed into ... custom fields ... Select options acting as a code list'; 12967: summary note and answers in custom fields; journey step 4 and records[3] say the same). The same rows state that the L271 amendment of L019 FU-ATLAS-QUESTIONNAIRE 'leaves to the owner who may read participants' answers', i.e. the question is open. A partial may not rest on an unruled owner question, so these rows cannot rest on stored participant answers. (L271r2 5467 and L314 7548 are partial on this ground, which is why r1's reading was wrong in its reasons; but this dossier itself names the question as open and the brief forbids resting on it.)",
+   "fix": "Re-rate on ground that stores no answers: 12962 partial on entering participant and client records (contacts, file import) and the assistant's stock and expense records (12972), with answers and study data rows 'not held'; 12964 missing (coding is recording answers) or partial only on defining Select code lists with no answers entered; 12967 partial on the interview's time kept as a booking or calendar event (L406 3733 also rests on it) with notes and answers 'not held' until the owner rules. Remove 'type the answers into custom fields' from journey step 4 and the answers/interview-note items from records[3], or obtain the ruling."
+  },
+  {
+   "severity": "hold",
+   "id": "H2",
+   "text": "productGapsNote says 'none rests on D-381 or on an unruled owner question' while the rows state that who may read participants' answers is left to the owner; the two statements cannot both hold for 12962, 12964 and 12967. The row text 'as the certified L271r2 and L314 dossiers keep respondents' also does not make the question ruled.",
+   "fix": "After H1, say in productGapsNote which rows rest on participant identity records or schedules only, and that stored answers are not rated until the owner rules."
+  },
+  {
+   "severity": "minor",
+   "id": "M1",
+   "text": "12969 (tracking and follow-up) rests on contact stage, dated notes, contact tasks and calendar events. The task and calendar parts store no answers (ruled ground); keep the note wording to status, not answers.",
+   "fix": "Say dated notes hold status and follow-up reasons, not interview answers."
+  },
+  {
+   "severity": "minor",
+   "id": "M2",
+   "text": "12965 text says the fields are 'filled in the contact form's Structured Custom Fields section'; the partial rests on defining the questions (Settings > Custom Fields at crm write), which stores no answers. Say so.",
+   "fix": "Restrict the product text to definitions and code lists."
+  },
+  {
+   "severity": "minor",
+   "id": "M3",
+   "text": "revision.changes does not list the timing field, which changed.",
+   "fix": "Add a line for timing."
+  },
+  {
+   "severity": "note",
+   "id": "N1",
+   "text": "Verified correct in r2: the new partials 12952, 12956, 12968, 12969, 12970 and 12965 (set-up) against the rating rule and their precedents; 12968 gives both the booking route (review-request email, stopped by Do Not Contact) and the no-participant calendar-event route; 12970 states the in-app staff requirement; counts 10/12 reproduce; role split and approvals honest.",
+   "fix": "none"
+  }
+ ]
+}

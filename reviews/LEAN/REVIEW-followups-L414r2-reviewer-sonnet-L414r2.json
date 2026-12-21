@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "10de066338891e446478a80414fce01395654bd58ff9624511d1ed83dbea87fc"
+ },
+ "result": "PASS",
+ "checked": "Delta review of followups-r2.json (hash 10de0663... matched). rows still []; one amendment of FU-ATLAS-STUDY-ADMIN, base draft in drive/LEAN-L068-followups.json (the latest L068 file) with the L271 amendment as the only earlier one, unchanged from my r1 check (all FU- objects in 454 follow-up files searched; no draft holds a screening outcome per participant code, a non-clinical participant's sessions under a study code or a payment to a participant). Diffed against r1: the 'only if the owner rules that participants may be held at all' condition is replaced by the non-clinical scope the L271 amendment already opens, with who may read answers left to the owner; 'Today' now states what 19-4061.00 r2 rates as held and says none carries a study code or screening outcome, and the cites in it (expenses.controller.ts:163-168, schema 4941-4977, expenses/page.tsx:95-96, create-event-dialog.tsx:165-174, consent.service.ts:31, crm.controller.ts:601-607, 1042-1046, 1279-1282) resolve and read as stated. The amendment no longer depends on an unruled premise and does not overclaim: points (1)-(3) are the remainder not held by any draft or by the r2 rows.",
+ "findings": [
+  {
+   "severity": "minor",
+   "id": "M1",
+   "text": "notes.finalCheck still says 'the participant rule repeated on rows was shortened to a pointer to scopeStatement' (r1 wording; the premise is withdrawn). Stale.",
+   "fix": "Drop that clause."
+  },
+  {
+   "severity": "minor",
+   "id": "M2",
+   "text": "If the 19-4061.00 repair re-rates 12962, 12964 and 12967 on ground that stores no answers, the 'Today' clause's 'custom-field answers' must be adjusted; amendment points are unaffected.",
+   "fix": "Re-check after the repair."
+  },
+  {
+   "severity": "minor",
+   "id": "M3",
+   "text": "Point (1) still repeats 'numbers screened and enrolled ... against the target of part (1)'; the enrolled count is already part (1) of L068/L271.",
+   "fix": "Say 'numbers screened' only."
+  }
+ ]
+}

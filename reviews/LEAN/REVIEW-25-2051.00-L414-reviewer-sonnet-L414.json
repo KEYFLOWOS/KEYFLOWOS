@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L414",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-2051.00-L414.json",
+  "sha256": "cea4bbdbf3baea56c1d4375e03cc2e4997464e2c6e1f311384f2b5a16b5b5134"
+ },
+ "result": "PASS",
+ "checked": "Special Education Teachers, Preschool 25-2051.00. Hash matched; lean_check LEAN_OK and lane_check LANE_OK re-run. O*NET by script against the pinned CSVs: 36 tasks at task_statements.csv:6966-7001 (36 Core, 0 Supplemental), every Task ID, text, type, IM value and both row numbers equal, ordered by descending IM with ties in file order, every 'above N' rank reproduced; ratings rows 60950-61273 (324); software_skills.csv:20189-20200 (12 rows, Hot 5, In Demand 0, every example, category and flag equal); occupation_data.csv:344; relevance.csv:344 (25.5, C). Cites resolved on 2923f089ca by script (no file or line out of range) and read for the four partial rows: crm.controller.ts:601-607 (contact create at crm write), contact-form.tsx:718-730 and contact-age-groups.ts (Age Group, UNDER_18 'Under 18'), CONTACT_STATUSES LEAD/PROSPECT/CLIENT/LOST, nine custom-field types (custom-field-definition.dto.ts:3-13), ContactCustomFieldValue unique (contactId, definitionId), ContactNote body/author/source/time and the 10,000-character cap, crm-access.ts:42-49 (crm read and write view all) and :215-220 ('Only their book' = owned or shared), team/page.tsx:615, Booking.contactId/staffId/notes/location, booking-form.tsx:245 (staff required in-app), assertSlotFree at bookings.service.ts:1346-1380 (staff clash when a staff member is set, service clash otherwise, so a group session is one booking, not one per pupil), plans.ts staff 1/5, products 25/100, warehouses 1/3, review-solicitation.service.ts:38-44 (review request scheduled on every booking.completed whose contact has an email; not tied to price), event-drawer.tsx:302-306 (Mark done), inventory reasons and storefront write, Approvals filing levels, documents.controller.ts:21 (teacher not given operations write; head holds it). Term search re-run: 3,438 files, every 0 plus preschool 2, assistive 2 and braille 3 reproduce at the stated lines. Onboarding matcher replayed: 'special education preschool' 2.2 childcare vs 1.1 pet_care ('cat' in 'education'); 'preschool', 'special needs preschool', 'early intervention preschool' 1.1 childcare only; 'special education' ties 1.1/1.1 and pet_care wins on strict greater-than. OQ-ALB-01 (WORK-LEDGER.json:9270, outbound service names) and OQ-A2-03 (:9190) read, both open and non-blocking. Rating recount by script: 36 rows, 0 covered, 4 partial (19093, 19097, 19096, 19091), 32 missing, as stated. All precedent citations (text, status, row, occupation, certifying ledger; 92 across both dossiers) reproduce from the current certified payloads; every row whose O*NET text equals a certified L383, L312, L389, L396, L288, L286r2 or L406 row has the same status except 19072 (L286r2 6608 partial, where the teacher held operations write), which the dossier explains. Clinical check (OQ-ALB-01): no diagnosis, disability, assessment or test result, individual plan, therapy, behaviour programme, assistive device, diet or care need enters KEYFLOW; calendar events and the assistant's Service use neutral names; the only child data proposed are contact details, class, Under 18 and non-clinical attendance and activity notes (same as certified L383). No partial rests on D-381, on the fee-charging-school question or on point (6) of the L073 amendment; the frame is a private fee-charging centre, public bodies referenced to L033. No law, board, licence or 'regulated' claim is named; ttNote and licensing are UNVERIFIED. roleAccess is honest (teacher has bookings write only by preset; crm, storefront, expenses by grant; no document generator). Absolute-word scan: 97 sentences read, cite-backed ones verified; none false.",
+ "findings": [
+  {
+   "severity": "note",
+   "id": "N1",
+   "text": "No wrong fact, false product claim or missing field found. Counts (36 tasks, 36/0, ranks, 0/4/32, 3,438 files, term hits, 12 software rows, Hot 5) reproduce as labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "id": "M1",
+   "text": "derivedFrom, notes.followUpFilesNote and the sibling references call the L406 dossiers 'reviewed but not yet certified, ledger pending'. CL-LEAN-20261221-A452-r1.json now certifies 25-2055.00-L406 (sha256 1789f18d...) and 19-3093.00-L406; the wording is stale. Statuses of all rows with the same O*NET text as 25-2055.00-L406 are equal.",
+   "fix": "Update to 'certified (ledger A452)'."
+  },
+  {
+   "severity": "minor",
+   "id": "M2",
+   "text": "A booking for a child's family with the assistant as staff member, under a neutral Service name, still shows that the child receives one-to-one support; the dossier hides the name, not the arrangement. Certified L383 and L406 do the same and the name is neutral (OQ-ALB-01), so this is a note.",
+   "fix": "When OQ-ALB-01 and point (6) of the L073 amendment are ruled, say whether a support booking itself counts as a special-needs datum."
+  },
+  {
+   "severity": "minor",
+   "id": "M3",
+   "text": "Consistency with the 19-4061.00 dossier of the same batch: here children are contacts with attendance notes (partial 19093, 19097) with no owner ruling needed beyond point (6); 19-4061.00 refuses the same ground for study participants. The two dossiers should state the same rule once H1 of the 19-4061.00 review is repaired.",
+   "fix": "None for this dossier."
+  }
+ ]
+}

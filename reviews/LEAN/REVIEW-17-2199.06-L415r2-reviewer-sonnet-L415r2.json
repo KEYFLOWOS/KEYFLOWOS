@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L415r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2199.06-L415r2.json",
+  "sha256": "e8511b7592549bb4b4f1151a5df3a32978d2f9aef7c9f441d9f5b3a5c282565f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c6f438bc4f0610d603eb621a879b2ad7147ade3707c597b34d05b39dac03dcdf"
+ },
+ "priorReview": {
+  "file": "REVIEW-17-2199.06-L415-reviewer-sonnet-L415.json",
+  "sha256": "d565f434349a22c4f5a1c9b00bec4c4a92819041e210941dde943ddb9b2c344f",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta review of LEAN-17-2199.06-L415r2.json against r1. Hash e8511b75... matches the request; lean_check LEAN_OK and lane_check LANE_OK. Recursive field diff r1 vs r2 by script: only revision (added), batch, timing.revisionUtc (added), productGapsNote, records[1].basis, roleAccess[3].why and productGaps rows 16502 (product), 16500 and 16501 (status, product, followUp) differ; each is listed in revision.changes and nothing else changed (O*NET fields, tools, journey, approvals, ownedEvents, licensing identical). Statuses recounted: 0 covered, 5 partial (16492, 16502, 16489, 16488, 16487), 26 missing, matching the note. L284 row 1431 (17-2141.00, missing, A334) and L253c1 row 1402 (17-2112.00, missing, A293) read in the sha-matched certified payloads: row, text and status are as cited; L365 16566/16573 and L277 20197 are partial as named. All 70 precedent citations in r2 match the certified payloads (row, occupation, text, status). Cited cites unchanged and resolved. 16500 and 16501 now say the task names no document, rate test design and planning missing, and keep the generator as context only; 16502 stays partial and names 1402 as a differing sibling with a reason that fits its task text. Remaining mentions of 16500 and 16501 are the task rows, rank list, the 'rows named with siblings' list and the test-run record basis (a record not held), none claiming partial.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold from r1 repaired: 16500 and 16501 are missing with L284 1431 and L253c1 1402 cited and the differing partial siblings explained; counts and dependent fields consistent.",
+   "fix": "none"
+  }
+ ]
+}
