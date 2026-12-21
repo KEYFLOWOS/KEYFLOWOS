@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-5011.00-L457.json",
+  "sha256": "479db21458a532e333ab56d184e829b4883f99e3f2a5b8c3433449d95ccf8a4c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9173f976889f33ef4ff82d920af367de7953cd71f3e32c9c870e0ef1b239bca2"
+ },
+ "result": "PASS",
+ "checked": "Occupational Health and Safety Specialists (19-5011.00), tier C, 22 rows: 0 covered, 3 partial (23989, 11074, 11079), 19 missing, recounted by script; row count equals the 22 O*NET tasks. Payload hash matches the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script on the pinned CSVs: tasks task_statements.csv:5398-5419 (19 Core, 3 Supplemental), text, type and IM value of each equal to task_ratings.csv rows (198 rows 46838-47035), order and every 'above N' rank reproduce; 23 software rows 18158-18180 (11 Hot, 5 In Demand) match all 23 tool entries; description occupation_data.csv:272, related 5082-5101 (20), 0 emerging tasks; relevance.csv:272 tier C and lane file line 519 match. All 106 path:line cites of both dossiers resolve on 7073f19136 (git show, no checkout) and the key ones were read: Gmail send at revenue write (commerce.controller.ts:1588-1590, DTO to/subject/htmlBody only), contact and note writes at crm write, note 10,000 characters, bookings write, document generator needs operations write (documents.controller.ts:21), nine approval types and filing levels, Staff preset, stock adjust reasons, Free 1 and Flow 3 stock locations, nine custom-field types, Status values Lead/Prospect/Client/Lost complete. The 3 partials were tested against certified payloads (sha256 matched, row text and status asserted by script for every precedent named, all match): 23989 follows L450 21866, L440r2 11097, L431 20383, L170c3 23002 (partial); 11074 follows L236c2 7256 and L277 1368 (partial) and is rated against L440r2 11098, L170c3 23004, L431 8989 (planning, missing); 11079 follows L420 1561 and L440r2 11082 (partial, same note/custom-field/stock basis). None rests on the document generator, D-381 or an unruled owner question. The L440r2 lesson holds: 11076 (equipment present) is missing like L440r2 20248 and 20252; sampling, inspecting, investigating, advising, training and analysing rows match L440r2, L450 and L420 missing rows. No worker health datum enters KEYFLOW and nothing is named after one (OQ-ALB-01, D-395 read at the cited lines); no law, board, licence or standard is named (grep for Act, OSHA, ISO, regulated, licence: only O*NET words and the product checklist text); licensing UNVERIFIED. Counts reproduced by me: 3,431 files (git ls-tree), term hits (occupational health/safety 1, hazard 3, accident 5, injur 1, the 0-hit terms), emitter search 0 and 0 (also with a multi-line pattern), 8 hits for the 51-6042 pattern. Hidden modules: Assets library and Client portal are deferred at v1-modules.ts:691-702 and not counted. ownedEvents is [] so no prefix lacks an emitter; calendar_event.* correctly not claimed. Absolute-word scan: 84 sentences listed by script, about 30 checked against code or CSVs (no attachment on a Gmail send, one email per recipient, no upload filed against a contact or booking, staff member required in the booking form, Staff preset denies settings, connect none for every role, rich-text composer toolbar). Every string checked by script for unbalanced brackets, ': .', and cut or comma/colon endings: none. followups.json (rows [] and amendsDrafts []): nothing new to dedupe; every held-by draft named on the rows exists in the drive file it names (script over 17 id/batch pairs, all OK) and the amendments named (L170, L183, L186, L189, L035, L087, L048, L083, L381, L420) are in those files' amendsDrafts with the stated subject; WORK-LEDGER on the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows and the 9 stated searches reproduce (0 each, 5 for 'production orders?|work orders?'); the drive-index searches reproduce (0,0,0,0,0,0,1,2,4,4).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Precedent batch labels such as 'L170c3', 'L186c1', 'L236c2' and 'L129c2' differ from the batch field inside the certified payloads (L170, L186r2, L236r2, L129r2); sha256, file name, row id, text and status all match the ledger, so this is naming only.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11079's partial rests mostly on the consultancy's own stock plus a client's list in notes and custom fields; it matches L420 1561 and L440r2 11082 exactly, so it is kept, but it is the weakest of the three partials.",
+   "fix": "None needed."
+  }
+ ]
+}

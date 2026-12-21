@@ -1,0 +1,213 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A504-r1",
+  "ledgerSequence": "A504",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L457",
+  "timestampUtc": "2026-12-21T15:20:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L457",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-5011.00",
+    "51-6042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-5011.00",
+      "title": "Occupational Health and Safety Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L457",
+      "authorBatch": "L457",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-5011.00-L457.json",
+        "sha256": "479db21458a532e333ab56d184e829b4883f99e3f2a5b8c3433449d95ccf8a4c",
+        "bytes": 104290,
+        "driveFileId": "1B1p5tE_Lz1xQUebhwRoih1spclPRC3b0",
+        "receiptFile": "LEAN-19-5011.00-L457-receipt.json",
+        "receiptSha256": "4b64e9ce4596cacfc7990bf0f3d17e20428dd5fb8748cb545bb67b5bacb9d33d",
+        "receiptDriveFileId": "1d04JMwfsIjIglfQm3vgSNAD8-ixTJnkv"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-5011.00-L457-reviewer-sonnet-L457.json",
+        "sha256": "d94cde298a0b97f69962c71af15b014392ba2fa022392957090f4fabb3e487e5",
+        "branchPath": "reviews/LEAN/REVIEW-19-5011.00-L457-reviewer-sonnet-L457.json",
+        "driveFileId": "1Y02LHA-EU65TU8QpOnWQAvROmgfY2WDc",
+        "receiptSha256": "85b9d7b4c3b24a454ca4ced966c3da056a3b916063de07ad4a7e46177060020a",
+        "receiptDriveFileId": "1ELhyvpXgeiFeEI7HBSjLaobHGGocmm39"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-19-5011.00-L457.json), the only revision for this occupation in the batch folder (no revision field). Its review (REVIEW-19-5011.00-L457-reviewer-sonnet-L457.json) is a PASS, with no HOLD and no earlier review on this dossier, so notes.holdReview and notes.priorReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:272, score 19.7, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll, line 519), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 19-5011.00: 22 rows: 0 covered (), 3 partial (23989, 11074, 11079), 19 missing (11063, 11066, 11062, 11064, 11067, 11071, 11068, 11065, 11069, 11072, 11076, 11070, 21142, 11073, 11077, 11075, 11078, 11080, 11081). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L457, batch 'L457', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457, model claude-sonnet-5-5, as found. Not a supersession: 19-5011.00 was never lean-certified before.",
+        "counts": {
+          "rows": 22,
+          "covered": 0,
+          "partial": 3,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "23989",
+              "11074",
+              "11079"
+            ],
+            "missing": [
+              "11063",
+              "11066",
+              "11062",
+              "11064",
+              "11067",
+              "11071",
+              "11068",
+              "11065",
+              "11069",
+              "11072",
+              "11076",
+              "11070",
+              "21142",
+              "11073",
+              "11077",
+              "11075",
+              "11078",
+              "11080",
+              "11081"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (derivedFrom): New dossier, batch L457, one of its two occupations. Rows were written for this occupation's own tasks (rows_ohs.py, frag457.py and gen457.py in /home/user/work/scratch/L457gen) and kept consistent, as the batch instruction asks, with the certified L440r2 dossier of 19-5012.00 (occupational health and safety technicians; its row 20248 lesson: verifying or monitoring equipment is an inspecting act, missing) and the certified L450 dossier of 17-2111.00 (health and safety engineers), the only certified dossier of minor group 19-5 at atlas 44cecaf being L440r2 (`python3 /home/user/work/scratch/certified.py 19-5` prints the one line of 19-5012.00). The related occupations O*NET lists for 19-5011.00 (related_occupations.csv:5082-5101, 20 rows, read by script) were checked against certified.py at the same atlas commit: 19-4051.02 has no certified payload; 13-1199.07 (L229r2), 11-3013.01 (L087c2) and 47-4041.00 (L213c1) are certified but no local copy matching the ledger's sha256 was found, so they were not read; the others were read where named on a row. Each payload read is matched by sha256 against the ledger that certifies it, and each named row's status asserted by script (common.P in /home/user/work/scratch/L457gen); every full-path cite resolved on this batch's archive of the pin by script (cites.py).",
+        "keyflowosPin": "KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "followUps": "No new row and no amendment (followups.json rows [] and amendsDrafts []). Every gap is held by an existing draft named on its row or is an act with no record of its own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-19-5011.00-L457: row 11079 (client's hazardous/stock list) is the weakest of the three partials; it matches L420 1561 and L440r2 11082 exactly, so kept. Fix suggested: none.",
+          "[minor] REVIEW-19-5011.00-L457: precedent batch labels (L170c3, L186c1, L236c2, L129c2) differ from the batch field inside the certified payloads (L170, L186r2, L236r2, L129r2); sha256, file name, row id, text and status match, naming only. Fix suggested: none."
+        ]
+      }
+    },
+    {
+      "id": "51-6042.00",
+      "title": "Shoe Machine Operators and Tenders",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L457",
+      "authorBatch": "L457",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-51-6042.00-L457.json",
+        "sha256": "5f6268e4e92376dcff6f2f0a1321c5d06cadb85dc0094d19bab59fa021f60321",
+        "bytes": 69334,
+        "driveFileId": "1vjN4bBDVBRo-2Fzg_1oocNuL-HERbbP1",
+        "receiptFile": "LEAN-51-6042.00-L457-receipt.json",
+        "receiptSha256": "21b31d99517cceaa1ba12246e13793db5e9af3b934b5fff3ebba0aad5622bfa1",
+        "receiptDriveFileId": "185QcAMKOz_RQ2Vq-U67wDE9txG1264kN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-6042.00-L457-reviewer-sonnet-L457.json",
+        "sha256": "e331facad6ea827ab14b6b915f5d1a3ce4c6dea1637896f91a4423d71fe17083",
+        "branchPath": "reviews/LEAN/REVIEW-51-6042.00-L457-reviewer-sonnet-L457.json",
+        "driveFileId": "1z5JcyejCmbcygOrFQcEindfOYa-kB1Tz",
+        "receiptSha256": "100594a53c6d298dee0b1c8227535a87e48d085a9f62846dbf6bc28b3c64d667",
+        "receiptDriveFileId": "19Qbihse-dJYclbOdMinTtkToKzgQLKPo"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload (LEAN-51-6042.00-L457.json), the only revision for this occupation in the batch folder (no revision field). Its review (REVIEW-51-6042.00-L457-reviewer-sonnet-L457.json) is a PASS, with no HOLD and no earlier review on this dossier, so notes.holdReview and notes.priorReview are absent. Tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:878, score 19.8, tier C; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll, line 518), taken under LC-D60; tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on the certified payload, rerun by this recorder. Gaps (recomputed by this recorder by script from productGaps): 51-6042.00: 19 rows: 0 covered (), 0 partial (), 19 missing (24000, 14094, 14100, 14090, 14096, 14101, 14089, 14091, 14099, 14105, 14092, 14107, 14102, 14104, 14098, 14097, 14095, 14093, 14106). Rated for the frame in the payload's scopeStatement by author judgement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L457, batch 'L457', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457, model claude-sonnet-5-5, as found. Not a supersession: 51-6042.00 was never lean-certified before.",
+        "counts": {
+          "rows": 19,
+          "covered": 0,
+          "partial": 0,
+          "missing": 19,
+          "dutyIds": {
+            "covered": [],
+            "partial": [],
+            "missing": [
+              "24000",
+              "14094",
+              "14100",
+              "14090",
+              "14096",
+              "14101",
+              "14089",
+              "14091",
+              "14099",
+              "14105",
+              "14092",
+              "14107",
+              "14102",
+              "14104",
+              "14098",
+              "14097",
+              "14095",
+              "14093",
+              "14106"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (derivedFrom): New dossier, batch L457, one of its two occupations. Rows were written for this occupation's own tasks (rows_shoe.py, frag457.py and gen457.py in /home/user/work/scratch/L457gen) and rated, as the batch instruction asks, against the certified siblings of minor group 51-6 that certified.py names at atlas 44cecaf: L416 (51-6011.00), L212c1 (51-6041.00), L091c3 (51-6052.00) and L410r2 (51-6093.00), with the certified dossiers of the related occupations O*NET lists for 51-6042.00 (related_occupations.csv:16222-16241, 20 rows, read by script) that certified.py names there: L212c1 (51-6041.00), L381 (51-7042.00), L428 (53-7063.00), L363 (51-9195.00), L445 (51-9196.00) and L417 (51-4034.00); the other 14 related occupations have no certified payload there. L429 (51-5113.00), L056c1 (11-3013.00) and L097c3 (11-9199.09) were read for rows named on them. Each payload read is matched by sha256 against the ledger that certifies it, and each named row's status asserted by script (common.P in /home/user/work/scratch/L457gen); every full-path cite resolved on this batch's archive of the pin by script (cites.py).",
+        "keyflowosPin": "KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a, the pin named by the payloads, their reviews and the follow-up file; every product cite is path:line on it; the recorder did not re-read the product repository)",
+        "followUps": "No new row and no amendment (followups.json rows [] and amendsDrafts []). Every gap is held by an existing draft named on its row or is an act with no record of its own (rating rule).",
+        "minorFindings": [
+          "[minor] REVIEW-51-6042.00-L457: record 'Production run (held as a calendar event)' lists fields as a title, description, start and end times, type and visibility with no 'including'; the create dialog also sends allDay and timezone (create-event-dialog.tsx:165-174), so the list is incomplete as written. Fix suggested: begin the field list with 'including' (payload not edited).",
+          "[minor] REVIEW-51-6042.00-L457: productGapsNote says certified L091c3 (51-6052.00) rates partial rows on measuring and recording customers' measurements and alterations on tags; L091c3 also rates 12175 and 12184 partial on a booking and invoice around a physical act, out of line with the rating rule and not followed here. Fix suggested: name 12175 and 12184 among the L091c3 partials and say they are not followed (payload not edited).",
+          "[minor] REVIEW-51-6042.00-L457: precedent batch labels (L212c1, L410r2, L056c1, L097c3) differ from the batch field in the payloads (L212, L410, L056, L097r2); sha256, row ids and statuses match, naming only. Fix suggested: none."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "file": "LEAN-L457-followups.json",
+        "sha256": "9173f976889f33ef4ff82d920af367de7953cd71f3e32c9c870e0ef1b239bca2",
+        "bytes": 7018,
+        "driveFileId": "13Ly1lXDRzMU0-IDTUGax2smUlhk8Fq2O",
+        "receiptFile": "LEAN-L457-followups-receipt.json",
+        "receiptSha256": "980a6ee2f504288e983530c77bc1793bd8080892f8de7fdfcfaf1813b04fa711",
+        "receiptDriveFileId": "1xlsljF_94AxMn2otHMDRkqnZkjUOzZAa",
+        "batch": "L457",
+        "sourceFile": "followups.json (batch folder L457; the only followups file, accepted by PASS reviews REVIEW-19-5011.00-L457-reviewer-sonnet-L457.json and REVIEW-51-6042.00-L457-reviewer-sonnet-L457.json), uploaded as LEAN-L457-followups.json",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L457",
+        "review": {
+          "file": "REVIEW-19-5011.00-L457-reviewer-sonnet-L457.json",
+          "result": "PASS",
+          "sha256": "d94cde298a0b97f69962c71af15b014392ba2fa022392957090f4fabb3e487e5",
+          "branchPath": "reviews/LEAN/REVIEW-19-5011.00-L457-reviewer-sonnet-L457.json",
+          "driveFileId": "1Y02LHA-EU65TU8QpOnWQAvROmgfY2WDc",
+          "receiptSha256": "85b9d7b4c3b24a454ca4ced966c3da056a3b916063de07ad4a7e46177060020a",
+          "receiptDriveFileId": "1ELhyvpXgeiFeEI7HBSjLaobHGGocmm39",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457",
+          "payloadSha256": "9173f976889f33ef4ff82d920af367de7953cd71f3e32c9c870e0ef1b239bca2",
+          "model": "claude-sonnet-5-5"
+        },
+        "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+        "notes": [
+          "followups.json r1: 0 rows, 0 amendments; reviewed PASS in both dossier reviews. Cites pinned to KEYFLOWOS 7073f19136. Nothing is filed on KEYFLOWOS main."
+        ]
+      }
+    ],
+    "status": "draft FU rows, not filed on main",
+    "notes": [
+      "One block for batch L457: 0 new rows, 0 amendments. followups.json r1 is the file of record."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L457 (two new occupations under LC-D65), in the shape of CL-LEAN-20261221-A503-r1.json: 19-5011.00 and 51-6042.00 each certified from r1 (PASS); no HOLD, no earlier PASS, no supersession. relevanceTier 'C' on each entry.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified payloads (LEAN-19-5011.00-L457.json, LEAN-51-6042.00-L457.json), run by this recorder from /home/user/atlas.",
+    "Pin: KEYFLOWOS 7073f19136 (origin/main 7073f191366fbff18441c96ef4deebe45ff1e57a; the batch's product pin; the recorder did not re-read the product repository).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L457 (both payloads and followups.json; batch 'L457'). Reviewer as found: session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457, model claude-sonnet-5-5 (both reviews); recorder session session_017o9EBhgSujo8htk3tDp9Gr/recorder-L457 (this session). No session is two of these.",
+    "Counts (recomputed by script from each certified file's productGaps): 19-5011.00: 22 rows: 0 covered, 3 partial (23989, 11074, 11079), 19 missing (11063, 11066, 11062, 11064, 11067, 11071, 11068, 11065, 11069, 11072, 11076, 11070, 21142, 11073, 11077, 11075, 11078, 11080, 11081) ; 51-6042.00: 19 rows: 0 covered, 0 partial (), 19 missing (24000, 14094, 14100, 14090, 14096, 14101, 14089, 14091, 14099, 14105, 14092, 14107, 14102, 14104, 14098, 14097, 14095, 14093, 14106)",
+    "New follow-up rows: 0. Amendments: 0.",
+    "Uploaded to Drive Claude/ with receipts and byte-exact readback (each file hashed before upload and again on readback): both payloads, followups.json as LEAN-L457-followups.json, both reviews, and a receipt for each (receipts read back too).",
+    "Ledger number note: A504 is the next free number after A503; A502 was an unreferenced Drive-only file (see A503 batchNotes).",
+    "Reviewer minors left as backlog (all listed per entry in notes.minorFindings; payloads not edited): 51-6042.00 production-run field list lacks 'including' and omits allDay/timezone; L091c3 summary in 51-6042.00 productGapsNote omits that it rates 12175 and 12184 partial; naming-only precedent batch labels; 19-5011.00 row 11079 is the weakest partial."
+  ]
+}

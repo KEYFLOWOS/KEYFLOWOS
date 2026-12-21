@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L457",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-6042.00-L457.json",
+  "sha256": "5f6268e4e92376dcff6f2f0a1321c5d06cadb85dc0094d19bab59fa021f60321"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9173f976889f33ef4ff82d920af367de7953cd71f3e32c9c870e0ef1b239bca2"
+ },
+ "result": "PASS",
+ "checked": "Shoe Machine Operators and Tenders (51-6042.00), tier C, 19 rows, all 19 missing, recounted by script; row count equals the 19 O*NET tasks. Payload hash matches the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script on the pinned CSVs: tasks task_statements.csv:16708-16726 (12 Core, 7 Supplemental), text, type and IM value equal to task_ratings.csv (171 rows 146945-147115), order and all ranks reproduce; 8 software rows 30490-30497 (6 Hot, 0 In Demand) match all 8 tool entries; description occupation_data.csv:878, related 16222-16241 (20), 0 emerging tasks; relevance.csv:878 tier C and lane file line 518 match. The 14 machine-tending ids listed in the productGapsNote plus 24000, 14090, 14099, 14091 and 14089 cover all 19 rows exactly. Reverse check against the certified 51-6 siblings, payloads matched by sha256: L416 51-6011 32 rows all missing; L212c1 51-6041 one partial (14068, estimating and payment, not a task here); L410r2 51-6093 14237 covered and 14238 partial (records and estimates, not tasks here); L428 14591 partial on a record no task here names; and a scan of every certified 51- payload on disk shows operate, adjust, inspect, examine, test, read-work-order and lubricate rows rated missing throughout (L381, L363, L429, L445, L417, L256, L444 and others), so all-missing is not a reverse error; every precedent row named on the rows (34 ok) exists with the stated status and text, including L056c1 21278 and L097c3 15823 (overseeing maintenance, partial, correctly distinguished from 14091). Product cites: all path:line cites resolve on 7073f19136; read the calendar event create (bookings write, dialog fields title, description, type, times, allDay, timezone, visibility), the Settings > Compliance equipment register form (label, serial, site, warranty, next PM or calibration) saved at operations write by the owner, stock adjust reasons, Free 1 and Flow 3 stock locations, nine custom-field types, nine approval types, refund above 500 and discount above 20% rules, Autonomy and Authority Grants limits. Term search reproduced on the pin tree (3,431 files): shoes?, footwear, bobbins? 0; stitch 5; needles? 7; work orders? 5; production orders? 1; emitter search 8 lines (5 asset.* in the Assets library, which the v1 gate defers at v1-modules.ts:691-694, and 3 inventory), also with a multi-line pattern; onboarding replay reproduced (all three shoe phrases fall back to Consulting). ownedEvents is [] so no prefix lacks an emitter. No law, licence, body or standard is named; ttNote and licensing UNVERIFIED. Absolute-word scan: 45 sentences listed by script, about 20 checked. Every string scanned for unbalanced brackets, ': .' and cut endings: none. followups.json (rows [] and amendsDrafts []): nothing new to dedupe; every held-by draft named on the rows exists in the drive file it names (script over 17 id/batch pairs, all OK) and the amendments named (L170, L183, L186, L189, L035, L087, L048, L083, L381, L420) are in those files' amendsDrafts with the stated subject; WORK-LEDGER on the pin has 106 in_flight, 361 follow_ups and 171 owner_queue rows and the 9 stated searches reproduce (0 each, 5 for 'production orders?|work orders?'); the drive-index searches reproduce (0,0,0,0,0,0,1,2,4,4).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records 'Production run (held as a calendar event)' lists fields as a title, description, start and end times, type and visibility, with no 'including'; the create dialog also sends allDay and timezone (create-event-dialog.tsx:165-174), so the list is incomplete as written.",
+   "fix": "Begin the field list with 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says certified L091c3 (51-6052.00) rates partial rows on measuring and recording customers' measurements and alterations on tags; L091c3 also rates 12175 (fit and study garments) and 12184 (fit, alter, repair and make clothing) partial on a booking and invoice around a physical act. That is out of line with the rating rule and the other 51-6 siblings, and the dossier's missing ratings do not follow it, but the summary is incomplete.",
+   "fix": "Name 12175 and 12184 among the L091c3 partials and say they are not followed."
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent batch labels (L212c1, L410r2, L056c1, L097c3) differ from the batch field in the payloads (L212, L410, L056, L097r2); sha256, row ids and statuses match, so this is naming only.",
+   "fix": "None needed."
+  }
+ ]
+}
