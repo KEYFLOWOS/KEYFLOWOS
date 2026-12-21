@@ -630,17 +630,24 @@ test.describe("journey C: one customer record", () => {
 
     const assertEditFormVisibleInViewport = async (p: Page): Promise<Locator> => {
       const form = p.getByRole("dialog", { name: /^edit contact$/i });
-      await expect(form, "the Edit Contact dialog opens").toBeVisible();
-      await expect(form.locator("#contact-form-firstName"), "the first-name input is fully in the viewport").toBeInViewport({ ratio: 1 });
-      const box = await form.boundingBox();
+      // ContactForm places role="dialog" on the full-viewport backdrop; its direct child is the animated sheet.
+      // Asserting opacity: 1 on both catches the invisible-phone-sheet regression (RND-CONTACT-EDIT-DOOR section 9)
+      // that Playwright's toBeVisible / toBeInViewport alone would accept, and bounds-checking the sheet catches overflow.
+      const sheet = form.locator("> div").first();
+      await expect(form, "the Edit Contact dialog backdrop opens").toBeVisible();
+      await expect(sheet, "the Edit Contact inner sheet is mounted").toBeVisible();
+      await expect(form, "the Edit Contact backdrop reaches full opacity").toHaveCSS("opacity", "1");
+      await expect(sheet, "the Edit Contact inner sheet reaches full opacity").toHaveCSS("opacity", "1");
+      await expect(sheet.locator("#contact-form-firstName"), "the first-name input is fully in the viewport").toBeInViewport({ ratio: 1 });
+      const box = await sheet.boundingBox();
       const viewport = p.viewportSize()!;
-      expect(box, "the Edit Contact dialog has a layout box").not.toBeNull();
-      expect(box!.width, `the Edit Contact dialog fits horizontally (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThan(0);
-      expect(box!.height, `the Edit Contact dialog has non-zero height (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThan(0);
-      expect(box!.x, `the Edit Contact dialog is not shifted off the left edge (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThanOrEqual(-1);
-      expect(box!.x + box!.width, `the Edit Contact dialog does not overflow the right edge (viewport ${viewport.width}x${viewport.height})`).toBeLessThanOrEqual(viewport.width + 1);
-      expect(box!.y, `the Edit Contact dialog is not shifted above the top edge (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThanOrEqual(-1);
-      expect(box!.y + box!.height, `the Edit Contact dialog does not overflow the bottom edge (viewport ${viewport.width}x${viewport.height})`).toBeLessThanOrEqual(viewport.height + 1);
+      expect(box, "the Edit Contact inner sheet has a layout box").not.toBeNull();
+      expect(box!.width, `the Edit Contact inner sheet fits horizontally (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThan(0);
+      expect(box!.height, `the Edit Contact inner sheet has non-zero height (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThan(0);
+      expect(box!.x, `the Edit Contact inner sheet is not shifted off the left edge (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThanOrEqual(-1);
+      expect(box!.x + box!.width, `the Edit Contact inner sheet does not overflow the right edge (viewport ${viewport.width}x${viewport.height})`).toBeLessThanOrEqual(viewport.width + 1);
+      expect(box!.y, `the Edit Contact inner sheet is not shifted above the top edge (viewport ${viewport.width}x${viewport.height})`).toBeGreaterThanOrEqual(-1);
+      expect(box!.y + box!.height, `the Edit Contact inner sheet does not overflow the bottom edge (viewport ${viewport.width}x${viewport.height})`).toBeLessThanOrEqual(viewport.height + 1);
       return form;
     };
 
