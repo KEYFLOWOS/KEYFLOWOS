@@ -281,6 +281,59 @@ describe("TOF-TIER-PRICING-WEB: the product's wholesale price", () => {
     expect(field2.value).toBe("75");
     expect(onSave).toHaveBeenCalledTimes(1);
   });
+
+  it("FU-TIER-WHOLESALE-SEPARATE-SAVE: input is disabled during delayed tier-prices load and during in-flight save, and main Save awaits the pending standalone PUT without firing a concurrent PUT", async () => {
+    installServer();
+    const baseFetch = globalThis.fetch;
+    let resolveGet!: (res: Response) => void;
+    let resolvePut!: (res: Response) => void;
+    let putCount = 0;
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(typeof input === "string" ? input : (input as Request).url ?? String(input), "http://kf.test");
+        const method = (init?.method ?? "GET").toUpperCase();
+        if (method === "GET" && url.pathname === TIER_PRICES_PATH) {
+          return new Promise<Response>((resolve) => {
+            resolveGet = resolve;
+          });
+        }
+        if (method === "PUT" && url.pathname === TIER_PRICES_PATH) {
+          putCount += 1;
+          return new Promise<Response>((resolve) => {
+            resolvePut = resolve;
+          });
+        }
+        return baseFetch(input, init);
+      }),
+    );
+
+    const onSave = vi.fn();
+    render(<ProductDetailPanel product={WIDGET} onClose={vi.fn()} onSave={onSave} onDelete={vi.fn()} currency="TTD" />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit product" }));
+
+    const field = (await screen.findByLabelText(/Wholesale price/)) as HTMLInputElement;
+    // 1) Input is disabled while the initial tier-prices GET is in flight.
+    expect(field).toBeDisabled();
+    resolveGet(jsonResponse(200, [{ id: "tp_vip", tier: "VIP", price: 70 }]));
+    await waitFor(() => expect(field).toBeEnabled());
+
+    // 2) Start standalone wholesale PUT; input disables and main Save Changes shares the pending PUT without sending a second PUT.
+    fireEvent.change(field, { target: { value: "80" } });
+    fireEvent.click(screen.getByRole("button", { name: /Save wholesale price/ }));
+    await waitFor(() => expect(field).toBeDisabled());
+    expect(putCount).toBe(1);
+
+    fireEvent.click(screen.getByRole("button", { name: /Save Changes/ }));
+    // Product onSave must wait for the pending wholesale PUT and never issue a second concurrent PUT.
+    expect(putCount).toBe(1);
+    expect(onSave).not.toHaveBeenCalled();
+
+    resolvePut(jsonResponse(200, [{ id: "tp_vip", tier: "VIP", price: 70 }, { id: "tp_w", tier: "WHOLESALE", price: 80 }]));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(putCount).toBe(1);
+  });
 });
 
 describe("TOF-TIER-PRICING-WEB: a contact's pricing tier", () => {

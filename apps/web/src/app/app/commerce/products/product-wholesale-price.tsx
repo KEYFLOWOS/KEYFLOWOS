@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type MutableRefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type MutableRefObject } from "react";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
 import { fetchProductTierPrices, setProductTierPrices, knownPricingTier } from "@/lib/api/pricing";
@@ -66,6 +66,7 @@ export function ProductWholesalePrice({
   const [savedValue, setSavedValue] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const inFlightSaveRef = useRef<Promise<boolean> | null>(null);
 
   useEffect(() => {
     // The editor mounts this keyed by the product, so a new product starts from empty state.
@@ -95,28 +96,35 @@ export function ProductWholesalePrice({
   const dirty = value.trim() !== savedValue.trim();
 
   const save = useCallback(async (): Promise<boolean> => {
+    if (inFlightSaveRef.current) return inFlightSaveRef.current;
     if (!others || invalid) return false;
     setSaving(true);
-    try {
-      const tierPrices = price === null ? others : [...others, { tier: "WHOLESALE" as const, price }];
-      const res = await setProductTierPrices(productId, tierPrices);
-      if (res.data) {
-        const normalized = price === null ? "" : String(price);
-        setValue(normalized);
-        setSavedValue(normalized);
-        toast.success(price === null ? "Wholesale price removed" : "Wholesale price saved");
-        return true;
+    const run = (async (): Promise<boolean> => {
+      try {
+        const tierPrices = price === null ? others : [...others, { tier: "WHOLESALE" as const, price }];
+        const res = await setProductTierPrices(productId, tierPrices);
+        if (res.data) {
+          const normalized = price === null ? "" : String(price);
+          setValue(normalized);
+          setSavedValue(normalized);
+          toast.success(price === null ? "Wholesale price removed" : "Wholesale price saved");
+          return true;
+        }
+        toast.error(res.error ?? "Failed to save the wholesale price");
+        return false;
+      } finally {
+        inFlightSaveRef.current = null;
+        setSaving(false);
       }
-      toast.error(res.error ?? "Failed to save the wholesale price");
-      return false;
-    } finally {
-      setSaving(false);
-    }
+    })();
+    inFlightSaveRef.current = run;
+    return run;
   }, [invalid, others, price, productId]);
 
   useEffect(() => {
     if (!saveRef) return;
     saveRef.current = async () => {
+      if (inFlightSaveRef.current) return inFlightSaveRef.current;
       if (!dirty) return true;
       if (invalid) {
         toast.error(validationError);
@@ -149,6 +157,7 @@ export function ProductWholesalePrice({
             max={MAX_WHOLESALE_PRICE}
             value={value}
             onChange={(e) => setValue(e.target.value)}
+            disabled={others === null || saving}
             placeholder="Catalog price"
             aria-invalid={invalid || undefined}
             className={inputClass}
