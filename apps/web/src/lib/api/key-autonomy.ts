@@ -36,6 +36,42 @@ export type KeyExecutableActionType =
   | "SCHEDULE_FOLLOWUP"
   | "ESCALATE_THREAD";
 
+export type ActionUnderstandingPhase =
+  | "AWAITING_CONFIRMATION"
+  | "AWAITING_APPROVAL"
+  | "DENIED"
+  | "BLOCKED"
+  | "CLEARED"
+  | "EXECUTING"
+  | "EXECUTED_UNVERIFIED"
+  | "VERIFIED"
+  | "FAILED"
+  | "CANCELLED";
+
+export type ActionUnderstandingReversibility =
+  | "REVERSIBLE"
+  | "COMPENSATABLE"
+  | "IRREVERSIBLE"
+  | "UNKNOWN";
+
+export interface ActionUnderstandingAuthority {
+  requirementKind: string;
+  reason: string | null;
+}
+
+export interface ActionUnderstandingOutcome {
+  verified: boolean;
+  entity: Record<string, unknown> | null;
+}
+
+export interface ActionUnderstanding {
+  phase: ActionUnderstandingPhase;
+  authority: ActionUnderstandingAuthority | null;
+  blockedReason: string | null;
+  outcome: ActionUnderstandingOutcome | null;
+  reversibility: ActionUnderstandingReversibility;
+}
+
 export interface KeyActionProposal {
   id: string;
   businessId: string;
@@ -65,6 +101,9 @@ export interface KeyActionProposal {
   denialReason?: string | null;
   boundaryExplanation?: string | null;
   blockedBy?: string | null;
+  controlRequirement?: Record<string, unknown> | null;
+  outcomeEvidence?: Record<string, unknown> | null;
+  understanding?: ActionUnderstanding | null;
   createdAt: string;
   updatedAt: string;
 }
