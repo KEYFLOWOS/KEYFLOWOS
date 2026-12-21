@@ -77,7 +77,8 @@ How each step is done is in `LIVE-PROOF-RUNBOOK.md` ("runbook") and `WAVE-RUNBOO
 8. **Return.**
    - [ ] Post a RETURN on #273: branch, head, RED and fix shas, files, departures, the proof totals as printed,
          review verdicts and how each finding closed, and what is open.
-   - [ ] Set the board row to `returned`. Update `ORCHESTRATOR-STATE.md` section 3. Push both.
+   - [ ] Set the board row to `returned`. Update `ORCHESTRATOR-STATE.md` section 3. Push both. A correction to ledger
+         evidence is made by appending an entry that says what it corrects, never by rewriting an earlier one.
 
 ## C. Wave (packets that are returned, to one PR)
 

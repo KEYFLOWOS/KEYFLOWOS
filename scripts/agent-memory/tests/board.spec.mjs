@@ -256,3 +256,34 @@ test('BD-06 (review): party table separates who does the work from who must act;
   assert.equal(cellOf(md, 'A-READY', 'Waits on'), 'claude; after V-A');
   assert.match(md, /Newest first by the date the row entered the ledger/);
 });
+
+test('BD-07 (FU-DOCS-P49-REVIEW-NOTES): rows held by open owner questions are marked on the generated board', () => {
+  const l = ledger();
+  l.owner_queue[0].blocking = ['C-CR', 'FU-2', 'FU-1'];
+  l.owner_queue.push({ id: 'OQ-ANS', question: 'already answered', default: null, blocking: ['A-READY', 'FU-2'], source: 's', status: 'answered', answer: 'D-99' });
+  const md = render({ ledger: l });
+  // Open owner question marks both in-flight rows and open follow-ups; answered questions and done follow-ups are not marked held.
+  assert.equal(cellOf(md, 'C-CR', 'Waits on'), 'antigravity; after B-REVIEW; held by OQ-OPEN');
+  assert.equal(cellOf(md, 'A-READY', 'Waits on'), 'claude; after V-A');
+  assert.equal(cellOf(md, 'FU-2', 'Status'), 'todo (held by OQ-OPEN)');
+  assert.equal(cellOf(md, 'FU-1', 'Status'), 'done');
+
+  // Live tree control: derive expected hold annotations from current WORK-LEDGER.json so
+  // answering an owner question or closing a follow-up never creates a stale test failure.
+  const liveLedger = JSON.parse(fs.readFileSync(path.join(root, 'docs/reconstruction/WORK-LEDGER.json'), 'utf8'));
+  const liveFollowUp = (liveLedger.follow_ups ?? []).find((f) => f.id === 'FU-ATTACHED-ASSETS-DRIVE-REVIEW');
+  const openHolds = (liveLedger.owner_queue ?? [])
+    .filter((q) => q.status === 'open' && (q.blocking ?? []).includes('FU-ATTACHED-ASSETS-DRIVE-REVIEW'))
+    .map((q) => q.id)
+    .sort();
+  const r = spawnSync(NODE, [SCRIPT, '--stdout'], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  if (liveFollowUp && !['done', 'closed', 'dropped', 'wontfix'].includes(liveFollowUp.status)) {
+    const statusCell = cellOf(r.stdout, 'FU-ATTACHED-ASSETS-DRIVE-REVIEW', 'Status');
+    if (openHolds.length > 0) {
+      assert.equal(statusCell, `${liveFollowUp.status} (held by ${openHolds.join(', ')})`);
+    } else {
+      assert.equal(statusCell, liveFollowUp.status);
+    }
+  }
+});
