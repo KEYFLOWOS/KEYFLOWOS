@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L454",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.07-L454.json",
+  "sha256": "3d78537a3df515288994c84121a1dad486dc52bfe45d2d7b24d7052d00cb2246"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK for 15-1299.07. O*NET by script on the pinned CSVs: 17 tasks at task_statements.csv:2746-2762 (17 Core, 0 Supplemental), every statement, type, IM value and both row cites exact; 153 rating rows 23420-23572; 50 software rows 10852-10901 (Hot Y 34, In Demand Y 20), each tool row matched; occupation_data.csv:136; descending order and all 17 'above N' ranks recomputed. Row count 17 equals tasks; all 17 rows missing, recounted 0/0/17. 34 distinct certified precedents reproduced (status, task text, ledger) against current certified payloads found by sha256. Reverse error on the record/log/report/specification tasks (21810, 21813, 21817, 21818) against all 15-1 certified siblings (L436 15-1299.05, L418r2, L427r2 19008, L216c1 1330, L058c3 16151/16160, L445, L198c2 16139) by word-overlap script and by listing every 15-1 partial. Product cites read on de88c013c0 via git archive (no checkout): bookings.controller 171-172 and 205-207, booking-form 245, bookings.service assertSlotFree 1349-1389, crm.controller 1043-1045, create-note.dto 10000, schema Booking 3871/3875/3888 and ContactNote.authorId 3285, commerce 915/1292, expenses 164, approval-request 15-27, nav-config 339, team preset 113-126, module-vocabulary, v1-modules hidden list (bookings, crm, revenue, expenses and Approvals not hidden). Term search reproduced exactly (3,431 files; blockchain, smart contract, solidity, ethereum, cryptocurrency, digital asset 0; bitcoin 1 at storefront-checkout-methods.ts:13; crypto 187 lines in 127 files); onboarding matcher replayed (consultancy to consulting, 'blockchain engineering' falls back); emit search 0 hits; ownedEvents empty. Brackets, quote pairs, ': .' and mid-list truncation scan of all 541 strings clean. Absolute words (no, only, none, cannot, nothing, never) listed by script (40 sentences) and the product ones checked against code. T&T: UNVERIFIED, no law, body or licence named; no 'regulated' or health datum; KEYFLOW holds no crypto asset.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 21817: the reverse check says L058c3 row 16151 (perform risk assessments to develop response strategies, partial) was rated partial on a drafted Risk Assessment Report, 'this task names no written report ... (the L415 hold)'. The statement of 16151 names no document either, so that contrast is not a real distinction: 16151 is a partial that predates the L415 hold. The status here is still right: missing, as L418r2 21755, L211c1 5320 and L436 21781 (evaluate or review security assessments, all missing) and the rating rule (evaluating is a judgement act; the task names no record).",
+   "fix": "Say that 16151 is a pre-L415 partial whose task also names no document, not followed here, and name 21755, 5320 and 21781 as the rating precedents."
+  },
+  {
+   "severity": "info",
+   "text": "Distinctions checked and real: L427r2 19008 and L216c1 1330 (maintain logs: keeping the log is the duty; 21813 is to specify or build logging that the client's software writes); L058c3 16160 (select vendors and consultants, kept as contacts; 21818 evaluates technologies and products and matches missing L340r2 18984, 15-1299.08 14671 and 15-1243.00 16101). All 34 distinct 'certified Lxxx row N (...; occ, status, CL-LEAN-...)' precedents reproduce against sha-matched copies of the current certified payload: status, task text and that the named ledger holds the id and sha256.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Reverse scan of all 17 tasks against every certified row of 15-1 (25 sibling payloads, word-overlap ranking by script, and all partials listed): no task names a record, log, report, document, specification, schedule or inventory as its product; 21810 (dashboards for reporting needs) matches missing L445 21731 and L198c2 16139. Nearest L436 rows (21766, 21767, 21773, 21775, 21776, 21781) are all missing. No clinical datum, no crypto asset (0 lines for blockchain, smart contract, solidity, ethereum, cryptocurrency, digital asset; 'wallet|stablecoin|usdc|web3|nft' found nothing relevant), no law, board, licence or 'regulated' data claim (only the product's regulatedIndustry flag at trinidad-compliance-rules.ts:60-67).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess for the Staff-preset role says it 'sees and notes their own engagement days' (15-1299.07) / 'the productions they are booked on' (27-4015.00). The product has no own-bookings filter: GET businesses/:businessId lists every booking of the business for any member (bookings.controller.ts:115-122; bookings.service.ts:495-506), and bookings write lets the member note any booking (bookings.controller.ts:171-172). The only own-book scope is the CRM view setting (settings/team/page.tsx:615). The access level (bookings write) is right; 'own' describes how the role uses it, not a product limit.",
+   "fix": "Reword to 'sees the business's bookings and can note them' or say the engineer is expected to use the days they are booked on."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote lists a search prefix alternation 'blockchain\\w*|crypto\\w*|lighting|lights?|rigs?|equipment' in both dossiers, so each carries the other's terms. The count of 0 lines reproduces for the whole alternation (and for each half), and ownedEvents is empty, so nothing is claimed wrongly.",
+   "fix": "Optional: keep only the occupation's own terms in each note."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: followups.json has rows [] and amendsDrafts [] (both empty), so no newness or base-draft check applies. Every holder the two dossiers name was opened and its point confirmed by script: L418 amendment (lean-L418/followups.json) of L230 FU-ATLAS-SOFTWARE-DEFECT-LOG (finding per client with severity, retest status cycle, evidence), point (3) of the L211 amendment of FU-ATLAS-MAINTENANCE-PLAN (security tests as recurring due items), L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017 (fault log, out-of-service) and L175 (units reserved from load-in to strike, checked out and back) amendments, L003 FU-ATLAS-ROUTINE-CHECKLIST, L013 FU-ATLAS-MEETING-SCHEDULE, L097 FU-ATLAS-PERMIT-TO-WORK point (1) (work at height), L177 amendment of L091 FU-ATLAS-CASTING-BREAKDOWN (location), research draft FU-ATLAS-WORK-ORDER, and planned MD-INV-EQUIPMENT-SERVER at PROGRAMME-PLAN-001.json:17668. WORK-LEDGER.json at de88c013c0: 106 in_flight, 361 follow_ups, 171 owner_queue reproduce; 'blockchain', 'crypto', 'smart contract', 'lighting', 'rigging|scaffold' find 0 rows and 'dimmer|console' finds FU-L-039 only. Draft index rebuilt over drive/LEAN-L*-followups*.json and lean-L*/followups*.json (L454 and receipts excluded; 498 files, 783 FU entries when read): all eight pattern counts reproduce exactly (1, 0, 1, 4, 2, 5, 4, 2).",
+   "fix": "none"
+  }
+ ]
+}

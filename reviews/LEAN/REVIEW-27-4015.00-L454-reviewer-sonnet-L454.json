@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L454",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-4015.00-L454.json",
+  "sha256": "afb39a12a0398f80d9dd4ff19e80f0046c1e1408d527044441e1dc1fbe3f3876"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK for 27-4015.00. O*NET by script: 16 tasks at task_statements.csv:8220-8235, each with blank Task Type; task_ratings.csv has no row for 27-4015.00 (0 found), so importance null on all 16 and no rank given; 12 software rows 22134-22145 (Hot Y 7, In Demand Y 1), each matched; occupation_data.csv:408; relevance.csv:408 NO_RATINGS, tier C; ATLAS-STATE.json has the id in none of leanCertified, depthCertified or admitted. Null-importance handling compared with certified precedent (L258c1, L183c2, L230r5, L177c3). Row count 16 equals tasks; all 16 missing, recounted 0/0/16. 32 distinct certified precedents reproduced (status, task text, ledger) against current certified payloads found by sha256, including 27-4011.00 L175c3, 27-4012.00 L265r2, 27-4014.00 L327, 27-4021.00 L078c3, 27-4031.00 L245 and 27-4032.00 L219c2; all 27-4 partials listed and none matches a task; L176c3 (27-1027.00) not named on any row. Distinctions on 22683 (L056c1 21278, L097c3 15823, L060c1 10719) and 22675 (L440 hold, L175c3 3995) read. Product cites read on de88c013c0 (no checkout): booking cites as above, reusable-capabilities.controller 423-432 (assertCapabilitiesOwner), settings/compliance page 134 and workspace-assets-and-state-panel 118-126 (fields sent: label, serial, site location, warranty, next PM), workspace-capability-store 24-34 (model, contact, next calibration; no fault field), v1-modules 222-227 (Events deferred) and the hidden list, industry-templates 121/174/210/213/306-308 with the matcher replayed (events 2.2, trades 1.1, fallback to consulting), trinidad-compliance-rules 60-67. Term search reproduced exactly (3,431 files; dimmer, DMX, scaffold, rigging, light fixture, gel, lamp 0; lighting 1 at industry-templates.ts:213). Emit search 0; ownedEvents empty. Brackets, quote pairs, ': .' and truncation scan of all 330 strings clean. Absolute words listed by script (21 sentences) and checked. T&T: UNVERIFIED, no electrical, safety, work-at-height or entertainment law, body or licence named; no clinical datum.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Importance null and taskType '' are written for all 16 tasks (no IM row, blank Task Type). lean_check accepts it and the null importance matches certified precedent (L258c1 18 of 18 null; L183c2; L230r5 and L177c3 for blank-type rows). The precedents differ on taskType (null in L258c1, 'none (no Task Type in the CSV)' in L183c2, 'not given' in L230r5); '' is a fourth spelling, and the rows cite only the statement line, as L258c1 does.",
+   "fix": "Optional: use null or 'not given (blank Task Type in task_statements.csv)'."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says a gated module shows under More 'only when its dormant flag is on or the business already used the module' (use-app-layout.ts:218-226). The same function also lets the advancedCrm switch show advanced_crm (line 222). No row depends on it (the one gated module named, Events, is deferred to V1.3 at v1-modules.ts:222-227).",
+   "fix": "Add 'or, for the Deals board, the Advanced CRM switch'."
+  },
+  {
+   "severity": "info",
+   "text": "Distinctions checked on row 22683: L056c1 21278 and L097c3 15823 (partial on overseeing a maintenance programme, a schedule) differ from performing the repair; L060c1 10719 (partial because a repair is sold to a customer as a booked and invoiced job) differs because the technician here maintains the firm's own rig (stated as author judgement, within the frame). Under the rating rule the missing status is right and agrees with L175c3 3985, L254 13911 and L078c3 9353. L175c3 3980 (notify supervisors of major repairs) is missing and 22680 matches it word for word. The 27-4 partials (L175c3 3993, 3995, 4004, 18651, 18652; L078c3 9354, 20558) are record, schedule or inventory duties and none matches a 27-4015 task.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "The Booking model also has a free-text location field (schema.prisma:3889), not mentioned; the Production job record puts the venue in notes. No claim says the booking has no location, so nothing is false.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess for the Staff-preset role says it 'sees and notes their own engagement days' (15-1299.07) / 'the productions they are booked on' (27-4015.00). The product has no own-bookings filter: GET businesses/:businessId lists every booking of the business for any member (bookings.controller.ts:115-122; bookings.service.ts:495-506), and bookings write lets the member note any booking (bookings.controller.ts:171-172). The only own-book scope is the CRM view setting (settings/team/page.tsx:615). The access level (bookings write) is right; 'own' describes how the role uses it, not a product limit.",
+   "fix": "Reword to 'sees the business's bookings and can note them' or say the engineer is expected to use the days they are booked on."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote lists a search prefix alternation 'blockchain\\w*|crypto\\w*|lighting|lights?|rigs?|equipment' in both dossiers, so each carries the other's terms. The count of 0 lines reproduces for the whole alternation (and for each half), and ownedEvents is empty, so nothing is claimed wrongly.",
+   "fix": "Optional: keep only the occupation's own terms in each note."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: followups.json has rows [] and amendsDrafts [] (both empty), so no newness or base-draft check applies. Every holder the two dossiers name was opened and its point confirmed by script: L418 amendment (lean-L418/followups.json) of L230 FU-ATLAS-SOFTWARE-DEFECT-LOG (finding per client with severity, retest status cycle, evidence), point (3) of the L211 amendment of FU-ATLAS-MAINTENANCE-PLAN (security tests as recurring due items), L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017 (fault log, out-of-service) and L175 (units reserved from load-in to strike, checked out and back) amendments, L003 FU-ATLAS-ROUTINE-CHECKLIST, L013 FU-ATLAS-MEETING-SCHEDULE, L097 FU-ATLAS-PERMIT-TO-WORK point (1) (work at height), L177 amendment of L091 FU-ATLAS-CASTING-BREAKDOWN (location), research draft FU-ATLAS-WORK-ORDER, and planned MD-INV-EQUIPMENT-SERVER at PROGRAMME-PLAN-001.json:17668. WORK-LEDGER.json at de88c013c0: 106 in_flight, 361 follow_ups, 171 owner_queue reproduce; 'blockchain', 'crypto', 'smart contract', 'lighting', 'rigging|scaffold' find 0 rows and 'dimmer|console' finds FU-L-039 only. Draft index rebuilt over drive/LEAN-L*-followups*.json and lean-L*/followups*.json (L454 and receipts excluded; 498 files, 783 FU entries when read): all eight pattern counts reproduce exactly (1, 0, 1, 4, 2, 5, 4, 2).",
+   "fix": "none"
+  }
+ ]
+}
