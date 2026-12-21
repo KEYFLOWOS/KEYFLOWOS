@@ -16,6 +16,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
+import { isVerifiedCiScopeStepIf } from './decide-ci-scope.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const CI_WORKFLOW = path.join(ROOT, '.github', 'workflows', 'ci-cd.yml');
@@ -1137,7 +1138,16 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
     for (const step of steps) {
       if (!step || typeof step !== 'object') continue;
       if (typeof step.run !== 'string' || hasOwn(step, 'uses')) continue;
-      if (hasOwn(step, 'if')) continue;
+      let verifiedScopeWorkspace = null;
+      if (hasOwn(step, 'if')) {
+        if (isVerifiedCiScopeStepIf(doc, job, step, 'run_server_tests')) {
+          verifiedScopeWorkspace = 'apps/server';
+        } else if (isVerifiedCiScopeStepIf(doc, job, step, 'run_web_tests')) {
+          verifiedScopeWorkspace = 'apps/web';
+        } else {
+          continue;
+        }
+      }
       if (!isStrictlyDisabledContinueOnError(step)) continue;
       if (!isSafeEnvObject(step)) continue;
 
@@ -1152,6 +1162,7 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
         job,
         run: step.run,
         workingDir: rawWorkDir ?? '',
+        verifiedScopeWorkspace,
       });
     }
   }
@@ -1165,7 +1176,11 @@ export function auditWorkspacesAgainstWorkflow(workspaces, yamlText) {
       );
       continue;
     }
-    const covered = gatingSteps.some((s) => runScriptTestsWorkspace(s.run, ws, s.workingDir, s.job));
+    const covered = gatingSteps.some(
+      (s) =>
+        (s.verifiedScopeWorkspace === null || s.verifiedScopeWorkspace === ws.dir) &&
+        runScriptTestsWorkspace(s.run, ws, s.workingDir, s.job),
+    );
     if (!covered) {
       problems.push(
         `${ws.dir} (${ws.name ?? 'unnamed'}) has ${ws.testFiles.length} tracked test file(s) (${ws.testFiles.slice(0, 3).join(', ')}) that run in NO unconditional gating job of ci-cd.yml (gating jobs: ${gatingIds.join(', ')})`,

@@ -25,6 +25,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
+import { isVerifiedCiScopeStepIf } from './decide-ci-scope.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -657,7 +658,7 @@ export function inspectMockedWorkflow(ciYaml) {
       violations.push(`ci-cd.yml e2e-mocked Playwright step "${step.name ?? '<unnamed>'}" sets continue-on-error`);
       continue;
     }
-    if (Object.prototype.hasOwnProperty.call(step, 'if')) {
+    if (Object.prototype.hasOwnProperty.call(step, 'if') && !isVerifiedCiScopeStepIf(doc, job, step, 'run_e2e')) {
       violations.push(`ci-cd.yml e2e-mocked Playwright step "${step.name ?? '<unnamed>'}" sets conditional if:`);
       continue;
     }

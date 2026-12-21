@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
 import { NON_PASSED_ASSERTION_ALLOWLIST } from './verify-vitest-shards.mjs';
+import { isVerifiedCiScopeStepIf } from './decide-ci-scope.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CI_YML_PATH = path.join(REPO, '.github/workflows/ci-cd.yml');
@@ -33,7 +34,7 @@ function activeRunLines(step) {
     .filter((l) => l.length > 0 && !l.startsWith('#'));
 }
 
-test('P291-01: ci-cd.yml test-server runs unit+integration unconditionally and e2e+smoke on shards 1/2 via pinned package.json scripts and uploads all shard JSONs', () => {
+test('P291-01: ci-cd.yml test-server runs unit+integration unconditionally (or via verified D-279 ci-scope) and e2e+smoke on shards 1/2 via pinned package.json scripts and uploads all shard JSONs', () => {
   const wf = readCiWorkflow();
   const testServer = wf?.jobs?.['test-server'];
   assert.ok(testServer && Array.isArray(testServer.steps), 'test-server job must exist in ci-cd.yml');
@@ -45,7 +46,11 @@ test('P291-01: ci-cd.yml test-server runs unit+integration unconditionally and e
   assert.equal(serverPkg.scripts?.['test:smoke'], 'vitest run -c vitest.smoke.config.ts');
 
   const unconditionalSteps = testServer.steps.filter(
-    (s) => s && !s.if && s['continue-on-error'] !== true && typeof s.run === 'string',
+    (s) =>
+      s &&
+      (!s.if || isVerifiedCiScopeStepIf(wf, testServer, s, 'run_server_tests')) &&
+      s['continue-on-error'] !== true &&
+      typeof s.run === 'string',
   );
   const unconditionalLines = unconditionalSteps.flatMap(activeRunLines);
 
@@ -56,7 +61,7 @@ test('P291-01: ci-cd.yml test-server runs unit+integration unconditionally and e
         /--shard=\$\{\{\s*matrix\.shard\s*\}\}\/4\b/.test(line) &&
         /--outputFile=\.proof\/server-shards\/unit-shard-\$\{\{\s*matrix\.shard\s*\}\}\.json\b/.test(line),
     ),
-    'test-server must unconditionally run pnpm run test:unit with --shard=${{ matrix.shard }}/4 and unit-shard-<N>.json',
+    'test-server must run pnpm run test:unit with --shard=${{ matrix.shard }}/4 and unit-shard-<N>.json',
   );
   assert.ok(
     unconditionalLines.some(
@@ -65,11 +70,15 @@ test('P291-01: ci-cd.yml test-server runs unit+integration unconditionally and e
         /--shard=\$\{\{\s*matrix\.shard\s*\}\}\/4\b/.test(line) &&
         /--outputFile=\.proof\/server-shards\/shard-\$\{\{\s*matrix\.shard\s*\}\}\.json\b/.test(line),
     ),
-    'test-server must unconditionally run pnpm run test:integration with --shard=${{ matrix.shard }}/4 and shard-<N>.json',
+    'test-server must run pnpm run test:integration with --shard=${{ matrix.shard }}/4 and shard-<N>.json',
   );
 
   const shard1Steps = testServer.steps.filter(
-    (s) => s && s['continue-on-error'] !== true && String(s.if ?? '').trim() === 'matrix.shard == 1',
+    (s) =>
+      s &&
+      s['continue-on-error'] !== true &&
+      (String(s.if ?? '').trim() === 'matrix.shard == 1' ||
+        isVerifiedCiScopeStepIf(wf, testServer, s, 'run_server_tests', 'matrix\\.shard\\s*==\\s*1')),
   );
   assert.ok(
     shard1Steps
@@ -83,7 +92,11 @@ test('P291-01: ci-cd.yml test-server runs unit+integration unconditionally and e
   );
 
   const shard2Steps = testServer.steps.filter(
-    (s) => s && s['continue-on-error'] !== true && String(s.if ?? '').trim() === 'matrix.shard == 2',
+    (s) =>
+      s &&
+      s['continue-on-error'] !== true &&
+      (String(s.if ?? '').trim() === 'matrix.shard == 2' ||
+        isVerifiedCiScopeStepIf(wf, testServer, s, 'run_server_tests', 'matrix\\.shard\\s*==\\s*2')),
   );
   assert.ok(
     shard2Steps
@@ -126,7 +139,12 @@ test('P291-03: verify-vitest-shards.mjs enforces unit-shard + extra reports in C
   const testJob = wf?.jobs?.test;
   assert.ok(testJob && Array.isArray(testJob.steps), 'test job must exist in ci-cd.yml');
   const activeLines = testJob.steps
-    .filter((s) => s && !s.if && s['continue-on-error'] !== true)
+    .filter(
+      (s) =>
+        s &&
+        (!s.if || isVerifiedCiScopeStepIf(wf, testJob, s, 'run_server_tests')) &&
+        s['continue-on-error'] !== true,
+    )
     .flatMap(activeRunLines);
   assert.ok(
     activeLines.some(
