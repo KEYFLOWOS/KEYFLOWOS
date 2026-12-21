@@ -294,9 +294,10 @@ export async function mockLegacyStoreWorkspace(
 
   const orders = options.orders ?? [];
   await page.route(
-    `**/site/businesses/${TEST_BUSINESS_ID}/orders**`,
-    (route: Route) =>
-      route.fulfill({
+    new RegExp(`/site/businesses/${TEST_BUSINESS_ID}/orders(?:\\?.*)?$`),
+    (route: Route) => {
+      if (route.request().method() !== "GET") return route.fallback();
+      return route.fulfill({
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({
@@ -306,7 +307,8 @@ export async function mockLegacyStoreWorkspace(
           pageSize: 20,
           totalPages: 1,
         }),
-      }),
+      });
+    },
   );
 
   await page.route(
