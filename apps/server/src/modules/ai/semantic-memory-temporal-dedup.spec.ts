@@ -3,12 +3,16 @@ import { SemanticMemoryService } from './semantic-memory.service';
 import { MemoryConsolidationService } from '../key-cortex/memory-consolidation.service';
 import { KeyCortexCircadianService } from '../key-cortex/key-cortex-circadian.service';
 import {
-  DELETE_BATCH,
-  STALE_OR_DUPLICATE_PREDICATE,
+  CANONICAL_TEMPORAL_COPY_SQL,
+  CHECK_ALL_BUSINESS_RLS_SQL,
+  SET_LOCAL_BUSINESS_RLS_SQL,
+  STALE_OR_DUPLICATE_CTE,
   TEMPORAL_SOURCE_TYPE,
   describeFailure,
   main as runTemporalCleanup,
   parseArgs,
+  type TemporalCleanupDb,
+  type TemporalCleanupTx,
 } from '../../../scripts/cleanup-temporal-memory-duplicates';
 
 describe('LC-D56 Lens 1: Memory copy dedup & multi-replica consolidation checkpoint', () => {
@@ -45,7 +49,7 @@ describe('LC-D56 Lens 1: Memory copy dedup & multi-replica consolidation checkpo
     expect(executedSql[0]).toContain('INSERT INTO "ai_memory_embeddings"');
   });
 
-  it('MEM-TEMPORAL-EMBED-DEDUP: cleanup CLI parses args, defaults to dry-run, removes duplicates idempotently with --apply, and never logs content or business ids', async () => {
+  it('MEM-TEMPORAL-EMBED-DEDUP: cleanup CLI parses args, uses canonical temporalCopyOf window CTE, binds strict RLS per business, fails closed on strict all-business RLS, reports anonymized per-tenant counts, and retries after partial batch failure', async () => {
     expect(parseArgs([])).toEqual({ apply: false, businessIds: [] });
     expect(parseArgs(['--apply', '--business=biz_a', '--business=biz_a', '--business=biz_b'])).toEqual({
       apply: true,
@@ -54,88 +58,161 @@ describe('LC-D56 Lens 1: Memory copy dedup & multi-replica consolidation checkpo
     expect(parseArgs(['--business='])).toEqual({ error: '--business= needs a business id' });
     expect(parseArgs(['--force'])).toEqual({ error: 'unknown argument' });
 
-    // SQL predicate pins temporal_memory scope and retains newest current copy per (business_id, source_id)
-    expect(STALE_OR_DUPLICATE_PREDICATE).toContain(`e.source_type = '${TEMPORAL_SOURCE_TYPE}'`);
-    expect(STALE_OR_DUPLICATE_PREDICATE).toContain('temporal_flow_memories');
-    expect(STALE_OR_DUPLICATE_PREDICATE).toContain('e2.created_at > e.created_at');
+    // Single-pass CTE matches canonical `<entityType>:<type> — <content>` and ranks current copies via ROW_NUMBER
+    expect(CANONICAL_TEMPORAL_COPY_SQL).toBe("(t.entity_type || ':' || t.type || ' — ' || t.content)");
+    expect(STALE_OR_DUPLICATE_CTE).toContain(`e.source_type = '${TEMPORAL_SOURCE_TYPE}'`);
+    expect(STALE_OR_DUPLICATE_CTE).toContain(CANONICAL_TEMPORAL_COPY_SQL);
+    expect(STALE_OR_DUPLICATE_CTE).toContain('ROW_NUMBER() OVER');
+    expect(STALE_OR_DUPLICATE_CTE).toContain('PARTITION BY business_id, source_id, is_current');
+    expect(STALE_OR_DUPLICATE_CTE).not.toContain('EXISTS (');
 
-    // Dry run: lists stale/duplicate copies by reason and never executes DELETE
+    // Helper to wrap a mock tx in $transaction
+    const makeDb = (
+      onQuery: (sql: string, values: unknown[]) => Promise<unknown>,
+    ): TemporalCleanupDb => {
+      const tx: TemporalCleanupTx = {
+        $queryRawUnsafe: vi.fn(async (sql: string, ...values: unknown[]) => onQuery(sql, values)),
+        $executeRawUnsafe: vi.fn(async () => 0),
+      };
+      return {
+        ...tx,
+        async $transaction<T>(fn: (t: TemporalCleanupTx) => Promise<T>): Promise<T> {
+          return fn(tx);
+        },
+      };
+    };
+
+    // Dry run with two businesses: binds SET LOCAL per business, reports anonymized per-tenant counts, never logs business ids
+    const dryQueries: Array<{ sql: string; values: unknown[] }> = [];
+    const dryDb = makeDb(async (sql, values) => {
+      dryQueries.push({ sql, values });
+      if (sql === SET_LOCAL_BUSINESS_RLS_SQL) return [{ set_config: values[0] }];
+      if (values[0] === 'biz_secret_alpha') {
+        return [
+          { id: 'emb_old_1', business_id: 'biz_secret_alpha', reason: 'stale_content' },
+          { id: 'emb_dup_2', business_id: 'biz_secret_alpha', reason: 'duplicate_copy' },
+        ];
+      }
+      if (values[0] === 'biz_secret_beta') {
+        return [{ id: 'emb_gone_3', business_id: 'biz_secret_beta', reason: 'row_gone' }];
+      }
+      return [];
+    });
     const dryLogs: string[] = [];
     const dryErrors: string[] = [];
-    const dryDb = {
-      $queryRawUnsafe: vi.fn(async () => [
-        { id: 'emb_old_1', reason: 'stale_content' as const },
-        { id: 'emb_dup_2', reason: 'duplicate_copy' as const },
-        { id: 'emb_gone_3', reason: 'row_gone' as const },
-      ]),
-      $executeRawUnsafe: vi.fn(async () => 0),
-    };
-    const dryCode = await runTemporalCleanup(['--business=biz_secret_99'], {
-      db: dryDb,
-      log: (...a) => dryLogs.push(a.join(' ')),
-      error: (...a) => dryErrors.push(a.join(' ')),
-    });
+    const dryCode = await runTemporalCleanup(
+      ['--business=biz_secret_alpha', '--business=biz_secret_beta'],
+      {
+        db: dryDb,
+        log: (...a) => dryLogs.push(a.join(' ')),
+        error: (...a) => dryErrors.push(a.join(' ')),
+      },
+    );
     expect(dryCode).toBe(0);
     expect(dryErrors).toEqual([]);
-    expect(dryDb.$executeRawUnsafe).not.toHaveBeenCalled();
-    expect(dryDb.$queryRawUnsafe).toHaveBeenCalledWith(
-      expect.stringContaining('AND e.business_id = ANY($1::text[])'),
-      ['biz_secret_99'],
-    );
+    expect(dryQueries.filter((q) => q.sql === SET_LOCAL_BUSINESS_RLS_SQL).map((q) => q.values)).toEqual([
+      ['biz_secret_alpha'],
+      ['biz_secret_beta'],
+    ]);
+    expect(dryQueries.some((q) => q.sql.includes('DELETE FROM'))).toBe(false);
     const dryOut = dryLogs.join('\n');
     expect(dryOut).toContain('DRY RUN');
-    expect(dryOut).toContain('emb_old_1 stale_content');
-    expect(dryOut).toContain('emb_dup_2 duplicate_copy');
-    expect(dryOut).toContain('emb_gone_3 row_gone');
-    expect(dryOut).not.toContain('biz_secret_99');
+    expect(dryOut).toContain('tenant #1');
+    expect(dryOut).toContain('total=2 (row_gone=0, stale_content=1, duplicate_copy=1)');
+    expect(dryOut).toContain('tenant #2');
+    expect(dryOut).toContain('total=1 (row_gone=1, stale_content=0, duplicate_copy=0)');
+    expect(dryOut).toContain('emb_old_1 stale_content (tenant #1)');
+    expect(dryOut).toContain('emb_gone_3 row_gone (tenant #2)');
+    expect(dryOut).not.toContain('biz_secret_alpha');
+    expect(dryOut).not.toContain('biz_secret_beta');
 
-    // Apply: deletes in batches until 0, and re-running --apply deletes 0 (idempotent)
-    let remaining = 2;
-    const applyLogs: string[] = [];
-    const applyDb = {
-      $queryRawUnsafe: vi.fn(async () =>
-        remaining > 0
-          ? [
-              { id: 'emb_old_1', reason: 'stale_content' as const },
-              { id: 'emb_dup_2', reason: 'duplicate_copy' as const },
-            ]
-          : [],
-      ),
-      $executeRawUnsafe: vi.fn(async (sql: string) => {
-        expect(sql).toContain(`LIMIT ${DELETE_BATCH}`);
-        expect(sql).toContain(`AND ${STALE_OR_DUPLICATE_PREDICATE}`);
-        const n = remaining;
-        remaining = 0;
-        return n;
-      }),
-    };
+    // All-business dry run fails closed when running as a NOBYPASSRLS role with app.rls_strict = 'on'
+    const strictRlsErrs: string[] = [];
+    const strictRlsDb = makeDb(async (sql) => {
+      if (sql === CHECK_ALL_BUSINESS_RLS_SQL) {
+        return [{ bypasses_rls: false, rls_strict: 'on', current_business_id: '' }];
+      }
+      return [];
+    });
     expect(
-      await runTemporalCleanup(['--apply'], {
-        db: applyDb,
-        log: (...a) => applyLogs.push(a.join(' ')),
+      await runTemporalCleanup([], {
+        db: strictRlsDb,
+        log: () => {},
+        error: (...a) => strictRlsErrs.push(a.join(' ')),
+      }),
+    ).toBe(1);
+    expect(strictRlsErrs.join('\n')).toContain('RLS_ALL_BUSINESS_BLOCKED');
+    expect(strictRlsErrs.join('\n')).toContain('--business=<id>');
+
+    // Apply: locks temporal_flow_memories FOR SHARE before deleting, retries cleanly after partial batch failure
+    let deleteCall = 0;
+    let remainingIds = ['emb_1', 'emb_2', 'emb_3'];
+    const sawForShare: boolean[] = [];
+    const flakyDb = makeDb(async (sql, values) => {
+      if (sql === SET_LOCAL_BUSINESS_RLS_SQL) return [{ set_config: values[0] }];
+      if (sql.includes('FOR SHARE')) {
+        sawForShare.push(true);
+        return [{ id: 'src_1' }];
+      }
+      if (sql.includes('DELETE FROM ai_memory_embeddings')) {
+        deleteCall += 1;
+        if (deleteCall === 2) {
+          throw Object.assign(new Error('transient deadlock detail'), { code: '40P01' });
+        }
+        const batch = (values[2] as string[]) ?? [];
+        remainingIds = remainingIds.filter((id) => !batch.includes(id));
+        return batch.map(() => ({ business_id: 'biz_retry' }));
+      }
+      if (sql.includes('LIMIT $2')) {
+        return remainingIds.slice(0, Number(values[1])).map((id) => ({ id, source_id: 'src_1' }));
+      }
+      return remainingIds.map((id) => ({ id, business_id: 'biz_retry', reason: 'duplicate_copy' }));
+    });
+
+    const partialErrs: string[] = [];
+    expect(
+      await runTemporalCleanup(['--apply', '--business=biz_retry'], {
+        db: flakyDb,
+        batchSize: 1,
+        log: () => {},
+        error: (...a) => partialErrs.push(a.join(' ')),
+      }),
+    ).toBe(1);
+    expect(sawForShare.length).toBeGreaterThan(0);
+    expect(remainingIds).toEqual(['emb_2', 'emb_3']); // batch 1 stayed deleted
+    expect(partialErrs.join('\n')).toContain('Error (code 40P01)');
+    expect(partialErrs.join('\n')).not.toContain('transient deadlock detail');
+
+    // Re-run finishes remaining batches cleanly; third run deletes 0
+    const retryLogs: string[] = [];
+    expect(
+      await runTemporalCleanup(['--apply', '--business=biz_retry'], {
+        db: flakyDb,
+        batchSize: 1,
+        log: (...a) => retryLogs.push(a.join(' ')),
         error: () => {},
       }),
     ).toBe(0);
-    expect(applyLogs.join('\n')).toMatch(/deleted\s+2/);
-    expect(applyDb.$executeRawUnsafe).toHaveBeenCalledTimes(2);
+    expect(remainingIds).toEqual([]);
+    expect(retryLogs.join('\n')).toMatch(/deleted\s+2/);
 
-    const rerunLogs: string[] = [];
+    const idempotentLogs: string[] = [];
     expect(
-      await runTemporalCleanup(['--apply'], {
-        db: applyDb,
-        log: (...a) => rerunLogs.push(a.join(' ')),
+      await runTemporalCleanup(['--apply', '--business=biz_retry'], {
+        db: flakyDb,
+        batchSize: 1,
+        log: (...a) => idempotentLogs.push(a.join(' ')),
         error: () => {},
       }),
     ).toBe(0);
-    expect(rerunLogs.join('\n')).toMatch(/deleted\s+0/);
+    expect(idempotentLogs.join('\n')).toMatch(/deleted\s+0/);
 
     // Error handling: bad args -> exit 2; DB failure -> exit 1 with class + code only (never raw message)
-    const errLogs: string[] = [];
     expect(
       await runTemporalCleanup(['--unknown'], {
         db: dryDb,
         log: () => {},
-        error: (...a) => errLogs.push(a.join(' ')),
+        error: () => {},
       }),
     ).toBe(2);
 
@@ -143,13 +220,10 @@ describe('LC-D56 Lens 1: Memory copy dedup & multi-replica consolidation checkpo
     expect(describeFailure(failErr)).toBe('Error (code P2010)');
     const dbErrLogs: string[] = [];
     expect(
-      await runTemporalCleanup([], {
-        db: {
-          $queryRawUnsafe: vi.fn(async () => {
-            throw failErr;
-          }),
-          $executeRawUnsafe: vi.fn(async () => 0),
-        },
+      await runTemporalCleanup(['--business=biz_err'], {
+        db: makeDb(async () => {
+          throw failErr;
+        }),
         log: () => {},
         error: (...a) => dbErrLogs.push(a.join(' ')),
       }),
