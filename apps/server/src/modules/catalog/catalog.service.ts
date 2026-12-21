@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, Inject, NotFoundException, Logger } from '@nestjs/common';
 import type { Prisma, Service } from '@prisma/client';
-import { ownStockRows, resolveInventoryMode } from '../../core/inventory/inventory-mode';
+import { isStockTracked, ownStockRows, resolveInventoryMode } from '../../core/inventory/inventory-mode';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { db } from '@keyflow/db';
@@ -223,10 +223,24 @@ export class CatalogService {
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         skip: (page - 1) * pageSize,
         take: pageSize,
+        include: {
+          // FU-L-082 (RND-E packet 9, D-137): derive stockTracked from the business's own stock rows
+          // without overwriting the stored inventoryMode (which the product edit form round-trips).
+          _count: { select: { inventoryStocks: { where: ownStockRows(businessId) } } },
+        },
       }),
       this.prisma.client.product.count({ where }),
     ]);
-    return { data: data.map((row) => serializeProduct(row)), total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return {
+      data: data.map(({ _count, ...row }) => ({
+        ...serializeProduct(row),
+        stockTracked: isStockTracked(row.inventoryMode, _count.inventoryStocks > 0),
+      })),
+      total,
+      page,
+      pageSize,
+      totalPages: Math.ceil(total / pageSize),
+    };
   }
 
   /**
