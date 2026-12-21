@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L419",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2021.00-L419.json",
+  "sha256": "b27fa0f20281ae64355d1ba12f87939ae630e8c6f9e1a7b433d25f065acdf969"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ba730a86e641054bf80c9bb5046237b0b5eb80d56620b566d2e2a5f4a8c20637"
+ },
+ "result": "PASS",
+ "checked": "15-2021.00 Mathematicians only. Hashes of both payloads and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. Pin 2923f089ca (still origin/main) archived by git archive, no checkout; all 82 unique cited path:line cites across both dossiers resolve inside their files. All 56 'Lnnn row N (text; occ, status, ledger)' precedent mentions in both dossiers were matched by script to the certified payloads by sha256: statement, status and ledger file all correct; precedentsUsed sha256 values match certified.py. Term search re-run over the same 3,438 .ts/.tsx/.prisma files with the stated filters reproduces. Atlas has moved since b756d33 only by ledgers A457-A461 (not 15-20 or 17-30), so the minor-group counts still hold. O*NET by my own script: 12 tasks at task_statements.csv:2827-2838 (11 Core, 1 Supplemental), statements, types, IM values, both row numbers and the 'above N' ranks reproduce; 108 rating rows 24149-24256; 93 software rows 11545-11637 each matched to category, example, Hot (34 Y) and In Demand (12 Y); occupation_data.csv:140; 0 emerging tasks; relevance.csv:140 tier C 24.8. Cryptograph search 19 lines in 15 files reproduced and each read; 0 for the other patterns. Onboarding matcher replayed: 'mathematical consulting' -> consulting, 2.2. Rating recounted: 12 rows, 0 covered, 1 partial (20191), 11 missing. Reverse check: no missing row is a record, report, schedule or log duty; all are reasoning, research, computation, teaching or conferring acts and each matches missing siblings (L267, L378, L372, L395, L188r2, L224r2). The one partial names 'reports' and rests on the generator at operations write (both roles hold it, settings read for the door), as L395 15988 and L188r2 7384. Checked document-generator inputs (type, title, context, tone, said 'include'), DocumentInstance has no contact field, status options Draft/In Review/Approved/Archived, approval on the version (documents.service 523-524), calendar dialog fields, Gmail DTO (to, subject, htmlBody), composer toolbar, nine approval types and filing levels, policy-engine 20%/500 tiers, Staff preset, ownedEvents empty (emit search: no event-name hits). Sampled 20 absolute-word sentences (no/only/none/cannot/nothing) against code: all hold. Follow-ups: every holder named (L046, L036+L048, L004, L033+L239, PROGRAMME-PLAN 15959 and 17972) opened and names the gap; no time-record denial.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 7375 and 7376 follow-ups cite part (b) of the L239 amendment of L033 as holder; (b) is about teaching of public universities (it points to the L167 addition for their research) and says nothing of military or law-enforcement bodies (L134 covers police). L033 itself still holds the public-body question.",
+   "fix": "Cite the L167 amendment for research in 7376 and L134 for law enforcement in 7375."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7375 lists the cryptograph hits' reasons (sign-in tokens, webhook signatures, evidence or untrusted content, random source) as complete; the 19 lines also include export-token and order-status token verifiers, RISC and the living-memory verifier.",
+   "fix": "Say 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'delivery.', 'document.' and 'loan.' are taken; 'loan.' has no emitter and no certified ownedEvents lists it (same wording was minor in A361-A405). No prefix is claimed here.",
+   "fix": "Reword to 'not claimed here'."
+  }
+ ]
+}

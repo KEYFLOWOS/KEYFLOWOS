@@ -1,0 +1,277 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261221-A464-r1",
+  "ledgerSequence": "A464",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L418 and L419",
+  "timestampUtc": "2026-12-21T08:20:53Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D62a (decisions/CL-OWNER-DECISION-20261215-D62-r1.json); LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json; scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L418",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1299.04",
+    "19-3099.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1299.04",
+      "title": "Penetration Testers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L418",
+      "authorBatch": "L418r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-15-1299.04-L418r2.json",
+        "sha256": "8fdcf483927f3a573677738670011358179382a4f178c6460a8cd539c482845f",
+        "bytes": 96032,
+        "driveFileId": "1Vg4ZMZLhyzT6o6osfKDk6z_jjPaonmgS",
+        "receiptFile": "LEAN-15-1299.04-L418r2-receipt.json",
+        "receiptSha256": "6c2957de52002922e222cb4cc3fe3c6b6e5545b69661d269af4f9f142768f33c",
+        "receiptDriveFileId": "1w95AFjiJKMT4fzgncp1AWtsQQ9JieYxV"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1299.04-L418r2-reviewer-sonnet-L418r2.json",
+        "sha256": "55c40dd8422565ffc26b60c82fd6d1c97ff6bf67090995306a6c6e932ca48558",
+        "branchPath": "reviews/LEAN/REVIEW-15-1299.04-L418r2-reviewer-sonnet-L418r2.json",
+        "driveFileId": "1qMkqAgdNNcf5s2cDNo_tXAPMshnvPFaV",
+        "receiptFile": "REVIEW-15-1299.04-L418r2-reviewer-sonnet-L418r2-receipt.json",
+        "receiptSha256": "75e0bb3c0bdeb3d901233ab8c4597b2bd417d0976400e47a94e5e673b2905fb7",
+        "receiptDriveFileId": "16zPydRhDPvzm267z35VkJyCoop0MsXj8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-15-1299.04-L418r2.json) (revision of L418, r 2; the r1 payload LEAN-15-1299.04-L418.json, sha256 cc6627de5f22ed3ff77a47dde251cd380f26cd69d5b9341fdc8e7ccb81000f26, by author-L418, batch 'L418'; uploaded to Drive with a receipt, not certified) whose review (REVIEW-15-1299.04-L418r2-reviewer-sonnet-L418r2.json) is a PASS on a delta recheck after an r1 HOLD. Why HOLD (r1 review, reviewer-sonnet-L418): records[1] ('Engagement proposal and bill') field 2 said the quote record holds the terms version the client accepted at the public link; at the pin the public accept route checks the terms version (409 quote_terms_changed) but writes only status and acceptedAt (commerce.service.ts:2435, 2632-2637) and the Quote model has no terms-version column, the same false claim batch L405 was held for. Minors in the r1 review: row 21745 (partial) named only partial precedents and missed same-group missing rows 15-1244.00 1328 and 15-1252.00 21672; approvalsNote said a refund above 500 goes to Tier 3 without 'by a non-owner'; rows 21754 and 21762 name the document generator without a catalogue type; rows 21758, 21763 and 21750 say 'no v1 page connects to' the client's systems. What changed at r2, as its revision.changes lists it: records[1].fields[2] now says the accept route checks the terms version and stores only status and acceptedAt (commerce.service.ts:2435, 2632-2637); row 21745 names L216c1 1328 and L234r2 21672 and how it relates to them; batch L418 -> L418r2, revision field and timing.revisionUtc added. The same reviewer (session reviewer-sonnet-L418r2) rechecked r2 as a delta (flat diff: only /batch, /productGaps[14]/product, /records[1]/fields[2], /timing/revisionUtc differ, matching revision.changes) and passed it. No status changed (the recorder's diff of r1 and r2 finds all 22 statuses identical). The r1 HOLD review is kept as notes.holdReview. Written test authorisation and read-scope amendments are in the batch follow-ups. Tier C (relevance.tier C, score 25.0, research/RP-DOSSIER-PURPOSE/relevance.csv:133; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 15-1299.04: 22 rows: 0 covered, 5 partial (21754, 21765, 21762, 21745, 21764), 17 missing (21758, 21756, 21761, 21760, 21757, 21746, 21752, 21763, 21755, 21749, 21753, 21744, 21759, 21750, 21748, 21747, 21751). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L418, batch 'L418r2', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2, model claude-sonnet-5-5, as found. Not a supersession: 15-1299.04 was never lean-certified before.",
+        "counts": {
+          "rows": 22,
+          "covered": 0,
+          "partial": 5,
+          "missing": 17,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "21754",
+              "21765",
+              "21762",
+              "21745",
+              "21764"
+            ],
+            "missing": [
+              "21758",
+              "21756",
+              "21761",
+              "21760",
+              "21757",
+              "21746",
+              "21752",
+              "21763",
+              "21755",
+              "21749",
+              "21753",
+              "21744",
+              "21759",
+              "21750",
+              "21748",
+              "21747",
+              "21751"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): the 21 current certified 15-1 dossiers at atlas 2c26d65, each payload matched by sha256 (cert.tsv): L182c1 (15-1211.00), L228r2 (15-1211.01), L211c1 (15-1212.00), L224r2 (15-1221.00), L196c2 (15-1232.00), L340r2 (15-1241.00), L399 (15-1241.01), L202c1 (15-1242.00), L403 (15-1243.00), L333 (15-1243.01), L216c1 (15-1244.00), L283 (15-1251.00), L234r2 (15-1252.00), L230r5 (15-1253.00), L261r2 (15-1254.00), L240c1 (15-1255.00), L358r2 (15-1299.01), L346r2 (15-1299.03), L405r2 (15-1299.06), L205c1 (15-1299.08), L058c3 (15-1299.09); L405r2 and L211c1 closest ; related dossiers for single rows, each matched by sha256 the same way: L271r2 (19-3041.00), L314 (19-3022.00), L244c1 (19-3051.00), L400 (19-3032.00) and L113c2 (33-1091.00)",
+        "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[hold] REVIEW-15-1299.04-L418: records[1] ('Engagement proposal and bill'), fields[2] says the quote record holds the 'terms version the client accepted at the public link, for a quote'. That is false. The public accept route requires the termsVersion in the request and refuses with 409 quote_terms_changed if the quote's terms moved (commerce.service.ts:2435, via commerce.controller.ts:1257-1269), but the write stores only status and acceptedAt (commerce.service.ts:2632-2637, moveQuoteStatus). The Quote model has no terms-version column (grep termsVersion and terms_version over packages/db/prisma/schema.prisma finds 0 lines; Quote's acceptance fields are status and acceptedAt). The version is checked, never stored. This is the same false claim batch L405 was held for. Fix suggested: Reword the field to the time the client accepted at the public link (Quote.acceptedAt); for example 'time accepted at the public link (acceptedAt); the link accepts only the terms version the client was shown, and that version is not stored', as the certified L405r2 journey[0] words it (commerce.service.ts:2435, 2632-2637). Change nothing else.",
+          "[minor] REVIEW-15-1299.04-L418: Row 21745 (collect stakeholder data to evaluate risk and develop mitigation strategies), partial: the cited precedents are all partial (L271r2 5467, L314 7550) and the row names the missing L244c1 22225 and L211c1 5314 only. It does not name the same-minor-group certified rows of the same shape, rated missing: 15-1244.00 row 1328 (gather data pertaining to customer needs, and use the information to identify, predict, interpret, and evaluate system and network requirements; L216c1, 'the duty is the requirement found, not keeping the data') and 15-1252.00 row 21672 (obtain and evaluate information ... to determine hardware configuration). On the 5,127 certified rows I could read locally (265 of 689 occupations), 14 of 16 'collect/gather ... to evaluate/determine' rows are missing; the 2 partial ones are 13-2031.00 3405 and 21-1013.00 9195. Counter-weight: L104c3 9188, L271r2 5467 and L314 7550 rate recording interview data in notes and custom fields partial, and the row says evaluating and strategy are missing within it, so I do not call the status wrong. It is the least certain of the 10 partials. Fix suggested: Name 15-1244.00 row 1328 and 15-1252.00 row 21672 on the row and say why this statement is rated differently, or rate the row missing and recount (4 partial, 18 missing) in scopeStatement and productGapsNote.",
+          "[minor] REVIEW-15-1299.04-L418: approvalsNote says 'a refund above 500 to Tier 3' after 'a discount above 20% by a non-owner escalates to Tier 2'. Both rules apply only when actorRole is not OWNER (policy-engine.ts:176-184 line 180, 214-222 line 218). Fix suggested: Write 'a refund above 500 by a non-owner escalates to Tier 3'.",
+          "[minor] REVIEW-15-1299.04-L418: Rows 21754 and 21762 say the report 'can be drafted with the document generator' without a catalogue type. The generator takes a documentTypeSlug from a fixed catalogue (documents.service.ts:119-123 refuses an unknown slug); document-taxonomy.ts has 97 entries (read by script), all business-operations documents (policies, agreements, registers, plans), and none is a findings, fix, audit, study or questionnaire type. 21765 names Risk Assessment Report (:281) and 21764 names three policy types, which is the better form. Certified precedents (L405r2 21805, L385 16305) use the same generic wording, so this is corpus practice, not a hold. Fix suggested: Optional: name a catalogue type the business would choose, for example Risk Assessment Report, and say its text is the business's own template.",
+          "[minor] REVIEW-15-1299.04-L418: Rows 21758, 21763 and 21750 say 'no v1 page connects to' the client's systems. Product import by URL (product-import-modal.tsx 'url' mode) fetches an address the member types. The sentence is scoped to testing and scanning by its parenthesis and the term searches reproduce, so it is not a false claim. Fix suggested: Optional: say 'no v1 page tests or scans them'.",
+          "[note] REVIEW-15-1299.04-L418: Verified true and not findings: tool counts (34 Hot, 22 In Demand and the list); the Staff preset (settings, team, ai none, connect none for every role, bookings write, read elsewhere); the owner preset admin except connect; document status list Draft, In Review, Approved, Archived is complete (page.tsx:909-912); contact Status list of four is complete (crm-constants.ts:1); custom-field types 'nine ... including' (dto:3-13); uploads described as 'include ... not a complete list'; Time Off is not claimed; ownedEvents [] is honest and the emit search reproduces; the generator rows hold operations write and settings read in roleAccess, so no role uses the generator without operations write; no covered row, and hidden modules (projects, helpdesk, evidence, KEY inbox, Learn) are not counted as coverage; legal-module documents are v1-reachable per v1-modules.ts:581-585. Precedent counts match at the named atlas commit (the atlas HEAD is now d441c7a; the 21 certified 15-1 and 9 certified 19-3 dossiers listed by certified.py are the same). Fix suggested: none",
+          "[minor] REVIEW-15-1299.04-L418r2: Row 21745 says the row 'agrees with' L216c1 1328 and L234r2 21672, both missing, while this row stays partial; the sentence then explains the partial rests only on the stakeholder data recorded. Read literally 'agrees' contradicts the rating. The reasoning is sound under the rating rule and the two precedents are honestly named as missing on the analysis half, so this is wording only. Fix suggested: Optional: replace 'agrees with' by 'agrees on the missing half with'. Not needed for certification.",
+          "[note] REVIEW-15-1299.04-L418r2: All three r1 minors outside 21745 (refund Tier 3 applies to non-owners only; generator catalogue has no findings or study type; scoped 'no v1 page connects to' wording) were not in revision.changes and are unchanged; they were minor in r1 and remain minor. Fix suggested: None required."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1299.04-L418-reviewer-sonnet-L418.json",
+          "result": "HOLD",
+          "sha256": "a89565eb72d6d0d8d21f54bb823d26eb2109fd0d94318889c7c003484cfefcf5",
+          "payloadSha256": "cc6627de5f22ed3ff77a47dde251cd380f26cd69d5b9341fdc8e7ccb81000f26",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418",
+          "reviewerModel": "claude-sonnet-5-5",
+          "branchPath": "reviews/LEAN/REVIEW-15-1299.04-L418-reviewer-sonnet-L418.json",
+          "driveFileId": "1n5ayIgZojjF1aFSZAdiv1s7nF66AJ92f",
+          "receiptSha256": "ad9da0be271172613f4e25dc89650e53cabfa6d5fe7f528affd8b400e1fa74b2",
+          "receiptDriveFileId": "1LJalCBUgECkaYwAmnNngH6x1tsrUVHDU"
+        }
+      }
+    },
+    {
+      "id": "19-3099.01",
+      "title": "Transportation Planners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L418",
+      "authorBatch": "L418r2",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-19-3099.01-L418r2.json",
+        "sha256": "03ec9fb93101b029e0612722940c5dee27d0a5b9c6215ce2ef4ab11673224320",
+        "bytes": 87819,
+        "driveFileId": "1uTfKfflLBwDlrHphTY6vNcRMna-ufDKV",
+        "receiptFile": "LEAN-19-3099.01-L418r2-receipt.json",
+        "receiptSha256": "15a2dd8e748708e59021dae63b9fe7664d44a4a2273fd87d73857a7d176486ef",
+        "receiptDriveFileId": "1-0-0YtekiTKgrXi3hqN46zl7UaFmLB3m"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-3099.01-L418r2-reviewer-sonnet-L418r2.json",
+        "sha256": "8fb6e153843ac2cd40a77e3312d347e87041f560b26dbc0664f06a7b9e8f819d",
+        "branchPath": "reviews/LEAN/REVIEW-19-3099.01-L418r2-reviewer-sonnet-L418r2.json",
+        "driveFileId": "1ZXp52MAgwoLKKtFOhhticwozJ83HMwx5",
+        "receiptFile": "REVIEW-19-3099.01-L418r2-reviewer-sonnet-L418r2-receipt.json",
+        "receiptSha256": "05a1bc9436a30aaf8dc43ea9898fce9b48dd023626da87d4a93e9eadb4ee240f",
+        "receiptDriveFileId": "1WN-qdR1aVCyjobwXaGYTd0C11N2odEnm",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload (LEAN-19-3099.01-L418r2.json) (revision of L418, r 2; the r1 payload LEAN-19-3099.01-L418.json, sha256 b1db38981195f1e7c17402c9f9ab15a7641550f62328bcccf26c8a44273d82b8, by author-L418, batch 'L418'; uploaded to Drive with a receipt, not certified) whose review (REVIEW-19-3099.01-L418r2-reviewer-sonnet-L418r2.json) is a PASS on a delta recheck after an r1 HOLD. Why HOLD (r1 review, reviewer-sonnet-L418): (1) records[1] ('Fee proposal and bill') field 1 said the quote record holds the terms version the client accepted at the public link; the accept route checks it and writes only status and acceptedAt (commerce.service.ts:2435, 2632-2637); (2) row 16949 (design transportation surveys to identify areas of public concern) was rated partial on the document generator although the task names no document, the code has no questionnaire feature and the two certified partials it leaned on (L314 7555, L271r2 5468) name survey instruments and rest on custom fields. Minors: approvalsNote refund Tier 3 applies to non-owners only; partial rows 16943, 20979, 16944 and 16934 name the generator without a catalogue type. What changed at r2, as its revision.changes lists it (9 entries): records[1].fields[1] corrected as above; row 16949 partial -> missing, product rewritten (task names no document; rated as L316 3544, differs from L314 7555 and L271r2 5468); the counts 5 partial and 17 missing became 4 partial and 18 missing in scopeStatement and productGapsNote; knock-on edits in scopeStatement, records[2] and roleAccess[5]; batch L418 -> L418r2, revision field and timing.revisionUtc added. The same reviewer rechecked r2 as a delta (flat diff matching revision.changes, no unlisted change, recount 22 rows, 0 covered, 4 partial, 18 missing) and passed it. The one status that changed between r1 and r2 is row 16949, partial -> missing. The r1 HOLD review is kept as notes.holdReview. Tier C (relevance.tier C, score 25.0, research/RP-DOSSIER-PURPOSE/relevance.csv:255; LC-D65 tier C in Claude's lane, scope/CL-LANE-ALLOCATION-20261218-r2.json, newDossiers.Claude.tierCAll); lane_check prints LANE_OK and lean_check (pinned O*NET, --onet /tmp/claude-0/onet31/db_31_0_csv) LEAN_OK, rerun by this recorder on the certified payload. Gaps (recomputed by script from productGaps): 19-3099.01: 22 rows: 0 covered, 4 partial (16943, 20979, 16944, 16934), 18 missing (16953, 16945, 16951, 16952, 16948, 16954, 20976, 16949, 19779, 20978, 16941, 16942, 16938, 20980, 20977, 16939, 16937, 16935). Rated by author judgement for the frame in the payload's scopeStatement (UNVERIFIED); ttNote and licensing UNVERIFIED. Payload authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L418, batch 'L418r2', as found. Reviewer session session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2, model claude-sonnet-5-5, as found. Not a supersession: 19-3099.01 was never lean-certified before.",
+        "counts": {
+          "rows": 22,
+          "covered": 0,
+          "partial": 4,
+          "missing": 18,
+          "dutyIds": {
+            "covered": [],
+            "partial": [
+              "16943",
+              "20979",
+              "16944",
+              "16934"
+            ],
+            "missing": [
+              "16953",
+              "16945",
+              "16951",
+              "16952",
+              "16948",
+              "16954",
+              "20976",
+              "16949",
+              "19779",
+              "20978",
+              "16941",
+              "16942",
+              "16938",
+              "20980",
+              "20977",
+              "16939",
+              "16937",
+              "16935"
+            ]
+          }
+        },
+        "precedents": "As named by the author in the certified payload (notes.precedentsUsed): the 9 current certified 19-3 dossiers at atlas 2c26d65, each payload matched by sha256 (cert.tsv): L314 (19-3022.00), L400 (19-3032.00), L234c1 (19-3033.00), L280 (19-3034.00), L330 (19-3039.02), L260c1 (19-3039.03), L271r2 (19-3041.00), L244c1 (19-3051.00), L406 (19-3093.00); L244c1 closest ; closely related: L385 (17-2051.01), L334r2 (17-2051.00), L316 (17-1022.00) and L175c2 (53-6041.00); for single rows L257 (11-9199.10), L347r2 (17-3025.00), L323 (19-2041.02), L300 (19-2041.03), L340r2 (15-1241.00), L041c1 (13-1023.00) and L227r2 (13-2061.00), each matched by sha256",
+        "keyflowosPin": "KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository)",
+        "minorFindings": [
+          "[hold] REVIEW-19-3099.01-L418: records[1] ('Fee proposal and bill'), fields[1] says the quote record holds the 'terms version the client accepted at the public link, for a quote'. That is false. The public accept route checks the version against the quote's current terms and refuses with 409 quote_terms_changed (commerce.service.ts:2435), but writes only status and acceptedAt (commerce.service.ts:2632-2637); the Quote model has no terms-version column (grep over schema.prisma finds 0 lines). The version is checked, never stored. Batch L405 was held for the same claim. Fix suggested: Reword the field to the time the client accepted at the public link (Quote.acceptedAt); for example 'time accepted at the public link (acceptedAt); the link accepts only the terms version the client was shown, and that version is not stored', as the certified L405r2 journey[0] words it (commerce.service.ts:2435, 2632-2637). Change nothing else.",
+          "[hold] REVIEW-19-3099.01-L418: Row 16949 ('Design transportation surveys to identify areas of public concern') is rated partial on the document generator, but the task names no document: it names surveys, a data-gathering project, and the row turns it into 'a written questionnaire and survey plan'. The row's own evidence cuts against it: the term search finds 0 lines for 'questionnaires?', and the generator's fixed catalogue (documents.service.ts:119-123 refuses an unknown slug; document-taxonomy.ts) has no questionnaire, survey or plan-for-clients type. The two certified partials it leans on (L314 7555, L271r2 5468) name survey instruments or questionnaires and rest mainly on questions set up as contact custom fields (custom-field-definition.dto.ts:3-13), which this row does not cite; the design judgement here is rated missing within the row. Under the rating rule the generator counts only when the task names a document, and designing is missing unless keeping the record is the duty. The other four partials (16943 reports, 20979 documents, 16944 environmental documents, 16934 studies or specifications) do name a written product and are consistent with their precedents. Fix suggested: Rate 16949 missing and recount in scopeStatement, productGapsNote and the records basis (4 partial, 18 missing); or keep it partial only on a v1 page that does part of the duty, as L314 7555 does with custom fields, and say what the task's named record is, without the generator. Keep the L019 FU-ATLAS-QUESTIONNAIRE reference either way.",
+          "[minor] REVIEW-19-3099.01-L418: approvalsNote says 'a refund above 500 to Tier 3' after the non-owner discount rule. The refund rule also applies only when actorRole is not OWNER (policy-engine.ts:176-184, line 180). Fix suggested: Write 'a refund above 500 by a non-owner escalates to Tier 3'.",
+          "[minor] REVIEW-19-3099.01-L418: Partial rows 16943, 20979, 16944 and 16934 say the document 'can be drafted with the document generator' with no catalogue type. The catalogue (97 entries by script) is business-operations documents; none is a traffic study, permit application, environmental assessment or specification type, and License & Permit Register (:194) is named only as the business's own. Same wording as certified precedents, so corpus practice, not a hold. Fix suggested: Optional: say the business picks a catalogue type such as Proposal Template and supplies the study content as free-text context.",
+          "[note] REVIEW-19-3099.01-L418: Verified true and not findings: 21 Core plus 1 Supplemental ordering and ranks; tool counts (24 Hot, 13 In Demand and the list); Staff preset and owner preset facts; the generator roles hold operations write and settings read; the document status list and contact status list are complete; no role uses the generator without operations write; ownedEvents [] is honest (emit search 0 lines); no hidden module is counted as coverage; every 'public authority' row is missing by the rating rule and none rests on the unruled L033 public-body question; 16939's difference from L244c1 22227 is stated and sound; the 22 O*NET tasks name US jurisdictions and the dossier says so and states nothing about Trinidad and Tobago law. Fix suggested: none",
+          "[note] REVIEW-19-3099.01-L418r2: The r1 minors outside 16949 and records[1] (not in revision.changes) are unchanged and remain minor. The 4 remaining partials all rest on the document generator with the task naming a document (reports, permit documents, environmental documents, studies or specifications), which is the test the brief set. Fix suggested: None required."
+        ],
+        "holdReview": {
+          "file": "REVIEW-19-3099.01-L418-reviewer-sonnet-L418.json",
+          "result": "HOLD",
+          "sha256": "35d4117fa3779a3127a2a424590df36617f0fd7d8c421bfb26ddcd7cd5822b7c",
+          "payloadSha256": "b1db38981195f1e7c17402c9f9ab15a7641550f62328bcccf26c8a44273d82b8",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418",
+          "reviewerModel": "claude-sonnet-5-5",
+          "branchPath": "reviews/LEAN/REVIEW-19-3099.01-L418-reviewer-sonnet-L418.json",
+          "driveFileId": "1fLRvEfXrQCdSeAh55g02RN-JL1rsvE5y",
+          "receiptSha256": "043d508e206ab281bf8bc35acc6f695a20b4feca33bea87eee8f2d431684e104",
+          "receiptDriveFileId": "1CxitpDJvg9LQP3q2Y4xSKZBN9q4O2dwF"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "files": [
+      {
+        "batch": "L418",
+        "file": "LEAN-L418-followups.json",
+        "sourceFile": "followups.json (batch folder L418; r1, the only followups file of the batch), uploaded as LEAN-L418-followups.json",
+        "sha256": "3ba4b71d053d38f8d89a58a92f2ec3ac0cde126a701db85f37f54c2bd3d6c49a",
+        "driveFileId": "1isO0ByhF4BUXPW_8KDXw8k8vBL1FOffb",
+        "receiptFile": "LEAN-L418-followups-receipt.json",
+        "receiptSha256": "b41086b8e27c4d357adad0babaa40cd3e89dc779b0ca97aa8bb42c47e2964773",
+        "receiptDriveFileId": "1WFTbtKTGFzsHM4qJBZTYiK3BuOYwF0wf",
+        "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L418",
+        "review": {
+          "model": "claude-sonnet-5-5",
+          "result": "PASS",
+          "file": "REVIEW-15-1299.04-L418r2-reviewer-sonnet-L418r2.json",
+          "sha256": "55c40dd8422565ffc26b60c82fd6d1c97ff6bf67090995306a6c6e932ca48558",
+          "branchPath": "reviews/LEAN/REVIEW-15-1299.04-L418r2-reviewer-sonnet-L418r2.json",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2",
+          "payloadSha256": "3ba4b71d053d38f8d89a58a92f2ec3ac0cde126a701db85f37f54c2bd3d6c49a"
+        },
+        "reviewAlso": [
+          "REVIEW-15-1299.04-L418-reviewer-sonnet-L418.json",
+          "REVIEW-19-3099.01-L418-reviewer-sonnet-L418.json"
+        ],
+        "note": "followups.json r1: rows [] and two amendments in amendsDrafts, both for 15-1299.04, unchanged between r1 and r2 of the dossiers. Its PASS is the follow-up verdict inside the r1 reviews (followupsNote: PASS for both amendments, each base draft found, each new) and the r2 review (followupsPayload names this sha256; 'PASS stands from r1'). No separate follow-up review file exists for this batch."
+      }
+    ],
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row (rows []). TWO amendments (draft only), both from LEAN-15-1299.04-L418: (1) FU-ATLAS-SERVICE-CONSENT (base L001r2, drive/LEAN-L001r2-followups.json, with amendments L003, L038, L098, L106), for rows 21763, 21758, 21749, 21750: a client's written authorisation to test its systems, with who authorised, the systems in scope and excluded, the test window and kinds of test, contacts while open, dated changes, and a test booking held until recorded; (2) FU-ATLAS-SOFTWARE-DEFECT-LOG (base L230, with L234), for rows 21754 and 21762: a security test's findings reuse the defect-log shape, new only a read scope for client security findings and reports narrower than the business (owner and members named on the engagement), with each opening of a report recorded. Nothing is filed on KEYFLOWOS main."
+    ]
+  },
+  "batchNotes": [
+    "ONE ledger records lean batch L418 (two new occupations under LC-D65), in the shape of CL-LEAN-20261217-A271-r1.json (r2 after a HOLD, delta review) and CL-LEAN-20261221-A463-r1.json (the latest): both occupations certified from r2 (PASS on a delta recheck after an r1 HOLD), each with notes.holdReview for the r1 HOLD review. relevanceTier 'C' on each entry. No supersession.",
+    "tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet /tmp/claude-0/onet31/db_31_0_csv prints LEAN_OK on both certified r2 payloads (run by this recorder from /home/user/atlas).",
+    "Pin: KEYFLOWOS 2923f089ca (origin/main 2923f089caa74f2f25c41859b1f17ea18e3199ba, commit time 2026-12-20 08:34:38 UTC, merge of PR #875 'fix/fu-tier-wholesale-client-checks-and-sync'; the pin named by the payloads, their reviews and the follow-up files; every product cite is path:line on it; recorder did not re-read the product repository) (the batch's product pin 2923f089ca).",
+    "Authors as each file declares, recorded as found: session_017o9EBhgSujo8htk3tDp9Gr/author-L418 (r1 payloads, r2 payloads and followups.json; r1 batch 'L418', r2 batch 'L418r2'). Reviewers as found in the review files: r1 reviews session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418, r2 delta reviews session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2, model claude-sonnet-5-5 in all four; recorder session_017o9EBhgSujo8htk3tDp9Gr/recorder-L418 and L419 (this session). No session is two of these.",
+    "Counts (from each certified file, by script): 15-1299.04: 22 rows: 0 covered, 5 partial, 17 missing; 19-3099.01: 22 rows: 0 covered, 4 partial, 18 missing (duty ids per entry). Statuses r1 to r2: 15-1299.04 none changed; 19-3099.01 only row 16949 partial -> missing.",
+    "New follow-up rows: none (rows []). Amendments: FU-ATLAS-SERVICE-CONSENT (L001r2 base; client's written test authorisation naming systems in scope and the test window) and FU-ATLAS-SOFTWARE-DEFECT-LOG (L230 base; client security findings readable only by the owner and named engagement members), both from 15-1299.04. No amendment from 19-3099.01.",
+    "Reviewer minors left as backlog (in the review files, payloads not edited): 15-1299.04: row 21745 says it 'agrees with' L216c1 1328 and L234r2 21672, both missing, while it stays partial (wording; 'agrees on the missing half with'); approvalsNote 'a refund above 500 to Tier 3' lacks 'by a non-owner' (policy-engine.ts:176-184, 214-222); rows 21754 and 21762 name the document generator without a catalogue type (Risk Assessment Report is the nearest); rows 21758, 21763 and 21750 say 'no v1 page connects to' the client's systems although product import by URL fetches a typed address (say 'no v1 page tests or scans them'). 19-3099.01: the same approvalsNote refund wording; partial rows 16943, 20979, 16944 and 16934 name the generator without a catalogue type.",
+    "Inputs verified: every file was hashed in full and matched the sha256 its review names; all were copied byte-exact to /home/claude/up/L418 and uploaded to Drive Claude/ (follow-up file as LEAN-L418-followups.json; four payloads, four reviews), each read back byte-exact (sha256 equal) and given a receipt (tools/make_receipt.py, stage LEAN_CERTIFIED), and each receipt uploaded and read back byte-exact; receipts in /home/user/work/lean-L418/receipts/. The ledger's own Drive upload is listed in ledgers/MANIFEST.json (driveId)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 698,
+      "source": "state/ATLAS-STATE.json (tools/atlas_state.py) after CL-LEAN-20261221-A463-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 700
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

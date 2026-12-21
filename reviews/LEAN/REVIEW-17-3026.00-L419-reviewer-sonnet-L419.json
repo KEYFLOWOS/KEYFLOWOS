@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L419",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3026.00-L419.json",
+  "sha256": "8331981c28ac0a6200ea44bd00e5af99ed386087754bd46e494fb857ba6fbb5f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ba730a86e641054bf80c9bb5046237b0b5eb80d56620b566d2e2a5f4a8c20637"
+ },
+ "result": "HOLD",
+ "checked": "17-3026.00 Industrial Engineering Technologists and Technicians only. Hashes of both payloads and followups.json matched the brief. lean_check printed LEAN_OK and lane_check LANE_OK. Pin 2923f089ca (still origin/main) archived by git archive, no checkout; all 82 unique cited path:line cites across both dossiers resolve inside their files. All 56 'Lnnn row N (text; occ, status, ledger)' precedent mentions in both dossiers were matched by script to the certified payloads by sha256: statement, status and ledger file all correct; precedentsUsed sha256 values match certified.py. Term search re-run over the same 3,438 .ts/.tsx/.prisma files with the stated filters reproduces. Atlas has moved since b756d33 only by ledgers A457-A461 (not 15-20 or 17-30), so the minor-group counts still hold. O*NET by my own script: 30 tasks at task_statements.csv:4023-4052 (20 Core, 10 Supplemental), statements, types, IM values, row numbers and all 30 ranks reproduce (ties in file order); 270 rating rows 34796-35065; 104 software rows 15189-15292 matched (22 Hot Y, 2 In Demand Y); cited software rows (15194, 15209, 15228, 15237, 15243, 15247, 15255, 15256, 15265, 15274, 15280) correct; occupation_data.csv:199; related_occupations.csv:3762; 0 emerging; relevance.csv:199 tier C. Term searches reproduce (0,1 time-zone comment,0,0,0). Rating recounted: 30 rows, 0 covered, 2 partial (22023, 22039), 28 missing, all ids named in the note. Reverse check by token-similarity against 5,127 certified rows: 22042 and 22043 match missing 'select X' rows; 22027 has a partial sibling (L340r2 18959) but engineering siblings L284 1419 and 19629 are missing and the equipment is the client's, so missing stands; 3663 missing as client workers are not booked staff; 22031/22032 name no document (L415 rule). Partials: 22039 names documents; 22023 names 'report' (verb; precedents 13-2011 21520 and L405r2 21805 partial). Time logged panel (time-log-widget.tsx, leverage.controller 105-106) is not denied anywhere. Equipment register form (5 fields), owner-only save, Approvals form (no amount), Inventory page, document types 224/302/303/310/311, nine custom-field types, Compliance entry all verified. Sampled 22 absolute-word sentences: all hold. Follow-ups: L046 points (2),(4),(5), L083 (1),(2),(3),(5), L207 (1), L304 (1)-(3), L036+L048, L003+L087, L011, L004 opened; each names the gap cited.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Journey step 2 says the technician 'logs the visit's hours on the booking' (Time logged panel). Logging time posts to time-cost, which needs revenue write (leverage.controller.ts:105-106). The dossier's own roleAccess gives the technician no revenue grant and roleAccessNote says 'the technician is not given here, so the owner logs and sends'. The step contradicts the role table.",
+   "fix": "Say the owner logs the hours (or grant the technician revenue write in roleAccess with a why)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22027 (coordinate equipment purchases, installations, transfers) does not explain why LC-D64(1) does not make it partial like L340r2 18959; the cited L253c1 18609 is a conferring row.",
+   "fix": "Add one sentence: client's equipment and workers, engineering siblings L284 1419/19629 missing."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20518 says the partial L056c1 21278 and L097c3 15823 rest on the Compliance equipment register; they rest on the Business Genome Asset Registry.",
+   "fix": "Name the Asset Registry for those precedents."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote 'delivery.', 'document.', 'loan.' are taken: 'loan.' has no emitter and no certified owner.",
+   "fix": "Reword to 'not claimed here'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22023 partial rests on the verb 'report', not a document noun; consistent with certified precedents but the thinnest of the three partials. Row 7375-style citation: none here.",
+   "fix": "Optional: say the row names reporting."
+  }
+ ]
+}

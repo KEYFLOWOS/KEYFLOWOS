@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L419r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3026.00-L419r2.json",
+  "sha256": "2d2fd84b506d7f309ded10470eef7976ee2557e10517fe2133d966ff84fc6108"
+ },
+ "result": "PASS",
+ "checked": "17-3026.00 r2 only. Hash matched. lean_check LEAN_OK, lane_check LANE_OK. Script diff of r1 vs r2: only batch (L419r2), journey[1], productGaps row 20518 and the new revision block differ; all else identical (30 rows, 2 partial, 28 missing unchanged). Journey step 2 now has the owner log the hours; the owner holds revenue write in roleAccess and leverage.controller.ts:105-106 requires revenue write, so it agrees with roleAccessNote. Row 20518 cites at 2923f089ca read: business-genome-tab.tsx:160 and 385-387 (Asset Registry tab), asset-registry-panel.tsx:38 (EQUIPMENT type) and 110-118 (name, provider, identifier, owner, expiresAt; listed as 'including'); the L056c1 21278 and L097c3 15823 precedents do rest on the Asset Registry. Revision block lists exactly these two changes.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 minor findings on 22027, the 'taken' sentence in ownedEventsNote and the L239(b) citation (15-2021) remain unchanged; none is a hold.",
+   "fix": "optional"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1299.04-L418r2.json",
+    "sha256": "8fdcf483927f3a573677738670011358179382a4f178c6460a8cd539c482845f"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "3ba4b71d053d38f8d89a58a92f2ec3ac0cde126a701db85f37f54c2bd3d6c49a"
+  },
+  "result": "PASS",
+  "checked": "Delta review of Penetration Testers (15-1299.04) r2 against my r1 HOLD (REVIEW-15-1299.04-L418-reviewer-sonnet-L418.json), pin 2923f089ca (archive, no checkout), atlas 2c26d65. sha256 of r2 equals the orchestrator's 8fdcf483...845f; r1Payload hash in revision equals the r1 hash; followups.json unchanged (3ba4b71d...c49a). lean_check LEAN_OK and lane_check LANE_OK rerun on r2. Scripted flat r1-to-r2 diff: changed paths are /batch, /productGaps[14]/product (row 21745), /records[1]/fields[2] and /timing/revisionUtc only, matching the 3 entries of revision.changes with no unlisted change. Terms-version fix: records[1].fields[2] now says the public accept route refuses if the terms changed (commerce.service.ts:2435; the public accept route always passes termsVersion, controller:1269, service:3269, so termsBound is true there) and stores status and acceptedAt, not the terms version (2632-2637: data holds status, acceptedAt). True at the pin. Row 21745: the added same-group precedents L216c1 1328 (15-1244.00, missing) and L234r2 21672 (15-1252.00, missing) match their payloads and the ledgers CL-LEAN-20261217-A293-r1 and CL-LEAN-20261216-A260-r1 on statement, status and payload name; all 32 distinct named certified rows in r2 match their payloads by script; 72 full-path cites resolve (the only cite new against r1 is commerce.service.ts:2435). Recount by script: 22 rows, 0 covered, 5 partial (21754, 21765, 21762, 21745, 21764), 17 missing; every stated count and id list agrees. No testing technique, exploit step or tool-usage instruction in r2 (the r2 text added is record-keeping only). Nothing else touched.",
+  "followupsNote": "followups.json unchanged and not re-reviewed beyond the hash: PASS stands from r1 (two amendments for this dossier, L230 SOFTWARE-DEFECT-LOG whose 'any signed-in member can open a generated report' claim I verified true at the pin, and L001r2 SERVICE-CONSENT written test authorisation, new).",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 21745 says the row 'agrees with' L216c1 1328 and L234r2 21672, both missing, while this row stays partial; the sentence then explains the partial rests only on the stakeholder data recorded. Read literally 'agrees' contradicts the rating. The reasoning is sound under the rating rule and the two precedents are honestly named as missing on the analysis half, so this is wording only.",
+      "fix": "Optional: replace 'agrees with' by 'agrees on the missing half with'. Not needed for certification."
+    },
+    {
+      "severity": "note",
+      "text": "All three r1 minors outside 21745 (refund Tier 3 applies to non-owners only; generator catalogue has no findings or study type; scoped 'no v1 page connects to' wording) were not in revision.changes and are unchanged; they were minor in r1 and remain minor.",
+      "fix": "None required."
+    }
+  ]
+}

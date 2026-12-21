@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-3099.01-L418.json",
+  "sha256": "b1db38981195f1e7c17402c9f9ab15a7641550f62328bcccf26c8a44273d82b8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3ba4b71d053d38f8d89a58a92f2ec3ac0cde126a701db85f37f54c2bd3d6c49a"
+ },
+ "result": "HOLD",
+ "checked": "Transportation Planners (19-3099.01), tier C, 22 rows, pin 2923f089ca (git archive, no checkout), atlas 2c26d65. Hash matches the brief; lean_check LEAN_OK and lane_check LANE_OK rerun. O*NET by script: 22 tasks at task_statements.csv:5061-5082 (21 Core, 1 Supplemental 16935 kept last), every statement, Task ID, type, IM value and row numbers; the 'above N' ranks recomputed over the 21 Core tasks as labelled (all 22 ranks agree; counting the Supplemental task too would shift them by one, which the file does not do); 45 software rows at 17641-17685, 24 Hot and 13 In Demand with the 13-name list, rows 17662, 17664, 17669 named in toolsNote; occupation_data.csv:255; emerging_tasks 0 rows. All 52 full-path cites resolve in range; the load-bearing lines are the same as for the sibling dossier plus calendar.controller.ts:448-451, create-event-dialog.tsx:165-174 (the dialog sends no contact, staff, assignee or attendee) and event-drawer.tsx:302-306. Reproduced all eight term searches over 3,438 files (traffic count, transportation, roadways, public meeting/hearing, environmental impact/assessment, traffic model, urban boundar, questionnaires: 0 lines each) and the emit search (0 lines, control regex finds real emitters). Recounted 0 covered, 5 partial (16943, 16949, 20979, 16944, 16934), 17 missing; id lists match. All 36 certified rows named, across 19-3, 17-2051, 17-1022, 53-6041, 11-9199.10, 17-3025, 19-2041, 15-1241, 13-1023 and 13-2061, were checked by script against their payload (statement, status, ledger, batch name): 0 mismatches. Checked each partial against the rule: 16943, 20979, 16944 and 16934 name reports, documents, studies or specifications and match three certified partial precedents each; 16949 does not (finding 2). Checked the 17 missing rows against precedents (public-authority rows, conferring, modelling, directing, costing under LC-D63b) and 16939's distinction from L244c1 22227. No law, board, licence, standard or 'regulated' claim; ttNote and licensing UNVERIFIED and name none. Sampled the absolute-word sentences (66 across both dossiers) and checked the product-facing ones. Followups: this dossier has no row and no amendment in followups.json; every held gap names a draft, and L033 (with L165, L175, L244), L128 with the L175 amendment, L019 with L271 and L314, L002, L011, L036 and L110 were each resolved in their files and hold what the rows say; L175's own text says an authority's count programme and inventory 'are not proposed for KEYFLOW'.",
+ "followupsNote": "followups.json adds nothing for this dossier (rowsNote says every gap is a no-record act or is held by a named draft). Verdict PASS for this dossier's part. The two amendments in the file are for 15-1299.04 and are reviewed in REVIEW-15-1299.04-L418-reviewer-sonnet-L418.json (both new, both base drafts present). Held drafts named by this dossier were resolved in their files; the WORK-LEDGER search counts (traffic 2, transport 2, transportation plann 0, travel survey 0) and the 'traffic count' 3-entry count reproduce.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "records[1] ('Fee proposal and bill'), fields[1] says the quote record holds the 'terms version the client accepted at the public link, for a quote'. That is false. The public accept route checks the version against the quote's current terms and refuses with 409 quote_terms_changed (commerce.service.ts:2435), but writes only status and acceptedAt (commerce.service.ts:2632-2637); the Quote model has no terms-version column (grep over schema.prisma finds 0 lines). The version is checked, never stored. Batch L405 was held for the same claim.",
+   "fix": "Reword the field to the time the client accepted at the public link (Quote.acceptedAt); for example 'time accepted at the public link (acceptedAt); the link accepts only the terms version the client was shown, and that version is not stored', as the certified L405r2 journey[0] words it (commerce.service.ts:2435, 2632-2637). Change nothing else."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 16949 ('Design transportation surveys to identify areas of public concern') is rated partial on the document generator, but the task names no document: it names surveys, a data-gathering project, and the row turns it into 'a written questionnaire and survey plan'. The row's own evidence cuts against it: the term search finds 0 lines for 'questionnaires?', and the generator's fixed catalogue (documents.service.ts:119-123 refuses an unknown slug; document-taxonomy.ts) has no questionnaire, survey or plan-for-clients type. The two certified partials it leans on (L314 7555, L271r2 5468) name survey instruments or questionnaires and rest mainly on questions set up as contact custom fields (custom-field-definition.dto.ts:3-13), which this row does not cite; the design judgement here is rated missing within the row. Under the rating rule the generator counts only when the task names a document, and designing is missing unless keeping the record is the duty. The other four partials (16943 reports, 20979 documents, 16944 environmental documents, 16934 studies or specifications) do name a written product and are consistent with their precedents.",
+   "fix": "Rate 16949 missing and recount in scopeStatement, productGapsNote and the records basis (4 partial, 18 missing); or keep it partial only on a v1 page that does part of the duty, as L314 7555 does with custom fields, and say what the task's named record is, without the generator. Keep the L019 FU-ATLAS-QUESTIONNAIRE reference either way."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote says 'a refund above 500 to Tier 3' after the non-owner discount rule. The refund rule also applies only when actorRole is not OWNER (policy-engine.ts:176-184, line 180).",
+   "fix": "Write 'a refund above 500 by a non-owner escalates to Tier 3'."
+  },
+  {
+   "severity": "minor",
+   "text": "Partial rows 16943, 20979, 16944 and 16934 say the document 'can be drafted with the document generator' with no catalogue type. The catalogue (97 entries by script) is business-operations documents; none is a traffic study, permit application, environmental assessment or specification type, and License & Permit Register (:194) is named only as the business's own. Same wording as certified precedents, so corpus practice, not a hold.",
+   "fix": "Optional: say the business picks a catalogue type such as Proposal Template and supplies the study content as free-text context."
+  },
+  {
+   "severity": "note",
+   "text": "Verified true and not findings: 21 Core plus 1 Supplemental ordering and ranks; tool counts (24 Hot, 13 In Demand and the list); Staff preset and owner preset facts; the generator roles hold operations write and settings read; the document status list and contact status list are complete; no role uses the generator without operations write; ownedEvents [] is honest (emit search 0 lines); no hidden module is counted as coverage; every 'public authority' row is missing by the rating rule and none rests on the unruled L033 public-body question; 16939's difference from L244c1 22227 is stated and sound; the 22 O*NET tasks name US jurisdictions and the dossier says so and states nothing about Trinidad and Tobago law.",
+   "fix": "none"
+  }
+ ]
+}

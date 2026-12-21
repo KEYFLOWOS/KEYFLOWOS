@@ -1,0 +1,23 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L418r2",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-3099.01-L418r2.json",
+    "sha256": "03ec9fb93101b029e0612722940c5dee27d0a5b9c6215ce2ef4ab11673224320"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "3ba4b71d053d38f8d89a58a92f2ec3ac0cde126a701db85f37f54c2bd3d6c49a"
+  },
+  "result": "PASS",
+  "checked": "Delta review of Transportation Planners (19-3099.01) r2 against my r1 HOLD (REVIEW-19-3099.01-L418-reviewer-sonnet-L418.json), pin 2923f089ca (archive, no checkout), atlas 2c26d65. sha256 of r2 equals the orchestrator's 03ec9fb9...4320; revision r1Payload equals the r1 hash; followups.json unchanged. lean_check LEAN_OK and lane_check LANE_OK rerun on r2. Scripted flat diff r1 to r2: changed paths are /batch, /productGapsNote, /productGaps[8] product and status (row 16949), /records[1]/fields[1], /records[2] basis and name, /roleAccess[5]/why, /scopeStatement and /timing/revisionUtc; they match the 9 entries of revision.changes with no unlisted change. Both holds from r1 closed. (1) Terms version: records[1].fields[1] now says the accept route refuses if the terms changed (commerce.service.ts:2435) and stores status and acceptedAt, not the terms version (2632-2637); true at the pin (public accept always passes termsVersion). (2) Row 16949 (design transportation surveys): now missing, the task names no document, rated as L316 row 3544 (17-1022.00, develop criteria for survey methods and procedures, missing; ledger CL-LEAN-20261218-A365-r1, payload LEAN-17-1022.00-L316.json, statement and status match). The distinguishing precedents L314 7555 (19-3022.00, partial) and L271r2 5468 (19-3041.00, partial) match their payloads and ledgers, and the stated difference (those statements name a written specification or implementing a collection method, this one neither) is accurate. The referenced draft FU-ATLAS-QUESTIONNAIRE with its L271 and L314 amendments exists in drive and holds the questionnaire, sample and response gap, and row 16949 only references it ('Referenced, not drafted'), unchanged from r1. Recount by script: 22 rows, 0 covered, 4 partial (16943, 20979, 16944, 16934), 18 missing; the scopeStatement, productGapsNote and reverse-check lists and counts agree with the productGaps array, and no stale 5 partial or 17 missing remains. Knock-on edits: records[2] now names tasks 16943, 20979, 16944, 16934 only and drops 'survey instruments' and 16949; roleAccess[5] reason lists reports, permit and environmental documents and studies; the only questionnaire or survey-instrument wording left is inside the 16949 explanation, the L314 7555 statement quote and the revision log. All 36 distinct named certified rows match their payloads by script; 47 full-path cites resolve (only new cite against r1 is commerce.service.ts:2435). The 'questionnaires?' term search is quoted as 0 lines, as reproduced in r1. Nothing else touched.",
+  "followupsNote": "followups.json unchanged; adds nothing for this dossier. PASS stands from r1.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The r1 minors outside 16949 and records[1] (not in revision.changes) are unchanged and remain minor. The 4 remaining partials all rest on the document generator with the task naming a document (reports, permit documents, environmental documents, studies or specifications), which is the test the brief set.",
+      "fix": "None required."
+    }
+  ]
+}
