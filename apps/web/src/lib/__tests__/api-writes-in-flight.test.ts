@@ -276,24 +276,63 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
   });
 
   it("Guard 2 AST opt-out census (FU-PRODUCT-FORM-LEAVE-NOTES): catches all non-literal nonMutating forms and verifies zero unaudited production opt-outs", () => {
-    const isNonMutatingPropName = (name: ts.PropertyName): boolean => {
-      if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNoSubstitutionTemplateLiteral(name)) {
-        return name.text === "nonMutating";
-      }
-      if (ts.isComputedPropertyName(name)) {
-        const expr = name.expression;
-        return (
-          (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr)) &&
-          expr.text === "nonMutating"
-        );
-      }
-      return false;
-    };
+    const ASSIGNMENT_OPERATORS = new Set<ts.SyntaxKind>([
+      ts.SyntaxKind.EqualsToken,
+      ts.SyntaxKind.BarBarEqualsToken,
+      ts.SyntaxKind.AmpersandAmpersandEqualsToken,
+      ts.SyntaxKind.QuestionQuestionEqualsToken,
+    ]);
 
     const findNonMutatingOptOutsInSource = (filePath: string, sourceText: string): number[] => {
       const scriptKind = filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
       const sf = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, scriptKind);
       const lines: number[] = [];
+      const stringBindings = new Map<string, string>();
+
+      const unwrap = (expr: ts.Expression): ts.Expression => {
+        let cur = expr;
+        while (
+          ts.isParenthesizedExpression(cur) ||
+          ts.isAsExpression(cur) ||
+          ts.isSatisfiesExpression(cur) ||
+          ts.isNonNullExpression(cur)
+        ) {
+          cur = cur.expression;
+        }
+        return cur;
+      };
+
+      const resolveStaticString = (expr: ts.Expression, depth = 0): string | null => {
+        if (depth > 8) return null;
+        const cur = unwrap(expr);
+        if (ts.isStringLiteral(cur) || ts.isNoSubstitutionTemplateLiteral(cur)) return cur.text;
+        if (ts.isIdentifier(cur)) return stringBindings.get(cur.text) ?? null;
+        if (ts.isBinaryExpression(cur) && cur.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+          const left = resolveStaticString(cur.left, depth + 1);
+          const right = resolveStaticString(cur.right, depth + 1);
+          return left !== null && right !== null ? left + right : null;
+        }
+        return null;
+      };
+
+      const collectBindings = (node: ts.Node) => {
+        if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+          const resolved = resolveStaticString(node.initializer);
+          if (resolved !== null) stringBindings.set(node.name.text, resolved);
+        }
+        ts.forEachChild(node, collectBindings);
+      };
+      collectBindings(sf);
+
+      const isNonMutatingPropName = (name: ts.PropertyName): boolean => {
+        if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNoSubstitutionTemplateLiteral(name)) {
+          return name.text === "nonMutating";
+        }
+        if (ts.isComputedPropertyName(name)) {
+          return resolveStaticString(name.expression) === "nonMutating";
+        }
+        return false;
+      };
 
       const record = (node: ts.Node) => {
         const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
@@ -310,16 +349,14 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
           record(node);
         } else if (
           ts.isBinaryExpression(node) &&
-          node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+          ASSIGNMENT_OPERATORS.has(node.operatorToken.kind) &&
           node.right.kind !== ts.SyntaxKind.FalseKeyword
         ) {
           if (ts.isPropertyAccessExpression(node.left) && node.left.name.text === "nonMutating") {
             record(node);
           } else if (
             ts.isElementAccessExpression(node.left) &&
-            (ts.isStringLiteral(node.left.argumentExpression) ||
-              ts.isNoSubstitutionTemplateLiteral(node.left.argumentExpression)) &&
-            node.left.argumentExpression.text === "nonMutating"
+            resolveStaticString(node.left.argumentExpression) === "nonMutating"
           ) {
             record(node);
           }
@@ -331,13 +368,18 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
       return lines;
     };
 
-    // Planted negative controls: every non-literal/computed/shorthand/assignment form is flagged, while explicit false and prose are clean.
+    // Planted negative controls: every non-literal/computed/identifier-key/logical-assignment form is flagged, while explicit false and prose are clean.
     expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', nonMutating: true });")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "const flag = true; apiPost({ path: '/x', nonMutating: flag });")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "const nonMutating = true; apiPost({ path: '/x', nonMutating });")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', ['nonMutating']: true });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', ['non' + 'Mutating']: true });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "const key = 'nonMutating'; apiPost({ path: '/x', [key]: true });")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "const key = 'nonMutating' as const; opts[key] = true;")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', 'nonMutating': Boolean(x) });")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "opts.nonMutating = true; opts['nonMutating'] = flag;")).toEqual([1, 1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "const opts = { nonMutating: false }; opts.nonMutating ||= true;")).toEqual([1]);
+    expect(findNonMutatingOptOutsInSource("sample.ts", "opts.nonMutating ??= flag; opts['nonMutating'] &&= true;")).toEqual([1, 1]);
     expect(
       findNonMutatingOptOutsInSource(
         "sample.ts",
