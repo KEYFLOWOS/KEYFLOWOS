@@ -1,0 +1,44 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L425",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2011.00-L425.json",
+  "sha256": "612842edb5695903c8a27fc7066a49875587f31b4f6b9d9cd69e3cf61877e46a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ed6d8c9adff73327415737b174981a7a6fc679ee02f6401dc3760de31f4ff6f2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 3506/3513 sit near certified partials L032c2 21527 and L098c1 18933/18938 (advice or explanation by email); the author's missing rating follows the near-identical L226c1 216 and the 25-1 'consulting' rows and is defensible, but the corpus is not uniform here.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "POLICY-BOOK amendment point (2), whether a consulting actuarial practice is in v1's audience, partly overlaps the existing Consulting & Professional Services onboarding template; it is an owner question and no row rests on it.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Reproduced by script: followups.json checkedAgainst 'present when fuidx.py ran' counts (870 files, 812 objects) cannot be reproduced now (corpus grows; it says so). WORK-LEDGER counts (106/361/171) and its term hits reproduce.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts name atlas 3943dc9 and match there (15-2: 15-2021.00, 15-2031.00, 15-2041.01, 15-2051.01; 19-4: 19-4012.01, 19-4042.00, 19-4061.00, 19-4071.00, 19-4092.00); atlas HEAD is now 90d5c63 and these lists are unchanged at it.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Row cites to contact-detail-info.tsx:119 point at the useCompose() declaration; the openComposer call is at :314. Meaning unchanged.",
+   "fix": "none required"
+  }
+ ],
+ "followupsVerdict": "followups.json PASS: no new rows; two amendments. FU-ATLAS-WORK-ORDER (base: research draft atlas research/RP-DOSSIER-PURPOSE/followups.json:34 exists, with L132/L158/L224/L308 amendments, all read) and FU-ATLAS-POLICY-BOOK (base L016 with L055 and L254 amendments, read). Both are new: a script search of the 493 follow-up files in /home/user/work (drive, lean-L*, rb) and the atlas research draft, and of WORK-LEDGER.json at 9282fffda1 and at origin/main 5fb14e6fc1 (106 in_flight, 361 follow_ups, 171 owner_queue at both), finds no earlier hit for lithol, cuttings, mud log, sample log, by depth, porosity, seismic, actuar, annuit, premium rate, contract/policy provisions, mortality; the only other hits are meta text in checkedAgainst fields. The nearest holders (L158 ground met per hole, L224 core samples by depth interval, L183 point 3 results per sampling point, L055/L254 reserves, reinsurance, underwriting) are named and the amendment says what it adds. Every FU id cited on the rows exists in the drive file named (17 id/file pairs checked by script).",
+ "checked": "15-2011.00 Actuaries: lean_check LEAN_OK and lane_check LANE_OK; payload sha verified. All 15 task statements, types, IM values, ranks ('above N'), file rows, 42 software rows (hot 20, in demand 10), description line 139 and the emerging-task row checked against the pinned CSVs by script: 0 differences. Counts recomputed: 0 covered, 0 partial, 15 missing. All 72 path:line cites read with git show at 9282fffda1 (quote accept/terms version, Gmail send DTO has to/subject/htmlBody only, notes 10,000 chars, approval filing levels for all nine types, Staff preset, v1-modules 305-313, 512-530, 661-683, 700-702). Term-search counts (3,438 files; 0 for actuar, mortality, annuit, reinsur, probability tables, testif; 1 pensions; 2 policyholders; 1 underwrit) and the emit search (0 lines) reproduced. Onboarding matcher replay reproduced. 98 'certified row' precedent cites (both dossiers) resolved by script to current certified payloads with matching statement and status. Reverse test on every report, record, document and explaining duty against 15-2 siblings (L419 20191, L188r2 7384, L372 16250 are partial because their tasks name reports or writing; no actuary task names a report, record or document) and against certified partials L032c2 21527, L098c1 18933/18938, L067c3 20186, L036c1 1070, L085c2 21574: 3506 matches L226c1 216 and L372 16263 (missing), 3513 matches L053c2 3410, 3502 matches L046r2 21097 (administer benefit plans, missing); no row should be partial. No law, board or regulated claim; no health datum; no document-generator use; ownedEvents empty with 0 emitters. About 30 absolute sentences sampled and checked."
+}

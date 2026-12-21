@@ -1,0 +1,59 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L423",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-19-2031.00-L423.json",
+    "sha256": "8b4c5aaac8ad12083466ef8c19d8038b6d7c289fba67477ba0646a9c79a76e1f"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "2260ad50ab8229df24ae234e87eba656707a4afd15d36be8b572890e46d7ffd5"
+  },
+  "result": "PASS",
+  "checked": "Chemists 19-2031.00: sha256 and lean_check/lane_check (LEAN_OK, LANE_OK); independent O*NET 31.0 replay of 12 Core tasks (rows 4582-4593), 108 rating rows, 72 software rows (15 hot, 3 in-demand), occupation_data/relevance row 229 (24.2, tier C), ranks and tierCAll; status counts 12 rows, 0 covered, 2 partial (1511, 20389), 10 missing, both partials tested against RATING RULE, LC-D55c/D64 and precedents (no reliance on D-381 or unruled questions); all cites resolve at pin 2923f089ca and match (inventory Free/Flow limits, adjustments reasons, Low Stock, Alerts, custom fields, lots page with no web PUT caller, asset registry and expiring_soon, DocumentInstance no contact field, no batch/expiry on InventoryStock); chemist role holds operations write for the document generator; 0 repo hits for chemist/laboratory/reagent/spectro/CoA terms; empty ownedEvents honest; 81 inline precedent citations (shared with D2 script) and precedentsUsed matched to certified payloads; corpus consistency incl. L098c4 4192 partial reverse-error acknowledged; onboarding matcher replay for chemist and lab phrases falls back to consulting; no uploads claim, no unsourced law or licence claim.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Gap 20389: 'InventoryStock holds a product, a location, a quantity, a reserved count, a reorder level, a cost per unit and a currency' reads as a complete field list; the model also has id, businessId and timestamps.",
+      "fix": "Add 'including'."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 1509 cites 'L125r2 17101' among missing train/supervise precedents; 9393 (L123r2) and 24020 (L128r2) confirmed missing, but L125r2 17101 could not be confirmed (that payload is not on disk). Illustrative extra precedent only.",
+      "fix": "Verify the row, or drop it from the list."
+    },
+    {
+      "severity": "info",
+      "text": "L098c4 4192 'maintain instruments' is partial (A312, after LC-D55c); D1 rates the same duty missing and explains why. Corpus majority (L374r2, L247c1, L402) is missing, so D1 stands.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "FU-ATLAS-LAB-TEST-JOB note does not name two nearby drafts: lean-L420/followups.json (L420 amendment of PUBLIC-BODY-SCOPE, same audience question for a private environmental testing laboratory) and the concurrent uncertified lean-L424 WORK-ORDER amendment (NDT examination job). Distinct subjects, but the row should name and reconcile them.",
+      "fix": "Add one sentence naming the L420 and L424 drafts and why they differ."
+    },
+    {
+      "severity": "minor",
+      "text": "Claim that a laboratory testing human or animal specimens 'would be/is a healthcare business under D-395' is an interpretation; D-395 and D-381 do not name animal diagnostic labs.",
+      "fix": "Mark as author judgement."
+    },
+    {
+      "severity": "info",
+      "text": "ownedEventsNote says 'an emit call'; the search covers only literal .emit('name\u2026) calls. The 0 reproduces and empty ownedEvents is honest.",
+      "fix": "Optionally say 'a literal emit call'."
+    },
+    {
+      "severity": "info",
+      "text": "Counts 'at c08cfc1' (ten 25-2 and five 19-2 dossiers; L421 uncertified) match at the named commit. Atlas HEAD has since moved to f01b99f (A464-A467 certified, L421 now certified at A467); KEYFLOWOS origin/main is 5fb14e6f (docs and one contact-pricing-tier.tsx change). WORK-LEDGER and all cites unaffected.",
+      "fix": "None needed."
+    }
+  ],
+  "followupVerdicts": {
+    "followups.json": "PASS",
+    "FU-ATLAS-LAB-TEST-JOB": "PASS - new; not held by any existing draft (searched drive/, lean-L*/, WORK-LEDGER.json for laboratory, sample(s), specimen, test job, LIMS, assay, chemist, reagent, certificate of analysis, test results; nearest L137, L170, L183/L186, L223, L412, L361, L230 all concern senders or other subjects); asks owner ruling first; no law/body named; no clinical scope; amendsDrafts [] correct",
+    "heldGapsHolders": "PASS - 58 FU-id(file) references and 16 file references all resolve; holders match descriptions",
+    "counts": "PASS - 869 files/759 entries reproduce",
+    "minor": "name L420 and L424 drafts in the new row"
+  }
+}

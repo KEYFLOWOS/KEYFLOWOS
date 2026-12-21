@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L425",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-4043.00-L425.json",
+  "sha256": "49dda76b812daf7440a0cdac9133d8f4a8fce5e324974c833606e10c1600ebb4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ed6d8c9adff73327415737b174981a7a6fc679ee02f6401dc3760de31f4ff6f2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 22270 is partial on keeping what an interviewee said as a contact note. The same-group certified L414r3 12967 refuses to rest on stored interview answers because of the L271 owner question, but that concerns research participants; interviewed landowners or drillers giving site information are not a studied group, and certified L400 7562 and L085c2 21568 rest on notes. Accepted, but the row could say why L271 does not apply.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22276 is rated for an oil or gas reading under a construction-site-investigation frame; the dossier says openly the partial does not rest on the L411 oil and gas question. Its pointer to point (2) of the L241 amendment concerns a geothermal well field, a loose fit.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22282 names L125r2/L123r2/L128r2 'as the brief records'; those are superseded revision labels (current L125c2/L123c2/L128c2). The rows exist and are missing (L125c2 17101, L123c2 9393, L128c2 24020 read).",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Reproduced by script: followups.json checkedAgainst 'present when fuidx.py ran' counts (870 files, 812 objects) cannot be reproduced now (corpus grows; it says so). WORK-LEDGER counts (106/361/171) and its term hits reproduce.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Precedent counts name atlas 3943dc9 and match there (15-2: 15-2021.00, 15-2031.00, 15-2041.01, 15-2051.01; 19-4: 19-4012.01, 19-4042.00, 19-4061.00, 19-4071.00, 19-4092.00); atlas HEAD is now 90d5c63 and these lists are unchanged at it.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "text": "Row cites to contact-detail-info.tsx:119 point at the useCompose() declaration; the openComposer call is at :314. Meaning unchanged.",
+   "fix": "none required"
+  }
+ ],
+ "followupsVerdict": "followups.json PASS: no new rows; two amendments. FU-ATLAS-WORK-ORDER (base: research draft atlas research/RP-DOSSIER-PURPOSE/followups.json:34 exists, with L132/L158/L224/L308 amendments, all read) and FU-ATLAS-POLICY-BOOK (base L016 with L055 and L254 amendments, read). Both are new: a script search of the 493 follow-up files in /home/user/work (drive, lean-L*, rb) and the atlas research draft, and of WORK-LEDGER.json at 9282fffda1 and at origin/main 5fb14e6fc1 (106 in_flight, 361 follow_ups, 171 owner_queue at both), finds no earlier hit for lithol, cuttings, mud log, sample log, by depth, porosity, seismic, actuar, annuit, premium rate, contract/policy provisions, mortality; the only other hits are meta text in checkedAgainst fields. The nearest holders (L158 ground met per hole, L224 core samples by depth interval, L183 point 3 results per sampling point, L055/L254 reserves, reinsurance, underwriting) are named and the amendment says what it adds. Every FU id cited on the rows exists in the drive file named (17 id/file pairs checked by script).",
+ "checked": "19-4043.00 Geological Technicians: lean_check LEAN_OK and lane_check LANE_OK; payload sha verified. All 29 task statements, types (11 Core, 12 Supplemental, 6 untyped), IM values (23 rated), ranks, file rows 5206-5234 and rating rows 45353-45559, 36 software rows (hot 10, in demand 2) and description line 262 checked against the pinned CSVs: 0 differences. Counts recomputed: 0 covered, 6 partial (22264, 22265, 22267, 22270, 22272, 22276), 23 missing. All cites read at 9282fffda1, including booking notes route and page save, Booking fields and BookingStatus six values, booking-form.tsx:245 staff required, contact lists, export options (4), uploads allow-list, inventory adjust reasons (six) and plans.ts warehouses 1 and 3. Term-search counts (0 for geolog, borehole, cuttings, lithol, seismic, core sample, mineral; 1 prospecting) and the emit search (2 lines, SITE_PUBLISHED/UNPUBLISHED) reproduced. Each partial tested against the rating rule and 19-4 siblings: 22264, 22276 follow L420 1549, L347r2 20513, L294 5575; 22267 follows L420 1549, L374r2 18478, L412 20876, L248c2 24022; 22272 follows L420 1561, L294 5574, L414r3 12952; 22265 follows L316 3528 and L144c1 11036 on the notes half with the drawing half missing under LC-D64; 22270 follows certified L400 7562 and L085c2 21568 (see minor). 23 missing rows follow L420, L374r2, L412 siblings (physical, lab, inspecting, supervising, planning, mapping, interpreting). No partial rests on the oil and gas question. Hidden modules not counted as coverage; Inventory is reachable. No role uses the document generator. No law, board or regulated claim; no health datum."
+}
