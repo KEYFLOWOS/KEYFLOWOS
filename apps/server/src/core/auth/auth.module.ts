@@ -12,6 +12,7 @@ import {
   AccountLockoutService,
   DEFAULT_LOCKOUT_POLICY,
 } from './account-lockout.service';
+import { WorkerDeviceSessionService } from './worker-device-session.service';
 
 @Global()
 @Module({
@@ -26,6 +27,7 @@ import {
     DefaultDenyAuthGuard,
     { provide: ACCOUNT_LOCKOUT_POLICY, useValue: DEFAULT_LOCKOUT_POLICY },
     AccountLockoutService,
+    WorkerDeviceSessionService,
   ],
   exports: [
     SupabaseAuthService,
@@ -37,6 +39,7 @@ import {
     ModuleScopeGuard,
     DefaultDenyAuthGuard,
     AccountLockoutService,
+    WorkerDeviceSessionService,
   ],
 })
 export class AuthModule {}
