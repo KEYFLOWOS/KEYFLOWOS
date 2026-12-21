@@ -285,9 +285,9 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
 
     const findNonMutatingOptOutsInSource = (filePath: string, sourceText: string): number[] => {
       const scriptKind = filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-      const sf = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, scriptKind);
+      const sf = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, false, scriptKind);
       const lines: number[] = [];
-      const stringBindings = new Map<string, string>();
+      const stringBindings = new Map<string, Set<string>>();
 
       const unwrap = (expr: ts.Expression): ts.Expression => {
         let cur = expr;
@@ -302,23 +302,31 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
         return cur;
       };
 
-      const resolveStaticString = (expr: ts.Expression, depth = 0): string | null => {
-        if (depth > 8) return null;
+      const resolveStaticStrings = (expr: ts.Expression, depth = 0): Set<string> => {
+        if (depth > 8) return new Set();
         const cur = unwrap(expr);
-        if (ts.isStringLiteral(cur) || ts.isNoSubstitutionTemplateLiteral(cur)) return cur.text;
-        if (ts.isIdentifier(cur)) return stringBindings.get(cur.text) ?? null;
+        if (ts.isStringLiteral(cur) || ts.isNoSubstitutionTemplateLiteral(cur)) return new Set([cur.text]);
+        if (ts.isIdentifier(cur)) return new Set(stringBindings.get(cur.text) ?? []);
         if (ts.isBinaryExpression(cur) && cur.operatorToken.kind === ts.SyntaxKind.PlusToken) {
-          const left = resolveStaticString(cur.left, depth + 1);
-          const right = resolveStaticString(cur.right, depth + 1);
-          return left !== null && right !== null ? left + right : null;
+          const left = resolveStaticStrings(cur.left, depth + 1);
+          const right = resolveStaticStrings(cur.right, depth + 1);
+          const out = new Set<string>();
+          for (const l of left) {
+            for (const r of right) out.add(l + r);
+          }
+          return out;
         }
-        return null;
+        return new Set();
       };
 
       const collectBindings = (node: ts.Node) => {
         if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
-          const resolved = resolveStaticString(node.initializer);
-          if (resolved !== null) stringBindings.set(node.name.text, resolved);
+          const resolved = resolveStaticStrings(node.initializer);
+          if (resolved.size > 0) {
+            const existing = stringBindings.get(node.name.text) ?? new Set<string>();
+            for (const val of resolved) existing.add(val);
+            stringBindings.set(node.name.text, existing);
+          }
         }
         ts.forEachChild(node, collectBindings);
       };
@@ -329,7 +337,7 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
           return name.text === "nonMutating";
         }
         if (ts.isComputedPropertyName(name)) {
-          return resolveStaticString(name.expression) === "nonMutating";
+          return resolveStaticStrings(name.expression).has("nonMutating");
         }
         return false;
       };
@@ -356,7 +364,7 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
             record(node);
           } else if (
             ts.isElementAccessExpression(node.left) &&
-            resolveStaticString(node.left.argumentExpression) === "nonMutating"
+            resolveStaticStrings(node.left.argumentExpression).has("nonMutating")
           ) {
             record(node);
           }
@@ -376,6 +384,12 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
     expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', ['non' + 'Mutating']: true });")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "const key = 'nonMutating'; apiPost({ path: '/x', [key]: true });")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "const key = 'nonMutating' as const; opts[key] = true;")).toEqual([1]);
+    expect(
+      findNonMutatingOptOutsInSource(
+        "sample.ts",
+        "function a() { const key = 'nonMutating'; apiPost({ path: '/x', [key]: true }); }\nfunction b() { const key = 'label'; return key; }",
+      ),
+    ).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "apiPost({ path: '/x', 'nonMutating': Boolean(x) });")).toEqual([1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "opts.nonMutating = true; opts['nonMutating'] = flag;")).toEqual([1, 1]);
     expect(findNonMutatingOptOutsInSource("sample.ts", "const opts = { nonMutating: false }; opts.nonMutating ||= true;")).toEqual([1]);
@@ -388,6 +402,7 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
     ).toEqual([]);
 
     // Production sweep across apps/web/src (excluding tests and lib/api.ts itself where the option is declared).
+    // Scans every non-test file with the TypeScript AST (no literal prefilter) so computed forms like ['non' + 'Mutating'] cannot bypass.
     const srcRoot = path.resolve(__dirname, "..", "..");
     const findings: string[] = [];
     const walk = (dir: string) => {
@@ -400,7 +415,6 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
           const rel = path.relative(srcRoot, full).split(path.sep).join("/");
           if (rel === "lib/api.ts") continue;
           const text = fs.readFileSync(full, "utf8");
-          if (!text.includes("nonMutating")) continue;
           for (const line of findNonMutatingOptOutsInSource(rel, text)) {
             findings.push(`${rel}:${line}`);
           }
@@ -410,5 +424,5 @@ describe("FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: transport in-flight write count & 
     walk(srcRoot);
 
     expect(findings).toEqual([]);
-  });
+  }, 30_000);
 });
