@@ -176,7 +176,7 @@ node scripts/agent-memory/status.mjs --check                # exit 1 when the co
 node scripts/agent-memory/board.mjs                         # regenerate handoff/BOARD.md from WORK-LEDGER.json (run status.mjs first)
 node scripts/agent-memory/board.mjs --check                 # exit 1 when the committed BOARD.md is stale
 node scripts/agent-memory/master-timeline.mjs               # regenerate handoff/MASTER-TIMELINE.json, MASTER-TIMELINE.md and PACKET-MAP.md (run status.mjs and roadmap.mjs first)
-node scripts/agent-memory/master-timeline.mjs --check       # exit 1 when those three files are stale; no workflow runs it yet (FU-TIMELINE-CHECK-IN-CI), so run it in every docs wave
+node scripts/agent-memory/master-timeline.mjs --check       # exit 1 when those three files are stale; master-timeline.spec.mjs (MT-17) enforces this in CI (allowing V1-STATUS-only waves)
 node --test scripts/agent-memory/tests/*.spec.mjs           # the scripts' own tests
 ```
 
