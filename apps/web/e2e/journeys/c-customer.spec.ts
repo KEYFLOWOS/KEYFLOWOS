@@ -657,11 +657,12 @@ test.describe("journey C: one customer record", () => {
       await expect(row, "the seeded customer appears on Customers").toBeVisible();
       await row.click();
       const openLink = page.locator(`a[href^="/app/crm/contacts/${contact.id}"]`).filter({ visible: true }).first();
+      const targetUrl = new RegExp(`/app/crm/contacts/${contact.id}(?:[/?#]|$)`);
       await expect(async () => {
-        if (!page.url().includes(`/app/crm/contacts/${contact.id}`) && (await openLink.isVisible())) {
+        if (await openLink.isVisible()) {
           await openLink.click();
         }
-        await expect(page).toHaveURL(new RegExp(`/app/crm/contacts/${contact.id}(?:[/?#]|$)`));
+        await expect(page).toHaveURL(targetUrl);
       }, "opening the customer from the Customers list navigates to their page").toPass({ timeout: 10_000 });
       await expectContactPage(page, contact.id, `Nia ${originalLast}`);
 
