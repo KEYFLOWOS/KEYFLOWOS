@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L500",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9193.00-L500r2.json",
+  "sha256": "f2b545971da075afe7d792fdeff79118cff6fe49048641560285e2ee2491c96b"
+ },
+ "result": "PASS",
+ "checked": "51-9193.00 Cooling and Freezing Equipment Operators and Tenders. Delta review of revision r2 after the HOLD in review/REVIEW-51-9193.00-L500-reviewer-sonnet-L500.json. Hashes of r2 payloads and followups.json matched the brief; r1 payload sha256 0b9a3a481d5e5289b33848b3b240f7457b57431c46f42cd3ab2e31d97cf0a558 read from disk. Key-level recursive JSON diff of r1 against r2 (script): only /batch (L500 to L500r2), the new /revision key and /scopeStatement differ; no key added or removed elsewhere, so every row, status, count, ownedEvents, roleAccess and precedent entry is byte-identical to the r1 I reviewed in full. String-level diff of scopeStatement: the single edit is ':9268' to ':9294' in the OQ-ALB-01 cite. At the pin, git show 8a79663928:docs/reconstruction/WORK-LEDGER.json line 9294 is '\"id\": \"OQ-ALB-01\",' (9268 is the brace before OQ-ALA-R4, whose id is :9270). The data rule wording (no clinical datum, no session or record named after one) is unchanged. lean_check with --onet /tmp/claude-0/onet31/db_31_0_csv printed LEAN_OK, lane_check LANE_OK, dutyscan.py over both r2 paths DUTYSCAN_OK. Pin: git rev-parse 8a79663928 = 8a79663928a164a285c77bc9de40ffb99640320d (read with git show only, no checkout); atlas c05a2ea exists. Rows recounted from productGaps: 18 = 0 covered, 1 partial, 17 missing, unchanged.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Earlier HOLD reason (scopeStatement cited OQ-ALB-01 at WORK-LEDGER.json:9268) is fixed: it now cites :9294, where the id line is on the pin.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The top-level revision key is {of (a file name), hold, review, editedUtc}, not the brief's {of (batch), r, reason, changes}; lean_check accepts it and it names the hold and what changed. Other r2 payloads (L478, L405, L470) carry r and reason.",
+   "fix": "Optional for the recorder: map hold to reason and add r:2 when writing the ledger entry."
+  }
+ ],
+ "followUpVerdict": "followups.json unchanged (sha256 c6c59a7578a4840c2af4d0c29b6cc6ff4580c8d24ee9f33ba26e92da1bdcb711 as in the brief); rows [] and amendsDrafts [], so no new row or amendment; held gaps and counts are those I verified in the r1 review and nothing in the dossier's rows changed."
+}

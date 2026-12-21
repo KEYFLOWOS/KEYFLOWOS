@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L500",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups.json",
+  "sha256": "c6c59a7578a4840c2af4d0c29b6cc6ff4580c8d24ee9f33ba26e92da1bdcb711"
+ },
+ "result": "PASS",
+ "checked": "followups.json of L500 (both dossiers). sha256 matched the brief. rows [] and amendsDrafts [] confirmed, so nothing can be a duplicate. Every draft the two dossiers name as holding a gap was opened in drive/ (L055, L097, L139, L265, L046, L207, L304, L083, L137, L087, L061, L332, L200, L076, L003, L004, L017) or lean-L443 and lean-L411 (not in drive/) and the atlas research followups.json (FU-ATLAS-WORK-ORDER); each exists as the id the row names, with the amendment text said. Counts reproduced by my own script over drive/LEAN-L*-followups*.json and lean-L*/followups*.json, excluding lean-L500: 789 entries with an FU- id as stated; 'chemical plants?|chemical process|chemical manufactur' 2 (FU-ATLAS-HAZARDOUS-STOCK in L207, UTILITY-OPERATOR-SCOPE in L443); 'shift logs?|operating logs?' 6; 'sight glass|tank level|calibrated rod' 1; freezing pattern 4; 'ice cream|frozen dessert|ice pop' 0; 'plasma' 0; the two occupation ids 0. WORK-LEDGER 106/361/171 rows, 0 and 3 rows as stated. The file count is 953 today against 952 stated (counts grow; the author says so).",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "The L443 and L411 follow-up files are cited as lean-L443/followups.json and lean-L411/followups.json (not in drive/); both exist and hold the amendments named.",
+   "fix": "None."
+  }
+ ],
+ "followUpVerdict": {
+  "newRows": "none (rows [])",
+  "amendments": "none (amendsDrafts [])",
+  "heldGaps": "all held by drafts that exist in the files named and say what the rows say",
+  "counts": "789 entries and all search counts reproduce; file count 953 vs 952 stated (grows)"
+ }
+}

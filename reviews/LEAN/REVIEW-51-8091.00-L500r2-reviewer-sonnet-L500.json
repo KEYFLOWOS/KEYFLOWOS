@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L500",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-8091.00-L500r2.json",
+  "sha256": "9f389d7a189f19af3f4e91db620c6154bb46bdf62c04bd2aa3fb77c1e0567817"
+ },
+ "result": "PASS",
+ "checked": "51-8091.00 Chemical Plant and System Operators. Delta review of revision r2 after the HOLD in review/REVIEW-51-8091.00-L500-reviewer-sonnet-L500.json. Hashes of r2 payloads and followups.json matched the brief; r1 payload sha256 ebfd9a44cf0592ca97abe9acdeeb18deb0b3a156758aea0dc6e1a019e8bbcbae read from disk. Key-level recursive JSON diff of r1 against r2 (script): only /batch (L500 to L500r2), the new /revision key and /derivedFrom differ; no key added or removed elsewhere, so every row, status, count, ownedEvents, roleAccess and precedent entry is byte-identical to the r1 I reviewed in full. String-level diff of derivedFrom: the only edits are 'third' to 'fourth' and the insertion ' (Index 4)'. Checked against related_occupations.csv: line 16685 is 51-8093.00 with Index 4 (16684 is 51-8031.00, Index 3); the other lines named in derivedFrom (16687 51-8013.00, 16690 51-8092.00, 16691 51-8021.00) and the range 16682-16701 are unchanged and still match. No other ordinal word in the dossier refers to related occupations. lean_check with --onet /tmp/claude-0/onet31/db_31_0_csv printed LEAN_OK, lane_check LANE_OK, dutyscan.py over both r2 paths DUTYSCAN_OK. Pin: git rev-parse 8a79663928 = 8a79663928a164a285c77bc9de40ffb99640320d (read with git show only, no checkout); atlas c05a2ea exists. Rows recounted from productGaps: 19 = 0 covered, 1 partial, 18 missing, unchanged.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Earlier HOLD reason (derivedFrom called L438 the third related occupation at related_occupations.csv:16685) is fixed: it now reads 'the fourth related occupation O*NET lists (Index 4)', which matches the CSV.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The top-level revision key is {of (a file name), hold, review, editedUtc}, not the brief's {of (batch), r, reason, changes}; lean_check accepts it and it names the hold and what changed. Other r2 payloads (L478, L405, L470) carry r and reason.",
+   "fix": "Optional for the recorder: map hold to reason and add r:2 when writing the ledger entry."
+  },
+  {
+   "severity": "info",
+   "text": "Atlas now has newer commits (HEAD d0bfc1b); the counts are stated at c05a2ea and are not a hold.",
+   "fix": "None."
+  }
+ ],
+ "followUpVerdict": "followups.json unchanged (sha256 c6c59a7578a4840c2af4d0c29b6cc6ff4580c8d24ee9f33ba26e92da1bdcb711 as in the brief); rows [] and amendsDrafts [], so no new row or amendment; held gaps and counts are those I verified in the r1 review and nothing in the dossier's rows changed."
+}
