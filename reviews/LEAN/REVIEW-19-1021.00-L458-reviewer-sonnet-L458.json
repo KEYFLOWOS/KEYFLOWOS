@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L458",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1021.00-L458.json",
+  "sha256": "ebf6d95e6893f956fc76e2769c135b527e29a4d74467586ea69f47d7b6459c2a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d6e07f878544c1a859495b438f041f51bb766c96dd478138f7f191e6cb387595"
+ },
+ "result": "PASS",
+ "checked": "lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: 24 tasks (20 Core, 4 Supplemental), ids, text, type and IM equal the CSV, one coreDuties and one productGaps row per task (24 = 24); software rows 15596-15667 (72, Hot 16, In Demand 4), task_ratings 36884-37099 (216), occupation_data 211, emerging_tasks 83, ranks recomputed. Counts recounted: 0 covered, 2 partial (21168, 12929), 22 missing. 65 unique full-path cites inside their files at 8774648650; key cites read. 21168 has the same statement as certified L447r2 22260 (partial), confirmed by script, and matches L448 21035 and L372 16241; it rests on the Proposal Template via the generator and also on Gmail plus contact note, with no D-381 question (no health datum, not a healthcare business). 12929 rests on Gmail send plus contact note, consistent with L439 3747, L448 18613, L433 20956 (partial) and the L441 16792 reverse check. Lab acts (12947, 12930, 12951, 12931, 12933, 12934 and the rest) are missing; no specimen or health datum enters KEYFLOW, no service named after a test or disease (OQ-ALB-01, D-395 line read). Search counts reproduced: 3,431 files, biochem/biophys/laborator/specimen/reagent/enzyme/grant proposal 0, ergonom 1, usabilit 1, surveys 11 in 5 files; emit searches 0 and booking 14; onboarding replay falls back to Consulting. Follow-up references: every FU id exists in the file named. 723 strings scanned: no unclosed bracket, no ': .', no cut list. 20+ absolute-word sentences checked. No law, board or licence named; ttNote and licensing UNVERIFIED. ownedEvents empty.",
+ "followupVerdict": "PASS: no new row and no amendment; every gap is held by a draft that exists in the file named; WORK-LEDGER and follow-up index counts reproduce.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Eleven reverse-check precedent rows (21-1091.00 L142c2 9229, 25-9021.00 L117c1 10985/10986, 25-9031.00 L252 22443, 29-2011.x 1888/17385/17396, 25-1011.00 L296 5680, 25-1051.00 L394 20068, 41-9031.00 9679) were not re-read; 110 of the cited 'row N (...; occ, status, ledger)' claims were matched by script to payloads on disk by sha256 with 0 mismatches, and L400r2 20077, L313 9478, L379 3817 and L026c1 9687 were downloaded and matched by sha256 and status.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote lists the filing level per approval type (approval-request.service.ts:15-25) but omits that operations write can file any type (same file, comment at lines 10-12).",
+   "fix": "Add 'operations write can file any type' when next revised."
+  }
+ ]
+}

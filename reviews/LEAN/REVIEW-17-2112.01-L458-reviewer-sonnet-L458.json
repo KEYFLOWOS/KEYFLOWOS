@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L458",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2112.01-L458.json",
+  "sha256": "6e4d642955f55a2787e77a1322c211011182b3bc23d46e64ebbb2798beda8498"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d6e07f878544c1a859495b438f041f51bb766c96dd478138f7f191e6cb387595"
+ },
+ "result": "PASS",
+ "checked": "lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 by script: 26 tasks, all Core, ids, text, type and IM equal the CSV, one coreDuties and one productGaps row per task (26 = 26); software rows 13568-13629 (62, Hot 32, In Demand 3), task_ratings 29144-29377 (234), occupation_data 169, emerging_tasks 64, all ranks 'above N' recomputed. Counts recounted: 0 covered, 2 partial (16381, 16372), 24 missing. 65 unique full-path cites all inside their files at 8774648650; key ones read (Gmail send revenue write and DTO has only to/subject/htmlBody, contact note crm write 10,000 chars, email-editor toolbar, compose-modal per-recipient send, document generator operations write via HiddenModuleWrites, Staff preset, nine approval types, policy-engine 20%/500, expenses write, calendar dialog fields, Mark done, onboarding matcher replay, D-381 and D-395). Rating: 16381 and 16372 are written-text rows on the Gmail send plus contact note (generator named, not relied on), consistent with certified L446 18178/18182, L450 21866, L401r2 16531/16537, L261r2 14726; 'procedures' in 16372 is a document to be written, not a develop-procedures act (L446 18178 same); reviewing/commenting rated as L333 16117. Observing 16393 and interviewing 16378 are missing, no partial rests on participants' answers (L271), no health datum named. Search counts reproduced: 3,431 files; ergonom 1, usabilit 1, surveys 11 in 5 files, the other terms 0; emit searches 0 and booking 14. WORK-LEDGER 106/361/171 rows and 0 hits for each term; follow-up files 907 and entries 784, grant application 2. 690 strings scanned: no unclosed bracket, no ': .', no cut list. 20+ absolute-word sentences checked. No law, board or licence named; ttNote and licensing UNVERIFIED. ownedEvents empty.",
+ "followupVerdict": "PASS: no new row and no amendment; every gap is held by a draft that exists in the file named; WORK-LEDGER and follow-up index counts reproduce.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Eleven reverse-check precedent rows (21-1091.00 L142c2 9229, 25-9021.00 L117c1 10985/10986, 25-9031.00 L252 22443, 29-2011.x 1888/17385/17396, 25-1011.00 L296 5680, 25-1051.00 L394 20068, 41-9031.00 9679) were not re-read; 110 of the cited 'row N (...; occ, status, ledger)' claims were matched by script to payloads on disk by sha256 with 0 mismatches, and L400r2 20077, L313 9478, L379 3817 and L026c1 9687 were downloaded and matched by sha256 and status.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote lists the filing level per approval type (approval-request.service.ts:15-25) but omits that operations write can file any type (same file, comment at lines 10-12).",
+   "fix": "Add 'operations write can file any type' when next revised."
+  }
+ ]
+}
