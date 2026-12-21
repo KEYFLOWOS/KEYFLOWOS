@@ -106,18 +106,18 @@ describe('FU-KEY-CORTEX-TOOL-SIGHT: KEY cortex connector commands enforce busine
     expect(connectorCommandHiddenModule('commerce', 'create_order')?.key).toBe('store');
     expect(connectorCommandHiddenModule('finance', 'create_budget')?.key).toBe('budgets');
     expect(connectorCommandHiddenModule('finance', 'get_budget_status')?.key).toBe('budgets');
-    expect(connectorCommandHiddenModule('settings', 'configure_integration')?.key).toBe('connectors');
-    expect(connectorCommandHiddenModule('settings', 'get_integrations')?.key).toBe('connectors');
     expect(connectorCommandHiddenModule('communications', 'send_whatsapp')?.key).toBe('whatsapp');
     expect(connectorCommandHiddenModule('communications', 'send_message', { channel: 'WhatsApp' })?.key).toBe('whatsapp');
     expect(connectorCommandHiddenModule('communications', 'send_broadcast')?.key).toBe('marketing');
 
-    // Core v1 commands stay unhidden
+    // Core v1 commands stay unhidden (settings.configure_integration is governed by R0 connect:write in SettingsAdapterService)
     expect(connectorCommandHiddenModule('crm', 'create_contact')).toBeNull();
     expect(connectorCommandHiddenModule('commerce', 'create_invoice')).toBeNull();
     expect(connectorCommandHiddenModule('bookings', 'create_booking')).toBeNull();
     expect(connectorCommandHiddenModule('finance', 'record_expense')).toBeNull();
     expect(connectorCommandHiddenModule('settings', 'update_business_profile')).toBeNull();
+    expect(connectorCommandHiddenModule('settings', 'configure_integration')).toBeNull();
+    expect(connectorCommandHiddenModule('settings', 'get_integrations')).toBeNull();
     expect(connectorCommandHiddenModule('communications', 'send_email')).toBeNull();
   });
 
@@ -139,8 +139,6 @@ describe('FU-KEY-CORTEX-TOOL-SIGHT: KEY cortex connector commands enforce busine
       ['commerce', 'create_order'],
       ['finance', 'create_budget'],
       ['finance', 'get_budget_status'],
-      ['settings', 'configure_integration'],
-      ['settings', 'get_integrations'],
       ['communications', 'send_whatsapp'],
       ['communications', 'send_message', { channel: 'whatsapp' }],
       ['communications', 'send_broadcast'],
@@ -232,7 +230,6 @@ describe('FU-KEY-CORTEX-TOOL-SIGHT: KEY cortex connector commands enforce busine
     expect(promptText).not.toContain('--- SOCIAL ---');
     expect(promptText).not.toContain('create_order(');
     expect(promptText).not.toContain('create_budget(');
-    expect(promptText).not.toContain('configure_integration(');
     expect(promptText).not.toContain('send_whatsapp(');
 
     // Through key_connector.execute_internal, hidden module commands without sight fail closed

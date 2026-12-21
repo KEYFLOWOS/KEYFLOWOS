@@ -54,10 +54,6 @@ const MIXED_MODULE_ACTION_HIDDEN_KEY: Readonly<Partial<Record<ModuleName, Readon
     update_budget: 'budgets',
     get_budget_status: 'budgets',
   },
-  settings: {
-    configure_integration: 'connectors',
-    get_integrations: 'connectors',
-  },
   communications: {
     send_whatsapp: 'whatsapp',
     send_broadcast: 'marketing',
