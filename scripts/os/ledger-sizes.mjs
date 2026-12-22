@@ -169,6 +169,11 @@ export const LEDGERS = [
   // FU-L-076 (PUBLIC-SAFETY-SCRUB): shrink-only public-safety IPv4 and freemail exemption ledgers.
   { name: 'security.public_safety_ipv4_exemptions', file: 'scripts/security/tests/public-safety-census.spec.mjs', constant: 'IPV4_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
   { name: 'security.public_safety_freemail_exemptions', file: 'scripts/security/tests/public-safety-census.spec.mjs', constant: 'FREEMAIL_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
+  // DM-04: Evolutionary monolith fitness function shrink-only ceilings (Ford et al. 2021).
+  { name: 'arch.monolith_server_over_1000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'serverFilesOver1000Lines', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.monolith_server_over_2000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'serverFilesOver2000Lines', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.monolith_web_over_1000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'webFilesOver1000Lines', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.monolith_web_over_2000', file: 'architecture/MONOLITH-FITNESS-BASELINE.json', property: 'webFilesOver2000Lines', kind: 'json-number', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
