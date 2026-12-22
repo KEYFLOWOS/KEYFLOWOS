@@ -93,6 +93,8 @@ export const EXEMPT = Object.freeze({
     'LC-D41 Wave 37 (EG-018) gate spec enforcing scripts/ci/float-money-columns-baseline.json (already measured by constitution.float_money_columns in ledger-sizes.mjs).',
   'scripts/ci/gate-ledger-census.spec.mjs':
     'This census spec itself (embeds the phrase/structural patterns and EXEMPT map).',
+  'scripts/agent-memory/tests/status-alias-guards.spec.mjs':
+    'FU-STATUS-ALIAS-GUARDS unit test enforcing LEGACY_UNRESOLVED_WAVE_PACKETS and LEGACY_UNCLOSED_CLOSED_ROWS (measured by v1.g_alias_1_legacy_waves and v1.g_alias_2_legacy_closed_rows in ledger-sizes.mjs).',
   'scripts/ci/gate-ledger-monotonic.mjs':
     'The CI monotonic ledger comparator itself (reads LEDGERS from ledger-sizes.mjs, not a debt ledger).',
   'scripts/ci/gate-ledger-monotonic.spec.mjs':

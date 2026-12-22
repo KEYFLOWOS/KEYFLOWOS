@@ -49,12 +49,16 @@ if [ -n "$TESTS" ]; then git add -- $TESTS; git commit -q -m "test($S): RED for 
 
 Tests-only commit compacted from pkt/V1-$P at $H, where the full
 history (each RED run recorded, every review round) stays. fixture-prefixes.json
-keeps every row from both sides.${TRAILER:+
+keeps every row from both sides.
+
+Packet: $P${TRAILER:+
 
 $TRAILER}"; fi
 if [ -n "$REST" ]; then git add -A -- $REST; git commit -q -m "fix($S): pkt/V1-$P (compacted)
 
-Compacted from pkt/V1-$P at $H.${TRAILER:+
+Compacted from pkt/V1-$P at $H.
+
+Packet: $P${TRAILER:+
 
 $TRAILER}"; fi
 echo "$P: tests=$(echo "$TESTS" | grep -c . || true) rest=$(echo "$REST" | grep -c . || true)"

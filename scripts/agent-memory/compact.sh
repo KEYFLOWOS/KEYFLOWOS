@@ -28,7 +28,9 @@ if [ ${#TESTS[@]} -gt 0 ]; then
   git commit -q -m "test($S): RED for pkt/V1-$P (compacted)
 
 Tests-only commit compacted from pkt/V1-$P at $HEADSHA, where the full
-history (each RED run recorded, every review round) stays.${TRAILER:+
+history (each RED run recorded, every review round) stays.
+
+Packet: $P${TRAILER:+
 
 $TRAILER}"
 fi
@@ -41,7 +43,9 @@ git add -A -- "${REST[@]}"
 git commit -q -m "fix($S): pkt/V1-$P (compacted)
 
 Compacted from pkt/V1-$P at $HEADSHA.${EXTRA:+
-$EXTRA}${TRAILER:+
+$EXTRA}
+
+Packet: $P${TRAILER:+
 
 $TRAILER}"
 echo "$P: tests=${#TESTS[@]} rest=${#REST[@]}"
