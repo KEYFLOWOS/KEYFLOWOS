@@ -1,19 +1,22 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
-const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, BadRequestException, Logger, Inject, Optional } from '@nestjs/common';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { createHmac, randomBytes } from 'crypto';
-import * as mammoth from 'mammoth';
 import sanitizeHtml from 'sanitize-html';
 import { GoogleDriveConnector } from '../../core/connectors/implementations/google-drive.connector';
 import { providerFailure, readProviderFailureBody } from '../../core/connectors/provider-failure';
+import { GoogleDriveDocumentsDelegate, type GoogleDriveDocumentsHost } from './delegates/google-drive-documents.delegate';
+import { GoogleDriveInventorySyncDelegate, type GoogleDriveInventorySyncHost } from './delegates/google-drive-inventory-sync.delegate';
 
-const DOCX_MIME =
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
+
+export const DOCX_MIME =
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-const GDOC_MIME = 'application/vnd.google-apps.document';
 
-const RICH_HTML_SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+export const GDOC_MIME = 'application/vnd.google-apps.document';
+
+export const RICH_HTML_SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   allowedTags: [
     'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
     'p', 'br', 'hr',
@@ -86,9 +89,13 @@ export interface DriveListResult {
 @Injectable()
 export class GoogleDriveService {
   private readonly logger = new Logger(GoogleDriveService.name);
+
   private readonly clientId = process.env.GOOGLE_CLIENT_ID;
+
   private readonly clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
   private readonly stateSecret = process.env.GOOGLE_STATE_SECRET;
+
   /**
    * W8-GOOGLE-CONSENT-OWNER review repair (D-99; SEC-W8GCO-1): nonces of Drive
    * states this process has accepted, with their expiry; an entry leaves once
@@ -123,6 +130,16 @@ export class GoogleDriveService {
     if (!this.stateSecret) {
       this.logger.warn('GOOGLE_STATE_SECRET not configured - Drive OAuth will not be secure');
     }
+  }
+
+  private _documentsDelegate?: GoogleDriveDocumentsDelegate;
+  private get documentsDelegate(): GoogleDriveDocumentsDelegate {
+    return (this._documentsDelegate ??= new GoogleDriveDocumentsDelegate(this as unknown as GoogleDriveDocumentsHost));
+  }
+
+  private _inventorySyncDelegate?: GoogleDriveInventorySyncDelegate;
+  private get inventorySyncDelegate(): GoogleDriveInventorySyncDelegate {
+    return (this._inventorySyncDelegate ??= new GoogleDriveInventorySyncDelegate(this as unknown as GoogleDriveInventorySyncHost));
   }
 
   private ensureStateSecret(): string {
@@ -709,51 +726,7 @@ export class GoogleDriveService {
     buffer: Buffer,
     parentId?: string,
   ): Promise<{ fileId: string; webViewLink: string; webContentLink: string }> {
-    const accessToken = await this.getValidAccessToken(businessId);
-
-    const metadata = {
-      name: filename,
-      mimeType,
-      ...(parentId ? { parents: [parentId] } : {}),
-    };
-
-    const boundary = '-----keyflowos_file_boundary';
-    const body = Buffer.concat([
-      Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n`),
-      Buffer.from(`--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`),
-      buffer,
-      Buffer.from(`\r\n--${boundary}--\r\n`),
-    ]);
-
-    const res = await fetch(
-      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink,webContentLink',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': `multipart/related; boundary=${boundary}`,
-        },
-        body,
-      },
-    );
-
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to upload file to Drive', err);
-      throw providerFailure('drive', res.status, err, 'Failed to upload file to Google Drive');
-    }
-
-    const file = await res.json();
-    this.logger.log(`File "${filename}" uploaded to Drive as ${file.id}`);
-
-    this.driveConnector?.emitFileUploaded(businessId, {
-      fileName: filename,
-      mimeType,
-      url: file.webViewLink,
-      externalId: file.id,
-    }).catch((e) => this.logger.warn(`Drive connector event emission failed: ${e.message}`));
-
-    return { fileId: file.id, webViewLink: file.webViewLink, webContentLink: file.webContentLink };
+    return this.documentsDelegate.uploadFileToDrive(businessId, filename, mimeType, buffer, parentId);
   }
 
   /**
@@ -766,56 +739,7 @@ export class GoogleDriveService {
     htmlContent: string,
     parentId?: string,
   ): Promise<{ fileId: string; webViewLink: string }> {
-    const accessToken = await this.getValidAccessToken(businessId);
-
-    const metadata = {
-      name: filename,
-      mimeType: 'application/vnd.google-apps.document',
-      ...(parentId ? { parents: [parentId] } : {}),
-    };
-
-    const boundary = '-----keyflowos_multipart_boundary';
-    const body = [
-      `--${boundary}`,
-      'Content-Type: application/json; charset=UTF-8',
-      '',
-      JSON.stringify(metadata),
-      `--${boundary}`,
-      'Content-Type: text/html; charset=UTF-8',
-      '',
-      htmlContent,
-      `--${boundary}--`,
-    ].join('\r\n');
-
-    const res = await fetch(
-      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': `multipart/related; boundary=${boundary}`,
-        },
-        body,
-      },
-    );
-
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to save HTML document to Drive', err);
-      throw providerFailure('drive', res.status, err, 'Failed to save document to Google Drive');
-    }
-
-    const file = await res.json();
-    this.logger.log(`HTML document "${filename}" saved to Drive as ${file.id}`);
-
-    this.driveConnector?.emitFileUploaded(businessId, {
-      fileName: filename,
-      mimeType: 'application/vnd.google-apps.document',
-      url: file.webViewLink,
-      externalId: file.id,
-    }).catch((e) => this.logger.warn(`Drive connector event emission failed: ${e.message}`));
-
-    return { fileId: file.id, webViewLink: file.webViewLink };
+    return this.documentsDelegate.saveHtmlDocumentToDrive(businessId, filename, htmlContent, parentId);
   }
 
   async saveDocumentToDrive(
@@ -828,58 +752,7 @@ export class GoogleDriveService {
       version: number;
     },
   ): Promise<{ fileId: string; webViewLink: string }> {
-    const accessToken = await this.getValidAccessToken(businessId);
-
-    const htmlContent = this.buildDocumentHtml(document);
-
-    const metadata = {
-      name: `${document.title} (v${document.version})`,
-      mimeType: 'application/vnd.google-apps.document',
-      description: `${document.category} — ${document.documentType} | Generated by KeyflowOS`,
-    };
-
-    const boundary = '-----keyflowos_multipart_boundary';
-    const body = [
-      `--${boundary}`,
-      'Content-Type: application/json; charset=UTF-8',
-      '',
-      JSON.stringify(metadata),
-      `--${boundary}`,
-      'Content-Type: text/html; charset=UTF-8',
-      '',
-      htmlContent,
-      `--${boundary}--`,
-    ].join('\r\n');
-
-    const res = await fetch(
-      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': `multipart/related; boundary=${boundary}`,
-        },
-        body,
-      },
-    );
-
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to save document to Drive', err);
-      throw providerFailure('drive', res.status, err, 'Failed to save document to Google Drive');
-    }
-
-    const file = await res.json();
-    this.logger.log(`Document "${document.title}" saved to Drive as ${file.id}`);
-
-    this.driveConnector?.emitFileUploaded(businessId, {
-      fileName: `${document.title} (v${document.version})`,
-      mimeType: 'application/vnd.google-apps.document',
-      url: file.webViewLink,
-      externalId: file.id,
-    }).catch((e) => this.logger.warn(`Drive connector event emission failed: ${e.message}`));
-
-    return { fileId: file.id, webViewLink: file.webViewLink };
+    return this.documentsDelegate.saveDocumentToDrive(businessId, document);
   }
 
   buildDocumentHtml(document: {
@@ -889,31 +762,7 @@ export class GoogleDriveService {
     category: string;
     version: number;
   }): string {
-    const sectionsHtml = document.sections
-      .map((s) => {
-        const isHtml = s.contentFormat === 'HTML';
-        const body = isHtml
-          ? `<div style="line-height:1.7;color:#444;">${this.sanitizeRichHtml(s.content)}</div>`
-          : `<div style="white-space:pre-wrap;line-height:1.7;color:#444;">${this.escapeHtml(s.content)}</div>`;
-        return `<h2 style="color:#333;border-bottom:1px solid #e5e5e5;padding-bottom:8px;margin-top:28px;">${this.escapeHtml(s.sectionName)}</h2>\n${body}`;
-      })
-      .join('\n');
-
-    return `<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>${this.escapeHtml(document.title)}</title></head>
-<body style="font-family:'Google Sans',Arial,sans-serif;max-width:800px;margin:0 auto;padding:40px 24px;color:#333;">
-  <div style="margin-bottom:32px;">
-    <h1 style="margin:0 0 8px 0;font-size:28px;color:#111;">${this.escapeHtml(document.title)}</h1>
-    <p style="margin:0;font-size:13px;color:#888;">${this.escapeHtml(document.category)} · ${this.escapeHtml(document.documentType)} · Version ${document.version}</p>
-    <p style="margin:4px 0 0 0;font-size:12px;color:#aaa;">Generated by KeyflowOS · ${new Date().toLocaleDateString('en-TT', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-  </div>
-  ${sectionsHtml}
-  <div style="margin-top:40px;padding-top:16px;border-top:2px solid #e5e5e5;font-size:11px;color:#aaa;text-align:center;">
-    This document was generated by KeyflowOS Business Documentation Engine
-  </div>
-</body>
-</html>`;
+    return this.documentsDelegate.buildDocumentHtml(document);
   }
 
   private sanitizeRichHtml(html: string): string {
@@ -921,11 +770,7 @@ export class GoogleDriveService {
   }
 
   private escapeHtml(str: string): string {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return this.documentsDelegate.escapeHtml(str);
   }
 
   /**
@@ -941,101 +786,14 @@ export class GoogleDriveService {
     businessId: string,
     fileId: string,
   ): Promise<{ base64: string; mimeType: string; name: string }> {
-    const safeFileId = this.sanitizeDriveFileId(fileId);
-    const accessToken = await this.getValidAccessToken(businessId);
-    const meta = await this.getFile(businessId, fileId);
-
-    const res = await fetch(
-      `https://www.googleapis.com/drive/v3/files/${safeFileId}?alt=media`,
-      { headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to download Drive binary', err);
-      throw providerFailure('drive', res.status, err, 'Failed to download file from Drive');
-    }
-    const arrayBuf = await res.arrayBuffer();
-    const buffer = Buffer.from(arrayBuf);
-    const base64 = buffer.toString('base64');
-    return { base64, mimeType: meta.mimeType, name: meta.name };
+    return this.documentsDelegate.downloadBinary(businessId, fileId);
   }
 
   async getFileContent(
     businessId: string,
     fileId: string,
   ): Promise<{ html: string; mimeType: string; name: string }> {
-    const safeFileId = this.sanitizeDriveFileId(fileId);
-    const accessToken = await this.getValidAccessToken(businessId);
-
-    const meta = await this.getFile(businessId, fileId);
-    const mimeType = meta.mimeType;
-
-    if (mimeType === 'application/vnd.google-apps.document') {
-      const res = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${safeFileId}/export?mimeType=text/html`,
-        { headers: { Authorization: `Bearer ${accessToken}` } },
-      );
-      if (!res.ok) {
-        const err = await res.text();
-        this.logger.error('Failed to export Google Doc', err);
-        throw providerFailure('drive', res.status, err, 'Failed to load Google Doc contents');
-      }
-      const html = await res.text();
-      return { html, mimeType, name: meta.name };
-    }
-
-    if (mimeType === 'text/html' || mimeType === 'text/plain') {
-      const res = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${safeFileId}?alt=media`,
-        { headers: { Authorization: `Bearer ${accessToken}` } },
-      );
-      if (!res.ok) {
-        throw providerFailure('drive', res.status, await readProviderFailureBody(res), 'Failed to download Drive file');
-      }
-      const body = await res.text();
-      const html =
-        mimeType === 'text/plain'
-          ? `<div style="white-space:pre-wrap;">${this.escapeHtml(body)}</div>`
-          : body;
-      return { html, mimeType, name: meta.name };
-    }
-
-    if (mimeType === DOCX_MIME) {
-      const res = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${safeFileId}?alt=media`,
-        { headers: { Authorization: `Bearer ${accessToken}` } },
-      );
-      if (!res.ok) {
-        const err = await res.text();
-        this.logger.error('Failed to download .docx file', err);
-        throw providerFailure('drive', res.status, err, 'Failed to download Word document');
-      }
-      const arrayBuf = await res.arrayBuffer();
-      const buffer = Buffer.from(arrayBuf);
-      try {
-        const result = await mammoth.convertToHtml({ buffer });
-        const body = result.value || '';
-        const html = `<div class="docx-body">${body}</div>`;
-        if (result.messages?.length) {
-          this.logger.debug(
-            `mammoth conversion notes for ${fileId}: ${result.messages
-              .slice(0, 5)
-              .map((m) => m.message)
-              .join('; ')}`,
-          );
-        }
-        return { html, mimeType, name: meta.name };
-      } catch (err: any) {
-        this.logger.error('Failed to convert .docx with mammoth', err as Error);
-        throw new BadRequestException(
-          'Could not read this Word document. It may be password-protected or corrupted.',
-        );
-      }
-    }
-
-    throw new BadRequestException(
-      `Unsupported file type for editing: ${mimeType}. Only Google Docs, HTML, and text files can be opened in the editor.`,
-    );
+    return this.documentsDelegate.getFileContent(businessId, fileId);
   }
 
   /**
@@ -1047,376 +805,59 @@ export class GoogleDriveService {
     fileId: string,
     html: string,
   ): Promise<{ fileId: string; webViewLink?: string; modifiedTime?: string }> {
-    const safeFileId = this.sanitizeDriveFileId(fileId);
-    const accessToken = await this.getValidAccessToken(businessId);
-
-    const meta = await this.getFile(businessId, fileId);
-    const targetMime = meta.mimeType;
-
-    // .docx: re-upload as HTML and ask Drive to convert the file in place to
-    // a native Google Doc. This "upgrades" the file so subsequent edits
-    // round-trip cleanly through the Google Docs export pipeline.
-    if (targetMime === DOCX_MIME) {
-      const boundary = '-----keyflowos_docx_upgrade_boundary';
-      const metadata = { mimeType: GDOC_MIME };
-      const multipart = [
-        `--${boundary}`,
-        'Content-Type: application/json; charset=UTF-8',
-        '',
-        JSON.stringify(metadata),
-        `--${boundary}`,
-        'Content-Type: text/html; charset=UTF-8',
-        '',
-        html,
-        `--${boundary}--`,
-      ].join('\r\n');
-
-      const upgradeRes = await fetch(
-        `https://www.googleapis.com/upload/drive/v3/files/${safeFileId}?uploadType=multipart&fields=id,webViewLink,modifiedTime,mimeType`,
-        {
-          method: 'PATCH',
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': `multipart/related; boundary=${boundary}`,
-          },
-          body: multipart,
-        },
-      );
-
-      if (!upgradeRes.ok) {
-        const err = await upgradeRes.text();
-        this.logger.error('Failed to upgrade .docx to Google Doc', err);
-        throw providerFailure('drive', upgradeRes.status, err, 'Failed to save Word document changes back to Google Drive');
-      }
-
-      const data = await upgradeRes.json();
-      return {
-        fileId: data.id || fileId,
-        webViewLink: data.webViewLink,
-        modifiedTime: data.modifiedTime,
-      };
-    }
-
-    // Google Docs: send as text/html and Drive will convert.
-    // text/html and text/plain: send as-is.
-    const uploadMime =
-      targetMime === GDOC_MIME
-        ? 'text/html'
-        : targetMime === 'text/plain'
-          ? 'text/plain'
-          : 'text/html';
-
-    const body =
-      uploadMime === 'text/plain'
-        ? this.htmlToPlainText(html)
-        : html;
-
-    const res = await fetch(
-      `https://www.googleapis.com/upload/drive/v3/files/${safeFileId}?uploadType=media&fields=id,webViewLink,modifiedTime`,
-      {
-        method: 'PATCH',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': uploadMime,
-        },
-        body,
-      },
-    );
-
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to update Drive file content', err);
-      throw providerFailure('drive', res.status, err, 'Failed to save changes back to Google Drive');
-    }
-
-    const data = await res.json();
-    return {
-      fileId: data.id || fileId,
-      webViewLink: data.webViewLink,
-      modifiedTime: data.modifiedTime,
-    };
+    return this.documentsDelegate.updateFileContent(businessId, fileId, html);
   }
 
   private stripHtmlBlockTag(html: string, tagName: string): string {
-    const lower = html.toLowerCase();
-    const openToken = `<${tagName}`;
-    const closeToken = `</${tagName}>`;
-    let out = '';
-    let i = 0;
-    while (i < html.length) {
-      const start = lower.indexOf(openToken, i);
-      if (start === -1) {
-        out += html.slice(i);
-        break;
-      }
-      const end = lower.indexOf(closeToken, start + openToken.length);
-      if (end === -1) {
-        out += html.slice(i);
-        break;
-      }
-      out += html.slice(i, start);
-      i = end + closeToken.length;
-    }
-    return out;
+    return this.documentsDelegate.stripHtmlBlockTag(html, tagName);
   }
 
   private stripRemainingHtmlTags(raw: string): string {
-    let out = '';
-    let i = 0;
-    while (i < raw.length) {
-      const lt = raw.indexOf('<', i);
-      if (lt === -1) {
-        out += raw.slice(i);
-        break;
-      }
-      const gt = raw.indexOf('>', lt + 1);
-      if (gt === -1) {
-        out += raw.slice(i);
-        break;
-      }
-      if (gt === lt + 1) {
-        out += '<>';
-        i = gt + 1;
-        continue;
-      }
-      out += raw.slice(i, lt);
-      i = gt + 1;
-    }
-    return out;
+    return this.documentsDelegate.stripRemainingHtmlTags(raw);
   }
 
   private htmlToPlainText(html: string): string {
-    const withoutBlocks = this.stripHtmlBlockTag(
-      this.stripHtmlBlockTag(html, 'style'),
-      'script',
-    )
-      .replace(/<\/(p|div|h[1-6]|li|tr)>/gi, '\n')
-      .replace(/<br\s*\/?>(?!\n)/gi, '\n');
-
-    const entityMap: Record<string, string> = {
-      '&nbsp;': ' ',
-      '&amp;': '&',
-      '&lt;': '<',
-      '&gt;': '>',
-      '&quot;': '"',
-    };
-
-    return this.stripRemainingHtmlTags(withoutBlocks)
-      .replace(/&(?:nbsp|amp|lt|gt|quot);/g, (m) => entityMap[m] ?? m)
-      .replace(/\n{3,}/g, '\n\n')
-      .trim();
+    return this.documentsDelegate.htmlToPlainText(html);
   }
 
   getEmbedUrl(fileId: string, mimeType: string): string {
-    const safeFileId = this.sanitizeDriveFileId(fileId);
-    if (mimeType === 'application/vnd.google-apps.document') {
-      return `https://docs.google.com/document/d/${safeFileId}/preview`;
-    } else if (mimeType === 'application/vnd.google-apps.spreadsheet') {
-      return `https://docs.google.com/spreadsheets/d/${safeFileId}/preview`;
-    } else if (mimeType === 'application/vnd.google-apps.presentation') {
-      return `https://docs.google.com/presentation/d/${safeFileId}/preview`;
-    } else {
-      return `https://drive.google.com/file/d/${safeFileId}/preview`;
-    }
+    return this.documentsDelegate.getEmbedUrl(fileId, mimeType);
   }
 
   async getInventorySheetSyncStatus(businessId: string) {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { inventoryLinkedSheetId: true, inventoryLinkedSheetName: true, inventoryLastSyncAt: true, driveAccessToken: true },
-    });
-
-    return {
-      connected: !!business?.driveAccessToken,
-      linkedSheetId: business?.inventoryLinkedSheetId || null,
-      linkedSheetName: business?.inventoryLinkedSheetName || null,
-      lastSyncAt: business?.inventoryLastSyncAt || null,
-    };
+    return this.inventorySyncDelegate.getInventorySheetSyncStatus(businessId);
   }
 
   async linkInventorySheet(businessId: string, sheetId: string, sheetName: string) {
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: { inventoryLinkedSheetId: sheetId, inventoryLinkedSheetName: sheetName },
-    });
-    return { success: true, sheetId, sheetName };
+    return this.inventorySyncDelegate.linkInventorySheet(businessId, sheetId, sheetName);
   }
 
   async unlinkInventorySheet(businessId: string) {
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: { inventoryLinkedSheetId: null, inventoryLinkedSheetName: null, inventoryLastSyncAt: null },
-    });
-    return { success: true };
+    return this.inventorySyncDelegate.unlinkInventorySheet(businessId);
   }
 
   async createInventorySheet(businessId: string, title: string): Promise<{ fileId: string; webViewLink: string; name: string }> {
-    const accessToken = await this.getValidAccessToken(businessId);
-
-    const metadata = {
-      name: title || 'Inventory Sync',
-      mimeType: 'application/vnd.google-apps.spreadsheet',
-      description: 'Inventory sync sheet managed by KeyflowOS',
-    };
-
-    const res = await fetch('https://www.googleapis.com/drive/v3/files?fields=id,webViewLink,name', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(metadata),
-    });
-
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to create inventory sheet', err);
-      throw providerFailure('drive', res.status, err, 'Failed to create Google Sheet — check Drive permissions');
-    }
-
-    const file = await res.json();
-
-    const headers = [['SKU', 'Product Name', 'Warehouse', 'Quantity On Hand', 'Reserved', 'Available', 'Reorder Level', 'Cost Per Unit', 'Currency', 'Status', 'Last Updated']];
-    await this.writeSheetValues(accessToken, file.id, 'Sheet1', 'A1', headers);
-
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: { inventoryLinkedSheetId: file.id, inventoryLinkedSheetName: file.name },
-    });
-
-    this.logger.log(`Created inventory sheet ${file.id} for business ${businessId}`);
-    return { fileId: file.id, webViewLink: file.webViewLink, name: file.name };
+    return this.inventorySyncDelegate.createInventorySheet(businessId, title);
   }
 
   private async writeSheetValues(accessToken: string, spreadsheetId: string, sheetName: string, range: string, values: any[][]) {
-    const fullRange = `${sheetName}!${range}`;
-    const res = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(fullRange)}?valueInputOption=USER_ENTERED`,
-      {
-        method: 'PUT',
-        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ values }),
-      },
-    );
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to write sheet values', err);
-      throw providerFailure('drive', res.status, err, 'Failed to write to Google Sheet — check permissions and sheet access');
-    }
-    return res.json();
+    return this.inventorySyncDelegate.writeSheetValues(accessToken, spreadsheetId, sheetName, range, values);
   }
 
   private async clearSheetValues(accessToken: string, spreadsheetId: string, sheetName: string) {
-    const res = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(sheetName)}:clear`,
-      {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-        body: '{}',
-      },
-    );
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.warn('Failed to clear sheet values before push', err);
-    }
+    return this.inventorySyncDelegate.clearSheetValues(accessToken, spreadsheetId, sheetName);
   }
 
   private async readSheetValues(accessToken: string, spreadsheetId: string, range: string): Promise<any[][]> {
-    const res = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(range)}`,
-      { headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) {
-      const err = await res.text();
-      this.logger.error('Failed to read sheet values', err);
-      throw providerFailure('drive', res.status, err, 'Failed to read from Google Sheet — check sheet ID and permissions');
-    }
-    const data = await res.json();
-    return data.values || [];
+    return this.inventorySyncDelegate.readSheetValues(accessToken, spreadsheetId, range);
   }
 
   async pushInventoryToSheet(businessId: string) {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { inventoryLinkedSheetId: true },
-    });
-    if (!business?.inventoryLinkedSheetId) throw new BadRequestException('No linked inventory sheet. Please link a Google Sheet first.');
-
-    const [inventory, products, warehouses] = await Promise.all([
-      this.prisma.client.inventoryStock.findMany({
-        where: { businessId },
-        include: { product: true, warehouse: true },
-      }),
-      this.prisma.client.product.findMany({ where: { businessId, deletedAt: null } }),
-      this.prisma.client.warehouse.findMany({ where: { businessId, isActive: true } }),
-    ]);
-
-    const accessToken = await this.getValidAccessToken(businessId);
-    const sheetId = business.inventoryLinkedSheetId;
-
-    const now = new Date().toISOString();
-    const rows: any[][] = [
-      ['SKU', 'Product Name', 'Warehouse', 'Quantity On Hand', 'Reserved', 'Available', 'Reorder Level', 'Cost Per Unit', 'Currency', 'Status', 'Last Updated'],
-    ];
-
-    type InvWithRelations = typeof inventory[0] & { product: { sku?: string | null; name: string } | null; warehouse: { name: string } | null };
-    for (const inv of inventory as InvWithRelations[]) {
-      const product = inv.product;
-      const warehouse = inv.warehouse;
-      const available = inv.quantity - inv.reserved;
-      const status = inv.quantity <= 0 ? 'Out of Stock' : (inv.reorderAt && inv.quantity <= inv.reorderAt ? 'Low Stock' : 'In Stock');
-      const invRow = inv as typeof inv & { costPerUnit?: number | null; currency?: string | null };
-      rows.push([
-        product?.sku || '',
-        product?.name || '',
-        warehouse?.name || '',
-        inv.quantity,
-        inv.reserved,
-        available,
-        inv.reorderAt ?? '',
-        invRow.costPerUnit != null ? Number(invRow.costPerUnit) : '',
-        invRow.currency || 'TTD',
-        status,
-        now,
-      ]);
-    }
-
-    await this.clearSheetValues(accessToken, sheetId, 'Sheet1');
-    await this.writeSheetValues(accessToken, sheetId, 'Sheet1', 'A1', rows);
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: { inventoryLastSyncAt: new Date() },
-    });
-
-    this.logger.log(`Pushed ${inventory.length} inventory records to sheet ${sheetId}`);
-    return { success: true, rowsPushed: inventory.length, syncedAt: now };
+    return this.inventorySyncDelegate.pushInventoryToSheet(businessId);
   }
 
   async pullInventoryFromSheet(businessId: string): Promise<{ rows: Record<string, string>[]; headers: string[] }> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { inventoryLinkedSheetId: true },
-    });
-    if (!business?.inventoryLinkedSheetId) throw new BadRequestException('No linked inventory sheet. Please link a Google Sheet first.');
-
-    const accessToken = await this.getValidAccessToken(businessId);
-    const values = await this.readSheetValues(accessToken, business.inventoryLinkedSheetId, 'Sheet1');
-
-    if (values.length < 2) return { rows: [], headers: [] };
-
-    const headers = values[0].map((h: string) => String(h).trim());
-    const rows = values.slice(1).map((row: any[]) => {
-      const obj: Record<string, string> = {};
-      headers.forEach((h, i) => { obj[h] = row[i] !== undefined ? String(row[i]) : ''; });
-      return obj;
-    });
-
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: { inventoryLastSyncAt: new Date() },
-    });
-
-    return { rows, headers };
+    return this.inventorySyncDelegate.pullInventoryFromSheet(businessId);
   }
 
   async generateInventorySheetDiff(businessId: string): Promise<{
@@ -1428,158 +869,10 @@ export class GoogleDriveService {
     }>;
     unchanged: number;
   }> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { inventoryLinkedSheetId: true },
-    });
-    if (!business?.inventoryLinkedSheetId) throw new BadRequestException('No linked inventory sheet. Please link a Google Sheet first.');
-
-    const accessToken = await this.getValidAccessToken(businessId);
-    const values = await this.readSheetValues(accessToken, business.inventoryLinkedSheetId, 'Sheet1');
-    if (values.length < 2) return { conflicts: [], unchanged: 0 };
-
-    const headers = values[0].map((h: string) => String(h).trim());
-    const sheetRows = values.slice(1).map((row: any[]) => {
-      const obj: Record<string, string> = {};
-      headers.forEach((h, i) => { obj[h] = row[i] !== undefined ? String(row[i]) : ''; });
-      return obj;
-    });
-
-    const [systemInventory, products, warehouses] = await Promise.all([
-      this.prisma.client.inventoryStock.findMany({ where: { businessId }, include: { product: true, warehouse: true } }),
-      this.prisma.client.product.findMany({ where: { businessId, deletedAt: null }, select: { id: true, name: true, sku: true } }),
-      this.prisma.client.warehouse.findMany({ where: { businessId, isActive: true } }),
-    ]);
-
-    const systemMap: Record<string, any> = {};
-    for (const inv of systemInventory) {
-      const key = `${inv.product?.sku || inv.product?.name}|${inv.warehouse?.name}`.toLowerCase();
-      systemMap[key] = inv;
-    }
-
-    const conflicts: Array<any> = [];
-    let unchanged = 0;
-
-    for (const row of sheetRows) {
-      const sku = String(row['SKU'] || '').trim();
-      const productName = String(row['Product Name'] || '').trim();
-      const warehouseName = String(row['Warehouse'] || '').trim();
-      const sheetQty = parseInt(row['Quantity On Hand'] ?? '', 10);
-      const sheetReorderAt = row['Reorder Level'] ? parseInt(row['Reorder Level'], 10) : null;
-
-      if (isNaN(sheetQty)) continue;
-
-      const lookupKey = `${sku || productName}|${warehouseName}`.toLowerCase();
-      const systemRecord = systemMap[lookupKey];
-
-      if (!systemRecord) {
-        conflicts.push({ sku, productName, warehouseName, systemQty: null, sheetQty, systemReorderAt: null, sheetReorderAt, hasConflict: true, isNew: true });
-      } else if (systemRecord.quantity !== sheetQty || systemRecord.reorderAt !== sheetReorderAt) {
-        conflicts.push({
-          sku: sku || systemRecord.product?.sku || '',
-          productName: productName || systemRecord.product?.name || '',
-          warehouseName: warehouseName || systemRecord.warehouse?.name || '',
-          systemQty: systemRecord.quantity,
-          sheetQty,
-          systemReorderAt: systemRecord.reorderAt,
-          sheetReorderAt,
-          hasConflict: true,
-          isNew: false,
-        });
-      } else {
-        unchanged++;
-      }
-    }
-
-    return { conflicts, unchanged };
+    return this.inventorySyncDelegate.generateInventorySheetDiff(businessId);
   }
 
   async applyPulledInventory(businessId: string, rows: Record<string, string>[], userId?: string): Promise<{ applied: number; skipped: number; errors: string[] }> {
-    const warehouses = await this.prisma.client.warehouse.findMany({ where: { businessId, isActive: true } });
-    const products = await this.prisma.client.product.findMany({ where: { businessId, deletedAt: null }, select: { id: true, name: true, sku: true } });
-
-    const whByName = Object.fromEntries(warehouses.map((w: any) => [w.name.toLowerCase(), w]));
-    const prodBySku = Object.fromEntries(products.filter((p: any) => p.sku).map((p: any) => [p.sku!.toLowerCase(), p]));
-    const prodByName = Object.fromEntries(products.map((p: any) => [p.name.toLowerCase(), p]));
-
-    const results = { applied: 0, skipped: 0, errors: [] as string[] };
-
-    for (const row of rows) {
-      try {
-        const sku = String(row['SKU'] || '').trim();
-        const productName = String(row['Product Name'] || '').trim();
-        const warehouseName = String(row['Warehouse'] || '').trim();
-        const qty = parseInt(row['Quantity On Hand'] ?? '', 10);
-        const reorderLevel = row['Reorder Level'] ? parseInt(row['Reorder Level'], 10) : undefined;
-        const costPerUnit = row['Cost Per Unit'] ? parseFloat(row['Cost Per Unit']) : undefined;
-
-        if (isNaN(qty) || qty < 0) { results.errors.push(`Row skipped: invalid quantity for ${sku || productName}`); results.skipped++; continue; }
-
-        const product = (sku && prodBySku[sku.toLowerCase()]) || (productName && prodByName[productName.toLowerCase()]);
-        if (!product) { results.errors.push(`Product not found: ${sku || productName}`); results.skipped++; continue; }
-
-        const warehouse = warehouseName ? whByName[warehouseName.toLowerCase()] : warehouses[0];
-        if (!warehouse) { results.errors.push(`Warehouse not found: ${warehouseName}`); results.skipped++; continue; }
-
-        const productId = product.id;
-        const existing = await this.prisma.client.inventoryStock.findUnique({
-          where: { productId_warehouseId: { productId, warehouseId: warehouse.id } },
-        });
-
-        const previousQty = existing?.quantity ?? null;
-
-        if (existing) {
-          await this.prisma.client.inventoryStock.update({
-            where: { id: existing.id },
-            data: {
-              quantity: qty,
-              ...(reorderLevel !== undefined && !isNaN(reorderLevel) ? { reorderAt: reorderLevel } : {}),
-              ...(costPerUnit !== undefined && !isNaN(costPerUnit) ? { costPerUnit } : {}),
-            },
-          });
-        } else {
-          await this.prisma.client.inventoryStock.create({
-            data: {
-              businessId,
-              productId,
-              warehouseId: warehouse.id,
-              quantity: qty,
-              reserved: 0,
-              currency: 'TTD',
-              ...(reorderLevel !== undefined && !isNaN(reorderLevel) ? { reorderAt: reorderLevel } : {}),
-              ...(costPerUnit !== undefined && !isNaN(costPerUnit) ? { costPerUnit } : {}),
-            },
-          });
-        }
-
-        const qtyChange = previousQty !== null ? qty - previousQty : qty;
-        if (qtyChange !== 0) {
-          await this.prisma.client.stockMovement.create({
-            data: {
-              businessId,
-              warehouseId: warehouse.id,
-              productId,
-              type: 'ADJUSTMENT',
-              quantityChange: qtyChange,
-              reasonCode: 'SHEET_SYNC',
-              note: `Google Sheets sync: ${sku || productName}${previousQty !== null ? ` (was ${previousQty})` : ' (new)'}`,
-              createdBy: userId,
-            },
-          });
-        }
-
-        results.applied++;
-      } catch (err: any) {
-        results.errors.push(err.message);
-        results.skipped++;
-      }
-    }
-
-    await this.prisma.client.business.update({
-      where: { id: businessId },
-      data: { inventoryLastSyncAt: new Date() },
-    });
-
-    return results;
+    return this.inventorySyncDelegate.applyPulledInventory(businessId, rows, userId);
   }
 }
