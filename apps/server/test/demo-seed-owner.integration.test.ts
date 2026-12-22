@@ -96,10 +96,7 @@ const BUSINESSES = [ID.bizA, ID.bizB, ID.bizC, ID.bizR, ID.bizL, ID.bizK, ID.biz
 /** The minimal profile completion requires (D-03): name, ISO currency, IANA timezone. */
 const COMPLETABLE = { currency: 'TTD', timezone: 'America/Port_of_Spain' };
 const SAMPLE_EMAIL = 'sample-client@example.com';
-const OWNER_ONLY_CODE = 'DEMO_SEED_OWNER_ONLY';
-const CONFLICT_CODE = 'DEMO_SEED_CONFLICT';
-/** POST .../seed-demo and POST .../complete are plain Nest @Posts: success is 201. */
-const SEED_OK = 201;
+/** POST .../complete is a plain Nest @Post: success is 201. */
 const COMPLETE_OK = 201;
 
 const emailOf = (id: string) => `${id}@test.local`;
@@ -162,36 +159,6 @@ function complete(actor: string, businessId: string) {
 
 async function completionState(businessId: string) {
   return db.business.findUnique({ where: { id: businessId }, select: { onboardingComplete: true, onboardingCompletedAt: true } });
-}
-
-function expectOwnerOnlyRefusal(res: { status: number; body: any }, label: string) {
-  expect(res.status, `${label}: ${JSON.stringify(res.body)}`).toBe(403);
-  expect(res.body?.code, `${label}: refusal code`).toBe(OWNER_ONLY_CODE);
-  for (const key of ['contactId', 'invoiceId', 'invoiceNumber']) expect(res.body, `${label}: ${key}`).not.toHaveProperty(key);
-}
-
-/** The owner's seed on a fresh business: one live demo contact, one DRAFT invoice for it, and the audit naming `actor`. */
-async function expectSeededAndAudited(businessId: string, actor: string, body: any, currency: string) {
-  const f = await seedFootprint(businessId);
-  expect(f.demoContacts, 'exactly one demo contact').toHaveLength(1);
-  const contactId = f.demoContacts[0].id;
-  expect(f.demoContacts[0].deletedAt).toBeNull();
-  expect(f.invoices, 'exactly one demo invoice').toHaveLength(1);
-  expect(f.invoices[0]).toMatchObject({ contactId, status: 'DRAFT', currency });
-  expect(body).toMatchObject({ contactId, invoiceId: f.invoices[0].id, invoiceNumber: f.invoices[0].invoiceNumber, alreadySeeded: false });
-
-  // D-25: the contact write records a ContactAuditEntry naming the owner.
-  const created = f.audits.filter((a: any) => a.action === 'created');
-  expect(created, `contact audit entries: ${JSON.stringify(f.audits)}`).toHaveLength(1);
-  expect(created[0]).toMatchObject({ contactId, entityType: 'contact', entityId: contactId });
-  expect(created[0].actor).toEqual({ type: 'USER', id: actor });
-  expect(created[0].contactHash).toMatch(/^sha256:[0-9a-f]{64}$/);
-
-  // The actor row: who seeded, and what.
-  expect(f.activities, `team activity rows: ${JSON.stringify(f.activities)}`).toHaveLength(1);
-  expect(f.activities[0]).toMatchObject({ userId: actor, action: 'demo_data_seeded', entityType: 'business', entityId: businessId });
-  expect(f.activities[0].meta).toEqual({ demoContactId: contactId, demoInvoiceId: f.invoices[0].id, demoInvoiceNumber: f.invoices[0].invoiceNumber });
-  return { contactId, invoiceId: f.invoices[0].id };
 }
 
 beforeAll(async () => {
@@ -317,108 +284,38 @@ describe('PR196-SEED-DEMO-OWNER fixture sanity (real rows)', () => {
   });
 });
 
-describe('seed-demo is OWNER only (D-84, D-11; review OK-6-1)', () => {
-  it('[SD-01] RED-BEFORE: an ADMIN member (role defaults) is refused 403 DEMO_SEED_OWNER_ONLY and nothing is written', async () => {
+describe('POST .../seed-demo is removed (FU-L-030 DEMO-SEED-DOOR-REMOVE, D-157)', () => {
+  it('[SD-01] RED-BEFORE: POST .../seed-demo answers 404 and writes nothing for OWNER, ADMIN, STAFF, SUPER_ADMIN, outsider, and unauthenticated callers', async () => {
     await resetDemoRows(ID.bizA);
-    const res = await seed(ID.admin, ID.bizA);
-    await expectNothingWritten(ID.bizA, 'ADMIN seed');
-    expectOwnerOnlyRefusal(res, 'ADMIN seed');
+    for (const [label, user] of [
+      ['OWNER', ID.owner],
+      ['ADMIN', ID.admin],
+      ['STAFF', ID.staff],
+      ['SUPER_ADMIN', ID.platform],
+      ['outsider', ID.outsider],
+      ['anonymous', null],
+    ] as const) {
+      const res = await seed(user, ID.bizA);
+      expect(res.status, `${label}: ${JSON.stringify(res.body)}`).toBe(404);
+      await expectNothingWritten(ID.bizA, `${label} seed-demo`);
+    }
+    await expectNothingWritten(ID.bizB, 'outsider own business');
   });
 
-  it('[SD-02] RED-BEFORE: a STAFF member granted crm:write, revenue:write and settings:write is refused 403 (owner only, regardless of granted scopes) and nothing is written', async () => {
-    await resetDemoRows(ID.bizA);
-    const res = await seed(ID.staff, ID.bizA);
-    await expectNothingWritten(ID.bizA, 'STAFF seed');
-    expectOwnerOnlyRefusal(res, 'STAFF seed');
-  });
-
-  it('[SD-03] RED-BEFORE: a SUPER_ADMIN who is not a member passes BusinessGuard but is refused 403 by the owner check (no platform bypass, D-46) and nothing is written', async () => {
-    await resetDemoRows(ID.bizA);
-    const res = await seed(ID.platform, ID.bizA);
-    await expectNothingWritten(ID.bizA, 'SUPER_ADMIN seed');
-    expectOwnerOnlyRefusal(res, 'SUPER_ADMIN seed');
-  });
-
-  it('[SD-04] control: the owner of another business is refused by BusinessGuard (403) and nothing is written on either business', async () => {
-    await resetDemoRows(ID.bizA);
-    const res = await seed(ID.outsider, ID.bizA);
-    expect(res.status, JSON.stringify(res.body)).toBe(403);
-    await expectNothingWritten(ID.bizA, 'outsider seed');
-    await expectNothingWritten(ID.bizB, 'outsider seed (own business)');
-  });
-
-  it('[SD-05] control: an unauthenticated call is refused 401 and nothing is written', async () => {
-    await resetDemoRows(ID.bizA);
-    const res = await seed(null, ID.bizA);
-    expect(res.status, JSON.stringify(res.body)).toBe(401);
-    await expectNothingWritten(ID.bizA, 'anonymous seed');
-  });
-});
-
-describe('the owner seeds, and the seed is audited in its own transaction (D-84, D-25; review OK-6-2)', () => {
-  it('[SD-06] RED-BEFORE: the OWNER seeds (201): one live demo contact, one DRAFT invoice in the business currency, a ContactAuditEntry created with a USER actor naming the owner, and a demo_data_seeded activity row naming the owner', async () => {
-    await resetDemoRows(ID.bizA);
-    const res = await seed(ID.owner, ID.bizA);
-    expect(res.status, JSON.stringify(res.body)).toBe(SEED_OK);
-    await expectSeededAndAudited(ID.bizA, ID.owner, res.body, 'USD');
-  });
-
-  it('[SD-07] RED-BEFORE: a repeated seed by the owner is idempotent: 201 with the same ids and alreadySeeded true; still one contact, one invoice, one audit entry and one activity row', async () => {
-    const before = await seedFootprint(ID.bizA);
-    expect(before.demoContacts, 'SD-06 left one demo contact').toHaveLength(1);
-    const res = await seed(ID.owner, ID.bizA);
-    expect(res.status, JSON.stringify(res.body)).toBe(SEED_OK);
-    expect(res.body).toEqual({
-      contactId: before.demoContacts[0].id,
-      invoiceId: before.invoices[0].id,
-      invoiceNumber: before.invoices[0].invoiceNumber,
-      alreadySeeded: true,
-    });
-    const after = await seedFootprint(ID.bizA);
-    expect(after.demoContacts).toHaveLength(1);
-    expect(after.invoices).toHaveLength(1);
-    expect(after.audits, 'no second audit entry for a seed that wrote nothing').toHaveLength(1);
-    expect(after.activities, 'no second activity row for a seed that wrote nothing').toHaveLength(1);
-  });
-
-  it('[SD-08] owner ruling D-104 (W10-OWNER-MEMBERSHIP; was: seeds, and the audit names them): the distinguished owner (Business.ownerId, no membership row) is refused by BusinessGuard (403) and nothing is written', async () => {
-    await resetDemoRows(ID.bizL);
-    const res = await seed(ID.legacy, ID.bizL);
-    expect(res.status, JSON.stringify(res.body)).toBe(403);
-    expect(JSON.stringify(res.body)).toContain('No access to this business');
-    await expectNothingWritten(ID.bizL, 'refused seed');
-  });
-});
-
-describe('a seed never answers 500 on a unique violation (review OK-6-4)', () => {
-  it('[SD-09] RED-BEFORE: when a live non-demo contact holds the sample email, the owner\'s seed answers 409 DEMO_SEED_CONFLICT (not 500) and writes nothing; the holder is untouched', async () => {
+  it('[SD-02] control: on a business where a live contact holds the sample email, POST .../seed-demo also answers 404 and leaves the holder untouched', async () => {
     await resetDemoRows(ID.bizC);
     const res = await seed(ID.owner, ID.bizC);
-    expect(res.status, JSON.stringify(res.body)).not.toBe(500);
-    expect(res.status, JSON.stringify(res.body)).toBe(409);
-    expect(res.body?.code).toBe(CONFLICT_CODE);
-    await expectNothingWritten(ID.bizC, 'conflicting seed');
-    const holder = await db.contact.findUnique({ where: { id: ID.cTaken }, select: { source: true, emailNormalized: true, deletedAt: true } });
+    expect(res.status, JSON.stringify(res.body)).toBe(404);
+    await expectNothingWritten(ID.bizC, 'conflicting seed-demo');
+    const holder = await db.contact.findUnique({
+      where: { id: ID.cTaken },
+      select: { source: true, emailNormalized: true, deletedAt: true },
+    });
     expect(holder).toEqual({ source: 'manual', emailNormalized: SAMPLE_EMAIL, deletedAt: null });
-  });
-
-  it('[SD-10] RED-BEFORE: three concurrent seeds by the owner all answer 201 with the same ids (never 500); exactly one contact, one invoice, one audit entry and one activity row', async () => {
-    await resetDemoRows(ID.bizR);
-    const results = await Promise.all([seed(ID.owner, ID.bizR), seed(ID.owner, ID.bizR), seed(ID.owner, ID.bizR)]);
-    const statuses = results.map((r) => r.status);
-    expect(statuses, JSON.stringify(results.map((r) => r.body))).not.toContain(500);
-    expect(statuses).toEqual([SEED_OK, SEED_OK, SEED_OK]);
-    const f = await seedFootprint(ID.bizR);
-    expect(f.demoContacts).toHaveLength(1);
-    expect(f.invoices).toHaveLength(1);
-    expect(f.audits.filter((a: any) => a.action === 'created')).toHaveLength(1);
-    expect(f.activities).toHaveLength(1);
-    expect(new Set(results.map((r) => r.body.contactId))).toEqual(new Set([f.demoContacts[0].id]));
-    expect(results.filter((r) => r.body.alreadySeeded === false), 'exactly one call wrote the seed').toHaveLength(1);
   });
 });
 
-describe('the completion door never answers 500 on the sample email either (review SDO-SEC-1, CR-1)', () => {
+describe('the completion door completes cleanly with zero demo rows (D-157, review SDO-SEC-1)', () => {
   it('[SD-12] RED-BEFORE: when a live non-demo contact holds the sample email, the owner\'s /complete completes (201, demoData null) without demo data, and a retry answers alreadyComplete; the holder is untouched', async () => {
     const res = await complete(ID.owner, ID.bizK);
     expect(res.status, JSON.stringify(res.body)).not.toBe(500);
@@ -447,52 +344,17 @@ describe('the completion door never answers 500 on the sample email either (revi
     expect(again.body).toEqual({ complete: true, alreadyComplete: true });
   });
 
-  it('[SD-13] control: on that business seed-demo still answers 409 DEMO_SEED_CONFLICT (one rule on both doors) and writes nothing', async () => {
+  it('[SD-13] control: on that business seed-demo answers 404 and writes nothing', async () => {
     const res = await seed(ID.owner, ID.bizK);
-    expect(res.status, JSON.stringify(res.body)).toBe(409);
-    expect(res.body?.code).toBe(CONFLICT_CODE);
+    expect(res.status, JSON.stringify(res.body)).toBe(404);
     const f = await seedFootprint(ID.bizK);
     expect(f.demoContacts).toEqual([]);
     expect(f.invoices).toEqual([]);
     expect(f.audits).toEqual([]);
   });
-
-  // D-157 (DEMO-PREVIEW): /complete writes zero demo rows (demoData: null) so
-  // explicit POST .../seed-demo is always the sole writer of demo rows, with
-  // alreadySeeded: false, 1 demo contact, 1 invoice, 1 audit entry, and 1
-  // demo_data_seeded activity row regardless of call ordering.
-  for (const [label, tag, biz, order] of [
-    ['SD-14', 'RED-BEFORE', ID.bizP, 'seed-demo first'],
-    ['SD-15', 'control', ID.bizQ, '/complete first'],
-  ] as const) {
-    it(`[${label}] ${tag}: seed-demo and /complete by the owner at once (${order}) both answer 201 (never 500); /complete returns demoData: null and seed-demo is the sole writer of the one demo contact and invoice; the business is complete`, async () => {
-      const calls = order === 'seed-demo first'
-        ? [seed(ID.owner, biz), complete(ID.owner, biz)]
-        : [complete(ID.owner, biz), seed(ID.owner, biz)];
-      const results = await Promise.all(calls);
-      const [seeded, completed] = order === 'seed-demo first' ? results : [results[1], results[0]];
-      expect(results.map((r) => r.status), JSON.stringify(results.map((r) => r.body))).not.toContain(500);
-      expect(seeded.status, JSON.stringify(seeded.body)).toBe(SEED_OK);
-      expect(completed.status, JSON.stringify(completed.body)).toBe(COMPLETE_OK);
-
-      const f = await seedFootprint(biz);
-      expect(f.demoContacts, 'exactly one demo contact').toHaveLength(1);
-      expect(f.invoices, 'exactly one demo invoice').toHaveLength(1);
-      const ids = { contactId: f.demoContacts[0].id, invoiceId: f.invoices[0].id, invoiceNumber: f.invoices[0].invoiceNumber };
-      expect(seeded.body).toMatchObject({ ...ids, alreadySeeded: false });
-      expect(completed.body).toMatchObject({ complete: true, demoData: null });
-      expect(f.activities.filter((a: any) => a.action === 'onboarding_completed')).toHaveLength(1);
-      expect(f.activities.filter((a: any) => a.action === 'demo_data_seeded')).toHaveLength(1);
-      expect(f.audits.filter((a: any) => a.action === 'created')).toHaveLength(1);
-
-      const state = await completionState(biz);
-      expect(state?.onboardingComplete).toBe(true);
-      expect(state?.onboardingCompletedAt).toBeInstanceOf(Date);
-    });
-  }
 });
 
-describe('there is no separate sample-contact seeding route (D-84)', () => {
+describe('there is no separate sample-contact seeding route (D-84, D-157)', () => {
   it('[SD-11] POST .../seed-sample-contact does not exist (404) and writes nothing, for the owner', async () => {
     await resetDemoRows(ID.bizA);
     const res = await request(app.getHttpServer())
