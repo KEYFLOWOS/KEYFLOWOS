@@ -1,7 +1,7 @@
 /**
  * SEND-TO-ACCOUNTANT round 1, review B (board P348; P231 worker, real Chromium): the survivors review A's round left. The
  * harness is send-to-accountant-r1.test.tsx's. (The box's Escape reaching the window under real keyboard input is a
- * browser-only defect, pinned live in e2e/accountant-box-keys.spec.ts.)
+ * browser-only defect, pinned live in e2e/journeys/accountant-box-keys.spec.ts.)
  *
  *   SB-01  pin  another layer open above the box (one registered with the overlay stack after it) has the Tab key: the
  *               box does not trap it (the trap that ignored isTopmostLayer survived)

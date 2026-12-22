@@ -115,7 +115,7 @@ let legacyDropped: Promise<void> | null = null;
 async function deleteDatabase(name: string): Promise<void> {
   try {
     await Dexie.delete(name);
-  } catch {
+  } catch (__nfErr) { console.warn(`[contacts-db] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Best effort: no IndexedDB (SSR, private mode) means nothing is stored.
   }
 }
@@ -177,7 +177,7 @@ export async function purgeContactsCache(): Promise<void> {
   legacyDropped = null;
   try {
     db?.close();
-  } catch {
+  } catch (__nfErr) { console.warn(`[contacts-db] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Already closed.
   }
   await deleteDatabase(CONTACTS_DB_NAME);
@@ -190,7 +190,7 @@ export async function purgeContactsCache(): Promise<void> {
       if (key?.startsWith(LAST_SYNC_KEY_PREFIX)) stale.push(key);
     }
     for (const key of stale) window.localStorage.removeItem(key);
-  } catch {
+  } catch (__nfErr) { console.warn(`[contacts-db] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Storage unavailable: nothing to clear.
   }
 }

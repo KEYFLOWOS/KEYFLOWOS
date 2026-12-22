@@ -58,8 +58,8 @@ export function AutopilotRulesSettings() {
       try {
         const res = await fetchAutopilotRules(biz);
         if (!cancelled && res.data) setRules(res.data);
-      } catch {
-        if (!cancelled) toast.error("Failed to load autopilot rules");
+      } catch (__nfErr) { console.warn(`[autopilot-rules-settings] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+        if (!cancelled) toast.error("Failed to load AI assistant rules");
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -79,7 +79,7 @@ export function AutopilotRulesSettings() {
         prev.map((r) => (r.id === rule.id ? { ...r, enabled: !r.enabled } : r))
       );
       toast.success(`${rule.label} ${rule.enabled ? "disabled" : "enabled"}`);
-    } catch {
+    } catch (__nfErr) { console.warn(`[autopilot-rules-settings] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to update rule");
     } finally {
       setSavingId(null);
@@ -107,7 +107,7 @@ export function AutopilotRulesSettings() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-foreground/80">Autopilot Rules</h2>
+          <h2 className="text-sm font-semibold text-foreground/80">AI Assistant Rules</h2>
           <p className="text-xs text-muted-foreground/60 mt-0.5">
             Automatically handle routine tasks. {enabledCount} of {rules.length} rules enabled.
           </p>

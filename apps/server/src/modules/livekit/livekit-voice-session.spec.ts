@@ -232,9 +232,9 @@ describe('PR196-VOICE OK-9A-2: the server alone chooses the room and the identit
     expect(room).not.toBe('victim-room');
     expect(room.startsWith('key-voice-')).toBe(true);
     expect(out.roomName).toBe(room);
-    expect(JSON.parse(String(lk.rooms[0].metadata))).toEqual({ businessId: BIZ, userId: MEMBER });
+    expect(JSON.parse(String(lk.rooms[0].metadata))).toEqual({ businessId: BIZ, userId: MEMBER, sessionId: out.sessionId });
 
-    expect(lk.dispatches).toEqual([{ room, agent: KEY_VOICE_AGENT_NAME, opts: { metadata: JSON.stringify({ businessId: BIZ, userId: MEMBER }) } }]);
+    expect(lk.dispatches).toEqual([{ room, agent: KEY_VOICE_AGENT_NAME, opts: { metadata: JSON.stringify({ businessId: BIZ, userId: MEMBER, sessionId: out.sessionId }) } }]);
 
     const c = claims(out.token);
     expect(c.sub).toBe(`user-${MEMBER}`);

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, forwardRef } from '@nestjs/common';
 import { GenomeCrossDomainService } from './genome-cross-domain.service';
 import { GenomeMemoryService } from './genome-memory.service';
@@ -345,7 +347,7 @@ export class GenomeOpportunityDetectorService {
     if (latest) return latest;
     try {
       return await this.crossDomain.computeCrossDomainSnapshot(businessId);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[genome-opportunity-detector.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }

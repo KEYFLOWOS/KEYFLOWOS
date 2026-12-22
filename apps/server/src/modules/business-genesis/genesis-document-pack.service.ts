@@ -5,7 +5,7 @@ import type {
   BlueprintData,
   BlueprintDocumentProfile,
   BlueprintGeneratedDocument,
-} from '../blueprint/blueprint.types';
+} from '../../core/blueprint/blueprint.types';
 import { DocumentsService } from '../documents/documents.service';
 import { DOCUMENT_TYPES } from '../documents/document-taxonomy';
 import { GovernanceService } from '../governance/governance.service';

@@ -83,7 +83,7 @@ export default function BookingWidgetPage() {
   };
 
   const isDark = theme === 'dark';
-  const bg = isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900';
+  const bg = isDark ? 'bg-background text-white' : 'bg-white text-slate-900';
   const card = isDark ? 'bg-white/5 border-white/10' : 'bg-slate-50 border-slate-200';
   const input = isDark
     ? 'bg-white/5 border-white/10 text-white placeholder:text-white/40'

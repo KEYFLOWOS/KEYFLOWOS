@@ -238,9 +238,9 @@ function entries(label: string) {
   };
 }
 
-/** Once per surface (and per launcher variant). */
-const EVERYWHERE = { sidebar: 1, drawer: 1, launcher: [1, 1] };
-const NOWHERE = { sidebar: 0, drawer: 0, launcher: [0, 0] };
+/** Once per surface (ModuleLauncherSheet now mounts one single responsive dialog). */
+const EVERYWHERE = { sidebar: 1, drawer: 1, launcher: [1] };
+const NOWHERE = { sidebar: 0, drawer: 0, launcher: [0] };
 
 /**
  * P325 (WOS-N04 flake): no request outlives its case. lib/api.ts shares an in-flight GET between callers (a module-level

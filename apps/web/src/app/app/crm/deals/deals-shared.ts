@@ -2,7 +2,7 @@ export function fmtMoney(value: number | null | undefined, currency: string = "T
   if (value == null) return "—";
   try {
     return new Intl.NumberFormat("en-TT", { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
-  } catch {
+  } catch (__nfErr) { console.warn(`[deals-shared] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${value.toFixed(0)}`;
   }
 }
@@ -39,5 +39,5 @@ export function readStoredView(): DealsView {
 
 export function persistView(v: DealsView) {
   if (typeof window === "undefined") return;
-  try { window.localStorage.setItem(DEALS_VIEW_KEY, v); } catch { /* ignore */ }
+  try { window.localStorage.setItem(DEALS_VIEW_KEY, v); } catch (__nfErr) { console.warn(`[deals-shared] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* ignore */ }
 }

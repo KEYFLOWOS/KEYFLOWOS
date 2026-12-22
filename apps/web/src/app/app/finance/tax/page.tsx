@@ -483,7 +483,7 @@ function ContributingDrawer({
               <Mail className="w-3.5 h-3.5" />
               Send to my accountant
             </button>
-            <button type="button" onClick={onClose} className="p-1 rounded hover:bg-card">
+            <button aria-label="Close" type="button" onClick={onClose} className="p-1 rounded hover:bg-card">
               <X className="w-4 h-4" />
             </button>
           </div>

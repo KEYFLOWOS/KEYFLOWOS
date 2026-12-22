@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Subject, Observable, from } from 'rxjs';
@@ -48,7 +50,7 @@ function safeStringifyPayload(value: unknown): string | null {
   try {
     const serialized = JSON.stringify(value ?? null);
     return typeof serialized === 'string' ? serialized : null;
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[event-stream.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return null;
   }
 }

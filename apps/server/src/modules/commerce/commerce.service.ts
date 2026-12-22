@@ -59,7 +59,7 @@ import { isSystemActor } from '../../core/auth/system-actor';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
 import { appUrl } from '../../core/config/runtime-urls';
 import { RetryableConflictException } from '../../core/utils/retryable-conflict';
-import { depositPosition, type SettlementInvoice } from '../bookings/booking-payment-status.listener';
+import { depositPosition, type SettlementInvoice } from './booking-deposit-position';
 
 /**
  * D-59 (W3-A10b): the code of a currency switch refused because it would net a
@@ -1773,13 +1773,13 @@ export class CommerceService {
    */
   async isBareIdAccessOpen(invoiceId: string, viewer?: { id?: string; role?: string } | null): Promise<boolean> {
     if (!viewer?.id) return false;
-    if (viewer.role === 'SUPER_ADMIN') return true;
     if (typeof invoiceId !== 'string' || invoiceId.length === 0) return false;
     const invoice = await this.prisma.client.invoice.findUnique({
       where: { id: invoiceId },
-      select: { businessId: true },
+      select: { businessId: true, deletedAt: true },
     });
-    if (!invoice) return false;
+    if (!invoice || invoice.deletedAt != null) return false;
+    if (viewer.role === 'SUPER_ADMIN') return true;
     return this.viewerMayReadRevenueOf(invoice.businessId, viewer);
   }
 

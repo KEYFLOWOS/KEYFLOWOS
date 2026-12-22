@@ -1,4 +1,4 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 
@@ -35,7 +35,7 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     // IntegrationHubModule is imported via forwardRef to break the
     // circular dependency that exists when IntegrationHub also needs
     // to call back into KeyConnector.
-    // forwardRef(() => IntegrationHubModule),
+    // IntegrationHubModule,
   ],
   controllers: [KeyConnectorController],
   providers: [

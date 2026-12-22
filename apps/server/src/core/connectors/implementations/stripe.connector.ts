@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -40,13 +42,7 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
   ) {}
 
   async authenticate(businessId: string): Promise<{ connected: boolean; authUrl?: string }> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { metaData: true },
-    });
-    const meta = (business?.metaData as Record<string, unknown>) ?? {};
-    const connected = !!(meta.stripeSecretKey || process.env.STRIPE_SECRET_KEY);
-    return { connected };
+    return { connected: await this.isConnected(businessId) };
   }
 
   async healthCheck(businessId: string): Promise<ConnectorHealth> {
@@ -55,19 +51,26 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
       select: { metaData: true },
     });
     const meta = (business?.metaData as Record<string, unknown>) ?? {};
-    const hasStripe = !!(meta.stripeSecretKey || process.env.STRIPE_SECRET_KEY);
-    const realStatus = hasStripe ? 'connected' : 'disconnected';
+    const hasOwnStripe = Boolean(typeof meta.stripeSecretKey === 'string' ? meta.stripeSecretKey.trim() : meta.stripeSecretKey);
+    const hasPlatformStripe = Boolean(process.env.STRIPE_SECRET_KEY?.trim());
+    const realStatus = hasOwnStripe ? 'connected' : 'disconnected';
+    const credentialSource: ConnectorHealth['credentialSource'] = hasOwnStripe
+      ? 'business'
+      : hasPlatformStripe
+        ? 'platform'
+        : 'none';
 
     const stored = await this.getConnectorStatus(businessId);
     return {
       status: realStatus,
+      credentialSource,
       lastSyncAt: stored?.lastSyncAt ?? null,
       lastErrorAt: stored?.lastErrorAt ?? null,
       lastError: stored?.lastError ?? null,
       errorCount: stored?.errorCount ?? 0,
       syncCount: stored?.syncCount ?? 0,
       connectedAt: stored?.connectedAt ?? null,
-      connectedAccount: hasStripe ? (stored?.connectedAccount ?? 'Stripe Account') : null,
+      connectedAccount: hasOwnStripe ? (stored?.connectedAccount ?? 'Stripe Account') : null,
     };
   }
 
@@ -83,12 +86,8 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
   }
 
   async isConnected(businessId: string): Promise<boolean> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { metaData: true },
-    });
-    const meta = (business?.metaData as Record<string, unknown>) ?? {};
-    return !!(meta.stripeSecretKey || process.env.STRIPE_SECRET_KEY);
+    const health = await this.healthCheck(businessId);
+    return health.status === 'connected';
   }
 
   async sync(_businessId: string): Promise<ConnectorSyncResult> {
@@ -448,7 +447,7 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
     });
     const text = await res.text();
     let parsed: unknown;
-    try { parsed = text ? JSON.parse(text) : null; } catch { parsed = null; }
+    try { parsed = text ? JSON.parse(text) : null; } catch (__nfErr) { __kfNfLogger.warn(`[stripe.connector] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`); parsed = null; }
     if (!res.ok) {
       const msg = (parsed as { error?: { message?: string } } | null)?.error?.message || text || `HTTP ${res.status}`;
       throw new StripeApiError(`Stripe API error: ${msg}`, res.status);

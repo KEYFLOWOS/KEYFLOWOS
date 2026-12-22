@@ -477,7 +477,7 @@
   {
    "id": "B1",
    "file": "b-catalog.spec.ts",
-   "line": 235,
+   "line": 212,
    "title": "B1 Sales > Products > New creates a product (name, price in the business currency, SKU, stock when Tracked); edit and archive work; a photo shows on another device",
    "tags": [],
    "owners": [
@@ -518,7 +518,7 @@
   {
    "id": "B2",
    "file": "b-catalog.spec.ts",
-   "line": 348,
+   "line": 326,
    "title": "B2 Schedule > Services > New creates a service with name, price, duration, staff and an optional deposit",
    "tags": [],
    "owners": [
@@ -557,7 +557,7 @@
   {
    "id": "B3",
    "file": "b-catalog.spec.ts",
-   "line": 422,
+   "line": 400,
    "title": "B3 each product and service appears exactly once in the invoice and the quote line picker",
    "tags": [],
    "owners": [
@@ -567,7 +567,6 @@
     "CATALOG-GAPS"
    ],
    "surfaces_auto": [
-    "/app/commerce",
     "/app/commerce/invoices/new"
    ],
    "surfaces_extra": [],
@@ -589,7 +588,6 @@
    "journey": "B",
    "track": "launch",
    "surfaces": [
-    "/app/commerce",
     "/app/commerce/invoices/new"
    ],
    "launch_covered": true,
@@ -598,7 +596,7 @@
   {
    "id": "B4",
    "file": "b-catalog.spec.ts",
-   "line": 450,
+   "line": 428,
    "title": "B4 'Add to store' lists a product exactly once on /book/<slug>; 'Remove from store' takes it off",
    "tags": [],
    "owners": [
@@ -637,7 +635,7 @@
   {
    "id": "B5",
    "file": "b-catalog.spec.ts",
-   "line": 496,
+   "line": 474,
    "title": "B5 an edit shows everywhere after one reload (line picker, store page)",
    "tags": [],
    "owners": [],
@@ -680,7 +678,7 @@
   {
    "id": "B6",
    "file": "b-catalog.spec.ts",
-   "line": 532,
+   "line": 510,
    "title": "B6 archiving hides the item from new documents only",
    "tags": [],
    "owners": [],
@@ -721,7 +719,7 @@
   {
    "id": "B7",
    "file": "b-catalog.spec.ts",
-   "line": 572,
+   "line": 551,
    "title": "B7 applying a business template twice adds nothing the second time",
    "tags": [],
    "owners": [],
@@ -756,7 +754,7 @@
   {
    "id": "C1",
    "file": "c-customer.spec.ts",
-   "line": 167,
+   "line": 171,
    "title": "C1 add a customer, quick or full, from Customers and from the header New menu; no banner blocks either door",
    "tags": [],
    "owners": [],
@@ -793,7 +791,7 @@
   {
    "id": "C2",
    "file": "c-customer.spec.ts",
-   "line": 220,
+   "line": 224,
    "title": "C2 the phone number is stored in E.164 with the business's country (+1 868)",
    "tags": [],
    "owners": [],
@@ -828,7 +826,7 @@
   {
    "id": "C3",
    "file": "c-customer.spec.ts",
-   "line": 244,
+   "line": 248,
    "title": "C3 a refusal (duplicate phone, or no access) keeps the form open and says why",
    "tags": [],
    "owners": [],
@@ -863,7 +861,7 @@
   {
    "id": "C4",
    "file": "c-customer.spec.ts",
-   "line": 278,
+   "line": 282,
    "title": "C4 every link to a customer opens /app/crm/contacts/<id>: the list, Cmd/Ctrl+K, Today and documents",
    "tags": [],
    "owners": [
@@ -907,7 +905,7 @@
   {
    "id": "C5",
    "file": "c-customer.spec.ts",
-   "line": 342,
+   "line": 346,
    "title": "C5 the detail page shows only this customer's quotes, invoices, payments, bookings, notes and tasks",
    "tags": [],
    "owners": [],
@@ -942,7 +940,7 @@
   {
    "id": "C6",
    "file": "c-customer.spec.ts",
-   "line": 415,
+   "line": 419,
    "title": "C6 labels are plain on a customer's pages: no event codes, raw ids or stored values",
    "tags": [],
    "owners": [],
@@ -977,7 +975,7 @@
   {
    "id": "C7",
    "file": "c-customer.spec.ts",
-   "line": 472,
+   "line": 476,
    "title": "C7 CSV import, tags, trash and undo work",
    "tags": [],
    "owners": [],
@@ -1014,7 +1012,7 @@
   {
    "id": "C8",
    "file": "c-customer.spec.ts",
-   "line": 602,
+   "line": 606,
    "title": "C8 the customer list is the first thing on screen",
    "tags": [],
    "owners": [
@@ -1047,6 +1045,30 @@
    ],
    "launch_covered": true,
    "state_run": "47583059387"
+  },
+  {
+   "id": "C9",
+   "file": "c-customer.spec.ts",
+   "line": 619,
+   "title": "C9 edit a customer from their page; the form fits the viewport and a refused edit stays open and says why",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/crm/contacts",
+    "/app/crm/contacts/<param>"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "unrecorded",
+   "state_jobs": [],
+   "results": {},
+   "journey": "C",
+   "track": "launch",
+   "surfaces": [
+    "/app/crm/contacts",
+    "/app/crm/contacts/<param>"
+   ],
+   "launch_covered": false
   },
   {
    "id": "C-WA1",
@@ -1123,39 +1145,33 @@
   {
    "id": "D1",
    "file": "d-quote-deposit.spec.ts",
-   "line": 316,
+   "line": 305,
    "title": "D1 KEY on: a pasted WhatsApp message drafts the quote lines from the real catalog",
    "tags": [
     "@ai-on"
    ],
    "owners": [],
    "proposed_owners": [],
-   "surfaces_auto": [
-    "/app/commerce"
-   ],
+   "surfaces_auto": [],
    "surfaces_extra": [],
    "state_on_main": "tagged",
    "state_jobs": [],
    "results": {},
    "journey": "D",
    "track": "launch",
-   "surfaces": [
-    "/app/commerce"
-   ],
+   "surfaces": [],
    "launch_covered": false,
    "state_run": "47583059387"
   },
   {
    "id": "D1",
    "file": "d-quote-deposit.spec.ts",
-   "line": 329,
+   "line": 319,
    "title": "D1 KEY off: the manual New quote form builds the same quote from the catalog",
    "tags": [],
    "owners": [],
    "proposed_owners": [],
-   "surfaces_auto": [
-    "/app/commerce"
-   ],
+   "surfaces_auto": [],
    "surfaces_extra": [],
    "state_on_main": "green",
    "state_jobs": [
@@ -1174,16 +1190,14 @@
    },
    "journey": "D",
    "track": "launch",
-   "surfaces": [
-    "/app/commerce"
-   ],
+   "surfaces": [],
    "launch_covered": false,
    "state_run": "47583059387"
   },
   {
    "id": "D2",
    "file": "d-quote-deposit.spec.ts",
-   "line": 369,
+   "line": 360,
    "title": "D2 edit a draft quote",
    "tags": [],
    "owners": [],
@@ -1218,7 +1232,7 @@
   {
    "id": "D3",
    "file": "d-quote-deposit.spec.ts",
-   "line": 388,
+   "line": 515,
    "title": "D3 'WhatsApp' opens the customer's own number with the /quote/<token> link; 'Copy link' works; no Gmail needed",
    "tags": [],
    "owners": [],
@@ -1253,7 +1267,7 @@
   {
    "id": "D4",
    "file": "d-quote-deposit.spec.ts",
-   "line": 426,
+   "line": 553,
    "title": "D4 the customer's quote page shows the business name and logo, the lines, subtotal, discount, tax and total",
    "tags": [],
    "owners": [],
@@ -1288,7 +1302,7 @@
   {
    "id": "D5",
    "file": "d-quote-deposit.spec.ts",
-   "line": 457,
+   "line": 584,
    "title": "D5 the customer accepts naming the terms version; the owner sees the acceptance on Today",
    "tags": [],
    "owners": [],
@@ -1325,7 +1339,7 @@
   {
    "id": "D6",
    "file": "d-quote-deposit.spec.ts",
-   "line": 488,
+   "line": 615,
    "title": "D6 Convert on the accepted quote creates an invoice carrying the lines, tax, discount and notes",
    "tags": [],
    "owners": [],
@@ -1360,7 +1374,7 @@
   {
    "id": "D7",
    "file": "d-quote-deposit.spec.ts",
-   "line": 522,
+   "line": 649,
    "title": "D7 a deposit counts in Owed and Revenue on Today, Sales and Money",
    "tags": [],
    "owners": [],
@@ -1371,7 +1385,7 @@
    "surfaces_extra": [
     "/app/commerce",
     "/app/command-center",
-    "/app/money"
+    "/app/financial-flow"
    ],
    "state_on_main": "green",
    "state_jobs": [
@@ -1393,7 +1407,7 @@
    "surfaces": [
     "/app/command-center",
     "/app/commerce",
-    "/app/money"
+    "/app/financial-flow"
    ],
    "launch_covered": false,
    "state_run": "47583059387"
@@ -1401,7 +1415,7 @@
   {
    "id": "D8",
    "file": "d-quote-deposit.spec.ts",
-   "line": 567,
+   "line": 692,
    "title": "D8 a part-paid invoice offers Record balance and Remind",
    "tags": [],
    "owners": [],
@@ -1436,7 +1450,7 @@
   {
    "id": "D9",
    "file": "d-quote-deposit.spec.ts",
-   "line": 579,
+   "line": 704,
    "title": "D9 bulk Void never deletes a quote",
    "tags": [],
    "owners": [],
@@ -1626,7 +1640,7 @@
   {
    "id": "E5",
    "file": "e-invoice-paid.spec.ts",
-   "line": 487,
+   "line": 494,
    "title": "E5 a draft cannot be shared",
    "tags": [],
    "owners": [],
@@ -1661,7 +1675,7 @@
   {
    "id": "E6",
    "file": "e-invoice-paid.spec.ts",
-   "line": 508,
+   "line": 515,
    "title": "E6 once issued, 'WhatsApp' and 'Copy link' share /public/invoice/<token>",
    "tags": [],
    "owners": [],
@@ -1698,7 +1712,7 @@
   {
    "id": "E7",
    "file": "e-invoice-paid.spec.ts",
-   "line": 536,
+   "line": 543,
    "title": "E7 the owner records a part payment in cash and the balance by bank transfer; the customer gets a receipt link",
    "tags": [],
    "owners": [],
@@ -1735,7 +1749,7 @@
   {
    "id": "E8a",
    "file": "e-invoice-paid.spec.ts",
-   "line": 571,
+   "line": 578,
    "title": "E8a the customer says 'I've paid by bank transfer'; Needs you shows it; Confirm records the payment in one tap",
    "template": true,
    "tags": [],
@@ -1775,7 +1789,7 @@
   {
    "id": "E8b",
    "file": "e-invoice-paid.spec.ts",
-   "line": 571,
+   "line": 578,
    "title": "E8b the customer says 'I've paid by bank transfer'; Needs you shows it; 'Not yet' leaves the invoice open",
    "template": true,
    "tags": [],
@@ -1815,7 +1829,7 @@
   {
    "id": "E8c",
    "file": "e-invoice-paid.spec.ts",
-   "line": 616,
+   "line": 623,
    "title": "E8c the owner is alerted of a bank-transfer claim (push, else email)",
    "tags": [
     "@staging"
@@ -1840,7 +1854,7 @@
   {
    "id": "E9",
    "file": "e-invoice-paid.spec.ts",
-   "line": 639,
+   "line": 646,
    "title": "E9 the customer pays on /pay/link with WiPay (sandbox); the invoice is paid, the customer gets a receipt and the owner is alerted",
    "tags": [
     "@staging"
@@ -1865,7 +1879,7 @@
   {
    "id": "E10",
    "file": "e-invoice-paid.spec.ts",
-   "line": 668,
+   "line": 675,
    "title": "E10 refund a manual payment (the whole payment)",
    "tags": [],
    "owners": [],
@@ -1900,7 +1914,7 @@
   {
    "id": "E11",
    "file": "e-invoice-paid.spec.ts",
-   "line": 687,
+   "line": 694,
    "title": "E11 Duplicate keeps the client, tax, discount and notes",
    "tags": [],
    "owners": [],
@@ -1935,7 +1949,7 @@
   {
    "id": "E12",
    "file": "e-invoice-paid.spec.ts",
-   "line": 712,
+   "line": 719,
    "title": "E12 'Download PDF' gives a one-invoice A4 document",
    "tags": [],
    "owners": [],
@@ -1970,7 +1984,7 @@
   {
    "id": "E13",
    "file": "e-invoice-paid.spec.ts",
-   "line": 727,
+   "line": 734,
    "title": "E13 a voided invoice's link says it is voided",
    "tags": [],
    "owners": [],
@@ -2007,7 +2021,7 @@
   {
    "id": "E14",
    "file": "e-invoice-paid.spec.ts",
-   "line": 742,
+   "line": 749,
    "title": "E14 the overdue job puts an unpaid invoice in Today's 'ready to send'; email only with Gmail",
    "tags": [
     "@scheduler"
@@ -2495,7 +2509,7 @@
   {
    "id": "G1",
    "file": "g-sell-online.spec.ts",
-   "line": 446,
+   "line": 456,
    "title": "G1 the store shows each listed product once, with its stock state",
    "tags": [],
    "owners": [
@@ -2534,7 +2548,7 @@
   {
    "id": "G2",
    "file": "g-sell-online.spec.ts",
-   "line": 476,
+   "line": 486,
    "title": "G2 the product page renders from the storefront payload and calls no missing route",
    "tags": [],
    "owners": [],
@@ -2571,7 +2585,7 @@
   {
    "id": "G3",
    "file": "g-sell-online.spec.ts",
-   "line": 505,
+   "line": 515,
    "title": "G3 the cart stops at the stock, and checkout refuses an oversell in plain words",
    "tags": [],
    "owners": [
@@ -2610,7 +2624,7 @@
   {
    "id": "G4",
    "file": "g-sell-online.spec.ts",
-   "line": 617,
+   "line": 627,
    "title": "G4 only the payment methods Settings > Getting paid enables are offered at checkout",
    "tags": [],
    "owners": [],
@@ -2649,7 +2663,7 @@
   {
    "id": "G5",
    "file": "g-sell-online.spec.ts",
-   "line": 656,
+   "line": 666,
    "title": "G5 a paid order has an invoice, a payment and ledger postings, including COGS",
    "tags": [],
    "owners": [],
@@ -2686,7 +2700,7 @@
   {
    "id": "G6",
    "file": "g-sell-online.spec.ts",
-   "line": 712,
+   "line": 722,
    "title": "G6 the owner is alerted of a paid order (push, else email)",
    "tags": [
     "@staging"
@@ -2713,7 +2727,7 @@
   {
    "id": "G7",
    "file": "g-sell-online.spec.ts",
-   "line": 730,
+   "line": 740,
    "title": "G7 the order shows in Sales > Orders with its number, customer, items and total in the business currency",
    "tags": [],
    "owners": [
@@ -2754,7 +2768,7 @@
   {
    "id": "G8",
    "file": "g-sell-online.spec.ts",
-   "line": 761,
+   "line": 771,
    "title": "G8 an offline store says 'temporarily unavailable'",
    "tags": [],
    "owners": [
@@ -2793,7 +2807,7 @@
   {
    "id": "G9",
    "file": "g-sell-online.spec.ts",
-   "line": 792,
+   "line": 802,
    "title": "G9 the in-app preview and the /widgets/* embeds render; the full booking page frames only inside the app",
    "tags": [],
    "owners": [
@@ -2830,7 +2844,7 @@
   {
    "id": "G10",
    "file": "g-sell-online.spec.ts",
-   "line": 910,
+   "line": 920,
    "title": "G10 no unearned badge on the store page",
    "tags": [],
    "owners": [],
@@ -2865,7 +2879,7 @@
   {
    "id": "G11",
    "file": "g-sell-online.spec.ts",
-   "line": 925,
+   "line": 935,
    "title": "G11 /site/<slug> redirects to /book/<slug>, also for a business that published a page in the old builder",
    "tags": [],
    "owners": [],
@@ -2937,7 +2951,7 @@
   {
    "id": "H2",
    "file": "h-money.spec.ts",
-   "line": 326,
+   "line": 327,
    "title": "H2 the cash forecast on Money > Overview opens on the ledger's cash",
    "tags": [],
    "owners": [],
@@ -2972,7 +2986,7 @@
   {
    "id": "H3",
    "file": "h-money.spec.ts",
-   "line": 343,
+   "line": 344,
    "title": "H3 Money in lists payments by method, refunds and pending bank-transfer claims",
    "tags": [],
    "owners": [
@@ -3009,7 +3023,7 @@
   {
    "id": "H4",
    "file": "h-money.spec.ts",
-   "line": 392,
+   "line": 393,
    "title": "H4 add an expense: a category from a list, the date today in Trinidad, a receipt photo from the camera",
    "tags": [],
    "owners": [],
@@ -3044,7 +3058,7 @@
   {
    "id": "H4b",
    "file": "h-money.spec.ts",
-   "line": 447,
+   "line": 448,
    "title": "H4b the receipt photo uploads and shows on another device",
    "tags": [
     "@staging"
@@ -3071,7 +3085,7 @@
   {
    "id": "H5",
    "file": "h-money.spec.ts",
-   "line": 468,
+   "line": 469,
    "title": "H5 record a bill to pay later, then pay it choosing the account and the method",
    "tags": [],
    "owners": [],
@@ -3108,7 +3122,7 @@
   {
    "id": "H6",
    "file": "h-money.spec.ts",
-   "line": 515,
+   "line": 516,
    "title": "H6 void a posted expense, with a confirm step",
    "tags": [],
    "owners": [],
@@ -3143,7 +3157,7 @@
   {
    "id": "H7a",
    "file": "h-money.spec.ts",
-   "line": 539,
+   "line": 540,
    "title": "H7a marking an expense recurring creates its schedule",
    "tags": [],
    "owners": [],
@@ -3178,7 +3192,7 @@
   {
    "id": "H7b",
    "file": "h-money.spec.ts",
-   "line": 557,
+   "line": 558,
    "title": "H7b scheduler run: a recurring expense generates on schedule",
    "tags": [
     "@scheduler"
@@ -3199,7 +3213,7 @@
   {
    "id": "H8",
    "file": "h-money.spec.ts",
-   "line": 580,
+   "line": 581,
    "title": "H8 report tabs switch without crashing",
    "tags": [],
    "owners": [],
@@ -3234,7 +3248,7 @@
   {
    "id": "H9",
    "file": "h-money.spec.ts",
-   "line": 612,
+   "line": 613,
    "title": "H9 'Send to my accountant' asks for the accountant's email and produces the export ZIP",
    "tags": [],
    "owners": [],
@@ -3271,7 +3285,7 @@
   {
    "id": "H9b",
    "file": "h-money.spec.ts",
-   "line": 678,
+   "line": 679,
    "title": "H9b the accountant receives the export by email",
    "tags": [
     "@staging"
@@ -3292,7 +3306,7 @@
   {
    "id": "H10",
    "file": "h-money.spec.ts",
-   "line": 698,
+   "line": 699,
    "title": "H10 no invented figures on the Money screens",
    "tags": [],
    "owners": [],
@@ -3325,6 +3339,32 @@
    ],
    "launch_covered": false,
    "state_run": "47583059387"
+  },
+  {
+   "id": "H11",
+   "file": "h-money.spec.ts",
+   "line": 743,
+   "title": "H11 Books screens load cleanly: reconciliation, journal, and accounting periods",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/finance/accounting-periods",
+    "/app/finance/journal",
+    "/app/finance/reconciliation"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "unrecorded",
+   "state_jobs": [],
+   "results": {},
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/finance/accounting-periods",
+    "/app/finance/journal",
+    "/app/finance/reconciliation"
+   ],
+   "launch_covered": false
   },
   {
    "id": null,
@@ -4020,7 +4060,7 @@
   {
    "id": "J7",
    "file": "j-team.spec.ts",
-   "line": 388,
+   "line": 400,
    "title": "J7 staff cannot read webhook secrets or API keys, nor write stock or projects outside their scope",
    "tags": [],
    "owners": [],
@@ -4051,7 +4091,7 @@
   {
    "id": "J8",
    "file": "j-team.spec.ts",
-   "line": 433,
+   "line": 448,
    "title": "J8 a removed member is told they were removed",
    "tags": [],
    "owners": [
@@ -4088,7 +4128,7 @@
   {
    "id": "J9",
    "file": "j-team.spec.ts",
-   "line": 458,
+   "line": 473,
    "title": "J9 'My account' is the member's own account, separate from Business profile",
    "tags": [],
    "owners": [],
@@ -4125,7 +4165,7 @@
   {
    "id": "J10",
    "file": "j-team.spec.ts",
-   "line": 500,
+   "line": 515,
    "title": "J10 the Staff screen in Schedule says booking staff are not app logins",
    "tags": [],
    "owners": [],
@@ -4444,7 +4484,7 @@
   {
    "id": "L1",
    "file": "l-quick-sale.spec.ts",
-   "line": 229,
+   "line": 237,
    "title": "L1 + New > Quick sale: pick items and quantities, take cash or a bank transfer; a customer is optional",
    "tags": [],
    "owners": [
@@ -4481,7 +4521,7 @@
   {
    "id": "L2",
    "file": "l-quick-sale.spec.ts",
-   "line": 265,
+   "line": 273,
    "title": "L2 the sale completes in one confirm",
    "tags": [],
    "owners": [
@@ -4518,7 +4558,7 @@
   {
    "id": "L3",
    "file": "l-quick-sale.spec.ts",
-   "line": 275,
+   "line": 283,
    "title": "L3 stock goes down, and the ledger posts the sale and its COGS",
    "tags": [],
    "owners": [
@@ -4555,7 +4595,7 @@
   {
    "id": "L4",
    "file": "l-quick-sale.spec.ts",
-   "line": 299,
+   "line": 307,
    "title": "L4 the receipt link can be shared by WhatsApp or shown as a QR code, and the customer can open it",
    "tags": [],
    "owners": [
@@ -4592,7 +4632,7 @@
   {
    "id": "L5",
    "file": "l-quick-sale.spec.ts",
-   "line": 347,
+   "line": 355,
    "title": "L5 the sale appears in Sales > Orders and in Money > Money in",
    "tags": [],
    "owners": [
@@ -4634,7 +4674,7 @@
   {
    "id": "L6",
    "file": "l-quick-sale.spec.ts",
-   "line": 376,
+   "line": 384,
    "title": "L6 a quick sale does not count toward the invoice cap (the plan table)",
    "tags": [],
    "owners": [
@@ -4671,7 +4711,7 @@
   {
    "id": "L7",
    "file": "l-quick-sale.spec.ts",
-   "line": 387,
+   "line": 395,
    "title": "L7 the quick sale works at 375px",
    "tags": [],
    "owners": [
@@ -4746,8 +4786,30 @@
   },
   {
    "id": null,
+   "file": "sweep-data-inbox.spec.ts",
+   "line": 22,
+   "title": "data-inbox items and assets accept stringified numeric queries and reject invalid sort params with 400",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/data-inbox"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "unrecorded",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/app/data-inbox"
+   ],
+   "launch_covered": false
+  },
+  {
+   "id": null,
    "file": "sweep-public-booking-methods.spec.ts",
-   "line": 137,
+   "line": 138,
    "title": "a TTD business with no PayPal and no WiPay: Cash only, while the gateway answer is pending and after it arrives",
    "tags": [],
    "owners": [],
@@ -4780,6 +4842,46 @@
    ],
    "launch_covered": false,
    "state_run": "47583059387"
+  },
+  {
+   "id": null,
+   "file": "sweep-public-events.spec.ts",
+   "line": 17,
+   "title": "allows X-Visitor-Id and X-Session-Id without widening to unlisted headers",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [],
+   "surfaces_extra": [],
+   "state_on_main": "unrecorded",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [],
+   "launch_covered": false
+  },
+  {
+   "id": null,
+   "file": "sweep-public-events.spec.ts",
+   "line": 45,
+   "title": "browser POST /public/events with X-Visitor-Id and X-Session-Id does not fail CORS",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "unrecorded",
+   "state_jobs": [],
+   "results": {},
+   "journey": null,
+   "track": null,
+   "surfaces": [
+    "/"
+   ],
+   "launch_covered": false
   }
  ]
 }

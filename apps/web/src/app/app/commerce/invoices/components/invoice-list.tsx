@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search,
@@ -29,6 +29,23 @@ import { useCommerceSearch } from "../../hooks/use-commerce-search";
 import { DateRangeFilter, filterByDateRange, DEFAULT_DATE_RANGE } from "../../components/date-range-filter";
 import type { DateRange } from "../../components/date-range-filter";
 import { getInvoiceSmartCTA } from "../../utils/smart-cta";
+
+const MOBILE_INVOICE_QUERY = "(max-width: 767px)";
+function subscribeMobileInvoice(onChange: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {};
+  const mql = window.matchMedia(MOBILE_INVOICE_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+const isMobileInvoiceNow = () =>
+  typeof window !== "undefined" && typeof window.matchMedia === "function"
+    ? window.matchMedia(MOBILE_INVOICE_QUERY).matches
+    : false;
+const isMobileInvoiceServer = () => false;
+
+function useIsMobileInvoiceView(): boolean {
+  return useSyncExternalStore(subscribeMobileInvoice, isMobileInvoiceNow, isMobileInvoiceServer);
+}
 
 interface InvoiceListProps {
   invoices: Invoice[];
@@ -70,6 +87,7 @@ export function InvoiceList({
   onStatusFilterChange,
 }: InvoiceListProps) {
   const router = useRouter();
+  const isMobile = useIsMobileInvoiceView();
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState<BillingSortKey>("date-desc");
   const [dateRange, setDateRange] = useState<DateRange>(DEFAULT_DATE_RANGE);
@@ -129,25 +147,27 @@ export function InvoiceList({
   return (
     <div className="space-y-4">
       {/* Search and controls */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
         <div className="relative flex-1 min-w-0 w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/40" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
           <input
             type="text"
+            aria-label="Search invoices"
             placeholder="Search invoices, clients, or amounts..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className="w-full pl-10 pr-4 h-10 text-sm bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40"
+            className="w-full pl-10 pr-4 min-h-[44px] sm:min-h-0 sm:h-10 text-base sm:text-sm bg-card border border-border/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/60"
           />
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <DateRangeFilter value={dateRange} onChange={setDateRange} />
           <div className="relative">
-            <ArrowUpDown className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/50 pointer-events-none" />
+            <ArrowUpDown className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" aria-hidden="true" />
             <select
+              aria-label="Sort invoices"
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value as BillingSortKey)}
-              className="appearance-none pl-7 pr-3 h-10 text-xs bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none text-muted-foreground cursor-pointer"
+              className="appearance-none pl-8 pr-3 min-h-[44px] sm:min-h-0 sm:h-10 text-base sm:text-xs bg-card border border-border/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-ring text-foreground cursor-pointer"
             >
               {BILLING_SORT_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
@@ -158,183 +178,283 @@ export function InvoiceList({
       </div>
 
       {/* Status tabs */}
-      <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pb-1">
+      <div className="flex items-center gap-1 overflow-x-auto scrollbar-none pb-1" role="tablist" aria-label="Invoice status filter">
         {visibleFilters.map((f) => {
           const count = statusCounts[f.value] ?? 0;
           const isActive = statusFilter === f.value;
           return (
             <button
               key={f.value}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => { onStatusFilterChange(f.value); setPage(1); }}
-              className={`px-3 h-9 text-[12px] rounded-lg transition-all inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
+              className={`px-3 min-h-[44px] sm:min-h-0 sm:h-9 text-xs rounded-lg transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isActive
-                  ? "bg-white/[0.08] border border-border/60 text-foreground"
-                  : "bg-transparent border border-transparent text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"
+                  ? "bg-muted border border-border text-foreground"
+                  : "bg-transparent border border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground"
               }`}
             >
               {f.label}
-              <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded ${isActive ? "bg-white/10" : "bg-white/[0.04] text-muted-foreground/50"}`}>
+              <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded ${isActive ? "bg-background text-foreground" : "bg-muted/60 text-muted-foreground"}`}>
                 {count}
               </span>
             </button>
           );
         })}
-        <span className="ml-auto text-[11px] text-muted-foreground/50 whitespace-nowrap shrink-0">
+        <span className="ml-auto text-xs text-muted-foreground whitespace-nowrap shrink-0 pl-2">
           {searchFiltered.length} of {invoices.length}
         </span>
       </div>
 
-      {/* Table */}
-      <div className="rounded-xl border border-border/40 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border/30 bg-white/[0.02]">
-                <th className="text-left px-4 py-2.5 text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-wider">Invoice #</th>
-                <th className="text-left px-4 py-2.5 text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-wider">Client</th>
-                <th className="text-left px-4 py-2.5 text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-wider hidden sm:table-cell">Date</th>
-                <th className="text-left px-4 py-2.5 text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-wider hidden md:table-cell">Due Date</th>
-                <th className="text-left px-4 py-2.5 text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-wider">Status</th>
-                <th className="text-right px-4 py-2.5 text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-wider">Amount</th>
-                <th className="text-right px-4 py-2.5 text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-wider w-10"></th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/20">
-              {paginated.map((inv) => {
-                const dueInfo = getDaysUntilDue(inv.dueDate);
-                const _smartCTA = getInvoiceSmartCTA(inv.status);
-                // V1-36 (CF-17): the shared balance contract (computeBalance's mirror), net of refunds.
-                const paymentPercent = invoicePaidPercent(invoiceBalanceOfStoredRows(Number(inv.total), inv.payments ?? [], inv.currency));
-                const isMenuOpen = openMenuId === inv.id;
+      {/* Mobile responsive card list (< 768px) or Desktop Table (>= 768px) — single mounted tree */}
+      {isMobile ? (
+        <div className="space-y-2.5">
+          {paginated.map((inv) => {
+            const dueInfo = getDaysUntilDue(inv.dueDate);
+            const paymentPercent = invoicePaidPercent(invoiceBalanceOfStoredRows(Number(inv.total), inv.payments ?? [], inv.currency));
+            const isMenuOpen = openMenuId === inv.id;
+            const clientLabel = inv.contact
+              ? `${inv.contact.firstName ?? ""} ${inv.contact.lastName ?? ""}`.trim() || inv.contact.email || "—"
+              : "—";
 
-                return (
-                  <tr
-                    key={inv.id}
-                    className="group hover:bg-white/[0.03] transition-colors cursor-pointer"
+            return (
+              <div
+                key={inv.id}
+                className="relative rounded-xl border border-border/60 bg-card p-3.5 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <button
+                    type="button"
                     onClick={() => router.push(`/app/commerce/invoices/${inv.id}`)}
+                    className="flex-1 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
                   >
-                    <td className="px-4 py-3">
-                      <span className="font-mono text-[13px] font-semibold text-[hsl(var(--kf-accent1))]">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-mono text-sm font-semibold text-[hsl(var(--kf-accent1))]">
                         {inv.invoiceNumber ?? inv.id.slice(0, 8)}
                       </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="text-[13px] text-foreground/80">
-                        {inv.contact
-                          ? `${inv.contact.firstName ?? ""} ${inv.contact.lastName ?? ""}`.trim() || inv.contact.email || "—"
-                          : "—"}
+                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${getStatusBadge(inv.status)}`}>
+                        {inv.status === "PARTIALLY_PAID" ? "Part-paid" : inv.status}
                       </span>
-                    </td>
-                    <td className="px-4 py-3 hidden sm:table-cell">
-                      <span className="text-[12px] text-muted-foreground">
-                        {inv.issueDate ? formatRelativeDate(inv.issueDate) : "—"}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 hidden md:table-cell">
-                      <span className={`text-[12px] ${dueInfo?.color ?? "text-muted-foreground"}`}>
-                        {dueInfo?.label ?? (inv.dueDate ? new Date(inv.dueDate).toLocaleDateString() : "—")}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium border ${getStatusBadge(inv.status)}`}>
-                          {inv.status === "PARTIALLY_PAID" ? "Part-paid" : inv.status}
-                        </span>
-                        {inv.status === "OVERDUE" && (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-red-500/10 text-red-400">
-                            {dueInfo?.label}
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex flex-col items-end">
-                        <span className="text-[13px] font-semibold">{formatAmount(Number(inv.total), inv.currency)}</span>
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-foreground truncate">{clientLabel}</p>
+                    <div className="mt-1.5 flex items-center justify-between text-xs text-muted-foreground">
+                      <span>{dueInfo?.label ?? (inv.issueDate ? formatRelativeDate(inv.issueDate) : "—")}</span>
+                      <span className="text-sm font-semibold text-foreground">
+                        {formatAmount(Number(inv.total), inv.currency)}
                         {inv.status === "PARTIALLY_PAID" && (
-                          <span className="text-[10px] text-muted-foreground">
-                            {paymentPercent}% paid
-                          </span>
+                          <span className="ml-1 text-xs font-normal text-muted-foreground">({paymentPercent}%)</span>
                         )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="relative">
-                        <button
-                          onClick={(e) => { e.stopPropagation(); setOpenMenuId(isMenuOpen ? null : inv.id); }}
-                          className="p-1.5 rounded-lg hover:bg-white/[0.08] transition-colors"
-                        >
-                          <MoreHorizontal className="w-4 h-4 text-muted-foreground" />
-                        </button>
-                        {isMenuOpen && (
-                          <div
-                            className="absolute right-0 top-full mt-1 z-50 min-w-[180px] rounded-xl border border-border/60 bg-popover shadow-xl py-1"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <MenuItem icon={Eye} label="View details" onClick={() => router.push(`/app/commerce/invoices/${inv.id}`)} />
-                            <MenuItem icon={Files} label="Duplicate" onClick={() => { setOpenMenuId(null); onDuplicate(inv); }} />
-                            {canShareInvoicePayLink(inv.status) && (
-                              <MenuItem icon={MessageCircle} label="Share via WhatsApp" onClick={() => { setOpenMenuId(null); onShareWhatsApp(inv); }} />
-                            )}
-                            {gmailStatus?.connected && (
-                              <MenuItem icon={Mail} label="Send via email" onClick={() => { setOpenMenuId(null); /* open send email */ }} />
-                            )}
-                            {canRemindInvoice(inv.status) && gmailStatus?.connected && (
-                              <MenuItem icon={Bell} label="Send reminder" onClick={() => { setOpenMenuId(null); onReminder(inv); }} />
-                            )}
-                            {inv.status === "PAID" && gmailStatus?.connected && inv.contact?.email && (
-                              <MenuItem icon={Receipt} label="Resend receipt" onClick={() => { setOpenMenuId(null); onResendReceipt(inv); }} />
-                            )}
-                            {inv.status === "DRAFT" && (
-                              <MenuItem icon={Send} label="Mark as sent" onClick={() => { setOpenMenuId(null); onSend(inv.id); }} loading={actionLoading[inv.id] === "send"} />
-                            )}
-                            {(inv.status === "SENT" || inv.status === "OVERDUE" || inv.status === "PARTIALLY_PAID") && (
-                              <MenuItem icon={DollarSign} label="Record payment" onClick={() => { setOpenMenuId(null); onRecordPayment(inv); }} />
-                            )}
-                            {(inv.status === "DRAFT" || inv.status === "SENT") && (
-                              <MenuItem icon={CheckCircle} label="Mark paid" onClick={() => { setOpenMenuId(null); onMarkPaid(inv.id); }} loading={actionLoading[inv.id] === "paid"} />
-                            )}
-                            {(inv.status === "DRAFT" || inv.status === "SENT" || inv.status === "OVERDUE" || inv.status === "PARTIALLY_PAID") && (
-                              <MenuItem icon={Ban} label="Void invoice" onClick={() => { setOpenMenuId(null); onVoid(inv.id); }} loading={actionLoading[inv.id] === "void"} />
-                            )}
-                            <div className="border-t border-border/30 my-1" />
-                            <MenuItem icon={Trash2} label="Delete" destructive onClick={() => { setOpenMenuId(null); onDelete(inv.id); }} loading={actionLoading[inv.id] === "delete"} />
-                          </div>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                      </span>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Invoice actions for ${inv.invoiceNumber ?? inv.id.slice(0, 8)}`}
+                    aria-expanded={isMenuOpen}
+                    onClick={() => setOpenMenuId(isMenuOpen ? null : inv.id)}
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <MoreHorizontal className="w-5 h-5 text-muted-foreground" aria-hidden="true" />
+                  </button>
+                </div>
+                {isMenuOpen && (
+                  <div className="mt-2 border-t border-border/50 pt-2 grid grid-cols-1 gap-0.5">
+                    <MenuItem icon={Eye} label="View details" onClick={() => router.push(`/app/commerce/invoices/${inv.id}`)} />
+                    <MenuItem icon={Files} label="Duplicate" onClick={() => { setOpenMenuId(null); onDuplicate(inv); }} />
+                    {canShareInvoicePayLink(inv.status) && (
+                      <MenuItem icon={MessageCircle} label="Share via WhatsApp" onClick={() => { setOpenMenuId(null); onShareWhatsApp(inv); }} />
+                    )}
+                    {gmailStatus?.connected && (
+                      <MenuItem icon={Mail} label="Send via email" onClick={() => { setOpenMenuId(null); router.push(`/app/commerce/invoices/${inv.id}?action=email`); }} />
+                    )}
+                    {canRemindInvoice(inv.status) && gmailStatus?.connected && (
+                      <MenuItem icon={Bell} label="Send reminder" onClick={() => { setOpenMenuId(null); onReminder(inv); }} />
+                    )}
+                    {(inv.status === "SENT" || inv.status === "OVERDUE" || inv.status === "PARTIALLY_PAID") && (
+                      <MenuItem icon={DollarSign} label="Record payment" onClick={() => { setOpenMenuId(null); onRecordPayment(inv); }} />
+                    )}
+                    {(inv.status === "DRAFT" || inv.status === "SENT") && (
+                      <MenuItem icon={CheckCircle} label="Mark paid" onClick={() => { setOpenMenuId(null); onMarkPaid(inv.id); }} loading={actionLoading[inv.id] === "paid"} />
+                    )}
+                    <MenuItem icon={Trash2} label="Delete" destructive onClick={() => { setOpenMenuId(null); onDelete(inv.id); }} loading={actionLoading[inv.id] === "delete"} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
 
-        {paginated.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-14 h-14 rounded-xl bg-white/[0.03] border border-border/50 flex items-center justify-center mb-4">
-              <Search className="w-7 h-7 text-muted-foreground/50" />
+          {paginated.length === 0 && (
+            <div className="rounded-xl border border-border/60 bg-card flex flex-col items-center justify-center py-12 px-4 text-center">
+              <div className="w-12 h-12 rounded-xl bg-muted border border-border/50 flex items-center justify-center mb-3">
+                <Search className="w-6 h-6 text-muted-foreground" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-semibold mb-1">No matching invoices</h3>
+              <p className="text-sm text-muted-foreground max-w-xs">
+                Try adjusting your search or status filter.
+              </p>
             </div>
-            <h3 className="text-lg font-semibold mb-1">No matching invoices</h3>
-            <p className="text-sm text-muted-foreground max-w-sm">
-              No invoices match your current filters. Try adjusting your search or status filter.
-            </p>
+          )}
+        </div>
+      ) : (
+        <div className="rounded-xl border border-border/60 bg-card overflow-visible">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border/50 bg-muted/40">
+                  <th className="text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Invoice #</th>
+                  <th className="text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Client</th>
+                  <th className="text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Date</th>
+                  <th className="text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Due Date</th>
+                  <th className="text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</th>
+                  <th className="text-right px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Amount</th>
+                  <th className="text-right px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider w-12">
+                    <span className="sr-only">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/40">
+                {paginated.map((inv) => {
+                  const dueInfo = getDaysUntilDue(inv.dueDate);
+                  const _smartCTA = getInvoiceSmartCTA(inv.status);
+                  // V1-36 (CF-17): the shared balance contract (computeBalance's mirror), net of refunds.
+                  const paymentPercent = invoicePaidPercent(invoiceBalanceOfStoredRows(Number(inv.total), inv.payments ?? [], inv.currency));
+                  const isMenuOpen = openMenuId === inv.id;
+
+                  return (
+                    <tr
+                      key={inv.id}
+                      className="group hover:bg-muted/40 transition-colors cursor-pointer"
+                      onClick={() => router.push(`/app/commerce/invoices/${inv.id}`)}
+                    >
+                      <td className="px-4 py-3">
+                        <span className="font-mono text-[13px] font-semibold text-[hsl(var(--kf-accent1))]">
+                          {inv.invoiceNumber ?? inv.id.slice(0, 8)}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="text-[13px] text-foreground">
+                          {inv.contact
+                            ? `${inv.contact.firstName ?? ""} ${inv.contact.lastName ?? ""}`.trim() || inv.contact.email || "—"
+                            : "—"}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="text-xs text-muted-foreground">
+                          {inv.issueDate ? formatRelativeDate(inv.issueDate) : "—"}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className={`text-xs ${dueInfo?.color ?? "text-muted-foreground"}`}>
+                          {dueInfo?.label ?? (inv.dueDate ? new Date(inv.dueDate).toLocaleDateString() : "—")}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${getStatusBadge(inv.status)}`}>
+                            {inv.status === "PARTIALLY_PAID" ? "Part-paid" : inv.status}
+                          </span>
+                          {inv.status === "OVERDUE" && (
+                            <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-destructive/10 text-destructive">
+                              {dueInfo?.label}
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="flex flex-col items-end">
+                          <span className="text-[13px] font-semibold">{formatAmount(Number(inv.total), inv.currency)}</span>
+                          {inv.status === "PARTIALLY_PAID" && (
+                            <span className="text-xs text-muted-foreground">
+                              {paymentPercent}% paid
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="relative">
+                          <button
+                            type="button"
+                            aria-label={`Invoice actions for ${inv.invoiceNumber ?? inv.id.slice(0, 8)}`}
+                            aria-expanded={isMenuOpen}
+                            onClick={(e) => { e.stopPropagation(); setOpenMenuId(isMenuOpen ? null : inv.id); }}
+                            className="p-2 rounded-lg hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <MoreHorizontal className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+                          </button>
+                          {isMenuOpen && (
+                            <div
+                              className="absolute right-0 top-full mt-1 z-50 min-w-[190px] rounded-xl border border-border bg-popover text-popover-foreground shadow-xl py-1"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <MenuItem icon={Eye} label="View details" onClick={() => router.push(`/app/commerce/invoices/${inv.id}`)} />
+                              <MenuItem icon={Files} label="Duplicate" onClick={() => { setOpenMenuId(null); onDuplicate(inv); }} />
+                              {canShareInvoicePayLink(inv.status) && (
+                                <MenuItem icon={MessageCircle} label="Share via WhatsApp" onClick={() => { setOpenMenuId(null); onShareWhatsApp(inv); }} />
+                              )}
+                              {gmailStatus?.connected && (
+                                <MenuItem icon={Mail} label="Send via email" onClick={() => { setOpenMenuId(null); router.push(`/app/commerce/invoices/${inv.id}?action=email`); }} />
+                              )}
+                              {canRemindInvoice(inv.status) && gmailStatus?.connected && (
+                                <MenuItem icon={Bell} label="Send reminder" onClick={() => { setOpenMenuId(null); onReminder(inv); }} />
+                              )}
+                              {inv.status === "PAID" && gmailStatus?.connected && inv.contact?.email && (
+                                <MenuItem icon={Receipt} label="Resend receipt" onClick={() => { setOpenMenuId(null); onResendReceipt(inv); }} />
+                              )}
+                              {inv.status === "DRAFT" && (
+                                <MenuItem icon={Send} label="Mark as sent" onClick={() => { setOpenMenuId(null); onSend(inv.id); }} loading={actionLoading[inv.id] === "send"} />
+                              )}
+                              {(inv.status === "SENT" || inv.status === "OVERDUE" || inv.status === "PARTIALLY_PAID") && (
+                                <MenuItem icon={DollarSign} label="Record payment" onClick={() => { setOpenMenuId(null); onRecordPayment(inv); }} />
+                              )}
+                              {(inv.status === "DRAFT" || inv.status === "SENT") && (
+                                <MenuItem icon={CheckCircle} label="Mark paid" onClick={() => { setOpenMenuId(null); onMarkPaid(inv.id); }} loading={actionLoading[inv.id] === "paid"} />
+                              )}
+                              {(inv.status === "DRAFT" || inv.status === "SENT" || inv.status === "OVERDUE" || inv.status === "PARTIALLY_PAID") && (
+                                <MenuItem icon={Ban} label="Void invoice" onClick={() => { setOpenMenuId(null); onVoid(inv.id); }} loading={actionLoading[inv.id] === "void"} />
+                              )}
+                              <div className="border-t border-border/50 my-1" />
+                              <MenuItem icon={Trash2} label="Delete" destructive onClick={() => { setOpenMenuId(null); onDelete(inv.id); }} loading={actionLoading[inv.id] === "delete"} />
+                            </div>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-        )}
-      </div>
+
+          {paginated.length === 0 && (
+            <div className="flex flex-col items-center justify-center py-16 text-center">
+              <div className="w-14 h-14 rounded-xl bg-muted border border-border/50 flex items-center justify-center mb-4">
+                <Search className="w-7 h-7 text-muted-foreground" aria-hidden="true" />
+              </div>
+              <h3 className="text-lg font-semibold mb-1">No matching invoices</h3>
+              <p className="text-sm text-muted-foreground max-w-sm">
+                No invoices match your current filters. Try adjusting your search or status filter.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] text-muted-foreground/50">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs text-muted-foreground">
             Showing {(currentPage - 1) * PAGE_SIZE + 1} to {Math.min(currentPage * PAGE_SIZE, searchFiltered.length)} of {searchFiltered.length}
           </span>
           <div className="flex items-center gap-1">
             <button
+              type="button"
+              aria-label="Previous page"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-lg hover:bg-white/[0.06] disabled:opacity-30 transition-colors"
+              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-2 flex items-center justify-center rounded-lg hover:bg-muted disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
             {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
               let pageNum: number;
@@ -345,11 +465,14 @@ export function InvoiceList({
               return (
                 <button
                   key={pageNum}
+                  type="button"
+                  aria-label={`Page ${pageNum}`}
+                  aria-current={currentPage === pageNum ? "page" : undefined}
                   onClick={() => setPage(pageNum)}
-                  className={`w-8 h-8 rounded-lg text-[11px] font-medium transition-colors ${
+                  className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:w-8 sm:h-8 rounded-lg text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     currentPage === pageNum
                       ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]"
-                      : "hover:bg-white/[0.06] text-muted-foreground"
+                      : "hover:bg-muted text-muted-foreground"
                   }`}
                 >
                   {pageNum}
@@ -357,11 +480,13 @@ export function InvoiceList({
               );
             })}
             <button
+              type="button"
+              aria-label="Next page"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-lg hover:bg-white/[0.06] disabled:opacity-30 transition-colors"
+              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-2 flex items-center justify-center rounded-lg hover:bg-muted disabled:opacity-30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -385,14 +510,15 @@ function MenuItem({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs transition-colors ${
+      className={`w-full min-h-[44px] sm:min-h-0 flex items-center gap-2.5 px-3 py-2 text-xs transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
         destructive
-          ? "text-red-400 hover:bg-red-500/10"
-          : "text-muted-foreground hover:bg-white/[0.06] hover:text-foreground"
+          ? "text-destructive hover:bg-destructive/10"
+          : "text-foreground/80 hover:bg-muted hover:text-foreground"
       }`}
     >
-      <Icon className={`w-3.5 h-3.5 shrink-0 ${loading ? "animate-spin" : ""}`} />
+      <Icon className={`w-3.5 h-3.5 shrink-0 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
       {label}
     </button>
   );

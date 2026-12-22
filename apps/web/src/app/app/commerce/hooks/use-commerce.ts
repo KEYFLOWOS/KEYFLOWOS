@@ -155,7 +155,7 @@ export function useCommerce() {
           }
         }
         if (productsRes.error) setError(productsRes.error);
-        try { const imgs = await getAllProductImages(); setCachedImages(imgs); } catch {}
+        try { const imgs = await getAllProductImages(); setCachedImages(imgs); } catch (__nfErr) { console.warn(`[use-commerce] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load data");
       } finally {

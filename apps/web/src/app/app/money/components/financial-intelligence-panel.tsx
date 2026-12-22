@@ -68,6 +68,29 @@ interface ExpenseBreakdownDto {
   items: Array<{ category: string; amount: number; budget: number }>;
 }
 
+/**
+ * FU-WEB-INTEL-PANEL-DAY-SHIFT: derive a short month label from a forecast
+ * date string without local-timezone day shifts (a date-only ISO string like
+ * "2026-04-01" is parsed as UTC midnight by `new Date()`, which shifts into
+ * the previous month in time zones behind UTC unless formatted in UTC).
+ */
+export function forecastMonthLabel(dateStr: string): string {
+  const isoDay = /^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/.exec(dateStr.trim());
+  if (isoDay) {
+    const year = Number(isoDay[1]);
+    const month = Number(isoDay[2]);
+    if (month >= 1 && month <= 12) {
+      return new Date(Date.UTC(year, month - 1, 15)).toLocaleDateString("default", {
+        month: "short",
+        timeZone: "UTC",
+      });
+    }
+  }
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString("default", { month: "short", timeZone: "UTC" });
+}
+
 async function fetchFinancialIntelligence(businessId: string) {
   const [forecastRes, insightRes, breakdownRes, overviewRes] = await Promise.all([
     apiGet<ForecastDto>(`/finance/businesses/${businessId}/cashflow-forecast?days=180`),
@@ -80,8 +103,7 @@ async function fetchFinancialIntelligence(businessId: string) {
   if (forecastRes.data) {
     const months = new Map<string, { projected: number; conservative: number; optimistic: number }>();
     const pushMonth = (dateStr: string, key: "projected" | "conservative" | "optimistic", value: number) => {
-      const d = new Date(dateStr);
-      const label = d.toLocaleDateString("default", { month: "short" });
+      const label = forecastMonthLabel(dateStr);
       const existing = months.get(label) ?? { projected: 0, conservative: 0, optimistic: 0 };
       existing[key] = Math.round(value);
       months.set(label, existing);
@@ -374,7 +396,7 @@ export function FinancialIntelligencePanel() {
             <Brain className="w-4 h-4 text-[hsl(var(--kf-accent1))]" />
             Financial Intelligence
           </h3>
-          <button
+          <button aria-label="Refresh"
             onClick={load}
             className="text-[10px] text-muted-foreground hover:text-foreground flex items-center gap-1"
             title="Refresh"

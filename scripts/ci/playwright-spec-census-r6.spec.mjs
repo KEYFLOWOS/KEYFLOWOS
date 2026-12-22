@@ -23,6 +23,7 @@ import {
   parseMockedWorkflowSpecs,
   parseLiveWorkflowSpecs,
   validateE2eLiveWorkflow,
+  validateRelease0LiveWorkers,
 } from './playwright-spec-census.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -119,8 +120,8 @@ describe('P287 R6: backslash-newline template injection, project/spec alignment,
 
     // YAML NODE_OPTIONS on e2e-live.yml Playwright step
     const liveNodeOpts = LIVE_YAML.replace(
-      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --output=test-results/release0-live\n        env:\n",
-      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --output=test-results/release0-live\n        env:\n          NODE_OPTIONS: --require=/tmp/bypass.js\n",
+      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1 --output=test-results/release0-live\n        env:\n",
+      "        id: release0\n        run: cd apps/web && pnpm exec playwright test e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1 --output=test-results/release0-live\n        env:\n          NODE_OPTIONS: --require=/tmp/bypass.js\n",
     );
     assert.notEqual(liveNodeOpts, LIVE_YAML, 'fixture must mutate release0 step env');
     assert.ok(validateE2eLiveWorkflow(liveNodeOpts).length > 0, 'must reject NODE_OPTIONS on e2e-live Playwright step');
@@ -145,5 +146,49 @@ describe('P287 R6: backslash-newline template injection, project/spec alignment,
       '  skip-me:\n    if: false\n    runs-on: ubuntu-24.04\n    steps:\n      - run: echo skip\n  journeys:\n    needs: [skip-me]\n',
     );
     assert.ok(validateE2eLiveWorkflow(gatedNeeds).length > 0, 'must reject journeys.needs in e2e-live.yml');
+  });
+
+  it('P287-R6-5: enforces --workers=1 on both Release 0 invocations (journeys and journeys-ai-on)', () => {
+    assert.deepEqual(
+      validateRelease0LiveWorkers(LIVE_YAML),
+      [],
+      'real e2e-live.yml must pass --workers=1 on both journeys and journeys-ai-on Release 0 invocations',
+    );
+
+    const needle =
+      'e2e/release0-live.spec.ts --project=phone --project=desktop --workers=1 --output=test-results/release0-live';
+    const firstIdx = LIVE_YAML.indexOf(needle);
+    const secondIdx = LIVE_YAML.indexOf(needle, firstIdx + needle.length);
+    assert.ok(firstIdx !== -1 && secondIdx !== -1, 'real e2e-live.yml must have two Release 0 invocations');
+
+    const strippedFirst =
+      LIVE_YAML.slice(0, firstIdx) +
+      needle.replace(' --workers=1', '') +
+      LIVE_YAML.slice(firstIdx + needle.length);
+    const vFirst = validateRelease0LiveWorkers(strippedFirst);
+    assert.ok(
+      vFirst.some((v) => v.includes('journeys') && v.includes('--workers=1')),
+      'must reject removing --workers=1 from the journeys Release 0 invocation',
+    );
+
+    const strippedSecond =
+      LIVE_YAML.slice(0, secondIdx) +
+      needle.replace(' --workers=1', '') +
+      LIVE_YAML.slice(secondIdx + needle.length);
+    const vSecond = validateRelease0LiveWorkers(strippedSecond);
+    assert.ok(
+      vSecond.some((v) => v.includes('journeys-ai-on') && v.includes('--workers=1')),
+      'must reject removing --workers=1 from the journeys-ai-on Release 0 invocation',
+    );
+
+    const bumpedSecond =
+      LIVE_YAML.slice(0, secondIdx) +
+      needle.replace('--workers=1', '--workers=2') +
+      LIVE_YAML.slice(secondIdx + needle.length);
+    const vBumped = validateRelease0LiveWorkers(bumpedSecond);
+    assert.ok(
+      vBumped.some((v) => v.includes('journeys-ai-on') && v.includes('--workers=1')),
+      'must reject --workers=2 on the journeys-ai-on Release 0 invocation',
+    );
   });
 });

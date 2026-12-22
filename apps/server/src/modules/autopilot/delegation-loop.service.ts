@@ -1,4 +1,5 @@
-import { Injectable, Logger, Inject, Optional, OnModuleInit, OnModuleDestroy, NotFoundException, ConflictException, forwardRef } from '@nestjs/common';
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
+import { Injectable, Logger, Inject, Optional, OnModuleInit, OnModuleDestroy, NotFoundException, ConflictException, ForbiddenException, forwardRef } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiOversightService } from '../ai/ai-oversight.service';
@@ -6,7 +7,7 @@ import { AiMemoryService } from '../ai/ai-memory.service';
 import { modulesFromIdentifiers } from '../ai/memory-classification';
 import { AiExecutionLogService } from '../ai/ai-execution-log.service';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
-import { ClientMomentumService } from '../momentum/client-momentum.service';
+import { CLIENT_MOMENTUM_PORT, type ClientMomentumPort } from '../../core/ports/domain-ports';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CrmTimelineService } from '../crm/crm-timeline.service';
 import { CommerceService } from '../commerce/commerce.service';
@@ -113,7 +114,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     @Inject(TransactionalEmailService) private readonly emailService: TransactionalEmailService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
     @Inject(CrmTimelineService) private readonly timeline: CrmTimelineService,
-    @Optional() @Inject(ClientMomentumService) private readonly momentumService: ClientMomentumService | null,
+    @Optional() @Inject(CLIENT_MOMENTUM_PORT) private readonly momentumService: ClientMomentumPort | null,
     // AutopilotModule does not import CommerceModule; CommerceService is
     // resolved at call time, as FlowOrchestratorService resolves it.
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
@@ -304,7 +305,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
       const hourFormatter = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false });
       const dateFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
       return { hour: parseInt(hourFormatter.format(now), 10), dateKey: dateFormatter.format(now) };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('delegation-loop.service', __nfErr);
       const now = new Date();
       return { hour: now.getHours(), dateKey: now.toISOString().split('T')[0] };
     }
@@ -388,22 +389,41 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
           tier: decision.tier,
         });
       } else if (decision.requiresFormalApproval || decision.requiresAdminApproval) {
-        await this.governance.createApprovalItem(loop.businessId, {
-          toolName,
-          title: `Run delegation loop: ${loop.loopType}`,
-          description: `Autopilot wants to run the "${loop.loopType}" delegation loop. ${decision.reason}`,
-          rationale: `Scheduled delegation loop execution (tier ${decision.tier})`,
-          module: 'autopilot',
-        });
-        result.actionsBlocked++;
-        result.results.push({ requiresApproval: true, tier: decision.tier, reason: decision.reason });
+        try {
+          await this.governance.createApprovalItem(loop.businessId, {
+            toolName,
+            title: `Run delegation loop: ${loop.loopType}`,
+            description: `Autopilot wants to run the "${loop.loopType}" delegation loop. ${decision.reason}`,
+            rationale: `Scheduled delegation loop execution (tier ${decision.tier})`,
+            module: 'autopilot',
+          });
+          result.actionsBlocked++;
+          result.results.push({ requiresApproval: true, tier: decision.tier, reason: decision.reason });
 
-        this.events.emit('delegation_loop.approval_required', {
-          businessId: loop.businessId,
-          loopType: loop.loopType,
-          runId: run.id,
-          tier: decision.tier,
-        });
+          this.events.emit('delegation_loop.approval_required', {
+            businessId: loop.businessId,
+            loopType: loop.loopType,
+            runId: run.id,
+            tier: decision.tier,
+          });
+        } catch (approvalErr: unknown) {
+          // FU-GUARD-DELEGATION-RETRY: a policy/tool-sight refusal is deterministic;
+          // record it as blocked so executeLoop advances nextRunAt instead of retrying every 5 minutes.
+          if (approvalErr instanceof ForbiddenException) {
+            const refusalReason = approvalErr.message;
+            result.results.push({ blocked: true, reason: refusalReason });
+            result.actionsBlocked++;
+            this.events.emit('delegation_loop.blocked', {
+              businessId: loop.businessId,
+              loopType: loop.loopType,
+              runId: run.id,
+              reason: refusalReason,
+              tier: decision.tier,
+            });
+          } else {
+            throw approvalErr;
+          }
+        }
       } else {
         const config = (loop.config || {}) as Record<string, unknown>;
         const requiresConfirm = !!decision.requiresQuickConfirm;
@@ -527,6 +547,14 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         errorMessage: (err as Error).message,
         durationMs,
       }).catch(() => {});
+
+      if (err instanceof ForbiddenException) {
+        const nextRunAt = new Date(Date.now() + loop.intervalMin * 60 * 1000);
+        await this.prisma.client.delegationLoop.update({
+          where: { id: loop.id },
+          data: { lastRunAt: new Date(), nextRunAt },
+        }).catch(() => {});
+      }
 
       this.events.emit('delegation_loop.failed', {
         businessId: loop.businessId,
@@ -1449,7 +1477,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         if (patterns.length > 0) {
           result.results.push({ type: 'patterns_summarized', count: patterns.length });
         }
-      } catch {
+      } catch (__nfErr) { logNonFatalError('delegation-loop.service', __nfErr);
         this.logger.warn(`Pattern summarization failed for business ${businessId}`);
       }
     }
@@ -1534,7 +1562,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
       }).format(now);
       const parsed = Number.parseInt(hour, 10);
       return Number.isFinite(parsed) ? parsed % 24 : now.getUTCHours();
-    } catch {
+    } catch (__nfErr) { logNonFatalError('delegation-loop.service', __nfErr);
       // An invalid tz string must not stop every other business's collections.
       return now.getUTCHours();
     }

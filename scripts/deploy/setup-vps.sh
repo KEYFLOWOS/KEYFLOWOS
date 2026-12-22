@@ -2,7 +2,7 @@
 ###############################################################################
 # KEYFLOWOS — one-shot VPS provisioning (Ubuntu 22.04/24.04, run as root).
 #
-#   curl -fsSL https://raw.githubusercontent.com/SaCH-PRO/KEYFLOWOS/main/scripts/deploy/setup-vps.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/main/scripts/deploy/setup-vps.sh | bash
 #
 # Or after cloning the repo on the VPS:
 #   bash scripts/deploy/setup-vps.sh
@@ -10,14 +10,15 @@
 # What it does:
 #   1. Installs Docker + compose plugin
 #   2. Clones/updates the repo into /opt/keyflowos
-#   3. Generates .env.production with random secrets (edit afterwards)
-#   4. Renders the LiveKit production config with generated keys
+#   3. Generates .env.production (mode 0600) with random secrets (edit afterwards)
+#   4. Configures UFW firewall ports
 #   5. Runs Prisma migrations against the production DB
 #   6. Boots the full stack with Caddy auto-HTTPS
 ###############################################################################
 set -euo pipefail
+umask 077
 
-REPO_URL="https://github.com/SaCH-PRO/KEYFLOWOS.git"
+REPO_URL="https://github.com/KEYFLOWOS/KEYFLOWOS.git"
 APP_DIR="/opt/keyflowos"
 BRANCH="${KEYFLOW_BRANCH:-main}"
 
@@ -43,27 +44,28 @@ cd "$APP_DIR"
 
 # ── 3. .env.production ───────────────────────────────────────────────────────
 if [ ! -f .env.production ]; then
-  echo "→ Generating .env.production with random secrets..."
+  echo "→ Generating .env.production (mode 0600) with random secrets..."
   cp infrastructure/production.env.template .env.production
+  chmod 600 .env.production
   rand() { openssl rand -hex "${1:-32}"; }
   sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(rand 16)|" .env.production
   sed -i "s|^ADMIN_JWT_SECRET=.*|ADMIN_JWT_SECRET=$(rand 32)|" .env.production
   sed -i "s|^BYOK_ENCRYPTION_SECRET=.*|BYOK_ENCRYPTION_SECRET=$(rand 32)|" .env.production
+  sed -i "s|^COMPUTE_ENGINE_SECRET=.*|COMPUTE_ENGINE_SECRET=$(rand 32)|" .env.production
   sed -i "s|^MINIO_ROOT_PASSWORD=.*|MINIO_ROOT_PASSWORD=$(rand 16)|" .env.production
-  sed -i "s|^CHATWOOT_SECRET_KEY_BASE=.*|CHATWOOT_SECRET_KEY_BASE=$(rand 64)${CHATWOOT_SECRET_KEY_BASE:-}|" .env.production
+  sed -i "s|^CHATWOOT_SECRET_KEY_BASE=.*|CHATWOOT_SECRET_KEY_BASE=$(rand 64)|" .env.production
   sed -i "s|^LIVEKIT_API_KEY=.*|LIVEKIT_API_KEY=prod$(rand 8)|" .env.production
   sed -i "s|^LIVEKIT_API_SECRET=.*|LIVEKIT_API_SECRET=$(rand 24)|" .env.production
   sed -i "s|^GOOGLE_STATE_SECRET=.*|GOOGLE_STATE_SECRET=$(rand 16)|" .env.production
   echo "  ⚠️  EDIT .env.production — fill in Supabase, OpenAI, Google, Meta, WhatsApp values."
+else
+  chmod 600 .env.production
 fi
 
-# ── 4. LiveKit config with generated keys ────────────────────────────────────
-echo "→ Rendering LiveKit production config..."
-LK_KEY=$(grep '^LIVEKIT_API_KEY=' .env.production | cut -d= -f2-)
-LK_SECRET=$(grep '^LIVEKIT_API_SECRET=' .env.production | cut -d= -f2-)
-sed -e "s|\${LIVEKIT_API_KEY}|$LK_KEY|" -e "s|\${LIVEKIT_API_SECRET}|$LK_SECRET|" \
-    infrastructure/livekit.production.yaml > infrastructure/livekit.production.rendered.yaml
-mv infrastructure/livekit.production.rendered.yaml infrastructure/livekit.production.yaml
+# ── 4. LiveKit credentials note ──────────────────────────────────────────────
+# LiveKit reads LIVEKIT_KEYS directly from docker-compose.production.yml
+# environment interpolation (.env.production). Do not mutate tracked
+# infrastructure/livekit.production.yaml in place.
 
 # ── 5. Firewall hint ─────────────────────────────────────────────────────────
 echo "→ Required open ports: 80, 443, 7881/tcp, 7882/udp"

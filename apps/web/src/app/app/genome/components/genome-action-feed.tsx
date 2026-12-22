@@ -14,6 +14,7 @@ import {
   Bot,
 } from "lucide-react";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 import {
   getGenomeRecommendations,
   getKeyGenomeGovernanceSummary,
@@ -81,25 +82,37 @@ export function GenomeActionFeed({ compact }: ActionFeedProps) {
   const handleAccept = async (id: string) => {
     if (!businessId) return;
     setProcessing((p) => ({ ...p, [id]: true }));
-    await acceptGenomeRecommendation(businessId, id);
-    setRecommendations((prev) => prev.filter((r) => r.id !== id));
-    setProcessing((p) => ({ ...p, [id]: false }));
+    try {
+      const res = await acceptGenomeRecommendation(businessId, id);
+      if (showRefusal(res, { what: "accept this recommendation" })) return;
+      setRecommendations((prev) => prev.filter((r) => r.id !== id));
+    } finally {
+      setProcessing((p) => ({ ...p, [id]: false }));
+    }
   };
 
   const handleDismiss = async (id: string) => {
     if (!businessId) return;
     setProcessing((p) => ({ ...p, [id]: true }));
-    await dismissGenomeRecommendation(businessId, id);
-    setRecommendations((prev) => prev.filter((r) => r.id !== id));
-    setProcessing((p) => ({ ...p, [id]: false }));
+    try {
+      const res = await dismissGenomeRecommendation(businessId, id);
+      if (showRefusal(res, { what: "dismiss this recommendation" })) return;
+      setRecommendations((prev) => prev.filter((r) => r.id !== id));
+    } finally {
+      setProcessing((p) => ({ ...p, [id]: false }));
+    }
   };
 
   const handleApply = async (id: string) => {
     if (!businessId) return;
     setProcessing((p) => ({ ...p, [id]: true }));
-    await applyGenomeRecommendation(businessId, id);
-    setRecommendations((prev) => prev.filter((r) => r.id !== id));
-    setProcessing((p) => ({ ...p, [id]: false }));
+    try {
+      const res = await applyGenomeRecommendation(businessId, id);
+      if (showRefusal(res, { what: "apply this recommendation" })) return;
+      setRecommendations((prev) => prev.filter((r) => r.id !== id));
+    } finally {
+      setProcessing((p) => ({ ...p, [id]: false }));
+    }
   };
 
   if (loading) {

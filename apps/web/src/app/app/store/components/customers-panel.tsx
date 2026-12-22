@@ -151,6 +151,37 @@ export function CustomersPanel() {
     : customers.reduce((s, c) => s + (c.totalSpent ?? 0), 0) / Math.max(customers.reduce((s, c) => s + c.totalOrders, 0), 1);
   const effectiveSort = moneyWithheld && sortBy === "spent" ? "recent" : sortBy;
 
+  // FU-L-070 (FU-WEB-MONEY-HONESTY, D-392): compute monthly AOV history from the loaded orders
+  // instead of padding with a hardcoded 6-month series.
+  const monthlyAovTrend = useMemo(() => {
+    if (moneyWithheld) return [];
+    const buckets = new Map<string, { sum: number; count: number }>();
+    for (const c of customers) {
+      for (const o of c.orders) {
+        if (o.total == null || !o.date) continue;
+        const d = new Date(o.date);
+        if (Number.isNaN(d.getTime())) continue;
+        const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+        const prev = buckets.get(key) ?? { sum: 0, count: 0 };
+        prev.sum += o.total;
+        prev.count += 1;
+        buckets.set(key, prev);
+      }
+    }
+    return [...buckets.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-6)
+      .map(([key, { sum, count }]) => {
+        const [y, m] = key.split("-").map(Number);
+        const label = new Date(Date.UTC(y!, (m ?? 1) - 1, 1)).toLocaleDateString("en-US", {
+          month: "short",
+          year: "2-digit",
+          timeZone: "UTC",
+        });
+        return { key, label, avg: sum / count };
+      });
+  }, [customers, moneyWithheld]);
+
   const filtered = useMemo(() => {
     let result = customers;
     if (search.trim()) {
@@ -198,18 +229,35 @@ export function CustomersPanel() {
         {avgOrderValue != null && (
         <div className="rounded-xl p-4" style={{ background: "hsl(var(--kf-card))", border: "1px solid hsl(var(--kf-border)/0.5)" }}>
           <h4 className="text-xs font-semibold mb-3">AOV Trend</h4>
-          <div className="flex items-end gap-px h-12">
-            {[185, 210, 195, 230, 205, 245, avgOrderValue].map((val, i) => {
-              const maxVal = Math.max(185, 210, 195, 230, 205, 245, avgOrderValue, 1);
-              return (
-                <div key={i} className="flex-1 rounded-t-sm" style={{ height: `${(val / maxVal) * 100}%`, background: i === 6 ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-accent1)/0.25)" }} title={`$${val.toFixed(2)}`} />
-              );
-            })}
-          </div>
-          <div className="flex justify-between mt-1.5">
-            <span className="text-[9px] text-muted-foreground">6 months ago</span>
-            <span className="text-[9px] text-muted-foreground">Now</span>
-          </div>
+          {monthlyAovTrend.length >= 2 ? (
+            <>
+              <div className="flex items-end gap-px h-12">
+                {monthlyAovTrend.map((pt, i) => {
+                  const maxVal = Math.max(...monthlyAovTrend.map((p) => p.avg), 1);
+                  const isLatest = i === monthlyAovTrend.length - 1;
+                  return (
+                    <div
+                      key={pt.key}
+                      className="flex-1 rounded-t-sm"
+                      style={{
+                        height: `${(pt.avg / maxVal) * 100}%`,
+                        background: isLatest ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-accent1)/0.25)",
+                      }}
+                      title={`${pt.label}: $${pt.avg.toFixed(2)}`}
+                    />
+                  );
+                })}
+              </div>
+              <div className="flex justify-between mt-1.5">
+                <span className="text-[9px] text-muted-foreground">{monthlyAovTrend[0]?.label}</span>
+                <span className="text-[9px] text-muted-foreground">{monthlyAovTrend[monthlyAovTrend.length - 1]?.label}</span>
+              </div>
+            </>
+          ) : (
+            <p className="text-[11px] text-muted-foreground py-3">
+              Monthly AOV trend appears once orders span 2 or more months.
+            </p>
+          )}
         </div>
         )}
       </div>

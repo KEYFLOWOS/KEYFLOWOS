@@ -184,6 +184,7 @@ describe('P64 — V1-66 (W11-CALLS-LIST-PAGING, F-30 & F-31)', () => {
     for (const bad of ['?limit=0', '?limit=abc', '?offset=-1', '?limit=1.5', '?offset=abc']) {
       const res = await getCalls(bad);
       expect(res.status, `expected 400 for ${bad}`).toBe(400);
+      expect(String(res.body?.message ?? ''), `expected limit/offset refusal for ${bad}`).toMatch(/limit|offset/i);
     }
   });
 

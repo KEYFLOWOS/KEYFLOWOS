@@ -191,12 +191,13 @@ vi.mock("../components/checkout-flow", async () => {
 });
 
 import PublicBookingPage from "../page";
-import { allowConsoleError } from "@/test/console-errors";
 import { clickAndSettle } from "@/test/settle";
 
 let openSpy: MockInstance<typeof window.open>;
+const prevAppUrl = process.env.NEXT_PUBLIC_APP_URL;
 
 beforeEach(() => {
+  process.env.NEXT_PUBLIC_APP_URL = "https://app.v95q.test";
   net.posts = [];
   net.bookingAnswer = {};
   net.bookingAnswers = [];
@@ -214,6 +215,8 @@ afterEach(() => {
   cleanup();
   openSpy.mockRestore();
   window.localStorage.clear();
+  if (prevAppUrl === undefined) delete process.env.NEXT_PUBLIC_APP_URL;
+  else process.env.NEXT_PUBLIC_APP_URL = prevAppUrl;
 });
 
 /** Opens the storefront, checks out the cart's service and waits for the confirmation. */
@@ -336,8 +339,6 @@ describe("SEC-W9WCN-1: a checkout's booking token link never reaches the next cu
   });
 
   it("SEC-W9WCN-1: a provider redirect leaves no token link in the kf_pending_checkout record, and the next visitor's service checkout books their own service and opens only their own link (W9-WEB-COMMERCE-NAV)", async () => {
-    // P297: the provider redirect sets window.location.href, which jsdom does not navigate (it logs "Not implemented")
-    allowConsoleError(/^Error: Not implemented: navigation \(except hash changes\)/);
     await alphaChecksOutTheMixedCart({ status: "PENDING", redirectUrl: "https://pay.v95q.test/checkout/v95q_session" });
     await waitFor(() => expect(window.localStorage.getItem(PENDING_KEY)).not.toBeNull());
     const record = window.localStorage.getItem(PENDING_KEY) ?? "";
@@ -380,8 +381,6 @@ describe("SEC-W9WCN-1: a checkout's booking token link never reaches the next cu
   });
 
   it("SEC-W9WCN-1 control: the same customer back from an abandoned provider redirect reuses the booking the pending-checkout record names (W9-WEB-COMMERCE-NAV)", async () => {
-    // P297: the provider redirect sets window.location.href, which jsdom does not navigate (it logs "Not implemented")
-    allowConsoleError(/^Error: Not implemented: navigation \(except hash changes\)/);
     await alphaChecksOutTheMixedCart({ status: "PENDING", redirectUrl: "https://pay.v95q.test/checkout/v95q_session" });
     await waitFor(() => expect(window.localStorage.getItem(PENDING_KEY)).not.toBeNull());
     cleanup();

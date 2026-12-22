@@ -4,7 +4,7 @@ import type {
   BlueprintRecommendedEntityType,
   BlueprintSectionKey,
   ComplianceItem,
-} from '../blueprint/blueprint.types';
+} from '../../core/blueprint/blueprint.types';
 
 export type GenesisQuestionType =
   | 'text'

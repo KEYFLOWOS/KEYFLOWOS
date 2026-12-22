@@ -142,7 +142,7 @@ describe('Wave 3A — Live Production Wiring & Fail-Closed Negative Controls for
     expect(loopSpy).toHaveBeenCalledWith('GOVERNANCE', 'ADMIT_ACTION', { governanceCleared: true });
     expect(enqueuePlanStep).toHaveBeenCalledTimes(1);
 
-    // Negative control: if dispatch envelope check fails closed (e.g., mismatched tenant on plan), BullMQ enqueue MUST NOT run
+    // Negative control 1 (FU-GUARD-ENQUEUE-PLAN-BUSINESS): cross-tenant plan is refused fail-closed before touching steps or BullMQ
     enqueuePlanStep.mockClear();
     aiPlanStepUpdate.mockClear();
     prisma.client.aiPlan.findUnique.mockResolvedValueOnce({
@@ -166,11 +166,56 @@ describe('Wave 3A — Live Production Wiring & Fail-Closed Negative Controls for
         },
       ],
     });
-    await executor.enqueuePlanSteps('plan_cross', 'biz_tt');
+    await expect(executor.enqueuePlanSteps('plan_cross', 'biz_tt')).rejects.toThrow(
+      /Plan does not belong to the requested business/i,
+    );
+    expect(enqueuePlanStep).not.toHaveBeenCalled();
+    expect(aiPlanStepUpdate).not.toHaveBeenCalled();
+
+    // Negative control 2 (EG-027): when verifyStepDispatchEnvelope denies a same-tenant step, BullMQ enqueue MUST NOT run and the step is marked failed
+    verifySpy.mockReturnValueOnce({
+      admitted: false,
+      stage: 'hierarchical_plan_clearance',
+      denial: {
+        cleared: false,
+        code: 'CAPABILITY_NOT_IN_PLAN',
+        reason: 'Synthetic dispatch-envelope denial',
+      },
+      lineage: {
+        requestedBy: 'owner_1',
+        proposedBy: 'key:planner',
+        approvedBy: 'owner_1',
+        executedBy: 'key:plan_executor',
+        executedFor: 'biz_tt',
+        delegatedBy: null,
+      },
+    });
+    prisma.client.aiPlan.findUnique.mockResolvedValueOnce({
+      id: 'plan_denied',
+      businessId: 'biz_tt',
+      userId: 'owner_1',
+      status: 'executing',
+      steps: [
+        {
+          id: 'step_denied',
+          order: 1,
+          status: 'pending',
+          toolName: 'crm.list_contacts',
+          action: 'crm.list_contacts',
+          description: 'Dispatch-denied step',
+          riskTier: 1,
+          requiresApproval: false,
+          dependsOn: [],
+          inputPayload: {},
+          scheduledAt: null,
+        },
+      ],
+    });
+    await executor.enqueuePlanSteps('plan_denied', 'biz_tt');
     expect(enqueuePlanStep).not.toHaveBeenCalled();
     expect(aiPlanStepUpdate).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { id: 'step_cross' },
+        where: { id: 'step_denied' },
         data: expect.objectContaining({
           status: 'failed',
           errorMessage: expect.stringContaining('Constitutional dispatch gate denied'),

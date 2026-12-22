@@ -119,11 +119,24 @@ test('worker ledger: the worker serves the active issue #273 by default', opts, 
   assert.match(r.out, /machine\s+: free -- SaCH-PRO\/KEYFLOWOS issue 273\b/, r.out);
 });
 
-test('worker ledger: an explicit -IssueNumber reads that issue alone', opts, () => {
+test('worker ledger: an explicit -IssueNumber reads that issue alone and warns when narrowing a multi-issue ledger (FU-L273-NITS)', opts, () => {
   const r = tick({ 81: [comment(81, { id: 'CG-DIRECTIVE-LEDGER-ONLY-081' })], 80: [], 273: [] }, { extra: ['-IssueNumber', '81'] });
   assert.equal(r.status, 0, r.out);
   assert.match(r.out, /DRY RUN: would invoke claude for CG-DIRECTIVE-LEDGER-ONLY-081/, r.out);
+  assert.match(r.out + r.log, /\[WARN\].*-IssueNumber 81 narrows the multi-issue control-room ledger/, r.out);
   assert.deepEqual([...new Set(r.views)], ['81']);
+});
+
+test('worker ledger: a RESUME on #273 followed by a DIRECTIVE supersedes an older HOLD on #80 (FU-L273-NITS)', opts, () => {
+  const r = tick({
+    80: [comment(80, { id: 'CG-HOLD-LEDGER-OLD-080', type: 'HOLD', control_effect: 'HOLD_SET' })],
+    273: [
+      comment(273, { id: 'CG-RESUME-LEDGER-273', type: 'RESUME', control_effect: 'HOLD_RELEASE' }),
+      comment(273, { id: 'CG-DIRECTIVE-LEDGER-AFTER-RESUME-273' }),
+    ],
+  });
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /DRY RUN: would invoke claude for CG-DIRECTIVE-LEDGER-AFTER-RESUME-273/, r.out);
 });
 
 /**
@@ -181,6 +194,7 @@ test('worker ledger: the worker parses control-room.json as strictly as lib/cont
   assert.equal(ok.status, 0, ok.out);
   assert.match(ok.out, /issue 273\b/, ok.out);
   for (const [label, text, reason] of [
+    ['a scalar integer', '{"ledger":273}', /lists no control-room issue/],
     ['a fraction', '{"ledger":[80,273.6]}', /entry 1 is not a positive issue number/],
     ['a string', '{"ledger":[80,"273"]}', /entry 1 is not a positive issue number/],
     ['a boolean', '{"ledger":[true]}', /entry 0 is not a positive issue number/],

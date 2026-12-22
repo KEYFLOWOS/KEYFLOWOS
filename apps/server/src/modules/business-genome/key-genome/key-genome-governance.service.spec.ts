@@ -376,8 +376,8 @@ describe('FU-PROPOSAL-REVENUE-SIGHT review repairs (security MAJOR-1, MAJOR-2; D
     const { service, prisma } = makeService() as any;
     prisma.client.genomeMemoryEvent.findMany = vi.fn().mockResolvedValue([]);
     prisma.client.keyActionProposal.findMany.mockResolvedValue([
-      { id: 'kap_money', title: '3 clients overdue', summary: 'Chase them.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'EXECUTE_TOOL', module: 'monitoring', toolName: 'monitor.flag' },
-      { id: 'kap_task', title: 'Call the supplier', summary: 'About the delivery slot.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'CREATE_TASK', module: 'crm', toolName: null },
+      { id: 'kap_money', carriesMoney: true, title: '3 clients overdue', summary: 'Chase them.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'EXECUTE_TOOL', module: 'monitoring', toolName: 'monitor.flag' },
+      { id: 'kap_task', carriesMoney: false, title: 'Call the supplier', summary: 'About the delivery slot.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'CREATE_TASK', module: 'crm', toolName: null },
     ]);
     const blind = await service.summary('biz_1', { readsRevenue: false });
     expect(blind.autonomyBlocks.map((b: { sourceId: string }) => b.sourceId)).toEqual(['kap_task']);
@@ -389,9 +389,9 @@ describe('FU-PROPOSAL-REVENUE-SIGHT review repairs (security MAJOR-1, MAJOR-2; D
     prisma.client.genomeMemoryEvent.findMany = vi.fn().mockResolvedValue([]);
     prisma.client.genomeRecommendation = { findMany: vi.fn().mockResolvedValue([{ id: 'rec_fin', domain: 'FINANCIAL', title: 'Raise prices', diagnosis: '' }]), findFirst: vi.fn() };
     prisma.client.keyActionProposal.findMany.mockResolvedValue([
-      { id: 'kap_req', title: 'Approve the request', summary: 'From Ana.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'REQUEST_APPROVAL', module: null, toolName: null, affectedEntities: { requestType: 'expense' } },
-      { id: 'kap_bridged', title: 'Plan the next step', summary: 'From the genome.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'CREATE_TASK', module: 'crm', toolName: null, payload: { recommendationId: 'rec_fin' } },
-      { id: 'kap_task', title: 'Call the supplier', summary: 'About the delivery slot.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'CREATE_TASK', module: 'crm', toolName: null },
+      { id: 'kap_req', carriesMoney: true, title: 'Approve the request', summary: 'From Ana.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'REQUEST_APPROVAL', module: null, toolName: null, affectedEntities: { requestType: 'expense' } },
+      { id: 'kap_bridged', carriesMoney: false, title: 'Plan the next step', summary: 'From the genome.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'CREATE_TASK', module: 'crm', toolName: null, payload: { recommendationId: 'rec_fin' } },
+      { id: 'kap_task', carriesMoney: false, title: 'Call the supplier', summary: 'About the delivery slot.', riskLevel: 'HIGH', createdAt: new Date(), actionType: 'CREATE_TASK', module: 'crm', toolName: null },
     ]);
     const blind = await service.summary('biz_1', { readsRevenue: false });
     expect(blind.autonomyBlocks.map((b: any) => b.sourceId)).toEqual(['kap_task']);

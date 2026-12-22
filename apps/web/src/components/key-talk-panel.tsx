@@ -381,7 +381,7 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-[var(--kf-z-fab)] flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] text-white font-medium shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+        className="fixed bottom-6 right-6 z-[var(--kf-z-fab)] flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] text-white font-medium shadow-lg hover:shadow-xl hover:scale-105 transition-colors"
       >
         <Sparkles className="w-5 h-5" />
         <span>Talk to KEY</span>
@@ -471,7 +471,7 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
               <button
                 onClick={handleInterpret}
                 disabled={!intent.trim() || step === "interpreting"}
-                className="flex-1 py-2.5 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-2.5 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               >
                 {step === "interpreting" ? (
                   <>
@@ -488,7 +488,7 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
               <button
                 onClick={handleTalk}
                 disabled={!intent.trim() || step === "interpreting"}
-                className="px-4 py-2.5 rounded-xl font-medium text-sm text-[hsl(30_20%_98%)] bg-white/[0.05] hover:bg-white/[0.08] disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-2"
+                className="px-4 py-2.5 rounded-xl font-medium text-sm text-[hsl(30_20%_98%)] bg-white/[0.05] hover:bg-white/[0.08] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -649,14 +649,14 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
             <div className="flex items-center gap-2 pt-2">
               <button
                 onClick={handleBuild}
-                className="flex-1 py-2.5 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-2.5 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors flex items-center justify-center gap-2"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 Build it
               </button>
               <button
                 onClick={reset}
-                className="px-4 py-2.5 rounded-xl font-medium text-sm text-[hsl(30_10%_55%)] bg-white/[0.05] hover:bg-white/[0.08] transition-all"
+                className="px-4 py-2.5 rounded-xl font-medium text-sm text-[hsl(30_10%_55%)] bg-white/[0.05] hover:bg-white/[0.08] transition-colors"
               >
                 Start over
               </button>
@@ -823,7 +823,7 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
               {!executionProof && (
                 <button
                   onClick={handleExecute}
-                  className="flex-1 py-2.5 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors flex items-center justify-center gap-2"
                 >
                   <Play className="w-4 h-4" />
                   Execute Now
@@ -831,7 +831,7 @@ export function KeyTalkPanel({ mode, businessId }: KeyTalkPanelProps) {
               )}
               <button
                 onClick={reset}
-                className="px-4 py-2.5 rounded-xl font-medium text-sm text-[hsl(30_10%_55%)] bg-white/[0.05] hover:bg-white/[0.08] transition-all"
+                className="px-4 py-2.5 rounded-xl font-medium text-sm text-[hsl(30_10%_55%)] bg-white/[0.05] hover:bg-white/[0.08] transition-colors"
               >
                 New request
               </button>

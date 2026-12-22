@@ -23,7 +23,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { AdaptiveRouterService } from './adaptive-router.service';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CognitiveTriageService } from './cognitive-triage.service';
+import { CognitiveTriageService, deriveTriageRiskContext } from './cognitive-triage.service';
 
 class EndocrineStub {
   released: Array<{ businessId: string; signals: Array<Record<string, unknown>> }> = [];
@@ -398,6 +398,133 @@ describe('CognitiveTriageService', () => {
       expect(v).not.toBeInstanceOf(Promise);
       expect(intero.peekBody).toHaveBeenCalled();
       expect(intero.senseBody).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('RR-TRIAGE-RISK-FLOOR: explicit risk context only raises effort', () => {
+    it('raises "refund all of them" to deliberate (temp 0.5, maxTokens 2400) under effect MATERIAL', () => {
+      const baseline = svc.triage('biz_1', 'refund all of them');
+      expect(baseline.tier).toBe('standard');
+
+      const raised = svc.triage('biz_1', 'refund all of them', false, undefined, {
+        effect: 'MATERIAL',
+      });
+      expect(raised.tier).toBe('deliberate');
+      expect(raised.temperature).toBe(0.5);
+      expect(raised.maxTokens).toBe(2400);
+      expect(raised.taskCategory).toBe('tool-calling');
+    });
+
+    it('raises destructive actions to deliberate (temp 0.5, maxTokens 2400) under effect DESTRUCTIVE', () => {
+      const raised = svc.triage('biz_1', 'delete old drafts', false, undefined, {
+        effect: 'DESTRUCTIVE',
+      });
+      expect(raised.tier).toBe('deliberate');
+      expect(raised.temperature).toBe(0.5);
+      expect(raised.maxTokens).toBe(2400);
+      expect(raised.taskCategory).toBe('tool-calling');
+    });
+
+    it('never reflexes "thanks" when pendingControl is CONFIRMATION or APPROVAL', () => {
+      expect(svc.triage('biz_1', 'thanks').tier).toBe('reflex');
+      const onConfirm = svc.triage('biz_1', 'thanks', false, undefined, {
+        pendingControl: 'CONFIRMATION',
+      });
+      const onApprove = svc.triage('biz_1', 'thanks', false, undefined, {
+        pendingControl: 'APPROVAL',
+      });
+      expect(onConfirm.tier).toBe('standard');
+      expect(onApprove.tier).toBe('standard');
+      expect(onConfirm.taskCategory).toBe('tool-calling');
+      expect(onApprove.taskCategory).toBe('tool-calling');
+    });
+
+    it('negative controls: risk context never lowers a tier and never changes taskCategory', () => {
+      const complexWithNone = svc.triage(
+        'biz_1',
+        'should we take the series a term sheet',
+        false,
+        undefined,
+        { effect: 'NONE', pendingControl: 'NONE' },
+      );
+      expect(complexWithNone.tier).toBe('deliberate');
+      expect(complexWithNone.taskCategory).toBe('tool-calling');
+
+      const hiNoRisk = svc.triage('biz_1', 'hi');
+      expect(hiNoRisk.tier).toBe('reflex');
+      expect(hiNoRisk.taskCategory).toBe('tool-calling');
+
+      const hiNoneRisk = svc.triage('biz_1', 'hi', false, undefined, {
+        effect: 'NONE',
+        pendingControl: 'NONE',
+      });
+      expect(hiNoneRisk.tier).toBe('reflex');
+      expect(hiNoneRisk.taskCategory).toBe('tool-calling');
+    });
+
+    it('deriveTriageRiskContext derives MATERIAL/DESTRUCTIVE/NONE solely from classifyActionIntent', () => {
+      expect(deriveTriageRiskContext('pay the supplier')).toEqual({
+        effect: 'MATERIAL',
+        pendingControl: 'NONE',
+      });
+      expect(deriveTriageRiskContext('refund all of them')).toEqual({
+        effect: 'MATERIAL',
+        pendingControl: 'NONE',
+      });
+      expect(deriveTriageRiskContext('delete the duplicate contact')).toEqual({
+        effect: 'DESTRUCTIVE',
+        pendingControl: 'NONE',
+      });
+      expect(deriveTriageRiskContext('remove item 3', 'CONFIRMATION')).toEqual({
+        effect: 'DESTRUCTIVE',
+        pendingControl: 'CONFIRMATION',
+      });
+      expect(deriveTriageRiskContext('cancel the booking', 'APPROVAL')).toEqual({
+        effect: 'DESTRUCTIVE',
+        pendingControl: 'APPROVAL',
+      });
+      expect(deriveTriageRiskContext('how is the week going?')).toEqual({
+        effect: 'NONE',
+        pendingControl: 'NONE',
+      });
+    });
+
+    it('applies the deliberate floor in fallback paths when router is missing or throws', () => {
+      const noRouterSvc = new CognitiveTriageService();
+      const missingMaterial = noRouterSvc.triage('biz_1', 'pay them', false, undefined, {
+        effect: 'MATERIAL',
+      });
+      expect(missingMaterial.tier).toBe('deliberate');
+      expect(missingMaterial.temperature).toBe(0.5);
+      expect(missingMaterial.maxTokens).toBe(2400);
+      expect(missingMaterial.taskCategory).toBe('tool-calling');
+
+      const missingDestructive = noRouterSvc.triage('biz_1', 'delete it', false, undefined, {
+        effect: 'DESTRUCTIVE',
+      });
+      expect(missingDestructive.tier).toBe('deliberate');
+      expect(missingDestructive.temperature).toBe(0.5);
+      expect(missingDestructive.maxTokens).toBe(2400);
+
+      const throwingRouter = {
+        classifyDimensions: () => {
+          throw new Error('router unavailable');
+        },
+      } as unknown as AdaptiveRouterService;
+      const throwingSvc = new CognitiveTriageService(throwingRouter);
+      const thrownDestructive = throwingSvc.triage('biz_1', 'delete contact', false, undefined, {
+        effect: 'DESTRUCTIVE',
+      });
+      expect(thrownDestructive.tier).toBe('deliberate');
+      expect(thrownDestructive.temperature).toBe(0.5);
+      expect(thrownDestructive.maxTokens).toBe(2400);
+
+      const thrownNone = throwingSvc.triage('biz_1', 'hi', false, undefined, {
+        effect: 'NONE',
+      });
+      expect(thrownNone.tier).toBe('standard');
+      expect(thrownNone.temperature).toBe(0.7);
+      expect(thrownNone.maxTokens).toBe(1000);
     });
   });
 });

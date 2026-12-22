@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -202,7 +204,7 @@ export class KeyCortexCerebellumService {
         take: SAMPLE_LIMIT,
         orderBy: { createdAt: 'desc' },
       });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-cerebellum.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
 

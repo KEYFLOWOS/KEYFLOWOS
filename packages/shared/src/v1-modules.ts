@@ -360,15 +360,18 @@ export const V1_HIDDEN_MODULES = [
     rulings: ['D-263'],
     routes: [],
     tables: [{ name: 'orders', table: 'marketplace_orders', businessColumn: 'business_id' }],
-    keyTools: [],
+    keyTools: ['marketplace_list_listings', 'marketplace_list_orders'],
     legacyAccess: 'read-write',
     note:
-      'WEDGE-HIDE-STORE (D-263): a business that has taken a store order or a quick sale (both are marketplace_orders ' +
+      'WEDGE-HIDE-STORE (D-263) + FU-KTDH-STOREFRONT: a business that has taken a store order or a quick sale (both are marketplace_orders ' +
       'rows; a quick sale\'s number starts QS-) keeps selling online, read and write; any other business is not offered ' +
       'it at launch. Every row counts, whatever its status: the table has no soft delete, and a cancelled order still ' +
       'means the business sold online. No route is hidden here: /app/store also manages the booking page (journey F). ' +
       'The gates land with the entries (the public store checkout, SALES-ORDERS-TAB, QUICK-SALE-WEB), each reading the ' +
-      'legacy answer through apps/web/src/lib/api/legacy-modules.ts. No KEY tool is classified here.',
+      'legacy answer through apps/web/src/lib/api/legacy-modules.ts. KEY marketplace tools (marketplace_list_listings, ' +
+      'marketplace_list_orders) are gated here so only businesses with legacy store orders see them; core Product/Invoice ' +
+      'tools (store_list_products, store_list_recent_orders, fetch_storefront_quality, draft_storefront_copy, ' +
+      'apply_storefront_recommendation) remain in V1_KEY_TOOLS.',
   },
   // ---------------------------------------------------------------- Your page
   {

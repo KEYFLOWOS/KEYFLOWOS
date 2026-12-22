@@ -70,7 +70,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { parseYaml } from '../agent-control/lib/yaml.mjs';
+import { findings, runPipelineWatchCli } from './pipeline-watch.mjs';
+import {
+  loadSettingsExpected,
+  validateExpectedContextsAgainstWorkflows,
+} from './settings-expected.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOW_REL = '.github/workflows/deploy-production.yml';
@@ -78,6 +84,7 @@ const CI_REL = '.github/workflows/ci-cd.yml';
 const RUNBOOK_REL = 'docs/DEPLOY_RUNBOOK.md';
 const DRIFT_SCRIPT_REL = 'scripts/deploy-drift-check.sh';
 const WRAPPER_REL = 'scripts/deploy-by-key.sh';
+const GATE_SCRIPT_REL = 'scripts/ci/ci-verdict-for-commit.sh';
 
 const MAIN_REF = 'refs/heads/main';
 const GATE_NAME = 'CI verdict (gating jobs)';
@@ -135,9 +142,15 @@ function readSource() {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
+function readGateSource() {
+  const file = path.join(ROOT, GATE_SCRIPT_REL);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
 /** A parsed workflow, or an assertion failure naming why there is none. */
-function parseSource(source) {
+function parseSource(source, gateSource = readGateSource()) {
   assert.ok(source !== null, `${WORKFLOW_REL} must exist`);
+  assert.ok(gateSource !== null, `${GATE_SCRIPT_REL} must exist`);
   let parsed = null;
   let problem = '';
   try {
@@ -147,10 +160,10 @@ function parseSource(source) {
   }
   assert.ok(parsed && typeof parsed === 'object', `${WORKFLOW_REL} must parse as a YAML mapping${problem ? `: ${problem}` : ''}`);
   assert.ok(parsed.jobs && typeof parsed.jobs === 'object', `${WORKFLOW_REL} must define jobs`);
-  return { source, wf: parsed };
+  return { source, wf: parsed, gateSource };
 }
 
-const loadWorkflow = () => parseSource(readSource());
+const loadWorkflow = () => parseSource(readSource(), readGateSource());
 
 function job(wf, id) {
   const found = wf.jobs[id];
@@ -170,6 +183,7 @@ const STEP = {
   refuseRef: 'Refuse any ref but main',
   head: 'Resolve the head of main',
   gate: 'Require a green CI verdict on that commit',
+  prodEnv: 'Verify Production environment protections',
   install: 'Install the deploy key and host key',
   ping: 'Check the deploy key (ping)',
   recheck: 'Confirm main has not moved since preflight',
@@ -358,21 +372,24 @@ done
 printf 'gh stub: no route for %s\\n' "$target" >&2
 exit 1
 `;
-const STUB_CURL = `#!/usr/bin/env bash
+const STUB_CURL = `#!/bin/sh
 printf '%s\\n' "$*" >> "$STUB_DIR/curl.log"
 [ "\${CURL_STUB_FAIL:-0}" = "1" ] && { printf 'curl: (7) Failed to connect\\n' >&2; exit 7; }
 # After CURL_STUB_LATE_AFTER calls, answer CURL_STUB_LATE_BODY instead.
-calls="$(wc -l < "$STUB_DIR/curl.log")"
+calls=0
+[ -f "$STUB_DIR/curl.count" ] && read -r calls < "$STUB_DIR/curl.count"
+calls=$((calls + 1))
+printf '%s\\n' "$calls" > "$STUB_DIR/curl.count"
 if [ -n "\${CURL_STUB_LATE_AFTER:-}" ] && [ "$calls" -gt "$CURL_STUB_LATE_AFTER" ]; then
   printf '%s' "\${CURL_STUB_LATE_BODY:-}"
 else
   printf '%s' "\${CURL_STUB_BODY:-}"
 fi
 `;
-const STUB_SLEEP = `#!/usr/bin/env bash
+const STUB_SLEEP = `#!/bin/sh
 printf '%s\\n' "$*" >> "$STUB_DIR/sleep.log"
 `;
-const STUB_SSH = `#!/usr/bin/env bash
+const STUB_SSH = `#!/bin/sh
 : > "$STUB_DIR/ssh.argv"
 for a in "$@"; do printf '%s\\n' "$a" >> "$STUB_DIR/ssh.argv"; done
 [ -n "\${SSH_STUB_OUT:-}" ] && printf '%s\\n' "$SSH_STUB_OUT"
@@ -384,13 +401,17 @@ exit "\${SSH_STUB_RC:-0}"
  * stand-ins first on PATH. Returns its exit code, its output and what it
  * wrote to GITHUB_OUTPUT and GITHUB_STEP_SUMMARY.
  */
-function runScript(script, { env = {}, routes = [] } = {}) {
+function runScript(script, { env = {}, routes = [], gateSource = null, cwd = null } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-prod-wf-'));
   try {
     const bin = path.join(dir, 'bin');
     const temp = path.join(dir, 'runner-temp');
     fs.mkdirSync(bin);
     fs.mkdirSync(temp);
+    if (gateSource !== null) {
+      fs.mkdirSync(path.join(dir, 'scripts', 'ci'), { recursive: true });
+      fs.writeFileSync(path.join(dir, GATE_SCRIPT_REL), gateSource, { mode: 0o755 });
+    }
     for (const [name, body] of Object.entries({ gh: STUB_GH, curl: STUB_CURL, sleep: STUB_SLEEP, ssh: STUB_SSH })) {
       fs.writeFileSync(path.join(bin, name), body, { mode: 0o755 });
     }
@@ -402,7 +423,7 @@ function runScript(script, { env = {}, routes = [] } = {}) {
     for (const f of ['output', 'summary', 'gh.log']) fs.writeFileSync(path.join(dir, f), '');
     fs.writeFileSync(path.join(dir, 'step.sh'), script);
     const res = spawnSync('bash', ['-e', path.join(dir, 'step.sh')], {
-      cwd: dir,
+      cwd: cwd ?? dir,
       encoding: 'utf8',
       timeout: 30_000,
       env: {
@@ -464,10 +485,10 @@ const runsRoute = (runs) => [RUNS_ROUTE, { total_count: runs.length, workflow_ru
 /** What a forger can make: a check run with the gate's name and a success conclusion. */
 const FORGED_CHECK_RUNS = ['check-runs', { total_count: 1, check_runs: [{ id: 99, name: GATE_NAME, status: 'completed', conclusion: 'success', app: { slug: 'github-actions' } }] }];
 
-function runGate(wf, routes, env = {}) {
+function runGate(wf, routes, env = {}, gateSource = readGateSource()) {
   const s = step(wf, 'preflight', STEP.gate);
   const literal = Object.fromEntries(Object.entries(s.env ?? {}).filter(([, v]) => typeof v === 'string' && !v.includes('${{')));
-  return runScript(runOf(s), { routes, env: { ...literal, GH_TOKEN: 'stub', REPO: 'owner/repo', SHA, ...env } });
+  return runScript(runOf(s), { routes, env: { ...literal, GH_TOKEN: 'stub', REPO: 'owner/repo', SHA, ...env }, gateSource });
 }
 
 const GATE_SCENARIOS = [
@@ -587,8 +608,8 @@ dpa('DPA-06', 'exactly three jobs: preflight -> deploy -> verify; if: only where
   const conditional = allSteps(wf).filter(({ step: s }) => s.if !== undefined).map(({ id, step: s }) => [id, s.name, s.if]);
   assert.deepEqual(conditional, [['deploy', STEP.cleanup, 'always()']], 'the only step with an if: is the key cleanup');
   // The step lists themselves: a check cannot be dropped or reordered.
-  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name), [STEP.refuseRef, STEP.head, STEP.gate]);
-  assert.deepEqual(job(wf, 'deploy').steps.map((s) => s.name), [STEP.install, STEP.ping, STEP.recheck, STEP.send, STEP.cleanup]);
+  assert.deepEqual(job(wf, 'preflight').steps.map((s) => s.name ?? s.uses), [STEP.refuseRef, STEP.head, 'actions/checkout@v7', STEP.gate, 'actions/setup-node@v7', STEP.prodEnv]);
+  assert.deepEqual(job(wf, 'deploy').steps.map((s) => s.name), [STEP.prodEnv, STEP.install, STEP.ping, STEP.recheck, STEP.send, STEP.cleanup]);
   assert.deepEqual(job(wf, 'verify').steps.map((s) => s.name ?? s.uses), ['actions/checkout@v7', STEP.health, STEP.drift]);
 });
 
@@ -599,7 +620,7 @@ dpa('DPA-07', 'environment Production is on the deploy job only', ({ wf }) => {
   }
 });
 
-dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the ci-cd.yml run of main\'s exact head', ({ wf }) => {
+dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the ci-cd.yml run of main\'s exact head', ({ wf, gateSource }) => {
   const preflight = job(wf, 'preflight');
   for (const { trail, value } of strings(preflight)) {
     assert.doesNotMatch(value, /\bsecrets\b/, `preflight must not reference secrets (${trail.join('.')})`);
@@ -621,7 +642,7 @@ dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the 
     assert.equal(r.output, '', 'nothing is published when the head cannot be resolved');
   }
 
-  // The gate: env exact, named as ci-cd.yml names its verdict job.
+  // The gate: env exact, named as ci-cd.yml names its verdict job, delegates to the shared script.
   const ci = parseYaml(fs.readFileSync(path.join(ROOT, CI_REL), 'utf8'));
   assert.equal(ci.jobs['ci-verdict'].name, GATE_NAME, 'control: ci-cd.yml still names the verdict job this way');
   assert.ok('push' in ci.on && 'merge_group' in ci.on, 'control: ci-cd.yml still runs on push and merge_group');
@@ -631,7 +652,18 @@ dpa('DPA-08', 'preflight holds no secret; exact env; the verdict comes from the 
     { GH_TOKEN: EXPR.token, REPO: EXPR.repo, SHA: EXPR.headSha, CI_WORKFLOW_FILE: path.basename(CI_REL), CI_GATE_NAME: GATE_NAME },
     'gate step env is exact: the commit is the head step\'s output, the repository is this one',
   );
+  assert.match(runOf(gate), /^bash scripts\/ci\/ci-verdict-for-commit\.sh$/m, 'the gate invokes the shared authoritative CI verdict reader');
   assert.doesNotMatch(runOf(gate), /check-runs|check-suites|\/statuses|\/status\b/, 'the gate never reads check runs or statuses: those can be created under any name');
+  assert.doesNotMatch(gateSource, /check-runs|check-suites|\/statuses|\/status\b/, 'the shared CI verdict reader never reads check runs or statuses');
+
+  // Production environment protections preflight (FU-L-002 / SETTINGS-EXPECTED).
+  const prodEnv = step(wf, 'preflight', STEP.prodEnv);
+  assert.deepEqual(prodEnv.env, { GH_TOKEN: EXPR.token, REPO: EXPR.repo }, 'Production env check step env is exact');
+  assert.match(
+    runOf(prodEnv),
+    /^node scripts\/ci\/settings-expected\.mjs --check-production-env$/m,
+    'Production env check invokes settings-expected.mjs --check-production-env',
+  );
 });
 
 dpa('DPA-09', 'secrets live only in deploy-job step env; scripts use them only to install, mask and connect', ({ wf, source }) => {
@@ -658,6 +690,7 @@ dpa('DPA-09', 'secrets live only in deploy-job step env; scripts use them only t
 
   // Exact env per deploy step: each step gets only what it uses.
   const s = (name) => step(wf, 'deploy', name).env;
+  assert.deepEqual(s(STEP.prodEnv), { GH_TOKEN: EXPR.token, REPO: EXPR.repo }, 'deploy Production env protection check env is exact');
   assert.deepEqual(s(STEP.install), Object.fromEntries(['DEPLOY_SSH_KEY', 'DEPLOY_HOST', 'DEPLOY_USER', 'DEPLOY_KNOWN_HOSTS'].map((n) => [n, EXPR.secret(n)])));
   assert.deepEqual(s(STEP.ping), { DEPLOY_HOST: EXPR.secret('DEPLOY_HOST'), DEPLOY_USER: EXPR.secret('DEPLOY_USER') });
   assert.deepEqual(s(STEP.recheck), { GH_TOKEN: EXPR.token, REPO: EXPR.repo, APPROVED_SHA: EXPR.approvedSha }, 're-check env is exact');
@@ -683,7 +716,7 @@ dpa('DPA-09', 'secrets live only in deploy-job step env; scripts use them only t
       .reduce((n, c) => n + (c.argv.join(' ').match(SECRET_NAME) ?? []).length, 0);
     assert.equal(inScript, accounted, `'${st.name}': every use of a secret must be one of: an emptiness test, the host mask, writing the key or known_hosts file, the ssh destination (${inScript} uses, ${accounted} accounted for)`);
   }
-  for (const name of [STEP.recheck, STEP.cleanup]) {
+  for (const name of [STEP.prodEnv, STEP.recheck, STEP.cleanup]) {
     assert.doesNotMatch(runOf(step(wf, 'deploy', name)), SECRET_NAME_ANYWHERE, `'${name}' must not mention a secret`);
   }
   for (const id of ['preflight', 'verify']) {
@@ -787,13 +820,13 @@ dpa('DPA-12', 'the only requests sent over ssh are ping and deploy "$APPROVED_SH
   }
 });
 
-dpa('DPA-13', 'order: install the key and mask, ping, re-check main, then deploy', ({ wf }) => {
+dpa('DPA-13', 'order: verify Production protections, install the key and mask, ping, re-check main, then deploy', ({ wf }) => {
   const { steps } = job(wf, 'deploy');
   const at = (name) => steps.findIndex((s) => s.name === name);
-  const [install, ping, recheck, send] = [at(STEP.install), at(STEP.ping), at(STEP.recheck), at(STEP.send)];
-  assert.ok(install === 0 && install < ping && ping < recheck && recheck < send, `order must be install < ping < re-check < deploy (got ${install}, ${ping}, ${recheck}, ${send})`);
+  const [prodEnv, install, ping, recheck, send] = [at(STEP.prodEnv), at(STEP.install), at(STEP.ping), at(STEP.recheck), at(STEP.send)];
+  assert.ok(prodEnv === 0 && prodEnv < install && install < ping && ping < recheck && recheck < send, `order must be prodEnv < install < ping < re-check < deploy (got ${prodEnv}, ${install}, ${ping}, ${recheck}, ${send})`);
 
-  // The host is masked in the first step, before anything can print it.
+  // The host is masked in the install step, before anything can print it.
   assert.match(runOf(steps[install]), /^echo "::add-mask::\$\{DEPLOY_HOST\}"$/m, 'the install step must mask the host');
 
   // ping: the answer is captured and must be exactly deploy-key-ok.
@@ -815,8 +848,8 @@ dpa('DPA-13', 'order: install the key and mask, ping, re-check main, then deploy
     assert.match(r.out, NOT_ANSWERED, `${why}: the message must be reached, also when ssh itself fails`);
   }
 
-  // Every step from install to deploy fails the job on error.
-  for (let i = install; i <= send; i += 1) {
+  // Every step from prodEnv to deploy fails the job on error.
+  for (let i = prodEnv; i <= send; i += 1) {
     assert.match(runOf(steps[i]), /^set -euo pipefail$/m, `deploy.steps[${i}] must set -euo pipefail`);
     assert.doesNotMatch(runOf(steps[i]), /set \+e|set \+o/, `deploy.steps[${i}] must not relax error handling`);
   }
@@ -888,7 +921,9 @@ dpa('DPA-16', 'the deploy job runs no action; other actions are pinned the way t
     assert.equal(s.uses, undefined, 'no action shares a job with the deploy key');
   }
   for (const s of job(wf, 'preflight').steps) {
-    assert.equal(s.uses, undefined, 'preflight runs no action either: what the owner approves is computed by this file alone');
+    if (s.uses !== undefined) {
+      assert.match(s.uses, /^actions\/(checkout|setup-node)@/, 'preflight may only use actions/checkout and actions/setup-node');
+    }
   }
   const ciSource = fs.readFileSync(path.join(ROOT, CI_REL), 'utf8');
   const used = allSteps(wf).filter(({ step: s }) => s.uses !== undefined);
@@ -896,7 +931,10 @@ dpa('DPA-16', 'the deploy job runs no action; other actions are pinned the way t
     assert.match(s.uses, /^[\w.-]+\/[\w./-]+@(v\d+(\.\d+){0,2}|[0-9a-f]{40})$/, `${id}.steps[${index}] must pin its action to a version`);
     assert.ok(new RegExp(`uses: ${s.uses.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(\\s|$)`, 'm').test(ciSource), `${s.uses} must be a pin ci-cd.yml already uses`);
     if (/^actions\/checkout@/.test(s.uses)) {
-      assert.deepEqual(s.with, { 'persist-credentials': false }, 'checkout must not persist credentials, and takes no other input');
+      assert.deepEqual(s.with, { 'persist-credentials': false }, `${id} checkout must use trusted default ref and persist no credentials (CodeQL cache-poisoning guard)`);
+    }
+    if (/^actions\/setup-node@/.test(s.uses)) {
+      assert.deepEqual(s.with, { 'node-version-file': '.nvmrc' }, 'setup-node must pin node-version-file to .nvmrc');
     }
   }
 });
@@ -1063,9 +1101,9 @@ dpa('DPA-19', 'the runbook documents the approval deploy and carries no address 
 
 // --- executed scripts (also cases, so the mutation table runs them) ---------
 
-dpa('DPA-X1', 'the CI gate, run against stand-ins: only a green ci-cd.yml push/merge_group run passes', ({ wf }) => {
+dpa('DPA-X1', 'the CI gate, run against stand-ins: only a green ci-cd.yml push/merge_group run passes', ({ wf, gateSource }) => {
   for (const [why, pass, routes] of GATE_SCENARIOS) {
-    const r = runGate(wf, routes);
+    const r = runGate(wf, routes, {}, gateSource);
     if (pass) {
       passed(r, why);
       assert.match(r.summary, /Ready to deploy/, `${why}: the summary names the commit`);
@@ -1079,7 +1117,7 @@ dpa('DPA-X1', 'the CI gate, run against stand-ins: only a green ci-cd.yml push/m
     assert.ok(r.ghLog.every((u) => !/check-runs|check-suites|statuses/.test(u)), `${why}: check runs are never queried (${r.ghLog.join(', ')})`);
   }
   for (const bad of ['', 'main', SHA.slice(0, 12), `${SHA}&event=push`, `${SHA}\nmain`]) {
-    const r = runGate(wf, [runsRoute([ciRun(7)]), jobsRoute(7, [gateJob()])], { SHA: bad });
+    const r = runGate(wf, [runsRoute([ciRun(7)]), jobsRoute(7, [gateJob()])], { SHA: bad }, gateSource);
     refused(r, `sha ${JSON.stringify(bad)}`);
     assert.deepEqual(r.ghLog, [], 'a malformed commit is refused before any query');
   }
@@ -1121,6 +1159,15 @@ function inStep(source, name, from, to) {
   const end = endRel < 0 ? source.length : start + 1 + endRel;
   return source.slice(0, start) + swap(source.slice(start, end), from, to) + source.slice(end);
 }
+/** Replace within one job's block (from its `  <id>:\n` header to the next job or EOF). */
+function inJob(source, id, from, to) {
+  const start = source.indexOf(`  ${id}:\n`);
+  assert.ok(start >= 0, `mutation: no job named ${id}`);
+  const rest = source.slice(start + 1);
+  const endRel = rest.search(/\n {2}[a-z]+:\n/);
+  const end = endRel < 0 ? source.length : start + 1 + endRel;
+  return source.slice(0, start) + swap(source.slice(start, end), from, to) + source.slice(end);
+}
 const SSH_DEST_DEPLOY = '-- "$DEPLOY_USER@$DEPLOY_HOST" deploy "$APPROVED_SHA"';
 
 const MUTATIONS = [
@@ -1142,19 +1189,20 @@ const MUTATIONS = [
   ['3e the gate reads another workflow file', (s) => swap(s, '          CI_WORKFLOW_FILE: ci-cd.yml', '          CI_WORKFLOW_FILE: hawkscan.yml')],
   ['3f the deploy sends github.sha', (s) => inStep(s, STEP.send, '          APPROVED_SHA: ${{ needs.preflight.outputs.sha }}', '          APPROVED_SHA: ${{ github.sha }}')],
   ['3g the job output is not the resolved head', (s) => swap(s, '      sha: ${{ steps.head.outputs.sha }}', '      sha: ${{ github.sha }}')],
-  // 4. the gate script
-  ['4a the gate does not exit on a verdict that is not success', (s) => swap(s, `did not complete with success. Nothing was deployed."\n            exit 1`, `did not complete with success. Nothing was deployed."\n            true`)],
-  ['4b the gate accepts pull_request runs', (s) => swap(s, '(.event == "push" and .head_branch == "main")', '((.event == "push" or .event == "pull_request") and .head_branch == "main")')],
-  ['4c the gate accepts a run that has not completed', (s) => swap(s, 'if [ "$run_status" != "completed" ]; then', 'if [ "$run_status" = "never" ]; then')],
-  ['4d the gate takes the oldest run', (s) => swap(s, "sort -t $'\\t' -k1,1n | tail -n 1", "sort -t $'\\t' -k1,1n | head -n 1")],
-  ['4e the gate does not exit when there is no run', (s) => swap(s, `Wait for CI on main, then run this again."\n            exit 1`, `Wait for CI on main, then run this again."\n            exit 0`)],
-  ['4f the gate ignores which commit a run is for', (s) => swap(s, '.head_sha == $sha and ', '')],
-  ['4g the gate reads check runs by name', (s) => swap(s, 'actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100', 'commits/${SHA}/check-runs?per_page=100')],
-  ['4i the gate reads every attempt\'s jobs', (s) => swap(s, 'jobs?filter=latest&per_page=100', 'jobs?per_page=100')],
-  ['4j the gate accepts a push run on any branch', (s) => swap(s, '(.event == "push" and .head_branch == "main")', '(.event == "push")')],
-  ['4k the gate accepts any merge_group run', (s) => swap(s, '(.event == "merge_group" and ((.head_branch // "") | startswith("gh-readonly-queue/main/")))', '(.event == "merge_group")')],
-  ['4l the gate accepts a push to a branch that starts with main', (s) => swap(s, '.head_branch == "main")', '(.head_branch | startswith("main")))')],
-  ['4h the gate sorts run ids as text', (s) => swap(s, "sort -t $'\\t' -k1,1n | tail", "sort -t $'\\t' -k1,1 | tail")],
+  // 4. the gate script (ported to shared scripts/ci/ci-verdict-for-commit.sh, FU-L-001)
+  ['4a the gate does not exit on a verdict that is not success', (s) => swap(s, `  fail "'$\{CI_GATE_NAME}' in run $\{run_id} for $\{SHA} did not complete with success (status='$\{job_status:-unknown}', conclusion='$\{job_conclusion:-null}'). Nothing was deployed."`, '  true'), 'gate'],
+  ['4b the gate accepts pull_request runs', (s) => swap(s, '{ [ "$rev" = "push" ] && [ "$rbranch" = "main" ]; }', '{ { [ "$rev" = "push" ] || [ "$rev" = "pull_request" ]; } && [ "$rbranch" = "main" ]; }'), 'gate'],
+  ['4c the gate accepts a run that has not completed', (s) => swap(s, 'if [ "$run_status" != "completed" ]; then', 'if [ "$run_status" = "never" ]; then'), 'gate'],
+  ['4d the gate takes the oldest run', (s) => swap(s, 'if [ -z "$run_id" ] || uint_gt "$rid" "$run_id"; then', 'if [ -z "$run_id" ] || uint_gt "$run_id" "$rid"; then'), 'gate'],
+  ['4e the gate does not exit when there is no run', (s) => swap(s, '  fail "no ${CI_WORKFLOW_FILE} push or merge_group run for ${SHA}. Wait for CI on main, then run this again."', '  exit 0'), 'gate'],
+  ['4f the gate ignores which commit a run is for', (s) => swap(s, '  [ "$rsha" = "$SHA" ] || continue\n', ''), 'gate'],
+  ['4g the gate reads check runs by name', (s) => swap(s, 'actions/workflows/${CI_WORKFLOW_FILE}/runs?head_sha=${SHA}&per_page=100', 'commits/${SHA}/check-runs?per_page=100'), 'gate'],
+  ['4i the gate reads every attempt\'s jobs', (s) => swap(s, 'jobs?filter=latest&per_page=100', 'jobs?per_page=100'), 'gate'],
+  ['4j the gate accepts a push run on any branch', (s) => swap(s, '{ [ "$rev" = "push" ] && [ "$rbranch" = "main" ]; }', '{ [ "$rev" = "push" ]; }'), 'gate'],
+  ['4k the gate accepts any merge_group run', (s) => swap(s, '{ [ "$rev" = "merge_group" ] && [[ "$rbranch" == gh-readonly-queue/main/* ]]; }', '{ [ "$rev" = "merge_group" ]; }'), 'gate'],
+  ['4l the gate accepts a push to a branch that starts with main', (s) => swap(s, '[ "$rbranch" = "main" ]', '[[ "$rbranch" == main* ]]'), 'gate'],
+  ['4h the gate sorts run ids as text', (s) => swap(s, 'if [ -z "$run_id" ] || uint_gt "$rid" "$run_id"; then', 'if [ -z "$run_id" ] || [[ "$rid" > "$run_id" ]]; then'), 'gate'],
+  ['4m the workflow ignores the shared gate script exit code', (s) => inStep(s, STEP.gate, '          bash scripts/ci/ci-verdict-for-commit.sh', '          bash scripts/ci/ci-verdict-for-commit.sh || true')],
   // 5. the re-check script
   ['5a a moved main does not fail', (s) => swap(s, `approval names the commit that ships."\n            exit 1`, `approval names the commit that ships."\n            exit 0`)],
   ['5b the re-check compares nothing', (s) => swap(s, '|| [ "$now" != "$APPROVED_SHA" ]; then', '|| [ "$now" != "$now" ]; then')],
@@ -1244,19 +1292,41 @@ const MUTATIONS = [
     assert.ok(start > 0 && end > start, 'mutation: the re-check step precedes the deploy step');
     return s.slice(0, start) + s.slice(end);
   }],
-  ['R11 checkout keeps its credentials', (s) => swap(s, '          persist-credentials: false', '          persist-credentials: true')],
-  ['R12 a third-party action in verify', (s) => swap(s, '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
+  ['R11 checkout keeps its credentials (verify)', (s) => inJob(s, 'verify', '          persist-credentials: false', '          persist-credentials: true')],
+  ['R11b checkout keeps its credentials (preflight)', (s) => inJob(s, 'preflight', '          persist-credentials: false', '          persist-credentials: true')],
+  ['R12 a third-party action in verify', (s) => inJob(s, 'verify', '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
+  ['R12b a third-party action in preflight', (s) => inJob(s, 'preflight', '      - uses: actions/checkout@v7\n', '      - uses: someone/checkout@main\n')],
+  ['R13 the Production environment protection check removed from preflight', (s) => {
+    const start = s.indexOf(`      - name: ${STEP.prodEnv}\n`);
+    const end = s.indexOf('\n  deploy:\n');
+    assert.ok(start > 0 && end > start, 'mutation: Production env check precedes deploy job');
+    return s.slice(0, start) + s.slice(end);
+  }],
+  ['R14 the Production environment protection check removed from deploy', (s) => {
+    const deployIdx = s.indexOf('\n  deploy:\n');
+    const start = s.indexOf(`      - name: ${STEP.prodEnv}\n`, deployIdx);
+    const end = s.indexOf(`      - name: ${STEP.install}\n`, start);
+    assert.ok(deployIdx > 0 && start > deployIdx && end > start, 'mutation: deploy Production env check precedes install step');
+    return s.slice(0, start) + s.slice(end);
+  }],
+  ['R15 preflight drops pinned actions/setup-node', (s) => inJob(s, 'preflight', '      - uses: actions/setup-node@v7\n        with:\n          node-version-file: .nvmrc\n\n', '')],
 ];
 
-/** The ids of the cases a workflow source fails; with `first`, only the first found (cheap cases are tried first). */
-function violations(source, { first = false } = {}) {
+/** The ids of the cases a workflow/gate source fails; with `first`, only the first found (cheap cases are tried first). */
+function violations(source, { first = false, gateSource = readGateSource() } = {}) {
   let ctx;
   try {
-    ctx = parseSource(source);
+    ctx = parseSource(source, gateSource);
   } catch {
     return ['parse'];
   }
-  const ordered = first ? [...CASES.filter((c) => !RUNS_SCRIPTS.has(c.id)), ...CASES.filter((c) => RUNS_SCRIPTS.has(c.id))] : CASES;
+  const ordered = first
+    ? [
+        ...CASES.filter((c) => !RUNS_SCRIPTS.has(c.id)),
+        ...CASES.filter((c) => RUNS_SCRIPTS.has(c.id) && c.id !== 'DPA-17'),
+        ...CASES.filter((c) => c.id === 'DPA-17'),
+      ]
+    : CASES;
   const failed = [];
   for (const c of ordered) {
     try {
@@ -1271,23 +1341,446 @@ function violations(source, { first = false } = {}) {
 
 // ---------------------------------------------------------------------------
 
-describe('V1-FU-DEPLOY-ON-APPROVAL: deploy-production.yml contract', () => {
-  for (const c of CASES) {
-    it(`[${c.id}] ${c.title}`, () => c.fn(loadWorkflow()));
-  }
-
-  it('[DPA-M] every listed weakening of the workflow fails the contract', () => {
-    const { source } = loadWorkflow();
-    assert.deepEqual(violations(source), [], 'control: the workflow as written fails no case');
-    assert.ok(MUTATIONS.length >= 100, 'control: the table is not empty');
-    const survived = [];
-    for (const [name, mutate] of MUTATIONS) {
+if (!isMainThread && workerData?.kind === 'dpa-m-worker') {
+  const { source, gateSource, indices } = workerData;
+  const results = [];
+  for (const idx of indices) {
+    const [name, mutate, target = 'workflow'] = MUTATIONS[idx];
+    if (target === 'gate') {
+      const mutatedGate = mutate(gateSource);
+      const unchanged = mutatedGate === gateSource;
+      const caught = unchanged ? [] : violations(source, { first: true, gateSource: mutatedGate });
+      results.push({ idx, name, unchanged, firstCaught: caught[0] ?? null });
+    } else {
       const mutated = mutate(source);
-      assert.notEqual(mutated, source, `mutation '${name}' changed nothing`);
-      const caught = violations(mutated, { first: true });
-      if (process.env.DPA_MUTATION_REPORT === '1') console.log(`mutation ${name} => ${caught[0] ?? 'SURVIVED'}`);
-      if (caught.length === 0) survived.push(name);
+      const unchanged = mutated === source;
+      const caught = unchanged ? [] : violations(mutated, { first: true, gateSource });
+      results.push({ idx, name, unchanged, firstCaught: caught[0] ?? null });
     }
-    assert.deepEqual(survived, [], 'these weakenings pass every case');
+  }
+  parentPort.postMessage(results);
+}
+
+if (isMainThread) {
+  describe('V1-FU-DEPLOY-ON-APPROVAL: deploy-production.yml contract', () => {
+    for (const c of CASES) {
+      it(`[${c.id}] ${c.title}`, () => c.fn(loadWorkflow()));
+    }
+
+    it('[DPA-M] every listed weakening of the workflow fails the contract', async () => {
+      const { source, gateSource } = loadWorkflow();
+      assert.deepEqual(violations(source, { gateSource }), [], 'control: the workflow as written fails no case');
+      assert.ok(MUTATIONS.length >= 100, 'control: the table is not empty');
+
+      // Distribute all MUTATIONS indices round-robin across worker threads so
+      // slow verify-script mutations spread evenly across available CPU cores.
+      const cpuCount = typeof os.availableParallelism === 'function' ? os.availableParallelism() : 4;
+      const workerCount = Math.max(1, Math.min(cpuCount, 6, MUTATIONS.length));
+      const buckets = Array.from({ length: workerCount }, () => []);
+      for (let i = 0; i < MUTATIONS.length; i += 1) {
+        buckets[i % workerCount].push(i);
+      }
+
+      const selfUrl = new URL(import.meta.url);
+      const workerResults = await Promise.all(
+        buckets.map(
+          (indices) =>
+            new Promise((resolve, reject) => {
+              const w = new Worker(selfUrl, {
+                workerData: { kind: 'dpa-m-worker', source, gateSource, indices },
+              });
+              let payload = null;
+              w.on('message', (msg) => {
+                payload = msg;
+              });
+              w.on('error', reject);
+              w.on('exit', (code) => {
+                if (code !== 0) reject(new Error(`dpa-m worker exited with code ${code}`));
+                else if (!Array.isArray(payload)) reject(new Error('dpa-m worker returned no results'));
+                else resolve(payload);
+              });
+            }),
+        ),
+      );
+
+      const flat = workerResults.flat().sort((a, b) => a.idx - b.idx);
+      assert.equal(flat.length, MUTATIONS.length, 'control: every mutation must be accounted for');
+      const seen = new Set();
+      const survived = [];
+      for (const r of flat) {
+        assert.ok(!seen.has(r.idx), `control: duplicate mutation index ${r.idx}`);
+        seen.add(r.idx);
+        assert.equal(r.unchanged, false, `mutation '${r.name}' changed nothing`);
+        if (process.env.DPA_MUTATION_REPORT === '1') {
+          console.log(`mutation ${r.name} => ${r.firstCaught ?? 'SURVIVED'}`);
+        }
+        if (r.firstCaught === null) survived.push(r.name);
+      }
+      assert.equal(seen.size, MUTATIONS.length, 'control: every mutation index 0..N-1 executed');
+      assert.deepEqual(survived, [], 'these weakenings pass every case');
+    });
   });
-});
+
+  describe('FU-L-002 (SETTINGS-EXPECTED): ruleset pin and Production environment preflight', () => {
+    const validEnv = () => ({
+      name: 'Production',
+      can_admins_bypass: false,
+      protection_rules: [
+        {
+          id: 1,
+          type: 'required_reviewers',
+          reviewers: [{ type: 'User', reviewer: { id: 1, login: 'owner-redacted' } }],
+        },
+        { id: 2, type: 'branch_policy' },
+      ],
+      deployment_branch_policy: {
+        protected_branches: false,
+        custom_branch_policies: true,
+      },
+    });
+    const validPolicies = () => ({
+      total_count: 1,
+      branch_policies: [{ id: 10, name: 'main', type: 'branch' }],
+    });
+    const cleanLiveRulesFrom = (expected) => [
+      {
+        type: 'required_status_checks',
+        parameters: {
+          required_status_checks: expected.ruleset.required_status_checks.map((c) => ({
+            context: c.context,
+            integration_id: c.integration_id,
+          })),
+        },
+      },
+      {
+        type: 'code_scanning',
+        parameters: {
+          code_scanning_tools: [expected.ruleset.code_scanning],
+        },
+      },
+      {
+        type: 'pull_request',
+        parameters: expected.ruleset.pull_request,
+      },
+      {
+        type: 'merge_queue',
+        parameters: expected.ruleset.merge_queue,
+      },
+    ];
+
+    it('[SE-01] offline check pins the exact 7 required contexts (app 15368) and catches renamed jobs, glob/negated branches, types, and inline pull_request mappings', () => {
+      const expected = loadSettingsExpected(ROOT);
+      assert.deepEqual(
+        expected.ruleset.required_status_checks.map((c) => [c.context, c.integration_id]),
+        [
+          ['CI verdict (gating jobs)', 15368],
+          ['Windows worker proof', 15368],
+          ['Portable proof (ubuntu)', 15368],
+          ['agent-control', 15368],
+          ['Native dynamic security proof', 15368],
+          ['Native DAST evaluator spec', 15368],
+          ['Threshold resolver tests', 15368],
+        ],
+        'settings-expected.json must pin the exact seven required contexts with GitHub Actions app id 15368',
+      );
+      const wfPaths = [...new Set(expected.ruleset.required_status_checks.map((c) => c.workflow))];
+      const workflows = wfPaths.map((rel) => ({
+        path: rel,
+        source: fs.readFileSync(path.join(ROOT, rel), 'utf8'),
+      }));
+      assert.deepEqual(validateExpectedContextsAgainstWorkflows(expected, workflows), []);
+
+      // Negative control 1: renaming the verdict job name in ci-cd.yml must fail offline validation.
+      const renamedVerdict = workflows.map((w) =>
+        w.path === CI_REL
+          ? { ...w, source: w.source.replace(`name: ${GATE_NAME}`, 'name: CI verdict (renamed)') }
+          : w,
+      );
+      assert.ok(
+        validateExpectedContextsAgainstWorkflows(expected, renamedVerdict).some((v) => v.includes(GATE_NAME)),
+        'renaming ci-verdict must fail offline pin check',
+      );
+
+      // Negative control 2: overriding an ID-named job (`agent-control`) with `name: Renamed control` stops emitting `agent-control`.
+      const overriddenAgentControl = workflows.map((w) =>
+        w.path === '.github/workflows/agent-control-gate.yml'
+          ? { ...w, source: w.source.replace(/(\n  agent-control:\n)/, '$1    name: Renamed control\n') }
+          : w,
+      );
+      assert.ok(
+        validateExpectedContextsAgainstWorkflows(expected, overriddenAgentControl).some((v) => v.includes('agent-control')),
+        'adding overriding name: on agent-control must fail offline pin check',
+      );
+
+      // Negative controls 3-8: branches-ignore glob (`m*`), negated branches (`['**', '!main']`),
+      // restricted `types: [opened]`, inline `{paths: ['apps/**']}`, inline `{branches: [develop]}`,
+      // and missing `pull_request` trigger must all fail offline validation.
+      const badTriggerCases = [
+        ['branches-ignore: [main]', 'on:\n  pull_request:\n    branches-ignore: [main]\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+        ['branches-ignore glob m*', "on:\n  pull_request:\n    branches-ignore: ['m*']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['ordered negation ** + !main', "on:\n  pull_request:\n    branches: ['**', '!main']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['restricted types: [opened]', 'on:\n  pull_request:\n    types: [opened]\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+        ['inline pull_request paths', "on:\n  pull_request: {paths: ['apps/**']}\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'paths or excludes main'],
+        ['inline pull_request branches', 'on:\n  pull_request: {branches: [develop]}\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+        ['missing pull_request trigger', 'on:\n  push:\n    branches: [main]\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'pull_request trigger'],
+        ['branches-ignore with comment + indentless list item', 'on:\n  pull_request:\n    branches-ignore: # reason\n    - main\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+        ['branches-ignore list item with inline comment', 'on:\n  pull_request:\n    branches-ignore:\n      - main # skip main\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+        ['quoted "paths" key', 'on:\n  pull_request:\n    "paths":\n      - apps/**\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'paths or excludes main'],
+        ['character class branches-ignore [m]ain', "on:\n  pull_request:\n    branches-ignore: ['[m]ain']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['unsupported ? glob in branches', "on:\n  pull_request:\n    branches: ['m?ain']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['unsupported + glob in branches-ignore', "on:\n  pull_request:\n    branches-ignore: ['m+ain']\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n", 'excludes main'],
+        ['unrecognized block key under pull_request', 'on:\n  pull_request:\n    custom-filter: true\njobs:\n  agent-control:\n    runs-on: ubuntu-latest\n', 'excludes main'],
+      ];
+      for (const [label, badSource, expectedSubstr] of badTriggerCases) {
+        const mutated = workflows.map((w) =>
+          w.path === '.github/workflows/agent-control-gate.yml' ? { ...w, source: badSource } : w,
+        );
+        assert.ok(
+          validateExpectedContextsAgainstWorkflows(expected, mutated).some((v) => v.includes(expectedSubstr)),
+          `${label}: must fail offline pin check (${expectedSubstr})`,
+        );
+      }
+    });
+
+    it('[SE-02] preflight AND deploy Production protection steps pass on valid env, run before deploy secrets, and never print reviewer logins (D-24)', () => {
+      const { wf } = loadWorkflow();
+      const deploySteps = job(wf, 'deploy').steps;
+      const prodIdx = deploySteps.findIndex((st) => st.name === STEP.prodEnv);
+      const installIdx = deploySteps.findIndex((st) => st.name === STEP.install);
+      assert.ok(prodIdx >= 0 && prodIdx < installIdx, 'deploy job must revalidate Production protections before installing deploy secrets');
+
+      for (const jobId of ['preflight', 'deploy']) {
+        const s = step(wf, jobId, STEP.prodEnv);
+        const res = runScript(runOf(s), {
+          cwd: ROOT,
+          env: { GH_TOKEN: 'stub', REPO: 'owner/repo' },
+          routes: [
+            ['environments/Production/deployment-branch-policies', validPolicies()],
+            ['environments/Production', validEnv()],
+          ],
+        });
+        passed(res, `${jobId}: valid Production environment protections`);
+        assert.doesNotMatch(res.out, /owner-redacted/, `D-24 (${jobId}): output must never leak reviewer identities`);
+        assert.deepEqual(res.ghLog, [
+          'repos/owner/repo/environments/Production',
+          'repos/owner/repo/environments/Production/deployment-branch-policies',
+        ]);
+      }
+    });
+
+    it('[SE-03] preflight AND deploy Production protection steps fail closed on bypass, zero reviewers, wrong branches, or gh error', () => {
+      const { wf } = loadWorkflow();
+      const badCases = [
+        ['can_admins_bypass=true', { ...validEnv(), can_admins_bypass: true }, validPolicies()],
+        ['zero required reviewers', { ...validEnv(), protection_rules: [{ id: 1, type: 'required_reviewers', reviewers: [] }] }, validPolicies()],
+        ['protected_branches=true', { ...validEnv(), deployment_branch_policy: { protected_branches: true, custom_branch_policies: true } }, validPolicies()],
+        ['extra branch policy', validEnv(), { total_count: 2, branch_policies: [{ id: 1, name: 'main', type: 'branch' }, { id: 2, name: 'staging', type: 'branch' }] }],
+        ['tag policy allowed', validEnv(), { total_count: 2, branch_policies: [{ id: 1, name: 'main', type: 'branch' }, { id: 2, name: 'v*', type: 'tag' }] }],
+        ['gh api 500 on env read', null, validPolicies()],
+        ['gh api 500 on branch policies read', validEnv(), null],
+      ];
+      for (const jobId of ['preflight', 'deploy']) {
+        const s = step(wf, jobId, STEP.prodEnv);
+        for (const [label, envPayload, policiesPayload] of badCases) {
+          const res = runScript(runOf(s), {
+            cwd: ROOT,
+            env: { GH_TOKEN: 'stub', REPO: 'owner/repo' },
+            routes: [
+              ['environments/Production/deployment-branch-policies', policiesPayload],
+              ['environments/Production', envPayload],
+            ],
+          });
+          refused(res, `${jobId}: ${label}`);
+        }
+      }
+    });
+
+    it('[SE-04] pipeline-watch W3 detects live main ruleset drift in both directions and aggregates overlapping rulesets accurately', () => {
+      const expected = loadSettingsExpected(ROOT);
+      const cleanLiveRules = cleanLiveRulesFrom(expected);
+      const okOut = findings({
+        now: '2026-12-21T00:00:00Z',
+        rules: { expected, liveRules: cleanLiveRules },
+      });
+      assert.deepEqual(okOut.findings, [], 'matching live ruleset must emit zero W3 drift findings');
+
+      // Overlapping org + repo rulesets: earlier code_scanning rule for another tool + later CodeQL rule,
+      // and earlier lenient PR rule + stricter repo PR rule -> effective aggregate matches expected with 0 drift!
+      const multiRulesetClean = [
+        cleanLiveRules[0],
+        {
+          type: 'code_scanning',
+          parameters: { code_scanning_tools: [{ tool: 'OtherScanner', security_alerts_threshold: 'all', alerts_threshold: 'all' }] },
+        },
+        cleanLiveRules[1],
+        {
+          type: 'pull_request',
+          parameters: { required_review_thread_resolution: false, allowed_merge_methods: ['merge', 'squash'] },
+        },
+        cleanLiveRules[2],
+        cleanLiveRules[3],
+      ];
+      assert.deepEqual(
+        findings({ now: '2026-12-21T00:00:00Z', rules: { expected, liveRules: multiRulesetClean } }).findings,
+        [],
+        'effective aggregate across multiple rulesets satisfying expected pins must emit zero drift',
+      );
+
+      // Overlapping ruleset adding a rogue integration_id (99999) for an already-pinned context MUST report drift!
+      const conflictingAppRules = [
+        {
+          type: 'required_status_checks',
+          parameters: { required_status_checks: [{ context: 'agent-control', integration_id: 99999 }] },
+        },
+        ...cleanLiveRules,
+      ];
+      const conflictOut = findings({
+        now: '2026-12-21T00:00:00Z',
+        rules: { expected, liveRules: conflictingAppRules },
+      });
+      assert.ok(
+        conflictOut.findings.some((f) => f.rule === 'W3' && f.kind === 'ruleset-drift' && f.context === 'agent-control' && f.message.includes('99999')),
+        'overlapping ruleset requiring rogue integration_id 99999 must be reported as drift',
+      );
+
+      // Overlapping CodeQL rulesets: pinned high_or_higher/errors + stricter all/all MUST report drift,
+      // while pinned high_or_higher/errors + looser critical/none preserves effective threshold cleanly.
+      const stricterCodeqlRules = [
+        ...cleanLiveRules,
+        {
+          type: 'code_scanning',
+          parameters: {
+            code_scanning_tools: [{ tool: 'CodeQL', security_alerts_threshold: 'all', alerts_threshold: 'all' }],
+          },
+        },
+      ];
+      const stricterCodeqlOut = findings({
+        now: '2026-12-21T00:00:00Z',
+        rules: { expected, liveRules: stricterCodeqlRules },
+      });
+      assert.ok(
+        stricterCodeqlOut.findings.some(
+          (f) => f.rule === 'W3' && f.kind === 'ruleset-drift' && f.context === 'code_scanning' && f.message.includes('all/all'),
+        ),
+        'overlapping stricter CodeQL threshold (all/all) must report effective threshold drift',
+      );
+      const looserCodeqlRules = [
+        ...cleanLiveRules,
+        {
+          type: 'code_scanning',
+          parameters: {
+            code_scanning_tools: [{ tool: 'CodeQL', security_alerts_threshold: 'critical', alerts_threshold: 'none' }],
+          },
+        },
+      ];
+      assert.deepEqual(
+        findings({ now: '2026-12-21T00:00:00Z', rules: { expected, liveRules: looserCodeqlRules } }).findings,
+        [],
+        'overlapping looser CodeQL threshold must not trigger false drift when effective threshold matches pin',
+      );
+
+      // Mutate integration_id, remove one required check, add an unexpected extra live check, remove CodeQL, disable thread resolution, switch merge method
+      const driftedLiveRules = [
+        {
+          type: 'required_status_checks',
+          parameters: {
+            required_status_checks: [
+              ...expected.ruleset.required_status_checks
+                .slice(1)
+                .map((c, idx) => ({
+                  context: c.context,
+                  integration_id: idx === 0 ? 99999 : c.integration_id,
+                })),
+              { context: 'Unpinned Orphan Check', integration_id: 15368 },
+            ],
+          },
+        },
+        {
+          type: 'pull_request',
+          parameters: { required_review_thread_resolution: false, allowed_merge_methods: ['squash'] },
+        },
+        {
+          type: 'merge_queue',
+          parameters: { merge_method: 'SQUASH', check_response_timeout_minutes: 30 },
+        },
+      ];
+      const driftedOut = findings({
+        now: '2026-12-21T00:00:00Z',
+        rules: { expected, liveRules: driftedLiveRules },
+      });
+      const driftKinds = driftedOut.findings.filter((f) => f.rule === 'W3' && f.kind === 'ruleset-drift');
+      assert.ok(driftKinds.length >= 7, `expected >= 7 ruleset-drift findings, got ${driftKinds.length}`);
+      assert.ok(driftKinds.some((f) => f.context === expected.ruleset.required_status_checks[0].context));
+      assert.ok(driftKinds.some((f) => f.context === expected.ruleset.required_status_checks[1].context && f.message.includes('integration_id')));
+      assert.ok(driftKinds.some((f) => f.context === 'Unpinned Orphan Check' && f.message.includes('unexpected extra')));
+      assert.ok(driftKinds.some((f) => f.context === 'code_scanning'));
+      assert.ok(driftKinds.some((f) => f.context === 'pull_request'));
+      assert.ok(driftKinds.some((f) => f.context === 'merge_queue'));
+    });
+
+    it('[SE-05] pipeline-watch.mjs CLI paginates live rulesets, flags missing workflows, and exits non-zero on drift or read errors', () => {
+      const expected = loadSettingsExpected(ROOT);
+      const cleanLive = cleanLiveRulesFrom(expected);
+
+      // 1) Clean live ruleset across two paginated pages -> exit 0, 0 findings via real CLI invocation
+      const pagedClean = [cleanLive.slice(0, 2), cleanLive.slice(2)];
+      const cleanRes = runScript('node scripts/ci/pipeline-watch.mjs --repo owner/repo', {
+        cwd: ROOT,
+        env: { GITHUB_TOKEN: 'stub' },
+        routes: [['repos/owner/repo/rules/branches/main', pagedClean]],
+      });
+      passed(cleanRes, 'pipeline-watch CLI with paginated clean live ruleset');
+      const cleanParsed = JSON.parse(cleanRes.out);
+      assert.deepEqual(cleanParsed.findings, []);
+      assert.deepEqual(cleanRes.ghLog, ['repos/owner/repo/rules/branches/main']);
+
+      // 2) Drifted live ruleset -> reports W3 ruleset-drift AND exits non-zero so scheduled workflow fails visibly
+      const driftedLive = cleanLive.filter((r) => r.type !== 'code_scanning');
+      const driftedRes = runScript('node scripts/ci/pipeline-watch.mjs --repo owner/repo', {
+        cwd: ROOT,
+        env: { GITHUB_TOKEN: 'stub' },
+        routes: [['repos/owner/repo/rules/branches/main', driftedLive]],
+      });
+      refused(driftedRes, 'pipeline-watch CLI exits non-zero on drifted live ruleset');
+      const driftedParsed = JSON.parse(driftedRes.out);
+      assert.ok(
+        driftedParsed.findings.some((f) => f.rule === 'W3' && f.kind === 'ruleset-drift' && f.context === 'code_scanning'),
+        `expected code_scanning drift finding, got ${JSON.stringify(driftedParsed.findings)}`,
+      );
+
+      // 3) gh api failure or malformed non-array response -> reports W3 ruleset-read-error AND exits non-zero
+      for (const [label, payload] of [['gh api 500', null], ['malformed object payload', { message: 'Not Found' }]]) {
+        const errRes = runScript('node scripts/ci/pipeline-watch.mjs --repo owner/repo', {
+          cwd: ROOT,
+          env: { GITHUB_TOKEN: 'stub' },
+          routes: [['repos/owner/repo/rules/branches/main', payload]],
+        });
+        refused(errRes, `pipeline-watch CLI exits non-zero on read error (${label})`);
+        const errParsed = JSON.parse(errRes.out);
+        assert.ok(
+          errParsed.findings.some((f) => f.rule === 'W3' && f.kind === 'ruleset-read-error'),
+          `${label}: expected W3 ruleset-read-error, got ${JSON.stringify(errParsed.findings)}`,
+        );
+      }
+
+      // 4) Missing required workflow file -> emits W3 missing-required-workflow finding (never silently drops)
+      const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'pw-missing-wf-'));
+      try {
+        fs.mkdirSync(path.join(tmpRoot, '.github'), { recursive: true });
+        fs.writeFileSync(path.join(tmpRoot, '.github/settings-expected.json'), JSON.stringify(expected));
+        const missingOut = runPipelineWatchCli({
+          repository: 'owner/repo',
+          root: tmpRoot,
+          nowIso: '2026-12-21T00:00:00Z',
+          execGh: () => cleanLive,
+        });
+        assert.ok(
+          missingOut.findings.some((f) => f.rule === 'W3' && f.kind === 'missing-required-workflow' && f.context === '.github/workflows/ci-cd.yml'),
+          `expected missing-required-workflow finding, got ${JSON.stringify(missingOut.findings)}`,
+        );
+      } finally {
+        fs.rmSync(tmpRoot, { recursive: true, force: true });
+      }
+    });
+  });
+}

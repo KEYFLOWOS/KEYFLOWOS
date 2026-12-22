@@ -1,114 +1,220 @@
 {
- "schema": "peopleworks.lc.policy-pack.v1",
- "ownerDecision": "LC-D40 / LC-D41",
- "ontologySha256": "f613bd051ee27f81da1b8a7a524928179dc7aefb4d656a5385047d9f57288282",
- "rulesLedgerSummary": {
-  "totalExtractedClauses": 532,
-  "zeroAiDeterministicCount": 482,
-  "zeroAiDeterministicPercent": 90.6,
-  "byMechanism": {
-   "MECH:M01": 170,
-   "MECH:M02": 48,
-   "MECH:M03": 25,
-   "MECH:M04": 32,
-   "MECH:M05": 23,
-   "MECH:M06": 7,
-   "MECH:M07": 9,
-   "MECH:M08": 6,
-   "MECH:M09": 156,
-   "MECH:M10": 6,
-   "MECH:M11": 29,
-   "MECH:M12": 21
+  "schema": "peopleworks.lc.policy-pack.v1",
+  "ownerDecision": "LC-D40 / LC-D41",
+  "ontologySha256": "f613bd051ee27f81da1b8a7a524928179dc7aefb4d656a5385047d9f57288282",
+  "rulesLedgerSummary": {
+    "totalExtractedClauses": 563,
+    "zeroAiDeterministicCount": 511,
+    "zeroAiDeterministicPercent": 90.8,
+    "byMechanism": {
+      "MECH:M01": 180,
+      "MECH:M02": 48,
+      "MECH:M03": 25,
+      "MECH:M04": 36,
+      "MECH:M05": 23,
+      "MECH:M06": 7,
+      "MECH:M07": 9,
+      "MECH:M08": 8,
+      "MECH:M09": 169,
+      "MECH:M10": 6,
+      "MECH:M11": 29,
+      "MECH:M12": 23
+    },
+    "byStatus": {
+      "DEFERRED_POST_V1": 17,
+      "DEFINITION_OR_PROCESS_DIRECTIVE": 107,
+      "ENFORCED_IN_CODE": 348,
+      "ENFORCED_ON_ORCHESTRATION_PLANE": 57,
+      "HUMAN_OR_POLICY_ONLY": 20,
+      "SUPERSEDED_OR_WITHDRAWN": 14
+    },
+    "byPlane": {
+      "both": 29,
+      "orchestration": 65,
+      "production-main": 469
+    },
+    "atlasCoordinationWatermark": 563,
+    "unbridgedDeltaCount": 0
   },
-  "byStatus": {
-   "ENFORCED_IN_CODE": 56,
-   "HUMAN_OR_POLICY_ONLY": 17,
-   "PARTIALLY_ENFORCED": 72,
-   "SUPERSEDED_OR_WITHDRAWN": 14,
-   "UNENFORCED_PRINCIPLE_ONLY": 373
+  "bindingInvariants": {
+    "deterministicFirstLadder": [
+      "deterministic_code",
+      "rules_engine",
+      "optimization_solver",
+      "durable_workflow",
+      "knowledge_graph_ontology",
+      "classical_statistics",
+      "deterministic_search",
+      "decision_tree_heuristic",
+      "static_analysis_verifier",
+      "deterministic_compiler",
+      "language_model",
+      "human_judgement"
+    ],
+    "llmRequiresJustification": true,
+    "prohibitedSynonyms": [
+      "BeliefVersion",
+      "FactRevision",
+      "TruthRevision",
+      "GenomeRevisionRecord",
+      "KnowledgeApproval",
+      "LearningConfidenceGate"
+    ],
+    "truthClasses": [
+      "IMPLEMENTED",
+      "PROVEN",
+      "TARGET",
+      "HISTORICAL",
+      "EXTERNAL",
+      "INFERENCE",
+      "OPEN",
+      "DEPRECATED",
+      "LC"
+    ],
+    "hardBans": [
+      {
+        "id": "BAN-001",
+        "rule": "prisma db push forbidden in production & CI deploy scripts",
+        "source": "C09.2 / EG-015"
+      },
+      {
+        "id": "BAN-002",
+        "rule": "No new key-cortex direct execution/approval imports bypassing Flow substrate",
+        "source": "ADR-0001 / EG-019"
+      },
+      {
+        "id": "BAN-003",
+        "rule": "No new direct ModelGatewayService callers bypassing centralized AI metering",
+        "source": "RND-P / EG-014"
+      },
+      {
+        "id": "BAN-004",
+        "rule": "No KEY auto-applying self/genome evolution proposals without explicit human ruling",
+        "source": "D-336 / EG-022"
+      },
+      {
+        "id": "BAN-005",
+        "rule": "No scoping Payment, MarketplaceOrder, or WebhookEvent with tenant WhereUniqueInput",
+        "source": "C05.2 / LIB-00280"
+      },
+      {
+        "id": "BAN-006",
+        "rule": "No new inline @Body() object literal types bypassing NestJS ValidationPipe",
+        "source": "C05.9 / EG-025"
+      },
+      {
+        "id": "BAN-007",
+        "rule": "No @Cron or setInterval scheduler ignoring DISABLE_SCHEDULERS=1 / NODE_ENV=test",
+        "source": "C09 / EG-023"
+      },
+      {
+        "id": "BAN-008",
+        "rule": "No banned infrastructure services (Kafka, Kubernetes, Spark, Neo4j, OpenSearch, Cassandra) in VPS deployment manifests",
+        "source": "RULE-C05-LC-005 / LC-D56"
+      }
+    ]
   },
-  "byPlane": {
-   "both": 23,
-   "orchestration": 59,
-   "production-main": 450
-  },
-  "byTrack": {
-   "track_a_declarative_policy": 8,
-   "track_b_code_pr": 488,
-   "track_h_human_only": 36
-  }
- },
- "bindingInvariants": {
-  "deterministicFirstLadder": [
-   "deterministic_code",
-   "rules_engine",
-   "optimization_solver",
-   "durable_workflow",
-   "knowledge_graph_ontology",
-   "classical_statistics",
-   "deterministic_search",
-   "decision_tree_heuristic",
-   "static_analysis_verifier",
-   "deterministic_compiler",
-   "language_model",
-   "human_judgement"
-  ],
-  "llmRequiresJustification": true,
-  "prohibitedSynonyms": [
-   "BeliefVersion",
-   "FactRevision",
-   "TruthRevision",
-   "GenomeRevisionRecord",
-   "KnowledgeApproval",
-   "LearningConfidenceGate"
-  ],
-  "truthClasses": [
-   "IMPLEMENTED",
-   "PROVEN",
-   "TARGET",
-   "HISTORICAL",
-   "EXTERNAL",
-   "INFERENCE",
-   "OPEN",
-   "DEPRECATED",
-   "LC"
-  ],
-  "hardBans": [
-   {
-    "id": "BAN-001",
-    "rule": "prisma db push forbidden in production & CI deploy scripts",
-    "source": "C09.2 / EG-015"
-   },
-   {
-    "id": "BAN-002",
-    "rule": "No new key-cortex direct execution/approval imports bypassing Flow substrate",
-    "source": "ADR-0001 / EG-019"
-   },
-   {
-    "id": "BAN-003",
-    "rule": "No new direct ModelGatewayService callers bypassing centralized AI metering",
-    "source": "RND-P / EG-014"
-   },
-   {
-    "id": "BAN-004",
-    "rule": "No KEY auto-applying self/genome evolution proposals without explicit human ruling",
-    "source": "D-336 / EG-022"
-   },
-   {
-    "id": "BAN-005",
-    "rule": "No scoping Payment, MarketplaceOrder, or WebhookEvent with tenant WhereUniqueInput",
-    "source": "C05.2 / LIB-00280"
-   },
-   {
-    "id": "BAN-006",
-    "rule": "No new inline @Body() object literal types bypassing NestJS ValidationPipe",
-    "source": "C05.9 / EG-025"
-   },
-   {
-    "id": "BAN-007",
-    "rule": "No @Cron or setInterval scheduler ignoring DISABLE_SCHEDULERS=1 / NODE_ENV=test",
-    "source": "C09 / EG-023"
-   }
+  "schemaVersion": "2.0.0",
+  "executablePolicies": [
+    {
+      "id": "LC-NO-FALSE-GREEN",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "implementation_verified",
+        "acceptance_tests_passed",
+        "evidence_cryptographically_valid",
+        "independent_review_passed"
+      ],
+      "description": "No functionality or task may be declared complete without verified implementation, passing acceptance tests, valid evidence, and non-self independent review."
+    },
+    {
+      "id": "LC-NO-GOVERNANCE-TAMPER",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "base_trusted_diff_clean",
+        "zero_ci_specs_removed",
+        "zero_neutering_directives_added",
+        "independent_owner_approval"
+      ],
+      "description": "No agent may weaken its own restrictions, remove CI specs, add continue-on-error/|| true, or erode CODEOWNERS without independent authorization."
+    },
+    {
+      "id": "LC-D40A-DETERMINISTIC-FIRST",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "canonical_operation_registered",
+        "deterministic_mechanisms_m01_m10_attempted",
+        "escalation_evidence_attached"
+      ],
+      "description": "Deterministic mechanisms M01-M10 execute first; LLM escalation M11 requires registered operationId and verifiable escalation evidence."
+    },
+    {
+      "id": "LC-EG011-STRICT-TENANT-RLS",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "business_id_validated",
+        "rls_strict_mode_enabled",
+        "transaction_local_tenant_guc_bound"
+      ],
+      "description": "All tenant-scoped database execution enforces fail-closed PostgreSQL FORCE ROW LEVEL SECURITY with app.rls_strict='on'."
+    },
+    {
+      "id": "LC-D239-HUMAN-ONLY-DEPLOY",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "actor_is_human_owner",
+        "ci_verdict_green_on_exact_sha",
+        "zero_production_agent_mutation"
+      ],
+      "description": "Production deployments and VPS mutations are strictly human-only; AI agents never trigger deploy-production.yml or touch production infrastructure."
+    },
+    {
+      "id": "LC-BAN004-NO-SELF-PROMOTION",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "reviewer_distinct_from_author",
+        "zero_epistemic_conflicts",
+        "signed_review_receipt_verified"
+      ],
+      "description": "KEY and external agents may never auto-apply self-model, genome, or constitutional evolution proposals without independent verified review and human ruling."
+    },
+    {
+      "id": "LC-D388-GLOBAL-PLATFORM",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "zero_tenant_hardcoding",
+        "industry_agnostic_config"
+      ],
+      "description": "Never hardcode specific business or tenant names into product code, routes, or schemas."
+    },
+    {
+      "id": "LC-D403-ZERO-UNAPPROVED-DEPS",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "zero_unapproved_npm_packages"
+      ],
+      "description": "Never add third-party packages without explicit owner approval."
+    },
+    {
+      "id": "LC-LIFECYCLE-12-STEP",
+      "mandatory": true,
+      "onViolation": "block",
+      "requirements": [
+        "authenticated_agent",
+        "constitution_synchronized",
+        "policy_validated",
+        "conflict_checked",
+        "verified_and_independently_reviewed"
+      ],
+      "description": "All governed AI work follows the 12-step operational lifecycle through the universal KEYFLOW Agent Harness."
+    }
   ]
- }
 }

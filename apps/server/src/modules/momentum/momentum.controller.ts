@@ -12,8 +12,8 @@ import {
   contactVisibilityFilter,
   resolveCrmAccess,
   visibilityClause,
-} from '../crm/crm-permissions.helper';
-import { contactWhereBase } from '../crm/crm.helpers';
+} from '../../core/crm/crm-permissions.helper';
+import { contactWhereBase } from '../../core/crm/crm.helpers';
 
 /** The most recommendations GET recommendations answers (its `limit` cap). */
 const MAX_RECOMMENDATIONS = 50;

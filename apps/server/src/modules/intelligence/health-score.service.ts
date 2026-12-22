@@ -3,7 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { CashPositionService } from '../finance/cash-position.service';
 import { namedCashCurrency } from '../finance/finance-overview.service';
 import { balanceOfStoredRows } from '../commerce/invoice-workflow.service';
-import { sumMoney } from '../commerce/money';
+import { sumMoney } from '../../core/commerce/money';
 // V1-38b (CR-1): a customer is Contact.status CLIENT, the one vocabulary; a
 // row holding a legacy CLIENT spelling counts the same. V1-38c: those
 // spellings are crm.constants.ts's. D-92: a row still holding the legacy

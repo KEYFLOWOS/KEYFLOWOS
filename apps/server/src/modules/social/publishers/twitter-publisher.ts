@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
 
 export class TwitterPublisher extends BasePublisher {
@@ -68,7 +70,7 @@ export class TwitterPublisher extends BasePublisher {
         headers: { 'Authorization': `Bearer ${connection.token}` },
       });
       return response.ok;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[twitter-publisher] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }
@@ -94,7 +96,7 @@ export class TwitterPublisher extends BasePublisher {
           ? `https://twitter.com/${username}/status/${t.id}`
           : `https://twitter.com/i/web/status/${t.id}`,
       }));
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[twitter-publisher] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }

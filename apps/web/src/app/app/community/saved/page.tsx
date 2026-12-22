@@ -56,7 +56,7 @@ export default function SavedBusinessesPage() {
     try {
       await unsaveBusinessFromShortlist(businessId, savedBusinessId);
       setSaved((prev) => prev.filter((s) => s.savedBusinessId !== savedBusinessId));
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [businessId]);
 
   return (
@@ -141,7 +141,7 @@ export default function SavedBusinessesPage() {
                     e.stopPropagation();
                     handleRemove(biz.id);
                   }}
-                  className="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-500/10 text-muted-foreground hover:text-red-400 transition-all"
+                  className="p-2 rounded-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-red-500/10 text-muted-foreground hover:text-red-400 transition-all"
                   title="Remove from shortlist"
                 >
                   <Trash2 className="w-4 h-4" />

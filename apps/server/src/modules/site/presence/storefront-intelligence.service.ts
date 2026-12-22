@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { skipTenantIsolation } from '@keyflow/db';
@@ -1335,7 +1337,7 @@ function safeJsonParse(s: string): unknown {
   try {
     const cleaned = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
     return JSON.parse(cleaned);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[storefront-intelligence.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return null;
   }
 }

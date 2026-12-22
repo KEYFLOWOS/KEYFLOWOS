@@ -112,19 +112,19 @@ function getSnoozedKey(businessId: string) { return `kf-tower-snoozed-${business
 
 function getPinnedIds(businessId: string): Set<string> {
   if (typeof window === "undefined") return new Set();
-  try { return new Set(JSON.parse(localStorage.getItem(getPinKey(businessId)) ?? "[]")); } catch { return new Set(); }
+  try { return new Set(JSON.parse(localStorage.getItem(getPinKey(businessId)) ?? "[]")); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return new Set(); }
 }
-function savePinnedIds(businessId: string, ids: Set<string>) { try { localStorage.setItem(getPinKey(businessId), JSON.stringify([...ids])); } catch {} }
+function savePinnedIds(businessId: string, ids: Set<string>) { try { localStorage.setItem(getPinKey(businessId), JSON.stringify([...ids])); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));} }
 
 function getDismissedIds(businessId: string): Map<string, string> {
   if (typeof window === "undefined") return new Map();
-  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getDismissKey(businessId)) ?? "{}"))); } catch { return new Map(); }
+  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getDismissKey(businessId)) ?? "{}"))); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return new Map(); }
 }
-function saveDismissedIds(businessId: string, ids: Map<string, string>) { try { localStorage.setItem(getDismissKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch {} }
+function saveDismissedIds(businessId: string, ids: Map<string, string>) { try { localStorage.setItem(getDismissKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));} }
 
 function getSnoozedIds(businessId: string): Map<string, number> {
   if (typeof window === "undefined") return new Map();
-  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getSnoozedKey(businessId)) ?? "{}")).map(([k, v]) => [k, Number(v)])); } catch { return new Map(); }
+  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(getSnoozedKey(businessId)) ?? "{}")).map(([k, v]) => [k, Number(v)])); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return new Map(); }
 }
 function getActiveSnoozedIds(businessId: string): Map<string, number> {
   const snoozed = getSnoozedIds(businessId);
@@ -134,7 +134,7 @@ function getActiveSnoozedIds(businessId: string): Map<string, number> {
   }
   return snoozed;
 }
-function saveSnoozedIds(businessId: string, ids: Map<string, number>) { try { localStorage.setItem(getSnoozedKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch {} }
+function saveSnoozedIds(businessId: string, ids: Map<string, number>) { try { localStorage.setItem(getSnoozedKey(businessId), JSON.stringify(Object.fromEntries(ids))); } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));} }
 
 const DISMISS_REASONS = [
   "Already handled",
@@ -197,7 +197,7 @@ export function PriorityQueue({
         dismissRequest(priority?.title ?? priorityId, priority?.module ?? "general", reason),
       );
       apiLogged = res.outcome === "completed";
-    } catch {}
+    } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 
     setDismissedIds((prev) => {
       const next = new Map(prev);
@@ -264,7 +264,7 @@ export function PriorityQueue({
       } else {
         toast.error("Action failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[priority-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to execute action");
     } finally {
       setExecutingAction(null);
@@ -341,7 +341,7 @@ export function PriorityQueue({
                 layout
               >
                 <div
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all group cursor-pointer hover:scale-[1.005]"
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors group cursor-pointer hover:scale-[1.005]"
                   style={{
                     background: cfg.bg,
                     border: isPinned ? `1px solid ${cfg.color}40` : `1px solid ${cfg.color}15`,
@@ -384,7 +384,7 @@ export function PriorityQueue({
                       <button
                         onClick={(e) => handleExecuteAction(p, primaryAction, e)}
                         disabled={executingAction === `${p.id}-${primaryAction.key}`}
-                        className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-semibold transition-all hover:opacity-80 min-h-[24px]"
+                        className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg text-[9px] font-semibold transition-colors hover:opacity-80 min-h-[24px]"
                         style={{ background: `${cfg.color}15`, color: cfg.color }}
                         title={primaryAction.label}
                       >
@@ -507,7 +507,7 @@ export function PriorityQueue({
                                 key={action.key}
                                 onClick={(e) => handleExecuteAction(p, action, e)}
                                 disabled={isExec}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-all hover:opacity-80 min-h-[28px]"
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold transition-colors hover:opacity-80 min-h-[28px]"
                                 style={{ background: btnBg, color: btnColor }}
                               >
                                 {isExec ? <Loader2 className="w-3 h-3 animate-spin" /> : <ActionBtnIcon className="w-3 h-3" />}
@@ -517,7 +517,7 @@ export function PriorityQueue({
                           })}
                           <button
                             onClick={(e) => { e.stopPropagation(); handleSnooze(p.id, e); }}
-                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-all hover:opacity-80 min-h-[28px]"
+                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-colors hover:opacity-80 min-h-[28px]"
                             style={{ background: "hsl(var(--kf-muted) / 0.1)", color: "hsl(var(--kf-muted-foreground))" }}
                           >
                             <Clock className="w-3 h-3" />
@@ -525,7 +525,7 @@ export function PriorityQueue({
                           </button>
                           <button
                             onClick={(e) => { e.stopPropagation(); setDismissPrompt(showDismissPrompt ? null : p.id); }}
-                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-all hover:opacity-80 min-h-[28px]"
+                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition-colors hover:opacity-80 min-h-[28px]"
                             style={{ background: "hsl(var(--kf-muted) / 0.1)", color: "hsl(var(--kf-muted-foreground) / 0.7)" }}
                           >
                             <EyeOff className="w-3 h-3" />
@@ -553,7 +553,7 @@ export function PriorityQueue({
                                     <button
                                       key={reason}
                                       onClick={(e) => { e.stopPropagation(); handleDismiss(p.id, reason); }}
-                                      className="px-2.5 py-1 rounded-lg text-[10px] font-medium transition-all hover:opacity-80 min-h-[24px]"
+                                      className="px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors hover:opacity-80 min-h-[24px]"
                                       style={{ background: "hsl(var(--kf-muted) / 0.12)", color: "hsl(var(--kf-foreground) / 0.7)" }}
                                     >
                                       {reason}

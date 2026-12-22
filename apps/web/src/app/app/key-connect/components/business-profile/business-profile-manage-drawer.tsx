@@ -120,7 +120,7 @@ function formatDate(s?: string) {
       day: "numeric",
       year: "numeric",
     });
-  } catch {
+  } catch (__nfErr) { console.warn(`[business-profile-manage-drawer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return s;
   }
 }

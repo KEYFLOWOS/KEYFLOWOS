@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CalendarConnectorListener } from '../src/modules/calendar/listeners/connector.listener';
 import { CalendarActionIntelligenceService } from '../src/modules/calendar/calendar-action-intelligence.service';
 import { BusinessEventService } from '../src/modules/business-events/business-event.service';
-import { AiUsageService } from '../src/modules/ai/ai-usage.service';
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 import type {
   CalendarEventCreatedPayload,
   CalendarEventUpdatedPayload,
@@ -43,7 +43,7 @@ describe('Calendar action intelligence smoke (B.4)', () => {
         CalendarConnectorListener,
         CalendarActionIntelligenceService,
         { provide: BusinessEventService, useValue: { emit: businessEmit } },
-        { provide: AiUsageService, useValue: { trackAndComplete: aiTrack } },
+        { provide: AI_USAGE_PORT, useValue: { trackAndComplete: aiTrack } },
       ],
     }).compile();
 

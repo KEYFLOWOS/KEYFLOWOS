@@ -21,6 +21,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 import {
   getFlow,
   updateFlow,
@@ -110,7 +111,8 @@ export default function FlowDetailPage() {
     if (!businessId || !flowId) return;
     setSaving(true);
     try {
-      await updateFlow(businessId, flowId, { name, description, goal });
+      const saveRes = await updateFlow(businessId, flowId, { name, description, goal });
+      if (showRefusal(saveRes, { what: "save this flow" })) return;
       // refresh
       const res = await getFlow(businessId, flowId);
       if (res.data) {
@@ -126,7 +128,8 @@ export default function FlowDetailPage() {
     if (!businessId || !flowId) return;
     setPublishing(true);
     try {
-      await publishFlow(businessId, flowId);
+      const pubRes = await publishFlow(businessId, flowId);
+      if (showRefusal(pubRes, { what: "publish this flow" })) return;
       const res = await getFlow(businessId, flowId);
       if (res.data) {
         setFlow(res.data);
@@ -141,7 +144,8 @@ export default function FlowDetailPage() {
     if (!businessId || !flowId) return;
     setTesting(true);
     try {
-      await testFlow(businessId, flowId, { payload: {} });
+      const testRes = await testFlow(businessId, flowId, { payload: {} });
+      if (showRefusal(testRes, { what: "test this flow" })) return;
       // Refresh runs
       const runsRes = await listFlowRuns(businessId, flowId, { limit: 20 });
       if (runsRes.data) setRuns(runsRes.data.items);
@@ -172,7 +176,7 @@ export default function FlowDetailPage() {
 
     const completedDurations = runs
       .filter((r) => r.status === "COMPLETED" && r.startedAt && r.completedAt)
-      .map((r) => new Date(r.completedAt!).getTime() - new Date(r.startedAt).getTime());
+      .map((r) => new Date(r.completedAt!).getTime() - new Date(r.startedAt!).getTime());
 
     const avgDuration =
       completedDurations.length > 0
@@ -190,7 +194,8 @@ export default function FlowDetailPage() {
   const handleDelete = async () => {
     if (!businessId || !flowId) return;
     if (!confirm("Delete this flow permanently?")) return;
-    await deleteFlow(businessId, flowId);
+    const res = await deleteFlow(businessId, flowId);
+    if (showRefusal(res, { what: "delete this flow" })) return;
     router.push("/app/flows");
   };
 
@@ -284,6 +289,7 @@ export default function FlowDetailPage() {
           <Button
             size="sm"
             variant="ghost"
+            aria-label="Delete flow"
             className="text-red-400 hover:text-red-300"
             onClick={handleDelete}
           >

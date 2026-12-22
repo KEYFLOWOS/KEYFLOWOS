@@ -10,9 +10,7 @@ import { useLineServices } from "../../commerce/hooks/use-line-services";
 import { newPaymentAttemptKey } from "./payment-record-modal";
 import {
   createQuote,
-  updateQuote,
   createInvoice,
-  updateInvoice,
   createProduct,
   type Contact,
   type Product,
@@ -49,11 +47,10 @@ export function RevenueComposer({
   triggerNewQuote = 0,
   triggerNewInvoice = 0,
 }: RevenueComposerProps) {
-  /* ─── Quote form ─── */
+  /* ─── Quote form (create-only; draft edits happen in QuotesPanel) ─── */
   const {
     showQuoteBuilder,
     setShowQuoteBuilder,
-    editingQuoteId,
     quoteForm,
     setQuoteForm,
     resetQuoteForm,
@@ -82,11 +79,10 @@ export function RevenueComposer({
     selectProduct: selectProductForQuoteItem,
   } = useLineItemHandlers(setQuoteItems, products, lineServices);
 
-  /* ─── Invoice form ─── */
+  /* ─── Invoice form (create-only; edits happen on /app/commerce/invoices/[id]/edit) ─── */
   const {
     showInvoiceBuilder,
     setShowInvoiceBuilder,
-    editingInvoiceId,
     invoiceForm,
     setInvoiceForm,
     resetInvoiceForm,
@@ -109,14 +105,14 @@ export function RevenueComposer({
 
   /* ─── Tier price prefill (TOF-TIER-PRICING-WEB) ─── */
   // A catalog line takes the price the server resolves for the chosen client (a WHOLESALE client's line its product's
-  // wholesale price); a typed price is kept. A document being edited keeps the prices it was saved with.
+  // wholesale price); a typed price is kept.
   const { priceTyped: quotePriceTyped, productPicked: quoteProductPicked, lookupWarning: quotePriceLookupWarning } = useTierPricePrefill({
     businessId,
     contactId: quoteForm.contactId,
     items: quoteForm.items,
     updateItems: setQuoteItems,
     products,
-    enabled: !editingQuoteId,
+    enabled: true,
   });
   const { priceTyped: invoicePriceTyped, productPicked: invoiceProductPicked, lookupWarning: invoicePriceLookupWarning } = useTierPricePrefill({
     businessId,
@@ -124,7 +120,7 @@ export function RevenueComposer({
     items: invoiceForm.items,
     updateItems: setInvoiceItems,
     products,
-    enabled: !editingInvoiceId,
+    enabled: true,
   });
   const updateQuoteLine = useCallback(
     (itemId: string, field: keyof InvoiceLineItem, value: string | boolean) => {
@@ -227,55 +223,33 @@ export function RevenueComposer({
         return;
       }
 
-      if (editingQuoteId) {
-        const res = await updateQuote({
-          businessId,
-          quoteId: editingQuoteId,
-          contactId: quoteForm.contactId,
-          items,
-          expiryDate: quoteForm.expiryDate || null,
-          taxRate: parseFloat(quoteForm.taxRate) || 0,
-          discountType: quoteForm.discountType,
-          discountValue: parseFloat(quoteForm.discountValue) || 0,
-          notes: quoteForm.notes || undefined,
-        });
-        if (res.data) {
-          setQuotes((q) => q.map((quote) => (quote.id === editingQuoteId ? res.data! : quote)));
-          toast.success("Quote updated");
-          setShowQuoteBuilder(false);
-          resetQuoteForm();
-        } else {
-          toast.error(res.error ?? "Failed to update quote");
-        }
+      quoteKeyRef.current ??= newPaymentAttemptKey();
+      const res = await createQuote({
+        businessId,
+        contactId: quoteForm.contactId,
+        items,
+        currency,
+        expiryDate: quoteForm.expiryDate || undefined,
+        taxRate: parseFloat(quoteForm.taxRate) || 0,
+        discountType: quoteForm.discountType,
+        discountValue: parseFloat(quoteForm.discountValue) || 0,
+        notes: quoteForm.notes || undefined,
+        idempotencyKey: quoteKeyRef.current,
+      });
+      if (res.data) {
+        quoteKeyRef.current = null;
+        // A replay answers a quote that may already be listed.
+        setQuotes((q) => [res.data!, ...q.filter((quote) => quote.id !== res.data!.id)]);
+        toast.success("Quote created");
+        setShowQuoteBuilder(false);
+        resetQuoteForm();
       } else {
-        quoteKeyRef.current ??= newPaymentAttemptKey();
-        const res = await createQuote({
-          businessId,
-          contactId: quoteForm.contactId,
-          items,
-          currency,
-          expiryDate: quoteForm.expiryDate || undefined,
-          taxRate: parseFloat(quoteForm.taxRate) || 0,
-          discountType: quoteForm.discountType,
-          discountValue: parseFloat(quoteForm.discountValue) || 0,
-          notes: quoteForm.notes || undefined,
-          idempotencyKey: quoteKeyRef.current,
-        });
-        if (res.data) {
-          quoteKeyRef.current = null;
-          // A replay answers a quote that may already be listed.
-          setQuotes((q) => [res.data!, ...q.filter((quote) => quote.id !== res.data!.id)]);
-          toast.success("Quote created");
-          setShowQuoteBuilder(false);
-          resetQuoteForm();
-        } else {
-          toast.error(res.error ?? "Failed to create quote");
-        }
+        toast.error(res.error ?? "Failed to create quote");
       }
     } finally {
       setSavingQuote(false);
     }
-  }, [businessId, quoteForm, editingQuoteId, currency, products, setQuotes, setProducts, setShowQuoteBuilder, resetQuoteForm]);
+  }, [businessId, quoteForm, currency, products, setQuotes, setProducts, setShowQuoteBuilder, resetQuoteForm]);
 
   const handleSaveInvoice = useCallback(async () => {
     if (!businessId) return;
@@ -311,56 +285,33 @@ export function RevenueComposer({
         return;
       }
 
-      if (editingInvoiceId) {
-        const res = await updateInvoice({
-          businessId,
-          invoiceId: editingInvoiceId,
-          contactId: invoiceForm.contactId,
-          items,
-          currency,
-          dueDate: invoiceForm.dueDate || null,
-          taxRate: parseFloat(invoiceForm.taxRate) || 0,
-          discountType: invoiceForm.discountType,
-          discountValue: parseFloat(invoiceForm.discountValue) || 0,
-          notes: invoiceForm.notes || null,
-        });
-        if (res.data) {
-          setInvoices((prev) => prev.map((inv) => (inv.id === editingInvoiceId ? res.data! : inv)));
-          toast.success("Invoice updated");
-          setShowInvoiceBuilder(false);
-          resetInvoiceForm();
-        } else {
-          toast.error(res.error ?? "Failed to update invoice");
-        }
+      invoiceKeyRef.current ??= newPaymentAttemptKey();
+      const res = await createInvoice({
+        businessId,
+        contactId: invoiceForm.contactId,
+        items,
+        currency,
+        dueDate: invoiceForm.dueDate || undefined,
+        taxRate: parseFloat(invoiceForm.taxRate) || 0,
+        discountType: invoiceForm.discountType,
+        discountValue: parseFloat(invoiceForm.discountValue) || 0,
+        notes: invoiceForm.notes || undefined,
+        idempotencyKey: invoiceKeyRef.current,
+      });
+      if (res.data) {
+        invoiceKeyRef.current = null;
+        // A replay answers an invoice that may already be listed.
+        setInvoices((prev) => [res.data!, ...prev.filter((inv) => inv.id !== res.data!.id)]);
+        toast.success("Invoice created");
+        setShowInvoiceBuilder(false);
+        resetInvoiceForm();
       } else {
-        invoiceKeyRef.current ??= newPaymentAttemptKey();
-        const res = await createInvoice({
-          businessId,
-          contactId: invoiceForm.contactId,
-          items,
-          currency,
-          dueDate: invoiceForm.dueDate || undefined,
-          taxRate: parseFloat(invoiceForm.taxRate) || 0,
-          discountType: invoiceForm.discountType,
-          discountValue: parseFloat(invoiceForm.discountValue) || 0,
-          notes: invoiceForm.notes || undefined,
-          idempotencyKey: invoiceKeyRef.current,
-        });
-        if (res.data) {
-          invoiceKeyRef.current = null;
-          // A replay answers an invoice that may already be listed.
-          setInvoices((prev) => [res.data!, ...prev.filter((inv) => inv.id !== res.data!.id)]);
-          toast.success("Invoice created");
-          setShowInvoiceBuilder(false);
-          resetInvoiceForm();
-        } else {
-          toast.error(res.error ?? "Failed to create invoice");
-        }
+        toast.error(res.error ?? "Failed to create invoice");
       }
     } finally {
       setSavingInvoice(false);
     }
-  }, [businessId, invoiceForm, editingInvoiceId, currency, products, setInvoices, setProducts, setShowInvoiceBuilder, resetInvoiceForm]);
+  }, [businessId, invoiceForm, currency, products, setInvoices, setProducts, setShowInvoiceBuilder, resetInvoiceForm]);
 
   return (
     <>
@@ -369,7 +320,7 @@ export function RevenueComposer({
         onClose={() => { setShowQuoteBuilder(false); resetQuoteForm(); setQuoteContactError(null); }}
         onSubmit={handleSaveQuote}
         docType="quote"
-        isEditing={!!editingQuoteId}
+        isEditing={false}
         saving={savingQuote}
         contacts={contacts}
         products={products}
@@ -402,7 +353,7 @@ export function RevenueComposer({
         onClose={() => { setShowInvoiceBuilder(false); resetInvoiceForm(); setInvoiceContactError(null); }}
         onSubmit={handleSaveInvoice}
         docType="invoice"
-        isEditing={!!editingInvoiceId}
+        isEditing={false}
         saving={savingInvoice}
         contacts={contacts}
         products={products}

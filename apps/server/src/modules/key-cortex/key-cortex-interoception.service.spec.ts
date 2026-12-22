@@ -104,22 +104,25 @@ describe('senseBody', () => {
 
   it('a hanging organ does not hang cognition', async () => {
     vi.useFakeTimers();
-    const hanging: Adapter = {
-      organId: 'slow',
-      organName: 'SLOW',
-      getState: () => new Promise(() => {}), // never settles
-    };
-    const s = makeService(registrarOf([healthy('a'), hanging]));
+    try {
+      const hanging: Adapter = {
+        organId: 'slow',
+        organName: 'SLOW',
+        getState: () => new Promise(() => {}), // never settles
+      };
+      const s = makeService(registrarOf([healthy('a'), hanging]));
 
-    const promise = s.senseBody('biz_1');
-    await vi.advanceTimersByTimeAsync(3_500);
-    const body = await promise;
+      const promise = s.senseBody('biz_1');
+      await vi.advanceTimersByTimeAsync(3_500);
+      const body = await promise;
 
-    expect(body.unreachableCount).toBe(1);
-    expect(body.readings.find((r) => r.organId === 'slow')?.unreachable).toMatch(
-      /no response/,
-    );
-    vi.useRealTimers();
+      expect(body.unreachableCount).toBe(1);
+      expect(body.readings.find((r) => r.organId === 'slow')?.unreachable).toMatch(
+        /no response/,
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('caches within the TTL and re-reads when forced', async () => {

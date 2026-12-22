@@ -590,6 +590,43 @@ test('MQ-06 (P317a): check-merge-group-divergence.sh enforces Rule 5 per queued 
     const rEvil = runMg({ BASE_SHA: baseSha, HEAD_SHA: mqEvilMerge });
     assert.equal(rEvil.status, 1, `evil merge adding >MAX_FILES in merge tree must fail with exit 1; got ${rEvil.status}`);
 
+    // 5b. CI-Wave 3: A compliant PR (1 commit, 2 files) branched >MAX_COMMITS commits behind
+    // an advanced main (simulating a long merge queue wait) passes, while a PR with >MAX_COMMITS
+    // commits of its own still fails closed (exit 1).
+    git('reset', '--hard', oldSha);
+    git('checkout', '-b', 'pr-stale-ok', oldSha);
+    git('clean', '-fd');
+    commitFiles('staleok', 2, 'small compliant pr from earlier main');
+    const prStaleOkHead = git('rev-parse', 'HEAD');
+
+    git('checkout', '-b', 'main-advanced', baseSha);
+    for (let i = 0; i < 6; i += 1) {
+      commitFiles(`adv-${i}`, 1, `unrelated merged pr ${i}`);
+    }
+    const advBaseSha = git('rev-parse', 'HEAD');
+    git('checkout', '-b', 'mq-stale-ok', advBaseSha);
+    git('merge', '--no-ff', '--no-edit', prStaleOkHead);
+    const mqStaleOk = git('rev-parse', 'HEAD');
+
+    const rStaleOk = runMg({ BASE_SHA: advBaseSha, HEAD_SHA: mqStaleOk });
+    assert.equal(
+      rStaleOk.status,
+      0,
+      `compliant PR queued behind >MAX_COMMITS unrelated merges on main must pass: ${rStaleOk.stdout}\n${rStaleOk.stderr}`,
+    );
+
+    git('checkout', '-b', 'pr-too-many-commits', advBaseSha);
+    for (let i = 0; i < 6; i += 1) {
+      commitFiles(`many-${i}`, 1, `pr commit ${i}`);
+    }
+    const prTooManyHead = git('rev-parse', 'HEAD');
+    git('checkout', '-b', 'mq-too-many-commits', advBaseSha);
+    git('merge', '--no-ff', '--no-edit', prTooManyHead);
+    const mqTooMany = git('rev-parse', 'HEAD');
+
+    const rTooMany = runMg({ BASE_SHA: advBaseSha, HEAD_SHA: mqTooMany });
+    assert.equal(rTooMany.status, 1, `PR with >MAX_COMMITS commits of its own must still fail with exit 1; got ${rTooMany.status}`);
+
     // 6. Fail closed on missing, all-zero, unknown, empty-range, non-ancestor, or octal threshold inputs
     for (const [label, env] of [
       ['missing BASE_SHA', { BASE_SHA: '', HEAD_SHA: mqSingleOk }],

@@ -79,6 +79,12 @@ export interface LegacyModulesListState {
 }
 
 const EMPTY_MODULES: readonly string[] = Object.freeze([]);
+/** Bounded backoff delays (ms) for retrying transient legacy-modules read failures (FU-SOT-LEGACY-READ-RETRY). */
+export const LEGACY_RETRY_DELAYS_MS = [5_000, 15_000, 30_000] as const;
+
+function isRetryableFailure(status: number | undefined): boolean {
+  return status === undefined || status === 0 || status === 408 || status === 429 || status >= 500;
+}
 
 /** All legacy hidden-module keys for the business on screen (fail closed). */
 export function useLegacyModules(enabled = true): LegacyModulesListState {
@@ -88,18 +94,78 @@ export function useLegacyModules(enabled = true): LegacyModulesListState {
   useEffect(() => {
     if (!enabled || !selection || selection === HYDRATING || answers.has(selection)) return;
     const businessId = selection.slice(selection.indexOf("\n") + 1);
-    // A later selection (another business or member) disposes this read: its reply is then dropped.
+    // A later selection (another business or member) disposes this read: its reply and any pending retry are dropped.
     let disposed = false;
-    const settle = (modules: readonly string[] | null) => {
-      if (disposed) return;
-      if (modules) answers.set(selection, modules);
-      setRead({ selection, modules: modules ?? EMPTY_MODULES });
+    let inFlight = false;
+    let retryIndex = 0;
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    let listeningOnline = false;
+
+    const clearPendingRetry = () => {
+      if (retryTimer !== null) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      if (listeningOnline) {
+        window.removeEventListener("online", onOnline);
+        listeningOnline = false;
+      }
     };
-    fetchLegacyModules(businessId)
-      .then(({ data, error }) => settle(error ? null : moduleList(data)))
-      .catch(() => settle(null));
+
+    const onOnline = () => {
+      if (disposed || inFlight || answers.has(selection)) return;
+      if (retryTimer !== null) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      attemptRead();
+    };
+
+    const scheduleRetry = () => {
+      if (disposed || answers.has(selection)) return;
+      if (!listeningOnline) {
+        window.addEventListener("online", onOnline);
+        listeningOnline = true;
+      }
+      if (retryIndex < LEGACY_RETRY_DELAYS_MS.length && retryTimer === null) {
+        const delay = LEGACY_RETRY_DELAYS_MS[retryIndex++];
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          if (!disposed && !inFlight && !answers.has(selection)) attemptRead();
+        }, delay);
+      }
+    };
+
+    const settle = (modules: readonly string[] | null, retryable: boolean) => {
+      inFlight = false;
+      if (disposed) return;
+      if (modules) {
+        clearPendingRetry();
+        answers.set(selection, modules);
+        setRead({ selection, modules });
+        return;
+      }
+      setRead({ selection, modules: EMPTY_MODULES });
+      if (retryable) scheduleRetry();
+    };
+
+    const attemptRead = () => {
+      inFlight = true;
+      fetchLegacyModules(businessId)
+        .then(({ data, error, status }) => {
+          if (error) {
+            settle(null, isRetryableFailure(status));
+            return;
+          }
+          settle(moduleList(data), false);
+        })
+        .catch(() => settle(null, true));
+    };
+
+    attemptRead();
     return () => {
       disposed = true;
+      clearPendingRetry();
     };
   }, [enabled, selection]);
 

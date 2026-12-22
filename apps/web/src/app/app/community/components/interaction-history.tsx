@@ -13,6 +13,7 @@ import {
   type ReviewableTransaction,
 } from "@/lib/client";
 import { ReviewModal } from "./review-modal";
+import { showRefusal } from "@/lib/failure-kit";
 
 interface InteractionHistoryProps {
   businessId: string;
@@ -106,19 +107,21 @@ export function InteractionHistorySection({ businessId, otherBusinessId, otherBu
     isPublic: boolean;
   }) => {
     if (!reviewTarget) return;
-    await createCommunityReview(businessId, {
+    const res = await createCommunityReview(businessId, {
       revieweeBusinessId: otherBusinessId,
       transactionType: reviewTarget.type,
       transactionId: reviewTarget.id,
       ...data,
     });
+    if (showRefusal(res, { what: "submit this review" })) return;
     await loadAll();
   };
 
   const handleReferralOutcome = async (referralId: string, outcome: "CONVERTED" | "NOT_CONVERTED") => {
     setBusyId(referralId);
     try {
-      await markReferralOutcome(businessId, referralId, outcome);
+      const res = await markReferralOutcome(businessId, referralId, outcome);
+      if (showRefusal(res, { what: "update this referral outcome" })) return;
       await loadAll();
     } finally {
       setBusyId(null);

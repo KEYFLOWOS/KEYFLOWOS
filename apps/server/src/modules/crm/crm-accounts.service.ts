@@ -1,7 +1,8 @@
 import { BadRequestException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
+import type { ModuleLevelActor } from '../../core/auth/member-module-level';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { boundMemberOpensContacts } from './crm-deals.service';
+import { boundMemberOpensContacts, boundMemberReadsRevenue, stripDealValue } from './crm-deals.service';
 
 export type AccountListFilters = {
   businessId: string;
@@ -13,6 +14,7 @@ export type AccountListFilters = {
   lastActivityWithinDays?: number;
   skip?: number;
   take?: number;
+  actor?: ModuleLevelActor;
 };
 
 export interface AccountSummary {
@@ -31,8 +33,8 @@ export interface AccountSummary {
   // rollup counters (best-effort, populated by listAccounts)
   contactCount: number;
   dealCount: number;
-  openDealValue: number;
-  lifetimeRevenue: number;
+  openDealValue?: number;
+  lifetimeRevenue?: number;
   currency: string;
   lastActivityAt: string | null;
   nextActionAt: string | null;
@@ -44,10 +46,10 @@ export interface AccountInsight {
   computedAt: string;
   /** Human-readable rollup summary suitable for an "Account Insight" card. */
   summary: string;
-  lifetimeRevenue: number;
+  lifetimeRevenue?: number;
   currency: string;
   dealCount: number;
-  openDealValue: number;
+  openDealValue?: number;
   winRate: number;
   contactCount: number;
   primaryContactId: string | null;
@@ -195,6 +197,10 @@ export class CrmAccountsService {
   // ---------------------------------------------------------------------------
 
   async listAccounts(filters: AccountListFilters): Promise<{ accounts: AccountSummary[]; total: number }> {
+    const readsRevenue = await boundMemberReadsRevenue(this.prisma, filters.businessId, filters.actor);
+    if (!readsRevenue && filters.minDealValue != null) {
+      return { accounts: [], total: 0 };
+    }
     const where: Prisma.AccountWhereInput = {
       businessId: filters.businessId,
       deletedAt: null,
@@ -265,8 +271,8 @@ export class CrmAccountsService {
       if (!d.accountId) continue;
       const cur = dealAgg.get(d.accountId) ?? { count: 0, openValue: 0, lifetimeRevenue: 0, currency: d.currency };
       cur.count += 1;
-      if (d.status === 'OPEN') cur.openValue += Number(d.value ?? 0);
-      if (d.status === 'WON') cur.lifetimeRevenue += Number(d.value ?? 0);
+      if (readsRevenue && d.status === 'OPEN') cur.openValue += Number(d.value ?? 0);
+      if (readsRevenue && d.status === 'WON') cur.lifetimeRevenue += Number(d.value ?? 0);
       cur.currency = d.currency;
       dealAgg.set(d.accountId, cur);
     }
@@ -304,16 +310,20 @@ export class CrmAccountsService {
         updatedAt: a.updatedAt.toISOString(),
         contactCount: contactCountByAccount.get(a.id) ?? 0,
         dealCount: dealStats?.count ?? 0,
-        openDealValue: dealStats?.openValue ?? 0,
-        lifetimeRevenue: dealStats?.lifetimeRevenue ?? 0,
+        ...(readsRevenue
+          ? {
+              openDealValue: dealStats?.openValue ?? 0,
+              lifetimeRevenue: dealStats?.lifetimeRevenue ?? 0,
+            }
+          : {}),
         currency: dealStats?.currency ?? 'TTD',
         lastActivityAt: lastActivity.get(a.id)?.toISOString() ?? null,
         nextActionAt: nextActionByAccount.get(a.id)?.toISOString() ?? null,
       };
     });
 
-    if (filters.minDealValue != null) {
-      summaries = summaries.filter((s) => s.openDealValue + s.lifetimeRevenue >= filters.minDealValue!);
+    if (readsRevenue && filters.minDealValue != null) {
+      summaries = summaries.filter((s) => (s.openDealValue ?? 0) + (s.lifetimeRevenue ?? 0) >= filters.minDealValue!);
     }
     if (filters.lastActivityWithinDays != null) {
       const cutoff = Date.now() - filters.lastActivityWithinDays * 86_400_000;
@@ -327,7 +337,7 @@ export class CrmAccountsService {
   // Detail rollup
   // ---------------------------------------------------------------------------
 
-  async getAccountDetail(input: { businessId: string; accountId: string }) {
+  async getAccountDetail(input: { businessId: string; accountId: string; actor?: ModuleLevelActor }) {
     return (await this.accountView(input)).detail;
   }
 
@@ -343,11 +353,17 @@ export class CrmAccountsService {
    * account's primary contact is withheld when it is such a contact. The
    * account's contacts are read in full, so the ids that remain bound its
    * timeline exactly.
+   *
+   * FU-L-055 (D-234): when the reader lacks revenue:read, deal values and
+   * money aggregates (openDealValue, lifetimeRevenue) are omitted.
    */
-  private async accountView(input: { businessId: string; accountId: string }) {
-    const account = await this.db.account.findFirst({
-      where: { id: input.accountId, businessId: input.businessId, deletedAt: null },
-    });
+  private async accountView(input: { businessId: string; accountId: string; actor?: ModuleLevelActor }) {
+    const [account, readsRevenue] = await Promise.all([
+      this.db.account.findFirst({
+        where: { id: input.accountId, businessId: input.businessId, deletedAt: null },
+      }),
+      boundMemberReadsRevenue(this.prisma, input.businessId, input.actor),
+    ]);
     if (!account) throw new NotFoundException('Account not found');
 
     const [accountContacts, accountDeals] = await Promise.all([
@@ -377,14 +393,14 @@ export class CrmAccountsService {
       account.primaryContactId,
     ]);
     const contacts = opens ? accountContacts.filter((c) => opens(c.id)) : accountContacts;
-    const deals = opens ? accountDeals.filter((d) => opens(d.contactId)) : accountDeals;
+    const visibleDeals = opens ? accountDeals.filter((d) => opens(d.contactId)) : accountDeals;
     const primaryContactId = opens && account.primaryContactId && !opens(account.primaryContactId) ? null : account.primaryContactId;
     const eventContact: Prisma.ContactWhereInput = {
       accountId: account.id,
       deletedAt: null,
       ...(opens ? { id: { in: contacts.map((c) => c.id) } } : {}),
     };
-    const recentEvents = await this.db.contactEvent.findMany({
+    const rawEvents = await this.db.contactEvent.findMany({
       where: { businessId: input.businessId, contact: eventContact },
       orderBy: { createdAt: 'desc' },
       take: 50,
@@ -393,15 +409,26 @@ export class CrmAccountsService {
         contact: { select: { id: true, firstName: true, lastName: true, displayName: true } },
       },
     });
+    const recentEvents = readsRevenue
+      ? rawEvents
+      : rawEvents.map((ev) => {
+          if (ev.data && typeof ev.data === 'object' && !Array.isArray(ev.data) && 'value' in (ev.data as Record<string, unknown>)) {
+            const { value: _withheld, ...restData } = ev.data as Record<string, unknown>;
+            void _withheld;
+            return { ...ev, data: restData };
+          }
+          return ev;
+        });
 
-    const wonDeals = deals.filter((d) => d.status === 'WON');
-    const lostDeals = deals.filter((d) => d.status === 'LOST');
-    const openDeals = deals.filter((d) => d.status === 'OPEN');
+    const wonDeals = visibleDeals.filter((d) => d.status === 'WON');
+    const lostDeals = visibleDeals.filter((d) => d.status === 'LOST');
+    const openDeals = visibleDeals.filter((d) => d.status === 'OPEN');
     const closed = wonDeals.length + lostDeals.length;
     const winRate = closed > 0 ? Math.round((wonDeals.length / closed) * 100) : 0;
-    const lifetimeRevenue = wonDeals.reduce((sum, d) => sum + Number(d.value ?? 0), 0);
-    const openDealValue = openDeals.reduce((sum, d) => sum + Number(d.value ?? 0), 0);
-    const currency = deals[0]?.currency ?? 'TTD';
+    const lifetimeRevenue = readsRevenue ? wonDeals.reduce((sum, d) => sum + Number(d.value ?? 0), 0) : 0;
+    const openDealValue = readsRevenue ? openDeals.reduce((sum, d) => sum + Number(d.value ?? 0), 0) : 0;
+    const currency = visibleDeals[0]?.currency ?? 'TTD';
+    const deals = readsRevenue ? visibleDeals : visibleDeals.map((d) => stripDealValue(d));
 
     // Communication frequency: events per month over last 90 days.
     const sinceMs = Date.now() - 90 * 86_400_000;
@@ -439,12 +466,11 @@ export class CrmAccountsService {
       recentEvents,
       rollup: {
         contactCount: contacts.length,
-        dealCount: deals.length,
+        dealCount: visibleDeals.length,
         openDealCount: openDeals.length,
         wonDealCount: wonDeals.length,
         lostDealCount: lostDeals.length,
-        openDealValue,
-        lifetimeRevenue,
+        ...(readsRevenue ? { openDealValue, lifetimeRevenue } : {}),
         currency,
         winRate,
         eventsPerMonth: Math.round(eventsPerMonth * 10) / 10,
@@ -452,15 +478,15 @@ export class CrmAccountsService {
         nextAction,
       },
     };
-    return { detail, eventContact };
+    return { detail, eventContact, readsRevenue };
   }
 
   // ---------------------------------------------------------------------------
   // Account Insight (reuses InsightSnapshot-style payload shape)
   // ---------------------------------------------------------------------------
 
-  async getAccountInsight(businessId: string, accountId: string): Promise<AccountInsight> {
-    const { detail, eventContact } = await this.accountView({ businessId, accountId });
+  async getAccountInsight(businessId: string, accountId: string, actor?: ModuleLevelActor): Promise<AccountInsight> {
+    const { detail, eventContact, readsRevenue } = await this.accountView({ businessId, accountId, actor });
     const { account, contacts, rollup } = detail;
 
     // W9-CRM-RESIDUALS review SEC-W9CR-2 (D-37): over the account's contacts the
@@ -474,17 +500,21 @@ export class CrmAccountsService {
     });
 
     const tags: string[] = [];
-    if (rollup.lifetimeRevenue >= 10_000) tags.push('high-value');
-    if (rollup.openDealValue > 0) tags.push(`${rollup.openDealCount} open ${rollup.openDealCount === 1 ? 'deal' : 'deals'}`);
+    if (readsRevenue && (rollup.lifetimeRevenue ?? 0) >= 10_000) tags.push('high-value');
+    if (readsRevenue ? (rollup.openDealValue ?? 0) > 0 : rollup.openDealCount > 0) {
+      tags.push(`${rollup.openDealCount} open ${rollup.openDealCount === 1 ? 'deal' : 'deals'}`);
+    }
     if (rollup.winRate >= 60) tags.push('reliable-buyer');
     if (recentInteractionCount30d === 0 && rollup.dealCount > 0) tags.push('cooling-off');
 
     const summaryParts: string[] = [];
     summaryParts.push(`${account.name} has ${rollup.contactCount} contact${rollup.contactCount === 1 ? '' : 's'} and ${rollup.dealCount} deal${rollup.dealCount === 1 ? '' : 's'} on file.`);
-    if (rollup.lifetimeRevenue > 0) {
-      summaryParts.push(`Lifetime revenue is ${rollup.currency} ${rollup.lifetimeRevenue.toFixed(0)} (win rate ${rollup.winRate}%).`);
-    } else if (rollup.openDealValue > 0) {
-      summaryParts.push(`No closed-won revenue yet but ${rollup.currency} ${rollup.openDealValue.toFixed(0)} sits in the open pipeline.`);
+    if (readsRevenue) {
+      if ((rollup.lifetimeRevenue ?? 0) > 0) {
+        summaryParts.push(`Lifetime revenue is ${rollup.currency} ${(rollup.lifetimeRevenue ?? 0).toFixed(0)} (win rate ${rollup.winRate}%).`);
+      } else if ((rollup.openDealValue ?? 0) > 0) {
+        summaryParts.push(`No closed-won revenue yet but ${rollup.currency} ${(rollup.openDealValue ?? 0).toFixed(0)} sits in the open pipeline.`);
+      }
     }
     if (recentInteractionCount30d > 0) {
       summaryParts.push(`${recentInteractionCount30d} interaction${recentInteractionCount30d === 1 ? '' : 's'} in the last 30 days.`);
@@ -498,10 +528,14 @@ export class CrmAccountsService {
       version: ACCOUNT_INSIGHT_VERSION,
       computedAt: new Date().toISOString(),
       summary: summaryParts.join(' '),
-      lifetimeRevenue: rollup.lifetimeRevenue,
+      ...(readsRevenue
+        ? {
+            lifetimeRevenue: rollup.lifetimeRevenue,
+            openDealValue: rollup.openDealValue,
+          }
+        : {}),
       currency: rollup.currency,
       dealCount: rollup.dealCount,
-      openDealValue: rollup.openDealValue,
       winRate: rollup.winRate,
       contactCount: rollup.contactCount,
       primaryContactId: primary?.id ?? null,
@@ -717,7 +751,8 @@ export class CrmAccountsService {
    * Returns one row per account with rollup counters; deals without an account
    * are grouped under a synthetic "Unassigned" bucket using companyName fallback.
    */
-  async dealsByAccount(businessId: string) {
+  async dealsByAccount(businessId: string, actor?: ModuleLevelActor) {
+    const readsRevenue = await boundMemberReadsRevenue(this.prisma, businessId, actor);
     const deals = await this.db.deal.findMany({
       where: { businessId, deletedAt: null },
       select: { accountId: true, status: true, value: true, currency: true, companyName: true },
@@ -748,8 +783,8 @@ export class CrmAccountsService {
         buckets.set(key, bucket);
       }
       bucket.count += 1;
-      if (d.status === 'OPEN') bucket.openValue += Number(d.value ?? 0);
-      if (d.status === 'WON') bucket.wonValue += Number(d.value ?? 0);
+      if (readsRevenue && d.status === 'OPEN') bucket.openValue += Number(d.value ?? 0);
+      if (readsRevenue && d.status === 'WON') bucket.wonValue += Number(d.value ?? 0);
       bucket.currency = d.currency;
       if (d.accountId) accountIds.add(d.accountId);
     }
@@ -763,6 +798,17 @@ export class CrmAccountsService {
       for (const bucket of buckets.values()) {
         if (bucket.accountId) bucket.label = nameById.get(bucket.accountId) ?? bucket.label;
       }
+    }
+
+    if (!readsRevenue) {
+      const sorted = [...buckets.values()]
+        .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+        .map(({ openValue: _o, wonValue: _w, ...rest }) => {
+          void _o;
+          void _w;
+          return rest;
+        });
+      return { buckets: sorted, moneyWithheld: true as const };
     }
 
     return {

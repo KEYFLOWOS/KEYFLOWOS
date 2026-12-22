@@ -9,6 +9,7 @@ import { SeoGoogleAnalyticsService } from './seo-ga4.service';
 import { SeoContentService } from './seo-content.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { SeoAdminGuard } from './seo-admin.guard';
 import {
@@ -192,6 +193,8 @@ export class SeoController {
     return this.content.detectContentGaps(businessId);
   }
 
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get('businesses/:businessId/revenue-attribution')
   getRevenueAttribution(@Param('businessId') businessId: string) {
     return this.seo.getRevenueAttribution(businessId);

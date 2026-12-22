@@ -121,15 +121,18 @@ export interface PrismaSagaAndIdempotencyClient {
   };
 }
 
+import { ComputeSidecarClient } from './compute-sidecar.client';
+
 /**
- * Bridges pure zero-dependency E01/E02/E03/E09 kernels into NestJS runtime services
- * and `/admin/ops` homeostasis telemetry.
+ * Bridges pure zero-dependency E01/E02/E03/E09 kernels and the E04/E06 Python
+ * compute sidecar into NestJS runtime services and `/admin/ops` homeostasis telemetry.
  */
 @Injectable()
 export class DeterministicRuntimeService {
   readonly breakers: CircuitBreakerRegistry;
   readonly fairnessLimiter: TokenBucketFairnessLimiter;
   readonly conflictLedger: ConflictLedger;
+  private readonly computeClient: ComputeSidecarClient;
 
   constructor(
     @Optional()
@@ -141,6 +144,9 @@ export class DeterministicRuntimeService {
       readonly tenantCapacity?: number;
       readonly tenantRefillPerSecond?: number;
     },
+    @Optional()
+    @Inject(ComputeSidecarClient)
+    computeClient?: ComputeSidecarClient,
   ) {
     this.breakers = new CircuitBreakerRegistry({
       clock: options?.clock,
@@ -154,6 +160,19 @@ export class DeterministicRuntimeService {
       refillPerSecond: options?.tenantRefillPerSecond ?? 10,
     });
     this.conflictLedger = new ConflictLedger();
+    this.computeClient = computeClient ?? new ComputeSidecarClient({ clock: options?.clock });
+  }
+
+  optimizeStaffRoster(input: Parameters<ComputeSidecarClient['optimizeRoster']>[0]) {
+    return this.computeClient.optimizeRoster(input);
+  }
+
+  optimizeDeliveryRoutes(input: Parameters<ComputeSidecarClient['optimizeVrptw']>[0]) {
+    return this.computeClient.optimizeVrptw(input);
+  }
+
+  simulateOperationsQueue(input: Parameters<ComputeSidecarClient['simulateQueue']>[0]) {
+    return this.computeClient.simulateQueue(input);
   }
 
   signPlanClearance(input: Parameters<typeof signPlanClearanceEnvelope>[0]) {

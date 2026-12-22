@@ -3,7 +3,7 @@ import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { TemporalFlowService } from '../temporal-flow/temporal-flow.service';
-import type { GenomeIntegrityResult } from '../blueprint/blueprint.types';
+import type { GenomeIntegrityResult } from '../../core/blueprint/blueprint.types';
 import type {
   ConstitutionStaleness,
   ConstitutionVersionData,

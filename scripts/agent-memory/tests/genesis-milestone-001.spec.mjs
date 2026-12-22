@@ -9,8 +9,8 @@ describe('KEY-GENESIS-001 (KG-08 / Initial Milestone): Reproducible end-to-end i
     assert.equal(proof.schema, 'keyflowos.genesis.milestone-001.v1');
     assert.equal(proof.status, 'COMPLETED_AND_VERIFIED_IN_ISOLATION');
 
-    // Stage 2: Discovery & real 529-clause constitution lookup
-    assert.equal(proof.discoveredDeficiency.constitutionTotalClausesInspected, 529);
+    // Stage 2: Discovery & real 563-clause constitution lookup
+    assert.equal(proof.discoveredDeficiency.constitutionTotalClausesInspected, 563);
     assert.notEqual(proof.discoveredDeficiency.redExitCode, 0);
     assert.match(proof.discoveredDeficiency.redOutputSha256, /^[a-f0-9]{64}$/);
 

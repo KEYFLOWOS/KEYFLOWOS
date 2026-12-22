@@ -21,6 +21,7 @@ import {
 } from "@keyflow/shared";
 import { createApprovalRequest } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal, answerFromThrown } from "@/lib/failure-kit";
 
 interface GovernanceScreeningPanelProps {
   onApprovalCreated?: () => void;
@@ -106,7 +107,7 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
         return { parseError: "Payload must be a JSON object.", result: null };
       }
       return { parseError: null, result: validateCustomOrder(activeSchema, parsed) };
-    } catch {
+    } catch (__nfErr) { console.warn(`[governance-screening-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return { parseError: "Invalid JSON syntax.", result: null };
     }
   }, [activeSchema, orderPayloadJson]);
@@ -121,16 +122,18 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
       const flagSummary = contractEvaluation.flags
         .map((f) => `[${f.severity}] ${f.code}: ${f.recommendation}`)
         .join("\n");
-      await createApprovalRequest(businessId, {
+      const res = await createApprovalRequest(businessId, {
         requestType: "contract_legal_escalation",
         title: `Contract Risk Escalation: ${contractTitle} (${contractEvaluation.riskLevel} · ${contractEvaluation.riskScore}/100)`,
         description: `${contractEvaluation.escalationReason ?? "Contract review submitted."}\n\n${flagSummary}`,
         steps: [{ stepOrder: 0, approverId: "legal_owner_review" }],
       });
+      if (showRefusal(res, { what: "submit this contract legal escalation" })) return;
       toast.success("Contract legal escalation submitted to Approvals queue.");
       onApprovalCreated?.();
-    } catch {
-      toast.error("Failed to create contract approval request.");
+    } catch (err) {
+      console.warn(`[governance-screening-panel] non-fatal error:`, err instanceof Error ? err.message : String(err));
+      showRefusal(answerFromThrown(err), { what: "submit this contract legal escalation" });
     } finally {
       setSubmittingContract(false);
     }
@@ -143,16 +146,18 @@ export function GovernanceScreeningPanel({ onApprovalCreated }: GovernanceScreen
     }
     setSubmittingRuleId(proposalId);
     try {
-      await createApprovalRequest(businessId, {
+      const res = await createApprovalRequest(businessId, {
         requestType: "business_rule_proposal",
         title: `Proposed ${category} Rule (${proposalId})`,
         description: `${statement}\n\nGovernance invariant: Extracted deterministically from transcript; never auto-applied until human owner approval.`,
         steps: [{ stepOrder: 0, approverId: "owner_policy_review" }],
       });
+      if (showRefusal(res, { what: "submit this rule proposal" })) return;
       toast.success("Rule proposal queued for owner approval.");
       onApprovalCreated?.();
-    } catch {
-      toast.error("Failed to submit rule proposal.");
+    } catch (err) {
+      console.warn(`[governance-screening-panel] non-fatal error:`, err instanceof Error ? err.message : String(err));
+      showRefusal(answerFromThrown(err), { what: "submit this rule proposal" });
     } finally {
       setSubmittingRuleId(null);
     }

@@ -93,13 +93,15 @@ export class AuthorityInventoryService {
    * nobody could produce before.
    */
   async classifyGrantors(): Promise<GrantorFinding[]> {
-    const grants = await this.pageAll((cursor) =>
+    const grants = await this.pageAll((lastId) =>
       this.db.authorityGrant.findMany({
-        where: { revokedAt: null },
+        where: {
+          revokedAt: null,
+          ...(lastId ? { id: { gt: lastId } } : {}),
+        },
         select: { id: true, businessId: true, granteeType: true, scope: true, grantorId: true },
         orderBy: { id: 'asc' },
         take: AuthorityInventoryService.PAGE,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       }),
     );
     if (grants.length === 0) return [];
@@ -118,13 +120,17 @@ export class AuthorityInventoryService {
     const grantorTiers = new Map<string, number>();
     for (const [businessId, ids] of byBusiness) {
       for (const batch of chunk([...ids], AuthorityInventoryService.PAGE)) {
-        const found = await this.pageAll((cursor) =>
+        const found = await this.pageAll((lastId) =>
           this.db.membership.findMany({
-            where: { id: { in: batch }, businessId },
+            where: {
+              AND: [
+                { id: { in: batch }, businessId },
+                ...(lastId ? [{ id: { gt: lastId } }] : []),
+              ],
+            },
             select: { id: true, role: true, permissionScopes: true, maxApprovalTier: true },
             orderBy: { id: 'asc' },
             take: AuthorityInventoryService.PAGE,
-            ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
           }),
         );
         for (const m of found) grantorTiers.set(`${businessId}:${m.id}`, resolveMembershipApprovalTier(m).tier);
@@ -178,19 +184,22 @@ export class AuthorityInventoryService {
    * the guard reads the copy and `JobRolePolicyService` reads the live role.
    */
   async classifyStaleCopies(): Promise<StaleCopyFinding[]> {
-    const memberships = await this.pageAll((cursor) =>
+    const memberships = await this.pageAll((lastId) =>
       this.db.membership.findMany({
+        ...(lastId ? { where: { id: { gt: lastId } } } : {}),
         select: { id: true, businessId: true, role: true, permissionScopes: true },
         orderBy: { id: 'asc' },
         take: AuthorityInventoryService.PAGE,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       }),
     );
     if (memberships.length === 0) return [];
 
-    const assignments = await this.pageAll((cursor) =>
+    const assignments = await this.pageAll((lastId) =>
       this.db.orgAssignment.findMany({
-        where: { membershipId: { in: memberships.map((m) => m.id) } },
+        where: {
+          membershipId: { in: memberships.map((m) => m.id) },
+          ...(lastId ? { id: { gt: lastId } } : {}),
+        },
         select: {
           id: true,
           membershipId: true,
@@ -199,7 +208,6 @@ export class AuthorityInventoryService {
         },
         orderBy: { id: 'asc' },
         take: AuthorityInventoryService.PAGE,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       }),
     );
 
@@ -258,22 +266,25 @@ export class AuthorityInventoryService {
   }
 
   /**
-   * Pages on a stable id cursor and stops on an EMPTY page.
+   * Pages on a keyset id bound (`where: { id: { gt: lastId } }`) and stops on an EMPTY page.
    *
-   * Not a short page. `defaultTakeExtension` can hand back fewer rows than `take` asked
-   * for, and treating that as the end silently truncates the inventory — which is how
-   * an authority report grows a blind spot the size of whatever the cap hid.
+   * Keyset paging rather than Prisma `cursor: { id }, skip: 1` (FU-L-006): if the last row
+   * of page N is deleted before page N+1 runs, Prisma cursor paging returns `[]` and stops
+   * early, whereas `id > lastId` still yields every remaining row.
+   *
+   * Stops on empty rather than a short page: `defaultTakeExtension` can hand back fewer rows
+   * than `take` asked for, and treating that as the end silently truncates the inventory.
    */
   private async pageAll<T extends { id: string }>(
-    fetch: (cursor: string | undefined) => Promise<T[]>,
+    fetch: (lastId: string | undefined) => Promise<T[]>,
   ): Promise<T[]> {
     const out: T[] = [];
-    let cursor: string | undefined;
+    let lastId: string | undefined;
     for (;;) {
-      const page = await fetch(cursor);
+      const page = await fetch(lastId);
       if (page.length === 0) break;
       out.push(...page);
-      cursor = page[page.length - 1].id;
+      lastId = page[page.length - 1].id;
     }
     return out;
   }

@@ -6,7 +6,14 @@
     "proposedUse": "Policy normalization; finite Boolean rules",
     "engineBinding": "E03/E10",
     "acceptance": "Prove deny precedence; exhaustive small domains.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "architecture/formal/crown-jewel-invariants.smt2"
+    ],
+    "proofSpecs": [
+      "architecture/formal/verify_invariants.py"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-02",
@@ -51,7 +58,15 @@
     "proposedUse": "Financial/simulation numerical kernels",
     "engineBinding": "E03/E06",
     "acceptance": "Exact money; error bounds; NaN handling.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "packages/db/prisma/schema.prisma"
+    ],
+    "proofSpecs": [
+      "scripts/ci/float-money-columns.spec.mjs",
+      "scripts/ci/money-decimal-fields.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-07",
@@ -69,7 +84,14 @@
     "proposedUse": "Uncertainty and risk estimates",
     "engineBinding": "E05/E06",
     "acceptance": "Calibration, interval coverage, drift.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-09",
@@ -78,7 +100,14 @@
     "proposedUse": "Dependency, impact and routing graph",
     "engineBinding": "E07/E04",
     "acceptance": "Cycle, unreachable, multi-tenant tests.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "scripts/ci/module-dag-lib.mjs"
+    ],
+    "proofSpecs": [
+      "scripts/ci/module-dag-ratchet.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-10",
@@ -87,7 +116,14 @@
     "proposedUse": "Stateful business and parsing contracts",
     "engineBinding": "E01/E08",
     "acceptance": "Forbidden transitions, malformed tokens.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/phase-b-engines.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-11",
@@ -132,7 +168,14 @@
     "proposedUse": "Rosters, calendars, policy consistency",
     "engineBinding": "E04/E10",
     "acceptance": "Unsat cases; independent solution checker.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "scripts/rd/evaluators/e04-dispatch-evaluator.mjs"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/u07-rd-lab-e04-pilot.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-16",
@@ -155,7 +198,7 @@
   {
     "id": "R-18",
     "division": "Queueing theory",
-    "mechanisms": "Little\u2019s law, queue models",
+    "mechanisms": "Little’s law, queue models",
     "proposedUse": "Clinic and service capacity",
     "engineBinding": "E06/E09",
     "acceptance": "Compare observed queues; stability assumptions.",
@@ -168,7 +211,15 @@
     "proposedUse": "Worker shifts and background jobs",
     "engineBinding": "E04/E09",
     "acceptance": "Deadlines, starvation and conflicts.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/scheduling/occurrence-claim.ts",
+      "scripts/rd/evaluators/e04-dispatch-evaluator.mjs"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/u07-rd-lab-e04-pilot.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-20",
@@ -183,10 +234,17 @@
     "id": "R-21",
     "division": "Cybernetics",
     "mechanisms": "Feedback, regulation",
-    "proposedUse": "Measure\u2013decide\u2013act control",
+    "proposedUse": "Measure–decide–act control",
     "engineBinding": "E09",
     "acceptance": "Step disturbances; bounded response.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/deterministic/genesis-cognitive-router.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/genesis-router-and-mission.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-22",
@@ -195,7 +253,14 @@
     "proposedUse": "Backpressure and workload control",
     "engineBinding": "E09",
     "acceptance": "Oscillation, saturation, recovery.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "scripts/ci/gate-ledger-monotonic.mjs"
+    ],
+    "proofSpecs": [
+      "scripts/ci/gate-ledger-monotonic.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-23",
@@ -249,7 +314,14 @@
     "proposedUse": "Algorithm and configuration discovery",
     "engineBinding": "E10",
     "acceptance": "Frozen evaluator; equal budgets; holdout.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "scripts/rd/archive/e04-map-elites-lab.mjs"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/u07-rd-lab-e04-pilot.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-29",
@@ -276,7 +348,15 @@
     "proposedUse": "Multi-agent handoffs and event ordering",
     "engineBinding": "E02/E07",
     "acceptance": "Partitions; duplicates; no false acceptance.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/deterministic/durable-outbox.service.ts",
+      "apps/server/src/core/deterministic/prisma-outbox-store.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/wave3b-durable-outbox.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-32",
@@ -294,7 +374,14 @@
     "proposedUse": "Tenant data and evidence store",
     "engineBinding": "E03/E07",
     "acceptance": "Direct SQL, isolation, cross-tenant rejection.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "packages/db/prisma/schema.prisma"
+    ],
+    "proofSpecs": [
+      "scripts/ci/rls-tenant-coverage.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-34",
@@ -321,7 +408,14 @@
     "proposedUse": "Spec-to-module generation",
     "engineBinding": "E10",
     "acceptance": "Generated code reproducible; no hand-edited drift.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "scripts/module-factory/factory.spec.mjs"
+    ],
+    "proofSpecs": [
+      "scripts/module-factory/factory.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-37",
@@ -330,7 +424,14 @@
     "proposedUse": "Durable notifications and integrations",
     "engineBinding": "E02",
     "acceptance": "Commit/crash/duplicate/ordering cases.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/deterministic/durable-outbox.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/wave4c-outbox-email-whatsapp.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-38",
@@ -339,7 +440,14 @@
     "proposedUse": "Business lifecycle composition",
     "engineBinding": "E01/E02",
     "acceptance": "Deadlocks, compensation, terminal states.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/deterministic/genesis-mission-orchestrator.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/genesis-router-and-mission.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-39",
@@ -348,7 +456,14 @@
     "proposedUse": "Capacity and finance scenarios",
     "engineBinding": "E06",
     "acceptance": "Conservation; seeds; out-of-sample calibration.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/core/deterministic/compute-sidecar.client.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/phase-d-compute-client.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-40",
@@ -357,7 +472,15 @@
     "proposedUse": "Tenant, approval and side-effect authority",
     "engineBinding": "E03",
     "acceptance": "Direct bypass, stale role, fail-closed tests.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/modules/key-autonomy/action-boundary/key-action-boundary.service.ts"
+    ],
+    "proofSpecs": [
+      "scripts/ci/off-http-tenant-context.spec.mjs",
+      "scripts/ci/rls-tenant-coverage.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-41",
@@ -366,7 +489,14 @@
     "proposedUse": "Safety invariant proof obligations",
     "engineBinding": "E10",
     "acceptance": "Model refinement; mutation counterexamples.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "architecture/formal/verify_invariants.py"
+    ],
+    "proofSpecs": [
+      "architecture/formal/verify_invariants.py"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-42",
@@ -375,7 +505,14 @@
     "proposedUse": "Independent evidence and regression",
     "engineBinding": "E10",
     "acceptance": "Fault injection detects removed guard.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "scripts/ci/cca-enforcement.spec.mjs"
+    ],
+    "proofSpecs": [
+      "scripts/ci/cca-enforcement.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-43",
@@ -411,7 +548,14 @@
     "proposedUse": "Research-to-workforce traceability",
     "engineBinding": "E07",
     "acceptance": "Provenance and contradictory claims.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "packages/shared/constitution/ONTOLOGY.json"
+    ],
+    "proofSpecs": [
+      "scripts/ci/constitution-ratchets.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-47",
@@ -420,7 +564,14 @@
     "proposedUse": "Search across approved documents",
     "engineBinding": "E07",
     "acceptance": "Recall@k, nDCG, tenant isolation.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "apps/server/src/modules/ai/semantic-memory.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/core/deterministic/p1-memory-e07-unification.spec.ts"
+    ],
+    "reconciledAnchor": "origin/main@662c09546"
   },
   {
     "id": "R-48",

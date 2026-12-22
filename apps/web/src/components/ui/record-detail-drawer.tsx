@@ -174,6 +174,10 @@ export function RecordDetailDrawer({
     );
   };
 
+  // FU-CED-DRAWER-ANIMATION-PHONE: match SideSheet's shape — both axes are declared offscreen and animate always
+  // targets { x: 0, y: 0 } so a slide begun before useIsMobile flips on <640px phones can never leave x stuck at 100%.
+  const offscreen = isMobile ? { x: 0, y: "100%" } : { x: "100%", y: 0 };
+
   return (
     <AnimatePresence>
       {open && (
@@ -195,9 +199,9 @@ export function RecordDetailDrawer({
           />
 
           <motion.div
-            initial={isMobile ? { y: "100%" } : { x: "100%" }}
-            animate={isMobile ? { y: 0 } : { x: 0 }}
-            exit={isMobile ? { y: "100%" } : { x: "100%" }}
+            initial={offscreen}
+            animate={{ x: 0, y: 0 }}
+            exit={offscreen}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
             ref={panelRef}
             tabIndex={-1}

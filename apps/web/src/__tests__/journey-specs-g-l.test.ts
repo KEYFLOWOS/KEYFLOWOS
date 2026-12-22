@@ -383,14 +383,65 @@ describe("framingRefused: whether a page's answer forbids another site to frame 
     const from = g9.indexOf(`test.step("Your page's preview shows the store"`);
     expect(from).toBeGreaterThan(-1);
     const step = g9.slice(from, g9.indexOf("\n    });", from));
-    const wait = step.search(/await expect\(doors\([^\n]*\.first\(\), "[^"]*"\)\.toBeVisible\(\);/);
+    const waitMatch = step.match(/await expect\(doors\(\/([^/\n]+)\/([gimsuy]*)\)\.first\(\), "[^"]*"\)\.toBeVisible\(\);/);
+    const wait = waitMatch ? (waitMatch.index ?? -1) : -1;
     const loop = step.search(/for \(const tab of \[/);
     expect(wait, "a web-first wait for Your page's doors").toBeGreaterThan(-1);
     expect(loop).toBeGreaterThan(-1);
     expect(wait, "the wait comes before the doors are listed").toBeLessThan(loop);
+    // FU-E2E-G9-GUARD-NAMES: pin the actual Your page door names the wait looks for.
+    const waitRe = new RegExp(waitMatch![1], waitMatch![2]);
+    for (const doorName of ["Share", "Launch", "Design", "Preview"]) {
+      expect(waitRe.test(doorName), `G9 wait regex must match Your page door "${doorName}"`).toBe(true);
+    }
+    for (const unrelated of ["Save", "Cancel", "Close"]) {
+      expect(waitRe.test(unrelated), `G9 wait regex must not match unrelated button "${unrelated}"`).toBe(false);
+    }
+    expect(step, "the door loop tries the same four Your page doors").toMatch(
+      /for \(const tab of \[\s*\/\^share\/i,\s*\/\^launch\/i,\s*\/\^design\/i,\s*\/preview\/i\s*\]\)/,
+    );
     expect(step, "the doors are Your page's: looked for inside <main>, where the KF Store drawer is not").toMatch(/const doors = \(name: RegExp\) => page\.getByRole\("main"\)\.getByRole\("tab", \{ name \}\)\.or\(page\.getByRole\("main"\)\.getByRole\("button", \{ name \}\)\)/);
     expect(step, "each pass uses the scoped doors").toMatch(/const door = doors\(tab\);/);
     expect(step, "no fixed wait stands in for the page's load").not.toMatch(/waitForTimeout\(/);
+  });
+
+  it("FU-E2E-UNTILSTILL-INFINITE-ANIMATION: untilStill reports infinite sheet/layout animations and ignores only child spinners", async () => {
+    const jt = await journeyText();
+    expect(typeof jt.blockingAnimationLabels).toBe("function");
+    expect(
+      jt.blockingAnimationLabels([
+        { name: "fadeIn", playState: "finished", pending: false, infinite: false, isSheetTarget: true },
+        { name: "idleSlide", playState: "idle", pending: false, infinite: false, isSheetTarget: true },
+        { name: "spin", playState: "running", pending: false, infinite: true, isSheetTarget: false },
+        { name: "pulse", playState: "running", pending: false, infinite: true, isSheetTarget: false },
+      ]),
+    ).toEqual([]);
+    expect(
+      jt.blockingAnimationLabels([
+        { name: "drawerSlide", playState: "running", pending: false, infinite: true, isSheetTarget: true },
+        { name: "spin", playState: "running", pending: false, infinite: true, isSheetTarget: true },
+        { name: "wobble", playState: "running", pending: false, infinite: true, isSheetTarget: false },
+        { name: "enterSheet", playState: "running", pending: true, infinite: false, isSheetTarget: false },
+      ]),
+    ).toEqual([
+      "drawerSlide (running, infinite)",
+      "spin (running, infinite)",
+      "wobble (running, infinite)",
+      "enterSheet (running, pending)",
+    ]);
+
+    const helpersSrc = fs.readFileSync(path.join(JOURNEYS, "journey-helpers.ts"), "utf8");
+    const fnStart = helpersSrc.indexOf("export async function untilStill(");
+    expect(fnStart).toBeGreaterThan(-1);
+    const fnEnd = helpersSrc.indexOf("\n}\n", fnStart);
+    const fnSrc = helpersSrc.slice(fnStart, fnEnd + 2);
+    expect(fnSrc, "untilStill must not unconditionally drop every Infinity animation").not.toMatch(
+      /endTime !== Infinity\)/,
+    );
+    expect(fnSrc, "untilStill inspects whether an infinite animation runs on the sheet itself or is a non-spinner").toMatch(
+      /SPINNER_ANIMATION_RE/,
+    );
+    expect(fnSrc, "untilStill labels infinite animations in its failure message").toMatch(/infinite/);
   });
 });
 

@@ -42,7 +42,7 @@ export function PaymentPlanPanel({ businessId, invoiceId, invoiceNumber, invoice
     try {
       const res = await commerceAiPaymentPlan(invoiceId, businessId);
       if (res.data) setData(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[payment-plan-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to generate payment plans. Please try again.");
     }
     setLoading(false);

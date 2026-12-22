@@ -5,7 +5,7 @@ import { PostingService, buildExternalRef, type PostingResult } from './posting.
 import { ChartOfAccountsSeederService } from './chart-of-accounts-seeder.service';
 import { TimelineService, type RecordEventInput } from '../timeline/timeline.service';
 import { isSystemActor } from '../../core/auth/system-actor';
-import { fromCents, toCents } from '../commerce/money';
+import { fromCents, toCents } from '../../core/commerce/money';
 
 export type AccountingBasis = 'CASH' | 'ACCRUAL';
 

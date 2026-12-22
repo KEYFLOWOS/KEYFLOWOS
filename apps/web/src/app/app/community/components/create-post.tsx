@@ -46,7 +46,7 @@ export function CreatePost({
           <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">New Post</h3>
-              <button onClick={onClose} className="text-muted-foreground hover:text-foreground">
+              <button aria-label="Close" onClick={onClose} className="text-muted-foreground hover:text-foreground">
                 <X className="w-4 h-4" />
               </button>
             </div>

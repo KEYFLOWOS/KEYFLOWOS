@@ -28,7 +28,7 @@ import type {
   IntelligencePriority,
 } from './business-intelligence.types';
 import type { BlueprintData, DnaSectionKey } from '../blueprint/blueprint.types';
-import type { TemporalFlowAnalysis } from '../temporal-flow/temporal-flow.types';
+import type { TemporalFlowAnalysis } from '../../core/temporal/temporal-flow.types';
 import type { GenomeEvolutionProposalData } from '../business-genome/genome-evolution.types';
 
 const MODE_VALUES = new Set<string>([

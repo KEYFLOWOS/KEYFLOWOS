@@ -2,12 +2,11 @@ import { Injectable, Inject, Logger, NotFoundException, BadRequestException } fr
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { InteractionClassifierService, type ClassifiedIntent } from './interaction-classifier.service';
-import { AiOversightService } from '../ai/ai-oversight.service';
+import { AI_OVERSIGHT_PORT, AI_MESSAGE_SENDER_PORT, type AiOversightPort, type AiMessageSenderPort } from '../../core/ports/ai-governance-and-messaging.port';
 import { CrmService } from '../crm/crm.service';
 import { CrmCommunicationService } from '../crm/crm-communication.service';
 import { CommandService } from '../command/command.service';
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
-import { AiMessageSenderService } from '../ai/ai-message-sender.service';
 import { TimelineService } from '../timeline/timeline.service';
 
 export interface InboundMessageEvent {
@@ -81,12 +80,12 @@ export class MessageIntakeOrchestrator {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
     @Inject(InteractionClassifierService) private readonly classifier: InteractionClassifierService,
-    @Inject(AiOversightService) private readonly governance: AiOversightService,
+    @Inject(AI_OVERSIGHT_PORT) private readonly governance: AiOversightPort,
     @Inject(CrmService) private readonly crm: CrmService,
     @Inject(CrmCommunicationService) private readonly crmCommunication: CrmCommunicationService,
     @Inject(CommandService) private readonly commandService: CommandService,
     @Inject(TaskAssignmentService) private readonly taskAssignment: TaskAssignmentService,
-    @Inject(AiMessageSenderService) private readonly sender: AiMessageSenderService,
+    @Inject(AI_MESSAGE_SENDER_PORT) private readonly sender: AiMessageSenderPort,
     @Inject(TimelineService) private readonly timeline: TimelineService,
   ) {}
 

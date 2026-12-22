@@ -276,6 +276,7 @@ describe("SWP-BOOKING-SLOTS: the restored order is exactly the one placed", () =
       expect(openSpy).toHaveBeenCalledWith(
         `http://api.bsi.test/site/storefront/public/order/${encodeURIComponent(id)}?email=${encodeURIComponent("rst@example.test")}`,
         "_blank",
+        "noopener,noreferrer",
       );
     } finally {
       openSpy.mockRestore();

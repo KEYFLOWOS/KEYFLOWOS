@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { KeyCortexCircadianService } from './key-cortex-circadian.service';
@@ -187,7 +189,7 @@ export class MemoryConsolidationService {
         select: { status: true },
       });
       return row?.status === 'completed';
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[memory-consolidation.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }
@@ -225,7 +227,7 @@ export class MemoryConsolidationService {
   private localDayKey(timezone: string, now: Date): string {
     try {
       return new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(now);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[memory-consolidation.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return now.toISOString().slice(0, 10);
     }
   }

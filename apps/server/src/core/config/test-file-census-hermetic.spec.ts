@@ -71,12 +71,7 @@ const loadLister = async (): Promise<TrackedTestFiles> =>
  * of each write's target (whitespace collapsed). Change an entry in the same
  * commit that changes the writes.
  */
-const ALLOWED_CHECKOUT_WRITERS: Record<string, { targets: string[]; why: string }> = {
-  'src/core/config/proof-admission.spec.ts': {
-    targets: ['probe'],
-    why: '[K12-P41] writeFileSync(probe, ...) into apps/server/test (Release 0 bound); root fix needs owner ruling OQ-K12-P41-CLONE (RND-K-K12-P41-PROBE-RACE)',
-  },
-};
+const ALLOWED_CHECKOUT_WRITERS: Record<string, { targets: string[]; why: string }> = {};
 
 const scratch: string[] = [];
 afterAll(() => {
@@ -144,13 +139,20 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
   });
 
   it('the specs that write into the real checkout are exactly the reviewed allowlist, by file and write target', () => {
-    const found = writersIntoCheckout();
-    // Gate vacuity: an empty result must not come from a reader that stopped
-    // matching. The census must at least see the one reviewed K12-P41 write.
+    const { filesScanned, writers: found } = scanCheckoutWriters();
+    // Gate vacuity: an empty result must not come from a walker that read no
+    // files or an AST detector that stopped matching.
     expect(
-      found.length,
-      'the writer census found no checkout writes at all, not even the reviewed K12-P41 probe: the reader is broken',
-    ).toBeGreaterThan(0);
+      filesScanned,
+      'the writer census scanned too few server test files: the walker is broken',
+    ).toBeGreaterThan(500);
+    expect(
+      checkoutWrites(
+        'vacuity-probe.spec.ts',
+        "const probe = join(__dirname, 'zz.spec.ts'); writeFileSync(probe, 'x');",
+      ).length,
+      'the writer census AST detector missed a synthetic checkout write: the reader is broken',
+    ).toBe(1);
     expect(allowlistProblems(found, ALLOWED_CHECKOUT_WRITERS)).toEqual([]);
   });
 
@@ -359,6 +361,95 @@ describe('server test-file census is hermetic (FU-K12-P41-PROBE-RACE)', () => {
       ].join('\n'),
       [3],
     ],
+    // FU-K12-CENSUS-LIMITS: destructuring & logical reassignment.
+    [
+      'array destructuring declaration carries a checkout root',
+      ["const [p] = [join(__dirname, 'zz.spec.ts')];", "writeFileSync(p, 'x');"].join('\n'),
+      [2],
+    ],
+    [
+      'object destructuring declaration with rename carries a checkout root',
+      ["const { target: p } = { target: join(__dirname, 'zz.spec.ts') };", "writeFileSync(p, 'x');"].join('\n'),
+      [2],
+    ],
+    [
+      'destructuring default initializer carries a checkout root',
+      ["const { p = join(__dirname, 'zz.spec.ts') } = opts;", "writeFileSync(p, 'x');"].join('\n'),
+      [2],
+    ],
+    [
+      'destructuring reassignment carries a checkout root',
+      [
+        "let p = join(tmpdir(), 'a');",
+        "[p] = [join(__dirname, 'zz.spec.ts')];",
+        "writeFileSync(p, 'x');",
+      ].join('\n'),
+      [3],
+    ],
+    [
+      'logical ||= reassignment carries a checkout root',
+      [
+        "let p = join(tmpdir(), 'a');",
+        "p ||= join(__dirname, 'zz.spec.ts');",
+        "writeFileSync(p, 'x');",
+      ].join('\n'),
+      [3],
+    ],
+    [
+      'nullish ??= reassignment carries a checkout root',
+      [
+        "let p: string | undefined;",
+        "p ??= join(__dirname, 'zz.spec.ts');",
+        "writeFileSync(p, 'x');",
+      ].join('\n'),
+      [3],
+    ],
+    // FU-K12-CENSUS-LIMITS: path.resolve scans right-to-left to the rightmost absolute segment.
+    [
+      'resolve() with an absolute checkout root after /tmp is in the checkout',
+      "writeFileSync(resolve('/tmp', __dirname, 'zz.spec.ts'), 'x');",
+      [1],
+    ],
+    [
+      'resolve() with a trailing absolute /tmp segment leaves the checkout',
+      "writeFileSync(resolve(__dirname, '/tmp/out.json'), 'x');",
+      [],
+    ],
+    [
+      'resolve() with tmpdir() after a relative segment resolves inside temp',
+      "writeFileSync(resolve('relative', tmpdir(), 'out.json'), 'x');",
+      [],
+    ],
+    // FU-K12-CENSUS-LIMITS: order-independent assignment cycles.
+    [
+      'mutual assignment cycle finds checkout root regardless of write order',
+      [
+        "let a = join(__dirname, 'x');",
+        'let b = a;',
+        'let c = b;',
+        'a = c;',
+        "writeFileSync(b, 'y');",
+        "writeFileSync(c, 'y');",
+      ].join('\n'),
+      [5, 6],
+    ],
+    // FU-K12-CENSUS-LIMITS: two false positives (object key, helper body mentioning __dirname).
+    [
+      'an object property key sharing a root variable name is not a checkout root',
+      [
+        "const dir = join(__dirname, 'x');",
+        "writeFileSync(makePath({ dir: tmpdir() }), 'y');",
+      ].join('\n'),
+      [],
+    ],
+    [
+      'a helper function whose body mentions __dirname does not taint calls passing tmpdir()',
+      [
+        "const make = (base: string) => { const ref = __dirname; return join(base, 'a'); };",
+        "writeFileSync(make(tmpdir()), 'y');",
+      ].join('\n'),
+      [],
+    ],
   ])('the writer census: %s', (_shape, source, lines) => {
     expect(writersIn('x.spec.ts', source)).toEqual(lines);
   });
@@ -453,10 +544,9 @@ const WRITE_TARGET_ARG: Record<string, number> = {
 /** open/openSync write only with a flags argument that is not read-only. */
 const OPEN = new Set(['open', 'openSync']);
 const WRITE_NAME = new RegExp(`\\b(?:${[...Object.keys(WRITE_TARGET_ARG), ...OPEN].join('|')})\\b`);
-/** Path functions whose result is rooted where their first argument is. */
+/** Path functions whose result is rooted where their first argument is (resolve() is handled right-to-left). */
 const SAME_ROOT_AS_FIRST_ARG = new Set([
   'join',
-  'resolve',
   'dirname',
   'normalize',
   'fileURLToPath',
@@ -500,6 +590,55 @@ const requiredFsModule = (e: ts.Expression | undefined): boolean => {
     FS_MODULES.has(e.arguments[0].text)
   );
 };
+
+const unwrapExpr = (e: ts.Expression): ts.Expression => {
+  let cur = e;
+  while (
+    ts.isParenthesizedExpression(cur) ||
+    ts.isAsExpression(cur) ||
+    ts.isNonNullExpression(cur) ||
+    ts.isSatisfiesExpression(cur) ||
+    ts.isAwaitExpression(cur)
+  ) {
+    cur = cur.expression;
+  }
+  return cur;
+};
+
+const propNameText = (name: ts.PropertyName | undefined): string | null => {
+  if (!name) return null;
+  if (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name)) return name.text;
+  return null;
+};
+
+const objectPropExpr = (rhs: ts.Expression | undefined, key: string): ts.Expression | undefined => {
+  if (!rhs) return undefined;
+  const u = unwrapExpr(rhs);
+  if (!ts.isObjectLiteralExpression(u)) return undefined;
+  for (const prop of u.properties) {
+    if (ts.isPropertyAssignment(prop) && propNameText(prop.name) === key) return prop.initializer;
+    if (ts.isShorthandPropertyAssignment(prop) && prop.name.text === key) return prop.name;
+  }
+  return undefined;
+};
+
+const arrayElemExpr = (rhs: ts.Expression | undefined, index: number): ts.Expression | undefined => {
+  if (!rhs) return undefined;
+  const u = unwrapExpr(rhs);
+  if (!ts.isArrayLiteralExpression(u)) return undefined;
+  for (let i = 0; i <= index && i < u.elements.length; i++) {
+    if (ts.isSpreadElement(u.elements[i])) return undefined;
+  }
+  const el = u.elements[index];
+  return el && !ts.isOmittedExpression(el) ? el : undefined;
+};
+
+const ASSIGNMENT_OPS = new Set<ts.SyntaxKind>([
+  ts.SyntaxKind.EqualsToken,
+  ts.SyntaxKind.BarBarEqualsToken,
+  ts.SyntaxKind.QuestionQuestionEqualsToken,
+  ts.SyntaxKind.AmpersandAmpersandEqualsToken,
+]);
 
 /** The fs writes in one source file whose target is rooted in the checkout. */
 function checkoutWrites(fileName: string, source: string): Write[] {
@@ -558,19 +697,45 @@ function checkoutWrites(fileName: string, source: string): Write[] {
   // name -> declarations: the scope that owns each, and every value it is given.
   type Decl = { scope: ts.Node; values: ts.Expression[] };
   const decls = new Map<string, Decl[]>();
+  const allDecls: Decl[] = [];
   const enclosing = (n: ts.Node, isOwner: (p: ts.Node) => boolean): ts.Node => {
     let p = n.parent;
     while (p && !isOwner(p)) p = p.parent;
     return p ?? sf;
   };
   const scopeOf = (n: ts.Node) => enclosing(n, isScope);
-  const declare = (name: ts.BindingName, scope: ts.Node, value?: ts.Expression) => {
+  const declare = (name: ts.BindingName, scope: ts.Node, values: ts.Expression[] = []) => {
     if (ts.isIdentifier(name)) {
       const list = decls.get(name.text) ?? [];
-      list.push({ scope, values: value ? [value] : [] });
+      const decl: Decl = { scope, values: [...values] };
+      list.push(decl);
+      allDecls.push(decl);
       decls.set(name.text, list);
-    } else {
-      for (const el of name.elements) if (!ts.isOmittedExpression(el)) declare(el.name, scope);
+    } else if (ts.isObjectBindingPattern(name)) {
+      for (const el of name.elements) {
+        const key =
+          propNameText(el.propertyName) ?? (ts.isIdentifier(el.name) ? el.name.text : null);
+        const childValues: ts.Expression[] = [];
+        if (el.initializer) childValues.push(el.initializer);
+        if (key) {
+          for (const v of values) {
+            const propVal = objectPropExpr(v, key);
+            if (propVal) childValues.push(propVal);
+          }
+        }
+        declare(el.name, scope, childValues);
+      }
+    } else if (ts.isArrayBindingPattern(name)) {
+      name.elements.forEach((el, index) => {
+        if (ts.isOmittedExpression(el)) return;
+        const childValues: ts.Expression[] = [];
+        if (el.initializer) childValues.push(el.initializer);
+        for (const v of values) {
+          const elemVal = arrayElemExpr(v, index);
+          if (elemVal) childValues.push(elemVal);
+        }
+        declare(el.name, scope, childValues);
+      });
     }
   };
   const resolveDecl = (id: ts.Identifier): Decl | undefined => {
@@ -586,6 +751,40 @@ function checkoutWrites(fileName: string, source: string): Write[] {
 
   const writes: Array<[ts.Expression, number]> = [];
   const assignments: Array<[ts.Identifier, ts.Expression]> = [];
+  const collectAssignments = (lhs: ts.Expression, rhs: ts.Expression | undefined) => {
+    const target = unwrapExpr(lhs);
+    if (ts.isIdentifier(target)) {
+      if (rhs) assignments.push([target, rhs]);
+      return;
+    }
+    if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+      collectAssignments(target.left, target.right);
+      if (rhs) collectAssignments(target.left, rhs);
+      return;
+    }
+    if (ts.isArrayLiteralExpression(target)) {
+      target.elements.forEach((el, index) => {
+        if (ts.isOmittedExpression(el) || ts.isSpreadElement(el)) return;
+        collectAssignments(el, arrayElemExpr(rhs, index));
+      });
+      return;
+    }
+    if (ts.isObjectLiteralExpression(target)) {
+      for (const prop of target.properties) {
+        if (ts.isShorthandPropertyAssignment(prop)) {
+          if (prop.objectAssignmentInitializer) {
+            assignments.push([prop.name, prop.objectAssignmentInitializer]);
+          }
+          const val = objectPropExpr(rhs, prop.name.text);
+          if (val) assignments.push([prop.name, val]);
+        } else if (ts.isPropertyAssignment(prop)) {
+          const key = propNameText(prop.name);
+          collectAssignments(prop.initializer, key ? objectPropExpr(rhs, key) : undefined);
+        }
+      }
+    }
+  };
+
   const visit = (node: ts.Node) => {
     if (ts.isVariableDeclaration(node)) {
       const list = node.parent;
@@ -594,15 +793,13 @@ function checkoutWrites(fileName: string, source: string): Write[] {
       const scope = blockScoped
         ? scopeOf(node)
         : enclosing(node, (p) => ts.isSourceFile(p) || ts.isFunctionLike(p));
-      declare(node.name, scope, node.initializer);
+      declare(node.name, scope, node.initializer ? [node.initializer] : []);
     }
-    if (ts.isParameter(node)) declare(node.name, node.parent, undefined);
-    if (
-      ts.isBinaryExpression(node) &&
-      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
-      ts.isIdentifier(node.left)
-    ) {
-      assignments.push([node.left, node.right]);
+    if (ts.isParameter(node)) {
+      declare(node.name, node.parent, node.initializer ? [node.initializer] : []);
+    }
+    if (ts.isBinaryExpression(node) && ASSIGNMENT_OPS.has(node.operatorToken.kind)) {
+      collectAssignments(node.left, node.right);
     }
     if (ts.isCallExpression(node)) {
       const name = fsCallName(node);
@@ -622,34 +819,72 @@ function checkoutWrites(fileName: string, source: string): Write[] {
   visit(sf);
   for (const [id, value] of assignments) resolveDecl(id)?.values.push(value);
 
-  // One result per declaration (memoised: `p = join(p, ...)` stays linear). A
-  // declaration met again while it is being resolved contributes nothing.
-  const resolved = new Map<Decl, Rooted | 'pending'>();
-  const classifyDecl = (d: Decl): Rooted | null => {
-    const known = resolved.get(d);
-    if (known === 'pending') return null;
-    if (known) return known;
-    resolved.set(d, 'pending');
-    const kinds = d.values.map(classify).filter((k): k is Rooted => k !== null);
-    const result = combine(kinds);
-    resolved.set(d, result);
-    return result;
-  };
-
   const fromLiteral = (text: string): Rooted => (text.startsWith('/') ? 'other' : 'checkout');
   const isProcessEnvCwd = (e: ts.Node) =>
     ts.isPropertyAccessExpression(e) &&
     ['INIT_CWD', 'PWD'].includes(e.name.text) &&
     e.expression.getText(sf).replace(/\s+/g, '') === 'process.env';
 
+  // Fixed-point table over all declarations: order-independent across assignment cycles
+  // and linear on self-reassignments (`p = join(p, ...)`).
+  const declTable = new Map<Decl, Rooted | null>();
+  for (const d of allDecls) declTable.set(d, null);
+  let fixedPointDone = false;
+
+  const isKnownAbsoluteCheckout = (expr: ts.Expression, seen = new Set<Decl>()): boolean => {
+    const e = unwrapExpr(expr);
+    if (ts.isIdentifier(e)) {
+      if (e.text === '__dirname' || e.text === '__filename') return true;
+      const d = resolveDecl(e);
+      if (!d || seen.has(d)) return false;
+      seen.add(d);
+      return d.values.some((v) => isKnownAbsoluteCheckout(v, seen));
+    }
+    if (ts.isMetaProperty(e) || isProcessEnvCwd(e)) return true;
+    if (ts.isConditionalExpression(e)) {
+      return isKnownAbsoluteCheckout(e.whenTrue, seen) || isKnownAbsoluteCheckout(e.whenFalse, seen);
+    }
+    if (
+      ts.isBinaryExpression(e) &&
+      [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(e.operatorToken.kind)
+    ) {
+      return isKnownAbsoluteCheckout(e.left, seen) || isKnownAbsoluteCheckout(e.right, seen);
+    }
+    if (ts.isTemplateExpression(e) && !e.head.text) {
+      return isKnownAbsoluteCheckout(e.templateSpans[0].expression, seen);
+    }
+    if (ts.isCallExpression(e)) {
+      const name = calleeName(e);
+      const first = e.arguments[0];
+      if (name === 'cwd' && e.expression.getText(sf).replace(/\s+/g, '') === 'process.cwd') return true;
+      if (name === 'resolve') return classifyResolve(e.arguments) === 'checkout';
+      if (name === 'mkdtemp' || name === 'mkdtempSync') return first ? isKnownAbsoluteCheckout(first, seen) : false;
+      if (name !== null && SAME_ROOT_AS_FIRST_ARG.has(name) && first) {
+        return isKnownAbsoluteCheckout(first, seen);
+      }
+    }
+    if (ts.isNewExpression(e) && ts.isIdentifier(e.expression) && e.expression.text === 'URL') {
+      const base = e.arguments?.[1];
+      return base ? isKnownAbsoluteCheckout(base, seen) : false;
+    }
+    return false;
+  };
+
   /** Any checkout root anywhere inside an expression we cannot follow precisely. */
   const containsRoot = (e: ts.Node): boolean => {
     let found = false;
     const walk = (n: ts.Node) => {
       if (found) return;
+      if (ts.isFunctionLike(n) || ts.isClassLike(n)) return;
       if (ts.isIdentifier(n)) {
-        const isMemberName = ts.isPropertyAccessExpression(n.parent) && n.parent.name === n;
-        if (!isMemberName && classify(n) === 'checkout') found = true;
+        const isNonValueIdentifier =
+          (ts.isPropertyAccessExpression(n.parent) && n.parent.name === n) ||
+          (ts.isPropertyAssignment(n.parent) && n.parent.name === n) ||
+          (ts.isMethodDeclaration(n.parent) && n.parent.name === n) ||
+          (ts.isPropertySignature(n.parent) && n.parent.name === n) ||
+          (ts.isLabeledStatement(n.parent) && n.parent.label === n) ||
+          (ts.isCallExpression(n.parent) && n.parent.expression === n);
+        if (!isNonValueIdentifier && classify(n) === 'checkout') found = true;
         return;
       }
       if (ts.isMetaProperty(n) || isProcessEnvCwd(n)) {
@@ -669,55 +904,86 @@ function checkoutWrites(fileName: string, source: string): Write[] {
     return found;
   };
 
+  /** path.resolve(...args) scans right-to-left and stops at the rightmost absolute segment. */
+  function classifyResolve(args: ts.NodeArray<ts.Expression>): Rooted {
+    if (args.length === 0) return 'checkout';
+    let sawUnknownNonRelative = false;
+    for (let i = args.length - 1; i >= 0; i--) {
+      const arg = unwrapExpr(args[i]);
+      if (ts.isStringLiteral(arg) || ts.isNoSubstitutionTemplateLiteral(arg)) {
+        if (arg.text.startsWith('/')) return 'other';
+        continue;
+      }
+      const k = classify(arg);
+      if (k === 'temp') return 'temp';
+      if (k === 'checkout') {
+        if (isKnownAbsoluteCheckout(arg)) return 'checkout';
+        continue;
+      }
+      sawUnknownNonRelative = true;
+    }
+    return sawUnknownNonRelative ? 'other' : 'checkout';
+  }
+
   function classify(e: ts.Expression): Rooted | null {
-    if (
-      ts.isParenthesizedExpression(e) ||
-      ts.isAsExpression(e) ||
-      ts.isNonNullExpression(e) ||
-      ts.isSatisfiesExpression(e) ||
-      ts.isAwaitExpression(e)
-    ) {
-      return classify(e.expression);
+    const u = unwrapExpr(e);
+    if (ts.isFunctionLike(u) || ts.isClassLike(u)) return 'other';
+    if (ts.isStringLiteral(u) || ts.isNoSubstitutionTemplateLiteral(u)) return fromLiteral(u.text);
+    if (ts.isTemplateExpression(u)) {
+      return u.head.text ? fromLiteral(u.head.text) : classify(u.templateSpans[0].expression);
     }
-    if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return fromLiteral(e.text);
-    if (ts.isTemplateExpression(e)) {
-      return e.head.text ? fromLiteral(e.head.text) : classify(e.templateSpans[0].expression);
+    if (ts.isIdentifier(u)) {
+      if (u.text === '__dirname' || u.text === '__filename') return 'checkout';
+      const d = resolveDecl(u);
+      if (!d) return 'other';
+      const val = declTable.get(d) ?? null;
+      return val === null && fixedPointDone ? 'other' : val;
     }
-    if (ts.isIdentifier(e)) {
-      if (e.text === '__dirname' || e.text === '__filename') return 'checkout';
-      const d = resolveDecl(e);
-      return d ? classifyDecl(d) : 'other';
-    }
-    if (ts.isConditionalExpression(e)) {
+    if (ts.isConditionalExpression(u)) {
       return combine(
-        [classify(e.whenTrue), classify(e.whenFalse)].filter((k): k is Rooted => k !== null),
+        [classify(u.whenTrue), classify(u.whenFalse)].filter((k): k is Rooted => k !== null),
       );
     }
     if (
-      ts.isBinaryExpression(e) &&
+      ts.isBinaryExpression(u) &&
       [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(
-        e.operatorToken.kind,
+        u.operatorToken.kind,
       )
     ) {
-      return combine([classify(e.left), classify(e.right)].filter((k): k is Rooted => k !== null));
+      return combine([classify(u.left), classify(u.right)].filter((k): k is Rooted => k !== null));
     }
-    if (ts.isMetaProperty(e) || isProcessEnvCwd(e)) return 'checkout';
-    if (ts.isCallExpression(e)) {
-      const name = calleeName(e);
-      const first = e.arguments[0];
+    if (ts.isMetaProperty(u) || isProcessEnvCwd(u)) return 'checkout';
+    if (ts.isCallExpression(u)) {
+      const name = calleeName(u);
+      const first = u.arguments[0];
       if (name === 'tmpdir') return 'temp';
-      if (name === 'cwd' && e.expression.getText(sf).replace(/\s+/g, '') === 'process.cwd')
+      if (name === 'cwd' && u.expression.getText(sf).replace(/\s+/g, '') === 'process.cwd')
         return 'checkout';
       if (name === 'mkdtemp' || name === 'mkdtempSync') return first ? classify(first) : 'other';
-      if (name === 'resolve' && e.arguments.length === 0) return 'checkout';
+      if (name === 'resolve') return classifyResolve(u.arguments);
       if (name !== null && SAME_ROOT_AS_FIRST_ARG.has(name) && first) return classify(first);
     }
-    if (ts.isNewExpression(e) && ts.isIdentifier(e.expression) && e.expression.text === 'URL') {
-      const base = e.arguments?.[1];
+    if (ts.isNewExpression(u) && ts.isIdentifier(u.expression) && u.expression.text === 'URL') {
+      const base = u.arguments?.[1];
       if (base) return classify(base);
     }
-    return containsRoot(e) ? 'checkout' : 'other';
+    return containsRoot(u) ? 'checkout' : 'other';
   }
+
+  // Run fixed-point propagation until every declaration converges.
+  let changed = true;
+  for (let iter = 0; changed && iter <= allDecls.length + 1; iter++) {
+    changed = false;
+    for (const d of allDecls) {
+      const kinds = d.values.map(classify).filter((k): k is Rooted => k !== null);
+      const next: Rooted | null = kinds.length > 0 ? combine(kinds) : null;
+      if (declTable.get(d) !== next) {
+        declTable.set(d, next);
+        changed = true;
+      }
+    }
+  }
+  fixedPointDone = true;
 
   return writes
     .filter(([target]) => classify(target) === 'checkout')
@@ -750,7 +1016,10 @@ function allowlistProblems(
   });
 }
 
-function writersIntoCheckout(): Array<{ file: string; writes: Write[] }> {
+function scanCheckoutWriters(): {
+  filesScanned: number;
+  writers: Array<{ file: string; writes: Write[] }>;
+} {
   const files: string[] = [];
   const walk = (dir: string) => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -764,13 +1033,13 @@ function writersIntoCheckout(): Array<{ file: string; writes: Write[] }> {
   };
   walk(join(SERVER, 'src'));
   walk(join(SERVER, 'test'));
-  return files
+  const writers = files
     .map((p) => {
       let source: string;
       try {
         source = readFileSync(p, 'utf8');
       } catch (err) {
-        // A transient file deleted between list and read (the K12-P41 probe) is not a committed writer.
+        // A transient file deleted between list and read is not a committed writer.
         if ((err as NodeJS.ErrnoException).code === 'ENOENT') return null;
         throw err;
       }
@@ -780,4 +1049,5 @@ function writersIntoCheckout(): Array<{ file: string; writes: Write[] }> {
     })
     .filter((w): w is { file: string; writes: Write[] } => w !== null && w.writes.length > 0)
     .sort((a, b) => a.file.localeCompare(b.file));
+  return { filesScanned: files.length, writers };
 }

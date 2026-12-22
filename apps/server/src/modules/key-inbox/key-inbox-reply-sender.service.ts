@@ -1,8 +1,8 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger , Optional } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import type { KeyInboxMessage, KeyInboxThread } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { BusinessEventService } from '../business-events/business-event.service';
+import { BUSINESS_EVENT_PORT, type BusinessEventPort } from '../../core/ports/platform-ports';
 import { KEY_INBOX_CHANNELS, KEY_INBOX_SEND_STATUSES } from './key-inbox.constants';
 import {
   evaluateOutboundContactEligibility,
@@ -28,7 +28,7 @@ export class KeyInboxReplySenderService {
   constructor(
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(BusinessEventService) private readonly businessEvents: BusinessEventService,
+    @Optional() @Inject(BUSINESS_EVENT_PORT) private readonly businessEvents: BusinessEventPort | undefined,
   ) {}
 
   async sendReply(
@@ -309,7 +309,7 @@ export class KeyInboxReplySenderService {
     result: Partial<SendReplyResult>,
   ): void {
     this.businessEvents
-      .emit({
+      ?.emit({
         businessId,
         eventType,
         subjectType: 'KeyInboxMessage',

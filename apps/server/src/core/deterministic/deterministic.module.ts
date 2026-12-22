@@ -12,12 +12,14 @@ import { DeterministicController } from '../../modules/deterministic/determinist
   controllers: [DeterministicController],
   providers: [
     {
-      provide: DeterministicRuntimeService,
-      useFactory: () => new DeterministicRuntimeService(),
-    },
-    {
       provide: ComputeSidecarClient,
       useFactory: () => new ComputeSidecarClient(),
+    },
+    {
+      provide: DeterministicRuntimeService,
+      inject: [ComputeSidecarClient],
+      useFactory: (computeClient: ComputeSidecarClient) =>
+        new DeterministicRuntimeService(undefined, computeClient),
     },
     DurableOutboxService,
     GenesisCognitiveRouterService,

@@ -118,9 +118,10 @@ export interface GeneralLedgerRow {
 }
 
 // V1-66 (SWP-FIN-LEDGER): the route pages by `pageSize` (it never read `limit`) and answers `pageSize`.
+// FU-LEDGER-ZONED-FROM: the route also returns the resolved IANA `timezone` so dates render in the business zone.
 export async function fetchGeneralLedger(businessId: string, params?: { accountId?: string; from?: string; to?: string; page?: number; pageSize?: number }) {
   const qs = params ? new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined) as [string, string][]).toString() : "";
-  return apiGet<{ rows: GeneralLedgerRow[]; total: number; page: number; pageSize: number }>(`/finance/businesses/${businessId}/general-ledger${qs ? `?${qs}` : ""}`);
+  return apiGet<{ rows: GeneralLedgerRow[]; total: number; page: number; pageSize: number; timezone?: string }>(`/finance/businesses/${businessId}/general-ledger${qs ? `?${qs}` : ""}`);
 }
 
 // ---------- Trial Balance ----------

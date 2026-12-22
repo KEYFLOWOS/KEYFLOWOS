@@ -152,7 +152,7 @@ export function CampaignBriefingsSection({ businessId }: { businessId: string | 
     try {
       const res = await fetchCampaignBriefings(businessId);
       if (res.data) setBriefings(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[campaign-intelligence-cards] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -204,7 +204,7 @@ export function AudienceHealthSection({ businessId }: { businessId: string | nul
     try {
       const res = await fetchAudienceHealth(businessId);
       if (res.data) setHealth(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[campaign-intelligence-cards] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -346,7 +346,7 @@ export function SendTimeSection({ businessId }: { businessId: string | null }) {
     try {
       const res = await fetchSendTimeRecommendations(businessId);
       if (res.data) setResult(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[campaign-intelligence-cards] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 

@@ -49,16 +49,23 @@ export class QuickbooksConnector implements IConnector {
       (await this.credentials.readCredential(businessId, CONNECTOR_TYPE, 'realmName')) ||
       (await this.credentials.readCredential(businessId, CONNECTOR_TYPE, 'realmId', 'quickbooksRealmId'));
     const stored = await this.getConnectorStatus(businessId);
-    const hasToken = !!(accessToken || process.env.QUICKBOOKS_TEST_TOKEN);
+    const hasOwnToken = Boolean(accessToken?.trim());
+    const hasPlatformToken = Boolean(process.env.QUICKBOOKS_TEST_TOKEN?.trim());
+    const credentialSource: ConnectorHealth['credentialSource'] = hasOwnToken
+      ? 'business'
+      : hasPlatformToken
+        ? 'platform'
+        : 'none';
     return {
-      status: hasToken ? 'connected' : 'disconnected',
+      status: hasOwnToken ? 'connected' : 'disconnected',
+      credentialSource,
       lastSyncAt: stored?.lastSyncAt ?? null,
       lastErrorAt: stored?.lastErrorAt ?? null,
       lastError: stored?.lastError ?? null,
       errorCount: stored?.errorCount ?? 0,
       syncCount: stored?.syncCount ?? 0,
       connectedAt: stored?.connectedAt ?? null,
-      connectedAccount: hasToken ? (stored?.connectedAccount ?? realmName ?? 'QuickBooks Realm') : null,
+      connectedAccount: hasOwnToken ? (stored?.connectedAccount ?? realmName ?? 'QuickBooks Realm') : null,
     };
   }
 

@@ -565,7 +565,7 @@ export function MerchandisingPanel({ config, products, services, onConfigChange,
                   key={opt.value}
                   type="button"
                   onClick={() => setNewCollectionType(opt.value)}
-                  className={`text-[10px] px-2.5 py-1.5 rounded-lg transition-all flex-1 ${newCollectionType === opt.value ? "kf-btn-primary" : "kf-btn-secondary"}`}
+                  className={`text-[10px] px-2.5 py-1.5 rounded-lg transition-colors flex-1 ${newCollectionType === opt.value ? "kf-btn-primary" : "kf-btn-secondary"}`}
                 >
                   {opt.label}
                 </button>
@@ -742,7 +742,7 @@ export function MerchandisingPanel({ config, products, services, onConfigChange,
                     key={v}
                     type="button"
                     onClick={() => setNewSpotlightType(v as "service" | "package" | "hybrid")}
-                    className={`flex-1 flex items-center justify-center gap-1.5 text-[10px] py-1.5 rounded-lg transition-all ${newSpotlightType === v ? "kf-btn-primary" : "kf-btn-secondary"}`}
+                    className={`flex-1 flex items-center justify-center gap-1.5 text-[10px] py-1.5 rounded-lg transition-colors ${newSpotlightType === v ? "kf-btn-primary" : "kf-btn-secondary"}`}
                   >
                     <Icon className="w-3 h-3" /> {label}
                   </button>
@@ -804,7 +804,7 @@ export function MerchandisingPanel({ config, products, services, onConfigChange,
                       key={idx}
                       type="button"
                       onClick={() => onConfigChange("promotions", { bannerText: tpl.text, bannerColor: tpl.color })}
-                      className="text-[10px] text-left px-2.5 py-2 rounded-lg transition-all hover:scale-[1.02]"
+                      className="text-[10px] text-left px-2.5 py-2 rounded-lg transition-colors hover:scale-[1.02]"
                       style={{ background: `${tpl.color}12`, border: `1px solid ${tpl.color}25`, color: tpl.color }}
                     >
                       {tpl.text}
@@ -843,7 +843,7 @@ export function MerchandisingPanel({ config, products, services, onConfigChange,
                       key={c.value}
                       type="button"
                       onClick={() => onConfigChange("promotions", { bannerColor: c.value })}
-                      className="w-8 h-8 rounded-lg transition-all flex items-center justify-center"
+                      className="w-8 h-8 rounded-lg transition-colors flex items-center justify-center"
                       style={{
                         background: c.value,
                         border: (promotions.bannerColor ?? BANNER_COLORS[0].value) === c.value ? "3px solid white" : "2px solid transparent",

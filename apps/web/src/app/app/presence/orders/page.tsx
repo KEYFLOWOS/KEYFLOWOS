@@ -60,7 +60,7 @@ export default function PresenceOrdersAndBookingsPage() {
           <div className="rounded-lg border border-border/40 overflow-hidden">
             <div className="overflow-x-auto">
 <table className="min-w-full w-full text-xs">
-              <thead className="bg-slate-900/60 text-muted-foreground">
+              <thead className="bg-card/60 text-muted-foreground">
                 <tr>
                   <th className="text-left px-3 py-2 font-medium">Order</th>
                   <th className="text-left px-3 py-2 font-medium">Customer</th>
@@ -72,7 +72,7 @@ export default function PresenceOrdersAndBookingsPage() {
               </thead>
               <tbody>
                 {orders.map((o) => (
-                  <tr key={o.id} className="border-t border-border/30 hover:bg-slate-900/40">
+                  <tr key={o.id} className="border-t border-border/30 hover:bg-card/40">
                     <td className="px-3 py-2 font-medium">{o.orderNumber}</td>
                     <td className="px-3 py-2 text-muted-foreground">{o.customerName}</td>
                     <td className="px-3 py-2 text-muted-foreground">
@@ -118,7 +118,7 @@ export default function PresenceOrdersAndBookingsPage() {
           <div className="rounded-lg border border-border/40 overflow-hidden">
             <div className="overflow-x-auto">
 <table className="min-w-full w-full text-xs">
-              <thead className="bg-slate-900/60 text-muted-foreground">
+              <thead className="bg-card/60 text-muted-foreground">
                 <tr>
                   <th className="text-left px-3 py-2 font-medium">Customer</th>
                   <th className="text-left px-3 py-2 font-medium">Service</th>
@@ -134,7 +134,7 @@ export default function PresenceOrdersAndBookingsPage() {
                     [b.contact?.firstName, b.contact?.lastName].filter(Boolean).join(" ") ||
                     "—";
                   return (
-                    <tr key={b.id} className="border-t border-border/30 hover:bg-slate-900/40">
+                    <tr key={b.id} className="border-t border-border/30 hover:bg-card/40">
                       <td className="px-3 py-2">{name}</td>
                       <td className="px-3 py-2 text-muted-foreground">{b.service?.name ?? "—"}</td>
                       <td className="px-3 py-2 text-muted-foreground">{new Date(b.startTime).toLocaleString()}</td>
@@ -165,7 +165,7 @@ function Loading({ label }: { label: string }) {
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="rounded-lg border border-border/40 bg-slate-900/40 p-8 text-center text-sm text-muted-foreground">
+    <div className="rounded-lg border border-border/40 bg-card/40 p-8 text-center text-sm text-muted-foreground">
       {text}
     </div>
   );

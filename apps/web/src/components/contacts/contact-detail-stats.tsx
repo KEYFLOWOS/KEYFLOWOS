@@ -80,7 +80,7 @@ export function MomentumPrimaryCTA({
       due.setDate(due.getDate() + 1);
       await onAddTask(`${topRec} — ${contactName}`, { dueDate: due.toISOString(), priority: "HIGH" });
       toast.success("Task created from momentum recommendation");
-    } catch {
+    } catch (__nfErr) { console.warn(`[contact-detail-stats] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Could not create task");
     } finally {
       setBusy(false);
@@ -555,7 +555,7 @@ export function ContactDetailStats({ contact, events, onQuickAction, businessId 
           </div>
           <div>
             {(contact.meta?.bookingCount ?? 0) > 0 ? (
-              <button
+              <button aria-label="View bookings for this contact"
                 onClick={goBookings}
                 className="text-lg font-semibold hover:underline cursor-pointer"
                 title="View bookings for this contact"

@@ -24,6 +24,7 @@ export default function CalendarPage() {
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [stats, setStats] = useState<CalendarStats | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
+  const [statsVersion, setStatsVersion] = useState(0);
 
   useEffect(() => {
     const initWorkspace = async () => {
@@ -42,9 +43,11 @@ export default function CalendarPage() {
       .then((res) => {
         if (!cancelled && res.data) setStats(res.data);
       })
-      .finally(() => setLoadingStats(false));
+      .finally(() => {
+        if (!cancelled) setLoadingStats(false);
+      });
     return () => { cancelled = true; };
-  }, [businessId]);
+  }, [businessId, statsVersion]);
 
   return (
     <WorkspaceShell
@@ -81,7 +84,10 @@ export default function CalendarPage() {
           a new one included; it is unmounted and removed. */}
       <div className="min-w-0">
         {businessId ? (
-          <MasterCalendar businessId={businessId} />
+          <MasterCalendar
+            businessId={businessId}
+            onChanged={() => setStatsVersion((v) => v + 1)}
+          />
         ) : (
           <div className="flex items-center justify-center h-64">
             <div className="animate-pulse text-muted-foreground text-sm">Loading calendar...</div>

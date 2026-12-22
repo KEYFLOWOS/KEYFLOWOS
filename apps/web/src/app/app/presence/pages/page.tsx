@@ -208,7 +208,7 @@ export default function PresencePage() {
 
   const isPublished = !!(publishedAt && !unpublishedAt);
   const stateLabel = isPublished ? "Published" : (draftStatus === "PREVIEW" ? "Preview" : "Draft");
-  const stateColor = isPublished ? "text-emerald-500" : (draftStatus === "PREVIEW" ? "text-amber-500" : "text-slate-400");
+  const stateColor = isPublished ? "text-emerald-500" : (draftStatus === "PREVIEW" ? "text-amber-500" : "text-muted-foreground");
 
   if (loading || !payload) {
     return (
@@ -226,7 +226,7 @@ export default function PresencePage() {
 
   return (
     <div className="space-y-4" aria-label="Presence editor">
-      <header className="flex items-center justify-between gap-3 rounded-2xl border border-border/40 bg-slate-900/40 p-4">
+      <header className="flex items-center justify-between gap-3 rounded-2xl border border-border/40 bg-card/40 p-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <Globe className="w-4 h-4 text-orange-400" />
@@ -266,7 +266,7 @@ export default function PresencePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-4">
         <aside className="space-y-3">
-          <nav role="tablist" className="flex items-center gap-1 p-1 rounded-xl border border-border/40 bg-slate-900/40">
+          <nav role="tablist" className="flex items-center gap-1 p-1 rounded-xl border border-border/40 bg-card/40">
             {(["sections", "branding", "seo", "domain"] as const).map((t) => (
               <button
                 key={t}
@@ -310,7 +310,7 @@ export default function PresencePage() {
           )}
         </aside>
 
-        <section className="rounded-2xl border border-border/40 bg-slate-950/40 p-3">
+        <section className="rounded-2xl border border-border/40 bg-background/40 p-3">
           <div className="flex items-center justify-between mb-2">
             <div className="text-xs text-muted-foreground">Live preview</div>
             <div className="flex items-center gap-1 p-1 rounded-lg border border-border/40">
@@ -332,7 +332,7 @@ export default function PresencePage() {
           </div>
           <div className="flex justify-center">
             <div
-              className="bg-white rounded-lg overflow-hidden border border-border/40 transition-all"
+              className="bg-white rounded-lg overflow-hidden border border-border/40 transition-colors"
               style={{ width: viewport === "mobile" ? 390 : "100%", maxWidth: viewport === "mobile" ? 390 : 1200, height: 720 }}
             >
               {previewUrl ? (
@@ -395,7 +395,7 @@ function SectionsPanel({
   toggleSection: (index: number) => void;
 }) {
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-2 space-y-1">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-2 space-y-1">
       {payload.sections.map((sec, idx) => {
         const meta = SECTION_LABELS[sec.type];
         const isActive = sec.id === activeSectionId;
@@ -403,7 +403,7 @@ function SectionsPanel({
           <div
             key={sec.id}
             className={`group flex items-center gap-1.5 p-2 rounded-lg cursor-pointer transition-colors ${
-              isActive ? "bg-orange-500/10 border border-orange-500/30" : "hover:bg-slate-800/40 border border-transparent"
+              isActive ? "bg-orange-500/10 border border-orange-500/30" : "hover:bg-muted/70 border border-transparent"
             }`}
             onClick={() => setActiveSectionId(sec.id)}
           >
@@ -412,19 +412,19 @@ function SectionsPanel({
               <div className="text-[11px] text-muted-foreground truncate">{meta.description}</div>
             </div>
             <button
-              className="p-1 rounded hover:bg-slate-700/50"
+              className="p-1 rounded hover:bg-muted/70"
               onClick={(e) => { e.stopPropagation(); moveSection(idx, -1); }}
               disabled={idx === 0}
               aria-label="Move up"
             ><ArrowUp className="w-3 h-3" /></button>
             <button
-              className="p-1 rounded hover:bg-slate-700/50"
+              className="p-1 rounded hover:bg-muted/70"
               onClick={(e) => { e.stopPropagation(); moveSection(idx, 1); }}
               disabled={idx === payload.sections.length - 1}
               aria-label="Move down"
             ><ArrowDown className="w-3 h-3" /></button>
             <button
-              className="p-1 rounded hover:bg-slate-700/50"
+              className="p-1 rounded hover:bg-muted/70"
               onClick={(e) => { e.stopPropagation(); toggleSection(idx); }}
               aria-label={sec.visible ? "Hide" : "Show"}
             >{sec.visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3 text-muted-foreground" />}</button>
@@ -444,7 +444,7 @@ function FieldRow({ label, children }: { label: string; children: React.ReactNod
   );
 }
 
-const inputCls = "w-full px-2.5 py-1.5 rounded-md bg-slate-950/60 border border-border/40 text-xs focus:outline-none focus:border-orange-500/60";
+const inputCls = "w-full px-2.5 py-1.5 rounded-md bg-background/60 border border-border/40 text-xs focus:outline-none focus:border-orange-500/60";
 
 function SectionEditor({
   section, index, onChange,
@@ -459,7 +459,7 @@ function SectionEditor({
   const setField = (key: string, value: unknown) => onChange({ ...data, [key]: value });
 
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-3 space-y-2">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-3 space-y-2">
       <div className="text-xs font-semibold flex items-center gap-2">
         Editing: {meta.label} <span className="text-[10px] text-muted-foreground">#{index + 1}</span>
       </div>
@@ -564,7 +564,7 @@ function ListEditor({ label, items, onChange, placeholder }: { label: string; it
           </div>
         ))}
         <button
-          className="text-[11px] px-2 py-1 rounded-md bg-slate-800/40 hover:bg-slate-800/70"
+          className="text-[11px] px-2 py-1 rounded-md bg-muted/40 hover:bg-muted/70"
           onClick={() => onChange([...items, ""])}
         ><Plus className="w-3 h-3 inline mr-1" /> Add</button>
       </div>
@@ -597,7 +597,7 @@ function FaqEditor({ entries, onChange }: { entries: { question: string; answer:
         </div>
       ))}
       <button
-        className="text-[11px] px-2 py-1 rounded-md bg-slate-800/40 hover:bg-slate-800/70"
+        className="text-[11px] px-2 py-1 rounded-md bg-muted/40 hover:bg-muted/70"
         onClick={() => onChange([...entries, { question: "", answer: "" }])}
       ><Plus className="w-3 h-3 inline mr-1" /> Add FAQ</button>
     </div>
@@ -616,7 +616,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 function BrandingPanel({ payload, updatePayload }: { payload: PresencePayload; updatePayload: (mut: (p: PresencePayload) => void) => void }) {
   const b = payload.branding;
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-3 space-y-2">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-3 space-y-2">
       <div className="text-xs font-semibold mb-1">Branding</div>
       <FieldRow label="Logo URL">
         <input className={inputCls} value={b.logoUrl ?? ""} onChange={(e) => updatePayload((p) => { p.branding.logoUrl = e.target.value; })} />
@@ -626,10 +626,10 @@ function BrandingPanel({ payload, updatePayload }: { payload: PresencePayload; u
       </FieldRow>
       <div className="grid grid-cols-2 gap-2">
         <FieldRow label="Primary color">
-          <input type="color" className="w-full h-9 rounded-md bg-slate-950/60 border border-border/40" value={b.primaryColor ?? "#F97316"} onChange={(e) => updatePayload((p) => { p.branding.primaryColor = e.target.value; })} />
+          <input type="color" className="w-full h-9 rounded-md bg-background/60 border border-border/40" value={b.primaryColor ?? "#F97316"} onChange={(e) => updatePayload((p) => { p.branding.primaryColor = e.target.value; })} />
         </FieldRow>
         <FieldRow label="Secondary color">
-          <input type="color" className="w-full h-9 rounded-md bg-slate-950/60 border border-border/40" value={b.secondaryColor ?? "#14B8A6"} onChange={(e) => updatePayload((p) => { p.branding.secondaryColor = e.target.value; })} />
+          <input type="color" className="w-full h-9 rounded-md bg-background/60 border border-border/40" value={b.secondaryColor ?? "#14B8A6"} onChange={(e) => updatePayload((p) => { p.branding.secondaryColor = e.target.value; })} />
         </FieldRow>
       </div>
       <FieldRow label="Typography">
@@ -652,7 +652,7 @@ function SeoPanel({ payload, updatePayload }: { payload: PresencePayload; update
   const descLen = (s.metaDescription ?? "").length;
   const ldPreview = useMemo(() => buildLdJson(payload), [payload]);
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-3 space-y-2">
+    <div className="rounded-xl border border-border/40 bg-card/40 p-3 space-y-2">
       <div className="text-xs font-semibold mb-1">SEO &amp; sharing</div>
       <FieldRow label={`Page title (${titleLen}/60)`}>
         <input className={inputCls} value={s.metaTitle ?? ""} onChange={(e) => updatePayload((p) => { p.seo.metaTitle = e.target.value; })} maxLength={120} />
@@ -669,7 +669,7 @@ function SeoPanel({ payload, updatePayload }: { payload: PresencePayload; update
       <Toggle label="Allow search engines (robots index)" checked={s.robotsIndex !== false} onChange={(v) => updatePayload((p) => { p.seo.robotsIndex = v; })} />
       <details className="mt-2">
         <summary className="text-[11px] cursor-pointer text-muted-foreground">Schema.org JSON-LD preview</summary>
-        <pre className="mt-1 p-2 text-[10px] bg-slate-950/80 rounded-md overflow-x-auto max-h-48">{JSON.stringify(ldPreview, null, 2)}</pre>
+        <pre className="mt-1 p-2 text-[10px] bg-background/80 rounded-md overflow-x-auto max-h-48">{JSON.stringify(ldPreview, null, 2)}</pre>
       </details>
     </div>
   );
@@ -677,8 +677,8 @@ function SeoPanel({ payload, updatePayload }: { payload: PresencePayload; update
 
 function DomainPanel({ payload, updatePayload }: { payload: PresencePayload; updatePayload: (mut: (p: PresencePayload) => void) => void }) {
   return (
-    <div className="rounded-xl border border-border/40 bg-slate-900/40 p-3 space-y-2">
-      <div className="text-xs font-semibold mb-1">Slug &amp; custom domain</div>
+    <div className="rounded-xl border border-border/40 bg-card/40 p-3 space-y-2">
+      <div className="text-xs font-semibold mb-1">Public URL slug</div>
       <FieldRow label="Slug (your public URL path)">
         <input
           className={inputCls}
@@ -688,10 +688,6 @@ function DomainPanel({ payload, updatePayload }: { payload: PresencePayload; upd
         />
       </FieldRow>
       <p className="text-[11px] text-muted-foreground">Your site will live at /site/{payload.slug || "your-slug"} once published. The legacy /book/{payload.slug || "your-slug"} URL keeps redirecting to the catalog/booking flow.</p>
-      <FieldRow label="Custom domain (coming soon)">
-        <input className={inputCls} value={payload.customDomain ?? ""} placeholder="www.yourbusiness.com" onChange={(e) => updatePayload((p) => { p.customDomain = e.target.value; })} />
-      </FieldRow>
-      <p className="text-[11px] text-muted-foreground">Set the domain you intend to connect. DNS automation will be available in a follow-up release; for now we surface this so you can collect what you need.</p>
     </div>
   );
 }

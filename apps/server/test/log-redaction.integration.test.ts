@@ -464,6 +464,7 @@ describe('log redaction: no contact email, bearer token or providerPaymentId in 
     const { AutomationExecutorService } = await import('../src/modules/flow/automation-executor.service');
     const { ActivityService } = await import('../src/modules/flow/activity.service');
     const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
+    const { TRANSACTIONAL_EMAIL_PORT } = await import('../src/core/ports/platform-ports');
     const { AdapterRegistryService } = await import('../src/modules/communications/adapters/adapter-registry.service');
     const IORedis = (await import('ioredis')).default;
     const { GlobalHttpExceptionFilter } = await import('../src/core/filters/http-exception.filter');
@@ -585,6 +586,7 @@ describe('log redaction: no contact email, bearer token or providerPaymentId in 
             },
           },
         },
+        { provide: TRANSACTIONAL_EMAIL_PORT, useExisting: TransactionalEmailService },
         // SEND_WHATSAPP only checks that a registry is present
         // (automation-executor.service.ts:296); it queues an outboundDelivery
         // row and sends nothing itself, so the stand-in is empty.

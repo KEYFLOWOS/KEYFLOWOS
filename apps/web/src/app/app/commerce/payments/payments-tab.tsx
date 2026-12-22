@@ -23,6 +23,7 @@ import {
   sendInvoiceReminder,
 } from "@/lib/client";
 import { formatCurrency, formatCurrencyCompact } from "@/lib/currency";
+import { toastSendOutcome } from "@/lib/send-outcome";
 import { invoiceBalanceOfStoredRows, readStoredPaymentRows } from "@keyflow/shared";
 import { getStatusBadge } from "../components/commerce-types";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -58,10 +59,11 @@ function getDaysOverdue(dueDate: string | null | undefined): number {
  *  - leftCents: what the rows leave of the total, never below zero and never
  *    more than the total (D-250).
  *  - owedCents: leftCents on an issued, unsettled invoice (OWED_STATUSES:
- *    PENDING, SENT, PARTIALLY_PAID, OVERDUE); 0 on any other invoice. A draft was never sent:
- *    it is counted apart ("drafts unsent"). A PARTIALLY_CREDITED invoice is
- *    not counted here: the list row carries no credit note, so what is left
- *    of it cannot be told (the server's stats count it).
+ *    PENDING, SENT, PARTIALLY_PAID, OVERDUE, PARTIALLY_CREDITED); 0 on any
+ *    other invoice. A draft was never sent: it is counted apart ("drafts
+ *    unsent"). A PARTIALLY_CREDITED invoice uses the server's credit-aware
+ *    `remaining` (or total less payments and `creditedAmount`), matching the
+ *    server's OPEN_RECEIVABLE_STATUSES (FU-LIST-CREDIT-AWARE-REMAINING).
  *  - state: "overdue" when something is owed past the due date (or the invoice
  *    is flagged OVERDUE), "pending" when something is owed and not yet due.
  */
@@ -90,8 +92,20 @@ export function invoiceMoney(inv: Invoice, now: Date) {
     cash.push({ cents: unrecordedCents, at: inv.paidAt ? new Date(inv.paidAt) : null, method: "Other", payment: true });
   }
   const netCents = cash.reduce((sum, row) => sum + row.cents, 0);
-  // D-250: never more than the total (a refund with no original leaves the rows' net below zero).
-  const leftCents = Math.min(Math.max(0, cents(balance.remaining)), Math.max(0, cents(balance.total)));
+  // D-250 & FU-LIST-CREDIT-AWARE-REMAINING: prefer the server's credit-aware
+  // `remaining` when supplied on list/detail rows; otherwise net payments and
+  // any `creditedAmount`, never below 0 and never above total.
+  const totalCents = Math.max(0, cents(balance.total));
+  const serverRemainingCents =
+    inv.remaining !== undefined && inv.remaining !== null && Number.isFinite(Number(inv.remaining))
+      ? Math.min(Math.max(0, cents(Number(inv.remaining))), totalCents)
+      : null;
+  const creditedCents =
+    inv.creditedAmount !== undefined && inv.creditedAmount !== null && Number.isFinite(Number(inv.creditedAmount))
+      ? Math.max(0, cents(Number(inv.creditedAmount)))
+      : 0;
+  const computedLeftCents = Math.min(Math.max(0, cents(balance.remaining) - creditedCents), totalCents);
+  const leftCents = serverRemainingCents !== null ? serverRemainingCents : computedLeftCents;
   const owedCents = OWED_STATUSES.has(inv.status) ? leftCents : 0;
   const pastDue = inv.status === "OVERDUE" || (!!inv.dueDate && new Date(inv.dueDate) < now);
   const state: "pending" | "overdue" | null = owedCents > 0 ? (pastDue ? "overdue" : "pending") : null;
@@ -116,9 +130,17 @@ async function afterMarkPaid(inv: Invoice, answered: Partial<Invoice>, businessI
     try {
       const { data } = await getInvoice(businessId, inv.id);
       if (data && data.id === inv.id) {
-        return { ...inv, status: data.status, paidAt: data.paidAt ?? null, payments: data.payments ?? inv.payments };
+        return {
+          ...inv,
+          status: data.status,
+          paidAt: data.paidAt ?? null,
+          payments: data.payments ?? inv.payments,
+          ...(data.paidAmount !== undefined ? { paidAmount: data.paidAmount } : {}),
+          ...(data.creditedAmount !== undefined ? { creditedAmount: data.creditedAmount } : {}),
+          ...(data.remaining !== undefined ? { remaining: data.remaining } : {}),
+        };
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[payments-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // fall back below
     }
   }
@@ -318,14 +340,8 @@ export default function PaymentsTab({
       }
       setActionLoading((prev) => ({ ...prev, [invoiceId]: "send" }));
       try {
-        const { data, error } = await sendInvoiceReminder(businessId, invoiceId, {});
-        if (error || !data) {
-          toast.error(error ?? "Failed to send reminder");
-        } else if (data.delivered) {
-          toast.success("Reminder sent");
-        } else {
-          toast.warning("Reminder logged but not emailed: this customer has no email address");
-        }
+        const res = await sendInvoiceReminder(businessId, invoiceId, {});
+        toastSendOutcome(res, "reminder");
       } finally {
         setActionLoading((prev) => {
           const next = { ...prev };

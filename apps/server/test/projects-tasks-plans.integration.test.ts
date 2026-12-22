@@ -210,6 +210,7 @@ beforeAll(async () => {
   const { EvidenceService } = await import('../src/modules/evidence/evidence.service');
   const { TaskAssignmentService } = await import('../src/modules/task-assignments/task-assignment.service');
   const { BusinessEventService } = await import('../src/modules/business-events/business-event.service');
+  const { BUSINESS_EVENT_PORT } = await import('../src/core/ports/platform-ports');
   const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
   const { BlueprintService } = await import('../src/modules/blueprint/blueprint.service');
   const { AiOversightService } = await import('../src/modules/ai/ai-oversight.service');
@@ -234,6 +235,7 @@ beforeAll(async () => {
       // Not called by the task, plan CRUD and materialize paths under test.
       { provide: TaskAssignmentService, useValue: {} },
       { provide: BusinessEventService, useValue: { emit: async () => undefined } },
+      { provide: BUSINESS_EVENT_PORT, useExisting: BusinessEventService },
       { provide: AiUsageService, useValue: {} },
       { provide: BlueprintService, useValue: {} },
       { provide: AiOversightService, useValue: {} },
@@ -297,6 +299,7 @@ describe('WPD-08: PATCH .../tasks/:taskId/status goes through the same door as u
     const task = await freshTask('gated', { evidenceRequired: true });
     const res = await as(ID.admin).patch(`${base()}/tasks/${task.id}/status`, { status: 'DONE', position: 7 });
     expect(res.status).toBe(400);
+    expect(String(res.body?.message ?? '')).toMatch(/requires evidence/i);
     expect(await db.projectTask.findUnique({ where: { id: task.id }, select: { status: true, isCompleted: true, position: true } }))
       .toEqual({ status: 'TODO', isCompleted: false, position: 0 });
     expect(eventsNamed('project_task.completed', task.id)).toHaveLength(0);
@@ -332,6 +335,7 @@ describe('WPD-08: PATCH .../tasks/:taskId/status goes through the same door as u
     const task = await freshTask('badstatus');
     const res = await as(ID.admin).patch(`${base()}/tasks/${task.id}/status`, { status: 'FINISHED' });
     expect(res.status).toBe(400);
+    expect(String(res.body?.message ?? '')).toMatch(/status must be one of/i);
     expect(await db.projectTask.findUnique({ where: { id: task.id }, select: { status: true, isCompleted: true } }))
       .toEqual({ status: 'TODO', isCompleted: false });
   });
@@ -346,6 +350,7 @@ describe('WPD-08: PATCH .../tasks/:taskId/status goes through the same door as u
       ],
     });
     expect(res.status).toBe(400);
+    expect(String(res.body?.message ?? '')).toMatch(/requires evidence/i);
     expect(await db.projectTask.findMany({ where: { id: { in: [free.id, gated.id] } }, select: { id: true, status: true, isCompleted: true, position: true }, orderBy: { id: 'asc' } }))
       .toEqual([free, gated].map((t) => ({ id: t.id, status: 'TODO', isCompleted: false, position: 0 })).sort((a, b) => a.id.localeCompare(b.id)));
     expect(eventsNamed('project_task.completed', gated.id)).toHaveLength(0);
@@ -466,6 +471,7 @@ describe('WPD-12: a plan is approved once', () => {
     for (const status of ['approved', 'materialized']) {
       const res = await as(ID.owner).patch(`${base()}/plans/${planId}`, { status });
       expect(res.status, status).toBe(400);
+      expect(String(res.body?.message ?? ''), status).toMatch(/only through POST \.\.\.\/plans\/:planId\/approve/i);
     }
     expect(await db.projectPlan.findUnique({ where: { id: planId }, select: { status: true, projectId: true } }))
       .toEqual({ status: 'draft', projectId: null });
@@ -555,10 +561,13 @@ describe('review SEC-V88C-2: the evidence gate resolves the evidence ids it is h
       for (const body of [{ status: 'DONE', evidenceIds }, { isCompleted: true, evidenceIds }]) {
         const res = await as(ID.staffWrite).patch(`${base()}/tasks/${task.id}`, body);
         expect(res.status, JSON.stringify(body)).toBe(400);
+        expect(String(res.body?.message ?? ''), JSON.stringify(body)).toMatch(/evidenceIds must name evidence filed on this task/i);
       }
     }
     // the status route hands no ids: another business's evidence filed on this task's id is not this task's
-    expect((await as(ID.admin).patch(`${base()}/tasks/${task.id}/status`, { status: 'DONE' })).status).toBe(400);
+    const statusRes = await as(ID.admin).patch(`${base()}/tasks/${task.id}/status`, { status: 'DONE' });
+    expect(statusRes.status).toBe(400);
+    expect(String(statusRes.body?.message ?? '')).toMatch(/requires evidence/i);
     expect(await taskState(task.id)).toEqual({ status: 'TODO', isCompleted: false });
     expect(eventsNamed('project_task.completed', task.id)).toHaveLength(0);
     expect(await db.activity.count({ where: { businessId: ID.bizA, entityId: task.id } })).toBe(0);
@@ -592,6 +601,7 @@ describe("review SEC-V88C-3: completing a plan event completes its task through 
     const { planId, eventId, taskId } = await approvedPlanWithGatedStep('event-gated');
     const res = await as(ID.staffWrite).post(`${base()}/plans/${planId}/events/${eventId}/complete`, { evidence: 'done, trust me' });
     expect(res.status).toBe(400);
+    expect(String(res.body?.message ?? '')).toMatch(/requires evidence/i);
     expect(await taskState(taskId)).toEqual({ status: 'TODO', isCompleted: false });
     expect(await db.projectPlanEvent.findUnique({ where: { id: eventId }, select: { status: true, completedAt: true } }))
       .toEqual({ status: 'pending', completedAt: null });

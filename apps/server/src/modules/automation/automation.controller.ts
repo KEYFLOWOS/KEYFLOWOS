@@ -1,11 +1,11 @@
-import { Body, Controller, Get, Inject, Param, Post, Patch, UseGuards, Logger } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Param, Post, Patch, UseGuards, Logger, Optional } from '@nestjs/common';
 import { AutomationService } from './automation.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { ActivityService } from '../flow/activity.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { AutomationExecutorService } from '../flow/automation-executor.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { AutomationIntentDto, AutomationPromptDto, AutomationProposedFlowDto, CreatePlaybookDto, ExecuteAutomationIntentDto, TestAutomationFlowDto, UpdatePlaybookDto } from './dto/automation.dto';
@@ -19,7 +19,7 @@ export class AutomationController {
     @Inject(AutomationService) private readonly automation: AutomationService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(ActivityService) private readonly activity: ActivityService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
     @Inject(AutomationExecutorService) private readonly executor: AutomationExecutorService,
   ) {}
 
@@ -171,7 +171,7 @@ export class AutomationController {
     }
 
     try {
-      const response = await this.aiUsage.trackAndComplete(
+      const response = await this.aiUsage!.trackAndComplete(
         businessId,
         undefined,
         'automation_generate',
@@ -248,7 +248,7 @@ Always pick the most relevant trigger. Include 1-3 actions in logical order. Add
       return { success: false, error: 'Intent is required' };
     }
     try {
-      const response = await this.aiUsage.trackAndComplete(
+      const response = await this.aiUsage!.trackAndComplete(
         businessId,
         undefined,
         'key_flow_interpret',

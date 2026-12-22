@@ -756,8 +756,8 @@ export function defineCopyCases() {
     it("signup: the features, the intro and the footer", async () => {
       await SCREENS[0][1]();
       const said = readings()[1];
-      expect(said).toMatch(/AI Assistant Drafts replies and suggests next steps/);
-      expect(said).toMatch(/Smart Analytics Revenue, expense and cash-flow reports/);
+      expect(said).not.toMatch(/AI Assistant|Drafts replies|Smart Analytics/);
+      expect(said).toMatch(/Reports Revenue, expense and cash-flow reports/);
       expect(said).toMatch(/Full CRM Pipeline, contacts & engagement/);
       expect(said).toMatch(/Bookings, invoices, payments and customers in one place, with a guided setup\./);
       expect(said).toMatch(/KeyFlowOS — Your business, in one place\./);
@@ -771,8 +771,8 @@ export function defineCopyCases() {
       const said = readings()[1];
       expect(said).toMatch(/Your business, in one place\./);
       expect(said).toMatch(/The AI-powered operating system built for Caribbean businesses\./);
-      expect(said).toMatch(/AI Assistant Drafts replies and suggests next steps/);
-      expect(said).toMatch(/Smart Analytics Revenue, expense and cash-flow reports/);
+      expect(said).not.toMatch(/AI Assistant|Drafts replies|Smart Analytics/);
+      expect(said).toMatch(/Reports Revenue, expense and cash-flow reports/);
       expect(said).toMatch(/Caribbean-Ready TTD currency & local payments/);
       expect(said).toMatch(/KeyFlowOS — Your business, in one place\./);
     });
@@ -939,7 +939,7 @@ export function defineCopyCases() {
     it("control: the readings are the page's (several of the signup page's own lines, and its attributes)", async () => {
       await SCREENS[0][1]();
       const [, spoken, ...attrs] = readings();
-      for (const line of [/Create your account/, /Start building/, /AI Assistant/, /Full CRM/]) expect(spoken).toMatch(line);
+      for (const line of [/Create your account/, /Start building/, /Reports/, /Full CRM/]) expect(spoken).toMatch(line);
       expect(attrs.length, "no attribute was read").toBeGreaterThan(3);
       expect(attrs.some((a) => /John|Doe|johndoe/.test(a)), "the fields' placeholders were not read").toBe(true);
     });

@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
+import { lineAmount } from '../commerce/money';
 
 /**
  * Hardcoded snapshot of TTD exchange rates used as the seed cache and as the
@@ -85,7 +86,7 @@ export class CurrencyRatesService {
     await this.ensureFresh();
     const rate = this.snapshot.rates[code];
     if (rate == null || !Number.isFinite(rate)) return null;
-    return Math.round(amount * rate * 100) / 100;
+    return lineAmount(amount, rate);
   }
 
   /** Force a refresh attempt regardless of TTL. Safe to call from a scheduler. */

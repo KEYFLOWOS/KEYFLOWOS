@@ -99,7 +99,8 @@ describe('DiagnosticsService.checkObjectStorage: bucket posture (RR-OBJECT-STORA
   });
 
   afterEach(() => {
-    process.env = { ...savedEnv };
+    for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
     // The one invariant every case shares: the check never writes, reads or deletes an object.
     expect(sent.filter((c) => /^(Put|Get|Delete)Object/.test(c))).toEqual([]);
   });

@@ -1,7 +1,6 @@
 import { Module, forwardRef } from '@nestjs/common';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { AuthModule } from '../../core/auth/auth.module';
-import { AiModule } from '../ai/ai.module';
 import { CommandModule } from '../command/command.module';
 import { CommerceModule } from '../commerce/commerce.module';
 import { FinanceIntelligenceService } from './finance-intelligence.service';
@@ -55,7 +54,7 @@ import { CashPositionService } from './cash-position.service';
  * Settings) plus its sub-services.
  */
 @Module({
-  imports: [PrismaModule, AuthModule, forwardRef(() => AiModule), forwardRef(() => CommerceModule), TimelineModule, CommandModule, GoogleDriveModule],
+  imports: [PrismaModule, AuthModule, forwardRef(() => CommerceModule), TimelineModule, CommandModule, GoogleDriveModule],
   controllers: [FinanceController],
   providers: [
     PostingService,

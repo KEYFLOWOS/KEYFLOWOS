@@ -3,7 +3,7 @@ import { AuthGuard } from '../../../core/auth/auth.guard';
 import { BusinessGuard } from '../../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../../core/auth/module-scope.guard';
 import { PlanLimitGuard, RequirePlanLimit } from '../../subscriptions/plan-limit.guard';
-import { CrmRateLimit, CrmRateLimitGuard } from '../../crm/guards/rate-limit.guard';
+import { CrmRateLimit, CrmRateLimitGuard } from '../../../core/guards/crm-rate-limit.guard';
 import { DocumentTemplateService } from './document-template.service';
 import { CreateDocumentTemplateDto } from './dto/create-document-template.dto';
 import { UpdateDocumentTemplateDto } from './dto/update-document-template.dto';

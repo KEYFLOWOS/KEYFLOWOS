@@ -17,6 +17,7 @@ const NOT_CONTACT_WRITERS: Record<string, { writes: number; why: string }> = {
   'modules/flow/flow-runner.service.ts': { writes: 1, why: "subject 'flow_run' (the run id)" },
   'modules/projects/project-revenue.listener.ts': { writes: 1, why: "subject 'project'; before/after a status, metadata invoice id and reason" },
   'modules/procurement/procurement.service.ts': { writes: 1, why: 'a procurement request decision, inside its transaction' },
+  'modules/change-orders/change-order.service.ts': { writes: 1, why: "subject 'change_order'; a change order approve/reject decision, inside its transaction" },
   'modules/device/device.service.ts': { writes: 1, why: "createCapture: subject 'media_asset'; the card flow's contact event is guarded" },
 };
 

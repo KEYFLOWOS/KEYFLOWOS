@@ -379,7 +379,7 @@ function CaptureResultView({
           website: data.website as string | undefined,
         });
         if (res.error) throw new Error(res.error);
-      } catch {
+      } catch (__nfErr) { console.warn(`[capture-sheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // silently fail; user can retry from detail page
       } finally {
         setActionLoading(null);

@@ -442,8 +442,9 @@ export type Invoice = {
   business?: { id?: string; name?: string | null; vatNumber?: string | null } | null;
   items?: InvoiceItem[];
   payments?: PaymentRecord[];
-  /** Served by the tenant-bound detail route: derived from the SUCCESSFUL payment rows. */
+  /** Served by tenant-bound list & detail routes (FU-LIST-CREDIT-AWARE-REMAINING): credit-aware balance fields. */
   paidAmount?: number;
+  creditedAmount?: number;
   remaining?: number;
 };
 
@@ -1956,7 +1957,7 @@ export async function fetchTeamMembers(businessId: string = selectedBusinessId()
       `/identity/businesses/${encodeURIComponent(businessId)}/team`,
     );
     if (Array.isArray(res?.data)) return res.data;
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     /* ignore */
   }
   return [] as TeamMemberSummary[];
@@ -5795,7 +5796,7 @@ function readReferralCode(): string | undefined {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('ref') || params.get('referral');
     return code?.trim() || undefined;
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return undefined;
   }
 }
@@ -5804,7 +5805,7 @@ function readStoredVisitorId(): string | undefined {
   if (typeof window === 'undefined') return undefined;
   try {
     return localStorage.getItem(VISITOR_KEY) || undefined;
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return undefined;
   }
 }
@@ -5813,7 +5814,7 @@ function persistVisitorId(id: string | null | undefined) {
   if (!id || typeof window === 'undefined') return;
   try {
     localStorage.setItem(VISITOR_KEY, id);
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // localStorage may be unavailable (private browsing); cookie still works.
   }
 }
@@ -5860,7 +5861,7 @@ export async function trackStoreEvent(
         itemId ? { itemId } : undefined,
       );
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Best-effort.
   }
 
@@ -5891,7 +5892,7 @@ export async function trackStoreEvent(
       const json = await res.json().catch(() => null);
       if (json?.visitorId) persistVisitorId(json.visitorId);
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Tracking is best-effort; never block the storefront UX on it.
   }
 }
@@ -10881,7 +10882,7 @@ export async function submitPublicIntake(slug: string, input: {
     const data = await res.json().catch(() => null);
     if (!res.ok) return { data: null, error: data?.message || 'Failed to submit' };
     return { data, error: null };
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return { data: null, error: 'Network error' };
   }
 }
@@ -12528,18 +12529,18 @@ export function subscribeContactConversationStream(
       try {
         const payload = JSON.parse(msg.data);
         onEvent(payload);
-      } catch {
+      } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // ignore parse errors
       }
     };
     es.onerror = () => {
       // Browser will auto-reconnect; nothing to do.
     };
-  } catch {
+  } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return () => {};
   }
   return () => {
-    try { es?.close(); } catch {}
+    try { es?.close(); } catch (__nfErr) { console.warn(`[client] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 }
 

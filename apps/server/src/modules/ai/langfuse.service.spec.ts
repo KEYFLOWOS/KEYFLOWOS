@@ -39,7 +39,8 @@ describe('LangfuseService', () => {
   afterEach(() => {
     expect(unstubbedFetchCalls, 'a case let fetch through unstubbed').toBe(0);
     expect(vi.isMockFunction(globalThis.fetch), 'a case restored the real fetch').toBe(true);
-    process.env = { ...savedEnv };
+    for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
     vi.restoreAllMocks();
   });
 

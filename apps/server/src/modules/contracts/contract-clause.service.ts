@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -129,7 +130,7 @@ function declaredContentLengthExceeds(res: Response, maxBytes: number): boolean 
 async function discardBody(res: Response): Promise<void> {
   try {
     await res.body?.cancel();
-  } catch {
+  } catch (__nfErr) { logNonFatalError('contract-clause.service', __nfErr);
     /* a body already read or cancelled */
   }
 }
@@ -249,7 +250,7 @@ async function checkDocumentUrl(raw: string): Promise<{ url: URL; target: Checke
   let url: URL;
   try {
     url = new URL(raw.trim());
-  } catch {
+  } catch (__nfErr) { logNonFatalError('contract-clause.service', __nfErr);
     throw documentUrlRefused();
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') throw documentUrlRefused();
@@ -302,7 +303,7 @@ async function fetchDocument(raw: string, timeoutMs: number): Promise<FetchedDoc
     let next: string;
     try {
       next = new URL(location, url).toString();
-    } catch {
+    } catch (__nfErr) { logNonFatalError('contract-clause.service', __nfErr);
       throw documentUrlRefused();
     }
     ({ url, target } = await underSignal(checkDocumentUrl(next), signal));

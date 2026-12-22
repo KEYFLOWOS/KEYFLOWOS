@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { BlueprintData } from '../blueprint/blueprint.types';
+import type { BlueprintData } from '../../core/blueprint/blueprint.types';
 
 function render(value: unknown): string {
   if (value === null || value === undefined) return '';

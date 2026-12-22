@@ -43,7 +43,7 @@ export function ServiceLinkWidget({ compact = false }: { compact?: boolean }) {
       setCopied(true);
       toast.success("Service link copied");
       setTimeout(() => setCopied(false), 1500);
-    } catch {
+    } catch (__nfErr) { console.warn(`[service-link-widget] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Couldn't copy link");
     }
   };

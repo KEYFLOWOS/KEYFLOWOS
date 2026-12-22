@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -126,7 +128,7 @@ export class WeeklyRevenueReviewScheduler implements OnModuleInit, OnModuleDestr
       }).format(now);
       const dayMap: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       return { hour, dayOfWeek: dayMap[dayStr] ?? new Date().getDay(), dateKey };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[weekly-revenue-review.scheduler] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       const n = new Date();
       return { hour: n.getHours(), dayOfWeek: n.getDay(), dateKey: n.toISOString().slice(0, 10) };
     }

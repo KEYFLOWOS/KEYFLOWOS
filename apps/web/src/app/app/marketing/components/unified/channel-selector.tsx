@@ -186,14 +186,14 @@ export function ChannelSelector({ businessId, selectedDestinations, onSelectionC
           onSelectionChange(preselected);
         }
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[channel-selector] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [loading, activeDestinations, selectedDestinations.length, PREF_KEY, onSelectionChange]);
 
   useEffect(() => {
     if (selectedDestinations.length > 0) {
       try {
         localStorage.setItem(PREF_KEY, JSON.stringify(selectedDestinations.map((d) => d.id)));
-      } catch {}
+      } catch (__nfErr) { console.warn(`[channel-selector] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
   }, [selectedDestinations, PREF_KEY]);
 

@@ -143,6 +143,8 @@ interface QuotesPanelProps {
   onViewClientIntel?: (contactId: string) => void;
   onSelectProduct?: (productId: string) => void;
   initialStatusFilter?: string;
+  initialQuoteId?: string | null;
+  onInitialQuoteHandled?: () => void;
 }
 
 export default function QuotesPanel({
@@ -166,6 +168,8 @@ export default function QuotesPanel({
   onViewClientIntel,
   onSelectProduct,
   initialStatusFilter,
+  initialQuoteId,
+  onInitialQuoteHandled,
 }: QuotesPanelProps) {
   const {
     showQuoteBuilder,
@@ -288,6 +292,20 @@ export default function QuotesPanel({
   }
   const [sortKey, setSortKey] = useState<BillingSortKey>("date-desc");
   const [selectedQuote, setSelectedQuote] = useState<Quote | null>(null);
+  const [handledInitialQuoteId, setHandledInitialQuoteId] = useState<string | null>(null);
+  // FU-QES-TODAY-DRAWER-OPEN-QUOTE: open the specific quote named by the Today record drawer.
+  const initialQuoteMatch = initialQuoteId && initialQuoteId !== handledInitialQuoteId
+    ? (quotes.find((q) => q.id === initialQuoteId) ?? null)
+    : null;
+  if (initialQuoteMatch && initialQuoteId) {
+    setHandledInitialQuoteId(initialQuoteId);
+    setSelectedQuote(initialQuoteMatch);
+  }
+  useEffect(() => {
+    if (initialQuoteId && handledInitialQuoteId === initialQuoteId) {
+      onInitialQuoteHandled?.();
+    }
+  }, [initialQuoteId, handledInitialQuoteId, onInitialQuoteHandled]);
   // MOUNT-QUOTES (SWP-PIPELINE-DRAWER-TRUTH): the detail reads the quote from
   // the list, so an accept, an extension, a refresh of the list or a bulk
   // change is what it shows, never the snapshot it opened with.
@@ -835,7 +853,7 @@ export default function QuotesPanel({
     try {
       await navigator.clipboard.writeText(url);
       toast.success("Quote link copied");
-    } catch {
+    } catch (__nfErr) { console.warn(`[quotes-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.info("Copy the quote link", { description: url });
     }
   }
@@ -1012,7 +1030,7 @@ export default function QuotesPanel({
               placeholder="Search quotes..."
               value={quoteSearch}
               onChange={(e) => setQuoteSearch(e.target.value)}
-              className="w-full pl-9 pr-8 min-h-[44px] text-sm bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-all"
+              className="w-full pl-9 pr-8 min-h-[44px] text-sm bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-colors"
               aria-label="Search quotes"
             />
             {quoteSearch && (
@@ -1044,7 +1062,7 @@ export default function QuotesPanel({
 
           <button
             onClick={() => { setQuoteSaveError(null); resetQuoteForm(); setShowQuoteBuilder(true); }}
-            className="inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-all shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-colors shrink-0"
             aria-label="New Quote"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -1057,7 +1075,7 @@ export default function QuotesPanel({
               setAutoConvertToInvoice(newVal);
               localStorage.setItem("kf_auto_convert_quote", String(newVal));
             }}
-            className={`inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg border transition-all shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg border transition-colors shrink-0 ${
               autoConvertToInvoice
                 ? "bg-green-500/20 text-green-400 border-green-500/30"
                 : "bg-white/[0.02] text-muted-foreground/60 border-border/40 hover:bg-white/[0.05]"
@@ -1078,7 +1096,7 @@ export default function QuotesPanel({
               <button
                 key={f.value}
                 onClick={() => setQuoteStatusFilter(f.value)}
-                className={`px-2.5 py-1 text-[11px] rounded-md transition-all inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1 text-[11px] rounded-md transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
                   quoteStatusFilter === f.value
                     ? "bg-white/[0.08] border border-border/60"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -1098,7 +1116,7 @@ export default function QuotesPanel({
             <select
               value={QUOTE_STATUS_FILTERS.slice(4).some((f) => f.value === quoteStatusFilter) ? quoteStatusFilter : ""}
               onChange={(e) => { if (e.target.value) setQuoteStatusFilter(e.target.value); }}
-              className={`appearance-none px-2 py-1 text-[11px] rounded-md font-medium shrink-0 cursor-pointer transition-all focus:outline-none ${
+              className={`appearance-none px-2 py-1 text-[11px] rounded-md font-medium shrink-0 cursor-pointer transition-colors focus:outline-none ${
                 QUOTE_STATUS_FILTERS.slice(4).some((f) => f.value === quoteStatusFilter)
                   ? "bg-white/[0.08] border border-border/60 text-foreground"
                   : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -1303,7 +1321,7 @@ export default function QuotesPanel({
                     // The label is hidden under sm:, so the button carries its name (journey D finds "Convert" on a phone).
                     aria-label={smartCTA.label}
                     disabled={!!actionLoading[quote.id] || (smartCTA.actionKey === "convert" && !!quote.invoiceId)}
-                    className={`inline-flex items-center gap-1 px-2.5 min-w-[44px] min-h-[44px] justify-center rounded-lg text-[11px] font-medium transition-all disabled:opacity-50 ${smartCTA.bgColor} ${smartCTA.color} ${smartCTA.hoverBgColor}`}
+                    className={`inline-flex items-center gap-1 px-2.5 min-w-[44px] min-h-[44px] justify-center rounded-lg text-[11px] font-medium transition-colors disabled:opacity-50 ${smartCTA.bgColor} ${smartCTA.color} ${smartCTA.hoverBgColor}`}
                   >
                     {actionLoading[quote.id] ? (
                       <Loader2 className="w-3 h-3 animate-spin" />
@@ -1316,8 +1334,8 @@ export default function QuotesPanel({
                 overflowMenu={
                   <OverflowMenu>
                     <OverflowMenuItem icon={Eye} label="View details" onClick={() => setSelectedQuote(quote)} />
-                    {/* V1-51 review (SEC-V51-2): an accepted or converted quote is final (the server answers 409); Duplicate makes a new offer. */}
-                    {quote.status !== "ACCEPTED" && !quote.invoiceId && (
+                    {/* FU-QUOTE-EDIT-DRAFTS-ONLY (D-409): Edit is offered on unconverted DRAFT quotes only; Duplicate makes a new offer. */}
+                    {quote.status === "DRAFT" && !quote.invoiceId && (
                       <OverflowMenuItem icon={Pencil} label="Edit" onClick={() => openEditQuote(quote)} />
                     )}
                     <OverflowMenuItem icon={Files} label="Duplicate" onClick={() => duplicateQuote(quote)} />

@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState, useCallback, useMemo } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { apiGet, apiPost, API_BASE } from "@/lib/api";
+import { safeRedirectUrl } from "@/lib/safe-url";
 import { Loader2, Globe, Shield, Flame, Sparkles, X } from "lucide-react";
 import { ItemDetailModal } from "./components/item-detail-modal";
 import { trackStoreEvent, StorefrontConfig, type StorefrontSectionKey } from "@/lib/client";
@@ -38,6 +39,7 @@ import { TrustBar, SecurityFooter } from "./components/trust-bar";
 import { StoreSectionWrapper } from "./components/store-section-wrapper";
 import { OrderConfirmation } from "./components/order-confirmation";
 import { tokenPayLinks } from "./components/pay-link";
+import { openProviderCheckout } from "./components/preview-checkout-nav";
 import { FaqSection } from "./components/faq-section";
 import { PoliciesFooterLinks } from "./components/policies-section";
 import { ContactSection } from "./components/contact-section";
@@ -110,7 +112,7 @@ function httpImageOf(raw: string): string | null {
     const base = typeof window !== "undefined" ? window.location.origin : "http://localhost";
     const { protocol } = new URL(value, base);
     return protocol === "http:" || protocol === "https:" ? value : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -384,7 +386,7 @@ function PublicBookingPageInner() {
         setPromoCode(newPromo);
         savePromoCode(slug, newPromo);
         return { success: true };
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         return { success: false, error: "Could not validate promo code. Please try again." };
       }
     },
@@ -511,7 +513,7 @@ function PublicBookingPageInner() {
       let parsed: unknown;
       try {
         parsed = JSON.parse(raw);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         return;
       }
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
@@ -547,7 +549,7 @@ function PublicBookingPageInner() {
               outcome = "failed";
             }
           }
-        } catch {
+        } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           outcome = "pending";
         }
       } else {
@@ -829,9 +831,13 @@ function PublicBookingPageInner() {
             customerEmail: orderPayload?.customer?.email ?? null,
             confirmedDetails: serviceDetails,
           }));
-        } catch {}
+        } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       }
-      window.location.href = storeOrder.payment.redirectUrl;
+      const safePayRedirect = safeRedirectUrl(storeOrder.payment.redirectUrl);
+      if (!safePayRedirect) {
+        return false;
+      }
+      openProviderCheckout(safePayRedirect);
       return true;
     }
 
@@ -1091,7 +1097,7 @@ function PublicBookingPageInner() {
       clearCheckedOutCart();
       handleRemovePromo();
       if (business?.id) trackStoreEvent(business.id, 'checkout_complete');
-      if (payLinks.length === 1 && typeof window !== "undefined") window.open(payLinks[0], "_self");
+      if (payLinks.length === 1 && typeof window !== "undefined") openProviderCheckout(payLinks[0], { sameTabMode: "window_self" });
     }
   };
 
@@ -1114,7 +1120,7 @@ function PublicBookingPageInner() {
         confirmedDetails,
         completedBookingKey,
       );
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setPaymentFailed(true);
     }
   }, [failedOrderPayload, completedBookingResults, completedBookingKey, confirmedPaymentMethod, confirmedDetails, handleStoreOrderResult, submitStoreOrder]);
@@ -1199,14 +1205,14 @@ function PublicBookingPageInner() {
 
     const formatDate = (d: string) => {
       try { return new Date(d + "T00:00:00").toLocaleDateString("en-TT", { weekday: "short", month: "short", day: "numeric" }); }
-      catch { return d; }
+      catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return d; }
     };
     const formatTime = (t: string) => {
       try {
         const [h, m] = t.split(":").map(Number);
         const ampm = h >= 12 ? "PM" : "AM";
         return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${ampm}`;
-      } catch { return t; }
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return t; }
     };
 
     return (
@@ -1373,7 +1379,7 @@ function PublicBookingPageInner() {
               />
               <button
                 onClick={() => setWishlistOpen(true)}
-                className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-105"
+                className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-colors hover:scale-105"
                 style={{
                   backgroundColor: wishlist.count > 0 ? `${primaryColor}15` : "rgba(0,0,0,0.04)",
                   border: wishlist.count > 0 ? `1px solid ${primaryColor}25` : "1px solid rgba(0,0,0,0.04)",
@@ -1680,7 +1686,7 @@ function PublicBookingPageInner() {
                   <button
                     key={item.id}
                     onClick={() => handleItemClick(item)}
-                    className="rounded-xl p-3 text-left transition-all hover:scale-[1.02] active:scale-[0.98]"
+                    className="rounded-xl p-3 text-left transition-colors hover:scale-[1.02] active:scale-[0.98]"
                     style={{ background: `${primaryColor}08`, border: `1px solid ${primaryColor}18` }}
                   >
                     {item.imageUrl && (
@@ -1736,7 +1742,7 @@ function PublicBookingPageInner() {
                     </div>
                     <button
                       onClick={() => handleItemClick(spotItem)}
-                      className="flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold text-white transition-all hover:opacity-90"
+                      className="flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold text-white transition-colors hover:opacity-90"
                       style={{ background: primaryColor }}
                     >
                       View
@@ -1769,7 +1775,7 @@ function PublicBookingPageInner() {
         {storeOffered === true && !showGuidedSelector && !guidedIntake && !checkoutMode && !success && (
           <button
             onClick={() => setShowGuidedSelector(true)}
-            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-medium text-white backdrop-blur-xl shadow-lg transition-all hover:shadow-xl hover:scale-105 active:scale-95"
+            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-medium text-white backdrop-blur-xl shadow-lg transition-colors hover:shadow-xl hover:scale-105 active:scale-95"
             style={{ background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})` }}
           >
             <Sparkles className="w-3 h-3" />
@@ -1777,7 +1783,7 @@ function PublicBookingPageInner() {
           </button>
         )}
         <div
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] text-gray-500 backdrop-blur-xl border shadow-lg pointer-events-auto hover:text-gray-600 transition-all hover:shadow-xl"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] text-gray-500 backdrop-blur-xl border shadow-lg pointer-events-auto hover:text-gray-600 transition-colors hover:shadow-xl"
           style={{ backgroundColor: `${ts.pageBg}e6`, borderColor: `${primaryColor}10` }}
         >
           <Sparkles className="w-3 h-3" style={{ color: `${primaryColor}70` }} />

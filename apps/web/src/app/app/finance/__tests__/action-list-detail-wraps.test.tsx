@@ -63,4 +63,15 @@ describe("ActionList detail wraps at phone width (W11-WEB-ACTION-DETAIL-WRAP)", 
     expect(screen.getByText("All clear — no pending actions.")).toBeTruthy();
     expect(screen.queryByRole("list")).toBeNull();
   });
+
+  it("[ADW-04] (FU-W11-ACTION-TITLE-TRUNCATE-TEST) keeps truncate on the action title while the detail wraps", () => {
+    render(<ActionList items={[LOW_RUNWAY]} currency="TTD" />);
+
+    const title = screen.getByText("Low cash runway");
+    const detail = screen.getByText(DETAIL);
+    expect(title.classList.contains("truncate")).toBe(true);
+    expect(detail.classList.contains("truncate")).toBe(false);
+    expect(detail.classList.contains("break-words")).toBe(true);
+    expect(detail.classList.contains("whitespace-normal")).toBe(true);
+  });
 });

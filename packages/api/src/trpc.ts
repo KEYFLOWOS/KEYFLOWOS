@@ -1,4 +1,4 @@
-import { initTRPC, type ProcedureBuilder } from '@trpc/server';
+import { initTRPC, TRPCError, type ProcedureBuilder } from '@trpc/server';
 import type { db as DbClient } from '@keyflow/db';
 
 export type EventBus = {
@@ -33,14 +33,14 @@ export const middleware = t.middleware;
 
 export const protectedProcedure: ProcedureBuilder<any> = t.procedure.use(({ ctx, next }) => {
   if (!ctx.user) {
-    throw new Error('Unauthorized');
+    throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Unauthorized' });
   }
   return next({ ctx });
 });
 
 export const superAdminProcedure: ProcedureBuilder<any> = t.procedure.use(({ ctx, next }) => {
   if (!ctx.user || ctx.user.role !== 'SUPER_ADMIN') {
-    throw new Error('Forbidden');
+    throw new TRPCError({ code: 'FORBIDDEN', message: 'Forbidden' });
   }
   return next({ ctx });
 });

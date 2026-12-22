@@ -241,7 +241,7 @@ export function ProjectDetail({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to update task"); }
+    } catch (__nfErr) { console.warn(`[project-detail] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to update task"); }
   }, [businessId, project, onProjectUpdate]);
 
   /**
@@ -319,7 +319,7 @@ export function ProjectDetail({
         return;
       }
       onProjectUpdate({ ...project, tasks: project.tasks.filter((t) => t.id !== taskId) });
-    } catch { toast.error("Failed to delete task"); }
+    } catch (__nfErr) { console.warn(`[project-detail] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to delete task"); }
   }, [businessId, project, onProjectUpdate]);
 
   const handleUpdateTask = useCallback(async (projectId: string, taskId: string, data: { dueDate?: string | null; estimatedHours?: number | null; trackedHours?: number }) => {
@@ -338,7 +338,7 @@ export function ProjectDetail({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to update task"); }
+    } catch (__nfErr) { console.warn(`[project-detail] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to update task"); }
   }, [businessId, project, onProjectUpdate]);
 
   const handleAddMilestone = useCallback(async (title: string, dueDate?: string) => {
@@ -352,7 +352,7 @@ export function ProjectDetail({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to add milestone"); }
+    } catch (__nfErr) { console.warn(`[project-detail] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to add milestone"); }
   }, [businessId, project, milestones, onProjectUpdate]);
 
   const handleToggleMilestone = useCallback(async (id: string) => {
@@ -372,7 +372,7 @@ export function ProjectDetail({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to update milestone"); }
+    } catch (__nfErr) { console.warn(`[project-detail] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to update milestone"); }
   }, [businessId, project, milestones, onProjectUpdate]);
 
   const handleDeleteMilestone = useCallback(async (id: string) => {
@@ -387,7 +387,7 @@ export function ProjectDetail({
       const next = milestones.filter((m) => m.id !== id);
       setMilestones(next);
       onProjectUpdate({ ...project, milestones: next.map(toApiMilestone) });
-    } catch { toast.error("Failed to delete milestone"); }
+    } catch (__nfErr) { console.warn(`[project-detail] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to delete milestone"); }
   }, [businessId, project, milestones, onProjectUpdate]);
 
   return (

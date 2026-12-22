@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../../core/observability/non-fatal-error';
 import { Inject, Injectable, NotFoundException, BadRequestException, ForbiddenException, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
@@ -551,7 +552,7 @@ export class PresenceService {
           tone: 'success',
         },
       });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('presence.service', __nfErr);
       /* intentionally empty */
     }
     this.events.emit('SITE_PUBLISHED', { businessId, version: published.version });
@@ -587,7 +588,7 @@ export class PresenceService {
           tone: 'warning',
         },
       });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('presence.service', __nfErr);
       /* intentionally empty */
     }
     this.events.emit('SITE_UNPUBLISHED', { businessId, version: updated.version });
@@ -702,7 +703,7 @@ export class PresenceService {
           plan = sub.plan as 'FLOW' | 'KEYFLOW';
         }
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('presence.service', __nfErr);
       // Non-fatal — default to FREE.
     }
 

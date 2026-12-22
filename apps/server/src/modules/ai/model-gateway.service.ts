@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, Optional, ServiceUnavailableException, HttpException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'crypto';
@@ -8,8 +9,20 @@ import {
   type ContractType,
   type ContractViolationAttempt,
 } from './ai-output-contracts';
-import { LLMCostService, priceFor, costStatusFor, type CostStatus } from './llm-cost.service';
+import { LLMCostService, priceFor, costStatusFor, computeTokenCost, type CostStatus } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
+import {
+  traceGatewayAttemptError,
+  traceGatewayAttemptUsage,
+  type GatewayTraceMeta,
+} from './model-gateway-trace.helper';
+
+/**
+ * RR-PROMPT-CACHE-PREFIX: Anthropic's prompt caching requires >= 1,024 tokens
+ * (~4,096 characters) per cacheable block; shorter system prompts are sent as
+ * plain strings without a `cache_control` breakpoint.
+ */
+export const ANTHROPIC_CACHE_MIN_CHARS = 4096;
 import {
   classifyProviderFailure,
   failureCountsTowardCircuit,
@@ -129,6 +142,10 @@ export interface GatewayRequest {
   /** LC-D40a: Optional explicit deterministic-first escalation justification (>= 20 chars). */
   llmJustification?: string;
   expectedContract?: ContractType;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: caller correlation id propagated to Langfuse spans as key.correlation_id. */
+  correlationId?: string;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: optional session id propagated to Langfuse spans as langfuse.session.id. */
+  sessionId?: string;
 }
 
 export interface ContractValidationResult {
@@ -161,6 +178,10 @@ export interface GatewayResponse {
     promptTokens: number;
     completionTokens: number;
     totalTokens: number;
+    /** Cached prompt input tokens served from provider prompt cache (OpenAI cached_tokens / Anthropic cache_read_input_tokens). */
+    cachedPromptTokens?: number;
+    /** Prompt tokens written into provider prompt cache (Anthropic cache_creation_input_tokens). */
+    cacheWriteTokens?: number;
     estimatedCost: number;
     /** How estimatedCost was priced: from the table, or at the fallback rate for an unknown model (RR-UNKNOWN-COST-NOT-ZERO). */
     costStatus?: CostStatus;
@@ -203,6 +224,8 @@ export interface StreamChunk {
     promptTokens: number;
     completionTokens: number;
     totalTokens: number;
+    cachedPromptTokens?: number;
+    cacheWriteTokens?: number;
     estimatedCost: number;
     costStatus?: CostStatus;
   };
@@ -863,7 +886,7 @@ export class ModelGatewayService {
         );
       }
       return { ...validation, contractType };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       return {
         valid: false,
         errors: ['Response is not valid JSON'],
@@ -1005,20 +1028,9 @@ export class ModelGatewayService {
     if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
       if (budgetCaps && this.hasBudgetCaps(budgetCaps) && budgetCaps.enforceHardCap !== false) {
         const capRefusal = this.budgetCapExceeded(request.businessId, budgetCaps, totalSpend);
-        this.langfuse?.traceLlmCall({
-          businessId: request.businessId,
-          provider: candidates[0].provider,
-          model: candidates[0].model,
-          taskCategory: request.taskCategory,
-          promptTokens: 0,
-          completionTokens: 0,
-          totalTokens: 0,
-          totalCost: 0,
-          latencyMs: 0,
-          fallbackUsed: false,
-          contractType: request.expectedContract ?? null,
-          source: 'complete',
-          errorCode: 'AI_BUDGET_CAP_EXCEEDED',
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidates[0].provider, model: candidates[0].model, source: 'complete',
+          fallbackUsed: false, latencyMs: 0, errorCode: 'AI_BUDGET_CAP_EXCEEDED',
           errorMessage: 'Monthly AI budget cap exceeded',
         });
         throw capRefusal;
@@ -1028,6 +1040,9 @@ export class ModelGatewayService {
       );
       budgetDegraded = true;
     }
+
+    const traceId = randomBytes(16).toString('hex');
+    let attemptIndex = 0;
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
@@ -1044,6 +1059,8 @@ export class ModelGatewayService {
         );
       }
 
+      const currentAttempt = attemptIndex++;
+      const attemptStartMs = Date.now();
       try {
         const result = await this.executeWithRetries(
           request,
@@ -1077,7 +1094,13 @@ export class ModelGatewayService {
               `Contract [${request.expectedContract}] enforcement failed for ${request.taskCategory} (${candidate.provider}/${response.model}): ${errors.join('; ')}`,
             );
             // The call was made and paid for: record it as invalid before moving on.
-            this.recordCostFromResponse(request, response, { outputState: 'invalid', contractErrors: errors }).catch(
+            this.recordCostFromResponse(request, response, {
+              outputState: 'invalid',
+              contractErrors: errors,
+              traceId,
+              attemptIndex: currentAttempt,
+              outcome: 'contract_violation',
+            }).catch(
               (err: unknown) => {
                 this.logger.warn(`Failed to record LLM cost: ${err instanceof Error ? err.message : String(err)}`);
               },
@@ -1093,7 +1116,12 @@ export class ModelGatewayService {
           response.outputState = 'unchecked';
         }
 
-        this.recordCostFromResponse(request, response, { outputState: response.outputState }).catch((err: unknown) => {
+        this.recordCostFromResponse(request, response, {
+          outputState: response.outputState,
+          traceId,
+          attemptIndex: currentAttempt,
+          outcome: 'ok',
+        }).catch((err: unknown) => {
           this.logger.warn(`Failed to record LLM cost: ${err instanceof Error ? err.message : String(err)}`);
         });
 
@@ -1104,6 +1132,12 @@ export class ModelGatewayService {
           throw err;
         }
         lastError = err as Error;
+        const failureClass = classifyProviderFailure(err);
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidate.provider, model: candidate.model, source: 'complete',
+          fallbackUsed, latencyMs: Date.now() - attemptStartMs, errorCode: failureClass,
+          traceId, attemptIndex: currentAttempt,
+        });
         this.logger.error(
           `Provider ${candidate.provider}/${candidate.model} failed: ${lastError.message}`,
         );
@@ -1125,22 +1159,12 @@ export class ModelGatewayService {
     }
     const finalError = lastError || this.noProviderAvailable(rawCandidates, preferences);
     const primary = candidates[0] ?? rawCandidates[0];
-    if (primary) {
-      this.langfuse?.traceLlmCall({
-        businessId: request.businessId,
-        provider: primary.provider,
-        model: primary.model,
-        taskCategory: request.taskCategory,
-        promptTokens: 0,
-        completionTokens: 0,
-        totalTokens: 0,
-        totalCost: 0,
-        latencyMs: 0,
-        fallbackUsed,
-        contractType: request.expectedContract ?? null,
-        source: 'complete',
-        errorCode: finalError.name || 'LLM_DISPATCH_FAILED',
+    if (primary && attemptIndex === 0) {
+      traceGatewayAttemptError(this.langfuse, {
+        request, provider: primary.provider, model: primary.model, source: 'complete',
+        fallbackUsed, latencyMs: 0, errorCode: finalError.name || 'LLM_DISPATCH_FAILED',
         errorMessage: (finalError.message || 'LLM dispatch failed').slice(0, 200),
+        traceId, attemptIndex: 0,
       });
     }
     throw finalError;
@@ -1211,25 +1235,28 @@ export class ModelGatewayService {
   private async recordCostFromResponse(
     request: GatewayRequest,
     response: GatewayResponse,
-    outcome: { outputState: GatewayOutputState | 'invalid'; contractErrors?: string[] } = { outputState: 'unchecked' },
+    outcome: { outputState: GatewayOutputState | 'invalid'; contractErrors?: string[] } & GatewayTraceMeta = {
+      outputState: 'unchecked',
+    },
   ): Promise<void> {
     // Trace FIRST, then cost. recordCost() awaits a DB write that can reject
     // (e.g. a database outage) — and that is precisely when we most want the
     // trace. Emitting it before the await means a cost-write failure, caught by
     // this method's outer .catch, can never swallow the trace with it.
-    this.langfuse.traceLlmCall({
-      businessId: request.businessId,
-      provider: response.provider,
-      model: response.model,
-      taskCategory: request.taskCategory,
+    traceGatewayAttemptUsage(this.langfuse, {
+      request, provider: response.provider, model: response.model, source: 'complete',
+      fallbackUsed: response.fallbackUsed, latencyMs: response.latencyMs,
+      promptTokens: response.usage.promptTokens, completionTokens: response.usage.completionTokens,
+      totalTokens: response.usage.totalTokens, totalCost: response.usage.estimatedCost,
+      traceId: outcome.traceId, attemptIndex: outcome.attemptIndex,
+      outcome: outcome.outcome ?? (outcome.outputState === 'invalid' ? 'contract_violation' : 'ok'),
+    });
+
+    const respCosts = computeTokenCost(response.model, {
       promptTokens: response.usage.promptTokens,
       completionTokens: response.usage.completionTokens,
-      totalTokens: response.usage.totalTokens,
-      totalCost: response.usage.estimatedCost,
-      latencyMs: response.latencyMs,
-      fallbackUsed: response.fallbackUsed,
-      contractType: request.expectedContract ?? null,
-      source: 'complete',
+      cachedPromptTokens: response.usage.cachedPromptTokens,
+      cacheWriteTokens: response.usage.cacheWriteTokens,
     });
 
     await this.llmCost.recordCost({
@@ -1241,14 +1268,20 @@ export class ModelGatewayService {
       promptTokens: response.usage.promptTokens,
       completionTokens: response.usage.completionTokens,
       totalTokens: response.usage.totalTokens,
-      inputCost: (response.usage.promptTokens / 1000) * priceFor(response.model).input,
-      outputCost: (response.usage.completionTokens / 1000) * priceFor(response.model).output,
+      inputCost: respCosts.inputCost,
+      outputCost: respCosts.outputCost,
       totalCost: response.usage.estimatedCost,
       latencyMs: response.latencyMs,
       fallbackUsed: response.fallbackUsed,
       metadata: {
         contractType: request.expectedContract,
         outputState: outcome.outputState,
+        ...(typeof response.usage.cachedPromptTokens === 'number'
+          ? { cachedPromptTokens: response.usage.cachedPromptTokens }
+          : {}),
+        ...(typeof response.usage.cacheWriteTokens === 'number'
+          ? { cacheWriteTokens: response.usage.cacheWriteTokens }
+          : {}),
         ...(outcome.contractErrors ? { contractErrors: outcome.contractErrors } : {}),
       },
     });
@@ -1261,22 +1294,22 @@ export class ModelGatewayService {
     usage: NonNullable<StreamChunk['usage']>,
     latencyMs: number,
     fallbackUsed: boolean,
+    traceMeta?: GatewayTraceMeta,
   ): Promise<void> {
     // Trace before the cost write, for the same reason as the buffered path: a
     // recordCost() rejection must not take the trace down with it.
-    this.langfuse.traceLlmCall({
-      businessId: request.businessId,
-      provider,
-      model,
-      taskCategory: request.taskCategory,
+    traceGatewayAttemptUsage(this.langfuse, {
+      request, provider, model, source: 'stream', fallbackUsed, latencyMs,
+      promptTokens: usage.promptTokens, completionTokens: usage.completionTokens,
+      totalTokens: usage.totalTokens, totalCost: usage.estimatedCost,
+      traceId: traceMeta?.traceId, attemptIndex: traceMeta?.attemptIndex, outcome: traceMeta?.outcome ?? 'ok',
+    });
+
+    const streamCosts = computeTokenCost(model, {
       promptTokens: usage.promptTokens,
       completionTokens: usage.completionTokens,
-      totalTokens: usage.totalTokens,
-      totalCost: usage.estimatedCost,
-      latencyMs,
-      fallbackUsed,
-      contractType: request.expectedContract ?? null,
-      source: 'stream',
+      cachedPromptTokens: usage.cachedPromptTokens,
+      cacheWriteTokens: usage.cacheWriteTokens,
     });
 
     await this.llmCost.recordCost({
@@ -1288,12 +1321,21 @@ export class ModelGatewayService {
       promptTokens: usage.promptTokens,
       completionTokens: usage.completionTokens,
       totalTokens: usage.totalTokens,
-      inputCost: (usage.promptTokens / 1000) * priceFor(model).input,
-      outputCost: (usage.completionTokens / 1000) * priceFor(model).output,
+      inputCost: streamCosts.inputCost,
+      outputCost: streamCosts.outputCost,
       totalCost: usage.estimatedCost,
       latencyMs,
       fallbackUsed,
-      metadata: { source: 'stream', contractType: request.expectedContract },
+      metadata: {
+        source: 'stream',
+        contractType: request.expectedContract,
+        ...(typeof usage.cachedPromptTokens === 'number'
+          ? { cachedPromptTokens: usage.cachedPromptTokens }
+          : {}),
+        ...(typeof usage.cacheWriteTokens === 'number'
+          ? { cacheWriteTokens: usage.cacheWriteTokens }
+          : {}),
+      },
     });
   }
 
@@ -1380,20 +1422,9 @@ export class ModelGatewayService {
     if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
       if (budgetCaps && this.hasBudgetCaps(budgetCaps) && budgetCaps.enforceHardCap !== false) {
         const capRefusal = this.budgetCapExceeded(request.businessId, budgetCaps, totalSpend);
-        this.langfuse?.traceLlmCall({
-          businessId: request.businessId,
-          provider: candidates[0].provider,
-          model: candidates[0].model,
-          taskCategory: request.taskCategory,
-          promptTokens: 0,
-          completionTokens: 0,
-          totalTokens: 0,
-          totalCost: 0,
-          latencyMs: 0,
-          fallbackUsed: false,
-          contractType: request.expectedContract ?? null,
-          source: 'stream',
-          errorCode: 'AI_BUDGET_CAP_EXCEEDED',
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidates[0].provider, model: candidates[0].model, source: 'stream',
+          fallbackUsed: false, latencyMs: 0, errorCode: 'AI_BUDGET_CAP_EXCEEDED',
           errorMessage: 'Monthly AI budget cap exceeded',
         });
         yield {
@@ -1413,6 +1444,8 @@ export class ModelGatewayService {
     let lastError: Error | null = null;
     let fallbackUsed = false;
     let fallbackProvider: AiProvider | undefined;
+    const traceId = randomBytes(16).toString('hex');
+    let attemptIndex = 0;
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
@@ -1434,8 +1467,9 @@ export class ModelGatewayService {
       // tried only while nothing has been yielded, so no second answer is spliced
       // onto a partial one and no tool deltas of two providers mix.
       let yieldedFromCandidate = false;
+      const currentAttempt = attemptIndex++;
+      const startTime = Date.now();
       try {
-        const startTime = Date.now();
         const stream = this.callProviderStream(
           request,
           candidate.provider,
@@ -1485,7 +1519,11 @@ export class ModelGatewayService {
           };
         }
 
-        this.recordCostFromStream(request, candidate.provider, candidate.model, usage, latencyMs, fallbackUsed).catch((err: unknown) => {
+        this.recordCostFromStream(request, candidate.provider, candidate.model, usage, latencyMs, fallbackUsed, {
+          traceId,
+          attemptIndex: currentAttempt,
+          outcome: 'ok',
+        }).catch((err: unknown) => {
           this.logger.warn(`Failed to record stream LLM cost: ${err instanceof Error ? err.message : String(err)}`);
         });
 
@@ -1498,6 +1536,11 @@ export class ModelGatewayService {
         lastError = err as Error;
         const failureClass = classifyProviderFailure(err);
         this.recordProviderError(candidate.provider, preferences, failureClass);
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidate.provider, model: candidate.model, source: 'stream',
+          fallbackUsed, latencyMs: Date.now() - startTime, errorCode: failureClass,
+          traceId, attemptIndex: currentAttempt,
+        });
         this.logger.error(
           `Stream provider ${candidate.provider}/${candidate.model} failed (${failureClass}): ${lastError.message}`,
         );
@@ -1651,15 +1694,19 @@ export class ModelGatewayService {
       if (chunk.usage) {
         const promptTokens = chunk.usage.prompt_tokens ?? 0;
         const completionTokens = chunk.usage.completion_tokens ?? 0;
-        const costs = priceFor(model);
-        const estimatedCost =
-          (promptTokens / 1000) * costs.input +
-          (completionTokens / 1000) * costs.output;
+        const cachedPromptTokens = (chunk.usage as { prompt_tokens_details?: { cached_tokens?: number } })
+          .prompt_tokens_details?.cached_tokens;
+        const { totalCost: estimatedCost } = computeTokenCost(model, {
+          promptTokens,
+          completionTokens,
+          cachedPromptTokens,
+        });
 
         pendingUsage = {
           promptTokens,
           completionTokens,
           totalTokens: promptTokens + completionTokens,
+          ...(typeof cachedPromptTokens === 'number' && cachedPromptTokens > 0 ? { cachedPromptTokens } : {}),
           estimatedCost: Math.round(estimatedCost * 10000) / 10000,
           costStatus: costStatusFor(model),
         };
@@ -1697,7 +1744,10 @@ export class ModelGatewayService {
     };
 
     if (systemPrompt) {
-      body.system = systemPrompt;
+      body.system =
+        systemPrompt.length >= ANTHROPIC_CACHE_MIN_CHARS
+          ? [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }]
+          : systemPrompt;
     }
 
     // Mirrors callAnthropic. Without this the streaming path — which is the one
@@ -1706,10 +1756,11 @@ export class ModelGatewayService {
     // take one. Under anthropic-version 2023-06-01, omitting `tools` and
     // `tool_choice` when toolChoice === 'none' guarantees no tool invocation.
     if (request.tools && request.tools.length > 0 && request.toolChoice !== 'none') {
-      body.tools = request.tools.map((t) => ({
+      body.tools = request.tools.map((t, idx) => ({
         name: t.function.name,
         description: t.function.description || '',
         input_schema: this.buildAnthropicToolSchema(t),
+        ...(idx === request.tools!.length - 1 ? { cache_control: { type: 'ephemeral' } } : {}),
       }));
       if (request.toolChoice === 'auto') {
         body.tool_choice = { type: 'auto' };
@@ -1743,6 +1794,8 @@ export class ModelGatewayService {
     const decoder = new TextDecoder();
     let buffer = '';
     let inputTokens = 0;
+    let cacheReadTokens = 0;
+    let cacheWriteTokens = 0;
     let outputTokens = 0;
     // RR-STREAM-ERROR-NO-EFFECTS review SEC-A: an SSE error event (e.g.
     // overloaded_error mid-stream) and a close before message_stop are a
@@ -1819,6 +1872,8 @@ export class ModelGatewayService {
 
               if (event.type === 'message_start' && event.message?.usage) {
                 inputTokens = event.message.usage.input_tokens ?? 0;
+                cacheReadTokens = event.message.usage.cache_read_input_tokens ?? 0;
+                cacheWriteTokens = event.message.usage.cache_creation_input_tokens ?? 0;
               }
 
               if (event.type === 'message_delta' && event.usage) {
@@ -1830,7 +1885,7 @@ export class ModelGatewayService {
                 sawErrorEvent = true;
                 streamErrorEvent = event.error && typeof event.error === 'object' ? event.error : {};
               }
-            } catch {
+            } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
               /* intentionally empty */
             }
             if (sawErrorEvent) {
@@ -1854,18 +1909,23 @@ export class ModelGatewayService {
       throw new ProviderStreamError('stream_ended_without_message_stop', 'Anthropic stream ended early');
     }
 
-    const totalTokens = inputTokens + outputTokens;
-    const costs = priceFor(model);
-    const estimatedCost =
-      (inputTokens / 1000) * costs.input +
-      (outputTokens / 1000) * costs.output;
+    const promptTokens = inputTokens + cacheReadTokens + cacheWriteTokens;
+    const totalTokens = promptTokens + outputTokens;
+    const { totalCost: estimatedCost } = computeTokenCost(model, {
+      promptTokens,
+      completionTokens: outputTokens,
+      cachedPromptTokens: cacheReadTokens,
+      cacheWriteTokens,
+    });
 
     yield {
       type: 'usage',
       usage: {
-        promptTokens: inputTokens,
+        promptTokens,
         completionTokens: outputTokens,
         totalTokens,
+        ...(cacheReadTokens > 0 ? { cachedPromptTokens: cacheReadTokens } : {}),
+        ...(cacheWriteTokens > 0 ? { cacheWriteTokens } : {}),
         estimatedCost: Math.round(estimatedCost * 10000) / 10000,
         costStatus: costStatusFor(model),
       },
@@ -2744,7 +2804,7 @@ export class ModelGatewayService {
       let serialized: string;
       try {
         serialized = JSON.stringify(rawArgs);
-      } catch {
+      } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
         serialized = String(rawArgs);
       }
       return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(serialized) };
@@ -2764,7 +2824,7 @@ export class ModelGatewayService {
         };
       }
       return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(rawArgs) };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(rawArgs) };
     }
   }
@@ -2990,11 +3050,14 @@ export class ModelGatewayService {
     const choice = response.choices[0];
     const promptTokens = response.usage?.prompt_tokens ?? 0;
     const completionTokens = response.usage?.completion_tokens ?? 0;
+    const cachedPromptTokens = (response.usage as { prompt_tokens_details?: { cached_tokens?: number } } | undefined)
+      ?.prompt_tokens_details?.cached_tokens;
     const totalTokens = promptTokens + completionTokens;
-    const costs = priceFor(model);
-    const estimatedCost =
-      (promptTokens / 1000) * costs.input +
-      (completionTokens / 1000) * costs.output;
+    const { totalCost: estimatedCost } = computeTokenCost(model, {
+      promptTokens,
+      completionTokens,
+      cachedPromptTokens,
+    });
 
     const toolCalls = choice?.message?.tool_calls
       ?.filter(tc => tc.type === 'function')
@@ -3014,6 +3077,7 @@ export class ModelGatewayService {
         promptTokens,
         completionTokens,
         totalTokens,
+        ...(typeof cachedPromptTokens === 'number' && cachedPromptTokens > 0 ? { cachedPromptTokens } : {}),
         estimatedCost: Math.round(estimatedCost * 10000) / 10000,
         costStatus: costStatusFor(model),
       },
@@ -3039,14 +3103,18 @@ export class ModelGatewayService {
     };
 
     if (systemPrompt) {
-      body.system = systemPrompt;
+      body.system =
+        systemPrompt.length >= ANTHROPIC_CACHE_MIN_CHARS
+          ? [{ type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } }]
+          : systemPrompt;
     }
 
     if (request.tools && request.tools.length > 0 && request.toolChoice !== 'none') {
-      body.tools = request.tools.map((t) => ({
+      body.tools = request.tools.map((t, idx) => ({
         name: t.function.name,
         description: t.function.description || '',
         input_schema: this.buildAnthropicToolSchema(t),
+        ...(idx === request.tools!.length - 1 ? { cache_control: { type: 'ephemeral' } } : {}),
       }));
       if (request.toolChoice === 'auto') {
         body.tool_choice = { type: 'auto' };
@@ -3082,7 +3150,12 @@ export class ModelGatewayService {
 
     const data: {
       content: AnthropicContentBlock[];
-      usage?: { input_tokens?: number; output_tokens?: number };
+      usage?: {
+        input_tokens?: number;
+        output_tokens?: number;
+        cache_read_input_tokens?: number;
+        cache_creation_input_tokens?: number;
+      };
     } = await response.json();
 
     const textBlocks = data.content?.filter(block => block.type === 'text') ?? [];
@@ -3104,13 +3177,18 @@ export class ModelGatewayService {
         })
       : undefined;
 
-    const promptTokens = data.usage?.input_tokens ?? 0;
+    const uncachedInputTokens = data.usage?.input_tokens ?? 0;
+    const cacheReadTokens = data.usage?.cache_read_input_tokens ?? 0;
+    const cacheWriteTokens = data.usage?.cache_creation_input_tokens ?? 0;
+    const promptTokens = uncachedInputTokens + cacheReadTokens + cacheWriteTokens;
     const completionTokens = data.usage?.output_tokens ?? 0;
     const totalTokens = promptTokens + completionTokens;
-    const costs = priceFor(model);
-    const estimatedCost =
-      (promptTokens / 1000) * costs.input +
-      (completionTokens / 1000) * costs.output;
+    const { totalCost: estimatedCost } = computeTokenCost(model, {
+      promptTokens,
+      completionTokens,
+      cachedPromptTokens: cacheReadTokens,
+      cacheWriteTokens,
+    });
 
     return {
       content,
@@ -3119,6 +3197,8 @@ export class ModelGatewayService {
         promptTokens,
         completionTokens,
         totalTokens,
+        ...(cacheReadTokens > 0 ? { cachedPromptTokens: cacheReadTokens } : {}),
+        ...(cacheWriteTokens > 0 ? { cacheWriteTokens } : {}),
         estimatedCost: Math.round(estimatedCost * 10000) / 10000,
         costStatus: costStatusFor(model),
       },
@@ -3660,7 +3740,7 @@ export class ModelGatewayService {
         });
         return prefs;
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       /* intentionally empty */
     }
 
@@ -3675,7 +3755,7 @@ export class ModelGatewayService {
     if (!value || !value.includes(':')) return value;
     try {
       return this.decryptSecret(value);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
       return value;
     }
   }

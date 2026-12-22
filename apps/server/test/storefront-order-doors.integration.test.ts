@@ -2082,3 +2082,166 @@ describe('CHECKOUT-GETTING-PAID review repair: every method off, and bank transf
     await expectOnePaidInvoice(order, ID.bizNoWipay);
   });
 });
+
+// ---------------------------------------------------------------------------
+// FU-L-068 (FU-MONEY-SIGHT-MARKETPLACE-ORDERS, P0, D-100/D-234):
+// Two actors without revenue:read — (1) storefront:read + revenue:none and
+// (2) storefront:none + revenue:none — read the marketplace order list, one
+// order, the store dashboard, and order cross-links. A deep key walk confirms
+// zero money or payment fields appear anywhere in the payload, while OWNER and
+// revenue:read staff receive the full byte-identical payload.
+// ---------------------------------------------------------------------------
+describe('FU-L-068 (FU-MONEY-SIGHT-MARKETPLACE-ORDERS, P0, D-100/D-234): marketplace order & dashboard money sight', () => {
+  const MONEY_AND_PAYMENT_KEYS = new Set([
+    'subtotal',
+    'shippingFee',
+    'taxAmount',
+    'discountAmount',
+    'unitPrice',
+    'price',
+    'cost',
+    'revenue',
+    'margin',
+    'amount',
+    'currency',
+    'paymentStatus',
+    'paymentMethod',
+    'paymentRef',
+    'billingAddress',
+    'invoiceId',
+    'refundedAmount',
+    'refundedTotal',
+    'totalSpent',
+    'paidAt',
+    'monthly',
+    'expenses',
+    'taxRate',
+    'promoCode',
+    'shippingExpense',
+    'publicToken',
+  ]);
+
+  function findDisallowedKeys(
+    value: unknown,
+    pathPrefix: string,
+    allowedTotalPaths: ReadonlySet<string>,
+    hits: string[] = [],
+  ): string[] {
+    if (Array.isArray(value)) {
+      value.forEach((item, idx) => findDisallowedKeys(item, `${pathPrefix}[${idx}]`, allowedTotalPaths, hits));
+      return hits;
+    }
+    if (value && typeof value === 'object') {
+      for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+        const nextPath = pathPrefix ? `${pathPrefix}.${key}` : key;
+        if (MONEY_AND_PAYMENT_KEYS.has(key) || (key === 'total' && !allowedTotalPaths.has(nextPath))) {
+          hits.push(nextPath);
+        }
+        findDisallowedKeys(child, nextPath, allowedTotalPaths, hits);
+      }
+    }
+    return hits;
+  }
+
+  it('withholds all money and payment fields from both storefront:read+revenue:none and storefront:none+revenue:none across orders list, order detail, dashboard, and cross-links while keeping revenue readers unchanged', async () => {
+    const staffStoreRead = `${P}staff_l068_sr`;
+    const staffStoreNone = `${P}staff_l068_sn`;
+    for (const [userId, scopes] of [
+      [staffStoreRead, { storefront: 'read', revenue: 'none' }],
+      [staffStoreNone, { storefront: 'none', revenue: 'none' }],
+    ] as const) {
+      await db.user.upsert({
+        where: { id: userId },
+        update: {},
+        create: { id: userId, email: `${P}l068_${userId}@test.local`, role: 'USER' },
+      });
+      await db.membership.upsert({
+        where: { id: `${userId}_m` },
+        update: { permissionScopes: scopes },
+        create: { id: `${userId}_m`, userId, businessId: ID.bizA, role: 'STAFF', permissionScopes: scopes },
+      });
+    }
+    onTestFinished(async () => {
+      await db.membership.deleteMany({ where: { id: { in: [`${staffStoreRead}_m`, `${staffStoreNone}_m`] } } });
+      await db.user.deleteMany({ where: { id: { in: [staffStoreRead, staffStoreNone] } } });
+    });
+
+    const order = await placeOrder('CASH', ID.bizA, ID.prodA);
+    await completeOffline(ID.owner, order.id, ID.bizA);
+    await settle();
+
+    // Control: OWNER and revenue:read staff get full money fields.
+    for (const reader of [ID.owner, ID.staffRead]) {
+      const listCtrl = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/orders`)
+        .set('x-test-user', reader);
+      expect(listCtrl.status, reader).toBe(200);
+      const listRow = listCtrl.body.data.find((o: { id: string }) => o.id === order.id);
+      expect(listRow, reader).toBeDefined();
+      expect(Number(listRow.total), reader).toBe(ORDER_TOTAL);
+      expect(listRow.paymentStatus, reader).toBe('PAID');
+
+      const detailCtrl = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/orders/${order.id}`)
+        .set('x-test-user', reader);
+      expect(detailCtrl.status, reader).toBe(200);
+      expect(Number(detailCtrl.body.total), reader).toBe(ORDER_TOTAL);
+      expect(Number(detailCtrl.body.items[0].unitPrice), reader).toBe(UNIT_PRICE);
+
+      const dashCtrl = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/dashboard`)
+        .set('x-test-user', reader);
+      expect(dashCtrl.status, reader).toBe(200);
+      expect(dashCtrl.body.revenue, reader).toEqual({ monthly: expect.any(Number) });
+
+      const linksCtrl = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/orders/${order.id}/cross-links`)
+        .set('x-test-user', reader);
+      expect(linksCtrl.status, reader).toBe(200);
+      expect(Number(linksCtrl.body.order.total), reader).toBe(ORDER_TOTAL);
+      expect(typeof linksCtrl.body.margin, reader).toBe('number');
+    }
+
+    // Both revenue:none actors get zero money/payment keys anywhere on all four routes.
+    for (const actor of [staffStoreRead, staffStoreNone]) {
+      const listRes = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/orders`)
+        .set('x-test-user', actor);
+      expect(listRes.status, actor).toBe(200);
+      expect(listRes.body.data.some((o: { id: string }) => o.id === order.id), actor).toBe(true);
+      expect(findDisallowedKeys(listRes.body, '', new Set(['total'])), `${actor} orders list`).toEqual([]);
+
+      const detailRes = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/orders/${order.id}`)
+        .set('x-test-user', actor);
+      expect(detailRes.status, actor).toBe(200);
+      expect(detailRes.body.id, actor).toBe(order.id);
+      expect(detailRes.body.items[0], actor).toMatchObject({ productId: ID.prodA, quantity: QUANTITY });
+      expect(findDisallowedKeys(detailRes.body, '', new Set()), `${actor} order detail`).toEqual([]);
+
+      // Parity with the site projector: marketplace detail matches site detail on every shared fulfilment field
+      // (MarketplaceService.getOrder additionally includes the non-money shipments relation).
+      const siteDetailRes = await request(app.getHttpServer())
+        .get(`/site/businesses/${ID.bizA}/orders/${order.id}`)
+        .set('x-test-user', actor);
+      expect(siteDetailRes.status, actor).toBe(200);
+      const { shipments, ...marketplaceFulfilment } = detailRes.body as Record<string, unknown>;
+      expect(Array.isArray(shipments), actor).toBe(true);
+      expect(marketplaceFulfilment, `${actor} parity with /site/businesses/:b/orders/:id`).toEqual(siteDetailRes.body);
+
+      const dashRes = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/dashboard`)
+        .set('x-test-user', actor);
+      expect(dashRes.status, actor).toBe(200);
+      expect(dashRes.body.orders.total, actor).toBeGreaterThanOrEqual(1);
+      expect(findDisallowedKeys(dashRes.body, '', new Set(['listings.total', 'orders.total', 'shipping.total'])), `${actor} dashboard`).toEqual([]);
+
+      const linksRes = await request(app.getHttpServer())
+        .get(`/marketplace/businesses/${ID.bizA}/orders/${order.id}/cross-links`)
+        .set('x-test-user', actor);
+      expect(linksRes.status, actor).toBe(200);
+      expect(linksRes.body.order, actor).toEqual({ id: order.id, orderNumber: order.orderNumber, status: expect.any(String) });
+      expect(findDisallowedKeys(linksRes.body, '', new Set()), `${actor} cross-links`).toEqual([]);
+    }
+  });
+});

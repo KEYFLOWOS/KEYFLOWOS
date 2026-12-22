@@ -83,7 +83,8 @@ export function SideSheet({
       {open && (
         <div
           ref={layerRef}
-          className="fixed inset-0 z-[var(--kf-z-drawer)] flex items-end sm:items-stretch sm:justify-end"
+          tabIndex={-1}
+          className="fixed inset-0 z-[var(--kf-z-drawer)] flex items-end sm:items-stretch sm:justify-end outline-none"
           role="dialog"
           aria-modal="true"
           aria-labelledby="side-sheet-title"
@@ -96,6 +97,7 @@ export function SideSheet({
             className="absolute inset-0"
             style={{ background: "hsl(var(--kf-foreground) / 0.5)" }}
             onClick={onClose}
+            aria-hidden="true"
           />
 
           <motion.div
@@ -103,7 +105,7 @@ export function SideSheet({
             animate={{ x: 0, y: 0 }}
             exit={offscreen}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className={`relative flex flex-col w-full max-h-[90vh] rounded-t-2xl border-t sm:h-full sm:max-h-none sm:max-w-[100vw] sm:rounded-none sm:border-t-0 sm:border-l ${WIDTH_CLASS[width]}`}
+            className={`relative flex flex-col w-full max-h-[90dvh] rounded-t-2xl border-t sm:h-full sm:max-h-none sm:max-w-[100vw] sm:rounded-none sm:border-t-0 sm:border-l ${WIDTH_CLASS[width]}`}
             style={{
               background: "hsl(var(--kf-card))",
               borderColor: "hsl(var(--kf-border))",

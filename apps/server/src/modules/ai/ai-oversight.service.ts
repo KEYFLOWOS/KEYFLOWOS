@@ -1,8 +1,11 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, forwardRef, ForbiddenException, NotFoundException, BadRequestException, ServiceUnavailableException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiMemoryService } from './ai-memory.service';
-import { getToolByName } from './flow-tool-registry';
+import { getToolByName, isReadOnlyTool } from './flow-tool-registry';
+import { keySafeMode, KEY_SAFE_MODE_REFUSAL } from '../../core/config/env';
 import { v1ToolRefusalReason } from './v1-tool-allowlist';
 import { keyToolSightInvocationRefusal } from './key-tool-sight';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
@@ -215,6 +218,14 @@ export class AiOversightService {
     const settings = applied?.settings ?? businessSettings;
 
     const blocked = { allowed: false, requiresQuickConfirm: false, requiresFormalApproval: false, requiresAdminApproval: false, tier };
+
+    // RR-KEY-SAFE-MODE (D-261, D-262): operator-set partial safe mode blocks
+    // every tool isReadOnlyTool does not prove read-only (including unknown
+    // names and crud/write tools under slice-1 defaults). READ tools proceed
+    // through role, module, and business governance checks unchanged.
+    if (keySafeMode() && !isReadOnlyTool(toolName)) {
+      return { ...blocked, reason: KEY_SAFE_MODE_REFUSAL };
+    }
 
     // Position-scoped governance wins over department roles when present.
     if (envelope) {
@@ -527,6 +538,7 @@ export class AiOversightService {
     planId?: string;
     planStepId?: string;
     module?: string;
+    userId?: string;
   }) {
     // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): the v1 removals, the argument gates and this business's tool
     // sight over every tool the item carries (wrappers included, each with its arguments), so a tool or an argument
@@ -540,6 +552,7 @@ export class AiOversightService {
     const item = await this.prisma.client.aiApprovalItem.create({
       data: {
         businessId,
+        ...(data.userId ? { userId: data.userId } : {}),
         riskTier: tier,
         toolName: data.toolName,
         module,
@@ -876,7 +889,7 @@ export class AiOversightService {
         },
       });
       return !!grant;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[ai-oversight.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }

@@ -372,12 +372,24 @@ test.describe("journey J: work with my team safely", () => {
     for (const [screen, path, refusedBy] of [
       ["Expenses & bills", "/app/expenses", null],
       ["Settings > Team", "/app/settings/team", null],
-      // Sales (FU-S3-03): its KPI strip says no access (FU-S3-02); a refused read once drew TTD 0, TTD 0 and 0% there.
+      // Sales (FU-S3-03 + FU-SALES-REFUSED-PAGE): when revenue is known none, /app/commerce renders a single page-level
+      // NoAccessState ([role="status"][data-state="no-access"]) and skips the KPI strip; when levels are unknown and the
+      // stats read is refused, the strip itself carries data-state="no-access". Either path must never show loaded/zero tiles.
       ["Sales", "/app/commerce", "commerce-kpi-strip"],
     ] as const) {
       await test.step(`${screen} says no access and to ask the owner`, async () => {
         await page.goto(path);
-        if (refusedBy) await expect(page.locator("main").first().getByTestId(refusedBy), `${screen}: its figures say no access`).toHaveAttribute("data-state", "no-access");
+        if (refusedBy) {
+          const main = page.locator("main").first();
+          await expect(
+            main.locator(`[data-testid="${refusedBy}"][data-state="no-access"], [role="status"][data-state="no-access"]`).first(),
+            `${screen}: page or figures say no access`,
+          ).toBeVisible();
+          await expect(
+            main.locator(`[data-testid="${refusedBy}"]:not([data-state="no-access"])`),
+            `${screen}: must not render KPI strip outside no-access state`,
+          ).toHaveCount(0);
+        }
         // Wait for the refusal, then for the screen's data reads to finish, before the one read (JOURNEY-SPEC-RACES: a
         // fixed 2 s came before the refusal under load). Network quiet matters to the checks below: a screen that shows
         // the refusal and then fills in the owner's figures once its fetch lands must fail them. A screen that never
