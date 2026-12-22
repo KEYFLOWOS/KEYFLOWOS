@@ -2,11 +2,11 @@ import { Inject, Injectable, Logger, Optional, forwardRef } from '@nestjs/common
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
-import { channelRecipients } from '../communications/channel-audience';
+import { channelRecipients } from '../../core/communications/channel-audience';
 import { ActivityService } from './activity.service';
 import { CrmService } from '../crm/crm.service';
 import { canonicalContactStatus } from '../crm/crm.constants';
-import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailDispatchPort } from '../../core/ports/transactional-email-dispatch.port';
 import { AdapterRegistryService } from '../communications/adapters/adapter-registry.service';
 import { FlowRunnerService } from './flow-runner.service';
 import { mapTriggerTypeToEvent } from './trigger-event.mapper';
@@ -28,7 +28,7 @@ export class AutomationExecutorService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(ActivityService) private readonly activity: ActivityService,
     @Inject(CrmService) private readonly crm: CrmService,
-    @Inject(TransactionalEmailService) private readonly transactionalEmail: TransactionalEmailService,
+    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private readonly transactionalEmail: TransactionalEmailDispatchPort | undefined,
     @Optional() @Inject(AdapterRegistryService) private readonly adapterRegistry: AdapterRegistryService | null,
     @Optional() @Inject(forwardRef(() => FlowRunnerService)) private readonly flowRunner: FlowRunnerService | null,
   ) {}
@@ -291,7 +291,7 @@ export class AutomationExecutorService {
             const c = contact.contact;
             if (c?.email) {
               const recipientName = [c.firstName, c.lastName].filter(Boolean).join(' ') || 'Customer';
-              await this.transactionalEmail.send({
+              await this.transactionalEmail?.send({
                 businessId,
                 type: notifType,
                 recipientEmail: c.email,

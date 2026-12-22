@@ -139,7 +139,7 @@ function CommerceInsightsInner({
       try {
         const statsRes = await fetchCommerceStats(businessId);
         if (!cancelled && statsRes.data) setStats(statsRes.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[commerce-insights-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       } finally {
         if (!cancelled) setLoadedBusinessId(businessId);
       }

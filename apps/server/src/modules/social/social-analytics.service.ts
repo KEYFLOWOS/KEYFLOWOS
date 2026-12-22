@@ -201,7 +201,7 @@ export class SocialAnalyticsService {
       }
 
       return { likes, comments, shares, reach, impressions };
-    } catch {
+    } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0 };
     }
   }
@@ -233,7 +233,7 @@ export class SocialAnalyticsService {
       }
 
       return { likes, comments, shares, reach, impressions, saves };
-    } catch {
+    } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0 };
     }
   }
@@ -258,7 +258,7 @@ export class SocialAnalyticsService {
       const comments = data.commentsSummary?.totalFirstLevelComments || data.comments?.paging?.total || 0;
 
       return { likes, comments, shares: 0, reach: 0, impressions: 0 };
-    } catch {
+    } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0 };
     }
   }
@@ -285,7 +285,7 @@ export class SocialAnalyticsService {
         impressions: metrics.impression_count || 0,
         views: metrics.impression_count || 0,
       };
-    } catch {
+    } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0 };
     }
   }
@@ -319,7 +319,7 @@ export class SocialAnalyticsService {
         impressions: video.view_count || 0,
         views: video.view_count || 0,
       };
-    } catch {
+    } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0 };
     }
   }
@@ -334,7 +334,7 @@ export class SocialAnalyticsService {
       try {
         const m = await this.fetchAccountMetrics(platform, (conn as any).token, (conn as any).platformId);
         if (m) metrics.push({ platform, ...m });
-      } catch {
+      } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         metrics.push({
           platform,
           likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0,
@@ -375,7 +375,7 @@ export class SocialAnalyticsService {
             }
           }
           return { likes: 0, comments: 0, shares: 0, reach, impressions, followers };
-        } catch {
+        } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           return null;
         }
       }
@@ -403,7 +403,7 @@ export class SocialAnalyticsService {
             }
           }
           return { likes: 0, comments: 0, shares: 0, reach, impressions, followers };
-        } catch {
+        } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           return null;
         }
       }

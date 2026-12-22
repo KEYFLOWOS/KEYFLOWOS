@@ -41,6 +41,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import * as path from 'node:path';
+import { FLOW_BRIDGE_FORWARDED_PATTERNS } from '../src/modules/key-cortex/event-emitter-flow-bridge.service';
 
 const SRC = join(__dirname, '..', 'src');
 
@@ -72,6 +73,12 @@ export interface EventWiring {
   unresolvedListeners: string[];
   /** Appears nowhere but the @OnEvent waiting for it. Cannot fire. */
   dead: string[];
+  /** RR-DEAD-EVENT-CENSUS: emitted event names consumed by an @OnEvent listener (exact or wildcard). */
+  listenedEmits: string[];
+  /** RR-DEAD-EVENT-CENSUS: emitted event names forwarded by EventEmitterFlowBridgeService. */
+  bridgedEmits: string[];
+  /** RR-DEAD-EVENT-CENSUS: emitted event names with neither an @OnEvent listener nor a bridge match. */
+  publishOnly: string[];
   emittedLiterals: number;
   listeners: number;
 }
@@ -168,6 +175,57 @@ function buildEventConstants(files: string[]): Map<string, string> {
   return out;
 }
 
+function listenerMatchesEvent(listenerPattern: string, eventName: string): boolean {
+  if (listenerPattern === eventName) return true;
+  if (!listenerPattern.includes('*')) return false;
+  const escaped = listenerPattern
+    .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/\\\*\\\*/g, '.+')
+    .replace(/\*/g, '[^.]+');
+  return new RegExp(`^${escaped}$`).test(eventName);
+}
+
+/**
+ * Extracts explicit EventEmitter2 event names emitted from `src` (only the
+ * event-name argument of `.emit(...)`, `.emitAsync(...)`, or `emitEvent(_, name)`),
+ * excluding WebSocket/Gateway `.to(...).emit(...)` and `client.emit(...)` calls
+ * so payload literals and socket channels are never misclassified as bus events.
+ */
+function extractDirectEmittedEvents(
+  src: string,
+  eventConstants: ReadonlyMap<string, string>,
+): string[] {
+  const found: string[] = [];
+  // Match `<receiver>.emit('event.name'` or `<receiver>.emitAsync('event.name'`
+  // Exclude WebSocket receivers (`server.to(...).emit`, `client.emit`, `socket.emit`, `gateway.emit`).
+  const emitLiteralRe =
+    /([A-Za-z0-9_$\])]+)\.emit(?:Async)?\(\s*['"`]([a-zA-Z][a-zA-Z0-9_.]*)['"`]/g;
+  for (const m of src.matchAll(emitLiteralRe)) {
+    const receiver = m[1];
+    const name = m[2];
+    if (/(?:socket|client|server|io|nsp|gateway|ws)$/i.test(receiver) || receiver.endsWith(')')) {
+      continue;
+    }
+    if (EVENT_NAME.test(name)) found.push(name);
+  }
+  const emitConstRe =
+    /([A-Za-z0-9_$\])]+)\.emit(?:Async)?\(\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*[,)]/g;
+  for (const m of src.matchAll(emitConstRe)) {
+    const receiver = m[1];
+    const resolved = eventConstants.get(m[2]);
+    if (!resolved) continue;
+    if (/(?:socket|client|server|io|nsp|gateway|ws)$/i.test(receiver) || receiver.endsWith(')')) {
+      continue;
+    }
+    found.push(resolved);
+  }
+  // Common helper shape: this.emitEvent(businessId, 'event.name', ...)
+  for (const m of src.matchAll(/\bemitEvent\(\s*[^,]+,\s*['"`]([a-zA-Z][a-zA-Z0-9_.]*)['"`]/g)) {
+    if (EVENT_NAME.test(m[1])) found.push(m[1]);
+  }
+  return found;
+}
+
 export function analyseEventWiring(srcDir: string = SRC): EventWiring {
   const files = walk(srcDir);
   const EVENT_CONSTANTS = buildEventConstants(files);
@@ -177,6 +235,8 @@ export function analyseEventWiring(srcDir: string = SRC): EventWiring {
   const listeners = new Set<string>();
   /** Event-shaped literals sitting inside an emit call — strong evidence. */
   const literals = new Set<string>();
+  /** Explicit bus event names emitted via .emit() / .emitAsync() / emitEvent(). */
+  const directEmits = new Set<string>();
   /**
    * Event-shaped literals ANYWHERE outside an @OnEvent — weak evidence.
    *
@@ -198,34 +258,12 @@ export function analyseEventWiring(srcDir: string = SRC): EventWiring {
     }
 
     // …and what is waited for by NAME rather than by literal.
-    //
-    // This pattern was invisible for as long as it existed. The scan above
-    // matches @OnEvent( followed by a QUOTE, so `@OnEvent(WORK_OBLIGATION_RAISED)`
-    // was not judged live — it was never seen as a listener at all, and the
-    // gate passed by measuring nothing. That is the same shape as the honesty
-    // sweep that could not see a braceless handler and the tenant gate that
-    // could not see an unscoped model: the check was fine, its input was short.
-    //
-    // Constants are resolved against exported string literals (see
-    // EVENT_CONSTANTS). One that cannot be resolved is NOT quietly dropped —
-    // it goes to `unresolvedListeners`, which the spec asserts is empty, so the
-    // failure mode is a loud "I cannot see this" rather than a silent pass.
     for (const m of src.matchAll(/@OnEvent\(\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*[,)]/g)) {
       const resolved = EVENT_CONSTANTS.get(m[1]);
       if (resolved) listeners.add(resolved);
       else unresolvedListeners.add(m[1]);
     }
 
-    // Strip @OnEvent decorators before looking for emits. The trailing [^)]*
-    // matters: `@OnEvent('crm.deal.won', { async: true })` survived an earlier
-    // version that required the paren immediately after the string, so the
-    // listener's own name counted as proof something emitted it. A listener
-    // cannot be its own emitter.
-    // Both decorator forms are stripped. The constant form has to be, for the
-    // same reason the literal form does — a listener cannot be its own emitter —
-    // and leaving it in was measurably wrong: with the emit deleted,
-    // `@OnEvent(WORK_OBLIGATION_SETTLED)` resolved to a name in emit-scanned
-    // text and kept a genuinely dead listener looking alive.
     const withoutListeners = src
       .replace(/@OnEvent\(\s*['"`][^'"`]+['"`][^)]*\)/g, '@OnEvent(_)')
       .replace(/@OnEvent\(\s*[A-Za-z_$][A-Za-z0-9_$]*[^)]*\)/g, '@OnEvent(_)');
@@ -242,32 +280,15 @@ export function analyseEventWiring(srcDir: string = SRC): EventWiring {
       if (EVENT_NAME.test(m[1])) literals.add(m[1]);
     }
 
-    // emit(CONSTANT, payload) is a real emit and must count as one.
-    //
-    // Resolving listeners without also resolving emitters would be worse than
-    // resolving neither: `@OnEvent(WORK_OBLIGATION_RAISED)` would become
-    // visible while `emit(WORK_OBLIGATION_RAISED, payload)` stayed invisible,
-    // and the gate would report a FALSE DEATH on a live event. This file's own
-    // header says why that is the dangerous direction — it sends someone to
-    // "fix" working code, and the fix is a duplicate emit.
     for (const m of emitText.matchAll(/\b([A-Za-z_$][A-Za-z0-9_$]*)\b/g)) {
       const resolved = EVENT_CONSTANTS.get(m[1]);
       if (resolved) literals.add(resolved);
     }
 
-    // NOT fed into `anyMention`, and that asymmetry is deliberate.
-    //
-    // The weak-evidence bucket asks "is this string written down anywhere",
-    // which is meaningful for a LITERAL: someone typed 'invoice.sent' for a
-    // reason. It is meaningless for a SYMBOL. `WORK_OBLIGATION_SETTLED` appears
-    // in its own declaration, in every import statement, and in the @OnEvent
-    // waiting for it — so resolving symbols into anyMention would mean a
-    // constant-named event can NEVER be reported dead, which is the failure this
-    // whole change set out to fix.
-    //
-    // Measured, not reasoned: with the emit deleted, the first version of this
-    // still reported work.obligation.settled as alive. Symbols count only in an
-    // emit position, above.
+    // Publish-direction census (RR-DEAD-EVENT-CENSUS): explicit bus event emits.
+    for (const name of extractDirectEmittedEvents(withoutListeners, EVENT_CONSTANTS)) {
+      directEmits.add(name);
+    }
 
     // Template emits: emit(`content_request.${newStatus}`) and
     // emitEvent(id, `agent.message.${topic}`).
@@ -297,12 +318,32 @@ export function analyseEventWiring(srcDir: string = SRC): EventWiring {
     dead.push(event);
   }
 
+  // Publish-direction classification (RR-DEAD-EVENT-CENSUS):
+  // every emitted event is LISTENED, BRIDGED (matched by EventEmitterFlowBridgeService),
+  // or PUBLISH_ONLY (nothing listens and the flow bridge does not forward it).
+  const listenerList = [...listeners];
+  const listenedEmits: string[] = [];
+  const bridgedEmits: string[] = [];
+  const publishOnly: string[] = [];
+  for (const event of [...directEmits].sort()) {
+    if (listenerList.some((pat) => listenerMatchesEvent(pat, event))) {
+      listenedEmits.push(event);
+    } else if (FLOW_BRIDGE_FORWARDED_PATTERNS.some((pat) => pat.test(event))) {
+      bridgedEmits.push(event);
+    } else {
+      publishOnly.push(event);
+    }
+  }
+
   return {
     live,
     dynamic,
     unverified,
     dead,
     unresolvedListeners: [...unresolvedListeners].sort(),
+    listenedEmits,
+    bridgedEmits,
+    publishOnly,
     emittedLiterals: literals.size,
     listeners: listeners.size,
   };
@@ -318,6 +359,10 @@ if (require.main === module) {
   for (const d of r.unverified) console.log(`             ${d}`);
   console.log(`  DEAD     ${r.dead.length}`);
   for (const d of r.dead) console.log(`             ${d}`);
+  console.log(`  LISTENED_EMITS  ${r.listenedEmits.length}`);
+  console.log(`  BRIDGED_EMITS   ${r.bridgedEmits.length}`);
+  console.log(`  PUBLISH_ONLY    ${r.publishOnly.length}`);
+  for (const d of r.publishOnly) console.log(`             ${d}`);
   if (r.dead.length) {
     console.log('\nA listener with no emitter is an automation the UI offers and');
     console.log('the product never performs. Emit it, or delete the listener.');

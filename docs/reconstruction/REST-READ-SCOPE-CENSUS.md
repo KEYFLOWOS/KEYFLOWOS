@@ -28,13 +28,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **916** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **329** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **587** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **606** (587 membership-only GET + 5 membership-only SSE + 14 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **356** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **560** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **606** (560 membership-only GET + 5 membership-only SSE + 41 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 9 |
+| applied | 36 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
@@ -43,7 +43,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 429 |
+| open | 402 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -223,17 +223,17 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `AiController.listWorkflows` | GET | `/ai/businesses/:businessId/ai/workflows` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.monitoringInsights` | GET | `/ai/businesses/:businessId/ai/monitoring/insights` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 | `AiController.morningBriefing` | GET | `/ai/businesses/:businessId/briefing/morning` | exempt-check | check:readsRevenue withholds revenue figures below `revenue:read` |
-| `AiController.opportunities` | GET | `/ai/businesses/:businessId/ai/strategic/opportunities` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
-| `AiController.pricingAdvisor` | GET | `/ai/businesses/:businessId/ai/strategic/pricing-advisor` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
+| `AiController.opportunities` | GET | `/ai/businesses/:businessId/ai/strategic/opportunities` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `AiController.pricingAdvisor` | GET | `/ai/businesses/:businessId/ai/strategic/pricing-advisor` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 | `AiController.profileStatus` | GET | `/ai/businesses/:businessId/ai/profile/status` | exempt-check | check:readsDocumentExtractions withholds document extraction profile counts below `revenue:read` |
-| `AiController.profitability` | GET | `/ai/businesses/:businessId/ai/strategic/profitability` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
-| `AiController.revenueForecast` | GET | `/ai/businesses/:businessId/ai/strategic/revenue-forecast` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
-| `AiController.risks` | GET | `/ai/businesses/:businessId/ai/strategic/risks` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
-| `AiController.seasonalPatterns` | GET | `/ai/businesses/:businessId/ai/strategic/seasonal-patterns` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
-| `AiController.strategicActions` | GET | `/ai/businesses/:businessId/ai/strategic/actions` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
-| `AiController.strategicDashboard` | GET | `/ai/businesses/:businessId/ai/strategic/dashboard` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
+| `AiController.profitability` | GET | `/ai/businesses/:businessId/ai/strategic/profitability` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `AiController.revenueForecast` | GET | `/ai/businesses/:businessId/ai/strategic/revenue-forecast` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `AiController.risks` | GET | `/ai/businesses/:businessId/ai/strategic/risks` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `AiController.seasonalPatterns` | GET | `/ai/businesses/:businessId/ai/strategic/seasonal-patterns` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `AiController.strategicActions` | GET | `/ai/businesses/:businessId/ai/strategic/actions` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `AiController.strategicDashboard` | GET | `/ai/businesses/:businessId/ai/strategic/dashboard` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 | `AiController.suggestGoalActions` | GET | `/ai/businesses/:businessId/goals/:goalId/actions` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
-| `AiController.weeklyPlan` | GET | `/ai/businesses/:businessId/ai/strategic/weekly-plan` | open | follow-up: `revenue:read` (AI strategic/financial read currently membership-only) |
+| `AiController.weeklyPlan` | GET | `/ai/businesses/:businessId/ai/strategic/weekly-plan` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 | `AiController.workspaceRecommendations` | GET | `/ai/businesses/:businessId/ai/workspace-recommendations` | open | follow-up: `ai:read` (membership-only read; no enforced module scope) |
 
 ### `modules/ai/blueprint-onboarding.controller.ts` (1)
@@ -436,20 +436,26 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `ChangeOrderController.listByBusiness` | GET | `/change-orders/businesses/:businessId` | open | follow-up: `projects:read` (membership-only read; no enforced module scope) |
 | `ChangeOrderController.listByProject` | GET | `/change-orders/businesses/:businessId/projects/:projectId` | open | follow-up: `projects:read` (membership-only read; no enforced module scope) |
 
+### `modules/commerce/commerce-ai.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `CommerceAiController.healthCheck` | GET | `/commerce/health` | exempt-admin | guard:AdminGuard (FU-COMMERCE-HEALTH-ROUTE-AUTH: platform super-admin commerce health/cache diagnostics read, matching CrmController.healthCheck) |
+
 ### `modules/commerce/commerce-insights.controller.ts` (10)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `CommerceInsightsController.getInsightsOverview` | GET | `/commerce/businesses/:businessId/insights/overview` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getInventoryRisk` | GET | `/commerce/businesses/:businessId/insights/inventory-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getLandedCosts` | GET | `/commerce/businesses/:businessId/insights/landed-costs` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getMarginAnalysis` | GET | `/commerce/businesses/:businessId/insights/margins` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getMarginHistory` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin-history` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductInventoryRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/inventory-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductLandedCost` | GET | `/commerce/businesses/:businessId/products/:productId/insights/landed-cost` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductMargin` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getProductSourceRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/source-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `CommerceInsightsController.getSourceRisk` | GET | `/commerce/businesses/:businessId/insights/source-risk` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
+| `CommerceInsightsController.getInsightsOverview` | GET | `/commerce/businesses/:businessId/insights/overview` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getInventoryRisk` | GET | `/commerce/businesses/:businessId/insights/inventory-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getLandedCosts` | GET | `/commerce/businesses/:businessId/insights/landed-costs` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getMarginAnalysis` | GET | `/commerce/businesses/:businessId/insights/margins` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getMarginHistory` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin-history` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductInventoryRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/inventory-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductLandedCost` | GET | `/commerce/businesses/:businessId/products/:productId/insights/landed-cost` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductMargin` | GET | `/commerce/businesses/:businessId/products/:productId/insights/margin` | applied | `revenue:read` — FU-L-069 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getProductSourceRisk` | GET | `/commerce/businesses/:businessId/products/:productId/insights/source-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
+| `CommerceInsightsController.getSourceRisk` | GET | `/commerce/businesses/:businessId/insights/source-risk` | applied | `storefront:read` — FU-L-069 (`RND-A-ACCESS-SIGHT` non-money risk read): enforced via `@RequireModuleScope('storefront', 'read')` + `ModuleScopeGuard` |
 
 ### `modules/commerce/commerce.controller.ts` (4)
 
@@ -457,7 +463,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | --- | --- | --- | --- | --- |
 | `CommerceController.getDocumentTemplates` | GET | `/commerce/businesses/:businessId/document-templates` | open | follow-up: `settings:read` (document template and branding settings currently membership-only) |
 | `CommerceController.getGmailAuthUrl` | GET | `/commerce/businesses/:businessId/gmail/auth-url` | exempt-check | check:assertConnectAuthority (business mailbox OAuth consent start is owner-only, GMAIL_OWNER_ONLY, D-11, D-42) |
-| `CommerceController.getProductCostProfile` | GET | `/commerce/businesses/:businessId/products/:productId/cost-profile` | open | follow-up: `revenue:read` (product cost/margin profile currently membership-only) |
+| `CommerceController.getProductCostProfile` | GET | `/commerce/businesses/:businessId/products/:productId/cost-profile` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 | `CommerceController.previewGmailConnection` | GET | `/commerce/businesses/:businessId/gmail/pending/:pendingId` | exempt-check | service-check:assertConnectAuthority (pending mailbox preview is owner-only, GMAIL_OWNER_ONLY, D-11, D-42) |
 
 ### `modules/commerce/document-template/document-template.controller.ts` (1)
@@ -598,8 +604,8 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `ReceiptController.get` | GET | `/continental-ops/businesses/:businessId/receipts/:id` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `ReceiptController.list` | GET | `/continental-ops/businesses/:businessId/receipts` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
+| `ReceiptController.get` | GET | `/continental-ops/businesses/:businessId/receipts/:id` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `ReceiptController.list` | GET | `/continental-ops/businesses/:businessId/receipts` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 
 ### `modules/continental-ops/stock-count.controller.ts` (2)
 
@@ -904,7 +910,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyCortexController.streamChat` | SSE | `/api/v1/cortex/chat/stream` | open | follow-up: `ai:read` (KEY cortex chat SSE stream; per-session ownership enforced via `check:ownSessionId`) |
 | `KeyCortexController.streamEvents` | SSE | `/api/v1/cortex/stream` | open | follow-up: `ai:read` (KEY cortex SSE event stream; authenticated caller scoped via `check:requestActorId`) |
 
-### `modules/key-cortex/self-model/key-genesis-cognition.controller.ts` (5)
+### `modules/key-cortex/self-model/key-genesis-cognition.controller.ts` (7)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
@@ -913,6 +919,8 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `KeyGenesisCognitionController.getCurrent` | GET | `/api/cognition/self-model/current` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
 | `KeyGenesisCognitionController.getEpistemic` | GET | `/api/cognition/self-model/epistemic` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
 | `KeyGenesisCognitionController.getHistory` | GET | `/api/cognition/self-model/history` | exempt-admin | guard:AdminGuard (platform super-admin cognition read, not a business member route) |
+| `KeyGenesisCognitionController.getLivingMemory` | GET | `/api/cognition/living-memory` | exempt-admin | guard:AdminGuard (platform super-admin living memory-to-code enforcement read, not a business member route) |
+| `KeyGenesisCognitionController.getLivingMemoryObligations` | GET | `/api/cognition/living-memory/obligations` | exempt-admin | guard:AdminGuard (platform super-admin living memory open obligations read, not a business member route) |
 
 ### `modules/keyflow-command/keyflow-command.controller.ts` (2)
 
@@ -980,7 +988,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `MarketplaceController.getOrderCrossLinks` | GET | `/marketplace/businesses/:businessId/orders/:orderId/cross-links` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getOrders` | GET | `/marketplace/businesses/:businessId/orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getPreOrders` | GET | `/marketplace/businesses/:businessId/pre-orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
-| `MarketplaceController.getPurchaseOrders` | GET | `/marketplace/businesses/:businessId/purchase-orders` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
+| `MarketplaceController.getPurchaseOrders` | GET | `/marketplace/businesses/:businessId/purchase-orders` | applied | `expenses:read` — FU-L-042 (`FU-PURCHASE-ORDER-SCOPE`, D-146): enforced via `@RequireModuleScope('expenses', 'read')` + `ModuleScopeGuard` |
 | `MarketplaceController.getShipments` | GET | `/marketplace/businesses/:businessId/shipments` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getShippingZones` | GET | `/marketplace/businesses/:businessId/shipping-zones` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `MarketplaceController.getWarehouses` | GET | `/marketplace/businesses/:businessId/warehouses` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
@@ -1053,9 +1061,9 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `RetainerController.findById` | GET | `/retainers/businesses/:businessId/:id` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `RetainerController.list` | GET | `/retainers/businesses/:businessId` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
-| `RetainerController.summary` | GET | `/retainers/businesses/:businessId/summary` | open | follow-up: `revenue:read` (membership-only read; no enforced module scope) |
+| `RetainerController.findById` | GET | `/retainers/businesses/:businessId/:id` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `RetainerController.list` | GET | `/retainers/businesses/:businessId` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
+| `RetainerController.summary` | GET | `/retainers/businesses/:businessId/summary` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 
 ### `modules/seo/seo.controller.ts` (12)
 
@@ -1072,7 +1080,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `SeoController.getKeywords` | GET | `/seo/businesses/:businessId/keywords` | open | follow-up: `analytics:read` (`SeoAdminGuard` only enforces a `comingSoon` feature-flag rollout gate, not tenant role or module authority) |
 | `SeoController.getPageDetail` | GET | `/seo/businesses/:businessId/pages/:pageId` | open | follow-up: `content:read` (`SeoAdminGuard` only enforces a `comingSoon` feature-flag rollout gate, not tenant role or module authority) |
 | `SeoController.getPages` | GET | `/seo/businesses/:businessId/pages` | open | follow-up: `content:read` (`SeoAdminGuard` only enforces a `comingSoon` feature-flag rollout gate, not tenant role or module authority) |
-| `SeoController.getRevenueAttribution` | GET | `/seo/businesses/:businessId/revenue-attribution` | open | follow-up: `revenue:read` (`SeoAdminGuard` only enforces a `comingSoon` feature-flag rollout gate, not tenant role or module authority; returns SEO revenue attribution to any business member once live) |
+| `SeoController.getRevenueAttribution` | GET | `/seo/businesses/:businessId/revenue-attribution` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 
 ### `modules/shopify/shopify.controller.ts` (1)
 

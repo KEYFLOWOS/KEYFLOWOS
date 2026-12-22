@@ -214,7 +214,7 @@ export function measureCensus({ census, plan, routeMap }) {
 function shaOnMain(root, sha) {
   if (!/^[0-9a-f]{40}$/.test(sha ?? '')) return false;
   try {
-    execFileSync('git', ['merge-base', '--is-ancestor', sha, 'origin/main'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['--no-replace-objects', 'merge-base', '--is-ancestor', sha, 'origin/main'], { cwd: root, stdio: 'ignore' });
     return true;
   } catch {
     return false;

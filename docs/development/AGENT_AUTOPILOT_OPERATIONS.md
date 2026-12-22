@@ -197,9 +197,15 @@ process first (section 5).
 
 A worker from before the machine lock existed does not hold it. A new worker
 started from another checkout cannot see that old worker and will start beside
-it. When upgrading, stop every `claude-worker.ps1` process first
-(`Get-CimInstance Win32_Process` filtered on `claude-worker`), then start the
-new one.
+it. When upgrading **or on any control-room ledger rollover**
+(`scripts/agent-control/control-room.json` gaining a new active issue;
+`FU-WORKER-LOCK-ROLLOVER`), stop every running `claude-worker.ps1` process
+first (`Get-CimInstance Win32_Process` filtered on `claude-worker`), update the
+pinned checkout to the rollover commit, and then restart the worker. Because the
+worker reads `control-room.json` at start and keys its machine lock by
+repository and active issue (`worker-<owner>_<repo>-issue-<n>.lock`), an old
+worker left running across a rollover never sees the new issue and holds a
+different lock from a newly started worker.
 
 ## 4. Turning autonomy off while keeping observation
 
@@ -285,7 +291,9 @@ The operator can always:
 `hold` and `unresolved_contradictions` both outrank every mechanical rule in
 the orchestrator, so either is a hard stop. A projection edit is only
 consulted while it reconciles with the newest control-room authority. To freeze
-advancement durably, post a ChatGPT hold on #80 and re-derive the projection
+advancement durably, post a ChatGPT hold on the active control-room issue (the
+last entry in `scripts/agent-control/control-room.json`, currently `#273`; `#80`
+is archived and read-only) and re-derive the projection
 from it. Any newer authority message already stops advancement until that
 re-derivation.
 

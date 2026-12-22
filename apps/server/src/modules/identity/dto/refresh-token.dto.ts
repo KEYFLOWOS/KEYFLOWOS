@@ -1,14 +1,14 @@
-import { IsString, MaxLength, MinLength } from 'class-validator';
+import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 
 export class RefreshTokenDto {
   /**
    * The refresh token issued at login or by a previous refresh.
-   *
-   * It is the only credential on this request — the access token that would
-   * normally authenticate the caller has expired, which is why they are here.
+   * Optional in the JSON body when presented via the `HttpOnly`
+   * `kf_refresh_token` cookie (Audit Finding 1).
    */
+  @IsOptional()
   @IsString()
   @MinLength(1, { message: 'refreshToken is required' })
   @MaxLength(4096)
-  refreshToken!: string;
+  refreshToken?: string;
 }

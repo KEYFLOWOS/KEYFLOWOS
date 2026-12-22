@@ -36,7 +36,7 @@ describe('FU-PROPOSAL-REVENUE-SIGHT round-3 repair (security B2; D-238): POST co
 
 describe('FU-PROPOSAL-REVENUE-SIGHT round 4 (security minor 6): POST cortex/actions/approve after the decision has been applied', () => {
   it('RED-BEFORE: a failed provenance read answers the redacted view, not a 503 for a decision that took effect', async () => {
-    const TASK = { id: 'kap_t', status: 'APPROVED', title: 'Plan the next step', actionType: 'CREATE_TASK', module: 'crm', payload: { recommendationId: 'rec_1' } };
+    const TASK = { id: 'kap_t', carriesMoney: false, status: 'APPROVED', title: 'Plan the next step', actionType: 'CREATE_TASK', module: 'crm', payload: { recommendationId: 'rec_1' } };
     const orchestrator = { approve: vi.fn(async () => ({ ...TASK })), reject: vi.fn(), isFinancial: vi.fn(async () => { throw new Error('db down'); }) };
     const args: any[] = Array(22).fill({});
     args[19] = orchestrator;
@@ -49,7 +49,7 @@ describe('FU-PROPOSAL-REVENUE-SIGHT round 4 (security minor 6): POST cortex/acti
 
 describe('review of the Codex fixes on #218 (correctness MAJOR-1): the provenance check runs although the failure reason was blanked', () => {
   it('RED-BEFORE: a task bridged from a financial recommendation, carrying a failure reason the vocabulary reads as money, is answered redacted to a member without revenue read', async () => {
-    const TASK = { id: 'kap_b', status: 'APPROVED', title: 'Review the plan', summary: 'Next step', actionType: 'CREATE_TASK', module: 'crm', payload: { recommendationId: 'rec_fin' }, failureReason: 'Transfer failed after 3 retries' };
+    const TASK = { id: 'kap_b', carriesMoney: false, status: 'APPROVED', title: 'Review the plan', summary: 'Next step', actionType: 'CREATE_TASK', module: 'crm', payload: { recommendationId: 'rec_fin' }, failureReason: 'Transfer failed after 3 retries' };
     const orchestrator = { approve: vi.fn(async () => ({ ...TASK })), reject: vi.fn(async () => ({ ...TASK, status: 'REJECTED' })), isFinancial: vi.fn(async () => true) };
     const args: any[] = Array(22).fill({});
     args[19] = orchestrator;
@@ -62,7 +62,7 @@ describe('review of the Codex fixes on #218 (correctness MAJOR-1): the provenanc
     expect(orchestrator.isFinancial).toHaveBeenCalledTimes(2);
   });
   it('control: the same task with no financial provenance is answered whole, its money-reading failure reason blanked', async () => {
-    const TASK = { id: 'kap_c', status: 'APPROVED', title: 'Review the plan', actionType: 'CREATE_TASK', module: 'crm', failureReason: 'Transfer failed after 3 retries' };
+    const TASK = { id: 'kap_c', carriesMoney: false, status: 'APPROVED', title: 'Review the plan', actionType: 'CREATE_TASK', module: 'crm', failureReason: 'Transfer failed after 3 retries' };
     const orchestrator = { approve: vi.fn(async () => ({ ...TASK })), reject: vi.fn(), isFinancial: vi.fn(async () => false) };
     const args: any[] = Array(22).fill({});
     args[19] = orchestrator;

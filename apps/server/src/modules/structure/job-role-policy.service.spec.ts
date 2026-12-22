@@ -172,10 +172,11 @@ const CASES: Record<CanonicalModule, { read: string[]; write: string[]; admin: s
     deny: ['social_publish_post', 'marketing_send_campaign', 'commerce_create_invoice', 'content_deliver_request'],
   },
   expenses: {
-    // expenses_list reads what GET .../expenses (expenses:read) lists (review 2 C2)
-    read: ['finance_list_bills', 'finance_view_payables', 'expenses_list'],
-    // PR195-BOOKS-DOORS (SEC-P195JS-1): a purchase order's advance (its receipt posts the purchase) needs expenses write
-    write: ['expenses_create', 'finance_create_bill', 'inventory_advance_purchase_order'],
+    // expenses_list reads what GET .../expenses (expenses:read) lists (review 2 C2);
+    // inventory_list_purchase_orders reads GET .../purchase-orders (expenses:read, FU-L-042, D-146)
+    read: ['finance_list_bills', 'finance_view_payables', 'expenses_list', 'inventory_list_purchase_orders'],
+    // PR195-BOOKS-DOORS (SEC-P195JS-1) & FU-L-042 (D-146): purchase-order create and advance require expenses write
+    write: ['expenses_create', 'finance_create_bill', 'inventory_advance_purchase_order', 'inventory_create_purchase_order'],
     admin: ['finance_pay_bill'],
     deny: [
       'finance_post_journal_entry',

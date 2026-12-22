@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger } from '@nestjs/common';
 
 export interface ParsedDocument {
@@ -26,7 +28,7 @@ export class DocumentParsingService {
     try {
       const res = await fetch(`${this.baseUrl}/health`, { signal: AbortSignal.timeout(3000) });
       return res.ok;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[document-parsing.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }
@@ -77,7 +79,7 @@ export class DocumentParsingService {
       for (const t of jsonContent.tables.slice(0, 10)) {
         try {
           tablesAsText.push(JSON.stringify(t.data ?? t).slice(0, 2000));
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[document-parsing.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           // skip unstringifiable tables
         }
       }

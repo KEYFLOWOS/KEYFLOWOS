@@ -1,3 +1,4 @@
+import { ANALYTICS_ENGINE_PORT } from '../src/core/ports/domain-ports';
 /**
  * SWEEP-P0-SCOPES census (docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md) — the route families
  * the census gated where the module was obvious and the fix mechanical, against a REAL database
@@ -170,6 +171,7 @@ beforeAll(async () => {
       SocialConnectionsService,
       { provide: EventEmitter2, useValue: { emit: () => true } },
       { provide: AnalyticsEngineService, useValue: recorder('engine', ['getOverview', 'getSnapshots', 'getTrends', 'getAvailableMetrics']) },
+      { provide: ANALYTICS_ENGINE_PORT, useExisting: AnalyticsEngineService },
       { provide: ProjectionService, useValue: recorder('projection', ['generateRevenueProjection', 'generateContactGrowthProjection', 'getLatestProjections']) },
       { provide: GrowthInsightGeneratorService, useValue: recorder('intelligence', ['generateInsights', 'getInsights', 'markInsightRead', 'dismissInsight']) },
       { provide: MaturityAssessmentService, useValue: recorder('maturity', ['assessBusiness', 'getLatestAssessment', 'getAssessmentHistory']) },

@@ -104,17 +104,20 @@ describe('architecture/rd-atlas integrity & anti-fake-green controls', () => {
     const ledgerPath = path.join(ROOT, 'architecture', 'ENFORCEMENT-AND-RD-LEDGER.json');
     const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
     assert.equal(ledger.schema, 'keyflowos.canonical.enforcement-and-rd-ledger.v1');
-    assert.equal(ledger.constitution529Truth.totalClauses, 529);
+    assert.equal(ledger.constitution529Truth.totalClauses, 563);
     assert.ok(Array.isArray(ledger.codedButUnwiredRuntimeModulesOnMain));
     assert.ok(Array.isArray(ledger.activeParallelLanesRegistry) && ledger.activeParallelLanesRegistry.length >= 4);
 
     const { classifyConstitutionEntries, runEnforcementTruthAudit } = await import('./audit-enforcement-truth.mjs');
     const liveReport = runEnforcementTruthAudit(ROOT);
-    assert.equal(liveReport.constitutionAudit.totalClauses, 529);
+    assert.equal(liveReport.constitutionAudit.totalClauses, 563);
     assert.equal(liveReport.constitutionAudit.missingProductionFiles.length, 0, 'Zero ENFORCED_IN_CODE clauses may cite missing files');
+    assert.equal(liveReport.constitutionAudit.jsonOnlyPaperGreen.length, 0, 'Zero ENFORCED_IN_CODE clauses may cite JSON/YAML-only files');
+    assert.equal(liveReport.constitutionAudit.unwiredRuntimeFiles.length, 0, 'Zero ENFORCED_IN_CODE clauses may cite 0-caller unwired runtime files');
+    assert.equal(liveReport.constitutionAudit.testOrFixtureOnlyProductionFiles.length, 0, 'Zero ENFORCED_IN_CODE clauses may cite test/fixture-only productionFiles');
     assert.ok(liveReport.rdAtlas.multiLensItems >= 20, 'Live audit must read >= 20 Multi-Lens corpus items');
 
-    // Negative controls: auditor must catch both unwired runtime files and test-only productionFiles
+    // Negative controls: auditor must catch unwired runtime files, test-only, and JSON-only paper-green files
     const syntheticSources = new Map([
       ['apps/server/src/modules/fake/orphan-guard.ts', 'export function orphanGuard() { return true; }'],
       ['apps/server/src/modules/fake/live-caller.ts', 'import { realGuard } from "./real-guard"; export const x = realGuard();'],
@@ -124,6 +127,7 @@ describe('architecture/rd-atlas integrity & anti-fake-green controls', () => {
       [
         { ruleId: 'SYN-WIRED', status: 'ENFORCED_IN_CODE', productionFiles: ['apps/server/src/modules/fake/real-guard.ts'] },
         { ruleId: 'SYN-UNWIRED', status: 'ENFORCED_IN_CODE', productionFiles: ['apps/server/src/modules/fake/orphan-guard.ts'] },
+        { ruleId: 'SYN-JSON-ONLY', status: 'ENFORCED_IN_CODE', productionFiles: ['packages/shared/constitution/POLICY-PACK.json'] },
         { ruleId: 'SYN-TEST-ONLY', status: 'ENFORCED_IN_CODE', productionFiles: ['apps/server/src/modules/fake/fake.spec.ts'] },
       ],
       syntheticSources,
@@ -132,6 +136,8 @@ describe('architecture/rd-atlas integrity & anti-fake-green controls', () => {
     assert.equal(syntheticAudit.wiredRuntimeAppOrPkg, 1);
     assert.equal(syntheticAudit.unwiredRuntimeFiles.length, 1);
     assert.equal(syntheticAudit.unwiredRuntimeFiles[0].ruleId, 'SYN-UNWIRED');
+    assert.equal(syntheticAudit.jsonOnlyPaperGreen.length, 1);
+    assert.equal(syntheticAudit.jsonOnlyPaperGreen[0].ruleId, 'SYN-JSON-ONLY');
     assert.equal(syntheticAudit.testOrFixtureOnlyProductionFiles.length, 1);
     assert.equal(syntheticAudit.testOrFixtureOnlyProductionFiles[0].ruleId, 'SYN-TEST-ONLY');
   });

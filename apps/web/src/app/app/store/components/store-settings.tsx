@@ -160,7 +160,7 @@ export function StoreSettings({
           <span className="text-xs truncate flex-1 font-mono" style={{ color: "hsl(var(--kf-muted-foreground))" }}>{livePreviewUrl}</span>
           {typedIsSaved && publicUrl ? (
             <>
-              <button onClick={handleCopy} className="p-1 rounded-md transition-colors" title="Copy">
+              <button aria-label="Copy" onClick={handleCopy} className="p-1 rounded-md transition-colors" title="Copy">
                 {copied ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" style={{ color: "hsl(var(--kf-muted-foreground))" }} />}
               </button>
               <a href={publicUrl} target="_blank" rel="noopener noreferrer" className="p-1 rounded-md transition-colors" title="Open">

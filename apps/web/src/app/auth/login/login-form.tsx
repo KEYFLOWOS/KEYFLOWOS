@@ -14,7 +14,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
-  Zap,
   BarChart3,
   Users,
   ShieldCheck,
@@ -94,10 +93,9 @@ async function requestPasswordReset(email: string) {
   }
 }
 
-// P319 (D-330, D-303): what the product does, with no figure, time or user base
+// P319 (D-330, D-303) & FU-L-085: what the product does, with no figure, time, unshipped AI promise or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
+  { icon: BarChart3, label: "Reports", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
@@ -338,7 +336,7 @@ export default function LoginForm() {
                   type="button"
                   onClick={() => { setMode("login"); setResetSent(false); setError(null); }}
                   suppressHydrationWarning
-                  className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all"
+                  className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors"
                 >
                   Back to sign in
                 </button>
@@ -411,7 +409,7 @@ export default function LoginForm() {
                       required type="email" value={email} autoComplete="email"
                       onChange={(e) => setEmail(e.target.value)}
                       suppressHydrationWarning
-                      className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                      className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -433,7 +431,7 @@ export default function LoginForm() {
                         required type={showPassword ? "text" : "password"} value={password} autoComplete="current-password"
                         onChange={(e) => setPassword(e.target.value)}
                         suppressHydrationWarning
-                        className="w-full pl-10 pr-12 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                        className="w-full pl-10 pr-12 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                         placeholder="Enter your password"
                       />
                       <button type="button" onClick={() => setShowPassword((p) => !p)}
@@ -448,7 +446,7 @@ export default function LoginForm() {
                 <button
                   type="submit" disabled={loading}
                   suppressHydrationWarning
-                  className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <><Loader2 className="w-4 h-4 animate-spin" />{mode === "forgot" ? "Sending..." : "Signing in..."}</>
@@ -475,7 +473,7 @@ export default function LoginForm() {
 
                     <button type="button" onClick={signInWithGoogle}
                       suppressHydrationWarning
-                      className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl font-medium text-sm bg-white text-gray-700 hover:bg-gray-50 transition-all">
+                      className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl font-medium text-sm bg-white text-gray-700 hover:bg-gray-50 transition-colors">
                       <svg className="w-5 h-5" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                         <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>

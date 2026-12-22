@@ -117,13 +117,15 @@ export const ALLOWED_WATCHDOG = 'const watchdog = AbortSignal.timeout(2_000);';
 
 const SETTLE_DEF_RE = /\bfunction\s+settle\s*\(/g;
 /**
- * A call's `(`, after any TypeScript non-null `!` and any `)` that closes a
- * parenthesised or comma callee, then an optional `?.`: `f(x)`, `f?.(x)`,
- * `f!(x)`, `(f)(x)`, `(0, f)(x)` (FU-E2E-RATCHET-BYPASSES-2).
+ * A call's `(`, after any TypeScript non-null `!`, cast (`as T` / `satisfies T`),
+ * or `)` closing a parenthesised or comma callee, then an optional `?.` and
+ * optional explicit TypeScript type arguments `<...>`: `f(x)`, `f?.(x)`,
+ * `f!(x)`, `(f)(x)`, `(0, f)(x)`, `f<void>(x)`, `(f as any)(x)`
+ * (FU-E2E-RATCHET-BYPASSES-2, FU-CI-GATE-HARDEN-3).
  */
-const CALL = String.raw`(?:\s*[!)])*\s*(?:\?\.\s*)?\(`;
-/** `.name`, `?.name`, `[ 'name' ]` or `?.[ 'name' ]`, each optionally after a non-null `!` (the quote is group 1). */
-const member = (name) => String.raw`(?:!\s*)?(?:\??\.\s*(?:${name})|(?:\?\.\s*)?\[\s*(["'\x60])(?:${name})\1\s*\])`;
+const CALL = String.raw`(?:(?:\s*[!)])|(?:\s+(?:as|satisfies)\s+[^()\n;]+))*\s*(?:\?\.\s*)?(?:<[^<>()\n;]+>\s*)?\(`;
+/** `.name`, `?.name`, `[ 'name' ]` or `?.[ 'name' ]`, each optionally after one or more non-null `!` (the quote is group 1). */
+const member = (name) => String.raw`(?:!\s*)*(?:\??\.\s*(?:${name})|(?:\?\.\s*)?\[\s*(["'\x60])(?:${name})\1\s*\])`;
 /** `name(` bare, or on `globalThis`, `window`, `self` or `global`; optional chaining and the CALL forms included. */
 const globalCall = (name) => new RegExp(String.raw`(?<![\w$.])${name}${CALL}|(?<![\w$.])(?:globalThis|window|self|global)\s*${member(name)}${CALL}`, 'g');
 /** `Owner.name(` with the owner not part of a longer name; optional chaining included. */
@@ -718,6 +720,29 @@ describe('JOURNEY-SPEC-RACES: the scanner against in-memory sources', () => {
   it('FU-CI-SUITE-PROBE-HARDEN: a line comment ends at U+2028, U+2029 or a lone CR, and not at another character', () => {
     const r = scan(memory('// a\u2028setTimeout(r, 1);\n// b\u2029setTimeout(r, 1);\n// c\rsetTimeout(r, 1);\n// d\u0085setTimeout(r, 1);\n// e\tsetTimeout(r, 1);\n'));
     assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1', 'x0.spec.ts:2', 'x0.spec.ts:3']);
+  });
+
+  it('FU-CI-GATE-HARDEN-3: matches !! owners, explicit type arguments, and cast/satisfies callees', () => {
+    const r = scan(memory([
+      'globalThis!!.setTimeout(r, 1);',
+      'AbortSignal!!.timeout(100);',
+      'setTimeout<void>(r, 1);',
+      '(setTimeout as unknown as Function)(r, 1);',
+      '(window!!["setInterval"] satisfies Function)(r, 1);',
+    ].join('\n')));
+    assert.deepEqual(r.bareSetTimeout, ['x0.spec.ts:1', 'x0.spec.ts:3', 'x0.spec.ts:4']);
+    assert.deepEqual(r.timerSleeps, [
+      'x0.spec.ts:2: a timer sleep (AbortSignal.timeout)',
+      'x0.spec.ts:5: a timer sleep (setInterval)',
+    ]);
+    const w = scan(memory([
+      'await page.waitForTimeout<void>(1);',
+      'await (page.waitForTimeout as any)(1);',
+      'await settle<void>(page);',
+      'await (settle as typeof settle)(page);',
+    ].join('\n')));
+    assert.equal(w.waitForTimeoutCalls, 2);
+    assert.equal(w.settleCalls, 2);
   });
 
   it('counts waitForTimeout however it is called, but not a longer name', () => {

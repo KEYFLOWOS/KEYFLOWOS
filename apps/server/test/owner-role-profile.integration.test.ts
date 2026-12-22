@@ -338,6 +338,7 @@ beforeAll(async () => {
   const { REDIS_CLIENT } = await import('../src/core/redis/redis.constants');
   const { BlueprintService } = await import('../src/modules/blueprint/blueprint.service');
   const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
+  const { AI_USAGE_PORT } = await import('../src/core/ports/ai-usage.port');
   const { CatalogService } = await import('../src/modules/catalog/catalog.service');
 
   // ---- profileApp: identity PATCH, presence, onboarding concierge (the d11-sibling-writes and demo-seed-owner composition)
@@ -377,6 +378,7 @@ beforeAll(async () => {
     },
     // The concierge chat's model call: a fixed reply, no provider traffic.
     { provide: AiUsageService, useValue: { callAi: async () => ({ content: AI_REPLY }) } },
+    { provide: AI_USAGE_PORT, useExisting: AiUsageService },
     // Not on the PATCH, draft, publish, auto-configure, chat, complete or seed-demo path.
     { provide: PresenceOverviewService, useValue: {} },
     { provide: StorefrontIntelligenceService, useValue: {} },

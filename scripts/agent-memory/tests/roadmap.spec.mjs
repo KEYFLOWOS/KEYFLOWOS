@@ -85,3 +85,59 @@ test('RM-06: the launch gate names the launch journeys A to F and H to J (D-263)
   assert.match(gate, /launch journeys A to F and H to J/);
   assert.doesNotMatch(gate, /A to L/);
 });
+
+test('RM-07 (FU-ROADMAP-PROGRAMME-STATUS-CHECK): --check writes nothing and exits 1 when stale or missing, 0 when current', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { execFileSync, spawnSync } = await import('node:child_process');
+  const script = join(dirname(fileURLToPath(import.meta.url)), '..', 'roadmap.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'roadmap-check-'));
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: dir });
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: dir });
+    mkdirSync(join(dir, 'docs/reconstruction/handoff'), { recursive: true });
+    for (const rel of [
+      'docs/reconstruction/handoff/V1-STATUS.json',
+      'docs/reconstruction/PROGRAMME-PLAN-001.json',
+      'docs/reconstruction/WORK-LEDGER.json',
+      'docs/reconstruction/ROADMAP-UNLOCKS.json',
+    ]) {
+      writeFileSync(join(dir, rel), readFileSync(join(root, rel), 'utf8'));
+    }
+    execFileSync('git', ['add', '.'], { cwd: dir });
+    execFileSync('git', ['commit', '-q', '-m', 'init'], { cwd: dir });
+    execFileSync('git', ['update-ref', 'refs/remotes/origin/main', 'HEAD'], { cwd: dir });
+
+    const jsonPath = join(dir, 'docs/reconstruction/handoff/ROADMAP.json');
+    const mdPath = join(dir, 'docs/reconstruction/handoff/ROADMAP.md');
+
+    // Missing files -> exit 1, must NOT create files
+    const missing = spawnSync(process.execPath, [script, '--check', '--today', '2026-12-19'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(missing.status, 1, `missing must exit 1, got ${missing.status}: ${missing.stdout}${missing.stderr}`);
+    assert.equal(existsSync(jsonPath), false, '--check must not create ROADMAP.json');
+    assert.equal(existsSync(mdPath), false, '--check must not create ROADMAP.md');
+
+    // Generate files -> --check passes with exit 0
+    const gen = spawnSync(process.execPath, [script, '--today', '2026-12-19'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(gen.status, 0, gen.stderr);
+    const ok = spawnSync(process.execPath, [script, '--check', '--today', '2026-12-19'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(ok.status, 0, `current files must pass --check: ${ok.stdout}${ok.stderr}`);
+
+    // Stale MD only -> exit 1, must NOT overwrite stale MD
+    const origMd = readFileSync(mdPath, 'utf8');
+    writeFileSync(mdPath, 'stale-md\n');
+    const staleMd = spawnSync(process.execPath, [script, '--check', '--today', '2026-12-19'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(staleMd.status, 1, 'stale ROADMAP.md must exit 1');
+    assert.equal(readFileSync(mdPath, 'utf8'), 'stale-md\n', '--check must not overwrite stale ROADMAP.md');
+
+    // Stale JSON only -> exit 1, must NOT overwrite stale JSON
+    writeFileSync(mdPath, origMd);
+    writeFileSync(jsonPath, '{"stale":true}\n');
+    const staleJson = spawnSync(process.execPath, [script, '--check', '--today', '2026-12-19'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(staleJson.status, 1, 'stale ROADMAP.json must exit 1');
+    assert.equal(readFileSync(jsonPath, 'utf8'), '{"stale":true}\n', '--check must not overwrite stale ROADMAP.json');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

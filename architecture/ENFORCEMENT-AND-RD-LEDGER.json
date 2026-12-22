@@ -1,53 +1,32 @@
 {
   "schema": "keyflowos.canonical.enforcement-and-rd-ledger.v1",
   "version": "1.0.0",
-  "auditAnchorCommit": "bb3e476bd",
+  "auditAnchorCommit": "31c1ce2af",
   "liveProductionCommit": "fe0e6a609",
-  "updatedUtc": "2026-12-16T14:05:00Z",
+  "updatedUtc": "2026-12-17T19:18:00Z",
   "auditCommand": "node scripts/ci/audit-enforcement-truth.mjs --json",
   "constitution529Truth": {
     "sourceRegistry": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
-    "totalClauses": 529,
-    "enforcedInCodeClaimed": 344,
+    "schemaVersion": "2.0.0",
+    "totalClauses": 563,
+    "enforcedInCodeClaimed": 348,
     "verifiedBreakdown": {
       "wiredRuntimeAppOrPkg": 310,
-      "ciOrScriptEnforced": 24,
-      "unwiredRegistryOnlyRuntimeFiles": 3,
-      "testOrFixtureOnlyProductionFiles": 7
+      "schemaOrSqlEnforced": 1,
+      "ciOrScriptEnforced": 37,
+      "jsonOnlyPaperGreen": 0,
+      "unwiredRegistryOnlyRuntimeFiles": 0,
+      "testOrFixtureOnlyProductionFiles": 0
     },
     "nonCodeBreakdown": {
-      "enforcedOnOrchestrationPlane": 42,
+      "enforcedOnOrchestrationPlane": 57,
       "deferredPostV1": 17,
-      "definitionOrProcessDirective": 95,
-      "humanOrPolicyOnly": 17,
+      "definitionOrProcessDirective": 107,
+      "humanOrPolicyOnly": 20,
       "supersededOrWithdrawn": 14
     },
-    "unwiredRegistryOnlyClauses": [
-      {
-        "ruleId": "RULE-D-124",
-        "file": "apps/server/src/core/config/approval-model-registry.ts",
-        "note": "Static census registry consumed only by specs (0 non-test runtime callers)."
-      },
-      {
-        "ruleId": "RULE-D-208",
-        "file": "apps/server/src/modules/key-cortex/cognitive-runtime-registry.ts",
-        "note": "Static census registry consumed only by specs (0 non-test runtime callers)."
-      },
-      {
-        "ruleId": "RULE-KF-DEC-019",
-        "file": "apps/server/src/modules/key-cortex/memory-path-registry.ts",
-        "note": "Static census registry consumed only by specs (0 non-test runtime callers)."
-      }
-    ],
-    "testOrFixtureOnlyClauses": [
-      "RULE-D-187",
-      "RULE-D-213",
-      "RULE-D-228",
-      "RULE-D-293",
-      "RULE-D-302",
-      "RULE-D-382",
-      "RULE-C06-LC-016"
-    ]
+    "unwiredRegistryOnlyClauses": [],
+    "testOrFixtureOnlyClauses": []
   },
   "structuralFitnessRatchetTruth": {
     "zeroDebtPassed": {

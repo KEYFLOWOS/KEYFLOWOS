@@ -288,7 +288,6 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   'modules/calendar/calendar.controller.ts': 1,
   'modules/catalog/catalog.controller.ts': 1,
   'modules/chatwoot/chatwoot.controller.ts': 1,
-  'modules/commerce/commerce-ai.controller.ts': 1,
   // 11 -> 10: POST businesses/:businessId/invoices now carries the same
   // guards as every other write on this controller. It was the primary
   // invoice-creation route with no auth, no tenant check and no plan limit,

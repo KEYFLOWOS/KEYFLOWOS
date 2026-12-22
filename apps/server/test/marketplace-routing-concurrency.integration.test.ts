@@ -1952,8 +1952,9 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
   // (W11-PLANTED-STOCK-CENSUS, D-137) and proven in test/data-cleanup-scripts.integration.test.ts (PSC-01..03).
 });
 
-/** POST .../purchase-orders as the route runs it: its handler (MarketplaceController.createPurchaseOrder), with the body as sent. */
-const createPurchaseOrderByRoute = (body: unknown) => Promise.resolve().then(() => controller.createPurchaseOrder(ID.biz, body));
+/** POST .../purchase-orders as the route runs it: its handler (MarketplaceController.createPurchaseOrder), with the body as sent and the seeded owner's session. */
+const createPurchaseOrderByRoute = (body: unknown) =>
+  Promise.resolve().then(() => controller.createPurchaseOrder(ID.biz, body, { user: { id: ID.owner } }));
 /** The suite's purchase orders, whatever their business. */
 const purchaseOrderCount = async () => {
   const [{ n }]: any[] = await db.$queryRawUnsafe(`SELECT COUNT(*)::int AS n FROM purchase_orders WHERE business_id LIKE ${sqlLikePrefix(P)}`);

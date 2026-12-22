@@ -284,7 +284,7 @@ export default function ExpensesInboxPage() {
          
         setShowAddDrawer(true);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // ignore malformed prefill
     }
     // Strip the query param so a refresh does not reopen the drawer

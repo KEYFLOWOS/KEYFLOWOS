@@ -1,7 +1,6 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { KEY_INBOX_PORT } from '../../core/ports/platform-ports';
 import { PrismaModule } from '../../core/prisma/prisma.module';
-import { AiModule } from '../ai/ai.module';
-import { BusinessEventModule } from '../business-events/business-event.module';
 import { KeyGenomeModule } from '../business-genome/key-genome/key-genome.module';
 import { KeyInboxActionService } from './key-inbox-action.service';
 import { KeyInboxAnalysisService } from './key-inbox-analysis.service';
@@ -12,11 +11,13 @@ import { KeyInboxActionExecutorService } from './key-inbox-action-executor.servi
 import { KeyInboxReplySenderService } from './key-inbox-reply-sender.service';
 import { KeyInboxIntelligenceService } from './key-inbox-intelligence.service';
 
+@Global()
 @Module({
-  imports: [PrismaModule, forwardRef(() => AiModule), BusinessEventModule, KeyGenomeModule],
+  imports: [PrismaModule, KeyGenomeModule],
   controllers: [KeyInboxController],
   providers: [
     KeyInboxService,
+    { provide: KEY_INBOX_PORT, useExisting: KeyInboxService },
     KeyInboxAnalysisService,
     KeyInboxActionService,
     KeyInboxTemporalEmitterService,
@@ -26,6 +27,7 @@ import { KeyInboxIntelligenceService } from './key-inbox-intelligence.service';
   ],
   exports: [
     KeyInboxService,
+    KEY_INBOX_PORT,
     KeyInboxAnalysisService,
     KeyInboxActionService,
     KeyInboxTemporalEmitterService,

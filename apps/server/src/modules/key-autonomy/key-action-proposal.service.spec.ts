@@ -447,7 +447,7 @@ describe('FU-PROPOSAL-REVENUE-SIGHT round 4 (correctness minor 7): viewForReader
     svc.prisma = { client: { membership: { findUnique: vi.fn(async () => { throw new Error('db down'); }) }, user: { findUnique: vi.fn(async () => { throw new Error('db down'); }) }, genomeRecommendation: { findMany: vi.fn(async () => []) } } };
     const money = { id: 'kap_1', status: 'APPROVED', title: '$12,345 outstanding', actionType: 'EXECUTE_TOOL' };
     await expect(svc.viewForReader('b1', money, { id: 'u1' })).resolves.toEqual({ id: 'kap_1', status: 'APPROVED' });
-    const task = { id: 'kap_2', status: 'APPROVED', title: 'Call Kerry back', actionType: 'CREATE_TASK', module: 'crm' };
+    const task = { id: 'kap_2', carriesMoney: false, status: 'APPROVED', title: 'Call Kerry back', actionType: 'CREATE_TASK', module: 'crm' };
     await expect(svc.viewForReader('b1', task, { id: 'u1' })).resolves.toBe(task);
   });
 });
@@ -460,7 +460,7 @@ describe('review of the Codex fixes on #218 (m3/m7): the reader methods apply th
     svc.get = vi.fn(async (_b: string, id: string) => rows.find((r) => r.id === id));
     return svc;
   };
-  const TASK = { id: 'kap_t', status: 'FAILED', title: 'Call Kerry back', actionType: 'CREATE_TASK', module: 'crm' };
+  const TASK = { id: 'kap_t', carriesMoney: false, status: 'FAILED', title: 'Call Kerry back', actionType: 'CREATE_TASK', module: 'crm' };
   const blind = { id: 'blind', role: 'USER' };
   const owner = { id: 'owner', role: 'USER' };
   const failed = { ...TASK, failureReason: 'the balance owed is 900' };

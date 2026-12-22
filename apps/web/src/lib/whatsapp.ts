@@ -227,7 +227,7 @@ export function ownBusinessCountry(): string | null {
   try {
     const business = getCachedBusiness() as { country?: unknown } | null;
     return typeof business?.country === "string" && business.country.trim() ? business.country : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[whatsapp] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Storage blocked (private mode) or a test double without the cache: the default country applies.
     return null;
   }
@@ -281,7 +281,7 @@ export async function readSavedWhatsAppNumber(
   try {
     const { data, error } = await fetchContactDetail(contactId, businessId);
     return error ? null : savedWhatsAppNumber(data?.contact);
-  } catch {
+  } catch (__nfErr) { console.warn(`[whatsapp] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -343,7 +343,7 @@ export async function readWhatsAppShareNumber(
   try {
     const { data, error } = await fetchContactDetail(contactId, businessId);
     return error ? { kind: "none" } : whatsAppShareNumber(data?.contact, country);
-  } catch {
+  } catch (__nfErr) { console.warn(`[whatsapp] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return { kind: "none" };
   }
 }
@@ -395,7 +395,7 @@ export async function saveWhatsAppNumber(
       };
     }
     return { ok: false, permission: false, refusal: `The WhatsApp number was not saved: ${res.error}. Try again, or share without a number.` };
-  } catch {
+  } catch (__nfErr) { console.warn(`[whatsapp] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return { ok: false, permission: false, refusal: "The WhatsApp number was not saved. Check your connection and try again, or share without a number." };
   }
 }

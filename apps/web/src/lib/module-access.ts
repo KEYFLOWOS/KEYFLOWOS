@@ -79,7 +79,7 @@ export function operationsAccessFromResponse(res: { error: string | null; status
 export async function probeOperationsAccess(businessId: string): Promise<OperationsAccess> {
   try {
     return operationsAccessFromResponse(await fetchProcurementStats(businessId));
-  } catch {
+  } catch (__nfErr) { console.warn(`[module-access] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "unknown";
   }
 }

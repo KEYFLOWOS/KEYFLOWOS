@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, Optional, forwardRef } from '@nestjs/common';
 import { createHash, createHmac, timingSafeEqual } from 'crypto';
 import { Prisma } from '@prisma/client';
@@ -372,7 +373,7 @@ export class PaymentsService {
           this.logger.warn(
             `Legacy modules read failed for storefront_order checkout business=${businessId} (${errName}${errCode}); failing closed to 403 STORE_CHECKOUT_NOT_OFFERED${suffix}`,
           );
-        } catch {
+        } catch (__nfErr) { logNonFatalError('payments.service', __nfErr);
           // Never turn a logging failure into a 500.
         }
         return [] as string[];
@@ -1388,9 +1389,9 @@ export class PaymentsService {
         const parsed = new URL(u);
         if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
         return allowed.some((a) => {
-          try { return new URL(a).origin === parsed.origin; } catch { return false; }
+          try { return new URL(a).origin === parsed.origin; } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
         });
-      } catch { return false; }
+      } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
     };
     if (!isAllowedUrl(successUrl) || !isAllowedUrl(cancelUrl)) {
       throw new BadRequestException('Invalid success/cancel URL');
@@ -1461,7 +1462,7 @@ export class PaymentsService {
     let event: { id?: string; type?: string; data?: { object?: any } };
     try {
       event = JSON.parse(rawPayload);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('payments.service', __nfErr);
       throw new BadRequestException('Invalid Stripe webhook payload');
     }
 
@@ -2491,7 +2492,7 @@ export class PaymentsService {
     let webhookEvent: unknown;
     try {
       webhookEvent = JSON.parse(rawPayload);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('payments.service', __nfErr);
       return false;
     }
 
@@ -2534,7 +2535,7 @@ export class PaymentsService {
     let event: { id?: string; event_type?: string; resource?: any };
     try {
       event = JSON.parse(rawPayload);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('payments.service', __nfErr);
       throw new BadRequestException('Invalid PayPal webhook payload');
     }
 
@@ -3431,13 +3432,13 @@ export class PaymentsService {
     let parsed: URL;
     try {
       parsed = new URL(returnUrl);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('payments.service', __nfErr);
       throw new BadRequestException('Invalid return URL');
     }
     const onAllowedOrigin =
       (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
       allowed.some((a) => {
-        try { return new URL(a).origin === parsed.origin; } catch { return false; }
+        try { return new URL(a).origin === parsed.origin; } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
       });
     if (!onAllowedOrigin) throw new BadRequestException('Invalid return URL');
   }
@@ -4041,9 +4042,9 @@ export class PaymentsService {
           const parsed = new URL(u);
           if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
           return allowed.some((a) => {
-            try { return new URL(a).origin === parsed.origin; } catch { return false; }
+            try { return new URL(a).origin === parsed.origin; } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
           });
-        } catch { return false; }
+        } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
       };
       if (input.returnUrl && !isAllowedUrl(input.returnUrl)) {
         throw new BadRequestException('Invalid return URL');

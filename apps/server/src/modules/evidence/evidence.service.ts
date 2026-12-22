@@ -1,7 +1,7 @@
 import { Injectable, Inject, NotFoundException, BadRequestException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { BusinessEventService } from '../business-events/business-event.service';
+import { BUSINESS_EVENT_PORT, BusinessEventPort } from '../../core/ports/platform-ports';
 
 export interface SubmitEvidenceInput {
   businessId: string;
@@ -25,7 +25,7 @@ export interface VerifyEvidenceInput {
 export class EvidenceService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(BusinessEventService) private readonly events: BusinessEventService,
+    @Inject(BUSINESS_EVENT_PORT) private readonly events: BusinessEventPort,
     @Inject(EventEmitter2) private readonly emitter: EventEmitter2,
   ) {}
 

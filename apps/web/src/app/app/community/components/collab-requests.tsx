@@ -60,7 +60,7 @@ export function CollabRequests({ businessId }: CollabRequestsProps) {
     try {
       const res = await fetchCollabRequests(businessId, direction);
       if (res.data) setRequests(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[collab-requests] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId, direction]);
 
@@ -77,7 +77,7 @@ export function CollabRequests({ businessId }: CollabRequestsProps) {
       if (res.data && !('error' in res.data)) {
         setRequests((prev) => prev.map((r) => r.id === requestId ? { ...r, status, respondedAt: new Date().toISOString() } : r));
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[collab-requests] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setRespondingId(null);
   }, [businessId]);
 

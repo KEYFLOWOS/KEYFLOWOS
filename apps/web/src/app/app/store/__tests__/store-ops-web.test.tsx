@@ -20,6 +20,8 @@
  * The packet's other definition-of-done case (?tab=products / ?tab=orders deep links, BUG-108) moved to NAV-A3 with
  * store/page.tsx (the packet's scope note), so it is not pinned here.
  */
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import React from "react";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
@@ -215,5 +217,24 @@ describe("BUG-104: a fulfilment card says which order it is", () => {
     const text = document.body.textContent ?? "";
     expect(text).not.toMatch(/TTD\s*\d/);
     expect(text).not.toContain("1,750");
+  });
+
+  it("[SOW-09] FU-SOW-CARD-TOTAL-AFTER-FULFIL: a revenue reader's order card keeps its total after a fulfil action", async () => {
+    const priced = order();
+    serveOrders({ site: [priced], marketplace: [priced] });
+    apiPost.mockResolvedValue({ data: order({ status: "CONFIRMED" }), error: null });
+    renderOperations();
+
+    fireEvent.click(screen.getByRole("button", { name: /Load Orders/i }));
+    await screen.findByText("TTD 1,750.00");
+    fireEvent.click(screen.getByRole("button", { name: /Confirm Order/i }));
+    await screen.findByRole("button", { name: /Mark Processing/i });
+    expect(screen.getByText("ORD-SOW-1")).toBeTruthy();
+    expect(screen.getByText("TTD 1,750.00")).toBeTruthy();
+  });
+
+  it("[SOW-10] FU-SOW-FULFILLMENT-TAB-UNUSED: legacy unused fulfillment-tab.tsx is removed", () => {
+    const deadTab = path.resolve(__dirname, "../components/fulfillment-tab.tsx");
+    expect(fs.existsSync(deadTab)).toBe(false);
   });
 });

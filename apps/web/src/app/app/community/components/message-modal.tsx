@@ -54,7 +54,7 @@ export function MessageModal({ isOpen, onClose, businessId, otherBusinessId, oth
       } else {
         setDraftError("Couldn't generate a draft right now");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[message-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setDraftError("Couldn't generate a draft right now");
     }
     setDrafting(false);
@@ -93,7 +93,7 @@ export function MessageModal({ isOpen, onClose, businessId, otherBusinessId, oth
         setNewMessage("");
         setLastAiDraft(null);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[message-modal] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSending(false);
   };
 

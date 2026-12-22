@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   BadRequestException,
   ForbiddenException,
@@ -867,7 +869,7 @@ export class AuthorityMatrixService {
             ? { ...defaults.conflictOfInterest, ...stored.conflictOfInterest }
             : defaults.conflictOfInterest,
         });
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[authority-matrix.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         return createDefaultAuthorityMatrixPolicy();
       }
     }

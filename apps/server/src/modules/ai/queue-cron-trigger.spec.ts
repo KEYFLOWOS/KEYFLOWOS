@@ -49,7 +49,10 @@ import { Queue } from 'bullmq';
 import { QueueService, type CronTriggerJob } from './queue.service';
 import { CronSchedulerService } from './cron-scheduler.service';
 
-const bull = vi.hoisted(() => ({ prefix: `v124c-${process.pid}-${Date.now().toString(36)}` }));
+const bull = vi.hoisted(() => {
+  vi.resetModules();
+  return { prefix: `v124c-${process.pid}-${Date.now().toString(36)}` };
+});
 
 vi.mock('bullmq', async (importOriginal) => {
   const actual: any = await importOriginal();
@@ -69,6 +72,10 @@ vi.mock('bullmq', async (importOriginal) => {
     }
   }
   return { ...actual, Queue: PrefixedQueue, Worker: PrefixedWorker, QueueEvents: PrefixedQueueEvents };
+});
+
+afterAll(() => {
+  vi.resetModules();
 });
 
 // ---------------------------------------------------------------------------

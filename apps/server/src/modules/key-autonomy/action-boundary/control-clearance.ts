@@ -1,5 +1,7 @@
 import { MAX_APPROVAL_TIER } from '../../../core/authority/module-vocabulary';
 import { resolveMembershipApprovalTier } from '../../../core/authority/approval-tier';
+import { keySafeMode, KEY_SAFE_MODE_REFUSAL } from '../../../core/config/env';
+import { tightenForHealth, type ActionBoundaryHealth } from './health-control';
 
 /**
  * ControlRequirement, ControlEvidence and Clearance (KF-EXEC-ACTION-001).
@@ -141,6 +143,7 @@ export interface KeyAutonomyVerdict {
 export type ControlDenialCode =
   | 'UNKNOWN_CAPABILITY'
   | 'UNTRUSTED_TENANT_BINDING'
+  | 'SAFE_MODE'
   | 'BLOCKED_BY_POLICY'
   | 'PRINCIPAL_NOT_AUTHORIZED';
 
@@ -164,10 +167,12 @@ export interface ControlRequirementInput {
   /** The requesting principal's authority, or null when the surface has none. */
   principal: PrincipalAuthority | null;
   autonomy: KeyAutonomyVerdict;
+  /** Optional per-business health snapshot (RR-HEALTH-TIGHTENS-CONTROL). Tightening only. */
+  health?: ActionBoundaryHealth | null;
 }
 
 export function deriveControlRequirement(input: ControlRequirementInput): ControlRequirement {
-  const { capability, surface, principal, autonomy } = input;
+  const { capability, surface, principal, autonomy, health } = input;
 
   if (!capability) {
     return { kind: 'DENY', code: 'UNKNOWN_CAPABILITY', reason: 'No CapabilityContract resolves this action' };
@@ -178,6 +183,9 @@ export function deriveControlRequirement(input: ControlRequirementInput): Contro
       code: 'UNTRUSTED_TENANT_BINDING',
       reason: `${capability.name} cannot run from ${surface}: nothing on that surface proves the business or the actor`,
     };
+  }
+  if (keySafeMode()) {
+    return { kind: 'DENY', code: 'SAFE_MODE', reason: KEY_SAFE_MODE_REFUSAL };
   }
   if (!autonomy.allowed) {
     return { kind: 'DENY', code: 'BLOCKED_BY_POLICY', reason: autonomy.reason };
@@ -204,15 +212,20 @@ export function deriveControlRequirement(input: ControlRequirementInput): Contro
   if (autonomy.requiresAdminApproval || autonomy.requiresFormalApproval) {
     return { kind: 'HUMAN_APPROVAL', minApprovalTier: capability.riskTier, reason: autonomy.reason };
   }
+  const healthCtx = { capabilityRiskTier: capability.riskTier, principalUserId: principal.userId };
   if (autonomy.requiresQuickConfirm) {
-    return {
-      kind: 'PRINCIPAL_CONFIRMATION',
-      principalUserId: principal.userId,
-      approvalTierFloor: capability.riskTier,
-      reason: autonomy.reason,
-    };
+    return tightenForHealth(
+      {
+        kind: 'PRINCIPAL_CONFIRMATION',
+        principalUserId: principal.userId,
+        approvalTierFloor: capability.riskTier,
+        reason: autonomy.reason,
+      },
+      health,
+      healthCtx,
+    );
   }
-  return { kind: 'NONE', reason: autonomy.reason };
+  return tightenForHealth({ kind: 'NONE', reason: autonomy.reason }, health, healthCtx);
 }
 
 /** Strictness order, for telling "tightened" from "relaxed". */

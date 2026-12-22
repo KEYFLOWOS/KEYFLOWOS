@@ -30,19 +30,42 @@ const IS_WINDOWS = process.platform === 'win32';
  * a timeout included; the caller then falls back to ending the shell alone). taskkill itself is bounded by
  * `timeoutMs` (V1-FU-CI-WINDOWS-PROOF-HANG): a stop must never become the wait that hangs.
  */
-export function killTree(pid, timeoutMs = 30000) {
+export function killTree(pid, timeoutMs = 30000, { platform = process.platform, spawnSyncImpl = spawnSync, killImpl = process.kill } = {}) {
   if (!pid) return null;
-  if (IS_WINDOWS) {
-    const r = spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true, timeout: Math.max(1, Math.floor(timeoutMs)) });
+  if (platform === 'win32') {
+    const r = spawnSyncImpl('taskkill', ['/PID', String(pid), '/T', '/F'], { encoding: 'utf8', windowsHide: true, timeout: Math.max(1, Math.floor(timeoutMs)) });
     if (r.status === 0) return null;
     return `taskkill /PID ${pid} /T /F failed (${r.error?.code || `exit ${r.status}`}): ${String(r.stderr || r.stdout || '').trim()}`;
   }
   try {
-    process.kill(-pid, 'SIGKILL');
+    killImpl(-pid, 'SIGKILL');
   } catch {
     // the group is already gone
   }
   return null;
+}
+
+/**
+ * Ends the process tree rooted at `pid`; if the tree kill reports an error (Windows taskkill failure or timeout),
+ * records `stopped.kill_error` and falls back to killing the shell child directly.
+ */
+export function endTreeWithFallback({ pid, killTreeFn = killTree, killChild, stopped }) {
+  const failed = killTreeFn(pid);
+  if (failed) {
+    if (stopped) stopped.kill_error = failed;
+    try {
+      killChild('SIGKILL');
+    } catch {
+      // already gone
+    }
+  }
+  return failed;
+}
+
+function writeStopped(nonce, payload) {
+  if (typeof nonce === 'string' && nonce.length > 0) {
+    process.stderr.write(`\n${nonce} STOPPED ${JSON.stringify(payload)}\n`);
+  }
 }
 
 function main() {
@@ -53,29 +76,35 @@ function main() {
     process.stderr.write('proof-supervisor: the job on stdin is not valid JSON\n');
     process.exit(2);
   }
+  if (!job || typeof job !== 'object' || typeof job.command !== 'string' || typeof job.nonce !== 'string' || !job.nonce || !Number.isInteger(job.timeout) || job.timeout <= 0) {
+    process.stderr.write('proof-supervisor: the job on stdin is missing required fields\n');
+    process.exit(2);
+  }
   const { command, timeout, nonce } = job;
 
-  const child = spawn(command, {
-    shell: true,
-    cwd: process.cwd(),
-    env: process.env,
-    stdio: ['ignore', 'inherit', 'inherit'],
-    windowsHide: true,
-    // Its own process group on POSIX, so the whole tree can be ended at once.
-    detached: !IS_WINDOWS,
-  });
+  let child;
+  try {
+    child = spawn(command, {
+      shell: true,
+      cwd: process.cwd(),
+      env: process.env,
+      stdio: ['ignore', 'inherit', 'inherit'],
+      windowsHide: true,
+      // Its own process group on POSIX, so the whole tree can be ended at once.
+      detached: !IS_WINDOWS,
+    });
+  } catch (error) {
+    writeStopped(nonce, { reason: 'error', code: error?.code || null, message: error?.message || String(error) });
+    process.exit(1);
+  }
 
   let stopped = null;
   const endTree = () => {
-    const failed = killTree(child.pid);
-    if (failed) {
-      if (stopped) stopped.kill_error = failed;
-      try {
-        child.kill('SIGKILL');
-      } catch {
-        // already gone
-      }
-    }
+    endTreeWithFallback({
+      pid: child.pid,
+      killChild: (signal) => child.kill(signal),
+      stopped,
+    });
   };
   const timer = setTimeout(() => {
     stopped = { reason: 'timeout', timeout_ms: timeout };
@@ -91,8 +120,13 @@ function main() {
     if (!IS_WINDOWS) killTree(child.pid);
     if (!stopped && error) stopped = { reason: 'error', code: error.code || null, message: error.message };
     if (!stopped && signal) stopped = { reason: 'signal', signal };
-    if (stopped) process.stderr.write(`\n${nonce} STOPPED ${JSON.stringify(stopped)}\n`);
-    process.exit(stopped ? 1 : code ?? 1);
+    if (stopped) {
+      writeStopped(nonce, stopped);
+      process.exit(1);
+    }
+    const exitCode = code ?? 1;
+    process.stderr.write(`\n${nonce} EXITED ${exitCode}\n`);
+    process.exit(exitCode);
   };
   child.on('error', (error) => finish(null, null, error));
   child.on('exit', (code, signal) => finish(code, signal, null));

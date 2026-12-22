@@ -27,14 +27,27 @@ const inheritedTechDebtRules = {
   "@typescript-eslint/no-explicit-any": "error",
 };
 
-// e2e selectors (FU-E2E-LINT-FLOATING-PROMISES): a member read on an expect chain
+// e2e selectors (FU-E2E-LINT-FLOATING-PROMISES, FU-E2E-LINT-GAPS): a member read on an expect chain
 // (`expect(x).m`, `expect.soft(x).m`, and the same after up to two of `.not`, `.resolves`
-// and `.rejects`), and a
-// call that swallows a rejection (`.catch(f)`, or `.then(f, g)` with a handler).
+// and `.rejects`), an uncalled matcher property (`.toX`) on a call/modifier chain (catching aliases of
+// `expect` such as `const check = expect; check(x).toBeVisible`), and a call that swallows a rejection
+// (`.catch(f)`, `["catch"](f)`, `.then(f, g)`, `.then(...handlers)`, or computed `"then"`).
 const ON_EXPECT =
   ":matches([object.callee.name='expect'], [object.callee.object.name='expect'], [object.object.callee.name='expect'], [object.object.callee.object.name='expect'], [object.object.object.callee.name='expect'], [object.object.object.callee.object.name='expect'])";
+const UNCALLED_MATCHER_CHAIN =
+  ":matches([object.type='CallExpression'], [object.type='MemberExpression'][object.property.name=/^(not|resolves|rejects)$/])[property.name=/^to[A-Z]/]";
 const SWALLOW =
-  ":matches(CallExpression[callee.property.name='catch'], CallExpression[callee.property.name='then'][arguments.length>=2])";
+  ":matches(" +
+  "CallExpression[callee.property.name='catch'], " +
+  "CallExpression[callee.computed=true][callee.property.value='catch'], " +
+  "CallExpression[callee.computed=true][callee.property.type='TemplateLiteral'][callee.property.quasis.0.value.raw='catch'], " +
+  "CallExpression[callee.property.name='then'][arguments.length>=2], " +
+  "CallExpression[callee.property.name='then']:has(> SpreadElement.arguments), " +
+  "CallExpression[callee.computed=true][callee.property.value='then'][arguments.length>=2], " +
+  "CallExpression[callee.computed=true][callee.property.value='then']:has(> SpreadElement.arguments), " +
+  "CallExpression[callee.computed=true][callee.property.type='TemplateLiteral'][callee.property.quasis.0.value.raw='then'][arguments.length>=2], " +
+  "CallExpression[callee.computed=true][callee.property.type='TemplateLiteral'][callee.property.quasis.0.value.raw='then']:has(> SpreadElement.arguments)" +
+  ")";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -76,13 +89,14 @@ const eslintConfig = defineConfig([
       "@next/next/no-html-link-for-pages": "off",
     },
   },
-  // FU-E2E-LINT-FLOATING-PROMISES: a web-first wait that is not awaited, or
-  // an expect that asserts nothing, lets a step read a screen before it has
-  // loaded and still pass. Typed `no-floating-promises` catches every
-  // un-awaited promise, including one reached through an alias of `expect` or
-  // a named async arrow, and `void` is not accepted as a discard. The
-  // selectors catch an expect with no matcher, a matcher named but not called,
-  // and an expect whose failure `.catch` or `.then` swallows.
+  // FU-E2E-LINT-FLOATING-PROMISES / FU-E2E-LINT-GAPS: a web-first wait that is
+  // not awaited, or an expect that asserts nothing, lets a step read a screen
+  // before it has loaded and still pass. Typed `no-floating-promises` catches
+  // every un-awaited promise, including one reached through an alias of `expect`
+  // or a named async arrow, and `void` is not accepted as a discard. The
+  // selectors catch an expect with no matcher, a matcher named but not called
+  // (including returned or via an alias), and an expect whose failure `.catch`,
+  // computed/spread `.then`, or `try`/`catch` swallows.
   // src/__tests__/e2e-lint-floating-promises.test.ts and its fixtures in
   // src/__tests__/fixtures/e2e-lint pin both.
   {
@@ -100,17 +114,29 @@ const eslintConfig = defineConfig([
         ...[
           "ExpressionStatement > CallExpression[callee.name='expect']",
           "AwaitExpression > CallExpression[callee.name='expect']",
+          "ReturnStatement > CallExpression[callee.name='expect']",
           "ExpressionStatement > CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
           "AwaitExpression > CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
+          "ReturnStatement > CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
         ].map((selector) => ({ selector, message: "This expect has no matcher, so it asserts nothing." })),
-        ...["ExpressionStatement", "AwaitExpression"].map((parent) => ({
-          selector: `${parent} > MemberExpression${ON_EXPECT}`,
-          message: "This names a matcher without calling it, so it asserts nothing.",
-        })),
+        ...["ExpressionStatement", "AwaitExpression", "ReturnStatement", "ArrowFunctionExpression[expression=true]"].flatMap((parent) => [
+          {
+            selector: `${parent} > MemberExpression${ON_EXPECT}`,
+            message: "This names a matcher without calling it, so it asserts nothing.",
+          },
+          {
+            selector: `${parent} > MemberExpression${UNCALLED_MATCHER_CHAIN}`,
+            message: "This names a matcher without calling it, so it asserts nothing.",
+          },
+        ]),
         ...[
           `${SWALLOW} > MemberExpression.callee CallExpression[callee.name='expect']`,
           `${SWALLOW} > MemberExpression.callee CallExpression[callee.object.name='expect']`,
         ].map((selector) => ({ selector, message: "This swallows the expect's failure, so it asserts nothing." })),
+        ...[
+          "TryStatement[handler!=null] > BlockStatement.block CallExpression[callee.name='expect']",
+          "TryStatement[handler!=null] > BlockStatement.block CallExpression[callee.object.name='expect'][callee.property.name=/^(soft|poll)$/]",
+        ].map((selector) => ({ selector, message: "This expect is wrapped in try/catch, which can swallow its failure." })),
       ],
     },
   },

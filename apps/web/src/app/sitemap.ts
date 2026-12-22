@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.7,
       }));
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[sitemap] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Silently fail — static routes are better than no sitemap
   }
 

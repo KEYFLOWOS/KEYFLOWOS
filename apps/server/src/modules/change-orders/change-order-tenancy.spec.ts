@@ -16,7 +16,7 @@
  * there is not even database-level FK enforcement behind it.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { ChangeOrderService } from './change-order.service';
 import { RetainerService } from '../retainers/retainer.service';
 
@@ -44,6 +44,14 @@ function prismaStub() {
       },
       changeOrder: {
         create: vi.fn(({ data }: { data: unknown }) => Promise.resolve({ id: 'co_1', ...(data as object) })),
+        findFirst: vi.fn(({ where }: { where: { id: string; project?: { businessId: string } } }) =>
+          Promise.resolve(
+            where.id === 'co_draft' && (!where.project || where.project.businessId === 'biz_1')
+              ? { id: 'co_draft', projectId: 'proj_mine', status: 'DRAFT', invoiceId: null }
+              : null,
+          ),
+        ),
+        update: vi.fn(({ data }: { data: unknown }) => Promise.resolve({ id: 'co_draft', ...(data as object) })),
       },
       retainerAgreement: {
         create: vi.fn(({ data }: { data: unknown }) => Promise.resolve({ id: 'ra_1', ...(data as object) })),
@@ -87,6 +95,31 @@ describe('ChangeOrderService.create — project ownership', () => {
     await svc.create(input as never, 'biz_1');
     const where = prisma.client.project.findFirst.mock.calls[0][0].where;
     expect(where).toEqual({ id: 'proj_mine', businessId: 'biz_1' });
+  });
+});
+
+describe('ChangeOrderService — RR-CHANGE-ORDER-APPROVE-COMMAND unit guards', () => {
+  let prisma: ReturnType<typeof prismaStub>;
+  let svc: ChangeOrderService;
+
+  beforeEach(() => {
+    prisma = prismaStub();
+    svc = new ChangeOrderService(prisma as never);
+  });
+
+  it('REFUSES decision statuses and client-supplied approvedBy/approvedAt on update()', async () => {
+    await expect(svc.update('co_draft', { status: 'APPROVED' }, 'biz_1')).rejects.toThrow(BadRequestException);
+    await expect(svc.update('co_draft', { status: 'REJECTED' }, 'biz_1')).rejects.toThrow(BadRequestException);
+    await expect(svc.update('co_draft', { approvedBy: 'owner_1' }, 'biz_1')).rejects.toThrow(BadRequestException);
+    await expect(
+      svc.update('co_draft', { approvedAt: '2026-01-01T00:00:00.000Z' }, 'biz_1'),
+    ).rejects.toThrow(BadRequestException);
+    expect(prisma.client.changeOrder.update).not.toHaveBeenCalled();
+  });
+
+  it('REFUSES approve() on a non-PENDING_APPROVAL row with ConflictException and enforces tenant 404', async () => {
+    await expect(svc.approve('co_draft', 'biz_1', 'actor_1')).rejects.toThrow(ConflictException);
+    await expect(svc.approve('co_draft', 'biz_2', 'actor_1')).rejects.toThrow(NotFoundException);
   });
 });
 

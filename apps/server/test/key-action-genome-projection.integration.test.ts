@@ -305,7 +305,7 @@ beforeAll(async () => {
   const proposal = (id: string, businessId: string, recommendationId: string, title: string, rationale: string) => db.keyActionProposal.create({
     data: {
       id, businessId, sourceType: 'GENOME_EVOLUTION', sourceId: recommendationId, title, summary: title, rationale,
-      actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING',
+      carriesMoney: false, actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING',
       payload: { title, source: 'KEY_GENOME_RECOMMENDATION', recommendationId, bridgeActionKind: 'MANUAL_TASK' },
     },
   });
@@ -320,7 +320,7 @@ beforeAll(async () => {
     data: {
       id: ID.propOpsSummary, businessId: ID.biz, sourceType: 'GENOME_EVOLUTION', sourceId: ID.recOps,
       title: 'Follow up: Confirm tomorrow appointments', summary: 'Confirm tomorrow appointments', rationale: 'Three appointments are unconfirmed.',
-      actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING',
+      carriesMoney: false, actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING',
       payload: { title: 'Confirm tomorrow appointments', source: 'KEY_GENOME_RECOMMENDATION', recommendationId: ID.recOps, bridgeActionKind: 'MANUAL_TASK' },
     },
   });

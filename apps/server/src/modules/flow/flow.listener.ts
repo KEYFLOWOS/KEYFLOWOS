@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, forwardRef } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { appUrl } from '../../core/config/runtime-urls';
 import {
@@ -26,7 +26,7 @@ import { BookingsService } from '../bookings/bookings.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { FinancialCopilotService } from '../commerce/financial-copilot.service';
 import { CommerceService } from '../commerce/commerce.service';
-import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailDispatchPort } from '../../core/ports/transactional-email-dispatch.port';
 import { schedulersDisabled } from '../../core/config/env';
 import { RetryableConflictException } from '../../core/utils/retryable-conflict';
 import { runForTenant } from '../../core/tenant/tenant-context';
@@ -40,8 +40,8 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     @Inject(BookingsService) private readonly bookingsService: BookingsService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(FinancialCopilotService) private readonly financialCopilot: FinancialCopilotService,
-    @Inject(TransactionalEmailService) private readonly transactionalEmail: TransactionalEmailService,
-    @Inject(forwardRef(() => CommerceService)) private readonly commerce: CommerceService,
+    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private readonly transactionalEmail: TransactionalEmailDispatchPort | undefined,
+    @Inject(CommerceService) private readonly commerce: CommerceService,
   ) {
     this.logger.log(`FlowListener created, prisma=${!!this.prisma}`);
   }
@@ -421,7 +421,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     if (!contact?.email) return;
     const name = [contact.firstName, contact.lastName].filter(Boolean).join(' ') || 'Customer';
     try {
-      await this.transactionalEmail.send({
+      await this.transactionalEmail?.send({
         businessId,
         type,
         recipientEmail: contact.email,

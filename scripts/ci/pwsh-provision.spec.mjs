@@ -174,6 +174,54 @@ describe('PowerShell is provisioned on every Linux job that needs it (V1-FU-CI-P
     const { problems } = census({ ...texts, [AUTOPILOT]: mutated });
     assert.ok(problems.some((m) => /normalize-event: no "Provision PowerShell" step/.test(m)), JSON.stringify(problems));
   });
+
+  it('FU-APCR-PWSH-DETECT: detects bare node --test, directory targets, and indirect package-script runners without false positives', () => {
+    const job = (body) => `name: x\non: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n${body}`;
+    const detect = (yamlText, options) => {
+      const doc = parseYaml(yamlText) || {};
+      return linuxPowerShellJobs(doc, options).map(([id]) => id);
+    };
+
+    // Bare node --test (with or without flags) discovers scripts/agent-control/tests/ from repo root.
+    assert.deepEqual(detect(job('    steps:\n      - run: node --test\n')), ['j'], 'bare node --test');
+    assert.deepEqual(detect(job('    steps:\n      - run: node --test --test-timeout=60000\n')), ['j'], 'bare node --test with flag');
+    assert.deepEqual(detect(job('    steps:\n      - run: node --test scripts/agent-control/tests\n')), ['j'], 'directory target');
+    assert.deepEqual(detect(job('    steps:\n      - run: node --test scripts/agent-control\n')), ['j'], 'ancestor directory target');
+    assert.deepEqual(detect(job('    steps:\n      - run: node --test .\n')), ['j'], 'dot directory target');
+
+    // Scoped working-directory outside CI_FAIL_CLOSED_SUITES must not false-positive.
+    assert.deepEqual(
+      detect(job('    steps:\n      - working-directory: apps/web\n        run: node --test\n')),
+      [],
+      'bare node --test inside apps/web does not reach scripts/agent-control/tests/',
+    );
+    assert.deepEqual(
+      detect(job('    steps:\n      - run: cd apps/web && node --test\n')),
+      [],
+      'cd apps/web && node --test does not reach scripts/agent-control/tests/',
+    );
+
+    // Indirect package-manager runners resolved through package.json scripts (including transitive chains and cycles).
+    const scripts = {
+      test: 'node --test',
+      'agent-suite': 'node --test scripts/agent-control/tests/*.spec.mjs',
+      'check-all': 'pnpm run agent-suite',
+      'pwsh-script': 'pwsh -NoProfile -File scripts/check.ps1',
+      'env-script': 'KF_REQUIRE_POWERSHELL=1 node scripts/ci/check.mjs',
+      'safe-security': 'node --test scripts/security/tests/*.spec.mjs',
+      'cycle-a': 'npm run cycle-b',
+      'cycle-b': 'npm run cycle-a',
+    };
+    const opts = { packageScripts: scripts };
+    assert.deepEqual(detect(job('    steps:\n      - run: npm test\n'), opts), ['j'], 'npm test -> bare node --test');
+    assert.deepEqual(detect(job('    steps:\n      - run: pnpm test\n'), opts), ['j'], 'pnpm test -> bare node --test');
+    assert.deepEqual(detect(job('    steps:\n      - run: yarn test\n'), opts), ['j'], 'yarn test -> bare node --test');
+    assert.deepEqual(detect(job('    steps:\n      - run: pnpm run check-all\n'), opts), ['j'], 'transitive pnpm run');
+    assert.deepEqual(detect(job('    steps:\n      - run: npm run pwsh-script\n'), opts), ['j'], 'npm run invoking pwsh');
+    assert.deepEqual(detect(job('    steps:\n      - run: pnpm env-script\n'), opts), ['j'], 'pnpm shorthand setting KF_REQUIRE_POWERSHELL');
+    assert.deepEqual(detect(job('    steps:\n      - run: pnpm run safe-security\n'), opts), [], 'safe package script must not false-positive');
+    assert.deepEqual(detect(job('    steps:\n      - run: npm run cycle-a\n'), opts), [], 'cyclic scripts terminate safely without false positive');
+  });
 });
 
 // ---------------------------------------------------------------------------

@@ -4,7 +4,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { TemporalFlowService } from '../temporal-flow/temporal-flow.service';
 import { GenomeScoringService } from '../business-genome/key-genome/genome-scoring.service';
-import type { GenomeFactData } from '../business-genome/key-genome/key-genome.types';
+import type { GenomeFactData } from '../../core/genome/key-genome.types';
 import {
   DNA_SECTION_CONFIG,
   KeyGenomeService,

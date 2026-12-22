@@ -148,6 +148,15 @@ export function useTierPricePrefill<T extends PrefillLine>({
     .filter((line) => catalogProductId(line))
     .map((line) => `${line.id}:${line.productId}:${line.unitPrice}`)
     .join("|");
+  // FU-TIER-CATALOG-PRICE-STALE-PRODUCTS: track catalog prices of referenced products so a products update
+  // (e.g. creating a product or refreshing catalog prices) re-applies without waiting for a line change.
+  const productsKey = items
+    .filter((line) => catalogProductId(line))
+    .map((line) => {
+      const product = products.find((p) => p.id === line.productId);
+      return `${line.productId}:${product ? product.price : ""}`;
+    })
+    .join("|");
 
   useEffect(() => {
     if (failedForContext.current.ctx !== ctx) {
@@ -214,9 +223,9 @@ export function useTierPricePrefill<T extends PrefillLine>({
       });
     }
     return () => { cancelled = true; };
-    // items is read through linesKey; products and updateItems are read when the key changes.
+    // items and products are read through linesKey and productsKey; updateItems is stable or read when either key changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, businessId, contactId, ctx, linesKey]);
+  }, [enabled, businessId, contactId, ctx, linesKey, productsKey]);
 
   const lookupWarning = enabled && businessId && contactId && linesKey && warningState?.ctx === ctx ? warningState.message : null;
 

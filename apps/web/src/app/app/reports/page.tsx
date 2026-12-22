@@ -319,7 +319,7 @@ export default function ReportsPage() {
         <div className="relative">
           <button
             onClick={() => setShowDatePicker(!showDatePicker)}
-            className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-xl bg-slate-900/80 border border-border/60 hover:border-border transition-colors"
+            className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-xl bg-card/80 border border-border/60 hover:border-border transition-colors"
           >
             <Clock className="w-4 h-4 text-muted-foreground" />
             {DATE_PRESETS.find(p => p.value === datePreset)?.label}
@@ -331,7 +331,7 @@ export default function ReportsPage() {
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
-                className="absolute top-full mt-1 left-0 z-50 bg-slate-900 border border-border/60 rounded-xl p-2 min-w-[180px] shadow-xl"
+                className="absolute top-full mt-1 left-0 z-50 bg-card border border-border/60 rounded-xl p-2 min-w-[180px] shadow-xl"
               >
                 {DATE_PRESETS.map(p => (
                   <button
@@ -353,14 +353,14 @@ export default function ReportsPage() {
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="text-sm px-3 py-2 rounded-xl bg-slate-900/80 border border-border/60 focus:outline-none focus:border-[hsl(var(--kf-accent1))]"
+              className="text-sm px-3 py-2 rounded-xl bg-card/80 border border-border/60 focus:outline-none focus:border-[hsl(var(--kf-accent1))]"
             />
             <span className="text-xs text-muted-foreground">to</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="text-sm px-3 py-2 rounded-xl bg-slate-900/80 border border-border/60 focus:outline-none focus:border-[hsl(var(--kf-accent1))]"
+              className="text-sm px-3 py-2 rounded-xl bg-card/80 border border-border/60 focus:outline-none focus:border-[hsl(var(--kf-accent1))]"
             />
             <button
               onClick={() => generateReport()}
@@ -376,7 +376,7 @@ export default function ReportsPage() {
           className={`inline-flex items-center gap-2 text-sm px-3 min-h-[44px] rounded-xl border transition-colors ${
             comparePrevious
               ? "bg-[hsl(var(--kf-accent1))]/15 border-[hsl(var(--kf-accent1))]/40 text-[hsl(var(--kf-accent1))]"
-              : "bg-slate-900/80 border-border/60 hover:border-border text-muted-foreground"
+              : "bg-card/80 border-border/60 hover:border-border text-muted-foreground"
           }`}
         >
           <GitCompare className="w-4 h-4" />
@@ -386,7 +386,7 @@ export default function ReportsPage() {
         <button
           onClick={() => generateReport()}
           disabled={generating}
-          className="inline-flex items-center gap-2 text-sm px-3 min-h-[44px] rounded-xl bg-slate-900/80 border border-border/60 hover:border-border transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 text-sm px-3 min-h-[44px] rounded-xl bg-card/80 border border-border/60 hover:border-border transition-colors disabled:opacity-50"
         >
           {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
           Refresh

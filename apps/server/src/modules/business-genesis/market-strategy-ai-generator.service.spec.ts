@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { MarketStrategyAiGenerator } from './market-strategy-ai-generator.service';
-import type { AiUsageService } from '../ai/ai-usage.service';
+import type { AiUsagePort } from '../../core/ports/ai-usage.port';
 
 function makeGateway(response?: { content: string | null }) {
   return {
@@ -10,7 +10,7 @@ function makeGateway(response?: { content: string | null }) {
       model: 'gpt-4o-mini',
       usage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 },
     }),
-  } as unknown as AiUsageService;
+  } as unknown as AiUsagePort;
 }
 
 const swotPayload = {
@@ -45,7 +45,7 @@ describe('MarketStrategyAiGenerator', () => {
   });
 
   it('returns safe fallback when model gateway throws', async () => {
-    const gateway = { trackAndComplete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as AiUsageService;
+    const gateway = { trackAndComplete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as AiUsagePort;
     const gen = new MarketStrategyAiGenerator(gateway);
     const result = await gen.generateSwotPestlePositioning('biz_1', 'context');
 
@@ -73,7 +73,7 @@ describe('MarketStrategyAiGenerator', () => {
   });
 
   it('returns empty competitors fallback on gateway error', async () => {
-    const gateway = { trackAndComplete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as AiUsageService;
+    const gateway = { trackAndComplete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as AiUsagePort;
     const gen = new MarketStrategyAiGenerator(gateway);
     const result = await gen.generateCompetitors('biz_1', 'context');
 

@@ -18,7 +18,7 @@ import {
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { CreateLivekitVoiceSessionDto } from './dto/create-voice-session.dto';
 import { BusinessGuard } from '../../core/auth/business.guard';
-import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { LivekitService } from './livekit.service';
 import { Public } from '../../core/auth/public.decorator';
 

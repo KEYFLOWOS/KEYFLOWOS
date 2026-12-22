@@ -59,6 +59,26 @@ function parseCapabilitySeed() {
   const marker = 'CAPABILITY_MAP_SEED: CapabilityModel = ';
   const idx = src.indexOf(marker);
   assert.ok(idx >= 0, 'CAPABILITY_MAP_SEED export marker not found');
+
+  // Modular bounded-context layout (DM-01): domains live in ./domains/*.domain.ts
+  if (src.includes('CAPABILITY_DOMAINS')) {
+    const domainsDir = path.join(path.dirname(CAPABILITY_SEED_PATH), 'domains');
+    const indexSrc = fs.readFileSync(path.join(domainsDir, 'index.ts'), 'utf8');
+    const domainFiles = [...indexSrc.matchAll(/from\s+["']\.\/([^"']+\.domain)["']/g)].map(
+      (m) => `${m[1]}.ts`,
+    );
+    assert.ok(domainFiles.length >= 12, `Expected >= 12 capability domain modules, found ${domainFiles.length}`);
+
+    const domains = domainFiles.map((fileName) => {
+      const domainSrc = fs.readFileSync(path.join(domainsDir, fileName), 'utf8');
+      const eqIdx = domainSrc.indexOf(': CapabilityDomain = ');
+      assert.ok(eqIdx >= 0, `CapabilityDomain export marker not found in ${fileName}`);
+      const jsonSlice = domainSrc.slice(eqIdx + ': CapabilityDomain = '.length, domainSrc.lastIndexOf('}') + 1);
+      return JSON.parse(jsonSlice);
+    });
+    return { domains };
+  }
+
   const jsonSlice = src.slice(idx + marker.length, src.lastIndexOf('}') + 1);
   return JSON.parse(jsonSlice);
 }

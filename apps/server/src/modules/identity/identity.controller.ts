@@ -16,11 +16,12 @@ import {
   Post,
   Query,
   Req,
+  Res,
   ServiceUnavailableException,
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
-import type { Request } from 'express';
+import type { Request, Response } from 'express';
 import { isIPv4, isIPv6 } from 'node:net';
 import type { V1HiddenModuleKey } from '@keyflow/shared';
 import { IdentityService } from './identity.service';
@@ -53,6 +54,12 @@ import {
   signInCutoffRefusalOfIssuedSession,
   type SignInCutoffRefusal,
 } from '../../core/auth/auth.middleware';
+import {
+  clearSessionCookies,
+  extractAuthTokenFromRequest,
+  extractRefreshTokenFromRequest,
+  setSessionCookies,
+} from '../../core/auth/session-cookie.util';
 import { Redis } from 'ioredis';
 import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 import { CreateBusinessDto } from './dto/create-business.dto';
@@ -317,9 +324,7 @@ export class IdentityController {
    * provider.
    */
   private supabaseAccessToken(req: Request): string | null {
-    const header = req.headers['authorization'];
-    if (typeof header !== 'string' || !header.startsWith('Bearer ')) return null;
-    const token = header.replace('Bearer ', '').trim();
+    const token = extractAuthTokenFromRequest(req);
     if (!token) return null;
     try {
       const payload = JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString('utf8')) as {
@@ -345,6 +350,7 @@ export class IdentityController {
     @Body() body: SignupDto,
     @Req() req: Request,
     @Headers('origin') originHeader?: string,
+    @Res({ passthrough: true }) res?: Response,
   ) {
     const ip = this.clientIp(req);
     const ua = this.clientUa(req);
@@ -379,6 +385,10 @@ export class IdentityController {
         reason: outcome.mode,
       });
       if (outcome.mode === 'session') {
+        setSessionCookies(res, req, {
+          accessToken: outcome.accessToken,
+          refreshToken: outcome.refreshToken,
+        });
         return {
           status: 'authenticated',
           userId: outcome.userId,
@@ -412,7 +422,7 @@ export class IdentityController {
    */
   @Public('User authentication sign-in endpoint (rate-limited)')
   @Post('login')
-  async login(@Body() body: LoginDto, @Req() req: Request) {
+  async login(@Body() body: LoginDto, @Req() req: Request, @Res({ passthrough: true }) res?: Response) {
     const ip = this.clientIp(req);
     const ua = this.clientUa(req);
     const email = body.email.trim().toLowerCase();
@@ -472,6 +482,10 @@ export class IdentityController {
       await this.refuseSessionAfterSignInCutoff(session.accessToken);
       this.accountLockout?.recordSuccess(email);
       await this.authSec.audit({ event: 'login_success', outcome: 'success', email, ip, userAgent: ua });
+      setSessionCookies(res, req, {
+        accessToken: session.accessToken,
+        refreshToken: session.refreshToken,
+      });
       return {
         status: 'authenticated',
         email,
@@ -637,7 +651,11 @@ export class IdentityController {
    */
   @Public('Token refresh endpoint verified via refresh token')
   @Post('refresh')
-  async refresh(@Body() body: RefreshTokenDto, @Req() req: Request) {
+  async refresh(
+    @Body() body: RefreshTokenDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res?: Response,
+  ) {
     const ip = this.clientIp(req);
     const ua = this.clientUa(req);
 
@@ -650,11 +668,20 @@ export class IdentityController {
       throw rateErr;
     }
 
+    const refreshToken = body?.refreshToken?.trim() || extractRefreshTokenFromRequest(req);
+    if (!refreshToken) {
+      throw new BadRequestException('refreshToken is required');
+    }
+
     try {
-      const session = await this.signupSvc.refreshSession(body.refreshToken);
+      const session = await this.signupSvc.refreshSession(refreshToken);
       // D-113 / CR-W9RPC-2: a refreshed session AuthMiddleware will refuse
       // after a sign-in cutoff is not handed back; the 401 names why.
       await this.refuseSessionAfterSignInCutoff(session.accessToken);
+      setSessionCookies(res, req, {
+        accessToken: session.accessToken,
+        refreshToken: session.refreshToken,
+      });
       return {
         status: 'ok',
         accessToken: session.accessToken,
@@ -804,7 +831,11 @@ export class IdentityController {
    */
   @UseGuards(AuthGuard)
   @Post('logout')
-  async logout(@CurrentUser() user: AuthenticatedUser, @Req() req: Request) {
+  async logout(
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res?: Response,
+  ) {
     const userId = user?.id;
     if (!userId) throw new UnauthorizedException('Missing authenticated user');
     const failed: string[] = [];
@@ -894,6 +925,7 @@ export class IdentityController {
       reason: failed.length > 0 ? `revocation_incomplete: ${failed.join(', ')}` : undefined,
     });
 
+    clearSessionCookies(res, req);
     return { status: 'logged_out' };
   }
 

@@ -66,7 +66,7 @@ export default function GoodsReceiptsPage() {
     try {
       items = JSON.parse(itemsJson);
       if (!Array.isArray(items)) throw new Error("Must be an array");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Items must be valid JSON array");
       return;
     }

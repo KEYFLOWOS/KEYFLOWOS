@@ -135,6 +135,7 @@ beforeAll(async () => {
   const { WebhookIngressLoggerService } = await import('../src/core/connectors/webhook-ingress-logger.service');
   const { EntityResolutionService } = await import('../src/core/connectors/entity-resolution.service');
   const { KeyInboxService } = await import('../src/modules/key-inbox/key-inbox.service');
+  const { KEY_INBOX_PORT } = await import('../src/core/ports/platform-ports');
   const { KeyInboxAnalysisService } = await import('../src/modules/key-inbox/key-inbox-analysis.service');
   const { KeyInboxActionService } = await import('../src/modules/key-inbox/key-inbox-action.service');
   const { KeyInboxTemporalEmitterService } = await import('../src/modules/key-inbox/key-inbox-temporal-emitter.service');
@@ -153,6 +154,7 @@ beforeAll(async () => {
       WebhookIngressLoggerService,
       EntityResolutionService,
       KeyInboxService,
+      { provide: KEY_INBOX_PORT, useExisting: KeyInboxService },
       MetaSocialIngestionService,
       {
         provide: EventEmitter2,

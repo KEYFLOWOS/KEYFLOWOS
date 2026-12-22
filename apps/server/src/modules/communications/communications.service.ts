@@ -1,10 +1,11 @@
-import { Injectable, Logger, NotFoundException, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
-  AiMessageSenderService,
-  SendMessageParams,
-  SendMessageResult,
-} from '../ai/ai-message-sender.service';
+  AI_MESSAGE_SENDER_PORT,
+  type AiMessageSenderPort,
+  type AiSendMessageParams as SendMessageParams,
+  type AiSendMessageResult as SendMessageResult,
+} from '../../core/ports/ai-governance-and-messaging.port';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { KeyInboxReplySenderService } from '../key-inbox/key-inbox-reply-sender.service';
 import { DeliveryQueueService } from './delivery-queue.service';
@@ -95,7 +96,7 @@ export class CommunicationsService {
 
   constructor(
     private readonly prisma: PrismaService,
-    @Inject(forwardRef(() => AiMessageSenderService)) private readonly messageSender: AiMessageSenderService,
+    @Inject(AI_MESSAGE_SENDER_PORT) private readonly messageSender: AiMessageSenderPort,
     private readonly deliveryQueue: DeliveryQueueService,
     private readonly outboundContent: OutboundContentService,
     private readonly inbox: KeyInboxService,

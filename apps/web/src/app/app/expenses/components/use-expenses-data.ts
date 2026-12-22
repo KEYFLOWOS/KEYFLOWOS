@@ -161,7 +161,7 @@ export function useExpensesData() {
             name: c.displayName || [c.firstName, c.lastName].filter(Boolean).join(" ") || c.email || "Unknown",
           })));
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-expenses-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (gen === pickersGen.current && businessRef.current === businessId) setPickersRead({ kind: "failed", message: "Couldn't load the projects, services and contacts to link." });
       }
     })();
@@ -236,7 +236,7 @@ export function useExpensesData() {
       const budState = readState(budRes, { what: "the budgets" });
       setBudgetsRead(budState);
       setBudgets(budState.kind === "ok" ? budRes.data ?? [] : []);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-expenses-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (!current()) return;
       clearAll();
       setRead({ kind: "failed", message: "Couldn't load expenses." });

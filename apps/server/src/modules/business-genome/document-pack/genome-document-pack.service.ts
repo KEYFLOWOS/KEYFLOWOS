@@ -1,11 +1,14 @@
 import { Inject, Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { BusinessIntelligenceService } from '../../intelligence/business-intelligence.service';
+import {
+  BUSINESS_INTELLIGENCE_PORT,
+  type BusinessIntelligencePort,
+} from '../../../core/ports/business-intelligence.port';
 import { BlueprintService } from '../../blueprint/blueprint.service';
 import { ConstitutionVersionService } from '../constitution-version.service';
 import type { ConstitutionVersionData } from '../constitution-version.types';
-import type { BusinessExecutiveBrief } from '../../intelligence/business-intelligence.types';
-import type { GenomeIntegrityResult } from '../../blueprint/blueprint.types';
+import type { BusinessExecutiveBrief } from '../../../core/intelligence/business-intelligence.types';
+import type { GenomeIntegrityResult } from '../../../core/blueprint/blueprint.types';
 import type { GenomeReader } from '../key-genome/genome-finance-scope';
 import {
   constitutionVersionForReader,
@@ -19,7 +22,7 @@ import { buildFilename, renderDocx, renderPdf } from './genome-document-pack.for
 @Injectable()
 export class GenomeDocumentPackService {
   constructor(
-    @Inject(BusinessIntelligenceService) private readonly intelligence: BusinessIntelligenceService,
+    @Inject(BUSINESS_INTELLIGENCE_PORT) private readonly intelligence: BusinessIntelligencePort,
     @Inject(ConstitutionVersionService) private readonly constitution: ConstitutionVersionService,
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
     @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,

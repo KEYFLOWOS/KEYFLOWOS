@@ -9,6 +9,8 @@
  * open (`true`) to preserve single-container availability and records the
  * degradation in `errorRegistry` (never silent, never throws).
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { RedisService } from '../redis/redis.service';
 import { errorRegistry, type ErrorRegistry } from '../observability/error-registry';
 
@@ -48,7 +50,7 @@ function sanitizeClaimError(err: unknown): Error {
 function recordSafely(registry: ErrorRegistry, label: string, err: Error): void {
   try {
     registry.record('background', label, err);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[occurrence-claim] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     /* fail-open observability must never throw */
   }
 }

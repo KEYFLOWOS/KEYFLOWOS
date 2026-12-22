@@ -43,12 +43,21 @@ export async function updateChangeOrder(businessId: string, id: string, body: Pa
   newScope: string;
   additionalAmount: number;
   additionalHours: number;
-  status: string;
-  approvedBy: string;
-  approvedAt: string;
+  status: "DRAFT" | "PENDING_APPROVAL" | "INVOICED";
   invoiceId: string;
 }>) {
   return apiPatch<ChangeOrder>(`/change-orders/businesses/${businessId}/${id}`, body);
+}
+
+export async function approveChangeOrder(businessId: string, id: string) {
+  return apiPost<ChangeOrder>({ path: `/change-orders/businesses/${businessId}/${id}/approve`, body: {} });
+}
+
+export async function rejectChangeOrder(businessId: string, id: string, reason?: string) {
+  return apiPost<ChangeOrder>({
+    path: `/change-orders/businesses/${businessId}/${id}/reject`,
+    body: reason ? { reason } : {},
+  });
 }
 
 export async function deleteChangeOrder(businessId: string, id: string) {

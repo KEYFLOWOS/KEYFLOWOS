@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { Inject } from '@nestjs/common';
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
@@ -46,7 +48,7 @@ export class KeyCortexApprovalService {
     if (!this.prisma) return false;
     try {
       return await genomeReaderReadsRevenue(this.prisma, businessId, { id: userId, role });
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-approval.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }
@@ -54,7 +56,7 @@ export class KeyCortexApprovalService {
   private async financialOf(businessId: string, requestId: string): Promise<boolean> {
     try {
       return await this.proposalService.isFinancial(businessId, await this.proposalService.get(businessId, requestId));
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-approval.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return true;
     }
   }

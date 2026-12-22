@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { channelRecipients } from '../communications/channel-audience';
+import { channelRecipients } from '../../core/communications/channel-audience';
 import { CrmTimelineService } from './crm-timeline.service';
 import { CONTACT_EVENT } from '@keyflow/shared';
 import {

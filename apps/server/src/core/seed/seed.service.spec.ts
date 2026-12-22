@@ -149,7 +149,10 @@ describe('SeedService.onApplicationBootstrap — the boot path reads SUPER_ADMIN
   function bootable(rows: Row[]) {
     const seeded = seedWith(rows);
     for (const step of ['seedTemplates', 'seedCourses', 'seedCohorts', 'seedDocumentTaxonomy', 'seedDevUser']) {
-      vi.spyOn(seeded.service as never, step as never).mockResolvedValue(undefined as never);
+      vi.spyOn(
+        seeded.service as unknown as Record<string, () => Promise<void>>,
+        step,
+      ).mockResolvedValue(undefined);
     }
     return seeded;
   }

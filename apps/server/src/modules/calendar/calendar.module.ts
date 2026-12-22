@@ -1,8 +1,7 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { BookingsModule } from '../bookings/bookings.module';
 import { TemporalFlowModule } from '../temporal-flow/temporal-flow.module';
-import { AiModule } from '../ai/ai.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 import { CalendarController } from './calendar.controller';
 import { CalendarPermissionService } from './calendar-permission.service';
@@ -25,7 +24,7 @@ import { CalendarActionIntelligenceService } from './calendar-action-intelligenc
 import { GoogleCalendarTemporalSyncService } from './connectors/google-calendar-temporal-sync.service';
 
 @Module({
-  imports: [PrismaModule, AiModule, SubscriptionsModule, forwardRef(() => BookingsModule), forwardRef(() => TemporalFlowModule)],
+  imports: [PrismaModule, SubscriptionsModule, BookingsModule, TemporalFlowModule],
   controllers: [CalendarController],
   providers: [
     CalendarProjectionService,

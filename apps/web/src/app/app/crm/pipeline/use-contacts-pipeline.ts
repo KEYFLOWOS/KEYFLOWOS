@@ -35,15 +35,6 @@ export function useContactsPipeline() {
   const flow = useFlowIntelligence(businessId);
   const { loadFlowData } = flow;
 
-  // FU-CONTACT-SEND-QUOTE-DOOR (SEC-SQD-1, SEC-SQD-4): every Send Quote this screen offers (the cards' Quick actions
-  // and the next actions in the Action Center, the pipeline queue and the focus view) follows the member's revenue
-  // level on this screen's business (offersQuote: revenue write or admin; unknown hides nothing).
-  const offerQuote = useOffersQuote(businessId);
-  const nextActions = useMemo(
-    () => (offerQuote ? flow.nextActions : flow.nextActions.filter((a) => a.type !== "send_quote")),
-    [offerQuote, flow.nextActions],
-  );
-
   const actions = useContactActions({
     businessId, contacts, setContacts,
     selectedContactId, setSelectedContactId,
@@ -52,6 +43,24 @@ export function useContactsPipeline() {
     setShowMobileDetail: (v: boolean) => detail.setShowMobileDetail(v),
     loadContacts, loadDetail, loadFlowData,
   });
+
+  // FU-CONTACT-SEND-QUOTE-DOOR (SEC-SQD-1, SEC-SQD-4) + FU-FOCUS-QUEUE-PENDING-DELETE:
+  // every Send Quote this screen offers follows the member's revenue level on this business,
+  // and any customer whose single delete is pending (Undo window / in-flight) is hidden from
+  // the next-action queue and focus view until undone.
+  const offerQuote = useOffersQuote(businessId);
+  const pendingDeleteIds = actions.pendingDeleteIds;
+  const nextActions = useMemo(
+    () =>
+      flow.nextActions.filter(
+        (a) => (offerQuote || a.type !== "send_quote") && !pendingDeleteIds.has(a.contactId),
+      ),
+    [offerQuote, flow.nextActions, pendingDeleteIds],
+  );
+  const aiNextActions = useMemo(
+    () => flow.aiNextActions.filter((a) => !pendingDeleteIds.has(a.contactId)),
+    [flow.aiNextActions, pendingDeleteIds],
+  );
 
   const detailSelectContact = detail.selectContact;
   const selectContact = useCallback(
@@ -252,7 +261,7 @@ export function useContactsPipeline() {
     autopilotPaused: flow.autopilotPaused, setAutopilotPaused: flow.setAutopilotPaused,
     revenueData: flow.revenueData,
     financialGrowth: flow.financialGrowth,
-    aiNextActions: flow.aiNextActions,
+    aiNextActions,
     aiInsight: detail.aiInsight, aiInsightLoading: detail.aiInsightLoading,
     pinnedIds: contactsData.pinnedIds, pinnedContacts: contactsData.pinnedContacts,
     recentContacts: contactsData.recentContacts,

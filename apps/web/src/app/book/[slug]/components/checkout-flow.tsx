@@ -595,7 +595,7 @@ export function CheckoutFlow({
       <div className="relative max-w-2xl mx-auto px-4 py-8 space-y-6">
         <button
           onClick={goBack}
-          className="flex items-center gap-2 text-sm text-gray-400 hover:text-gray-700 transition-all duration-200 group"
+          className="flex items-center gap-2 text-sm text-gray-400 hover:text-gray-700 transition-colors duration-200 group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" />
           {checkoutStep === 0 ? "Back to Shop" : "Previous Step"}
@@ -604,7 +604,7 @@ export function CheckoutFlow({
         <div className="relative">
           <div className="absolute top-4 left-0 right-0 h-[2px] bg-gray-50 mx-12 sm:mx-16" />
           <div
-            className="absolute top-4 left-0 h-[2px] mx-12 sm:mx-16 transition-all duration-500 ease-out rounded-full"
+            className="absolute top-4 left-0 h-[2px] mx-12 sm:mx-16 transition-colors duration-500 ease-out rounded-full"
             style={{
               backgroundColor: primaryColor,
               width: `${(checkoutStep / (checkoutSteps.length - 1)) * 100}%`,
@@ -621,7 +621,7 @@ export function CheckoutFlow({
               return (
                 <div key={step.key} className="flex flex-col items-center gap-2 z-10">
                   <div
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors duration-300"
                     style={{
                       backgroundColor: isComplete
                         ? primaryColor
@@ -637,7 +637,7 @@ export function CheckoutFlow({
                     {isComplete ? <CheckCircle2 className="w-4 h-4" /> : <span>{idx + 1}</span>}
                   </div>
                   <span
-                    className="text-[10px] sm:text-xs font-medium transition-all duration-300"
+                    className="text-[10px] sm:text-xs font-medium transition-colors duration-300"
                     style={{
                       color: isCurrent ? "rgba(0,0,0,0.8)" : isComplete ? primaryColor : "rgba(0,0,0,0.15)",
                     }}
@@ -713,7 +713,7 @@ export function CheckoutFlow({
                       onBlur={() => setFieldTouched((p) => ({ ...p, firstName: true }))}
                       placeholder="John"
                       autoComplete="given-name"
-                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                       style={{ borderColor: firstName.trim() ? `${primaryColor}25` : fieldTouched.firstName && !firstName.trim() ? "rgba(239,68,68,0.4)" : undefined }}
                     />
                     {fieldTouched.firstName && !firstName.trim() && (
@@ -730,7 +730,7 @@ export function CheckoutFlow({
                       onChange={(e) => setLastName(e.target.value)}
                       placeholder="Doe"
                       autoComplete="family-name"
-                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -744,7 +744,7 @@ export function CheckoutFlow({
                       onBlur={() => setFieldTouched((p) => ({ ...p, email: true }))}
                       placeholder="john@example.com"
                       autoComplete="email"
-                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                       style={{ borderColor: emailInput.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput) ? `${primaryColor}25` : fieldTouched.email && (!emailInput.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) ? "rgba(239,68,68,0.4)" : undefined }}
                     />
                     {fieldTouched.email && !emailInput.trim() && (
@@ -764,7 +764,7 @@ export function CheckoutFlow({
                       onChange={(e) => setPhoneInput(e.target.value)}
                       placeholder="+1 (555) 000-0000"
                       autoComplete="tel"
-                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                      className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                     />
                   </div>
                 </div>
@@ -799,7 +799,7 @@ export function CheckoutFlow({
                         onChange={(e) => setDeliveryAddress((a) => ({ ...a, street: e.target.value }))}
                         placeholder="123 Main Street"
                         autoComplete="street-address"
-                        className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                        className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                         style={{ borderColor: deliveryAddress.street.trim() ? `${primaryColor}25` : undefined }}
                       />
                     </div>
@@ -814,7 +814,7 @@ export function CheckoutFlow({
                           onChange={(e) => setDeliveryAddress((a) => ({ ...a, city: e.target.value }))}
                           placeholder="Port of Spain"
                           autoComplete="address-level2"
-                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -827,7 +827,7 @@ export function CheckoutFlow({
                           onChange={(e) => setDeliveryAddress((a) => ({ ...a, state: e.target.value }))}
                           placeholder="Region"
                           autoComplete="address-level1"
-                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                         />
                       </div>
                     </div>
@@ -842,7 +842,7 @@ export function CheckoutFlow({
                           onChange={(e) => setDeliveryAddress((a) => ({ ...a, postalCode: e.target.value }))}
                           placeholder="000000"
                           autoComplete="postal-code"
-                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -855,7 +855,7 @@ export function CheckoutFlow({
                           onChange={(e) => setDeliveryAddress((a) => ({ ...a, country: e.target.value }))}
                           placeholder="Trinidad & Tobago"
                           autoComplete="country-name"
-                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-all duration-200"
+                          className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors duration-200"
                         />
                       </div>
                     </div>
@@ -874,14 +874,14 @@ export function CheckoutFlow({
                                 key={zone.id}
                                 type="button"
                                 onClick={() => setSelectedShippingZone(zone.id)}
-                                className="w-full flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200 min-h-[44px]"
+                                className="w-full flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors duration-200 min-h-[44px]"
                                 style={{
                                   borderColor: isSelected ? `${primaryColor}40` : "rgba(0,0,0,0.04)",
                                   backgroundColor: isSelected ? `${primaryColor}08` : "rgba(0,0,0,0.02)",
                                 }}
                               >
                                 <div
-                                  className="w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all duration-200"
+                                  className="w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors duration-200"
                                   style={{ borderColor: isSelected ? primaryColor : "rgba(0,0,0,0.08)" }}
                                 >
                                   {isSelected && (
@@ -962,7 +962,7 @@ export function CheckoutFlow({
                     return (
                       <div
                         key={key}
-                        className="rounded-2xl border border-gray-200 overflow-hidden transition-all duration-200"
+                        className="rounded-2xl border border-gray-200 overflow-hidden transition-colors duration-200"
                         style={{
                           background: "linear-gradient(135deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.01) 100%)",
                         }}
@@ -996,7 +996,7 @@ export function CheckoutFlow({
                                 <button
                                   type="button"
                                   onClick={() => updateBd({ staffId: "", time: "", startIso: undefined })}
-                                  className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition-all duration-200 min-h-[44px]"
+                                  className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition-colors duration-200 min-h-[44px]"
                                   style={{
                                     borderColor: !bd.staffId ? `${primaryColor}40` : "rgba(0,0,0,0.04)",
                                     backgroundColor: !bd.staffId ? `${primaryColor}10` : "rgba(0,0,0,0.02)",
@@ -1010,7 +1010,7 @@ export function CheckoutFlow({
                                     key={s.id}
                                     type="button"
                                     onClick={() => updateBd({ staffId: s.id, time: "", startIso: undefined })}
-                                    className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition-all duration-200 min-h-[44px]"
+                                    className="flex items-center gap-2 rounded-xl border px-3 py-2 text-xs transition-colors duration-200 min-h-[44px]"
                                     style={{
                                       borderColor: bd.staffId === s.id ? `${secondaryColor}40` : "rgba(0,0,0,0.04)",
                                       backgroundColor: bd.staffId === s.id ? `${secondaryColor}10` : "rgba(0,0,0,0.02)",
@@ -1039,7 +1039,7 @@ export function CheckoutFlow({
                               value={bd.date}
                               onChange={(e) => updateBd({ date: e.target.value, time: "", startIso: undefined })}
                               min={new Date().toISOString().split("T")[0]}
-                              className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 focus:outline-none transition-all duration-200 min-h-[44px]"
+                              className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 focus:outline-none transition-colors duration-200 min-h-[44px]"
                               style={{
                                 borderColor: bd.date ? `${primaryColor}30` : undefined,
                               }}
@@ -1090,7 +1090,7 @@ export function CheckoutFlow({
                                     key={slot.startIso}
                                     type="button"
                                     onClick={() => updateBd({ time: slot.time, startIso: slot.startIso })}
-                                    className="px-2 py-2.5 rounded-lg text-xs font-medium border transition-all duration-200 active:scale-95 min-h-[44px]"
+                                    className="px-2 py-2.5 rounded-lg text-xs font-medium border transition-colors duration-200 active:scale-95 min-h-[44px]"
                                     style={
                                       bd.startIso === slot.startIso
                                         ? {
@@ -1140,7 +1140,7 @@ export function CheckoutFlow({
                                   ? `Defaults to ${business.address}`
                                   : "e.g. 123 Main Street, or a Google Maps link"
                               }
-                              className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 focus:outline-none transition-all duration-200 min-h-[44px]"
+                              className="w-full rounded-xl border border-gray-200 bg-white/[0.02] px-4 py-3 text-sm text-gray-900 focus:outline-none transition-colors duration-200 min-h-[44px]"
                               style={{
                                 borderColor: bd.location ? `${primaryColor}30` : undefined,
                               }}
@@ -1308,14 +1308,14 @@ export function CheckoutFlow({
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => setSelectedPayment(pm.id)}
-                        className="w-full flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all duration-200 min-h-[44px]"
+                        className="w-full flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-colors duration-200 min-h-[44px]"
                         style={{
                           borderColor: isSelected ? `${primaryColor}40` : "rgba(0,0,0,0.04)",
                           backgroundColor: isSelected ? `${primaryColor}08` : "rgba(0,0,0,0.02)",
                         }}
                       >
                         <div
-                          className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all duration-200"
+                          className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors duration-200"
                           style={{
                             borderColor: isSelected ? primaryColor : "rgba(0,0,0,0.08)",
                           }}
@@ -1386,7 +1386,7 @@ export function CheckoutFlow({
                     className="sr-only"
                   />
                   <div
-                    className="w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-200"
+                    className="w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors duration-200"
                     style={{
                       borderColor: termsAccepted ? primaryColor : "rgba(0,0,0,0.08)",
                       backgroundColor: termsAccepted ? primaryColor : "transparent",
@@ -1479,7 +1479,7 @@ export function CheckoutFlow({
           {checkoutStep > 0 && (
             <button
               onClick={goBack}
-              className="flex-1 py-3.5 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-all duration-200 active:scale-[0.98] min-h-[44px]"
+              className="flex-1 py-3.5 rounded-2xl border border-gray-200 text-sm font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors duration-200 active:scale-[0.98] min-h-[44px]"
             >
               Back
             </button>
@@ -1488,7 +1488,7 @@ export function CheckoutFlow({
             <button
               onClick={goNext}
               disabled={!canProceedStep}
-              className="flex-1 py-3.5 rounded-2xl text-gray-900 text-sm font-semibold transition-all duration-300 hover:scale-[1.01] active:scale-[0.98] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-2 group min-h-[44px]"
+              className="flex-1 py-3.5 rounded-2xl text-gray-900 text-sm font-semibold transition-colors duration-300 hover:scale-[1.01] active:scale-[0.98] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-2 group min-h-[44px]"
               style={{ backgroundColor: primaryColor, boxShadow: canProceedStep ? `0 4px 20px ${primaryColor}25` : "none" }}
             >
               Continue
@@ -1498,11 +1498,11 @@ export function CheckoutFlow({
             <button
               onClick={handleSubmitOrder}
               disabled={submitting || !canProceedStep}
-              className="flex-1 py-4 rounded-2xl text-gray-900 font-semibold text-sm transition-all duration-300 hover:scale-[1.01] active:scale-[0.98] hover:shadow-lg disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100 relative overflow-hidden group min-h-[44px]"
+              className="flex-1 py-4 rounded-2xl text-gray-900 font-semibold text-sm transition-colors duration-300 hover:scale-[1.01] active:scale-[0.98] hover:shadow-lg disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100 relative overflow-hidden group min-h-[44px]"
               style={{ backgroundColor: primaryColor, boxShadow: `0 8px 32px ${primaryColor}30` }}
             >
               <span
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                className="absolute inset-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-500"
                 style={{
                   background: `linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.05) 50%, transparent 100%)`,
                 }}

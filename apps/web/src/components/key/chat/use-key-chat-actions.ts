@@ -19,6 +19,55 @@ import { useKeyCognition } from "./use-key-cognition";
 import type { KeyChatAttachment, KeyChatMessage, KeyChatPlanStep, KeyChatSession } from "./types";
 import { nanoid } from "./utils";
 
+const FENCED_ATTACHMENT_RE =
+  /<untrusted\s+source="attachment"\s+id="[0-9a-f]{16}">[\s\S]*?<\/untrusted\s+id="[0-9a-f]{16}">/gi;
+const LEGACY_ATTACHMENT_TAIL_RE = /(?:^|\r?\n\r?\n)ATTACHMENT CONTEXT:\r?\n[\s\S]*$/;
+const ATTACHMENT_HEADER_NAME_RE = /\[Attachment:\s*([^(\]\r\n]+?)(?:\s*\(|\])/g;
+
+/**
+ * FU-ATTACHMENT-PERSIST-SEPARATE: ensure a restored user turn never displays
+ * fenced `<untrusted>` markup or raw legacy `ATTACHMENT CONTEXT:` extraction in
+ * the member's bubble or session title, while preserving attachment chips.
+ */
+export function sanitizeRestoredUserMessage(m: Record<string, unknown>): {
+  content: string;
+  attachments?: KeyChatAttachment[];
+  hasAttachmentContext: boolean;
+} {
+  const rawContent = String(m.content || "");
+  const rawAttachmentCtx = typeof m.attachmentContext === "string" ? m.attachmentContext : "";
+  const hasSeparate = rawAttachmentCtx.trim().length > 0;
+  const hadFenced = FENCED_ATTACHMENT_RE.test(rawContent);
+  FENCED_ATTACHMENT_RE.lastIndex = 0;
+  const hadLegacy = LEGACY_ATTACHMENT_TAIL_RE.test(rawContent);
+
+  const cleanContent = rawContent
+    .replace(FENCED_ATTACHMENT_RE, "")
+    .replace(LEGACY_ATTACHMENT_TAIL_RE, "")
+    .trim();
+
+  const existingAttachments = Array.isArray(m.attachments)
+    ? (m.attachments as KeyChatAttachment[])
+    : undefined;
+
+  let attachments = existingAttachments && existingAttachments.length > 0 ? existingAttachments : undefined;
+  const hasAttachmentContext = hasSeparate || hadFenced || hadLegacy;
+
+  if (!attachments && hasAttachmentContext) {
+    const sourceText = hasSeparate ? rawAttachmentCtx : rawContent;
+    const extracted: KeyChatAttachment[] = [];
+    for (const match of sourceText.matchAll(ATTACHMENT_HEADER_NAME_RE)) {
+      const name = match[1]?.trim();
+      if (name) {
+        extracted.push({ id: `restored-${extracted.length}`, name, url: "", contentType: "application/octet-stream" });
+      }
+    }
+    if (extracted.length > 0) attachments = extracted;
+  }
+
+  return { content: cleanContent, attachments, hasAttachmentContext };
+}
+
 export function useKeyChatActions() {
   const chat = useKeyChat();
   const { start: startStream, stop: stopStream } = useKeyStream();
@@ -176,12 +225,17 @@ export function useKeyChatActions() {
     if (!res.data || !Array.isArray(res.data)) return;
 
     const sessions: KeyChatSession[] = (res.data as Array<Record<string, unknown>>).map((s) => {
-      const messages = ((s.messages as KeyChatMessage[]) ?? []);
-      const firstUser = messages.find((m) => m.role === "user");
-      const title = firstUser?.content?.slice(0, 60) || "New chat";
+      const rawMessages = ((s.messages as Array<Record<string, unknown>>) ?? []);
+      const firstUserRaw = rawMessages.find((m) => m.role === "user");
+      const firstUser = firstUserRaw ? sanitizeRestoredUserMessage(firstUserRaw) : null;
+      const baseTitle =
+        firstUser?.content ||
+        firstUser?.attachments?.[0]?.name ||
+        (firstUser?.hasAttachmentContext ? "Attachment" : "New chat");
+      const title = baseTitle.slice(0, 60);
       return {
         id: String(s.id),
-        title: title + (firstUser && firstUser.content.length > 60 ? "…" : ""),
+        title: title + (baseTitle.length > 60 ? "…" : ""),
         updatedAt: String(s.updatedAt),
         createdAt: String(s.createdAt),
       };
@@ -205,18 +259,37 @@ export function useKeyChatActions() {
       if (!chat.isAlive()) return;
       const session = ((res.data as Array<Record<string, unknown>>) ?? []).find((s) => s.id === sessionId);
       if (session && Array.isArray(session.messages as unknown[])) {
-        const restored: KeyChatMessage[] = (session.messages as Array<Record<string, unknown>>).map((m, idx: number) => ({
-          id: String(m.id ?? `${sessionId}-${idx}`),
-          role: String(m.role) as "user" | "assistant" | "system",
-          content: String(m.content || ""),
-          timestamp: m.timestamp ? new Date(String(m.timestamp)).getTime() : Date.now(),
-          attachments: m.attachments as KeyChatMessage["attachments"],
-          pendingConfirmations: m.pendingConfirmations as KeyChatMessage["pendingConfirmations"],
-          plan: m.plan as KeyChatMessage["plan"],
-          toolResults: m.toolResults as KeyChatMessage["toolResults"],
-          requiresConfirmation: Boolean(m.requiresConfirmation),
-          usage: m.usage as KeyChatMessage["usage"],
-        }));
+        const restored: KeyChatMessage[] = (session.messages as Array<Record<string, unknown>>).map((m, idx: number) => {
+          const role = String(m.role) as "user" | "assistant" | "system";
+          if (role === "user") {
+            const sanitized = sanitizeRestoredUserMessage(m);
+            return {
+              id: String(m.id ?? `${sessionId}-${idx}`),
+              role,
+              content: sanitized.content,
+              timestamp: m.timestamp ? new Date(String(m.timestamp)).getTime() : Date.now(),
+              attachments: sanitized.attachments,
+              hasAttachmentContext: sanitized.hasAttachmentContext || undefined,
+              pendingConfirmations: m.pendingConfirmations as KeyChatMessage["pendingConfirmations"],
+              plan: m.plan as KeyChatMessage["plan"],
+              toolResults: m.toolResults as KeyChatMessage["toolResults"],
+              requiresConfirmation: Boolean(m.requiresConfirmation),
+              usage: m.usage as KeyChatMessage["usage"],
+            };
+          }
+          return {
+            id: String(m.id ?? `${sessionId}-${idx}`),
+            role,
+            content: String(m.content || ""),
+            timestamp: m.timestamp ? new Date(String(m.timestamp)).getTime() : Date.now(),
+            attachments: m.attachments as KeyChatMessage["attachments"],
+            pendingConfirmations: m.pendingConfirmations as KeyChatMessage["pendingConfirmations"],
+            plan: m.plan as KeyChatMessage["plan"],
+            toolResults: m.toolResults as KeyChatMessage["toolResults"],
+            requiresConfirmation: Boolean(m.requiresConfirmation),
+            usage: m.usage as KeyChatMessage["usage"],
+          };
+        });
         chat.setMessages(restored);
       }
       chat.setStatus("idle");

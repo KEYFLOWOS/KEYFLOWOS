@@ -1,4 +1,5 @@
 import { fromCents, lineAmount, toCents } from './money';
+import { escapeHtml, safeCssColor, safeHttpUrl } from '../../core/security/html-escape';
 
 /**
  * FOLLOW3-B5-EMAIL-LINE-TOTALS (VL-09; owner ruling D-13: cents at every
@@ -97,60 +98,70 @@ function fmt(amount: number, currency: string) {
 
 export function buildInvoiceEmailHtml(data: InvoiceEmailData): string {
   const variant = data.variant ?? 'invoice';
-  const primary = data.primaryColor || '#F97316';
+  const primary = safeCssColor(data.primaryColor, '#F97316');
+  const safeBusinessName = escapeHtml(data.businessName);
+  const safeContactName = escapeHtml(data.contactName);
+  const safeInvoiceNumber = escapeHtml(data.invoiceNumber);
+  const safeInvoiceDate = escapeHtml(data.invoiceDate);
+  const safeDueDate = data.dueDate ? escapeHtml(data.dueDate) : null;
+  const safeLogoUrl = safeHttpUrl(data.businessLogo);
+  const safePaymentUrl = safeHttpUrl(data.paymentUrl);
+  const safeInvoiceUrl = safeHttpUrl(data.invoiceUrl);
 
   const heading =
     variant === 'reminder'
-      ? `Friendly reminder: Invoice #${data.invoiceNumber}`
+      ? `Friendly reminder: Invoice #${safeInvoiceNumber}`
       : variant === 'receipt'
-        ? `Payment received — Receipt for Invoice #${data.invoiceNumber}`
-        : `Invoice #${data.invoiceNumber} from ${data.businessName}`;
+        ? `Payment received — Receipt for Invoice #${safeInvoiceNumber}`
+        : `Invoice #${safeInvoiceNumber} from ${safeBusinessName}`;
 
   const intro =
     variant === 'reminder'
-      ? `Hi ${data.contactName}, this is a friendly reminder that invoice <strong>#${data.invoiceNumber}</strong> for ${fmt(data.amountRemaining ?? data.total, data.currency)} is awaiting payment${data.dueDate ? ` (due ${data.dueDate})` : ''}.`
+      ? `Hi ${safeContactName}, this is a friendly reminder that invoice <strong>#${safeInvoiceNumber}</strong> for ${escapeHtml(fmt(data.amountRemaining ?? data.total, data.currency))} is awaiting payment${safeDueDate ? ` (due ${safeDueDate})` : ''}.`
       : variant === 'receipt'
-        ? `Hi ${data.contactName}, thank you! We've received your payment of ${fmt(data.amountPaid ?? data.total, data.currency)} for invoice <strong>#${data.invoiceNumber}</strong>. This email is your receipt.`
-        : `Hi ${data.contactName}, please find your invoice <strong>#${data.invoiceNumber}</strong> for ${fmt(data.total, data.currency)} below${data.dueDate ? `. Payment due ${data.dueDate}` : ''}.`;
+        ? `Hi ${safeContactName}, thank you! We've received your payment of ${escapeHtml(fmt(data.amountPaid ?? data.total, data.currency))} for invoice <strong>#${safeInvoiceNumber}</strong>. This email is your receipt.`
+        : `Hi ${safeContactName}, please find your invoice <strong>#${safeInvoiceNumber}</strong> for ${escapeHtml(fmt(data.total, data.currency))} below${safeDueDate ? `. Payment due ${safeDueDate}` : ''}.`;
 
   const items = data.items
     .map(
       (it) => `
     <tr>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb">${it.description}</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;text-align:center">${it.quantity}</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;text-align:right">${fmt(it.unitPrice, data.currency)}</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;text-align:right">${fmt(emailLineTotal(it), data.currency)}</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb">${escapeHtml(it.description)}</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;text-align:center">${escapeHtml(it.quantity)}</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;text-align:right">${escapeHtml(fmt(it.unitPrice, data.currency))}</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;text-align:right">${escapeHtml(fmt(emailLineTotal(it), data.currency))}</td>
     </tr>`,
     )
     .join('');
 
   const taxRow =
     data.taxRate && data.taxAmount
-      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#6b7280">Tax (${data.taxRate}%)</td><td style="padding:6px 12px;text-align:right">${fmt(data.taxAmount, data.currency)}</td></tr>`
+      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#6b7280">Tax (${escapeHtml(data.taxRate)}%)</td><td style="padding:6px 12px;text-align:right">${escapeHtml(fmt(data.taxAmount, data.currency))}</td></tr>`
       : '';
   const discountRow =
     data.discountAmount && data.discountAmount > 0
-      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#6b7280">Discount${data.discountType === 'PERCENT' ? ` (${data.discountValue}%)` : ''}</td><td style="padding:6px 12px;text-align:right;color:#16a34a">-${fmt(data.discountAmount, data.currency)}</td></tr>`
+      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#6b7280">Discount${data.discountType === 'PERCENT' ? ` (${escapeHtml(data.discountValue)}%)` : ''}</td><td style="padding:6px 12px;text-align:right;color:#16a34a">-${escapeHtml(fmt(data.discountAmount, data.currency))}</td></tr>`
       : '';
 
   const paidLine =
     variant !== 'invoice' && (data.amountPaid ?? 0) > 0
-      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#16a34a">Paid</td><td style="padding:6px 12px;text-align:right;color:#16a34a">${fmt(data.amountPaid ?? 0, data.currency)}</td></tr>`
+      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#16a34a">Paid</td><td style="padding:6px 12px;text-align:right;color:#16a34a">${escapeHtml(fmt(data.amountPaid ?? 0, data.currency))}</td></tr>`
       : '';
   const remainingLine =
     variant === 'reminder' && (data.amountRemaining ?? 0) > 0
-      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#92400e;font-weight:600">Balance due</td><td style="padding:6px 12px;text-align:right;color:#92400e;font-weight:600">${fmt(data.amountRemaining ?? 0, data.currency)}</td></tr>`
+      ? `<tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#92400e;font-weight:600">Balance due</td><td style="padding:6px 12px;text-align:right;color:#92400e;font-weight:600">${escapeHtml(fmt(data.amountRemaining ?? 0, data.currency))}</td></tr>`
       : '';
 
   const cta =
-    variant !== 'receipt' && data.paymentUrl
-      ? `<div style="text-align:center;margin:24px 0"><a href="${data.paymentUrl}" style="display:inline-block;background:${primary};color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">${variant === 'reminder' ? 'Pay now' : 'View & pay invoice'}</a></div>`
+    variant !== 'receipt' && safePaymentUrl
+      ? `<div style="text-align:center;margin:24px 0"><a href="${safePaymentUrl}" style="display:inline-block;background:${primary};color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">${variant === 'reminder' ? 'Pay now' : 'View & pay invoice'}</a></div>`
       : '';
 
   const footer = data.customMessage
-    ? `<p style="color:#374151;font-size:14px;line-height:1.6;margin:16px 0">${data.customMessage}</p>`
+    ? `<p style="color:#374151;font-size:14px;line-height:1.6;margin:16px 0">${escapeHtml(data.customMessage)}</p>`
     : '';
+
+  const contactLine = [data.businessEmail, data.businessPhone].filter(Boolean).map(escapeHtml).join(' · ');
 
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"></head>
@@ -159,9 +170,9 @@ export function buildInvoiceEmailHtml(data: InvoiceEmailData): string {
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb">
         <tr><td style="padding:24px;border-bottom:3px solid ${primary}">
-          ${data.businessLogo ? `<img src="${data.businessLogo}" alt="${data.businessName}" style="max-height:48px;margin-bottom:8px"/>` : ''}
-          <h1 style="margin:0;font-size:18px;color:#111827">${data.businessName}</h1>
-          ${data.businessEmail || data.businessPhone ? `<p style="margin:4px 0 0;font-size:12px;color:#6b7280">${[data.businessEmail, data.businessPhone].filter(Boolean).join(' · ')}</p>` : ''}
+          ${safeLogoUrl ? `<img src="${safeLogoUrl}" alt="${safeBusinessName}" style="max-height:48px;margin-bottom:8px"/>` : ''}
+          <h1 style="margin:0;font-size:18px;color:#111827">${safeBusinessName}</h1>
+          ${contactLine ? `<p style="margin:4px 0 0;font-size:12px;color:#6b7280">${contactLine}</p>` : ''}
         </td></tr>
         <tr><td style="padding:24px">
           <h2 style="margin:0 0 8px;font-size:20px;color:#111827">${heading}</h2>
@@ -176,17 +187,17 @@ export function buildInvoiceEmailHtml(data: InvoiceEmailData): string {
             </tr></thead>
             <tbody>${items}</tbody>
             <tfoot>
-              <tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#6b7280">Subtotal</td><td style="padding:6px 12px;text-align:right">${fmt(data.subtotal, data.currency)}</td></tr>
+              <tr><td colspan="3" style="padding:6px 12px;text-align:right;color:#6b7280">Subtotal</td><td style="padding:6px 12px;text-align:right">${escapeHtml(fmt(data.subtotal, data.currency))}</td></tr>
               ${discountRow}${taxRow}
-              <tr><td colspan="3" style="padding:10px 12px;text-align:right;font-weight:700;border-top:1px solid #e5e7eb">Total</td><td style="padding:10px 12px;text-align:right;font-weight:700;border-top:1px solid #e5e7eb;color:${primary}">${fmt(data.total, data.currency)}</td></tr>
+              <tr><td colspan="3" style="padding:10px 12px;text-align:right;font-weight:700;border-top:1px solid #e5e7eb">Total</td><td style="padding:10px 12px;text-align:right;font-weight:700;border-top:1px solid #e5e7eb;color:${primary}">${escapeHtml(fmt(data.total, data.currency))}</td></tr>
               ${paidLine}${remainingLine}
             </tfoot>
           </table>
-          ${data.notes ? `<div style="margin-top:16px;padding:12px;background:#f9fafb;border-radius:8px;color:#374151;font-size:13px;white-space:pre-wrap">${data.notes}</div>` : ''}
+          ${data.notes ? `<div style="margin-top:16px;padding:12px;background:#f9fafb;border-radius:8px;color:#374151;font-size:13px;white-space:pre-wrap">${escapeHtml(data.notes)}</div>` : ''}
           ${footer}
         </td></tr>
         <tr><td style="padding:16px 24px;background:#f9fafb;color:#9ca3af;font-size:12px;text-align:center">
-          Issued ${data.invoiceDate}${data.invoiceUrl ? ` · <a href="${data.invoiceUrl}" style="color:${primary}">View online</a>` : ''}
+          Issued ${safeInvoiceDate}${safeInvoiceUrl ? ` · <a href="${safeInvoiceUrl}" style="color:${primary}">View online</a>` : ''}
         </td></tr>
       </table>
     </td></tr>

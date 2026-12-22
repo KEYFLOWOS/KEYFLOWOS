@@ -8,7 +8,7 @@ import { apiGet, apiPost } from "@/lib/api";
 import { fetchAiUsageHistory, type AiUsageHistoryResponse } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { PlanComparison as PlanComparisonGrid } from "./plan-comparison";
-import { PLAN_TABLE, AI_FAIR_USE_LABEL, AI_OVERAGE_RATE, TRIAL_DAYS, type PlanTier } from "@/lib/plan-table";
+import { PLAN_TABLE, AI_FAIR_USE_LABEL, AI_OVERAGE_RATE, TRIAL_DAYS, formatAiFeatureLabel, type PlanTier } from "@/lib/plan-table";
 import {
   Crown,
   Zap,
@@ -143,21 +143,6 @@ const planName = (planId: string): string => PLAN_TABLE[planId as PlanTier]?.nam
 /** A resource's cap as shown: its number, "Fair use" for uncapped KEY credits, or the infinity sign. */
 const limitText = (r: { key: string; limit: number; isUnlimited: boolean }): string =>
   r.isUnlimited ? (r.key === "ai_credits" ? AI_FAIR_USE_LABEL : "∞") : String(r.limit);
-
-/**
- * Names for AI usage the server has recorded (this month's breakdown, the activity log). Read only for rows that
- * exist; the tab lists no AI action for sale while KEY is off for v1 (D-384, D-389). Social captions are a dormant
- * social feature, so a recorded one shows under its raw key.
- */
-const featureLabels: Record<string, string> = {
-  chat: "AI Chat",
-  briefing: "Daily Briefing",
-  forecast: "Cash Flow Forecast",
-  simulation: "What-If Simulator",
-  report_narrative: "Report AI Narratives",
-  seo_analysis: "SEO Analysis",
-  email_draft: "Email Drafts",
-};
 
 const categoryIcons: Record<string, typeof Users> = {
   crm: Users,
@@ -481,7 +466,7 @@ export function BillingTab() {
           <button
             key={key}
             onClick={() => setActiveSubTab(key)}
-            className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all shrink-0 ${
+            className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors shrink-0 ${
               activeSubTab === key ? "text-foreground" : "text-muted-foreground hover:text-foreground/80"
             }`}
           >
@@ -613,7 +598,7 @@ export function BillingTab() {
                   <div className="grid grid-cols-2 gap-1.5 mt-2">
                     {dashboard.aiUsage.byFeature.map((f) => (
                       <div key={f.feature} className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/30 border border-border/20">
-                        <span className="text-[11px]">{featureLabels[f.feature] || f.feature}</span>
+                        <span className="text-[11px]">{formatAiFeatureLabel(f.feature)}</span>
                         <span className="text-[11px] font-semibold">{f.credits} cr</span>
                       </div>
                     ))}
@@ -653,7 +638,7 @@ export function BillingTab() {
                       {!r.isUnlimited && r.limit > 0 && (
                         <div className="h-1 bg-background/40 rounded-full overflow-hidden mt-1.5">
                           <div
-                            className={`h-full rounded-full transition-all ${
+                            className={`h-full rounded-full transition-colors ${
                               r.atLimit ? "bg-red-400" : r.nearLimit ? "bg-amber-400" : "bg-emerald-400"
                             }`}
                             style={{ width: `${r.percent}%` }}
@@ -678,7 +663,7 @@ export function BillingTab() {
                         <button
                           key={c}
                           onClick={() => setSelectedCurrency(c)}
-                          className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+                          className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
                             selectedCurrency === c
                               ? "bg-background text-foreground shadow-sm border border-border/60"
                               : "text-muted-foreground hover:text-foreground"
@@ -705,7 +690,7 @@ export function BillingTab() {
                         return (
                           <div
                             key={planId}
-                            className={`relative rounded-xl border p-4 transition-all hover:shadow-md ${
+                            className={`relative rounded-xl border p-4 transition-colors hover:shadow-md ${
                               isPopular ? "border-[hsl(var(--kf-accent1))]/40 ring-1 ring-[hsl(var(--kf-accent1))]/20" : "border-border/40"
                             }`}
                           >
@@ -739,7 +724,7 @@ export function BillingTab() {
                               <button
                                 onClick={() => handleStartTrial(planId)}
                                 disabled={upgrading}
-                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-[hsl(var(--kf-accent1))] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-all"
+                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl bg-[hsl(var(--kf-accent1))] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-colors"
                               >
                                 {upgrading ? "..." : "Start Trial"}
                                 <ArrowUpRight className="w-3 h-3" />
@@ -747,7 +732,7 @@ export function BillingTab() {
                               <button
                                 onClick={() => { setCheckoutPlan(planId); setCheckoutMethod("manual"); setCheckoutRef(""); setCheckoutNotes(""); }}
                                 disabled={upgrading}
-                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border border-border/60 text-xs font-medium hover:bg-muted/20 disabled:opacity-50 transition-all"
+                                className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border border-border/60 text-xs font-medium hover:bg-muted/20 disabled:opacity-50 transition-colors"
                               >
                                 <CreditCard className="w-3 h-3" /> Pay
                               </button>
@@ -1032,7 +1017,7 @@ export function BillingTab() {
                         <div key={f.feature} className="flex items-center justify-between px-3 py-2 rounded-lg bg-muted/10 border border-border/20">
                           <div className="flex items-center gap-2">
                             <Brain className="w-3 h-3 text-violet-400" />
-                            <span className="text-xs">{featureLabels[f.feature] || f.feature}</span>
+                            <span className="text-xs">{formatAiFeatureLabel(f.feature)}</span>
                           </div>
                           <div className="flex items-center gap-3 text-xs">
                             <span className="text-muted-foreground">{f.calls}x calls</span>
@@ -1054,7 +1039,7 @@ export function BillingTab() {
                         <div key={log.id} className="flex items-center justify-between px-3 py-2 rounded-lg bg-muted/10 text-xs">
                           <div className="flex items-center gap-2">
                             <Brain className="w-3 h-3 text-violet-400" />
-                            <span>{featureLabels[log.feature] || log.feature}</span>
+                            <span>{formatAiFeatureLabel(log.feature)}</span>
                           </div>
                           <div className="flex items-center gap-3">
                             <span className="text-muted-foreground">{log.totalTokens} tok</span>
@@ -1140,7 +1125,7 @@ export function BillingTab() {
                       key={m.id}
                       onClick={() => !("disabled" in m && m.disabled) && setCheckoutMethod(m.id)}
                       disabled={"disabled" in m && m.disabled}
-                      className={`relative p-3 rounded-xl border text-left transition-all ${
+                      className={`relative p-3 rounded-xl border text-left transition-colors ${
                         checkoutMethod === m.id
                           ? "border-[hsl(var(--kf-accent1))]/60 bg-[hsl(var(--kf-accent1))]/5"
                           : "border-border/30 hover:border-border/60"
@@ -1181,14 +1166,14 @@ export function BillingTab() {
               <div className="flex gap-2">
                 <button
                   onClick={() => setCheckoutPlan(null)}
-                  className="flex-1 py-2.5 rounded-xl border border-border/60 text-sm font-medium hover:bg-muted/20 transition-all"
+                  className="flex-1 py-2.5 rounded-xl border border-border/60 text-sm font-medium hover:bg-muted/20 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCheckoutPay}
                   disabled={checkoutProcessing}
-                  className="flex-1 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
                   style={{ backgroundColor: "hsl(var(--kf-accent1))" }}
                 >
                   {checkoutProcessing ? (

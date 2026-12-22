@@ -172,7 +172,9 @@ export function verifyTotpCode(
     if (secretBytes.length < 10) {
       return { valid: false, acceptedStep: null, delta: null, reason: 'INVALID_SECRET' };
     }
-  } catch {
+  } catch (_nfErr) {
+    // Malformed base32 secret is rejected deterministically as INVALID_SECRET without external logger deps.
+    void _nfErr;
     return { valid: false, acceptedStep: null, delta: null, reason: 'INVALID_SECRET' };
   }
 

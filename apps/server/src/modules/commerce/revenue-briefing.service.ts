@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { REMINDABLE_INVOICE_STATUSES } from './invoice-workflow.service';
@@ -222,8 +224,8 @@ export class RevenueBriefingService {
     try {
       const cleaned = result.content.trim().replace(/^```json\s*|\s*```$/g, '');
       parsed = JSON.parse(cleaned);
-    } catch {
-      throw new Error('Failed to parse AI JSON');
+    } catch (__nfErr) { __kfNfLogger.warn(`[revenue-briefing.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
+      throw new Error('Failed to parse AI JSON', { cause: __nfErr });
     }
 
     return this.normalize(parsed, ctx, 'ai');

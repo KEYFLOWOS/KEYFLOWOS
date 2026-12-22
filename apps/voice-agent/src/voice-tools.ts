@@ -419,7 +419,10 @@ export async function recallBusinessMemory(
   const q = (topic || '').trim().toLowerCase();
   const memories = db.aiMemory
     ? await db.aiMemory.findMany({
-        where: { businessId },
+        where: {
+          businessId,
+          dataClass: { notIn: [...RESTRICTED_MEMORY_CLASSES] },
+        },
         orderBy: { updatedAt: 'desc' },
         take: 25,
         select: { category: true, key: true, value: true, dataClass: true, updatedAt: true },

@@ -2,9 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   assertValidRlsBusinessId,
   BAN_005_EXCLUDED_RLS_TABLES,
+  RLS_STRICT_SETTING_KEY,
   RLS_TENANT_SETTING_KEY,
+  SET_LOCAL_STRICT_RLS_SQL,
   SET_LOCAL_TENANT_RLS_SQL,
   TENANT_RLS_TABLES,
+  withStrictTenantRlsContext,
   withTenantRlsContext,
 } from './rls';
 
@@ -57,5 +60,26 @@ describe('PostgreSQL RLS tenant context helpers (LC-D41 EG-011)', () => {
       withTenantRlsContext({ $transaction: txSpy }, 'invalid id with spaces', async () => 'nope'),
     ).rejects.toThrow();
     expect(txSpy).not.toHaveBeenCalled();
+  });
+
+  it('withStrictTenantRlsContext binds app.rls_strict=on and app.current_business_id transaction-locally', async () => {
+    const calls: Array<{ sql: string; args: unknown[] }> = [];
+    const tx = {
+      $queryRawUnsafe: vi.fn(async (sql: string, ...args: unknown[]) => {
+        calls.push({ sql, args });
+        return [];
+      }),
+    };
+    const client = {
+      $transaction: async <R>(cb: (innerTx: typeof tx) => Promise<R>): Promise<R> => cb(tx),
+    };
+
+    const res = await withStrictTenantRlsContext(client, 'biz_strict_01', async () => 'strict-ok');
+    expect(res).toBe('strict-ok');
+    expect(calls).toHaveLength(2);
+    expect(calls[0].sql).toBe(SET_LOCAL_STRICT_RLS_SQL);
+    expect(calls[0].sql).toContain(RLS_STRICT_SETTING_KEY);
+    expect(calls[1].sql).toBe(SET_LOCAL_TENANT_RLS_SQL);
+    expect(calls[1].args).toEqual(['biz_strict_01']);
   });
 });

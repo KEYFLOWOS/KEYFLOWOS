@@ -1,8 +1,8 @@
-import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger , Optional } from '@nestjs/common';
 import type { KeyInboxInsight, KeyInboxMessage } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
-import { fenceUntrusted, withUntrustedContentRule } from '../ai/untrusted-content';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
+import { fenceUntrusted, withUntrustedContentRule } from '../../core/ai/untrusted-content';
 import type { GenerateKeyInboxIntelligenceDto } from './dto/generate-intelligence.dto';
 import { KeyInboxTemporalEmitterService } from './key-inbox-temporal-emitter.service';
 import type {
@@ -52,7 +52,7 @@ export class KeyInboxIntelligenceService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
     @Inject(KeyInboxTemporalEmitterService) private readonly temporalEmitter: KeyInboxTemporalEmitterService,
   ) {}
 
@@ -452,7 +452,7 @@ Return ONLY valid JSON matching this exact schema:
   "channelBreakdown": { "channelName": number }
 }`;
 
-    const response = await this.aiUsage.trackAndComplete(
+    const response = await this.aiUsage!.trackAndComplete(
       businessId,
       undefined,
       'key_inbox_intelligence',

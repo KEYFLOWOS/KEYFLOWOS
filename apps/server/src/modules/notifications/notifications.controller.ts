@@ -8,7 +8,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertBusinessOwnerMember, isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { resolveTimelineViewer, type TimelineViewer } from '../timeline/timeline-visibility';
-import { briefingContactRule, type BriefingContactRule } from '../commerce/revenue-intelligence.controller';
+import { briefingContactRule, type BriefingContactRule } from '../../core/commerce/briefing-contact-rule';
 
 /**
  * OWNER-ALERTS-WEB repair round 1 (SEC-OAW-1; orchestrator ruling: fail closed until the owner rules): the business

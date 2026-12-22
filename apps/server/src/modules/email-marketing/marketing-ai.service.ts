@@ -1,6 +1,6 @@
 import { Injectable, Inject, Logger, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { MarketingStrategyService } from './marketing-strategy.service';
 
 @Injectable()
@@ -9,7 +9,7 @@ export class MarketingAiService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(forwardRef(() => MarketingStrategyService)) private readonly strategyService: MarketingStrategyService,
   ) {}
 
@@ -119,7 +119,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       const parsed = JSON.parse(result.content);
       const resultData = await this.executeNlSearch(businessId, parsed);
       return { ...parsed, results: resultData };
-    } catch {
+    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return { type: 'campaigns', filters: {}, interpretation: result.content, confidence: 0, results: [] };
     }
   }
@@ -223,7 +223,7 @@ Respond in valid JSON:
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         subject: 'Generated Campaign',
         previewText: '',
@@ -310,7 +310,7 @@ Respond in valid JSON:
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         summary: result.content,
         overallMetrics: { averageOpenRate: 0, averageClickRate: 0, totalCampaignsSent: campaigns.length, totalRecipients: 0, bestPerformingCampaign: '', worstPerformingCampaign: '' },
@@ -393,7 +393,7 @@ Respond in valid JSON:
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         summary: result.content,
         suggestedSegments: [],
@@ -471,7 +471,7 @@ Respond in valid JSON:
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         originalAnalysis: result.content,
         variations: [],
@@ -572,7 +572,7 @@ Respond in valid JSON:
 
     try {
       return JSON.parse(result.content);
-    } catch {
+    } catch (err) { this.logger.warn(`[marketing-ai.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return {
         summary: result.content,
         formAnalysis: [],

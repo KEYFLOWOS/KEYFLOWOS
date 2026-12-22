@@ -27,10 +27,28 @@ function money(value: string | number | null | undefined, currency: string | nul
 /** An account as the ledger's lines name it: "1000 — Cash", or the name alone when it has no code. */
 const accountLabel = (a: { code: string | null; name: string }) => (a.code ? `${a.code} — ${a.name}` : a.name);
 
+/**
+ * FU-LEDGER-ZONED-FROM: Format a ledger posting date in the business's authoritative IANA timezone
+ * rather than the viewer's browser timezone. Falls back safely if the zone is omitted or invalid.
+ */
+function formatLedgerDate(input: string | Date | null | undefined, timeZone: string | undefined): string {
+  if (timeZone) {
+    try {
+      return formatDateSafe(input, { month: "short", day: "numeric", year: "numeric", timeZone });
+    } catch (err) {
+      if (process.env.NODE_ENV !== "production") {
+        console.warn("[ledger] invalid business timezone, falling back to local display:", timeZone, err);
+      }
+    }
+  }
+  return formatDateSafe(input);
+}
+
 export default function GeneralLedgerPage() {
   const businessId = getStoredBusinessId() ?? "";
   const [rows, setRows] = useState<GeneralLedgerRow[]>([]);
   const [total, setTotal] = useState(0);
+  const [businessTimezone, setBusinessTimezone] = useState<string | undefined>(undefined);
   const [page, setPage] = useState(1);
   const [manualLoading, setManualLoading] = useState(false);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
@@ -64,6 +82,7 @@ export default function GeneralLedgerPage() {
       } else {
         setRows(res.data?.rows ?? []);
         setTotal(res.data?.total ?? 0);
+        setBusinessTimezone(res.data?.timezone || undefined);
       }
     } catch (e) {
       setRows([]);
@@ -97,6 +116,7 @@ export default function GeneralLedgerPage() {
         } else {
           setRows(res.data?.rows ?? []);
           setTotal(res.data?.total ?? 0);
+          setBusinessTimezone(res.data?.timezone || undefined);
           setError(null);
         }
       } catch (e) {
@@ -206,9 +226,9 @@ export default function GeneralLedgerPage() {
           pageSize={PAGE_SIZE}
           columns={[
             { key: "date", header: "Date", sortable: true,
-              // Sorted by the ISO instant and searchable by it or by the date as shown ("Mar 10, 2026").
-              getValue: (r) => `${(r as unknown as GeneralLedgerRow).date} ${formatDateSafe((r as unknown as GeneralLedgerRow).date)}`,
-              render: (r) => <span className="text-xs">{formatDateSafe((r as unknown as GeneralLedgerRow).date)}</span> },
+              // Sorted by the ISO instant and searchable by it or by the date as shown ("Mar 10, 2026") in the business zone.
+              getValue: (r) => `${(r as unknown as GeneralLedgerRow).date} ${formatLedgerDate((r as unknown as GeneralLedgerRow).date, businessTimezone)}`,
+              render: (r) => <span className="text-xs">{formatLedgerDate((r as unknown as GeneralLedgerRow).date, businessTimezone)}</span> },
             { key: "account", header: "Account", render: (r) => {
               const row = r as unknown as GeneralLedgerRow;
               return <span className="text-xs">{row.accountCode ? `${row.accountCode} — ` : ""}{row.accountName}</span>;

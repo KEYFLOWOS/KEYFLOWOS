@@ -39,7 +39,7 @@ async function refusalMessage(res: Response): Promise<string | null> {
     if (typeof body?.message === "string") return body.message;
     if (Array.isArray(body?.message)) return body.message.join("; ");
     return typeof body?.error === "string" ? body.error : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[_intel-strip-ssr] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -64,7 +64,7 @@ async function fetchInsightSSR(token: string, businessId: string): Promise<Insig
     const data = (json as { data?: InsightDto }).data ?? (json as InsightDto);
     if (!data?.headline) return FALLBACK;
     return data;
-  } catch {
+  } catch (__nfErr) { console.warn(`[_intel-strip-ssr] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return FALLBACK;
   } finally {
     clearTimeout(timeout);

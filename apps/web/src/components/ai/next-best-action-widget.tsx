@@ -114,7 +114,7 @@ export function NextBestActionWidget({ businessId, compact = false }: NextBestAc
       const res = await fetchAiNextActions(businessId);
       if (reqSeqRef.current !== seq) return;
       if (res.data) setActions(deriveActions(res.data));
-    } catch {
+    } catch (__nfErr) { console.warn(`[next-best-action-widget] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       if (reqSeqRef.current === seq) {
         setLoadedBusinessId(businessId);
@@ -131,7 +131,7 @@ export function NextBestActionWidget({ businessId, compact = false }: NextBestAc
         const res = await fetchAiNextActions(businessId);
         if (reqSeqRef.current !== seq) return;
         if (res.data) setActions(deriveActions(res.data));
-      } catch {
+      } catch (__nfErr) { console.warn(`[next-best-action-widget] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       } finally {
         if (reqSeqRef.current === seq) {
           setLoadedBusinessId(businessId);

@@ -58,7 +58,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
         setReviews(res.data.reviews);
         setStats(res.data.stats);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setLoadedQueryKey(queryKey);
       setManualLoading(false);
@@ -78,7 +78,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
           setReviews(res.data.reviews);
           setStats(res.data.stats);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       } finally {
         if (!cancelled) setLoadedQueryKey(queryKey);
       }
@@ -93,7 +93,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
     try {
       await apiPatch(`/site/businesses/${businessId}/reviews/${reviewId}`, { status });
       await loadReviews();
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setSaving((prev) => ({ ...prev, [reviewId]: false }));
     }
@@ -107,7 +107,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
       await apiPatch(`/site/businesses/${businessId}/reviews/${reviewId}`, { sellerResponse: text });
       setReplyText((prev) => ({ ...prev, [reviewId]: "" }));
       await loadReviews();
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setSaving((prev) => ({ ...prev, [reviewId]: false }));
     }
@@ -116,7 +116,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
   const formatDate = (d: string) => {
     try {
       return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    } catch {
+    } catch (__nfErr) { console.warn(`[reviews-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return d;
     }
   };
@@ -135,11 +135,11 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
     <div className="space-y-6">
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 space-y-1">
+          <div className="rounded-xl border border-border bg-card/50 p-4 space-y-1">
             <p className="text-xs text-zinc-500">Total Reviews</p>
             <p className="text-2xl font-bold text-white tabular-nums">{stats.total}</p>
           </div>
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 space-y-1">
+          <div className="rounded-xl border border-border bg-card/50 p-4 space-y-1">
             <p className="text-xs text-zinc-500">Average Rating</p>
             <div className="flex items-center gap-2">
               <p className="text-2xl font-bold text-white tabular-nums">{stats.averageRating.toFixed(1)}</p>
@@ -174,8 +174,8 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
             onClick={() => setStatusFilter(key)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               statusFilter === key
-                ? "bg-white/10 text-white"
-                : "text-zinc-500 hover:text-zinc-300 hover:bg-white/5"
+                ? "bg-muted/60 text-white"
+                : "text-zinc-500 hover:text-muted-foreground hover:bg-muted/60"
             }`}
           >
             {label}
@@ -204,7 +204,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
             return (
               <div
                 key={review.id}
-                className="rounded-xl border border-zinc-800 bg-zinc-900/50 overflow-hidden transition-colors hover:border-zinc-700"
+                className="rounded-xl border border-border bg-card/50 overflow-hidden transition-colors hover:border-border"
               >
                 <button
                   onClick={() => setExpandedId(isExpanded ? null : review.id)}
@@ -234,9 +234,9 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
                 </button>
 
                 {isExpanded && (
-                  <div className="px-4 pb-4 space-y-3 border-t border-zinc-800 pt-3">
+                  <div className="px-4 pb-4 space-y-3 border-t border-border pt-3">
                     {review.reviewText && (
-                      <p className="text-sm text-zinc-300 leading-relaxed">{review.reviewText}</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{review.reviewText}</p>
                     )}
                     {review.orderReference && (
                       <p className="text-xs text-zinc-500">Order: {review.orderReference}</p>
@@ -246,9 +246,9 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
                     )}
 
                     {review.sellerResponse && (
-                      <div className="p-3 rounded-lg bg-zinc-800/50 border-l-2 border-blue-500/40">
+                      <div className="p-3 rounded-lg bg-muted/50 border-l-2 border-blue-500/40">
                         <p className="text-[10px] font-medium text-blue-400/60 mb-1">Your Response</p>
-                        <p className="text-sm text-zinc-300">{review.sellerResponse}</p>
+                        <p className="text-sm text-muted-foreground">{review.sellerResponse}</p>
                       </div>
                     )}
 
@@ -280,7 +280,7 @@ export function ReviewsPanel({ businessId, products = [] }: Props) {
                           value={replyText[review.id] || ""}
                           onChange={(e) => setReplyText((prev) => ({ ...prev, [review.id]: e.target.value }))}
                           placeholder="Write a reply..."
-                          className="flex-1 px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-800/50 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500"
+                          className="flex-1 px-3 py-2 rounded-lg border border-border bg-muted/50 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500"
                         />
                         <button
                           onClick={() => handleReply(review.id)}

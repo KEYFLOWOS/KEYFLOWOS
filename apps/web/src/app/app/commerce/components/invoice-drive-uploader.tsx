@@ -76,7 +76,7 @@ export function InvoiceDriveUploader({
           root.unmount();
           document.body.removeChild(container);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[invoice-drive-uploader] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // ignore
       }
     };

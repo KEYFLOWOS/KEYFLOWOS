@@ -89,7 +89,7 @@ export function InstallAppStep() {
       } else {
         setState("dismissed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[install-app-step] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setState("dismissed");
     } finally {
       setBusy(false);

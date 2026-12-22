@@ -4,6 +4,7 @@ import {
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
+import { createHash } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
@@ -1277,18 +1278,15 @@ Respond in this exact shape:
     file: { buffer: Buffer; originalname: string; mimetype: string },
     businessId: string,
   ): Promise<string> {
-    // In production: upload to S3 using the object-storage module
-    // For now, generate a simulated storage URL
-    const timestamp = Date.now();
-    const safeName = file.originalname.replace(/[^a-zA-Z0-9.-]/g, '_');
-    const path = `documents/${businessId}/${timestamp}-${safeName}`;
+    const safeName = file.originalname.replace(/[^a-zA-Z0-9.-]/g, '_').slice(0, 120) || 'document';
+    const digest = createHash('sha256').update(file.buffer).digest('hex');
+    const ref = `inline-indexed://sha256/${businessId}/${digest}/${safeName}`;
 
-    this.logger.debug(`File storage placeholder: ${path} (${file.buffer.length} bytes)`);
+    this.logger.debug(
+      `Document indexed inline (no external object-storage bucket attached): ${ref} (${file.buffer.length} bytes)`,
+    );
 
-    // TODO: Integrate with object-storage service for production
-    // await this.objectStorage.upload(path, file.buffer, file.mimetype);
-
-    return `s3://keyflowos/${path}`;
+    return ref;
   }
 
   // ========================================================================

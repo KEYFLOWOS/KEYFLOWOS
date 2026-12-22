@@ -556,7 +556,7 @@ describe('P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK (v92k_)', () => {
     const aInvoiceId = aBooking.body.invoiceId as string;
 
     // 1. Customer B cannot hijack Customer A's 14:00 slot
-    await request(app.getHttpServer())
+    const hijack = await request(app.getHttpServer())
       .post(`/bookings/public/businesses/${ID.bizA}`)
       .send({
         serviceId: ID.serviceA2,
@@ -564,8 +564,9 @@ describe('P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK (v92k_)', () => {
         ...customerB,
         paymentMethod: 'CASH',
         replaceBookingId: aBookingId,
-      })
-      .expect(400);
+      });
+    expect(hijack.status).toBe(400);
+    expect(String(hijack.body?.message ?? '')).toMatch(/already been booked|unavailable/i);
     expect((await db.booking.findUnique({ where: { id: aBookingId } }))?.status).toBe('PENDING');
 
     // 2. R1-SEC-03: Attacker submits attacker@evil.test + Customer A's phone on a FREE slot;
@@ -597,7 +598,7 @@ describe('P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK (v92k_)', () => {
       })
       .expect(201);
 
-    await request(app.getHttpServer())
+    const occupied = await request(app.getHttpServer())
       .post(`/bookings/public/businesses/${ID.bizA}`)
       .send({
         serviceId: ID.serviceA2,
@@ -605,8 +606,9 @@ describe('P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK (v92k_)', () => {
         ...customerA,
         paymentMethod: 'CASH',
         replaceBookingId: aBookingId,
-      })
-      .expect(400);
+      });
+    expect(occupied.status).toBe(400);
+    expect(String(occupied.body?.message ?? '')).toMatch(/already been booked|unavailable/i);
     expect((await db.booking.findUnique({ where: { id: aBookingId } }))?.status).toBe('PENDING');
     expect(await readInvoiceDeletedAt(aInvoiceId)).toBeNull();
 
@@ -848,6 +850,7 @@ describe('P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK (v92k_)', () => {
         replaceBookingId: holdId,
       });
     expect(clash.status).toBe(400);
+    expect(String(clash.body?.message ?? '')).toMatch(/already been booked|unavailable/i);
 
     // Earlier hold and its deposit DRAFT invoice MUST remain intact after tx rollback
     expect((await db.booking.findUnique({ where: { id: holdId } }))?.status).toBe('PENDING');
@@ -882,6 +885,9 @@ describe('P228 FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK (v92k_)', () => {
         .post(`/bookings/public/businesses/${ID.bizA}`)
         .send(payload);
       expect(res.status).toBe(400);
+      expect(String(res.body?.message ?? '')).toMatch(
+        /replaceBookingId|releaseBookingIds|At most 10 prior booking IDs/i,
+      );
     }
   });
 });

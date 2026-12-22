@@ -143,7 +143,7 @@ const gate = { release: () => {} };
 // read) shows the old business in a recorded render, and the check fails on it. A tab change's removal (the Recurring
 // builder) is asserted at once after the click.
 vi.setConfig({ testTimeout: 30000 });
-function holdReads(fns: Array<ReturnType<typeof vi.fn>>) {
+function holdReads(fns: Array<ReturnType<typeof vi.fn<(...args: unknown[]) => unknown>>>) {
   let release: () => void = () => {};
   const opened = new Promise<void>((r) => { release = r; });
   gate.release = release;

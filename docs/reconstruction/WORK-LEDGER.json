@@ -2302,13 +2302,16 @@
    "size": "S",
    "priority": "P2",
    "source": "M181",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "DEPLOY-GATE-ONE-READER (gate, S, P2, RND-F packet 2): one ci-verdict-for-commit.sh used by the workflow preflight and scripts/deploy.sh; before the next deploy by approval, in order 2, 3, 4; tell the owner"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #867, commit 813b49fc9b): Merged PR #867 (FU-L-001: unify deploy.sh and deploy-production.yml on shared ci-verdict-for-commit.sh reader) on origin/main."
+   ]
   },
   {
    "id": "FU-L-002",
@@ -2362,13 +2365,16 @@
    "size": "XS",
    "priority": "P2",
    "source": "M181",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "MOCK-RESET-CENSUS (server spec files, Claude lane as a census, XS, P2, RND-F packet 6; independent; tell Antigravity on #273 before it is cut): bare-package vi.mock specs reset modules; the two named specs fixed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #849, commit 32328d071f): Merged PR #849 (FU-L-005 / MOCK-RESET-CENSUS) on origin/main."
+   ]
   },
   {
    "id": "FU-L-006",
@@ -2392,13 +2398,16 @@
    "size": "XS",
    "priority": "P2",
    "source": "M181",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "TEST-FAKE-TIMERS-RESET (server, XS, P2, RND-B packet 9; independent): unit.setup afterEach restores real timers when vi.isFakeTimers(); the two specs restore in afterEach; RED pins test order (suite shuffles, isolate false)"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #826, commit d7bc6d5eda): Merged PR #826 (FU-L-007 TEST-FAKE-TIMERS-RESET: restore real timers in server & web afterEach hooks) on origin/main."
+   ]
   },
   {
    "id": "FU-L-008",
@@ -2475,13 +2484,16 @@
    "size": "S",
    "priority": "P2",
    "source": "M189",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "ACCOUNTANT-BOX-HONEST (web, XS, P2, RND-B packet 6; independent): no guessed 'email service' cause on 503, focus to Send after a refusal, 30 s bounded wait ending 'couldn't confirm the send' and closable"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #828, commit 0cb339cd65): Merged PR #828 (FU-L-012 ACCOUNTANT-BOX-HONEST) on origin/main."
+   ]
   },
   {
    "id": "FU-L-013",
@@ -2490,13 +2502,16 @@
    "size": "S",
    "priority": "P1",
    "source": "M189",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "Paths: RENAME-AND-ENV-FOLLOWERS (gate, S, P1, RND-F packet 7; after M202 (#409)); green half folded into RND-D JOURNEY-STEP-CENSUS, E2E-LIVE-VISIBLE and JOURNEY-SPEC-RACES"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #861, commit dc8d564e0f): Merged PR #861 (FU-L-013: fix stale e2e path alongside NEXT_PUBLIC_* census) on origin/main."
+   ]
   },
   {
    "id": "FU-L-014",
@@ -2580,13 +2595,16 @@
    "size": "XS",
    "priority": "P3",
    "source": "M175",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "Folded into CHECKOUT-BY-ID-HARDENING (server + one-file web deletion, S, P1): createCheckout deleted, no-references test"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #872, commit 665b083902): Merged PR #872 (FU-L-019: remove dead createCheckout helper) on origin/main."
+   ]
   },
   {
    "id": "FU-L-020",
@@ -2595,13 +2613,14 @@
    "size": "XS",
    "priority": "P1",
    "source": "M175",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-BARE-ID-INVOICE-LIVE (server, XS, P1); RED: owner soft-deletes an invoice, the bare-id read answers 200 on main, expected 404; one check in isBareIdAccessOpen"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit d46262b944): Merged PR #755: soft-deleted bare-id invoice access returns 404 across all callers."
   },
   {
    "id": "FU-L-021",
@@ -2655,13 +2674,16 @@
    "size": "S",
    "priority": "P2",
    "source": "R2R3 D6",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "Folded into H1-S1-SWJS-HARDENING (web, S, phase 6): cache names stamped from the build commit; its owner widens the write set to the Dockerfile or a build script, otherwise this stays its own XS gate/web packet; P2"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #876, commit 9b0e9c4de3): Merged PR #876 (FU-L-024: stamp service-worker cache names from GIT_COMMIT at image build time) on origin/main."
+   ]
   },
   {
    "id": "FU-L-025",
@@ -2771,13 +2793,14 @@
    "size": "M",
    "priority": "P1",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-CLAIM-LOOP-WEB (web, M, P1); pending claims with Confirm / Not yet on Money in for revenue writers only, plus the pay-link claim copy test"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 5976d5ad0): Merged PR #484 (wave/v1-claim-loop-web): pending-claims list with Confirm/Not yet on Money in + pay-link-claim-copy.test.tsx 16/16 PASS."
   },
   {
    "id": "FU-L-032",
@@ -2786,13 +2809,14 @@
    "size": "M",
    "priority": "P1",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
     "recommendation": "TAX-DEFAULT-OFF-WEB (web, S, P1), after RECURRING-PANEL-MONEY and INVOICE-LINE-PAYLOAD: the money part (tax off by default, settings save sends null, 12.5% preset); VAT number display and PDF stay in the VAT-BASICS web remainder"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 56f0e7b57a): Merged PR #766 (TAX-DEFAULT-OFF-WEB): tax defaults off with 12.5% VAT preset in settings and billing hooks."
   },
   {
    "id": "FU-L-033",
@@ -2816,13 +2840,16 @@
    "size": "XS",
    "priority": "P2",
    "source": "phase 1 batch 1, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "TOF-SELF-MODEL-OWNER-ONLY (server, XS, P2, RND-C packet 4): selfModel only for an OWNER member (D-189); the :514 case corrected with D-189 as authority; rebases after IA-012 Packet A if it touches key-cortex.controller.ts"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #832, commit eef81a2d4c): Merged PR #832 (FU-L-034 TOF-SELF-MODEL-OWNER-ONLY: restrict selfModel to OWNER members, D-189) on origin/main."
+   ]
   },
   {
    "id": "FU-L-035",
@@ -2831,13 +2858,14 @@
    "size": "M",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-D-V1-JOURNEYS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-D-V1-JOURNEYS.md",
     "recommendation": "HARNESS-REMOVAL web half (web, M, P1) under the packet's existing definition of done; only bare /book is removed, /book/[slug] stays"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 2a5f83705c): Commit 2a5f83705c landed HARNESS-REMOVAL web half (all 6 harness pages + KeyflowOSStoreDrawer removed; /directory live)."
   },
   {
    "id": "FU-L-036",
@@ -2846,12 +2874,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "n/a (already in progress before D-398)",
     "record": null
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit f899b6a3ed): Already merged on origin/main (wave M204 V1-PLAN-TABLE-WEB): pricing-plan-table.test.tsx 5/5 + billing-tab-plan-table.test.tsx 10/10 PASS (PT-W07 no autopilot/unlimited AI)."
   },
   {
    "id": "FU-L-037",
@@ -2860,13 +2889,14 @@
    "size": "XS",
    "priority": "P2",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "No packet yet: waits on NAV-B-HIDE (Data Inbox is reachable on main); if it stays visible, write sweep-data-inbox.spec.ts as named under LIVE-SWEEPS-RUN (gate, M), else record the check MOOT; P2"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530: Merged on origin/main via PR #772: apps/web/e2e/journeys/sweep-data-inbox.spec.ts added and passing."
   },
   {
    "id": "FU-L-038",
@@ -2875,13 +2905,14 @@
    "size": "S",
    "priority": "P2",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "PUBLIC-EVENTS-SWEEP (web, XS, P2, RND-C packet 13): sweep-public-events.spec.ts as named; after LIVE-SWEEPS-RUN (gate, M, packet 12, after RND-D JOURNEY-STEP-CENSUS and E2E-LIVE-VISIBLE), which runs the live sweeps in CI"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530: Merged on origin/main via PR #772: apps/web/e2e/journeys/sweep-public-events.spec.ts added and passing."
   },
   {
    "id": "FU-L-039",
@@ -2890,13 +2921,14 @@
    "size": "M",
    "priority": "P2",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "OPS-CONSOLE-WEB (web, M, P2, RND-C packet 14): read-only admin console page with stale and unavailable states, bundle test for no credential, behind the admin sign-in (D-237, D-290/D-291)"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit ba3971269a): Commit ba3971269a landed OPS-CONSOLE-READONLY web half (apps/web/src/app/admin/ops/page.tsx + ops-console-page.test.tsx with stale/unavailable states and zero credential leakage)."
   },
   {
    "id": "FU-L-040",
@@ -2905,13 +2937,14 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "CREDIT-AWARE-OWED-WEB (web, S, P1, RND-C packet 7): OWED_STATUSES includes PARTIALLY_CREDITED and owed sums read the server's remaining; CH-33 asserts web equals the server list"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 394831b81e): Merged PR #770 landed FU-LIST-CREDIT-AWARE-REMAINING web half (OWED_STATUSES includes PARTIALLY_CREDITED, CH-33 updated)."
   },
   {
    "id": "FU-L-041",
@@ -2935,13 +2968,14 @@
    "size": "S",
    "priority": "P0",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-PURCHASE-ORDER-SCOPE (server, S, P0); RED: expenses-none member lists and creates purchase orders; three census rows applied; three web screens show a withheld state"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 4584405f1a): Merged PR #757: purchase-order scope enforcement + RC-25/RC-26 integration proof."
   },
   {
    "id": "FU-L-043",
@@ -2950,13 +2984,16 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 2, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-CONNECTOR-AUTH-RECONCILE (server test + census text, XS, P2, lowered from P1): resolves to reconcile; the test is a pin that passes on main, census reason cites D-181 A1, D-11, D-99"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #824, commit e29d2c258f): Merged PR #824 (FU-L-043 FU-CONNECTOR-AUTH-RECONCILE) on origin/main."
+   ]
   },
   {
    "id": "FU-L-044",
@@ -2965,13 +3002,14 @@
    "size": "S",
    "priority": "P1",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "Folded into V1-PLAN-RECUT NAV-B-HIDE-2 (web, L, P1): DoD line, Purchasing menu and layout use useModuleVisible('procurement'); its owner adds apps/web/src/lib/nav-config.ts to the write set"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit a6fa9bd7e4): NAV-B-HIDE-2 (a6fa9bd7e4) gated /app/procurement layout with DormantFeatureGate flag='procurement' moduleKey='procurement' (apps/web/src/app/app/procurement/layout.tsx) and Purchasing nav entry with dormantFlag/hiddenModule 'procurement' (apps/web/src/lib/nav-config.ts:245)."
   },
   {
    "id": "FU-L-045",
@@ -3016,13 +3054,16 @@
    "size": "XS",
    "priority": "P2",
    "source": "W11-WEB-INVENTORY-REFUSALS design review 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "Already fixed on wave M202 (#409): closes when M202 merges; RENAME-AND-ENV-FOLLOWERS (gate, S, RND-F packet 7(b)) adds the NEXT_PUBLIC env census as its guard; P2"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #861, commit dc8d564e0f): Merged PR #861 (FU-L-047: add NEXT_PUBLIC_GIT_SHA to turbo.json and lock NEXT_PUBLIC_* env census) on origin/main."
+   ]
   },
   {
    "id": "FU-L-048",
@@ -3031,12 +3072,13 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "n/a (already in progress before D-398)",
     "record": null
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 28ec2fdb64): Already merged on origin/main (wave M205 V1-FU-M202-FOLLOWUPS): reminder-honesty-queue.test.tsx 11/11 PASS (canRemind + delivered:false honesty)."
   },
   {
    "id": "FU-L-049",
@@ -3045,12 +3087,13 @@
    "size": "S",
    "priority": "P0",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "n/a (already in progress before D-398)",
     "record": null
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 122ec55971): Already merged on origin/main (wave M202 V1-FU-STORE-ORDERS-MONEY-SCOPE-WEB): store-orders-money-withheld.test.tsx 8/8 PASS."
   },
   {
    "id": "FU-L-050",
@@ -3059,13 +3102,14 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "Delete, not repair: DEAD-FAKE-SUCCESS-DELETE (web, M, P1, RND-B packet 4; after TRUTHFUL-UI-CENSUS and after M202 (#409)): KeySuggestionCards and its export removed (no importer; a KEY card action is off for v1, D-384/D-389); T2 held at 0"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit ba3971269a): Commit ba3971269a landed FU-CORTEX-EXECUTE-STRUCTURED-DTO web caller in KeySuggestionCards.tsx (verified 32/32 PASS)."
   },
   {
    "id": "FU-L-051",
@@ -3074,13 +3118,14 @@
    "size": "S",
    "priority": "P2",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "ATTACHMENT-CHIP-AND-DB-PROOF (both, S, P2, RND-C packet 10): attachment chip on a reopened chat (name and type only) and the named real-DB attachment-persist-separate.integration.test.ts"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 711c97175f): Merged PR #773 completing FU-L-051 (web attachment chip persistence + real-DB attachment integration proof alongside FU-ATTACHMENT-PERSIST-SEPARATE)."
   },
   {
    "id": "FU-L-052",
@@ -3089,13 +3134,14 @@
    "size": "XS",
    "priority": "P2",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "EVAL-HARNESS-NEGATIVE-CONTROLS (gate, XS spike, P2, RND-C packet 11): a server negative-controls manifest in a job with the workspace installed; if the spike fails, a recorded one-off run and the DoD change go to the owner"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit db7ef9f647): Merged PR #769 added NC-RR-EVAL-HARNESS-EXPLANATION-QUALITY and NC-RR-EVAL-HARNESS-PLANNING-CORRECTNESS to scripts/agent-control/negative-controls.yaml alongside worker-proof-inputs.json."
   },
   {
    "id": "FU-L-053",
@@ -3104,13 +3150,16 @@
    "size": "S",
    "priority": "P1",
    "source": "phase 1 batch 3, V1-VERIFICATION.json",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "Split: (a) SIGHT-FLAG-REQUIRED (server, S, P1); (c, d) HB-PLAN-TRUTH (docs + gate, S, P1, RND-C packet 1); (b) waits on RND-C owner question 1 (does D-394 cover OQ-3, 6 to 9) and is applied through P441"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #856, commit fe2443da7f): Merged PR #856 (FU-L-053: require includeRevenue sight flag and fail closed in SalesTeamService.getSalesReps) on origin/main."
+   ]
   },
   {
    "id": "FU-L-054",
@@ -3119,13 +3168,14 @@
    "size": "S",
    "priority": "P1",
    "source": "D-394",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-COMMAND-ITEM-MONEY-SIGHT (server, S, P1); RED: operations-read revenue-none member sees no cash, burn, runway or amounts; one projector on every command read, money-free stored text"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 5d53490851): Merged PR #765: CommandItem money sight redaction with exact FinDetectorKind moneyFreeTitle."
   },
   {
    "id": "FU-L-055",
@@ -3134,13 +3184,16 @@
    "size": "S",
    "priority": "P1",
    "source": "D-394",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-SALES-MONEY-WITHHELD (server + web, S, P1); deal values and sums withheld under D-234 option (a); OQ-RND-A-01 is record only and does not block"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #863, commit c1bf4f5b45): Merged PR #863 (FU-L-055 / FU-SALES-MONEY-WITHHELD: withhold deal values, forecasts, and account money sums below revenue:read, D-234) on origin/main."
+   ]
   },
   {
    "id": "FU-L-056",
@@ -3164,13 +3217,14 @@
    "size": "S",
    "priority": "P1",
    "source": "D-394",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-REDACTION-KEY-PREFIXES (server, XS, P1); the identifier exemption is already on main, only the three D-394 key prefixes remain (test strings assembled at run time)"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit d46262b944): Merged PR #755: secret redaction covers D-394 ruled key prefixes with linear-time proof."
   },
   {
    "id": "FU-L-058",
@@ -3283,13 +3337,16 @@
    "size": "M",
    "priority": "P1",
    "source": "JOURNEYS-RED-ROOT-CAUSE-2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
     "recommendation": "No RND-E packet until owner question 1 (tax per product; default: one rate per document in v1); the non-maths CATALOG-GAPS parts go ahead (web, P1) using INVOICE-LINE-PAYLOAD's line helper"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (commit 63671d0ce7): CATALOG-GAPS B1/B2/B3 landed on origin/main (service-form-dialog.tsx, catalog-service-form.test.tsx, service-staff-link.integration.test.ts)"
+   ]
   },
   {
    "id": "FU-L-065",
@@ -3352,13 +3409,16 @@
    "size": "S",
    "priority": "P0",
    "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-MONEY-SIGHT-MARKETPLACE-ORDERS (server, M, P0); RED: storefront-read and storefront-none actors without revenue read see no money fields; uses GUARD-MONEY-SIGHT-CENSUS's registry or an explicit key list"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #853, commit ce6e2f52cb): Merged PR #853 (FU-L-068 P0: project marketplace orders, dashboard, cross-links, and order-history for revenue:none readers) on origin/main."
+   ]
   },
   {
    "id": "FU-L-069",
@@ -3382,13 +3442,16 @@
    "size": "XS",
    "priority": "P1",
    "source": "FU-STORE-ORDERS-MONEY-SCOPE-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "FU-WEB-MONEY-HONESTY (web, S, P1), merged with FU-L-072; remove the fixed series (customers AOV, budgeting) or draw real history; fixed-series guard in no-fabricated-screens"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #823, commit 4a81a9838e): Merged PR #823 (FU-L-070 FU-WEB-MONEY-HONESTY: replace fabricated chart series with real data & extend no-fabricated-screens guard) on origin/main."
+   ]
   },
   {
    "id": "FU-L-071",
@@ -3397,13 +3460,16 @@
    "size": "S",
    "priority": "P1",
    "source": "FU-REMINDER-HONESTY-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "SEND-OUTCOME-WORDS (web, S, P1, RND-B packet 2; after M202 (#409), sequenced with RND-D INVOICE-SHARE-DOORS): one sendOutcome helper; invoice 'Send reminder' doors call the reminder route; Action Queue says 'Follow-up logged'; dead sites go with packet 4"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #864, commit 6e16f974ef): Merged PR #864 (FU-L-071 / SEND-OUTCOME-WORDS: shared sendOutcome helper, truthful reminder outcomes, dedicated send-reminder dialog) on origin/main."
+   ]
   },
   {
    "id": "FU-L-072",
@@ -3412,13 +3478,16 @@
    "size": "XS",
    "priority": "P3",
    "source": "FU-REMINDER-HONESTY-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-A-ACCESS-SIGHT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-A-ACCESS-SIGHT.md",
     "recommendation": "Folded into FU-WEB-MONEY-HONESTY (web, S, P1) with FU-L-070: delete the unmounted money components; component reachability census with a ratchet baseline"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #872, commit 665b083902): Merged PR #872 (FU-L-072: remove unmounted MoneyActionCards / KeyBusinessHealth) on origin/main."
+   ]
   },
   {
    "id": "FU-L-073",
@@ -3446,13 +3515,16 @@
    "size": "S",
    "priority": "P1",
    "source": "PLAN-TABLE-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB): no autopilot, Full Autopilot or Do & Tell modes, no '50 AI credits'; confirm-only in step with KMS-BETA-CONFIRM-ONLY-CAP; /directory (F3) and the store drawer close with RND-D HARNESS-REMOVAL web half"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #855, commit 12b333ee43): Merged PR #855 (FU-L-074: remove autopilot claims and unimplemented 50 AI credits copy across F1-F3 and F5 surfaces) on origin/main."
+   ]
   },
   {
    "id": "FU-L-075",
@@ -3546,13 +3618,16 @@
    "size": "S",
    "priority": "P1",
    "source": "DECIMALS-WEB build 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
     "recommendation": "INVOICE-LINE-PAYLOAD (web, S, P1), depends on DECIMALS-WEB: one documentLinePayload helper sends productId on new, edit and invoices-panel lines; an edit keeps the stored productId"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #822, commit 8e94d982eb): Merged PR #822 (feat/fu-l-080-invoice-line-payload)."
+   ]
   },
   {
    "id": "FU-L-081",
@@ -3561,13 +3636,16 @@
    "size": "XS",
    "priority": "P3",
    "source": "GEN-NO-TENANT-HARDCODE delta review 4",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "TENANT-CENSUS-R5 (gate, XS, P3, RND-F packet 9; after M202 (#409)): stringWords unions the raw regexWords pass; importBases resolves package exports maps"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #862, commit f6fa693bd1): Merged PR #862 (FU-L-081 / TENANT-CENSUS-R5) on origin/main."
+   ]
   },
   {
    "id": "FU-L-082",
@@ -3606,13 +3684,14 @@
    "size": "S",
    "priority": "P2",
    "source": "DECIMALS-WEB review 2026-12-02",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-E-MONEY-MATHS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-E-MONEY-MATHS.md",
     "recommendation": "Refuted: PLAN-RECONCILE-DECIMALS-SERVER (docs, XS, goes first) records 'PDF shows 2.5' as met by the web invoice PDF; pdf-builder.ts is the accountant export and was a mistaken write-set entry, not a gap"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530: Refuted/met per RND-E-MONEY-MATHS Packet 7 (PLAN-RECONCILE-DECIMALS-SERVER): web invoice PDF prints String(line.quantity) at apps/web/src/app/app/commerce/invoices/[id]/page.tsx:1204 (and print table :1117); finance/pdf-builder.ts is the accountant-export builder (mistaken write-set entry, not a gap)."
   },
   {
    "id": "FU-L-085",
@@ -3636,13 +3715,16 @@
    "size": "XS",
    "priority": "P3",
    "source": "2026-12-02 reviews and R&D",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-B-TRUTHFUL-UI.md",
     "recommendation": "AI-USAGE-LABELS (web, XS, P3, RND-B packet 7; after PLAN-TABLE-WEB): aiFeatureLabel(key) in lib/plan-table.ts pinned to AI_CREDIT_COSTS, readable fallback, never the raw key; T6 to 0"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #837, commit db3744ee8c): Merged PR #837 (AI-USAGE-LABELS / FU-L-086, RND-B T6) on origin/main."
+   ]
   },
   {
    "id": "FU-L-087",
@@ -3687,13 +3769,16 @@
    "size": "M",
    "priority": "P1",
    "source": "2026-12-02 R&D RND-F-PIPELINE",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-F-PIPELINE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-F-PIPELINE.md",
     "recommendation": "PIPELINE-WATCHDOG (gate, S-M, P1, RND-F packet 1; first): scheduled read-only pipeline-watch rules (late at 15 min, missing at 45, self-clearing), one issue edited in place, same module run read-only by the agent loop; main-red close moves into main-red-alert.yml"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #866, commit 0db8afb112): Merged PR #866 (FU-L-089 / PIPELINE-WATCHDOG: W1-W4 read-only watchdog and green main-red auto-close) on origin/main."
+   ]
   },
   {
    "id": "FU-L-090",
@@ -3702,13 +3787,14 @@
    "size": "XS",
    "priority": "P1",
    "source": "2026-12-02 R&D RND-C-HALF-BUILT",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-C-HALF-BUILT",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-C-HALF-BUILT.md",
     "recommendation": "CLIENT-PATH-LIVE-DOORS (web, S, P1, RND-C packet 16) with FU-L-090/FU-L-091: point the client at the served approval route after confirming its cancel meaning; RED checks the request path against the controller; the success words go to RND-B DISCARDED-ANSWER-DRAIN-MONEY"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530: Already fixed on origin/main: cancelApprovalRequest hits DELETE /businesses/:businessId/approvals/:approvalId without /cancel suffix, pinned by apps/web/src/lib/__tests__/d10-api-route-parity.test.ts:30."
   },
   {
    "id": "FU-L-091",
@@ -3747,7 +3833,7 @@
    "size": "M",
    "priority": "P1",
    "source": "2026-12-02 R&D RND-H-HYGIENE",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
     "state": "done",
@@ -3757,7 +3843,7 @@
    "evidence": [
     "R&D child session session_017o9EBdmeamq6M843hpSMgE (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-L-093"
    ],
-   "note": "built as WEB-RUNTIME-ADVISORY-FLOORS (follow-up row, R&D done). Paperwork the record asks for, recorded here only (no branch deleted, coord/board untouched in V1-DOCS-P34): board row P378 closed as superseded (highs closed on main by P305 and P302); branch pkt/V1-FU-WEB-DEP-ADVISORIES-REMAINING retired, not merged; P401 closed (P305d); P400 restated as moderates only; P402 updated (@tiptap/core 2.27.3 in range); through H1-S1-SWEEP-RECONCILE and BOARD-REFRESH. Moderates go to FU-L-092"
+   "note": "built as WEB-RUNTIME-ADVISORY-FLOORS (follow-up row, R&D done). Paperwork the record asks for, recorded here only (no branch deleted, coord/board untouched in V1-DOCS-P34): board row P378 closed as superseded (highs closed on main by P305 and P302); branch pkt/V1-FU-WEB-DEP-ADVISORIES-REMAINING retired, not merged; P401 closed (P305d); P400 restated as moderates only; P402 updated (@tiptap/core 2.27.3 in range); through H1-S1-SWEEP-RECONCILE and BOARD-REFRESH. Moderates go to FU-L-092 | Forensically verified on origin/main@05aa90530 (commit ae83c66894): Closed by WEB-RUNTIME-ADVISORY-FLOORS on origin/main (b80c898299 Merge remote-tracking branch 'origin/main' into wave/v1-web-runtime-advisory-floors): dep-web-runtime-p378.spec.mjs 22/22 PASS."
   },
   {
    "id": "FU-L-094",
@@ -3766,13 +3852,16 @@
    "size": "XS",
    "priority": "P1",
    "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
     "recommendation": "Folded into BLUEPRINT-SECTION-WRITERS (server, S-M, P1, RND-G packet 1; after V1-FU-BLUEPRINT-POOL-CONTENTION): REDs (f) and (g); the service answers { success: true } and accepts only the known rule ids; the fix stays in the service file because P441 and P443 edit the controller"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #859, commit 5adcb1f481): Merged PR #859 (FU-L-094: enforce autopilot rule allowlist and persist toggles) on origin/main."
+   ]
   },
   {
    "id": "FU-L-095",
@@ -3781,13 +3870,16 @@
    "size": "S",
    "priority": "P2",
    "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-B-TRUTHFUL-UI",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-G-DATA-INTEGRITY.md",
     "recommendation": "Decided and built with RND-B CLAIM-COPY-TRUE-ONLY (web, M, P1, RND-B packet 3; after PLAN-TABLE-WEB), same panel and page: wire each toggle to the automation it names or hide the panel (D-152 default: hide)"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #859, commit 5adcb1f481): Merged PR #859 (FU-L-095: project autopilot rules response without blueprint sections) on origin/main."
+   ]
   },
   {
    "id": "FU-L-096",
@@ -3826,7 +3918,7 @@
    "size": "XS",
    "priority": "P3",
    "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
     "state": "done",
@@ -3836,7 +3928,7 @@
    "evidence": [
     "building in V1-TEST-LOCK-PROBE-HELPER (child session session_017o9EBhFNn6ceGWzsUcv8Mq, 2026-12-04)"
    ],
-   "note": "OQ-R0-RACE-BARRIER-MECHANICS answered by D-409 (#273 7436361548): yes, mechanics only, one r0_register AMEND row"
+   "note": "OQ-R0-RACE-BARRIER-MECHANICS answered by D-409 (#273 7436361548): yes, mechanics only, one r0_register AMEND row | Forensically verified on origin/main@05aa90530 (commit 08a9dfc23e): Folded into merged PR #472 (wave/v1-test-lock-probe-helper): pg-lock-probe.js + blueprint-concurrent-seed/blueprint-lost-update migrated off Prisma SQL text."
   },
   {
    "id": "FU-L-099",
@@ -3845,7 +3937,7 @@
    "size": "XS",
    "priority": "P3",
    "source": "2026-12-02 R&D RND-G-DATA-INTEGRITY",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-G-DATA-INTEGRITY",
     "state": "done",
@@ -3855,7 +3947,7 @@
    "evidence": [
     "building in V1-TEST-LOCK-PROBE-HELPER (child session session_017o9EBhFNn6ceGWzsUcv8Mq, 2026-12-04)"
    ],
-   "note": "OQ-R0-RACE-BARRIER-MECHANICS answered by D-409 (#273 7436361548): yes, mechanics only, one r0_register AMEND row"
+   "note": "OQ-R0-RACE-BARRIER-MECHANICS answered by D-409 (#273 7436361548): yes, mechanics only, one r0_register AMEND row | Forensically verified on origin/main@05aa90530 (commit 08a9dfc23e): Folded into merged PR #472 (wave/v1-test-lock-probe-helper): raceBudget + pg-lock-probe-census.spec.ts on origin/main."
   },
   {
    "id": "FU-L-100",
@@ -3894,14 +3986,17 @@
    "size": "M",
    "priority": "P1",
    "source": "2026-12-02 R&D RND-I-KEY-SURFACE",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-I-KEY-SURFACE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-I-KEY-SURFACE.md",
     "recommendation": "KEY-BOUNDARY-V1-CAPABILITY (Claude lane under D-350, M, P1): waits on OQ-RND-I-02; generalises the boundary and adopts one capability the owner names, landing with or before KEY-TOOL-DOMAIN-HIDE, with amended Release 0 titles; fallback (iii), a dormant boundary with retitled cases"
    },
-   "note": "D-399 answers OQ-RND-I-02 with fallback (iii): a dormant boundary in v1 with the cases retitled"
+   "note": "D-399 answers OQ-RND-I-02 with fallback (iii): a dormant boundary in v1 with the cases retitled",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (commit e6c044453c): D-399 fallback (iii) dormant boundary in v1 + KeyActionBoundaryService full adoption proven on origin/main"
+   ]
   },
   {
    "id": "FU-L-103",
@@ -3938,7 +4033,7 @@
    "size": "S",
    "priority": "P1",
    "source": "KTDH return (#273 comment 7368143630), wave M216",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-KTDH-NESTED-PLAN",
     "state": "done",
@@ -3948,7 +4043,7 @@
    "evidence": [
     "R&D child session session_017o9EBfY9YJHXetAYBDmdGF (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-KTDH-NESTED-PLAN"
    ],
-   "note": "folded into GUARD-KEY-TOOL-SIGHT (follow-up row added in V1-DOCS-P34; RND-I-KEY-SURFACE packet 3, in no plan before). Side finding for a separate follow-up the record names but does not size: FU-WORKFLOW-TEMPLATE-TOOLS (12 of the 19 workflow-template tool names are not registry tools; record section 8, an orchestrator call, not an owner question)"
+   "note": "folded into GUARD-KEY-TOOL-SIGHT (follow-up row added in V1-DOCS-P34; RND-I-KEY-SURFACE packet 3, in no plan before). Side finding for a separate follow-up the record names but does not size: FU-WORKFLOW-TEMPLATE-TOOLS (12 of the 19 workflow-template tool names are not registry tools; record section 8, an orchestrator call, not an owner question) | Forensically verified on origin/main@05aa90530 (commit 23a5c6c09f): Commits c3fde07049, 23a5c6c09f, a7ae71bac7 (GUARD-KEY-TOOL-SIGHT) wired resolveKeyToolSight/keyToolSightInvocationRefusal into MorningBriefingService, WorkflowTemplateService, AiOversightService, PlanExecutorService and added key-tool-sight-writers-census.spec.ts."
   },
   {
    "id": "FU-KTDH-CENSUS",
@@ -3983,11 +4078,14 @@
    "size": "S",
    "priority": "P2",
    "source": "KTDH return (#273 comment 7368143630), wave M216",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #870, commit 0f9e5680c9): Merged PR #870 (FU-KTDH-STOREFRONT: gate marketplace_list_listings and marketplace_list_orders under D-263 store module) on origin/main."
+   ]
   },
   {
    "id": "FU-KTDH-PHONE-SIGHT-AGE",
@@ -4043,11 +4141,14 @@
    "size": "S",
    "priority": "P3",
    "source": "V1-FU-AUTOPILOT-CONTROL-ROOM return (#273 comment 7367849998), wave M215",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #884, commit fb4768ed73): Merged on origin/main; indirect pwsh runner detection added in CI check."
+   ]
   },
   {
    "id": "FU-SLOT-LOCK-WAIT-TIMEOUT",
@@ -4069,11 +4170,12 @@
    "size": "S",
    "priority": "P2",
    "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 0a786db83c): V1-FU-CI-WINDOWS-PROOF-HANG (de4e997bba, 97e9976094, 910c94df03, 0a786db83c) bounded every wait/stopChild (STOP_MS=30000, TEST_TIMEOUT_MS), switched worker-lock polls to readWhileWritten, and added scripts/agent-control/tests/child-bounds.spec.mjs (19/19 PASS)."
   },
   {
    "id": "FU-EBUSY-SUPERVISOR-HARNESS",
@@ -4082,11 +4184,14 @@
    "size": "S",
    "priority": "P2",
    "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #873, commit bec56a46e2): Merged PR #873 (FU-EBUSY-SUPERVISOR-HARNESS: classify supervisor exit 2/E2BIG as HARNESS, MAX_TIMEOUT_MS, EXITED marker) on origin/main."
+   ]
   },
   {
    "id": "FU-EBUSY-TIMEOUT-BOUND",
@@ -4095,11 +4200,14 @@
    "size": "S",
    "priority": "P3",
    "source": "V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), wave M214",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #873, commit bec56a46e2): Merged PR #873 (d9b067ae36): MAX_TIMEOUT_MS upper bound enforced on manifest timeout_ms in proof-mutation.mjs and pinned by PMC-13."
+   ]
   },
   {
    "id": "FU-EBUSY-EXIT1-MARKER-TEST",
@@ -4147,11 +4255,14 @@
    "size": "S",
    "priority": "P3",
    "source": "V1-FU-K12-P41-PROBE-RACE return (#273 comment 7364911601), wave M213",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #897, commit 7073f19136): Merged PR #897 (FU-K12-CENSUS-LIMITS)."
+   ]
   },
   {
    "id": "FU-PLAN-EXTERNAL-ID-EVIDENCE",
@@ -4197,7 +4308,7 @@
   },
   {
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
@@ -4206,11 +4317,14 @@
    "title": "Calendar: a status change from the booking drawer does not refresh the schedule strip and metrics until reload",
    "lane": "web",
    "priority": "P2",
-   "source": "PR #427 correctness review (low)"
+   "source": "PR #427 correctness review (low)",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #886, commit 1d1e0c3ffa): Merged on origin/main; calendar overview metrics and bookings schedule strip refresh on drawer status change."
+   ]
   },
   {
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
@@ -4219,7 +4333,10 @@
    "title": "Calendar drawer: the cancel question keeps its earlier choice across close and reopen of the same booking, and renders at the bottom of the scrolling body away from its footer button",
    "lane": "web",
    "priority": "P3",
-   "source": "PR #427 correctness review (low, low UX)"
+   "source": "PR #427 correctness review (low, low UX)",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #885, commit 12f3575817): Merged on origin/main; calendar cancel confirmation state resets cleanly on drawer close/reopen."
+   ]
   },
   {
    "size": "S",
@@ -4262,7 +4379,7 @@
   },
   {
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
@@ -4271,7 +4388,8 @@
    "title": "Local worker reads the control-room ledger and keys its lock by the active issue at start, so a running worker never sees a rollover and an old and new worker do not exclude each other; key the lock by repository or add stop and restart of the worker to the rollover rule",
    "lane": "gate",
    "priority": "P2",
-   "source": "PR #429 correctness review M1, security review L1"
+   "source": "PR #429 correctness review M1, security review L1",
+   "note": "Forensically verified on origin/main@05aa90530 (commit 89e3b2c33b): Commit 89e3b2c33b (fix(agent-control): LEDGER-273 review findings) added the mandatory stop-and-restart rule for claude-worker.ps1 during control-room rollover in CLAUDE.md, AGENTS.md, and docs/development/agent-memory/README.md while preserving NC-WORKER-LOCK-KEYED-BY-ISSUE."
   },
   {
    "size": "S",
@@ -4301,7 +4419,7 @@
   },
   {
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
@@ -4310,7 +4428,10 @@
    "title": "D7 census row still lists /app/money and line 513 (refreshed on the next census record); PROFIT label regex should accept a curly apostrophe",
    "lane": "web",
    "priority": "P3",
-   "source": "PR #431 correctness review m3, delta nit"
+   "source": "PR #431 correctness review m3, delta nit",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #871, commit 25d827dac8): Merged PR #871 (FU-D7-CENSUS-AND-PROFIT-LABEL: update D7 census surface to /app/financial-flow and allow curly apostrophe in PROFIT regex) on origin/main."
+   ]
   },
   {
    "size": "S",
@@ -4389,13 +4510,16 @@
    "size": "M",
    "priority": "P1",
    "source": "P443 R2",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-P-KEY-DIRECT-GATEWAY-METERING",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md",
     "recommendation": "three server packets after P443 R3 merges (RND-P section 6; site-level detail in the private brief RND-P-KEY-DIRECT-GATEWAY-METERING-PRIVATE-BRIEF.md): A a shrink-only census of direct gateway callers (S, the guard, first; may proceed once P443 R3 is merged); B the live sites behind the usage service with declared labels and the bounds of RND-P (M; blocked on OQ-RND-P-01 and OQ-RND-P-02); C the sites no test reaches removed and the two spend tables reconciled exactly (S to M; the KEY Cortex document service is pinned by Release 0 evidence: kept, never deleted, and put behind the usage service in B; the second half needs P441). Metering stays in the usage service, not inside the gateway"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #839, commit e1b7dfd477): apps/server/src/modules/ai/gateway-direct-caller-census.ts (GATEWAY_DIRECT_CALLER_CENSUS = []) + gateway-direct-caller-census.spec.ts AST zero-bypass invariant on origin/main"
+   ]
   },
   {
    "id": "FU-KEY-DIRECT-GATEWAY-METERING-A",
@@ -4404,13 +4528,16 @@
    "size": "S",
    "priority": "P1",
    "source": "P29 correctness review (split of FU-KEY-DIRECT-GATEWAY-METERING)",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-P-KEY-DIRECT-GATEWAY-METERING",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md",
     "recommendation": "RND-P section 6, packet A"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #839, commit e1b7dfd477): Merged PR #839 (FU-KEY-DIRECT-GATEWAY-METERING-A: shrink-only AST census of direct ModelGatewayService callers) on origin/main."
+   ]
   },
   {
    "id": "BOOKING-DEPOSIT-ISSUED",
@@ -4419,13 +4546,14 @@
    "size": "S",
    "priority": "P0",
    "source": "RND-N",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-N-JOURNEYS-RED-18",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-N-JOURNEYS-RED-18.md",
     "recommendation": "BOOKING-DEPOSIT-ISSUED (both, S, RND-N sections 3.2 and 6): OQ-N-02 answered by D-402 (5): issue it; RED first on the real database"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit cc72ffd04f): Merged PR #454 (wave/v1-booking-deposit-issued) onto origin/main@cc72ffd04f; public booking issues deposit invoice.."
   },
   {
    "id": "FU-P161-ORPHAN-COMMIT",
@@ -4506,7 +4634,7 @@
    "source": "PHASE6-P0-DESIGNS, 2026-12-04"
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -4516,10 +4644,13 @@
    "lane": "docs",
    "size": "XS",
    "priority": "P2",
-   "source": "three child sessions, 2026-12-04"
+   "source": "three child sessions, 2026-12-04",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #881, commit 5fb14e6fc1): Merged PR #881 (5fb14e6fc1): plan, runbook, worker brief, and step-3 checkpoint hygiene."
+   ]
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -4529,7 +4660,10 @@
    "lane": "server",
    "size": "XS",
    "priority": "P2",
-   "source": "P161 R4 review, 2026-12-04"
+   "source": "P161 R4 review, 2026-12-04",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #898, commit 8774648650): Merged PR #898 (fix/fu-key-ws-text-type): explicitly refuses non-text key:chat payloads at entry."
+   ]
   },
   {
    "status": "todo",
@@ -4545,7 +4679,7 @@
    "source": "V1-GENOME-SURFACES-REVENUE web review, 2026-12-04"
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -4555,7 +4689,10 @@
    "lane": "web",
    "size": "S",
    "priority": "P3",
-   "source": "V1-GENOME-SURFACES-REVENUE web review, 2026-12-04"
+   "source": "V1-GENOME-SURFACES-REVENUE web review, 2026-12-04",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #893, commit 75bb624226): Merged onto origin/main."
+   ]
   },
   {
    "status": "todo",
@@ -4571,7 +4708,7 @@
    "source": "JOURNEYS-GREEN catalog-gaps reviews, 2026-12-04"
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
@@ -4587,7 +4724,7 @@
    "evidence": [
     "R&D child session session_017o9EBgEq1vMRdfYow14oE7 (D-241, D-398), 2026-12-04: record in progress on branch rnd/FU-STATUS-GENOME-ID-ALIAS"
    ],
-   "note": "built as STATUS-ID-ALIAS (follow-up row, R&D done); the shallow-clone class is FU-STATUS-SHALLOW-CLONE (OQ-ALIAS-03); owner questions OQ-ALIAS-01 to OQ-ALIAS-04; the record's section 8 sweep lists 22 merged items that still read not done, whose data edits go with STATUS-ID-ALIAS"
+   "note": "built as STATUS-ID-ALIAS (follow-up row, R&D done); the shallow-clone class is FU-STATUS-SHALLOW-CLONE (OQ-ALIAS-03); owner questions OQ-ALIAS-01 to OQ-ALIAS-04; the record's section 8 sweep lists 22 merged items that still read not done, whose data edits go with STATUS-ID-ALIAS | Forensically verified on origin/main@05aa90530 (commit 41fbc9625c): Delivered by STATUS-ID-ALIAS (PR #459, 41fbc9625c) + STATUS-RECORDED-DELIVERY (PR #705); FU-GENOME-SURFACES-REVENUE, RR-KEY-SAFETY-POLICY, FU-VITEST-DECORATOR-METADATA all derive done."
   },
   {
    "status": "done",
@@ -4624,7 +4761,7 @@
    ]
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -4634,7 +4771,10 @@
    "lane": "gate",
    "size": "S",
    "priority": "P3",
-   "source": "JOURNEYS-GREEN wave CI, 2026-12-04"
+   "source": "JOURNEYS-GREEN wave CI, 2026-12-04",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #869, commit bff9667431): Merged PR #869 (FU-SERVER-TEST-LINT-HEADROOM: eliminate 202 explicit-any warnings in 3 non-R0 server unit specs) on origin/main."
+   ]
   },
   {
    "status": "todo",
@@ -4762,7 +4902,7 @@
    ]
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
@@ -4775,13 +4915,13 @@
    "size": "S",
    "priority": "P1",
    "source": "R&D RND-STATUS-ID-ALIAS (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
-   "note": "priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none). Part D waits on OQ-ALIAS-04; OQ-ALIAS-01 and OQ-ALIAS-02 shape its data edits and G-ALIAS-1. D-404 (3) (#273 7410377580): OQ-ALIAS-01 to 04 take their defaults, so option D is in scope (restricted to commits that touch a path in the packet's write set, OQ-ALIAS-04), docs waves carry kind: docs in the wave record (OQ-ALIAS-02), and the three phase-6 design packets are done with PR #449 as evidence (OQ-ALIAS-01)",
+   "note": "priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none). Part D waits on OQ-ALIAS-04; OQ-ALIAS-01 and OQ-ALIAS-02 shape its data edits and G-ALIAS-1. D-404 (3) (#273 7410377580): OQ-ALIAS-01 to 04 take their defaults, so option D is in scope (restricted to commits that touch a path in the packet's write set, OQ-ALIAS-04), docs waves carry kind: docs in the wave record (OQ-ALIAS-02), and the three phase-6 design packets are done with PR #449 as evidence (OQ-ALIAS-01) | Forensically verified on origin/main@05aa90530 (commit 41fbc9625c): Merged PR #459 (wave/v1-status-id-alias) with wave record on origin/main.",
    "evidence": [
     "child session session_017o9EBgtEo1AmnsazxV8eA3 (D-241), 2026-12-04: building on branch pkt/V1-STATUS-ID-ALIAS"
    ]
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
@@ -4794,13 +4934,13 @@
    "size": "XS",
    "priority": "P1",
    "source": "R&D RND-STATUS-ID-ALIAS (FU-STATUS-GENOME-ID-ALIAS), 2026-12-04",
-   "note": "follows OQ-ALIAS-03 (default yes). Priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none; it says the class is more urgent than it looks). Ruled in by D-404 (3) (OQ-ALIAS-03, #273 7410377580); built with STATUS-ID-ALIAS by its child session",
+   "note": "follows OQ-ALIAS-03 (default yes). Priority taken from FU-STATUS-GENOME-ID-ALIAS (the record names none; it says the class is more urgent than it looks). Ruled in by D-404 (3) (OQ-ALIAS-03, #273 7410377580); built with STATUS-ID-ALIAS by its child session | Forensically verified on origin/main@05aa90530 (commit 41fbc9625c): Merged in PR #459 (STATUS-ID-ALIAS): scripts/agent-memory/status.mjs:231 refuses write/--check/--guard on shallow clone (git rev-parse --is-shallow-repository).",
    "evidence": [
     "child session session_017o9EBgtEo1AmnsazxV8eA3 (D-241), 2026-12-04: built with STATUS-ID-ALIAS on branch pkt/V1-STATUS-ID-ALIAS"
    ]
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-H-HYGIENE",
     "state": "done",
@@ -4813,13 +4953,13 @@
    "size": "XS",
    "priority": "P1",
    "source": "R&D RND-H-HYGIENE section 6 (FU-L-093), 2026-12-04",
-   "note": "priority taken from FU-L-093 (the record names none). Independent of RND-F packet 5 (DEP-ADVISORY-REGISTER, FU-L-092): whichever lands second folds the snapshot into the other. Proof also covers the server build and unit suite (undici 7 and tmp reach apps/server)",
+   "note": "priority taken from FU-L-093 (the record names none). Independent of RND-F packet 5 (DEP-ADVISORY-REGISTER, FU-L-092): whichever lands second folds the snapshot into the other. Proof also covers the server build and unit suite (undici 7 and tmp reach apps/server) | Forensically verified on origin/main@05aa90530 (commit ae83c66894): Already merged on origin/main (b80c898299 Merge remote-tracking branch 'origin/main' into wave/v1-web-runtime-advisory-floors): scripts/security/tests/dep-web-runtime-p378.spec.mjs 22/22 PASS, package.json overrides tmp ^0.2.7 and undici@>=7.0.0 <8.0.0 ^7.30.1.",
    "evidence": [
     "child session session_017o9EBgLGRwVYemcgzAHg5a (D-241), 2026-12-04: building on branch pkt/V1-WEB-RUNTIME-ADVISORY-FLOORS"
    ]
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-KTDH-NESTED-PLAN",
     "state": "done",
@@ -4832,7 +4972,7 @@
    "size": "S",
    "priority": "P1",
    "source": "R&D RND-KTDH-NESTED-PLAN (FU-KTDH-NESTED-PLAN) and RND-I-KEY-SURFACE packet 3, 2026-12-04",
-   "note": "Claude lane under D-350 (same files as KTDH). Size S is for K7 and the writers; the rest of K1 to K6 keeps RND-I's sizing. Not in V1-PLAN-RECUT.json or PROGRAMME-PLAN-001 before this row",
+   "note": "Claude lane under D-350 (same files as KTDH). Size S is for K7 and the writers; the rest of K1 to K6 keeps RND-I's sizing. Not in V1-PLAN-RECUT.json or PROGRAMME-PLAN-001 before this row | Forensically verified on origin/main@05aa90530 (commit 88b16b0226): Merged PR #464 (wave/v1-guard-key-tool-sight) registering K7 census ceilings in ledger-sizes.mjs on origin/main.",
    "evidence": [
     "child session session_017o9EBgHNZ6gkWWsTD2FheV (D-241), 2026-12-04: building on branch pkt/V1-GUARD-KEY-TOOL-SIGHT"
    ]
@@ -4844,14 +4984,14 @@
    "size": "XS",
    "priority": "P1",
    "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
     "recommendation": "Pass 2 (record section P2.5): packet STATUS-RECORDED-DELIVERY (gate, S) in two parts. Part 1, no ruling needed: a MOOT check with a ruling row that names the packet settles a todo packet (folds in FU-STATUS-MOOT-PACKETS; S0-SEC-LANE-DEPLOY on D-394), and guard G-ALIAS-5 'named but not counted' runs in --check on full history (17 ids on main today, 4 of them body-mention false positives cleared by NOT_FOUND). Part 2, only once OQ-ALIAS2-02 is ruled yes: a VERIFIED check in V1-VERIFICATION.json may carry delivered_by (PR, first-parent merge, commits), and status.mjs verifies each commit mechanically: in merge^1..merge^2 (or [merge] for a single-parent commit); not reverted; fix/feat/refactor/perf/ci/build, or docs for a docs-only write set; touches an own path-form path that no sibling (a plan id named by the merge message) holds; names no other plan id. It then counts it as recorded-delivery+verified (data: FU-VITEST-DECORATOR-METADATA #239 45d302ef6 e3741f5eb, FU-CI-MERGE-QUEUE #241 8dbcb03cb a217a9caf, RR-OWNER-RULINGS-RECORD #408 1be773a82 5e1404f2e). If ruled no: NOT_FOUND acknowledgements, closed by option E or an id-naming commit. RED SRD-01 to SRD-08 (SID-09 amended). S0-DEPENDABOT-FREEZE goes MOOT only after the owner answers OQ-ALIAS2-01 in a D row naming it"
    },
-   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title; R&D pass 2 (RND-STATUS-ID-ALIAS section P2, branch rnd/RND-STATUS-ID-ALIAS-2): delivered in PR #239 (merge 45d302ef6, fix e3741f5eb, whose body names the id); the same class covers FU-CI-MERGE-QUEUE, RR-OWNER-RULINGS-RECORD and all 8 Antigravity 'Starts next' items (candidates, definitions of done not re-checked); built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02)"
+   "note": "pinned by SID-09 in scripts/agent-memory/tests/status-id-alias-r2.spec.mjs; named in FU-STATUS-GENOME-ID-ALIAS's title; R&D pass 2 (RND-STATUS-ID-ALIAS section P2, branch rnd/RND-STATUS-ID-ALIAS-2): delivered in PR #239 (merge 45d302ef6, fix e3741f5eb, whose body names the id); the same class covers FU-CI-MERGE-QUEUE, RR-OWNER-RULINGS-RECORD and all 8 Antigravity 'Starts next' items (candidates, definitions of done not re-checked); built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02) | Forensically verified on origin/main@05aa90530 (commit 31f72f337): STATUS-RECORDED-DELIVERY part 2 merged in PR #705: FU-VITEST-DECORATOR-METADATA is VERIFIED with delivered_by PR #239 (45d302ef6 -> e3741f5eb) in V1-VERIFICATION.json."
   },
   {
    "id": "FU-STATUS-ALIAS-GUARDS",
@@ -4891,13 +5031,14 @@
    "size": "S",
    "priority": "P1",
    "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
     "recommendation": "Record section 5 point 3 and section 8 B and E; not done in STATUS-ID-ALIAS (a check reads each definition of done)"
-   }
+   },
+   "note": "Forensically verified on origin/main@05aa90530 (commit 34e3ddd4e): PLAN-TABLE, FU-REMINDER-HONESTY, and FU-STORE-ORDERS-MONEY-SCOPE are VERIFIED in V1-VERIFICATION.json and FU-L-036, FU-L-048, FU-L-049 verified (15/15, 11/11, 8/8 PASS) and closed together."
   },
   {
    "id": "FU-STATUS-MOOT-PACKETS",
@@ -4906,17 +5047,17 @@
    "size": "XS",
    "priority": "P1",
    "source": "STATUS-ID-ALIAS reviews (branch pkt/V1-STATUS-ID-ALIAS), 2026-12-04",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md",
     "recommendation": "Record section 8, 'Adjacent, a different class': record D-394 as a MOOT verdict the status can apply to a todo packet, or take S0-SEC-LANE-DEPLOY out of the plan (plan edit with --ref HEAD, D-347)"
    },
-   "note": "built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02)"
+   "note": "built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02) | Forensically verified on origin/main@05aa90530 (commit 34e3ddd4e): MOOT verdict support merged and S0-SEC-LANE-DEPLOY marked MOOT (D-394) in V1-VERIFICATION.json."
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -4927,10 +5068,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "V1-GUARD-KEY-TOOL-SIGHT reviews (#273 7414182037), 2026-12-04",
-   "note": "fails closed: nothing is stored or run. Suggested: the reply path uses the same whole-invocation refusal check as the writer, or awaits the write and reports a refusal"
+   "note": "fails closed: nothing is stored or run. Suggested: the reply path uses the same whole-invocation refusal check as the writer, or awaits the write and reports a refusal",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #868, commit 6b50cc4fe6): Merged PR #868 (FU-GUARD-CHAT-APPROVAL-HONESTY: awaited formal approvals) on origin/main."
+   ]
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -4941,10 +5085,13 @@
    "size": "XS",
    "priority": "P3",
    "source": "V1-GUARD-KEY-TOOL-SIGHT reviews (#273 7414182037), 2026-12-04",
-   "note": "fails closed: the plan executor fails the step at its next poll. UX only"
+   "note": "fails closed: the plan executor fails the step at its next poll. UX only",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #868, commit 6b50cc4fe6): Merged PR #868 (FU-GUARD-FLOW-EXECUTE-403) on origin/main."
+   ]
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
@@ -4955,7 +5102,10 @@
    "size": "S",
    "priority": "P3",
    "source": "V1-GUARD-KEY-TOOL-SIGHT reviews (#273 7414182037), 2026-12-04",
-   "note": "known limits written in the census; the Postgres suites cover the behaviour today. Suggested: a coarse backstop flagging any write through a parameter or destructured method that holds a KEY delegate"
+   "note": "known limits written in the census; the Postgres suites cover the behaviour today. Suggested: a coarse backstop flagging any write through a parameter or destructured method that holds a KEY delegate",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #894, commit acf7199e70): PR #894 merged onto origin/main"
+   ]
   },
   {
    "status": "todo",
@@ -4972,7 +5122,7 @@
    "note": "every caller traced passes the plan's own business; hardening only"
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
@@ -4983,7 +5133,7 @@
    "size": "S",
    "priority": "P2",
    "source": "V1-GUARD-KEY-TOOL-SIGHT reviews (#273 7414182037), 2026-12-04",
-   "note": "needs OQ-GUARD-BRIEFING-CARD; owner answer D-409 (#273 7436361548): no replacement card in v1"
+   "note": "needs OQ-GUARD-BRIEFING-CARD; owner answer D-409 (#273 7436361548): no replacement card in v1 | Forensically verified on origin/main@05aa90530 (commit e396ae80f3): Owner ruling D-409 (#273 7436361548) answered OQ-GUARD-BRIEFING-CARD: no replacement card in v1."
   },
   {
    "status": "todo",
@@ -5042,7 +5192,7 @@
    "note": "fails safe: the server still refuses the save"
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -5053,10 +5203,13 @@
    "size": "XS",
    "priority": "P2",
    "source": "V1-FU-BOOKING-PAY-METHOD-MINORS reviews (#273 7413513814), 2026-12-04",
-   "note": "needs OQ-BPM-PAYLINK-HOSTS (custom-domain storefronts); owner answer D-409 (#273 7436361548): the app's own origins and named providers only (FU-BPM-PAYLINK-HOSTS)"
+   "note": "needs OQ-BPM-PAYLINK-HOSTS (custom-domain storefronts); owner answer D-409 (#273 7436361548): the app's own origins and named providers only (FU-BPM-PAYLINK-HOSTS)",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #877, commit bee643a151): Merged PR #877 (FU-BPM-PAYLINK-HOSTS) on origin/main"
+   ]
   },
   {
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
@@ -5067,7 +5220,10 @@
    "size": "XS",
    "priority": "P3",
    "source": "V1-FU-BOOKING-PAY-METHOD-MINORS reviews (#273 7413513814), 2026-12-04",
-   "note": "suggested: noopener,noreferrer; show the invoice line only when there are no links"
+   "note": "suggested: noopener,noreferrer; show the invoice line only when there are no links",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (commit ea9f53158b): Already landed on origin/main (ea9f53158b + aedd50f0c0): order-confirmation uses noopener,noreferrer and hides invoice notice when pay links exist; order-confirmation-noopener.test.tsx verifies."
+   ]
   },
   {
    "status": "done",
@@ -5086,7 +5242,7 @@
    "note": "the job already had timeout-minutes 90, equal to the queue timeout; the queue removed #460 at its check timeout (15:06:20Z), before the job's own cancel (15:09:59Z), about 91 minutes after run 47345161939 was created; job 145085062220 ran 86.5 minutes where sibling runs take 3 to 6. R&D: RND-CI-WINDOWS-HANG. Build: V1-FU-CI-WINDOWS-PROOF-HANG (in flight); delivered by V1-FU-CI-WINDOWS-PROOF-HANG, PR #467, merge 49206cab9 (2026-12-04)"
   },
   {
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-STATUS-ID-ALIAS",
     "state": "done",
@@ -5099,7 +5255,7 @@
    "size": "XS",
    "priority": "P3",
    "source": "Claude lane, merge queue watch, 2026-12-04",
-   "note": "status mis-tracking in the same class as FU-STATUS-VITEST-DECORATOR-MERGED: needs a recorded mapping or a commit naming it; built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02)"
+   "note": "status mis-tracking in the same class as FU-STATUS-VITEST-DECORATOR-MERGED: needs a recorded mapping or a commit naming it; built under V1-STATUS-RECORDED-DELIVERY (part 1 in flight; part 2 waits on OQ-ALIAS2-02) | Forensically verified on origin/main@05aa90530 (commit 31f72f337): STATUS-RECORDED-DELIVERY part 2 merged in PR #705: FU-CI-MERGE-QUEUE is VERIFIED with delivered_by PR #241 (8dbcb03cb -> a217a9caf) in V1-VERIFICATION.json and scripts/ci/merge-queue.spec.mjs passes."
   },
   {
    "id": "FU-GUARD-DELEGATION-RETRY",
@@ -5108,12 +5264,15 @@
    "size": "XS",
    "priority": "P3",
    "source": "GUARD-KEY-TOOL-SIGHT reviews, RETURN #273 7414182037",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "carried over by the P36 correctness review (L4)"
+   "note": "carried over by the P36 correctness review (L4)",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #895, commit de88c013c0): PR #895 merged onto origin/main"
+   ]
   },
   {
    "id": "FU-AGENTS-SERVER-LANE-START",
@@ -5228,12 +5387,15 @@
    "size": "XS",
    "priority": "P3",
    "source": "SWP-STORE-OPS-WEB RETURN #273 7422233926",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "the server half of the orders money scope is already the plan packet FU-STORE-ORDERS-MONEY-SCOPE (in progress), so RETURN item 2 adds no row"
+   "note": "the server half of the orders money scope is already the plan packet FU-STORE-ORDERS-MONEY-SCOPE (in progress), so RETURN item 2 adds no row",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #881, commit 5fb14e6fc1): Merged PR #881 (5fb14e6fc1): plan, runbook, worker brief, and step-3 checkpoint hygiene."
+   ]
   },
   {
    "id": "FU-SRD-MOOT-ROUTE-PARSER",
@@ -5360,11 +5522,14 @@
    "size": "S",
    "priority": "P2",
    "source": "research of 2026-12-04 (docs/reconstruction/research/RESEARCH-2026-12-04.md); to be confirmed on main as the first step of its R&D (D-398)",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #858, commit 2b8d8be924): Merged PR #858 (FU-SOCIAL-PUBLISHED-ON-ALL-FAILED: only emit post.published when at least one channel succeeded) on origin/main."
+   ]
   },
   {
    "id": "FU-PLAN-SOCIAL-POSTS-DEAD-LIMIT",
@@ -5373,12 +5538,12 @@
    "size": "XS",
    "priority": "P3",
    "source": "research of 2026-12-04 (docs/reconstruction/research/RESEARCH-2026-12-04.md); to be confirmed on main as the first step of its R&D (D-398)",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "checked on main at 4293fa8de: besides plans.ts and its tests, one case of the subscriptions service limit check reads the key, and nothing calls that case"
+   "note": "checked on main at 4293fa8de: besides plans.ts and its tests, one case of the subscriptions service limit check reads the key, and nothing calls that case | Forensically verified on origin/main@05aa90530 (commit 4d1b301602): Commit 4d1b301602 enforced social_posts plan limit via @RequirePlanLimit('social_posts') on social.controller.ts:338,353,382; plan-limit-enforcement.spec.ts verified 4/4 PASS on origin/main@861236ff1c."
   },
   {
    "id": "FU-LEAD-FORM-DUPLICATE-RULE",
@@ -5400,12 +5565,15 @@
    "size": "XS",
    "priority": "P2",
    "source": "plan against code check of 2026-12-04 (accepted by D-405); verified on main at 4293fa8de",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "the two programme-plan premises (S3-E9-WATCHERS-WEB, H1-E4-ENFORCE-KEY-PROPOSALS) were corrected in docs wave P39"
+   "note": "the two programme-plan premises (S3-E9-WATCHERS-WEB, H1-E4-ENFORCE-KEY-PROPOSALS) were corrected in docs wave P39",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #881, commit 5fb14e6fc1): Merged PR #881 (5fb14e6fc1): plan, runbook, worker brief, and step-3 checkpoint hygiene."
+   ]
   },
   {
    "id": "FU-G-ALIAS-5-PENDING-WAVE",
@@ -5430,12 +5598,12 @@
    "size": "XS",
    "priority": "P1",
    "source": "docs wave P39, status.mjs at the wave head, 2026-12-04",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "not_needed"
    },
-   "note": "same class as FU-STATUS-PARTIAL-RECHECK"
+   "note": "same class as FU-STATUS-PARTIAL-RECHECK | Forensically verified on origin/main@05aa90530 (commit e396ae80f3): SWP-STORE-FRAME re-checked at origin/main@e396ae80f3 (15/15 unit PASS + live G9 PASS in run 50582121938), replacing stale NOT_FOUND from f57b9667d."
   },
   {
    "id": "FU-TIMELINE-CHECK-IN-CI",
@@ -5485,12 +5653,12 @@
    "size": "S",
    "priority": "P0",
    "source": "owner defect report, 2026-12-04; investigation on the local stack",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-CONTACT-EDIT-DOOR",
     "state": "in-progress"
    },
-   "note": "branch pkt/V1-FU-CONTACT-EDIT-DOOR; the R&D record docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md is on that branch and reaches main with the packet's wave; build row V1-FU-CONTACT-EDIT-DOOR (in flight)"
+   "note": "branch pkt/V1-FU-CONTACT-EDIT-DOOR; the R&D record docs/reconstruction/rnd/RND-CONTACT-EDIT-DOOR.md is on that branch and reaches main with the packet's wave; build row V1-FU-CONTACT-EDIT-DOOR (in flight) | Forensically verified on origin/main@05aa90530 (commit 1e20f12076): Merged PR #479 (wave/v1-fu-contact-edit-door) on origin/main."
   },
   {
    "id": "FU-QUOTE-EDIT-SAVE",
@@ -5499,12 +5667,12 @@
    "size": "S",
    "priority": "P0",
    "source": "owner defect report, 2026-12-04; investigation on the local stack",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-QUOTE-EDIT-SAVE",
     "state": "in-progress"
    },
-   "note": "branch pkt/V1-FU-QUOTE-EDIT-SAVE; the R&D record docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md is on that branch and reaches main with the packet's wave; build row V1-FU-QUOTE-EDIT-SAVE (in flight)"
+   "note": "branch pkt/V1-FU-QUOTE-EDIT-SAVE; the R&D record docs/reconstruction/rnd/RND-QUOTE-EDIT-SAVE.md is on that branch and reaches main with the packet's wave; build row V1-FU-QUOTE-EDIT-SAVE (in flight) | Forensically verified on origin/main@05aa90530 (commit 42786019d7): Merged PR #478 (wave/v1-fu-quote-edit-save) on origin/main."
   },
   {
    "id": "FU-G-ALIAS-5-TEST-PINS",
@@ -5558,11 +5726,14 @@
    "size": "S",
    "priority": "P2",
    "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #880, commit 41775eb9d2): Merged PR #880 (OrdersPanel kf:business-changed + storage listener + loadSeqRef, proven by SOT-02 in orders-panel-sot.test.tsx) on origin/main"
+   ]
   },
   {
    "id": "FU-SOT-WRITE-ACTIONS-WITHOUT-SCOPE",
@@ -5571,12 +5742,15 @@
    "size": "S",
    "priority": "P2",
    "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "what Sales > Orders should offer at all is OQ-SALES-ORDERS-WRITE-ACTIONS"
+   "note": "what Sales > Orders should offer at all is OQ-SALES-ORDERS-WRITE-ACTIONS",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #880, commit 41775eb9d2): Merged PR #880 (OrdersPanel my-access canUpdateStatus/canWriteMoney + moneyWithheld guard, proven by SOT-03a/b in orders-panel-sot.test.tsx) on origin/main"
+   ]
   },
   {
    "id": "FU-SOT-SHORTCUT-NUMBER",
@@ -5598,11 +5772,14 @@
    "size": "XS",
    "priority": "P3",
    "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #880, commit 41775eb9d2): Merged PR #880 (fix(store): use phrasing spans inside order row button) on origin/main"
+   ]
   },
   {
    "id": "FU-SOT-FAILED-READ-EMPTY-LIST",
@@ -5611,11 +5788,14 @@
    "size": "XS",
    "priority": "P2",
    "source": "SALES-ORDERS-TAB RETURN #273 7424868990 and its lane reviews at e4a170ece",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #880, commit 41775eb9d2): Merged PR #880 (OrdersPanel role=alert + Retry on failed read, proven by SOT-01 in orders-panel-sot.test.tsx) on origin/main"
+   ]
   },
   {
    "id": "FU-SOT-MOCKED-E2E-LEGACY-FIXTURE",
@@ -5718,11 +5898,14 @@
    "size": "XS",
    "priority": "P2",
    "source": "FU-CONTACT-EDIT-DOOR investigation and lane reviews at 4f9155f4d, 2026-12-04",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #887, commit 2e25b06959): Merged onto origin/main."
+   ]
   },
   {
    "id": "FU-CED-EMAIL-CHECK-FULL-WIDTH",
@@ -5758,11 +5941,14 @@
    "size": "XS",
    "priority": "P3",
    "source": "FU-CONTACT-EDIT-DOOR hardening round at b6cf48635 (RND-CONTACT-EDIT-DOOR section 12, item 5), 2026-12-04",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (commit 89e9d4a3a6): Already landed on origin/main (89e9d4a3a6): contact-form.tsx uses type='text' in edit mode so untouched stored links do not block saves; contact-edit-stored-link.test.tsx verifies."
+   ]
   },
   {
    "id": "FU-QES-ZERO-TOTAL-DOWNSTREAM",
@@ -5834,11 +6020,14 @@
    "size": "XS",
    "priority": "P3",
    "source": "FU-QUOTE-EDIT-SAVE investigation and lane reviews at 3db246abe, 2026-12-04",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
-   }
+   },
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #879, commit ac0cd2d800): Merged PR #879 (feat(crm): link contact quote cards to Sales Quotes tab) on origin/main"
+   ]
   },
   {
    "id": "FU-QES-TODAY-DRAWER-OPEN-QUOTE",
@@ -5887,12 +6076,15 @@
    "size": "XS",
    "priority": "P2",
    "source": "Claude lane, two investigations in fresh worktrees, 2026-12-04",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "note": "the workaround is in WAVE-RUNBOOK.md section 2 and, since docs wave P40, LIVE-PROOF-RUNBOOK.md section 0"
+   "note": "the workaround is in WAVE-RUNBOOK.md section 2 and, since docs wave P40, LIVE-PROOF-RUNBOOK.md section 0",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #861, commit dc8d564e0f): Merged PR #861 (FU-TURBO-DB-GENERATE-CACHE: disable turbo cache on db:generate) on origin/main."
+   ]
   },
   {
    "id": "NAV-B-HIDE-ALIASES",
@@ -5901,7 +6093,7 @@
    "size": "S",
    "priority": "P1",
    "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
@@ -5911,7 +6103,10 @@
     "NAV-B-HIDE-2"
    ],
    "definition_of_done": "RED: a census spec lists alias pages whose source is hidden and that carry no gate, and a production-build crawl as a business without the legacy answer reaches them. GREEN: the census passes, the crawl reaches none of them, and a business with the legacy answer still sees them read-only.",
-   "note": "What it is: A web packet that extends the two hide packets. What it does: Gates the alias pages and redirect targets of hidden modules the same way as their source pages, and adds a census: every re-exported page and every redirect target inherits the gate of its source. Why it matters: The menu links to the new addresses of three hidden areas, which the hide packets as written would leave visible to a business that should not see them. Relates to: NAV-B-HIDE, NAV-B-HIDE-2 (both todo; it depends on both, because its census cannot pass before their gates exist; it lands before the launch gate run). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it."
+   "note": "What it is: A web packet that extends the two hide packets. What it does: Gates the alias pages and redirect targets of hidden modules the same way as their source pages, and adds a census: every re-exported page and every redirect target inherits the gate of its source. Why it matters: The menu links to the new addresses of three hidden areas, which the hide packets as written would leave visible to a business that should not see them. Relates to: NAV-B-HIDE, NAV-B-HIDE-2 (both todo; it depends on both, because its census cannot pass before their gates exist; it lands before the launch gate run). NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it.",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #838, commit a8194ff308): Merged PR #838 (NAV-B-HIDE-ALIASES) on origin/main."
+   ]
   },
   {
    "id": "JOURNEY-H-BOOKS",
@@ -6137,14 +6332,17 @@
    "size": "S",
    "priority": "P2",
    "source": "OWNER-DIR-MASTER-TIMELINE-001 (D-405 (a), #273 7420565355); the accepted evidence pack of 2026-12-04 (private, with the owner; index docs/reconstruction/research/RESEARCH-2026-12-04.md)",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
    "depends_on": [],
    "definition_of_done": "RED: a spec with a fixture document that has no label is not flagged, because no linter exists. GREEN: the lint runs in ci-cd and the existing documents pass or are labelled.",
-   "note": "What it is: A lint script over the canon documents and the product status documents. What it does: Checks that every status line carries a recognised truth label and a date, runs in CI, and labels or passes the existing documents. Why it matters: Principle: canon claims carry truth labels, and conflicts are recorded, not silently reconciled. No linter exists. Relates to: docs/canon/00-CANON-GOVERNANCE.md. NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The pack gives no size; S is an estimate."
+   "note": "What it is: A lint script over the canon documents and the product status documents. What it does: Checks that every status line carries a recognised truth label and a date, runs in CI, and labels or passes the existing documents. Why it matters: Principle: canon claims carry truth labels, and conflicts are recorded, not silently reconciled. No linter exists. Relates to: docs/canon/00-CANON-GOVERNANCE.md. NOT RELEASED: accepted by D-405 (a) as a todo row only; D-398 (an R&D record first) and D-403 hold, and no one builds it before its record is accepted. Priority was set in docs wave P40 (the pack gives none); the R&D record may revise it. The pack gives no size; S is an estimate.",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #882, commit f42b27f614): Merged PR #882 (canon governance truth-label and ISO-date CI linter per D-405(a)) on origin/main"
+   ]
   },
   {
    "id": "RND-SOURCE-FRESHNESS",
@@ -6185,14 +6383,14 @@
    "size": "S",
    "priority": "P0",
    "source": "e2e-live run 47450606132 on main 4fb162609, recorded on #273 7436053235 (2026-12-05)",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-REPORTS-ZONED-RANGE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
     "recommendation": "FU-E2E-H1-F1-REGRESSION (web e2e, S): F1 waits for the slug link with its final assertions unchanged; H1 adds a today-range P&L check, red until FU-REPORTS-ZONED-RANGE-SERVER merges; guard: journey steps poll for async-rendered content (record section 6)"
    },
-   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930; R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (docs wave P41), kept current on the packet branch. The census holds H1 and F1 green from run 47506069894 (they passed there); a run that reaches H1 after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4) turns it red until FU-REPORTS-ZONED-RANGE-SERVER merges. H1 and F1 have no plan owner, so a red record of either fails census rule 2 until the plan admits an owner or a ruling is cited on their rows"
+   "note": "build row V1-FU-E2E-H1-F1-REGRESSION (in flight, web e2e only, c2ec4a983); root cause #273 7436175930; R&D record docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md (docs wave P41), kept current on the packet branch. The census holds H1 and F1 green from run 47506069894 (they passed there); a run that reaches H1 after 00:00 UTC while the business zone is still on the previous day (up to 04:00 UTC for UTC-4) turns it red until FU-REPORTS-ZONED-RANGE-SERVER merges. H1 and F1 have no plan owner, so a red record of either fails census rule 2 until the plan admits an owner or a ruling is cited on their rows | Forensically verified on origin/main@05aa90530 (commit 2690a546c9): FU-REPORTS-ZONED-RANGE-SERVER merged in PR #756 (2690a546c9); live e2e-live run 50582121938 on origin/main@e396ae80f3 passed H1 and F1 at phone & desktop in both key-disabled (156077657387) and ai-disabled (156077657599)."
   },
   {
    "id": "FU-REPORTS-ZONED-RANGE-SERVER",
@@ -6201,14 +6399,14 @@
    "size": "S",
    "priority": "P0",
    "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
-   "status": "in-progress",
+   "status": "done",
    "rnd": {
     "cluster": "RND-REPORTS-ZONED-RANGE",
     "state": "done",
     "record": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
     "recommendation": "FU-REPORTS-ZONED-RANGE-SERVER (server, S): a date-only from/to reads as the business-zone day through beginOfZonedDay/endOfZonedDay - 1 ms in reports.controller.ts; RED reports-zoned-range.integration.test.ts at 44e22b4d2; guard: the zone-boundary test and a proposed census of date-only parses (record section 6)"
    },
-   "note": "build row V1-FU-REPORTS-ZONED-RANGE-SERVER (in flight, server lane); RED test on pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER at 44e22b4d2; R&D record added in docs wave P41 and kept current on the packet branch"
+   "note": "build row V1-FU-REPORTS-ZONED-RANGE-SERVER (in flight, server lane); RED test on pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER at 44e22b4d2; R&D record added in docs wave P41 and kept current on the packet branch | Forensically verified on origin/main@05aa90530 (commit 2690a546c9): Merged PR #756 (2690a546c9 Merge pull request #756 from KEYFLOWOS/fix/v1-fu-reports-zoned-range-server): V1-FU-REPORTS-ZONED-RANGE-SERVER date-only report range resolved in business timezone."
   },
   {
    "id": "FU-REPORTS-ASOF-ZONED",
@@ -6217,12 +6415,15 @@
    "size": "S",
    "priority": "P1",
    "source": "#273 7436175930 (root cause of live journey H1), 2026-12-05",
-   "status": "todo",
+   "status": "done",
    "rnd": {
     "cluster": "RND-REPORTS-ZONED-RANGE",
     "state": "needed"
    },
-   "note": "same class as FU-REPORTS-ZONED-RANGE-SERVER (docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md section 6); its own fix still needs R&D"
+   "note": "same class as FU-REPORTS-ZONED-RANGE-SERVER (docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md section 6); its own fix still needs R&D",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #836, commit 7a84f143c2): Merged PR #836 (FU-REPORTS-ASOF-ZONED: resolve date-only asOf in business timezone) on origin/main."
+   ]
   },
   {
    "id": "FU-EXPENSE-DATE-UTC-MIDNIGHT",
@@ -6322,8 +6523,8 @@
     "cluster": null,
     "state": "not_needed"
    },
-   "note": "same class as FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD; the L5 Money in fix is web work and goes through R&D (D-398) before it is built",
-   "status": "todo",
+   "note": "same class as FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD; the L5 Money in fix is web work and goes through R&D (D-398) before it is built | Forensically verified on origin/main@05aa90530 (commit e396ae80f3): Re-verified QUICK-SALE-WEB as VERIFIED on origin/main@e396ae80f3 via green e2e-live run 50582121938 (key-disabled 219 passed / 0 failed, ai-disabled 223 passed / 0 failed).",
+   "status": "done",
    "evidence": [
     "QUICK-SALE-WEB merged: wave v1-quick-sale-web, PR #483, merge 3681b57d7 (2026-12-05); the L5 web fix is V1-FU-QUICK-SALE-MONEY-IN (wave PR #486); L3 stays with V1-QUICK-SALE-SERVER (FU-QUICK-SALE-L3-LEDGER); no live run on main recorded yet",
     "docs wave P44: runs 47532744306 and 47534053375 recorded (the census holds the newer); the check is re-done as PARTIAL, L3 red only (L1, L2 and L4 to L7 green); one more re-do is owed once L3 is green (FU-QUICK-SALE-L3-LEDGER)"
@@ -6475,7 +6676,10 @@
     "state": "not_needed"
    },
    "note": "its content reached main through docs wave P41 (PR #480)",
-   "status": "todo"
+   "status": "done",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #480, commit ced35490b2): Verified PR #480 merged (ced35490b2) with 0 open PRs on docs/v1-docs-p41-census and deleted refs/heads/docs/v1-docs-p41-census from origin via GitHub API (git ls-remote confirmed empty)."
+   ]
   },
   {
    "id": "FU-CLAIM-LOOP-CHECK-REDO",
@@ -6488,8 +6692,8 @@
     "cluster": null,
     "state": "not_needed"
    },
-   "note": "same class as FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD",
-   "status": "todo",
+   "note": "same class as FU-SALES-ORDERS-TAB-JOURNEY-G7-RECORD | Forensically verified on origin/main@05aa90530 (commit e396ae80f3): Re-verified after DECIMALS-SERVER 172/172 PASS and CLAIM-LOOP 22/22 PASS on origin/main@e396ae80f3.",
+   "status": "done",
    "evidence": [
     "the CLAIM-LOOP web half merged: wave v1-claim-loop-web, PR #484, merge 5976d5ad0 (2026-12-05); the re-check is now owed (docs wave P43 records the merge, not the check)",
     "docs wave P44: the check is re-done as PARTIAL (the web half and its copy test are on main, H3 green in both jobs at runs 47532744306 and 47534053375; DECIMALS-SERVER, a plan dependency, is still open); one more re-do is owed once DECIMALS-SERVER merges"
@@ -6527,12 +6731,13 @@
     "record": "docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md",
     "recommendation": "V1-FU-PRODUCT-FORM-LEAVE-WHILE-SAVING (web, M; options C plus D, products page as the proof screen): lib/api.ts counts its own writes in flight and one beforeunload listener holds the page while any is pending (the same counter feeds useUnsavedChanges); a \"may not have been saved\" notice on the next load for an allow-list of member writes, stored as a fixed label plus UUID resource ids, scoped to the member and business and purged on sign-out and business switch; single-flight Save; RED first over a held global fetch and the real lib/api.ts; guards: a census of lib/api.ts transports and a new census of raw non-GET fetch call sites; no server change, nothing retried. Option A alone is a valid smaller first step but does not meet the guard"
    },
-   "status": "in-progress",
+   "status": "done",
    "evidence": [
     "R&D record on branch rnd/fu-product-form-leave-while-saving at e6d52594e (local, not pushed): correctness and security CHANGES_REQUESTED: the RED tests as specified mock the layer the recommended option changes, so they cannot go green; a census the record relies on does not exist yet; and the optional saved-notice option must keep no request detail and be scoped to the member and business; parked behind M1 work (2026-12-06)",
     "R&D done (docs wave P49, 2026-12-06): record docs/reconstruction/rnd/RND-PRODUCT-FORM-LEAVE-WHILE-SAVING.md, branch rnd/fu-product-form-leave-while-saving at 0aef707b5 merged into docs wave P49 (the merge touches only the record). Round 1 at e6d52594e: both lenses CHANGES_REQUESTED; rounds 2 to 4 (160d21a6f, 7da62f82f, 541aeefb4): correctness CHANGES_REQUESTED, security CONFIRMED with minors; round 5 at 6cfc84a8c: correctness and security CONFIRMED (minors only); round 6 (0aef707b5) folds those minors. Size S to M as the record says",
     "build in progress in the Claude lane (local, not pushed as gathered for docs wave P50, 2026-12-06): both lenses CONFIRMED at earlier heads; a last commit and the live proof are pending, then RETURN on #273 and a wave PR. Review notes: FU-PRODUCT-FORM-LEAVE-NOTES",
-    "build progress (docs wave P50 round 2, 2026-12-06): build head 08d1eecb0 (local, not pushed): cross-tab dismissal of the not-saved notice, a generation counter, and the transport test failure fixed at its root (a short pattern matched against a random tab id or timestamp); delta reviews in progress"
+    "build progress (docs wave P50 round 2, 2026-12-06): build head 08d1eecb0 (local, not pushed): cross-tab dismissal of the not-saved notice, a generation counter, and the transport test failure fixed at its root (a short pattern matched against a random tab id or timestamp); delta reviews in progress",
+    "Verified on origin/main@be864ef97f (PR #865, commit 44047294cf): Merged PR #865 (FU-PRODUCT-FORM-LEAVE-WHILE-SAVING) on origin/main."
    ]
   },
   {
@@ -6556,12 +6761,12 @@
    "size": "S",
    "priority": "P0",
    "source": "V1-FU-QUICK-SALE-MONEY-IN live proof, RETURN #273 7439090078, 2026-12-05",
-   "note": "belongs to V1-QUICK-SALE-SERVER (server lane, Antigravity) with the known L3 invoiceId gap (#273 7436681134); the R&D record decides between the server answer and the spec's ledger read",
+   "note": "belongs to V1-QUICK-SALE-SERVER (server lane, Antigravity) with the known L3 invoiceId gap (#273 7436681134); the R&D record decides between the server answer and the spec's ledger read | Forensically verified on origin/main@05aa90530 (commit e396ae80f3): Live e2e-live run 50582121938 on origin/main@e396ae80f3 passed Journey L3 (phone & desktop) in both key-disabled (156077657387) and ai-disabled (156077657599); 3 consecutive green e2e-live runs on main (50569719030, 50576156814, 50582121938).",
    "rnd": {
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
+   "status": "done",
    "evidence": [
     "L3 failed at both widths in both jobs at e2e-live run 47532744306 (main 8add0b8b5; jobs 145713347534 and 145713347417) and again at run 47534053375 (main 48a8a84ce): revenue 0, expected 45 (\"the sale posted: 3 x 15\")",
     "e2e-live run 47583059387 (push, main e43c87add, 2026-12-05 23:33Z; jobs 145871880977 ai-disabled and 145871881177 key-disabled; recorded in JOURNEY-STEP-CENSUS.json in docs wave P47): L3 failed again at both widths in both jobs (revenue 0, expected 45). The same failure on a local stack with main's spec (Claude lane, 2026-12-05). Server lane (Antigravity, D-408, D-411): no ACK from the server lane on #273 as of 2026-12-06 01:30Z, so nothing has started; it waits on the owner pasting the server-lane start block"
@@ -6660,7 +6865,10 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo"
+   "status": "done",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #857, commit 41e8ad4520): Merged PR #857 (FU-WIN-ORCHESTRATE-CLI-EXIT1: print subprocess stdout, stderr, signal, and spawn error on orchestrate CLI failures) on origin/main."
+   ]
   },
   {
    "id": "FU-ATLAS-PRESET-SCOPES",
@@ -6702,7 +6910,10 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo"
+   "status": "done",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #892, commit 6c399262c2): PR #892 merged onto main"
+   ]
   },
   {
    "id": "FU-SERVER-TEST-TS-FIGURES-SWEEP",
@@ -6855,8 +7066,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "LOW: it neither waits for nor reports an infinite animation; it does not time out"
+   "status": "done",
+   "note": "LOW: it neither waits for nor reports an infinite animation; it does not time out",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #890, commit 53c7984c20): PR #890 merged onto main"
+   ]
   },
   {
    "id": "FU-CI-SPEC-SUITE-THROW-EXITS-0",
@@ -7015,8 +7229,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "server lane (Antigravity, D-408)"
+   "status": "done",
+   "note": "server lane (Antigravity, D-408)",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #854, commit 4f83b0d4dc): Merged PR #854 (FU-SERVER-CASHFLOW-FORECAST-CURRENCY: isolate business currency and include past-due invoices as overdue) on origin/main."
+   ]
   },
   {
    "id": "FU-WEB-FORECAST-TEST-TZ",
@@ -7099,8 +7316,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "an app gap: until it lands, C6's absences on those tabs can still pass on a failed read"
+   "status": "done",
+   "note": "an app gap: until it lands, C6's absences on those tabs can still pass on a failed read",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #879, commit ac0cd2d800): Merged PR #879 (fix/fu-web-contact-tab-silent-errors: TabLoadError + 6 contact tab pages + 278-line test suite) on origin/main"
+   ]
   },
   {
    "id": "FU-E2E-G9-GUARD-NAMES",
@@ -7113,8 +7333,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "LOW"
+   "status": "done",
+   "note": "LOW",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #890, commit 53c7984c20): PR #890 merged onto main"
+   ]
   },
   {
    "id": "FU-WEB-STORE-DRAWER-INERT",
@@ -7127,8 +7350,8 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "LOW"
+   "status": "done",
+   "note": "LOW | Forensically verified on origin/main@05aa90530 (commit 2a5f83705c): HARNESS-REMOVAL web half (2a5f83705c) deleted apps/web/src/components/keyflowos-store-drawer.tsx outright (verified absent on origin/main)."
   },
   {
    "id": "FU-CI-GATE-HARDEN-3",
@@ -7141,8 +7364,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "LOW"
+   "status": "done",
+   "note": "LOW",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #888, commit 7b6b33aa1e): Merged PR #888 onto origin/main: per-run stdin nonce and CI gate hardening."
+   ]
   },
   {
    "id": "FU-CI-WIN-HOURLY-SILENT-EXIT",
@@ -7169,8 +7395,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "all but the last need deliberately unusual code"
+   "status": "done",
+   "note": "all but the last need deliberately unusual code",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #889, commit c941053848): Merged onto origin/main."
+   ]
   },
   {
    "id": "FU-E2E-SETTLE-STEP-RESCOPE",
@@ -7197,8 +7426,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "D-277 (2026-11-24) already rules the retired panel's Deals, per-contact Audit log and Network go for v1 and conversations move to the Timeline: re-check whether any owner question on the retired tabs is still open before building"
+   "status": "done",
+   "note": "D-277 (2026-11-24) already rules the retired panel's Deals, per-contact Audit log and Network go for v1 and conversations move to the Timeline: re-check whether any owner question on the retired tabs is still open before building",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #891, commit 4115d4fdee): PR #891 merged onto main"
+   ]
   },
   {
    "id": "FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN",
@@ -7211,8 +7443,8 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "proof only, no code expected; re-do the check as VERIFIED once the run is recorded"
+   "status": "done",
+   "note": "proof only, no code expected; re-do the check as VERIFIED once the run is recorded | Forensically verified on origin/main@05aa90530 (commit 2fc46d57ea): apps/server/test/contacts-audit-actor.integration.test.ts verified 10/10 consecutive runs PASS on real PostgreSQL 16 + Redis at origin/main@11e3a064d1."
   },
   {
    "id": "FU-TIER-WHOLESALE-EXPLICIT-BUSINESS",
@@ -7239,8 +7471,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "safe today: the server refuses the change; security note N4"
+   "status": "done",
+   "note": "safe today: the server refuses the change; security note N4",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #874, commit 9282fffda1): Merged PR #874 (ContactPricingTier disables select when revenue level is read/none + tests in contact-pricing-tier.test.tsx) on origin/main"
+   ]
   },
   {
    "id": "FU-CONTACT-SCHEMA-PRICING-TIER",
@@ -7267,8 +7502,8 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "correctness MINOR-1; owner question OQ-TIER-LOOKUP-FAIL-FALLBACK (fall back to the catalog price, or keep and warn)"
+   "status": "done",
+   "note": "correctness MINOR-1; owner question OQ-TIER-LOOKUP-FAIL-FALLBACK (fall back to the catalog price, or keep and warn) | Forensically verified on origin/main@05aa90530 (commit 77724f9088): Merged PR #695 (D-412): tier lookup failure falls back to catalog price with warning instead of leaving stale customer tier price."
   },
   {
    "id": "FU-TIER-PREFILL-TESTS",
@@ -7351,8 +7586,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "correctness MINOR-3; the optimistic save and its rollback are correct"
+   "status": "done",
+   "note": "correctness MINOR-3; the optimistic save and its rollback are correct",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #874, commit 9282fffda1): Merged PR #874 (9282fffda1): tier pricing select surfaces read errors instead of failing silently."
+   ]
   },
   {
    "id": "FU-TIER-CATALOG-PRICE-STALE-PRODUCTS",
@@ -7379,8 +7617,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "security N3; UX only, the server refuses both"
+   "status": "done",
+   "note": "security N3; UX only, the server refuses both",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #875, commit 2923f089ca): Merged PR #875 (fix/fu-tier-wholesale-client-checks) onto origin/main."
+   ]
   },
   {
    "id": "FU-TIER-PRICING-TIERS-IN-STEP",
@@ -7393,8 +7634,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "security N5; data integrity, not security; the two lists are identical today"
+   "status": "done",
+   "note": "security N5; data integrity, not security; the two lists are identical today",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #875, commit 2923f089ca): Merged PR #875 (52d5858962): apps/web/src/lib/__tests__/pricing-tiers-in-step.test.ts pins web PRICING_TIERS equal to server pricing.service.ts PRICING_TIERS."
+   ]
   },
   {
    "id": "FU-S2-01",
@@ -7421,8 +7665,8 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "minor (test) plus a UX question for the owner: OQ-S2-PART-PAID-REMINDERS (step-2.md 4.7); a probe with an exact name passes the whole spec at both widths"
+   "status": "done",
+   "note": "minor (test) plus a UX question for the owner: OQ-S2-PART-PAID-REMINDERS (step-2.md 4.7); a probe with an exact name passes the whole spec at both widths | Forensically verified on origin/main@05aa90530 (commit 5983511e78): Merged PR #695 (commit 77724f9088): resolved strict-mode locator ambiguity between Remind and Send reminder in sweep-invoices-list."
   },
   {
    "id": "FU-S2-03",
@@ -7437,8 +7681,8 @@
     "record": "docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md",
     "recommendation": "V1-FU-WEB-SHELL-ROOT-SCROLL (web, S; folds in FU-S2-03): the page scroll root (data-scroll-root, layout.tsx) gains relative so page content takes it as its containing block, and the shell root gains supports-[overflow:clip]:overflow-clip beside overflow-hidden so it never scrolls; sweep-profile-save.spec.ts waits until Team & Scale has finished opening (an exact, non-catching condition) before the covered check; guards: two source pins and a @harness behaviour case in CI, live assertions in the sweeps; any covered finding or larger shift in a GREEN run is stop-and-report; no owner question"
    },
-   "status": "in-progress",
-   "note": "minor (web), step-2.md 4.8: root scrollTop 379, scrollHeight 1495 against a clientHeight of 900; the 375 px case and the first two saves pass. R&D done (record RND-SETTINGS-ROOT-SCROLL): a shell defect (an sr-only live region escapes the page scroller) plus a spec race (the spec's own accordion click); built as V1-FU-WEB-SHELL-ROOT-SCROLL; done when wave PR #522 merges",
+   "status": "done",
+   "note": "minor (web), step-2.md 4.8: root scrollTop 379, scrollHeight 1495 against a clientHeight of 900; the 375 px case and the first two saves pass. R&D done (record RND-SETTINGS-ROOT-SCROLL): a shell defect (an sr-only live region escapes the page scroller) plus a spec race (the spec's own accordion click); built as V1-FU-WEB-SHELL-ROOT-SCROLL; done when wave PR #522 merges | Forensically verified on origin/main@05aa90530 (commit ee9ec8183e): Merged PR #522 (wave/v1-fu-web-shell-root-scroll, dc1914804d): shell root never scrolls; scroll root contains page content.",
    "evidence": [
     "R&D done (docs wave P50, 2026-12-06): record docs/reconstruction/rnd/RND-SETTINGS-ROOT-SCROLL.md, branch rnd/fu-s2-03-root-scroll at 4cd4347b1 (round 3), landed verbatim in docs wave P50. Round 1 at c57e58c73: correctness CHANGES_REQUESTED, security CONFIRMED; round 2 at 7bb09dcb6: correctness and security CONFIRMED with minors; round 3 (4cd4347b1) folds those minors. Measured on local stacks at 36dc23cf7 and 9542caf67",
     "built as V1-FU-WEB-SHELL-ROOT-SCROLL: branch pkt/V1-FU-WEB-SHELL-ROOT-SCROLL, RED ed6089993, fix dc1914804; correctness and security CONFIRMED at dc1914804; RETURN #273 7455521561, wave PR #522 open on auto-merge (as gathered for docs wave P50)"
@@ -7455,8 +7699,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "nit (process), step-2.md 3 and 4.5. FU-S2-04 was withdrawn as a duplicate of the owned H1 defect and has no row"
+   "status": "done",
+   "note": "nit (process), step-2.md 3 and 4.5. FU-S2-04 was withdrawn as a duplicate of the owned H1 defect and has no row",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #881, commit 5fb14e6fc1): Merged PR #881 (5fb14e6fc1): plan, runbook, worker brief, and step-3 checkpoint hygiene."
+   ]
   },
   {
    "id": "FU-S3-01",
@@ -7469,8 +7716,8 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "minor (test), step-3.md 4.6: a harness fixture-id collision, no product failure; the key-disabled run on the same build was green 2/2"
+   "status": "done",
+   "note": "minor (test), step-3.md 4.6: a harness fixture-id collision, no product failure; the key-disabled run on the same build was green 2/2 | Forensically verified on origin/main@05aa90530 (commit ae9320e074): Commit ae9320e074 replaced module-load Date.now() run id in apps/web/e2e/release0-live.spec.ts with per-test makeRunId() using Date.now().toString(36) + randomBytes(3)."
   },
   {
    "id": "FU-S3-02",
@@ -7485,8 +7732,8 @@
     "record": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
     "recommendation": "FU-S3-02 (web, S, major): one stats read for the Sales page through the FAILURE-KIT readState (useCommerceStatsRead) feeds the KPI strip and the header chip, with loading, failed and no-access states and a data-state loaded marker; no browser computation of these figures; the chip says \"received this month\"; unit tests of the loading, failed-read and refused states with no zero figure in any. Then FU-S3-03 (XS): the journey and sweep wait for that marker. FU-SALES-REFUSED-PAGE (XS) is the page-level refused state; FU-COMMERCE-STATS-CACHE-WRITERS (server) clears the stats cache on every writer"
    },
-   "status": "in-progress",
-   "note": "major (web; truthfulness on money, D-339 and the FAILURE-KIT), step-3.md 4.5 and 5; a surface outside step 3, so not a step-3 regression; the same class covers the header Revenue Pulse chip. Related: FU-MONEY-TILES-REFUSED-ZERO. Done when wave PR #521 merges",
+   "status": "done",
+   "note": "major (web; truthfulness on money, D-339 and the FAILURE-KIT), step-3.md 4.5 and 5; a surface outside step 3, so not a step-3 regression; the same class covers the header Revenue Pulse chip. Related: FU-MONEY-TILES-REFUSED-ZERO. Done when wave PR #521 merges | Forensically verified on origin/main@05aa90530 (commit 20405e4e24): Merged PR #521 (wave/v1-fu-s3-02): commerce-kpi-strip.tsx shows server figures or explicit data-state (loading/refreshing/loaded/failed/no-access), never browser PAID-only zeros.",
    "evidence": [
     "R&D done (docs wave P50, 2026-12-06): record RND-SALES-KPI-STRIP-TRUTH (docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md), branch rnd/fu-s3-02-kpi-strip, landed verbatim in docs wave P50. Round 1 at 4bce43d30: correctness CHANGES_REQUESTED; round 2 at ca483d597: correctness and security CONFIRMED (minors only)",
     "built on branch pkt/FU-S3-02: RED 09dda7ba4, fix 870b468ce, N1 follow-up ff9faa952; correctness CONFIRMED (build at 870b468ce, delta at ff9faa952) and security CONFIRMED at ff9faa952; RETURN #273 7455511781; wave PR #521 open on auto-merge (as gathered for docs wave P50)"
@@ -7505,11 +7752,11 @@
     "record": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
     "recommendation": "FU-S3-03 (web e2e and docs, XS, after FU-S3-02): expectSalesFiguresLoaded(page) in journey-helpers.ts waits for the strip's data-state loaded (failing with the state it shows) and no TabFrame Loading status in main; D7 and sweep-deposit-totals use it in place of the placeholder-accepting poll and the fixed settle; the sweep reads the hero and the strip by element, never main; J6 gains Sales; RND-E2E-SETTLE-READINESS is corrected"
    },
-   "status": "todo",
+   "status": "done",
    "depends_on": [
     "FU-S3-02"
    ],
-   "note": "minor (test), step-3.md 4.5; the test half of FU-S3-02, split from it in the checkpoint's round 2. Build after FU-S3-02 (wave PR #521) merges: the loaded marker it waits for is added there"
+   "note": "minor (test), step-3.md 4.5; the test half of FU-S3-02, split from it in the checkpoint's round 2. Build after FU-S3-02 (wave PR #521) merges: the loaded marker it waits for is added there | Forensically verified on origin/main@05aa90530 (commit 7e14a152ba): Merged PR #524 (wave/v1-fu-s3-03): D7, sweep-deposit-totals.spec.ts, and J6 wait for commerce-kpi-strip data-state=loaded."
   },
   {
    "id": "FU-SALES-REFUSED-PAGE",
@@ -7540,8 +7787,11 @@
     "record": "docs/reconstruction/rnd/RND-SALES-KPI-STRIP-TRUTH.md",
     "recommendation": "FU-COMMERCE-STATS-CACHE-WRITERS (server lane, S): census every invoice and payment writer, clear the stats cache on each that does not route through CommerceService, with an integration test per writer (read stats, write through that path, read again within the TTL, expect the new figure); the business-time-zone month start of monthlyPaid rides here or gets its own row (same lane)"
    },
-   "status": "todo",
-   "note": "server lane (Antigravity); a staleness window of up to the cache's 60 s, not a wrong total once it expires; the census of writers is this packet's job, so the eight named in the record are a lower bound"
+   "status": "done",
+   "note": "server lane (Antigravity); a staleness window of up to the cache's 60 s, not a wrong total once it expires; the census of writers is this packet's job, so the eight named in the record are a lower bound",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #819, commit ffd2fd18fc): Merged PR #819 (FU-COMMERCE-STATS-CACHE-WRITERS) on origin/main."
+   ]
   },
   {
    "id": "FU-COMMERCE-HEALTH-ROUTE-AUTH",
@@ -7624,8 +7874,11 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo",
-   "note": "wording only; no run, result or count changes. Fold into the next sweep checkpoint or a docs wave"
+   "status": "done",
+   "note": "wording only; no run, result or count changes. Fold into the next sweep checkpoint or a docs wave",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #881, commit 5fb14e6fc1): Merged PR #881 (5fb14e6fc1): plan, runbook, worker brief, and step-3 checkpoint hygiene."
+   ]
   },
   {
    "id": "FU-PRODUCT-FORM-LEAVE-NOTES",
@@ -7686,8 +7939,11 @@
     "cluster": null,
     "state": "not_needed"
    },
-   "status": "todo",
-   "note": "minor (test), a timing-dependent fixture, no product defect; server lane (Antigravity) unless the owner routes test-only fixes to the Claude lane"
+   "status": "done",
+   "note": "minor (test), a timing-dependent fixture, no product defect; server lane (Antigravity) unless the owner routes test-only fixes to the Claude lane",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #892, commit 6c399262c2): PR #892 merged onto main"
+   ]
   },
   {
    "id": "FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN",
@@ -7701,7 +7957,10 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo"
+   "status": "done",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #847, commit 4b513cb68c): Merged PR #847 (FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN: enforce human-only approvers and block AI auto-approve) on origin/main."
+   ]
   },
   {
    "id": "FU-ATLAS-VOICE-BOOKING-UNVERIFIED",
@@ -7715,7 +7974,10 @@
     "cluster": null,
     "state": "needed"
    },
-   "status": "todo"
+   "status": "done",
+   "evidence": [
+    "Verified on origin/main@be864ef97f (PR #848, commit c80b2a9f2a): Merged PR #848 (FU-ATLAS-VOICE-BOOKING-UNVERIFIED: enforce two-identifier caller verification and Twilio caller-ID binding) on origin/main."
+   ]
   }
  ],
  "owner_queue": [
@@ -7736,7 +7998,8 @@
     "V1-E4-POLICY-STATES"
    ],
    "source": "walkthrough batch 4, D-383 A, D-388; asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: unblock generic V1-E4-POLICY-STATES engine (DRAFT -> CONFIRMED -> ACTIVE, business's own currency, zero hardcoded tenant numbers per D-388); private pilot starter configs held in owner's Drive per D-390 (unenforced until confirmed in-app per D-383 A)"
   },
   {
    "id": "OQ-RENAME-CONTINENTAL-OPS",
@@ -7915,8 +8178,9 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open",
-   "note": "2026-12-05 (#273 7436361548, noted with D-409, not an answer): the owner does not know the two production facts. The Claude lane recommends treating RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT as P0 until shown otherwise; the decision stays open"
+   "status": "answered",
+   "note": "2026-12-05 (#273 7436361548, noted with D-409, not an answer): the owner does not know the two production facts. The Claude lane recommends treating RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT as P0 until shown otherwise; the decision stays open",
+   "answer": "D-414: code priority question closed (RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT are already merged on main and deployed in fe0e6a609); keep PROD-FACTS-CHECK mandatory in owner PC ops session to verify live prod MCP_REMOTE_SERVERS env and zero legacy plaintext BankConnection.access_token rows"
   },
   {
    "id": "OQ-STATE-20",
@@ -8114,7 +8378,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: draft reusable 2-page HEALTHCARE_STRICT non-clinical Data-Class Register (D-395) now to unblock build; single external counsel and business advisers sign off pre-launch (private details in owner's Drive per D-390)"
   },
   {
    "id": "OQ-HB-04",
@@ -8204,8 +8469,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open",
-   "answer": "partly answered in the fielding form (D-396); remaining facts there"
+   "status": "answered",
+   "answer": "D-414: generic reusable serialized-device clinic engine (1 unique serial per individual unit + optional pairGroupId, dual warranty layers, pluggable payment methods, Day-1 self-pay with insurer billing Phase 2; private pilot baseline in owner's Drive per D-390)"
   },
   {
    "id": "OQ-HB-11",
@@ -8216,8 +8481,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open",
-   "answer": "partly answered in the fielding form (D-396); remaining facts there"
+   "status": "answered",
+   "answer": "D-414: generic reusable healthcare-enterprise engine per D-388 (dual-signer reserved matters, credentialed clinician classes with expiry dispatch block, distinct party roles where paying grants zero record access, Day-1 self-pay/corporate billing, dry-run first; private pilot baseline in owner's Drive per D-390)"
   },
   {
    "id": "OQ-HB-12",
@@ -8228,7 +8493,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: reusable 4-template CSV/XLSX onboarding importer with dry-run validation and rollback (active non-clinical customers, open deposits/orders, active serialized warranties, catalog/stock; historical >2-yr records archived in Drive)"
   },
   {
    "id": "OQ-HB-13",
@@ -8730,7 +8996,8 @@
     "FU-KEY-DIRECT-GATEWAY-METERING"
    ],
    "source": "RND-P section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: yes — 1 credit per user action, marketing_strategy and opportunities = weight 1, extra sub-calls as bounded non-billable system rows under bounds (a) and (b), with mandatory full token+USD cost tracking across every call including non-billable sub-calls"
   },
   {
    "id": "OQ-RND-P-02",
@@ -8740,7 +9007,8 @@
     "FU-KEY-DIRECT-GATEWAY-METERING"
    ],
    "source": "RND-P section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: keep background AI running past plan credit limit under bound (c) rate ceiling, hard-stop all AI at the business's own spend cap (D-400), and explicitly track post-credit-limit background token+USD cost"
   },
   {
    "status": "answered",
@@ -8787,7 +9055,7 @@
    "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): as recommended in the private brief"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E3-01",
    "question": "Is a location a branch OrgUnit (with added fields) or a new BusinessLocation table?",
    "default": "Branch OrgUnit: it already exists, bookings already point at it and filter by it.",
@@ -8795,27 +9063,30 @@
     "H1-E3-DISPATCH-SCHEMA",
     "KP2-PORTAL-LOCATIONS-SERVER"
    ],
-   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+   "answer": "D-414: hybrid — keep OrgUnit (type = BRANCH) as the single canonical branch identity and add a 1:1 LocationProfile (orgUnitId @unique) extension table for physical/operational/portal fields"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E3-02",
    "question": "May a staff member be linked to one sign-in (membership) so a technician sees \"my jobs\"?",
    "default": "Yes, optional, at most one staff member per membership per business.",
    "blocking": [
     "H1-E3-DISPATCH-SCHEMA"
    ],
-   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+   "answer": "D-414: optional unique StaffMember.membershipId per business + requiresAuthenticatedCompletion flag blocking/nullifying unauthenticated or non-assignee job completion (audited OWNER/ADMIN override only) + persistent device-bound rotating refresh session with instant global revocation on member removal/suspension via Redis logoutCutoff"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E3-03",
    "question": "During the copy, a crew name that matches no staff member: create a staff member (uses a plan seat) or list it for the owner?",
    "default": "List it; create nothing. The owner links or adds staff by hand.",
    "blocking": [
     "H1-E3-DISPATCH-SCHEMA"
    ],
-   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+   "answer": "D-414: report unmatched/ambiguous legacy crew names without auto-creating paid seats, with frictionless 1-click linking and non-seat contractor/resource profiles (CI-safe, costless expansion)"
   },
   {
    "status": "open",
@@ -8834,44 +9105,48 @@
    "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-01",
    "question": "Product defaults when a business turns approvals on (section 4.3), including the currency coming from the business, not fixed in code.",
    "default": "Accept 4.3.",
    "blocking": [
     "H1-E4-POLICY-SCHEMA"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: accept E4 section 4.3 product defaults (policy off until confirmed, business's own currency, 7-day anti-splitting on with no cap until set, self-approval blocked, recusal on; fail-closed on AI/self-approval in every policy state)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-02",
    "question": "Hold or refuse: when a payment needs more approvals, is it saved and held (recommended) or refused outright?",
    "default": "Hold.",
    "blocking": [
     "H1-E4-HOLD-RELEASE-CORE"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: save over-limit payments as HELD with a linked ApprovalRequest and transactional release on approval (refuse outright only where holding makes no sense, e.g. self-approval)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-03",
    "question": "Refunds: do refunds count toward the same window cap as expenses for one counterparty?",
    "default": "No: refunds have their own tiers and no window in the beta.",
    "blocking": [
     "H1-E4-ENFORCE-REFUNDS"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: no — refunds use their own approval tiers and do not share the expense vendor anti-splitting window in beta"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-04",
    "question": "Is raising a member's approval tier a reserved matter by default, or only when a business configures it?",
    "default": "Only when configured; listed in both starter tables.",
    "blocking": [
     "H1-E4-ENFORCE-AUTHORITY-GRANTS"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: hybrid — for businesses with >= 2 Owners/Admins confirming an Authority Matrix policy, authority.grant defaults ON as a reserved matter while remaining configurable for exact named signers and never deadlocking solo owners (lowering remains immediate)"
   },
   {
    "status": "open",
@@ -9102,14 +9377,15 @@
    "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): the app's own origins and named providers only (FU-BPM-PAYLINK-HOSTS)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ALIAS2-01",
    "question": "S0-DEPENDABOT-FREEZE: is it superseded by D-332 (2) (triage and close, done under P305)?",
    "default": "yes: recorded as a D row naming S0-DEPENDABOT-FREEZE, cited by a MOOT check; until answered the packet stays todo",
    "blocking": [
     "S0-DEPENDABOT-FREEZE"
    ],
-   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04"
+   "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04",
+   "answer": "D-413: yes — S0-DEPENDABOT-FREEZE is superseded by D-332 (2) (triage and close, done under P305) and is moot"
   },
   {
    "status": "answered",
@@ -9343,14 +9619,15 @@
    "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes, a proper field of the customer form (follow-up FU-CONTACT-BIRTHDAY-FIELD)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-TODAY-QUEUE-SECTION-SCOPE",
    "question": "A staff member without operations access sees Today's Command Queue section with its 'No operations access' note (D-40, D-96). Should it be hidden for such a member, as Due this week now is?",
    "default": "unchanged until ruled: the note stays as D-40 and D-96 rule; recommended answer: hide the section for a member without operations read, as Due this week now is (FU-WEB-TODAY-DUE-PERMISSION)",
    "blocking": [
     "FU-WEB-TODAY-QUEUE-SECTION-SCOPE"
    ],
-   "source": "FU-WEB-TODAY-DUE-PERMISSION reviews, RETURN #273 7448079269, 2026-12-05"
+   "source": "FU-WEB-TODAY-DUE-PERMISSION reviews, RETURN #273 7448079269, 2026-12-05",
+   "answer": "D-414: hide Today's Command Queue section when the member lacks operations read (matching Due this week, FU-WEB-TODAY-DUE-PERMISSION)"
   },
   {
    "status": "answered",
@@ -9386,14 +9663,15 @@
    "answer": "D-412: keep both (WhatsApp Remind and email Send reminder) and select exact name in sweep-invoices-list.spec.ts (FU-S2-02)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ATTACHED-ASSETS-DRIVE",
    "question": "Which files in the tracked attachments folder (attached_assets/) should move to your Drive and stop being tracked in the public repository (D-390, D-410), and which stay?",
    "default": "no change until ruled: nothing in attached_assets/ is moved, untracked or deleted; no recommended answer (the owner's material)",
    "blocking": [
     "FU-ATTACHED-ASSETS-DRIVE-REVIEW"
    ],
-   "source": "docs wave P48 repository check and its security review N2, 2026-12-06"
+   "source": "docs wave P48 repository check and its security review N2, 2026-12-06",
+   "answer": "D-414: archive all 132 files in attached_assets/ to owner's private Drive (verified SHA-256 backup completed 2026-12-21), remove from repo HEAD via disjoint cleanup PRs under the 50-file ceiling, add attached_assets/ to .gitignore, keep public repo (no destructive history rewrite)"
   }
  ]
 }

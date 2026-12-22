@@ -1,0 +1,61 @@
+name: CI Velocity Telemetry
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ci-velocity-telemetry
+  cancel-in-progress: false
+
+jobs:
+  telemetry:
+    name: Nightly CI Velocity & LPT Rebalance Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Download latest CI/CD Pipeline shard reports (best-effort)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p .proof/telemetry-reports
+          run_id="$(gh api "repos/${REPO}/actions/workflows/ci-cd.yml/runs?status=completed&per_page=20" \
+            | jq -r '.workflow_runs[] | select(.conclusion == "success") | .id' | head -n 1 || true)"
+          if [ -n "$run_id" ]; then
+            echo "Downloading shard artifacts from green CI/CD Pipeline run ${run_id}..."
+            gh run download "$run_id" --dir .proof/telemetry-reports --pattern '*-test-shard-*' || true
+          else
+            echo "No completed green CI/CD Pipeline run found in recent window."
+          fi
+
+      - name: Compute LPT timing weights & shard skew telemetry
+        run: >-
+          node scripts/ci/ci-velocity-telemetry.mjs
+          --reports-dir .proof/telemetry-reports
+          --timings scripts/ci/vitest-timings.json
+          --out .proof/vitest-timings-updated.json
+
+      - name: Upload refreshed LPT timings artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-velocity-vitest-timings
+          path: .proof/vitest-timings-updated.json
+          retention-days: 14
+          if-no-files-found: ignore

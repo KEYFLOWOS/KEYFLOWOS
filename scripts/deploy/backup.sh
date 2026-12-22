@@ -19,6 +19,24 @@ BACKUP_ENCRYPTION_KEY_FILE="${BACKUP_ENCRYPTION_KEY_FILE:-}"
 BACKUP_DELETE_PLAINTEXT="${BACKUP_DELETE_PLAINTEXT:-0}"
 BACKUP_OFFBOX_URI="${BACKUP_OFFBOX_URI:-}"
 BACKUP_OFFBOX_TOOL="${BACKUP_OFFBOX_TOOL:-auto}"
+BACKUP_REQUIRE_ENCRYPTION="${BACKUP_REQUIRE_ENCRYPTION:-0}"
+BACKUP_REQUIRE_OFFBOX="${BACKUP_REQUIRE_OFFBOX:-0}"
+
+# Audit Finding 8: Make unencrypted or on-box-only backups loud and allow strict fail-closed enforcement.
+if [ -z "$BACKUP_ENCRYPTION_KEY_FILE" ]; then
+  if [ "$BACKUP_REQUIRE_ENCRYPTION" = "1" ]; then
+    echo "[$STAMP] ERROR: BACKUP_REQUIRE_ENCRYPTION=1 but BACKUP_ENCRYPTION_KEY_FILE is unset." >&2
+    exit 1
+  fi
+  echo "[$STAMP] WARN: BACKUP_ENCRYPTION_KEY_FILE is unset — dumps will remain unencrypted on disk." >&2
+fi
+if [ -z "$BACKUP_OFFBOX_URI" ]; then
+  if [ "$BACKUP_REQUIRE_OFFBOX" = "1" ]; then
+    echo "[$STAMP] ERROR: BACKUP_REQUIRE_OFFBOX=1 but BACKUP_OFFBOX_URI is unset." >&2
+    exit 1
+  fi
+  echo "[$STAMP] WARN: BACKUP_OFFBOX_URI is unset — dumps will stay on this VPS only." >&2
+fi
 
 cd "$APP_DIR"
 mkdir -p "$BACKUP_DIR"

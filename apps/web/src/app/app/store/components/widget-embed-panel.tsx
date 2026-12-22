@@ -66,7 +66,7 @@ export function WidgetEmbedPanel({ slug, primaryColor = "#f97316" }: Props) {
             <button
               key={type}
               onClick={() => setWidgetType(type)}
-              className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all ${
+              className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-colors ${
                 widgetType === type
                   ? "border-[hsl(24_95%_53%/0.4)] bg-[hsl(24_95%_53%/0.08)]"
                   : "border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04]"
@@ -95,7 +95,7 @@ export function WidgetEmbedPanel({ slug, primaryColor = "#f97316" }: Props) {
           <div className="flex rounded-lg border border-white/[0.08] overflow-hidden">
             <button
               onClick={() => setTheme("dark")}
-              className={`px-3 py-1.5 text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 text-xs font-medium transition-colors ${
                 theme === "dark" ? "bg-[hsl(24_95%_53%)] text-white" : "bg-white/[0.03] text-[hsl(30_10%_45%)] hover:text-[hsl(30_20%_85%)]"
               }`}
             >
@@ -104,7 +104,7 @@ export function WidgetEmbedPanel({ slug, primaryColor = "#f97316" }: Props) {
             </button>
             <button
               onClick={() => setTheme("light")}
-              className={`px-3 py-1.5 text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 text-xs font-medium transition-colors ${
                 theme === "light" ? "bg-[hsl(24_95%_53%)] text-white" : "bg-white/[0.03] text-[hsl(30_10%_45%)] hover:text-[hsl(30_20%_85%)]"
               }`}
             >
@@ -162,7 +162,7 @@ export function WidgetEmbedPanel({ slug, primaryColor = "#f97316" }: Props) {
           </div>
           <button
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-all bg-white/[0.04] border border-white/[0.08] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.07]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors bg-white/[0.04] border border-white/[0.08] text-[hsl(30_10%_55%)] hover:text-[hsl(30_20%_85%)] hover:bg-white/[0.07]"
           >
             {copied ? <CheckCircle2 className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             {copied ? "Copied!" : "Copy"}

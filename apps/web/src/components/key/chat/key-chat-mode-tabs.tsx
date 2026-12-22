@@ -6,14 +6,14 @@ import type { KeyChatMode } from "./types";
 
 const MODES: { id: KeyChatMode; label: string; icon: React.ElementType; tone: string }[] = [
   { id: "general", label: "General", icon: LayoutGrid, tone: "text-primary" },
-  { id: "genome_onboarding", label: "Genome", icon: Dna, tone: "text-violet" },
-  { id: "executive", label: "Executive", icon: Shield, tone: "text-gold" },
-  { id: "finance", label: "Finance", icon: TrendingUp, tone: "text-mint" },
-  { id: "sales", label: "Sales", icon: Users, tone: "text-orange" },
-  { id: "operations", label: "Operations", icon: Settings, tone: "text-sky" },
-  { id: "support", label: "Support", icon: LifeBuoy, tone: "text-rose" },
-  { id: "marketing", label: "Marketing", icon: Megaphone, tone: "text-teal" },
-  { id: "operator", label: "Operator", icon: Wrench, tone: "text-orange" },
+  { id: "genome_onboarding", label: "Genome", icon: Dna, tone: "text-violet-500" },
+  { id: "executive", label: "Executive", icon: Shield, tone: "text-amber-500" },
+  { id: "finance", label: "Finance", icon: TrendingUp, tone: "text-emerald-500" },
+  { id: "sales", label: "Sales", icon: Users, tone: "text-primary" },
+  { id: "operations", label: "Operations", icon: Settings, tone: "text-sky-500" },
+  { id: "support", label: "Support", icon: LifeBuoy, tone: "text-rose-500" },
+  { id: "marketing", label: "Marketing", icon: Megaphone, tone: "text-secondary" },
+  { id: "operator", label: "Operator", icon: Wrench, tone: "text-primary" },
 ];
 
 interface KeyChatModeTabsProps {
@@ -38,18 +38,21 @@ export function KeyChatModeTabs({ mode, onChange, className }: KeyChatModeTabsPr
         return (
           <button
             key={m.id}
+            type="button"
             role="tab"
             aria-selected={isActive}
+            aria-label={m.label}
+            title={m.label}
             onClick={() => onChange(m.id)}
             className={cn(
-              "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all",
+              "flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0",
               isActive
                 ? "bg-card text-foreground shadow-sm border border-border/40"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
             )}
           >
-            <Icon className={cn("w-3.5 h-3.5", isActive ? m.tone : "text-muted-foreground")} />
-            <span className="hidden sm:inline">{m.label}</span>
+            <Icon className={cn("w-3.5 h-3.5 shrink-0", isActive ? m.tone : "text-muted-foreground")} aria-hidden="true" />
+            <span>{m.label}</span>
           </button>
         );
       })}

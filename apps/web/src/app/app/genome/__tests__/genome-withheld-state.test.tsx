@@ -24,7 +24,7 @@
  *   GWS-14  a revenue reader's hero, overview, pillar bars and toast are unchanged
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, cleanup, waitFor } from "@testing-library/react";
+import { render, cleanup, waitFor, fireEvent } from "@testing-library/react";
 
 const state = vi.hoisted(() => ({
   genome: null as unknown,
@@ -310,5 +310,31 @@ describe("V1-GENOME-SURFACES-REVENUE: the withheld genome state on every web sur
     step.unmount();
 
     expect(genomeChatPanel.savedToGenomeMessage("Founder DNA", WHOLE_GENOME)).toMatch(/Genome Integrity is now 57%/);
+  });
+
+  it("GWS-15 (FU-GENOME-WEB-MINORS): constitution version history shows Withheld for a withheld version, never —%", async () => {
+    state.version = {
+      id: "v1", businessId: "biz_1", version: 1, status: "ACTIVE", content: { sections: {} }, summary: null,
+      sourceGenomeIntegrity: null, sourceExecutiveReadiness: null, sourceGenomeStage: null,
+      generatedAt: new Date().toISOString(), createdAt: new Date().toISOString(),
+    };
+    state.staleness = null;
+    const { container, getByRole } = render(<ConstitutionPanel genome={WITHHELD_GENOME} />);
+    await waitFor(() => expect(container.textContent).toMatch(/Active Version/));
+    fireEvent.click(getByRole("button", { name: /Version History/i }));
+    await waitFor(() => expect(container.textContent).toMatch(/Version History/));
+    const text = container.textContent ?? "";
+    expect(text).toMatch(/Genome Withheld/);
+    expect(text).toMatch(/Readiness Withheld/);
+    expect(text).not.toMatch(/—%/);
+  });
+
+  it("GWS-16 (FU-GENOME-WEB-MINORS): compact GenomeOrb uses compact withheld typography and accessible label", () => {
+    const { container } = render(<GenomeOrb genome={WITHHELD_GENOME} compact />);
+    const label = container.querySelector("[aria-label='Genome integrity withheld']");
+    expect(label).not.toBeNull();
+    expect(label?.textContent).toBe("Withheld");
+    expect(label?.className).toContain("text-[9px]");
+    expect(container.textContent ?? "").not.toMatch(/\b0%/);
   });
 });

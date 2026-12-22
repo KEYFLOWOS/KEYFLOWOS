@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ConnectorCommand, ConnectorResult } from '../key-cortex-connector.types';
 import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
-import { AnalyticsEngineService } from '../../analytics/analytics-engine.service';
+import { ANALYTICS_ENGINE_PORT, type AnalyticsEnginePort } from '../../../core/ports/domain-ports';
 import { LedgerReportingService, ReportBasis } from '../../reports/ledger-reporting.service';
 import {
   pnlToCsv,
@@ -17,7 +17,7 @@ import { FORGOTTEN_EVENT_METADATA_KEYS, withoutForgottenPersonalData } from '../
 @Injectable()
 export class AnalyticsAdapterService {
   constructor(
-    private readonly engine: AnalyticsEngineService,
+    @Inject(ANALYTICS_ENGINE_PORT) private readonly engine: AnalyticsEnginePort,
     private readonly ledger: LedgerReportingService,
     private readonly prisma: PrismaService,
   ) {}

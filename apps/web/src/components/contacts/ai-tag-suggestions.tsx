@@ -52,7 +52,7 @@ export function AiTagSuggestionsPanel({ contactId, currentTags = [], onTagsUpdat
       } else {
         toast.error(result.error ?? "Failed to generate tag suggestions");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-tag-suggestions] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to generate AI tags");
     } finally {
       setLoading(false);
@@ -71,7 +71,7 @@ export function AiTagSuggestionsPanel({ contactId, currentTags = [], onTagsUpdat
       } else {
         toast.error(result.error ?? "Failed to apply tag");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-tag-suggestions] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to apply tag");
     } finally {
       setApplyingTag(null);
@@ -95,7 +95,7 @@ export function AiTagSuggestionsPanel({ contactId, currentTags = [], onTagsUpdat
       } else {
         toast.error(result.error ?? "Failed to apply tags");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-tag-suggestions] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to apply tags");
     } finally {
       setApplyingTag(null);

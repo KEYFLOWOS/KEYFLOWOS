@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { ForbiddenException } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
 import { LEVEL_RANK } from '../authority/module-vocabulary';
@@ -77,7 +79,7 @@ export async function contactIdsEveryReceiverMayOpen(
     let clause: Record<string, unknown> | null;
     try {
       clause = visibilityClause(await resolveCrmAccess(prisma, businessId, userId), userId) as Record<string, unknown> | null;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[receiver-reads] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return new Set();
     }
     if (clause) clauses.push(clause);

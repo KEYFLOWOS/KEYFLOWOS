@@ -1,0 +1,66 @@
+{
+  "_about": "FU-L-002 / RND-F-PIPELINE Packet 3 (SETTINGS-EXPECTED; D-332, D-266, D-370, D-24). Expected GitHub repository ruleset and Production environment protections. Reviewer identities are intentionally omitted (counts only per D-24).",
+  "ruleset": {
+    "branch": "main",
+    "required_status_checks": [
+      {
+        "context": "CI verdict (gating jobs)",
+        "integration_id": 15368,
+        "workflow": ".github/workflows/ci-cd.yml"
+      },
+      {
+        "context": "Windows worker proof",
+        "integration_id": 15368,
+        "workflow": ".github/workflows/agent-control-worker-proof.yml"
+      },
+      {
+        "context": "Portable proof (ubuntu)",
+        "integration_id": 15368,
+        "workflow": ".github/workflows/agent-control-worker-proof.yml"
+      },
+      {
+        "context": "agent-control",
+        "integration_id": 15368,
+        "workflow": ".github/workflows/agent-control-gate.yml"
+      },
+      {
+        "context": "Native dynamic security proof",
+        "integration_id": 15368,
+        "workflow": ".github/workflows/native-dast.yml"
+      },
+      {
+        "context": "Native DAST evaluator spec",
+        "integration_id": 15368,
+        "workflow": ".github/workflows/native-dast.yml"
+      },
+      {
+        "context": "Threshold resolver tests",
+        "integration_id": 15368,
+        "workflow": ".github/workflows/branch-divergence.yml"
+      }
+    ],
+    "code_scanning": {
+      "tool": "CodeQL",
+      "security_alerts_threshold": "high_or_higher",
+      "alerts_threshold": "errors"
+    },
+    "pull_request": {
+      "required_review_thread_resolution": true,
+      "allowed_merge_methods": ["merge"]
+    },
+    "merge_queue": {
+      "merge_method": "MERGE",
+      "check_response_timeout_minutes": 90
+    }
+  },
+  "production_environment": {
+    "name": "Production",
+    "min_required_reviewers": 1,
+    "can_admins_bypass": false,
+    "deployment_branch_policy": {
+      "protected_branches": false,
+      "custom_branch_policies": true,
+      "exact_branches": ["main"]
+    }
+  }
+}

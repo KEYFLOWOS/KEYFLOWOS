@@ -36,7 +36,8 @@ describe('LC-D56 Wave 2B (L4-P3 & L4-P4): Hard AI Admission Budget Cap & OTLP ER
   });
 
   afterEach(() => {
-    process.env = savedEnv;
+    for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
     vi.restoreAllMocks();
   });
 

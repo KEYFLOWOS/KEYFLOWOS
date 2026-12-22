@@ -43,7 +43,7 @@ export function LegalDisclaimerModal({
                 <ShieldAlert className="w-5 h-5" style={{ color: "hsl(var(--kf-warning))" }} />
               </div>
               {onCancel && (
-                <button
+                <button aria-label="Close"
                   onClick={onCancel}
                   disabled={loading}
                   className="p-1.5 rounded-lg hover:bg-muted transition-colors"

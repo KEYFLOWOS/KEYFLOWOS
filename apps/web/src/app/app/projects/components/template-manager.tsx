@@ -86,7 +86,7 @@ export function TemplateManager({ businessId, onProjectCreated }: Props) {
     try {
       const res = await fetchProjectTemplates(businessId);
       if (res.data) setTemplates(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[template-manager] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load templates");
     }
   }, [businessId]);
@@ -112,7 +112,7 @@ export function TemplateManager({ businessId, onProjectCreated }: Props) {
         // keeps the form as typed.
         toast.error(res.error);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[template-manager] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create template");
     }
     setCreating(false);
@@ -131,7 +131,7 @@ export function TemplateManager({ businessId, onProjectCreated }: Props) {
       }
       setTemplates((prev) => prev.filter((t) => t.id !== id));
       toast.success("Template deleted");
-    } catch {
+    } catch (__nfErr) { console.warn(`[template-manager] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete template");
     }
   };
@@ -147,7 +147,7 @@ export function TemplateManager({ businessId, onProjectCreated }: Props) {
         // SWEEP-P0-SCOPES second review repair (CRV-2): a refused "Use Template" says why.
         toast.error(res.error);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[template-manager] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create project from template");
     }
   };

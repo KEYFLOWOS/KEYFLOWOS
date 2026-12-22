@@ -297,7 +297,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowPreview(!showPreview)}
-            className={`p-1.5 rounded-lg transition-all ${showPreview ? "bg-[hsl(var(--kf-accent1)/0.15)] text-[hsl(var(--kf-accent1))]" : "text-muted-foreground hover:text-foreground"}`}
+            className={`p-1.5 rounded-lg transition-colors ${showPreview ? "bg-[hsl(var(--kf-accent1)/0.15)] text-[hsl(var(--kf-accent1))]" : "text-muted-foreground hover:text-foreground"}`}
             title="Preview"
           >
             <Eye className="w-4 h-4" />
@@ -317,7 +317,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
                 <button
                   key={o.key}
                   onClick={() => setObjective(objective === o.key ? "" : o.key)}
-                  className={`px-2 py-1 rounded-md text-[10px] font-medium transition-all border ${
+                  className={`px-2 py-1 rounded-md text-[10px] font-medium transition-colors border ${
                     objective === o.key
                       ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))] border-[hsl(var(--kf-accent1))]/30"
                       : "border-border/30 text-muted-foreground hover:text-foreground hover:border-border/60"
@@ -336,7 +336,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
                   <button
                     key={a.key}
                     onClick={() => setAudience(a.key)}
-                    className={`px-2 py-1 rounded-md text-[10px] font-medium transition-all border ${
+                    className={`px-2 py-1 rounded-md text-[10px] font-medium transition-colors border ${
                       audience === a.key
                         ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))] border-[hsl(var(--kf-accent2))]/30"
                         : "border-border/30 text-muted-foreground hover:text-foreground hover:border-border/60"
@@ -354,7 +354,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
                   <button
                     key={t.key}
                     onClick={() => setTone(tone === t.key ? "" : t.key)}
-                    className={`px-2 py-1 rounded-md text-[10px] font-medium transition-all border ${
+                    className={`px-2 py-1 rounded-md text-[10px] font-medium transition-colors border ${
                       tone === t.key
                         ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))] border-[hsl(var(--kf-accent2))]/30"
                         : "border-border/30 text-muted-foreground hover:text-foreground hover:border-border/60"
@@ -482,7 +482,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
             <button
               key={tag}
               onClick={() => insertHashtag(tag)}
-              className="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg text-[10px] font-medium border transition-all hover:scale-105 flex-shrink-0 active:scale-95"
+              className="px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg text-[10px] font-medium border transition-colors hover:scale-105 flex-shrink-0 active:scale-95"
               style={{
                 background: "hsl(var(--kf-accent1) / 0.08)",
                 borderColor: "hsl(var(--kf-accent1) / 0.2)",
@@ -520,7 +520,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
                   <a
                     key={plt.key}
                     href={`/app/key-connect?tab=social`}
-                    className="px-3 py-1.5 rounded-xl text-xs font-medium border border-dashed inline-flex items-center gap-1.5 text-muted-foreground/70 hover:text-foreground hover:border-[hsl(var(--kf-accent1)/0.5)] transition-all"
+                    className="px-3 py-1.5 rounded-xl text-xs font-medium border border-dashed inline-flex items-center gap-1.5 text-muted-foreground/70 hover:text-foreground hover:border-[hsl(var(--kf-accent1)/0.5)] transition-colors"
                     style={{ borderColor: "hsl(var(--kf-border))" }}
                     title={`${plt.label} not connected — click to connect`}
                   >
@@ -534,7 +534,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
                 <button
                   key={plt.key}
                   onClick={() => toggleChannel(plt.key)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
                     selected
                       ? "border-[hsl(var(--kf-accent1)/0.5)] bg-[hsl(var(--kf-accent1)/0.12)] text-[hsl(var(--kf-accent1))] shadow-sm"
                       : "border-[hsl(var(--kf-border))] text-muted-foreground hover:bg-[hsl(var(--kf-muted)/0.5)]"
@@ -668,7 +668,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setShowAiActions(!showAiActions)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-all border ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium transition-colors border ${
               showAiActions
                 ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))] border-[hsl(var(--kf-accent1))]/30"
                 : "border-border/30 text-muted-foreground hover:text-foreground hover:border-border/60"
@@ -717,7 +717,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
                   {AI_ACTIONS.map((action) => (
                     <button
                       key={action.key}
-                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-border/20 hover:border-[hsl(var(--kf-accent1))]/30 hover:bg-[hsl(var(--kf-accent1))]/5 transition-all text-left group"
+                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-border/20 hover:border-[hsl(var(--kf-accent1))]/30 hover:bg-[hsl(var(--kf-accent1))]/5 transition-colors text-left group"
                       title={action.desc}
                     >
                       <action.icon className="w-3.5 h-3.5 text-muted-foreground group-hover:text-[hsl(var(--kf-accent1))] transition-colors shrink-0" />
@@ -792,7 +792,7 @@ export function PostComposer({ onSubmit, onClose, submitting, initial, mode = "c
             </button>
             {showSchedule && scheduledFor && (
               <button
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-medium px-4 py-2.5 sm:py-2 rounded-xl border transition-all"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-medium px-4 py-2.5 sm:py-2 rounded-xl border transition-colors"
                 onClick={() => handleSubmit("schedule")}
                 disabled={!canSchedule}
                 style={{

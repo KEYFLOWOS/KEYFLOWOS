@@ -844,7 +844,10 @@ describe('AB-P02/AB-P04 (Supabase-token branch) — a deleted, banned or revoked
     const writtenBy = Math.floor(Date.now() / 1000);
     await expectIdentityRefused(T[ID.revoked], 'bare-flag marker, pre-revocation token');
     await expectIdentityRefused(mintToken(ID.revoked), 'bare-flag marker, token minted now');
-    await untilAfterSecond(writtenBy + 1);
+    // FU-IDENTITY-BOUNDARY-LEGACY-MARKER-RACE: logoutRevocationCutoff derives the bare-flag write time from
+    // PTTL before taking Date.now() and adds a 1s fail-closed margin; when the write lands late in a second
+    // under CI load, the cutoff can land at writtenBy + 2, so wait until after writtenBy + 2.
+    await untilAfterSecond(writtenBy + 2);
     await expectServed(mintToken(ID.revoked), 'bare-flag marker, token minted after it was written');
     await expectIdentityRefused(T[ID.revoked], 'bare-flag marker, pre-revocation token, later');
     expect(await redis!.get(revocationKey(ID.revoked)), 'reading it does not rewrite it').toBe('1');

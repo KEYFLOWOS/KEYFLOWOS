@@ -8,9 +8,6 @@ export { KeySuggestionCards } from "./KeySuggestionCards";
 export { KeyAwarenessPanel } from "./KeyAwarenessPanel";
 export type { KeySuggestionCardsProps, KeySuggestion, SuggestionCategory } from "./KeySuggestionCards";
 
-export { KeyBusinessHealth } from "./KeyBusinessHealth";
-export type { KeyBusinessHealthProps, HealthMetric, HealthAlert, BusinessContext } from "./KeyBusinessHealth";
-
 // ── Flow Studio (Visual Automation Builder) ──────────────────────────
 export { KeyFlowStudio } from "./KeyFlowStudio";
 export type { KeyFlowStudioProps } from "./KeyFlowStudio";

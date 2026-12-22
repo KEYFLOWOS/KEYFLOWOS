@@ -29,19 +29,16 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ReactNode } from "react";
-import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor } from "@testing-library/react";
 import ContactDetailLayout from "@/app/app/crm/contacts/[contactId]/layout";
 import ContactOverviewPage from "@/app/app/crm/contacts/[contactId]/overview/page";
 import ContactAiInsightsPage from "@/app/app/crm/contacts/[contactId]/ai-insights/page";
-import { TimelineTabPanel } from "../timeline-tab-panel";
-import type { ContactDetailData } from "../contact-detail";
 import {
   fetchContactCrossJourney,
   fetchContactDetail,
   fetchContactDossier,
   fetchContactHealthMetrics,
   type CrossJourneyResponse,
-  type ContactDetail,
 } from "@/lib/client";
 import { consoleErrors } from "@/test/console-errors";
 
@@ -239,99 +236,20 @@ describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS
     expect(card("Avg Spend")).toContain("$0");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.queryByText(/do not have access/i)).not.toBeInTheDocument();
+    expect(document.body.textContent ?? "").not.toMatch(MONEY_TEXT);
     expect(schemaMisses()).toEqual([]);
   });
 
-  it("V55-13h web: the Timeline tab draws the withheld detail (events and invoices) with no amount, the Revenue chip reads '—'", () => {
-    render(
-      <TimelineTabPanel
-        contact={WITHHELD_DETAIL.contact as unknown as ContactDetailData}
-        events={WITHHELD_DETAIL.events as ContactDetail["events"]}
-        notes={WITHHELD_DETAIL.notes}
-        invoices={WITHHELD_DETAIL.invoices}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Expand timeline" }));
-    expect(screen.getByText("Call logged")).toBeInTheDocument();
-    const revenue = screen.getByText("Revenue").parentElement?.parentElement?.textContent ?? "";
-    expect(revenue).toContain("—");
-    expect(document.body.textContent ?? "").not.toMatch(MONEY_TEXT);
-  });
+  // Note: the unmounted TimelineTabPanel cases were retired in FU-CONTACT-PANEL-PRUNE-DELETE (D-277)
+  // when all seven unmounted components/contacts/*-tab-panel.tsx files were deleted.
 
-  it("V55-13f web: the Timeline tab draws the withheld cross-journey and the withheld dossier (timeline, summary, insight, health) with no amount", () => {
-    render(
-      <TimelineTabPanel
-        contact={WITHHELD_DOSSIER.contact as unknown as ContactDetailData}
-        events={WITHHELD_DETAIL.events as ContactDetail["events"]}
-        crossJourney={{ timeline: WITHHELD_DOSSIER.timeline, summary: WITHHELD_DOSSIER.summary }}
-        aiInsight={WITHHELD_DOSSIER.insight}
-        healthMetrics={WITHHELD_DOSSIER.health}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Expand timeline" }));
-    expect(screen.getByText("Call logged")).toBeInTheDocument();
-    expect(screen.getByText(WITHHELD_DOSSIER.insight.summary)).toBeInTheDocument();
-    const revenue = screen.getByText("Revenue").parentElement?.parentElement?.textContent ?? "";
-    expect(revenue).toContain("—");
-    expect(document.body.textContent ?? "").not.toMatch(MONEY_TEXT);
-  });
-
-  it("control: the same panel prints the amounts an owner's cross-journey carries (the money rows and summary.totalRevenue)", () => {
-    render(
-      <TimelineTabPanel
-        contact={WITHHELD_DETAIL.contact as unknown as ContactDetailData}
-        events={[]}
-        crossJourney={{
-          timeline: [
-            ...WITHHELD_JOURNEY.timeline,
-            { id: "ev_paid", module: "commerce", type: "invoice.paid", title: "Payment received", description: "TTD 5,321.87", timestamp: at(45), value: 5321.87, currency: "TTD", entityId: "inv_p", ctaLabel: "View Invoice", ctaModule: "commerce" },
-          ],
-          summary: { ...WITHHELD_JOURNEY.summary, totalRevenue: 5321.87 },
-        }}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Expand timeline" }));
-    expect(document.body.textContent ?? "").toMatch(MONEY_TEXT);
-    expect(screen.getByText("Revenue").parentElement?.parentElement?.textContent ?? "").not.toContain("—");
-  });
-
-  /** The Health chip of the Timeline tab's summary row, as it reads. */
-  const healthChip = () => screen.getByText("Health").parentElement?.parentElement?.textContent ?? "";
-
-  it("D-100 web (W8-MONEY-SIGNALS review CR-W8MS-1): GET .../health-metrics without the payment entry is accepted as it is (no schema miss), and the Timeline tab averages and draws the three metrics served, compact and expanded: Health 80% for 80 / 80 / 80, no Payment tile, no '%' without a value", async () => {
+  it("D-100 web (W8-MONEY-SIGNALS review CR-W8MS-1): GET .../health-metrics without the payment entry is accepted as it is (no schema miss)", async () => {
     const body = { engagement: 80, responsiveness: 80, relationship: 80 };
     vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(200, body)));
     const res = await fetchContactHealthMetrics("c_1", BUSINESS);
     expect(res.error).toBeNull();
     expect(res.data).toEqual(body);
     expect(schemaMisses()).toEqual([]);
-
-    render(
-      <TimelineTabPanel
-        contact={WITHHELD_DETAIL.contact as unknown as ContactDetailData}
-        events={WITHHELD_DETAIL.events as ContactDetail["events"]}
-        healthMetrics={res.data}
-      />,
-    );
-    for (const view of ["compact", "expanded"]) {
-      expect(healthChip(), view).toBe("Health80%");
-      expect(screen.queryByText("Payment"), view).not.toBeInTheDocument();
-      expect(screen.getByText("Response"), view).toBeInTheDocument();
-      expect(document.body.textContent ?? "", view).not.toMatch(/[^0-9]%/);
-      if (view === "compact") fireEvent.click(screen.getByRole("button", { name: "Expand timeline" }));
-    }
-  });
-
-  it("control (CR-W8MS-1): with the payment entry (the owner's body) the Timeline tab draws the Payment tile and averages all four metrics", () => {
-    render(
-      <TimelineTabPanel
-        contact={WITHHELD_DETAIL.contact as unknown as ContactDetailData}
-        events={WITHHELD_DETAIL.events as ContactDetail["events"]}
-        healthMetrics={{ engagement: 80, payment: 40, responsiveness: 80, relationship: 80 }}
-      />,
-    );
-    expect(healthChip()).toBe("Health70%");
-    expect(screen.getByText("Payment").parentElement?.textContent).toContain("40%");
   });
 
   it("D-100 web (W8-MONEY-SIGNALS review CR-W8MS-1): the AI insights page draws the three health metrics served and no Payment row (no 'Payment /100')", async () => {
@@ -343,6 +261,7 @@ describe("contact detail and dossier with money withheld (W7-CONTACT-MONEY-VIEWS
     }
     expect(screen.queryByText("Payment")).not.toBeInTheDocument();
     expect(document.body.textContent ?? "").not.toMatch(/\D\/100/);
+    expect(document.body.textContent ?? "").not.toMatch(MONEY_TEXT);
     expect(schemaMisses()).toEqual([]);
   });
 });

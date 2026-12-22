@@ -212,7 +212,7 @@ async function generateCommerceSuggestions(context: ModuleContext): Promise<AiSu
     }
 
     return suggestions;
-  } catch {
+  } catch (__nfErr) { console.warn(`[use-commerce-ai-hub] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [{
       id: `error-${Date.now()}`,
       type: "risk",

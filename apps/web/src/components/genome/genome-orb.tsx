@@ -131,7 +131,13 @@ export function GenomeOrb({ genome, compact, onBuildClick, className, ...props }
             color={ringColor}
           >
             <div className="flex flex-col items-center leading-none">
-              <span className={cn("font-display font-bold text-foreground", compact ? "text-sm" : "text-xl")}>
+              <span
+                aria-label={integrityWithheld ? "Genome integrity withheld" : undefined}
+                className={cn(
+                  "font-display font-bold text-foreground",
+                  compact ? (integrityWithheld ? "text-[9px] leading-tight" : "text-sm") : "text-xl",
+                )}
+              >
                 {integrityWithheld ? WITHHELD_LABEL : `${integrity}%`}
               </span>
               {!compact && (

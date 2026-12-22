@@ -332,3 +332,78 @@ describe("WEDGE-HIDE-STORE repair round 2 (confirmation reviews at 1899e532)", (
     expect(api.paths).toEqual([`/identity/businesses/${BIZ}/legacy-modules`]);
   });
 });
+
+describe("FU-SOT-LEGACY-READ-RETRY: transient failures retry while mounted without relaxing fail-closed", () => {
+  beforeEach(() => {
+    window.localStorage.setItem("kf_token", tokenFor("user_a"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("[WHS-W16] after a 500 failure, remains fail-closed and recovers to legacy on retry without remounting", async () => {
+    let attempts = 0;
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      attempts++;
+      if (attempts === 1) return jsonResponse(500, { statusCode: 500, message: "Temporary outage" });
+      return jsonResponse(200, ["store"]);
+    }));
+
+    await mountProbe();
+    await waitFor(() => expect(probe()).toBe("not-legacy"));
+    expect(attempts).toBe(1);
+
+    // Online event triggers immediate retry while still mounted
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    await waitFor(() => expect(probe()).toBe("legacy"));
+    expect(attempts).toBe(2);
+  });
+
+  it("[WHS-W17] a 403 refusal does not retry on online or backoff", async () => {
+    let attempts = 0;
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      attempts++;
+      return jsonResponse(403, { statusCode: 403, message: "Forbidden" });
+    }));
+
+    await mountProbe();
+    await waitFor(() => expect(probe()).toBe("not-legacy"));
+    expect(attempts).toBe(1);
+
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    await settle(50);
+    expect(attempts).toBe(1);
+    expect(probe()).toBe("not-legacy");
+  });
+
+  it("[WHS-W18] switching business cancels a pending retry for the old business", async () => {
+    const requested: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const { pathname } = new URL(url, "http://localhost");
+      requested.push(pathname);
+      if (pathname.includes(BIZ)) return jsonResponse(500, { statusCode: 500, message: "Down" });
+      return jsonResponse(200, []);
+    }));
+
+    await mountProbe();
+    await waitFor(() => expect(probe()).toBe("not-legacy"));
+    expect(requested).toEqual([`/identity/businesses/${BIZ}/legacy-modules`]);
+
+    act(() => selectBusiness(BIZ_Y));
+    await waitFor(() => expect(requested).toContain(`/identity/businesses/${BIZ_Y}/legacy-modules`));
+
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    await settle(50);
+    // Old business was NOT retried after switching away
+    expect(requested.filter((p) => p.includes(BIZ))).toHaveLength(1);
+    expect(probe()).toBe("not-legacy");
+  });
+});

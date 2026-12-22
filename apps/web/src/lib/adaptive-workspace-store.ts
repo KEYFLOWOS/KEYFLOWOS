@@ -48,7 +48,7 @@ function parseRawPrefs(raw: string | null): PersistedAdaptiveWorkspacePrefs {
     const shellFocusEnabled =
       typeof parsed.shellFocusEnabled === "boolean" ? parsed.shellFocusEnabled : hasConfigured;
     return { packId, selectedNeeds, plainEnglishNeeds, shellFocusEnabled };
-  } catch {
+  } catch (__nfErr) { console.warn(`[adaptive-workspace-store] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return EMPTY_PREFS;
   }
 }
@@ -61,7 +61,7 @@ export function readAdaptiveWorkspacePrefs(): PersistedAdaptiveWorkspacePrefs {
     cachedRaw = raw;
     cachedSnapshot = parseRawPrefs(raw);
     return cachedSnapshot;
-  } catch {
+  } catch (__nfErr) { console.warn(`[adaptive-workspace-store] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return EMPTY_PREFS;
   }
 }
@@ -74,7 +74,7 @@ export function writeAdaptiveWorkspacePrefs(next: PersistedAdaptiveWorkspacePref
     cachedRaw = serialized;
     cachedSnapshot = next;
     window.dispatchEvent(new Event(ADAPTIVE_WORKSPACE_CHANGED_EVENT));
-  } catch {
+  } catch (__nfErr) { console.warn(`[adaptive-workspace-store] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Ignore storage quota errors in restricted browsers.
   }
 }

@@ -75,7 +75,7 @@ function safeStorage(): Storage | null {
   try {
     if (typeof window === 'undefined') return null;
     return window.localStorage;
-  } catch {
+  } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err));
     return null;
   }
 }
@@ -126,7 +126,7 @@ function getOrCreateSessionId(): string {
 function persistVisitorId(id: string | null | undefined) {
   if (!id) return;
   const ls = safeStorage();
-  try { ls?.setItem(VISITOR_KEY, id); } catch { /* ignore */ }
+  try { ls?.setItem(VISITOR_KEY, id); } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); /* ignore */ }
   writeCookie(VISITOR_KEY, id, 365 * 86400);
 }
 
@@ -136,7 +136,7 @@ function persistSessionId(id: string | null | undefined) {
   try {
     ls?.setItem(SESSION_KEY, id);
     ls?.setItem(`${SESSION_KEY}_ts`, String(Date.now()));
-  } catch { /* ignore */ }
+  } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); /* ignore */ }
   writeCookie(SESSION_KEY, id, 30 * 60);
 }
 
@@ -145,15 +145,15 @@ function captureFirstTouch(): FirstTouch | null {
   if (typeof window === 'undefined') return null;
   const existing = ls?.getItem(FIRST_TOUCH_KEY);
   if (existing) {
-    try { return JSON.parse(existing) as FirstTouch; } catch { /* re-derive below */ }
+    try { return JSON.parse(existing) as FirstTouch; } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); /* re-derive below */ }
   }
 
   let params: URLSearchParams | null = null;
-  try { params = new URLSearchParams(window.location.search); } catch { params = null; }
+  try { params = new URLSearchParams(window.location.search); } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); params = null; }
 
   let referrerHost: string | undefined;
   if (document.referrer) {
-    try { referrerHost = new URL(document.referrer).host || undefined; } catch { /* ignore */ }
+    try { referrerHost = new URL(document.referrer).host || undefined; } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); /* ignore */ }
   }
 
   const source = params?.get('utm_source') || referrerHost || undefined;
@@ -165,11 +165,11 @@ function captureFirstTouch(): FirstTouch | null {
     path: window.location.pathname,
     capturedAt: Date.now(),
   };
-  try { ls?.setItem(FIRST_TOUCH_KEY, JSON.stringify(ft)); } catch { /* ignore */ }
+  try { ls?.setItem(FIRST_TOUCH_KEY, JSON.stringify(ft)); } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); /* ignore */ }
 
   const ref = params?.get('ref') || params?.get('referral');
   if (ref) {
-    try { ls?.setItem(REFERRAL_KEY, ref); } catch { /* ignore */ }
+    try { ls?.setItem(REFERRAL_KEY, ref); } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); /* ignore */ }
   }
 
   return ft;
@@ -179,7 +179,7 @@ function readFirstTouch(): FirstTouch | null {
   const ls = safeStorage();
   const raw = ls?.getItem(FIRST_TOUCH_KEY);
   if (!raw) return null;
-  try { return JSON.parse(raw) as FirstTouch; } catch { return null; }
+  try { return JSON.parse(raw) as FirstTouch; } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err)); return null; }
 }
 
 function scheduleFlush() {
@@ -212,7 +212,7 @@ async function flush() {
       if (json?.visitorId) persistVisitorId(json.visitorId);
       if (json?.sessionId) persistSessionId(json.sessionId);
     }
-  } catch {
+  } catch (err) { console.warn(`[presence-sdk] operation failed:`, err instanceof Error ? err.message : String(err));
     // Best-effort. Never block the UX on analytics delivery.
   }
 }

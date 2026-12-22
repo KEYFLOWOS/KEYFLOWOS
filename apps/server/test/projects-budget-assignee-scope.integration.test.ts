@@ -164,6 +164,7 @@ beforeAll(async () => {
   const { TaskAssignmentService } = await import('../src/modules/task-assignments/task-assignment.service');
   const { TaskAssignmentRecommenderService } = await import('../src/modules/task-assignments/task-assignment-recommender.service');
   const { BusinessEventService } = await import('../src/modules/business-events/business-event.service');
+  const { BUSINESS_EVENT_PORT } = await import('../src/core/ports/platform-ports');
   const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
   const { BlueprintService } = await import('../src/modules/blueprint/blueprint.service');
   const { AiOversightService } = await import('../src/modules/ai/ai-oversight.service');
@@ -191,6 +192,7 @@ beforeAll(async () => {
       TaskAssignmentService,
       { provide: EventEmitter2, useValue: { emit: () => true } },
       { provide: BusinessEventService, useValue: { emit: async () => undefined } },
+      { provide: BUSINESS_EVENT_PORT, useExisting: BusinessEventService },
       // Not called by the budget and options paths under test.
       { provide: TaskAssignmentRecommenderService, useValue: {} },
       { provide: AiUsageService, useValue: {} },

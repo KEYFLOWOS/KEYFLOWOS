@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { invoiceBalanceOfStoredRows } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -77,7 +79,7 @@ function resolveValidTimeZone(raw: string | null | undefined): { timeZone: strin
   try {
     new Intl.DateTimeFormat('en-US', { timeZone: candidate }).format(new Date(0));
     return { timeZone: candidate, fellBackToUtc: false };
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[ready-to-send.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return { timeZone: 'UTC', fellBackToUtc: true };
   }
 }

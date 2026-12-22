@@ -230,3 +230,69 @@ export function documentAmountsFromForm(form: DocumentForm): DocumentAmounts {
     discountValue: discount || null,
   });
 }
+
+export interface DocumentLineInput {
+  description?: string | null;
+  quantity?: string | number | null;
+  unitPrice?: string | number | null;
+  productId?: string | null;
+  isNewItem?: boolean;
+  newItemName?: string | null;
+}
+
+export interface DocumentLinePayload {
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  productId?: string;
+}
+
+export type DocumentLineResult =
+  | { ok: true; line: DocumentLinePayload }
+  | { ok: false; field: "description" | "quantity" | "unitPrice"; error: string };
+
+export const LINE_DESCRIPTION_REQUIRED_MESSAGE = "Enter a description for this line.";
+export const LINE_PRICE_REQUIRED_MESSAGE = "Enter a non-negative unit price.";
+
+const SYNTHETIC_PRODUCT_IDS = new Set(["__NEW__"]);
+
+/**
+ * INVOICE-LINE-PAYLOAD (FU-L-080, RND-E packet 4): build the wire payload `{ description, quantity, unitPrice, productId? }`
+ * for a document line item or return a plain field error. Preserves stored `productId` on edit even if the product is
+ * no longer in the active catalog list, and never forwards form sentinels ("", "__NEW__", "service:...").
+ */
+export function documentLinePayload(
+  item: DocumentLineInput,
+  products: ReadonlyArray<QuantityProduct>,
+): DocumentLineResult {
+  const description = item.isNewItem
+    ? (item.newItemName?.trim() || item.description?.trim() || "")
+    : (item.description?.trim() || "");
+  if (!description) {
+    return { ok: false, field: "description", error: LINE_DESCRIPTION_REQUIRED_MESSAGE };
+  }
+
+  const rawProductId = item.isNewItem ? "" : (item.productId ?? "").trim();
+  const productId =
+    rawProductId && !SYNTHETIC_PRODUCT_IDS.has(rawProductId) && !rawProductId.startsWith("service:")
+      ? rawProductId
+      : undefined;
+
+  const qtyText = item.quantity == null ? "" : String(item.quantity);
+  const qty = readLineQuantity(qtyText, lineTakesWholeUnits(productId, products));
+  if (!qty.ok) {
+    return { ok: false, field: "quantity", error: qty.error };
+  }
+
+  const priceText = item.unitPrice == null ? "" : String(item.unitPrice).trim();
+  const unitPrice = priceText === "" ? Number.NaN : Number(priceText);
+  if (!Number.isFinite(unitPrice) || unitPrice < 0) {
+    return { ok: false, field: "unitPrice", error: LINE_PRICE_REQUIRED_MESSAGE };
+  }
+
+  const line: DocumentLinePayload = productId
+    ? { description, quantity: qty.quantity, unitPrice, productId }
+    : { description, quantity: qty.quantity, unitPrice };
+  return { ok: true, line };
+}
+

@@ -77,6 +77,22 @@ export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }
   'whisper-1': { input: 0.006, output: 0 },
 };
 
+/**
+ * USD per 1,000 cached prompt input tokens (cache hit & cache write), per
+ * provider prompt-caching schedules (RR-PROMPT-CACHE-PREFIX):
+ *   OpenAI: 50% of input on cache read, no write surcharge.
+ *   Anthropic: 10% of input on cache read, 125% of input on 5m ephemeral cache write.
+ *   Gemini: 25% of input on cache read.
+ */
+export const CACHED_TOKEN_COST_PER_1K: Record<string, { cachedInput: number; cacheWrite: number }> = {
+  'gpt-4o': { cachedInput: 0.00125, cacheWrite: 0.0025 },
+  'gpt-4o-mini': { cachedInput: 0.000075, cacheWrite: 0.00015 },
+  'claude-3-5-sonnet-20241022': { cachedInput: 0.0003, cacheWrite: 0.00375 },
+  'claude-3-5-haiku-20241022': { cachedInput: 0.00008, cacheWrite: 0.001 },
+  'gemini-2.0-flash': { cachedInput: 0.000025, cacheWrite: 0.0001 },
+  'gemini-2.5-pro': { cachedInput: 0.0003125, cacheWrite: 0.00125 },
+};
+
 /** The model an unpriced call is billed as: the most expensive common chat model, so the estimate overstates. */
 export const UNPRICED_FALLBACK_MODEL = 'gpt-4o';
 
@@ -96,6 +112,17 @@ const logger = new Logger('ModelPricing');
  * `priced`; any other is billed at UNPRICED_FALLBACK_MODEL's rate with
  * `priced: false`, and the gap is logged once per model.
  */
+export function cachePriceFor(model: string): { cachedInput: number; cacheWrite: number } {
+  const known = Object.hasOwn(TOKEN_COST_PER_1K, model) ? TOKEN_COST_PER_1K[model] : undefined;
+  return cachedRatesFor(model, known?.input ?? TOKEN_COST_PER_1K[UNPRICED_FALLBACK_MODEL].input, Boolean(known));
+}
+
+function cachedRatesFor(model: string, baseInput: number, priced: boolean) {
+  if (!priced) return CACHED_TOKEN_COST_PER_1K[UNPRICED_FALLBACK_MODEL];
+  const c = Object.hasOwn(CACHED_TOKEN_COST_PER_1K, model) ? CACHED_TOKEN_COST_PER_1K[model] : undefined;
+  return { cachedInput: c?.cachedInput ?? baseInput, cacheWrite: c?.cacheWrite ?? baseInput };
+}
+
 export function priceFor(model: string): { input: number; output: number; priced: boolean } {
   // Own keys only: a model named like an Object.prototype member is not a price.
   const known = Object.hasOwn(TOKEN_COST_PER_1K, model) ? TOKEN_COST_PER_1K[model] : undefined;
@@ -108,6 +135,41 @@ export function priceFor(model: string): { input: number; output: number; priced
     );
   }
   return { ...TOKEN_COST_PER_1K['gpt-4o'], priced: false };
+}
+
+/**
+ * Computes exact USD input/output/total cost accounting for cached input tokens
+ * (cache hits) and cache-creation tokens (cache writes). `promptTokens` is the
+ * total prompt tokens (including cached + cacheWrite).
+ */
+export function computeTokenCost(
+  model: string,
+  tokens: {
+    promptTokens: number;
+    completionTokens: number;
+    cachedPromptTokens?: number;
+    cacheWriteTokens?: number;
+  },
+): { inputCost: number; outputCost: number; totalCost: number; priced: boolean } {
+  const costs = priceFor(model);
+  const cacheRates = cachedRatesFor(model, costs.input, costs.priced);
+  const totalPrompt = Math.max(0, tokens.promptTokens);
+  const cached = Math.min(totalPrompt, Math.max(0, tokens.cachedPromptTokens ?? 0));
+  const cacheWrite = Math.min(Math.max(0, totalPrompt - cached), Math.max(0, tokens.cacheWriteTokens ?? 0));
+  const uncached = Math.max(0, totalPrompt - cached - cacheWrite);
+
+  const rawInput =
+    (uncached / 1000) * costs.input +
+    (cached / 1000) * cacheRates.cachedInput +
+    (cacheWrite / 1000) * cacheRates.cacheWrite;
+  const rawOutput = (Math.max(0, tokens.completionTokens) / 1000) * costs.output;
+
+  return {
+    inputCost: Math.round(rawInput * 10000) / 10000,
+    outputCost: Math.round(rawOutput * 10000) / 10000,
+    totalCost: Math.round((rawInput + rawOutput) * 10000) / 10000,
+    priced: costs.priced,
+  };
 }
 
 /** The costStatus a row for `model` carries. */
@@ -125,25 +187,28 @@ export class LLMCostService {
     model: string,
     promptTokens: number,
     completionTokens: number,
+    cache?: { cachedPromptTokens?: number; cacheWriteTokens?: number },
   ): { inputCost: number; outputCost: number; totalCost: number; priced: boolean } {
     // Never a silent zero: an unknown model is billed at the fallback rate
     // (overstated on purpose) and flagged, so the figure cannot pass for a
     // real one (RR-UNKNOWN-COST-NOT-ZERO). A pricing gap still never breaks an
     // AI response the user is waiting on, and llm-cost-coverage.spec.ts fails
     // the build for any model the routing table can reach that is missing.
-    const costs = priceFor(model);
-    const inputCost = (promptTokens / 1000) * costs.input;
-    const outputCost = (completionTokens / 1000) * costs.output;
-    return {
-      inputCost: Math.round(inputCost * 10000) / 10000,
-      outputCost: Math.round(outputCost * 10000) / 10000,
-      totalCost: Math.round((inputCost + outputCost) * 10000) / 10000,
-      priced: costs.priced,
-    };
+    return computeTokenCost(model, {
+      promptTokens,
+      completionTokens,
+      cachedPromptTokens: cache?.cachedPromptTokens,
+      cacheWriteTokens: cache?.cacheWriteTokens,
+    });
   }
 
   async recordCost(input: RecordCostInput): Promise<LLMProviderCost> {
-    const costs = this.computeCost(input.model, input.promptTokens, input.completionTokens);
+    const metaCached = typeof input.metadata?.cachedPromptTokens === 'number' ? input.metadata.cachedPromptTokens : undefined;
+    const metaWrite = typeof input.metadata?.cacheWriteTokens === 'number' ? input.metadata.cacheWriteTokens : undefined;
+    const costs = this.computeCost(input.model, input.promptTokens, input.completionTokens, {
+      cachedPromptTokens: metaCached,
+      cacheWriteTokens: metaWrite,
+    });
     return this.prisma.client.lLMProviderCost.create({
       data: {
         businessId: input.businessId,

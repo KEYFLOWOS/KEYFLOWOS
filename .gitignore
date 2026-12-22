@@ -72,3 +72,6 @@ __pycache__/
 
 # FU-E2E-LINT-FLOATING-PROMISES: the e2e lint test copies its fixtures here for the run and removes them after.
 apps/web/e2e/lint-probe-*/
+
+# FU-REPO-UNTRACK-BUILD-JUNK: local brainstorm server runtime state (.server.pid / .server-stopped).
+.superpowers/

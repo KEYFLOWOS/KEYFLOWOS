@@ -60,7 +60,7 @@ export function AudienceSegmentsPanel({ businessId, onCreateCampaign, onCreatePo
           .sort((a, b) => b.count - a.count);
         setAgeGroupSegments(ageSegs);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[audience-segments-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 

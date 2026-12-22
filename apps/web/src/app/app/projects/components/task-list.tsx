@@ -77,7 +77,7 @@ export function TaskList({ tasks, projectId, onToggleTask, onDeleteTask, onAddTa
             {onUpdateTask && !task.dueDate && (
               <input
                 type="date"
-                className="opacity-0 group-hover:opacity-100 transition-opacity bg-transparent text-[10px] text-muted-foreground w-[90px] focus:outline-none"
+                className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity bg-transparent text-[10px] text-muted-foreground w-[90px] focus:outline-none"
                 onChange={(e) => {
                   if (e.target.value) {
                     onUpdateTask(projectId, task.id, { dueDate: e.target.value });
@@ -87,7 +87,7 @@ export function TaskList({ tasks, projectId, onToggleTask, onDeleteTask, onAddTa
             )}
             <button
               onClick={() => onDeleteTask(projectId, task.id)}
-              className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity"
+              className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity"
             >
               <Trash2 className="w-3 h-3" />
             </button>

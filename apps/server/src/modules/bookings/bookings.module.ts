@@ -9,7 +9,6 @@ import { CrmModule } from '../crm/crm.module';
 import { PublicEventsModule } from '../public-events/public-events.module';
 import { CommerceModule } from '../commerce/commerce.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
-import { AiModule } from '../ai/ai.module';
 import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { TimelineModule } from '../timeline/timeline.module';
@@ -21,7 +20,7 @@ import { StaffCredentialsController } from './staff-credentials.controller';
 import { StaffCredentialsService } from './staff-credentials.service';
 
 @Module({
-  imports: [CrmModule, PublicEventsModule, CommerceModule, SubscriptionsModule, AiModule, NotificationsModule, TimelineModule],
+  imports: [CrmModule, PublicEventsModule, CommerceModule, SubscriptionsModule, NotificationsModule, TimelineModule],
   controllers: [BookingsController, BookingsAiController, StaffCredentialsController],
   providers: [
     BookingsService,

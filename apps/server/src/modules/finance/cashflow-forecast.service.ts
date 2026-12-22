@@ -2,6 +2,7 @@ import { Inject, Injectable, Optional } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CashPositionService, otherCurrencyCash, type OtherCurrencyCash } from './cash-position.service';
+import { normalizeCurrency } from './posting.service';
 
 export interface CashflowSeriesPoint {
   date: string;
@@ -60,12 +61,12 @@ export class CashflowForecastService {
   }
 
   /**
-   * W11-CASH-READERS-LEDGER (owner ruling D-135; CF-41, BUG-022): the forecast opens on the ledger
-   * cash position in the business currency (CashPositionService), never the sum of the accounts'
-   * currentBalance, an opening snapshot nothing posts to that was summed across currencies (a
-   * business with ledger cash and no account opened at 0). Cash held in another currency is
-   * reported apart (otherCurrencyCash), never converted nor projected. The events, probabilities,
-   * scenarios and danger-date rule are unchanged.
+   * W11-CASH-READERS-LEDGER (owner ruling D-135; CF-41, BUG-022) +
+   * FU-SERVER-CASHFLOW-FORECAST-CURRENCY (D-13, D-408): the forecast opens on
+   * the ledger cash position in the business currency (CashPositionService),
+   * never sums foreign-currency invoices or recurring bills into the business
+   * currency, and includes past-due open invoices (dueDate < now) as overdue
+   * inflows projected on day 0 rather than dropping them.
    */
   async forecast(businessId: string, horizonDays = 90): Promise<CashflowForecastDto> {
     const now = new Date();
@@ -78,9 +79,12 @@ export class CashflowForecastService {
           businessId,
           deletedAt: null,
           status: { in: OPEN_RECEIVABLE_STATUS_LIST },
-          dueDate: { gte: now, lte: horizonEnd },
+          OR: [
+            { dueDate: { lte: horizonEnd } },
+            { status: 'OVERDUE' },
+          ],
         },
-        select: { id: true, total: true, dueDate: true, status: true },
+        select: { id: true, total: true, currency: true, dueDate: true, status: true },
       }),
       this.prisma.client.recurringExpense.findMany({
         where: {
@@ -88,7 +92,7 @@ export class CashflowForecastService {
           isActive: true,
           nextRunDate: { gte: now, lte: horizonEnd },
         },
-        select: { amount: true, nextRunDate: true, vendor: true, description: true },
+        select: { amount: true, currency: true, nextRunDate: true, vendor: true, description: true },
       }),
       this.prisma.client.taxLiability.findMany({
         where: {
@@ -102,26 +106,39 @@ export class CashflowForecastService {
 
     const openingCash = position.cashBalance;
     const currency = position.currency;
+    const matchesHomeCurrency = (code: string | null | undefined): boolean =>
+      (normalizeCurrency(code) || currency) === currency;
 
-    // Build events
-    const inflowEvents: ForecastEvent[] = openInvoices.map((inv) => ({
-      date: (inv.dueDate ?? now).toISOString().slice(0, 10),
-      type: 'INFLOW',
-      source: 'invoice',
-      amount: Number(inv.total ?? 0),
-      probability: inv.status === 'OVERDUE' ? 0.6 : 0.85,
-      description: `Invoice ${inv.status?.toLowerCase()}`,
-    }));
+    // Build events in the business currency only (D-13 / D-135).
+    // Past-due open invoices (dueDate < now) are treated as overdue and projected
+    // on day 0 (today) so they enter both the daily series and overdue recommendations.
+    const inflowEvents: ForecastEvent[] = openInvoices
+      .filter((inv) => matchesHomeCurrency(inv.currency))
+      .map((inv) => {
+        const isPastDue = inv.dueDate != null && inv.dueDate.getTime() < now.getTime();
+        const isOverdue = inv.status === 'OVERDUE' || isPastDue;
+        const eventDate = inv.dueDate != null && inv.dueDate.getTime() >= now.getTime() ? inv.dueDate : now;
+        return {
+          date: eventDate.toISOString().slice(0, 10),
+          type: 'INFLOW',
+          source: 'invoice',
+          amount: Number(inv.total ?? 0),
+          probability: isOverdue ? 0.6 : 0.85,
+          description: isOverdue ? 'Invoice overdue' : `Invoice ${inv.status?.toLowerCase()}`,
+        };
+      });
 
     const outflowEvents: ForecastEvent[] = [
-      ...recurringExpenses.map((e) => ({
-        date: (e.nextRunDate ?? now).toISOString().slice(0, 10),
-        type: 'OUTFLOW' as const,
-        source: 'recurring_bill',
-        amount: Number(e.amount ?? 0),
-        probability: 1.0,
-        description: `Recurring bill: ${e.description || e.vendor || 'Vendor'}`,
-      })),
+      ...recurringExpenses
+        .filter((e) => matchesHomeCurrency(e.currency))
+        .map((e) => ({
+          date: (e.nextRunDate ?? now).toISOString().slice(0, 10),
+          type: 'OUTFLOW' as const,
+          source: 'recurring_bill',
+          amount: Number(e.amount ?? 0),
+          probability: 1.0,
+          description: `Recurring bill: ${e.description || e.vendor || 'Vendor'}`,
+        })),
       ...taxLiabilities.map((t) => ({
         date: (t.periodEnd ?? now).toISOString().slice(0, 10),
         type: 'OUTFLOW' as const,

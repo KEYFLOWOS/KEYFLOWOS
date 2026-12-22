@@ -376,4 +376,18 @@ describe('FU-LEDGER-ZONED-FROM (server half, Journey H)', () => {
     expect(crossAccount.body.rows).toEqual([]);
     expect(crossAccount.body.total).toBe(0);
   });
+
+  it('[GLZF-06] general-ledger returns authoritative resolved business timezone with and without date filters', async () => {
+    const posUnfiltered = await ledger(ID.bizPos, {});
+    expect(posUnfiltered.status).toBe(200);
+    expect(posUnfiltered.body.timezone).toBe('America/Port_of_Spain');
+
+    const istUnfiltered = await ledger(ID.bizIst, {}, ID.ownerB);
+    expect(istUnfiltered.status).toBe(200);
+    expect(istUnfiltered.body.timezone).toBe('Asia/Kolkata');
+
+    const istFiltered = await ledger(ID.bizIst, { from: '2026-03-10', to: '2026-03-10' }, ID.ownerB);
+    expect(istFiltered.status).toBe(200);
+    expect(istFiltered.body.timezone).toBe('Asia/Kolkata');
+  });
 });

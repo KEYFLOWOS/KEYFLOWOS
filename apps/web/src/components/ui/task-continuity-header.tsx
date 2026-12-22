@@ -48,7 +48,7 @@ export function TaskContinuityHeader({
         className
       )}
     >
-      <button
+      <button aria-label={resolvedReturnLabel}
         onClick={handleReturn}
         className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0 group"
         title={resolvedReturnLabel}

@@ -29,7 +29,7 @@ export function loadInterruptedTasks(): InterruptedTask[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as InterruptedTask[];
     return parsed.filter((t) => t.status === "interrupted");
-  } catch {
+  } catch (__nfErr) { console.warn(`[resume-task-registry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }
@@ -40,7 +40,7 @@ function loadAllTasks(): InterruptedTask[] {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     return JSON.parse(raw) as InterruptedTask[];
-  } catch {
+  } catch (__nfErr) { console.warn(`[resume-task-registry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }
@@ -48,7 +48,7 @@ function loadAllTasks(): InterruptedTask[] {
 function saveTasks(tasks: InterruptedTask[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks.slice(0, MAX_TASKS)));
-  } catch {}
+  } catch (__nfErr) { console.warn(`[resume-task-registry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 function broadcast(event: { type: "completed" | "discarded" | "source-changed"; id: string }) {
@@ -57,7 +57,7 @@ function broadcast(event: { type: "completed" | "discarded" | "source-changed"; 
     const ch = new BroadcastChannel(BROADCAST_CHANNEL);
     ch.postMessage(event);
     ch.close();
-  } catch {}
+  } catch (__nfErr) { console.warn(`[resume-task-registry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function subscribeToBroadcast(
@@ -68,7 +68,7 @@ export function subscribeToBroadcast(
     const ch = new BroadcastChannel(BROADCAST_CHANNEL);
     ch.onmessage = (e) => onEvent(e.data);
     return () => ch.close();
-  } catch {
+  } catch (__nfErr) { console.warn(`[resume-task-registry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return () => {};
   }
 }

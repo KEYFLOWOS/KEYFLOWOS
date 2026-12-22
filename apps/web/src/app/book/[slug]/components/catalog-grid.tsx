@@ -207,7 +207,7 @@ export function CatalogGrid({
     return (
       <div
         key={`${item.id}_${item.itemType}`}
-        className={`${ts.cardRadius} border backdrop-blur-xl transition-all duration-300 group cursor-pointer relative overflow-hidden ${ts.fontClass}`}
+        className={`${ts.cardRadius} border backdrop-blur-xl transition-colors duration-300 group cursor-pointer relative overflow-hidden ${ts.fontClass}`}
         style={{
           background: inCart
             ? `linear-gradient(135deg, ${itemColor}08, ${itemColor}04)`
@@ -259,7 +259,7 @@ export function CatalogGrid({
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                fill sizes="(max-width: 768px) 100vw, 50vw" unoptimized />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300" />
             </div>
           ) : (
             <div
@@ -303,7 +303,7 @@ export function CatalogGrid({
           {onToggleWishlist && (
             <button
               onClick={(e) => { e.stopPropagation(); onToggleWishlist(item); }}
-              className="absolute top-2.5 left-2.5 w-10 h-10 min-w-[44px] min-h-[44px] rounded-full backdrop-blur-md flex items-center justify-center transition-all hover:scale-110 z-10"
+              className="absolute top-2.5 left-2.5 w-10 h-10 min-w-[44px] min-h-[44px] rounded-full backdrop-blur-md flex items-center justify-center transition-colors hover:scale-110 z-10"
               style={{
                 backgroundColor: wishlisted ? `${primaryColor}30` : "rgba(0,0,0,0.4)",
                 border: wishlisted ? `1px solid ${primaryColor}40` : "1px solid rgba(0,0,0,0.06)",
@@ -381,7 +381,7 @@ export function CatalogGrid({
               item.itemType === "service" ? (
                 <button
                   onClick={(e) => { e.stopPropagation(); removeFromCart(item.id, item.itemType); }}
-                  className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 ${ts.buttonRadius} text-[11px] sm:text-xs font-medium transition-all duration-200 text-emerald-600 bg-emerald-500/10 border border-emerald-500/20 hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20 min-h-[44px]`}
+                  className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 ${ts.buttonRadius} text-[11px] sm:text-xs font-medium transition-colors duration-200 text-emerald-600 bg-emerald-500/10 border border-emerald-500/20 hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20 min-h-[44px]`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" /> Added
                 </button>
@@ -389,7 +389,7 @@ export function CatalogGrid({
                 <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                   <button
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, -1) : removeFromCart(item.id, item.itemType)}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-red-500/10 hover:border-red-500/20 group/minus active:scale-90`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-colors duration-200 hover:bg-red-500/10 hover:border-red-500/20 group/minus active:scale-90`}
                   >
                     <Minus className="w-3 h-3 text-emerald-400 group-hover/minus:text-red-400" />
                   </button>
@@ -400,7 +400,7 @@ export function CatalogGrid({
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, 1) : addToCart(item)}
                     disabled={atStockCap(item)}
                     aria-label={`Increase quantity of ${item.name}`}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-colors duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
                   >
                     <Plus className="w-3 h-3 text-emerald-400" />
                   </button>
@@ -456,7 +456,7 @@ export function CatalogGrid({
     return (
       <div
         key={`${item.id}_${item.itemType}`}
-        className={`${ts.cardRadius} border backdrop-blur-xl transition-all duration-300 group cursor-pointer ${ts.fontClass} flex gap-4 ${ts.spacing === "relaxed" ? "p-4" : "p-3"} relative overflow-hidden`}
+        className={`${ts.cardRadius} border backdrop-blur-xl transition-colors duration-300 group cursor-pointer ${ts.fontClass} flex gap-4 ${ts.spacing === "relaxed" ? "p-4" : "p-3"} relative overflow-hidden`}
         style={{
           background: inCart
             ? `linear-gradient(135deg, ${itemColor}08, ${itemColor}04)`
@@ -550,7 +550,7 @@ export function CatalogGrid({
               item.itemType === "service" ? (
                 <button
                   onClick={(e) => { e.stopPropagation(); removeFromCart(item.id, item.itemType); }}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 ${ts.buttonRadius} text-xs font-medium transition-all duration-200 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20`}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 ${ts.buttonRadius} text-xs font-medium transition-colors duration-200 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" /> Added
                 </button>
@@ -558,7 +558,7 @@ export function CatalogGrid({
                 <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                   <button
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, -1) : removeFromCart(item.id, item.itemType)}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-red-500/10 hover:border-red-500/20 group/minus active:scale-90`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-colors duration-200 hover:bg-red-500/10 hover:border-red-500/20 group/minus active:scale-90`}
                   >
                     <Minus className="w-3 h-3 text-emerald-400 group-hover/minus:text-red-400" />
                   </button>
@@ -569,7 +569,7 @@ export function CatalogGrid({
                     onClick={() => onUpdateQuantity ? onUpdateQuantity(item.id, item.itemType, 1) : addToCart(item)}
                     disabled={atStockCap(item)}
                     aria-label={`Increase quantity of ${item.name}`}
-                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-all duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
+                    className={`w-8 h-8 min-h-[44px] min-w-[44px] ${ts.buttonRadius} bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center transition-colors duration-200 hover:bg-emerald-500/20 active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed`}
                   >
                     <Plus className="w-3 h-3 text-emerald-400" />
                   </button>
@@ -691,7 +691,7 @@ export function CatalogGrid({
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
             placeholder="Search services, products..."
-            className={`w-full pl-10 pr-10 py-2.5 ${ts.searchRadius} border text-sm text-gray-900 placeholder:text-gray-900/25 focus:outline-none transition-all duration-200`}
+            className={`w-full pl-10 pr-10 py-2.5 ${ts.searchRadius} border text-sm text-gray-900 placeholder:text-gray-900/25 focus:outline-none transition-colors duration-200`}
             style={{
               background: ts.searchBg,
               borderColor: searchFocused ? `${primaryColor}50` : ts.searchBorder,
@@ -711,7 +711,7 @@ export function CatalogGrid({
         <div className="relative" ref={sortRef}>
           <button
             onClick={() => setSortOpen(!sortOpen)}
-            className={`flex items-center gap-2 px-4 py-2.5 ${ts.searchRadius} border text-sm transition-all duration-200 hover:bg-gray-50`}
+            className={`flex items-center gap-2 px-4 py-2.5 ${ts.searchRadius} border text-sm transition-colors duration-200 hover:bg-gray-50`}
             style={{
               borderColor: sortOpen ? `${primaryColor}40` : "rgba(0,0,0,0.05)",
               backgroundColor: sortOpen ? "rgba(0,0,0,0.03)" : "rgba(0,0,0,0.02)",
@@ -732,7 +732,7 @@ export function CatalogGrid({
                 <button
                   key={val}
                   onClick={() => { setSortOption(val); setSortOpen(false); }}
-                  className={`w-full text-left px-4 py-2.5 text-sm transition-all duration-150 flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-2.5 text-sm transition-colors duration-150 flex items-center justify-between ${
                     sortOption === val
                       ? "text-gray-900 bg-gray-100"
                       : "text-gray-900/45 hover:text-gray-600 hover:bg-gray-50"
@@ -764,7 +764,7 @@ export function CatalogGrid({
               <TabIcon className={`w-3.5 h-3.5 transition-transform duration-200 ${activeTab === tab ? "scale-110" : "group-hover/tab:scale-105"}`} />
               {label}
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-full transition-all duration-200 ${
+                className={`text-[10px] px-1.5 py-0.5 rounded-full transition-colors duration-200 ${
                   activeTab === tab ? "bg-white/15 text-gray-800" : "bg-gray-100 text-gray-400"
                 }`}
               >
@@ -827,7 +827,7 @@ export function CatalogGrid({
           {(searchQuery || activeTab !== "all") && (
             <button
               onClick={() => { setSearchQuery(""); setActiveTab("all"); }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-gray-500 bg-gray-100 hover:bg-gray-100 transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-gray-500 bg-gray-100 hover:bg-gray-100 transition-colors duration-200"
             >
               <X className="w-3 h-3" /> Clear filters
             </button>

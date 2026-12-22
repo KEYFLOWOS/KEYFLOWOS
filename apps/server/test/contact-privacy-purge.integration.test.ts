@@ -668,6 +668,9 @@ describe('a duplicate merged into the subject is the same person and is erased w
     for (const mergeId of merges) {
       const res = await revert(mergeId);
       expect(res.status, `revert ${mergeId}`).toBe(400);
+      expect(res.body?.message, `revert ${mergeId}`).toMatch(
+        /^(Undo window has expired|Merge snapshot is missing)$/,
+      );
     }
     for (const id of [ID.mDup, ID.mDup2]) {
       const row = await rawContact(id);

@@ -3,7 +3,7 @@ import { KeyInboxController } from './key-inbox.controller';
 import { KeyInboxService } from './key-inbox.service';
 import { KeyInboxActionExecutorService } from './key-inbox-action-executor.service';
 import { KeyInboxIntelligenceService } from './key-inbox-intelligence.service';
-import { BusinessEventService } from '../business-events/business-event.service';
+import type { BusinessEventPort } from '../../core/ports/platform-ports';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 describe('KeyInboxController', () => {
@@ -28,7 +28,7 @@ describe('KeyInboxController', () => {
     const businessEvents = {
       emit: vi.fn().mockResolvedValue(undefined),
       getTimeline: vi.fn().mockResolvedValue([{ id: 'evt_1' }]),
-    } as unknown as BusinessEventService;
+    } as unknown as BusinessEventPort;
 
     const intelligence = {
       generateReport: vi.fn().mockResolvedValue({ id: 'intel_1', scope: 'WEEKLY' }),

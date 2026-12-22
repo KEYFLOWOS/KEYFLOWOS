@@ -39,7 +39,7 @@ export function NextBestActionCard({ aiInsight, loading, onGenerate, onAction }:
       await navigator.clipboard.writeText(message);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[next-best-action-card] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   if (!aiInsight && !loading) {

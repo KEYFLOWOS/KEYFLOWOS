@@ -907,7 +907,7 @@ export function KeyFlowStudio({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              className="bg-[#1A1D21] border border-[#2A2D31] rounded-2xl shadow-glass w-[560px] max-h-[70vh] flex flex-col overflow-hidden"
+              className="bg-[#1A1D21] border border-[#2A2D31] rounded-2xl shadow-glass w-[calc(100vw-2rem)] max-w-[560px] max-h-[70vh] flex flex-col overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal header */}
@@ -969,7 +969,7 @@ export function KeyFlowStudio({
                       <div className="w-6 h-6 rounded-full border-2 border-[#2A2D31] group-hover:border-[#4CAF50] flex items-center justify-center shrink-0 mt-1">
                         <Check
                           size={12}
-                          className="text-[#4CAF50] opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="text-[#4CAF50] opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                         />
                       </div>
                     </div>

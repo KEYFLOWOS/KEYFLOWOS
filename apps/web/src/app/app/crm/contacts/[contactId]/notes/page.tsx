@@ -6,6 +6,7 @@ import { fetchContactNotes, addContactNote, deleteContactNote, updateContactNote
 import { Button, Card } from "@keyflow/ui";
 import { StickyNote, Trash2, Plus, Calendar, Pencil, Check, X } from "lucide-react";
 import { toast } from "sonner";
+import { TabLoadErrorBanner, tabReadError, type TabLoadError } from "../tab-load-error";
 
 interface Note {
   id: string;
@@ -35,6 +36,8 @@ export default function ContactNotesPage() {
   const { contactId } = useParams();
   const [notes, setNotes] = useState<Note[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<TabLoadError | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [newNote, setNewNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -43,22 +46,50 @@ export default function ContactNotesPage() {
 
   const load = async () => {
     setLoading(true);
-    const res = await fetchContactNotes(contactId as string);
-    setNotes(res.data ?? []);
-    setLoading(false);
+    setLoadError(null);
+    try {
+      const res = await fetchContactNotes(contactId as string);
+      const err = tabReadError(res, "notes");
+      if (err) {
+        setNotes([]);
+        setLoadError(err);
+      } else {
+        setNotes(res.data ?? []);
+      }
+    } catch {
+      setNotes([]);
+      setLoadError({ message: "Couldn't load notes.", retry: true });
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const res = await fetchContactNotes(contactId as string);
-      if (!cancelled) {
-        setNotes(res.data ?? []);
-        setLoading(false);
+      setLoading(true);
+      setLoadError(null);
+      try {
+        const res = await fetchContactNotes(contactId as string);
+        if (cancelled) return;
+        const err = tabReadError(res, "notes");
+        if (err) {
+          setNotes([]);
+          setLoadError(err);
+        } else {
+          setNotes(res.data ?? []);
+        }
+      } catch {
+        if (!cancelled) {
+          setNotes([]);
+          setLoadError({ message: "Couldn't load notes.", retry: true });
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => { cancelled = true; };
-  }, [contactId]);
+  }, [contactId, attempt]);
 
   const handleAdd = async () => {
     if (!newNote.trim()) return;
@@ -109,6 +140,18 @@ export default function ContactNotesPage() {
   };
 
   if (loading) return <div className="p-4">Loading notes...</div>;
+
+  if (loadError) {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <StickyNote className="h-5 w-5 text-muted-foreground" />
+          <h3 className="text-lg font-semibold">Notes</h3>
+        </div>
+        <TabLoadErrorBanner error={loadError} onRetry={() => setAttempt((n) => n + 1)} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">

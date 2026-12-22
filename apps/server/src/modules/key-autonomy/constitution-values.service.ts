@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable } from '@nestjs/common';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { ConstitutionVersionService } from '../business-genome/constitution-version.service';
@@ -90,7 +92,7 @@ export class ConstitutionValuesService {
     if (!content) return '';
     try {
       return JSON.stringify(content).toLowerCase();
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[constitution-values.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return '';
     }
   }

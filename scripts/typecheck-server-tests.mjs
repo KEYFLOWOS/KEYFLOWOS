@@ -25,8 +25,8 @@ const SERVER_DIR = path.join(ROOT, 'apps', 'server');
 const BASE_TSCONFIG = path.join(SERVER_DIR, 'tsconfig.test.json');
 const TSC_BIN = path.join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
 
-const DEFAULT_BATCH_SIZE = 160;
-const DEFAULT_INTEGRATION_BATCH_SIZE = 80;
+const DEFAULT_BATCH_SIZE = 320;
+const DEFAULT_INTEGRATION_BATCH_SIZE = 160;
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;

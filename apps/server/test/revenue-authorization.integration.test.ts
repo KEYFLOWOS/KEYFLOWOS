@@ -670,6 +670,7 @@ describe('List A: pre-fix failures', () => {
       const ledgerBefore = await ledgerCountA();
       const res = await setStatus(ID.ownerA, copy, 'paid', { businessId: ID.bizA, status: 'SENT' });
       expect(res.status).toBe(400);
+      expect(res.body?.message).toBe('status mismatch: the URL status and the body status disagree');
       expect(await invoiceStatus(copy)).toBe('SENT');
       // The cogs filter alone cannot fail: the copy's line has no productId, so
       // a PAID transition posts no COGS leg (invoice-workflow.service.ts
@@ -687,6 +688,9 @@ describe('List A: pre-fix failures', () => {
         const copy = await createCopy(`g1_02_${i}`, { status: 'SENT' });
         const res = await setStatus(ID.ownerA, copy, values[i]!, { businessId: ID.bizA, status: 'SENT' });
         expect(res.status, `path ${values[i]}`).toBe(400);
+        expect(res.body?.message, `path ${values[i]}`).toBe(
+          'status mismatch: the URL status and the body status disagree',
+        );
         expect(await invoiceStatus(copy), `path ${values[i]}`).toBe('SENT');
       }
     });

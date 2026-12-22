@@ -30,6 +30,7 @@ import {
   deleteAsset,
 } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 export default function AssetDetailPage() {
   const router = useRouter();
@@ -85,11 +86,13 @@ export default function AssetDetailPage() {
     if (!confirm("Delete this asset?")) return;
     setActionLoading("delete");
     try {
-      await deleteAsset(businessId, asset.id);
+      const res = await deleteAsset(businessId, asset.id);
+      if (showRefusal(res, { what: "delete this asset" })) return;
       toast.success("Asset deleted");
       router.push("/app/assets");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete");
+    } finally {
       setActionLoading(null);
     }
   };
@@ -98,14 +101,15 @@ export default function AssetDetailPage() {
     if (!asset || !editForm || !businessId) return;
     setActionLoading("update");
     try {
-      await updateAsset(businessId, asset.id, {
+      const res = await updateAsset(businessId, asset.id, {
         name: editForm.name,
         folder: editForm.folder,
       });
+      if (showRefusal(res, { what: "update this asset" })) return;
       toast.success("Asset updated");
       setEditing(false);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Update failed");
     } finally {
       setActionLoading(null);
@@ -116,11 +120,12 @@ export default function AssetDetailPage() {
     if (!asset || !businessId || !newTag.trim()) return;
     setActionLoading("tag");
     try {
-      await tagAsset(businessId, asset.id, newTag.trim());
+      const res = await tagAsset(businessId, asset.id, newTag.trim());
+      if (showRefusal(res, { what: "add a tag" })) return;
       toast.success("Tag added");
       setNewTag("");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to add tag");
     } finally {
       setActionLoading(null);
@@ -131,10 +136,11 @@ export default function AssetDetailPage() {
     if (!asset || !businessId) return;
     setActionLoading(`untag-${tag}`);
     try {
-      await untagAsset(businessId, asset.id, tag);
+      const res = await untagAsset(businessId, asset.id, tag);
+      if (showRefusal(res, { what: "remove this tag" })) return;
       toast.success("Tag removed");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to remove tag");
     } finally {
       setActionLoading(null);
@@ -145,16 +151,17 @@ export default function AssetDetailPage() {
     if (!asset || !businessId || !trackType.trim() || !trackId.trim()) return;
     setActionLoading("track");
     try {
-      await trackAssetUsage(businessId, asset.id, {
+      const res = await trackAssetUsage(businessId, asset.id, {
         usedInType: trackType.trim(),
         usedInId: trackId.trim(),
       });
+      if (showRefusal(res, { what: "track asset usage" })) return;
       toast.success("Usage tracked");
       setShowTrack(false);
       setTrackType("");
       setTrackId("");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to track usage");
     } finally {
       setActionLoading(null);

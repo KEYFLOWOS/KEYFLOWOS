@@ -1,4 +1,5 @@
 import { Injectable, Inject, BadRequestException, NotFoundException } from '@nestjs/common';
+import { exactPercentOf, exactRoundMoney } from '../../core/finance/exact-money';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 @Injectable()
@@ -72,9 +73,9 @@ export class PromoCodeService {
       throw new BadRequestException('This promo code has reached its usage limit');
     }
 
-    if (promo.minOrderValue !== null && orderSubtotal < promo.minOrderValue) {
+    if (promo.minOrderValue !== null && orderSubtotal < Number(promo.minOrderValue)) {
       throw new BadRequestException(
-        `Minimum order value of ${promo.minOrderValue} required for this promo code`,
+        `Minimum order value of ${Number(promo.minOrderValue)} required for this promo code`,
       );
     }
 
@@ -84,11 +85,11 @@ export class PromoCodeService {
   apply(promo: { type: string; value: number }, subtotal: number): { discount: number; freeShipping: boolean } {
     switch (promo.type) {
       case 'PERCENT': {
-        const discount = Math.round(((subtotal * promo.value) / 100) * 100) / 100;
-        return { discount: Math.min(discount, subtotal), freeShipping: false };
+        const discount = exactPercentOf(subtotal, promo.value);
+        return { discount: Math.min(discount, exactRoundMoney(subtotal)), freeShipping: false };
       }
       case 'FIXED': {
-        return { discount: Math.min(promo.value, subtotal), freeShipping: false };
+        return { discount: Math.min(exactRoundMoney(promo.value), exactRoundMoney(subtotal)), freeShipping: false };
       }
       case 'FREE_SHIPPING': {
         return { discount: 0, freeShipping: true };
@@ -98,11 +99,25 @@ export class PromoCodeService {
     }
   }
 
-  async incrementUsage(promoId: string) {
-    await this.prisma.client.$executeRawUnsafe(
-      `UPDATE "promo_codes" SET "current_uses" = "current_uses" + 1 WHERE "id" = $1 AND ("max_uses" IS NULL OR "current_uses" < "max_uses")`,
-      promoId,
-    );
+  async incrementUsage(
+    promoId: string,
+    businessId?: string,
+    tx?: { $executeRawUnsafe: (query: string, ...values: unknown[]) => Promise<number> },
+  ): Promise<void> {
+    const client = tx ?? this.prisma.client;
+    const updated = businessId
+      ? await client.$executeRawUnsafe(
+          `UPDATE "promo_codes" SET "current_uses" = "current_uses" + 1 WHERE "id" = $1 AND "business_id" = $2 AND ("max_uses" IS NULL OR "current_uses" < "max_uses")`,
+          promoId,
+          businessId,
+        )
+      : await client.$executeRawUnsafe(
+          `UPDATE "promo_codes" SET "current_uses" = "current_uses" + 1 WHERE "id" = $1 AND ("max_uses" IS NULL OR "current_uses" < "max_uses")`,
+          promoId,
+        );
+    if (Number(updated) !== 1) {
+      throw new BadRequestException('This promo code has reached its usage limit');
+    }
   }
 
   async update(businessId: string, promoId: string, input: Partial<{

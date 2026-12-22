@@ -148,6 +148,8 @@ export interface KeyActionProposalData {
   outcomeEvidence?: Record<string, unknown> | null;
   /** FU-PROPOSAL-MONEY-TAG (D-238, D-227): structural money classification stamped at creation (`null` on legacy rows). */
   carriesMoney?: boolean | null;
+  /** RR-ACTION-UNDERSTANDING-SERVER (V1-72): reader-scoped phase, authority, outcome verification, and reversibility summary. */
+  understanding?: import('./action-understanding.projection').ActionUnderstanding;
   createdAt: string;
   updatedAt: string;
 }
