@@ -1,6 +1,6 @@
 # Active packet for draft PR 706 (Atlas capability packet, owner ruling LC-D63 build-out).
 packet_id: KF-ATLAS-E3-CREDENTIALS-COMMISSIONS
-source_main: 2e07801d521a99e6bb6477082714bf1957b05c4b
+source_main: 69c624b4fce11d928e51cfb3a2d6d474c5afaf47
 implementation_branch: impl/atlas-e3-credentials-commissions
 pr_number: 706
 state: IMPLEMENTED_AWAITING_REVIEW
