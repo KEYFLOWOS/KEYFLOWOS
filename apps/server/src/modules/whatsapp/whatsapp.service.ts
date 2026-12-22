@@ -5,7 +5,7 @@ import { DurableOutboxService } from '../../core/deterministic/durable-outbox.se
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { encryptToken, decryptToken, isTokenEncrypted } from '../../core/crypto/token-crypto';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
@@ -1010,5 +1010,36 @@ export class WhatsAppService implements OnModuleInit {
     payUrl?: string,
   ): Promise<{ success: boolean; error?: string }> {
     return this.messagingDelegate.sendInvoiceReminder(businessId, contactPhone, contactName, invoiceNumber, amount, currency, payUrl);
+  }
+
+  /**
+   * Consumer for UH-06 inbound WhatsApp voice notes (RR-DEAD-EVENT-CENSUS).
+   * Logs structured transcription-policy eligibility without triggering unbudgeted spend.
+   */
+  @OnEvent('whatsapp.voice_note.received')
+  handleVoiceNoteReceived(payload: {
+    businessId: string;
+    messageId?: string;
+    transcriptionAllowed?: boolean;
+    estimatedCostMicroUsd?: number;
+  }): void {
+    this.logger.log(
+      `[UH-06] WhatsApp voice note queued business=${payload.businessId} messageId=${payload.messageId ?? 'unknown'} allowed=${Boolean(payload.transcriptionAllowed)} estMicroUsd=${payload.estimatedCostMicroUsd ?? 0}`,
+    );
+  }
+
+  /**
+   * Consumer for UH-06 Meta smb_message_echoes captures (RR-DEAD-EVENT-CENSUS).
+   * Records structured coexistence echo telemetry for CRM timeline observability.
+   */
+  @OnEvent('whatsapp.coexistence.echo_captured')
+  handleCoexistenceEchoCaptured(payload: {
+    businessId: string;
+    wamid?: string;
+    mediaType?: string;
+  }): void {
+    this.logger.log(
+      `[UH-06] WhatsApp coexistence echo captured business=${payload.businessId} wamid=${payload.wamid ?? 'unknown'} mediaType=${payload.mediaType ?? 'text'}`,
+    );
   }
 }
