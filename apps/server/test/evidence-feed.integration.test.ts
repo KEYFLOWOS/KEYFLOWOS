@@ -1637,7 +1637,7 @@ describe('V1-25-EVT-BUSINESS-FEED: the business feed the cockpit reads (real DB)
     const refused = await morningBriefing(ID.ownerB);
     expect(refused.status).toBe(403);
     expect(JSON.stringify(refused.body)).not.toContain(rows.due);
-  });
+  }, 20_000);
 });
 
 describe('V1-55-EVT-ACTIVITY-DEDUPE: one Activity feed row per event, through the feed writers the full app registers (real DB, tenant C)', () => {

@@ -8,6 +8,7 @@ import math
 import os
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -284,7 +285,7 @@ class TestComputeEngineHttpApi(unittest.TestCase):
         h = health()
         self.assertEqual(h["status"], "ok")
         if require_native:
-            self.assertEqual(h["engines"]["E04_roster_vrp"], "ortools_cpsat")
+            self.assertEqual(h["engines"]["E04_roster"], "ortools_cpsat")
             self.assertEqual(h["engines"]["E06_discrete_event"], "simpy")
 
         roster_out = optimize_roster(
@@ -300,16 +301,25 @@ class TestComputeEngineHttpApi(unittest.TestCase):
         self.assertEqual(roster_out["status"], "OPTIMAL")
         self.assertEqual(roster_out["total_cost"], 50)
 
-        # Negative control: mismatched travel_matrix dimensions must return HTTP 400
-        with self.assertRaises(HTTPException) as ctx:
-            optimize_vrptw(
-                VrptwRequest(
-                    stops=[StopDto(id="a", demand=1, window_start=0, window_end=20)],
-                    travel_matrix=[[0]],
-                    vehicle_count=1,
-                    vehicle_capacity=5,
-                )
+        # Negative control: mismatched travel_matrix dimensions fail DTO validation
+        with self.assertRaisesRegex(ValidationError, r"travel_matrix must be \(2x2\)"):
+            VrptwRequest(
+                stops=[StopDto(id="a", demand=1, window_start=0, window_end=20)],
+                travel_matrix=[[0]],
+                vehicle_count=1,
+                vehicle_capacity=5,
             )
+
+        valid_vrptw = VrptwRequest(
+            stops=[StopDto(id="a", demand=1, window_start=0, window_end=20)],
+            travel_matrix=[[0, 1], [1, 0]],
+            vehicle_count=1,
+            vehicle_capacity=5,
+        )
+        # Solver validation failures are translated to HTTP 400
+        with patch("main.solve_vrptw", side_effect=ValueError("invalid solver input")):
+            with self.assertRaises(HTTPException) as ctx:
+                optimize_vrptw(valid_vrptw)
         self.assertEqual(ctx.exception.status_code, 400)
 
         sim_out = simulate_queue(
