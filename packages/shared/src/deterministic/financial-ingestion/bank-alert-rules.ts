@@ -131,8 +131,11 @@ export const DEFAULT_BANK_ALERT_RULES: readonly BankAlertRule[] = [
 ];
 
 function extractSenderDomain(fromAddress: string): string | null {
-  const angleMatch = fromAddress.match(/<([^>]+)>/);
-  const addr = (angleMatch ? angleMatch[1] : fromAddress).trim().toLowerCase();
+  const open = fromAddress.indexOf('<');
+  const close = open >= 0 ? fromAddress.indexOf('>', open + 1) : -1;
+  const addr = (open >= 0 && close > open ? fromAddress.slice(open + 1, close) : fromAddress)
+    .trim()
+    .toLowerCase();
   const at = addr.lastIndexOf('@');
   if (at < 1 || at === addr.length - 1) return null;
   const domain = addr.slice(at + 1).replace(/[^a-z0-9.-]/g, '');
@@ -209,9 +212,11 @@ export function evaluateBankAlertEmail(
       : null;
 
     const reference = refMatch?.[1] ? sanitizeSpreadsheetCell(refMatch[1].trim()) : null;
-    const counterparty = cpMatch?.[1]
-      ? sanitizeSpreadsheetCell(cpMatch[1].trim().replace(/[.,;:\-]+$/, ''))
-      : null;
+    let counterpartyRaw = cpMatch?.[1] ? cpMatch[1].trim() : '';
+    while (counterpartyRaw.length > 0 && '.,;:-'.includes(counterpartyRaw[counterpartyRaw.length - 1])) {
+      counterpartyRaw = counterpartyRaw.slice(0, -1);
+    }
+    const counterparty = counterpartyRaw ? sanitizeSpreadsheetCell(counterpartyRaw) : null;
     const accountSuffix = acctMatch?.[1] ?? null;
 
     const isAuthenticated = Boolean(email.auth.dkimPassed && email.auth.spfPassed);

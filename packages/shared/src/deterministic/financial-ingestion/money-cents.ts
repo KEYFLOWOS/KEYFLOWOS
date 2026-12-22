@@ -74,12 +74,12 @@ export function parseMoneyToCents(
   }
 
   // Strip common ISO currency codes and currency symbols (prefix or suffix).
-  s = s.replace(/^(?:TT\$|US\$|CA\$|AU\$|EC\$|JM\$|BB\$|TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|[$£€])\s*/i, '');
-  s = s.replace(/\s*(?:TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|CR|DR)$/i, (match) => {
-    const token = match.trim().toUpperCase();
+  s = s.replace(/^(?:TT\$|US\$|CA\$|AU\$|EC\$|JM\$|BB\$|TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|[$£€])/i, '').trimStart();
+  s = s.trimEnd().replace(/(?:TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|CR|DR)$/i, (match) => {
+    const token = match.toUpperCase();
     if (token === 'DR') sign *= -1;
     return '';
-  });
+  }).trimEnd();
 
   // Leading or trailing sign
   if (s.startsWith('-')) {

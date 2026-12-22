@@ -712,7 +712,7 @@
         "E10"
       ],
       "reviewDepth": "MIT repository architecture & Fellegi-Sunter math verified for UH-03 specification",
-      "admissionStatus": "TARGET_CANDIDATE",
+      "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
       "productionStatus": "NOT_VERIFIED"
     },
@@ -737,7 +737,7 @@
         "E09"
       ],
       "reviewDepth": "Apache-2.0/MIT architectures verified for UH-02 specification",
-      "admissionStatus": "TARGET_CANDIDATE",
+      "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
       "productionStatus": "NOT_VERIFIED"
     },
@@ -762,7 +762,7 @@
         "E09"
       ],
       "reviewDepth": "Normative MCP 2026-07-28 spec and Apache-2.0 scanner verified for UH-07 specification",
-      "admissionStatus": "TARGET_CANDIDATE",
+      "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
       "productionStatus": "NOT_VERIFIED"
     },
@@ -786,7 +786,7 @@
         "E05"
       ],
       "reviewDepth": "MIT repositories inspected for UH-05 specification",
-      "admissionStatus": "TARGET_CANDIDATE",
+      "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
       "productionStatus": "NOT_VERIFIED"
     },
@@ -811,7 +811,7 @@
         "E09"
       ],
       "reviewDepth": "MIT/Apache-2.0 repos and Standard Webhooks spec inspected for UH-09 specification",
-      "admissionStatus": "TARGET_CANDIDATE",
+      "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
       "productionStatus": "NOT_VERIFIED"
     },
@@ -835,7 +835,7 @@
         "E04"
       ],
       "reviewDepth": "MIT repositories verified for UH-08/UH-09 specification",
-      "admissionStatus": "TARGET_CANDIDATE",
+      "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
       "productionStatus": "NOT_VERIFIED"
     }

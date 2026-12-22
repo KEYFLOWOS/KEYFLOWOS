@@ -138,8 +138,17 @@ export function extractOfxLedgerBalance(content: string): {
   readonly currency: string | null;
 } {
   const ccyMatch = content.match(/<CURDEF>([A-Z]{3})/i);
-  const ledgerBlock = content.match(/<LEDGERBAL>[\s\S]*?(?:<\/LEDGERBAL>|<AVAILBAL>|<\/STMTRS>)/i);
-  const amtMatch = ledgerBlock?.[0].match(/<BALAMT>([^<\r\n]*)/i);
+  const lower = content.toLowerCase();
+  const start = lower.indexOf('<ledgerbal>');
+  let ledgerSlice = '';
+  if (start >= 0) {
+    const endCandidates = ['</ledgerbal>', '<availbal>', '</stmtrs>']
+      .map((tag) => lower.indexOf(tag, start + '<ledgerbal>'.length))
+      .filter((idx) => idx >= 0);
+    const end = endCandidates.length > 0 ? Math.min(...endCandidates) : content.length;
+    ledgerSlice = content.slice(start, end);
+  }
+  const amtMatch = ledgerSlice.match(/<BALAMT>([^<\r\n]*)/i);
   const closingCents = amtMatch ? parseMoneyToCents(amtMatch[1]) : null;
   return {
     closingCents,
@@ -168,13 +177,16 @@ export interface Camt053ParseResult {
   readonly conservation: StatementConservationReport;
 }
 
+const XML_ENTITY_MAP: Readonly<Record<string, string>> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+};
+
 function decodeXmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'");
+  return text.replace(/&(amp|lt|gt|quot|apos);/g, (_, name: string) => XML_ENTITY_MAP[name] ?? _);
 }
 
 function xmlTagValue(block: string, localTag: string): string | null {
