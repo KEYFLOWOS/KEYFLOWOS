@@ -18,7 +18,7 @@ function service(proposal: Record<string, unknown>) {
   return svc as GenomeRecommendationOutcomeService;
 }
 const MONEY = { actionType: 'EXECUTE_TOOL', toolName: 'commerce.create_invoice', title: 'Invoice Acme', payload: {} };
-const TASK = { actionType: 'CREATE_TASK', module: 'crm', title: 'Call Kerry back', payload: {} };
+const TASK = { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', title: 'Call Kerry back', payload: {} };
 
 describe('execution status of a linked KEY proposal (D-238, round 4)', () => {
   it('RED-BEFORE: a reader without revenue read is not answered a financial proposal\'s result or money failure reason', async () => {
