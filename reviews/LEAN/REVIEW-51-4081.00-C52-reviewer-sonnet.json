@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C52",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4081.00-L493c1.json",
+  "sha256": "574c4f3c80d4bd7399979eb6179f241a2406d1c9f5a1b8ecab3a15c9dddc1d80"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-4081.00-L493.json",
+  "sha256": "a1ed2472dc6a18c4e95b997f7927075a29ec70ba9a886e913859cb80f8e8717d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "roleAccess[2].why still says 'completed from the booking drawer' and productGaps[16].product says a CONFIRMED booking is marked Complete; both are true and are not journey branches."
+ ],
+ "checked": "C10b and C16, machine tool setters. Original sha256 equals the chunk's. Own script (scripts/rv.py): 3 differences outside revision, equal to the 3 revision.changes with exact old/new; replay gives the new file; prior null, batch and authorSession unchanged, reason names C10b and C16. No statusChanges; statuses unchanged; 0 covered, 1 partial (10219), 20 missing reproduce. C10b: 'by analogy' wording is in productGaps[16].followUp and notes.followUps, the two places that cite the L097 amendment; read that amendment in drive/LEAN-L097-followups.json and it is about wind farms. C16: journey[4] is the one journey branch marking the booking Complete; at b6402d5724 the drawer shows Confirm for PENDING (:704-711 region) and Complete for CONFIRMED (:726-733), and Booking.status defaults to PENDING. Searched all strings for Complete/CONFIRMED wording and for changing row ids: none states a changing row's old rating (31-9093.00 row 4296 named is not a changing row). lean_check LEAN_OK, lane_check LANE_OK."
+}

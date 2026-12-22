@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C60",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9161.00-L509c1.json",
+  "sha256": "346806b6e556777cacd1effbfed30ed2aa46f99f12f485746507198f788d306b"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-9161.00-L509.json",
+  "sha256": "1690b870200eff0162e60d5742e22fd180136ce655de15f2318fe66c1830afb0"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 1690b870 equals the chunk's value; revision.of/ofSha256/r right, prior null, batch and authorSession unchanged, reason names C26 only. Own leaf walk: two differing leaves (records[3].basis, toolsNote), both listed with exact old/new; replay equals the new file. 27 rows all missing by script, statuses unchanged. C26 basis: opened FU-ATLAS-RECORD-FILING in drive/LEAN-L011-followups.json; it holds attaching a file to a contact, invoice or booking, which covers the per-job drawing. C26 toolsNote: software_skills.csv:31047 puts Work inspection software under Industrial control software, so the added exclusion is accurate and the product is now named once, in the 'not claimed' list; 58 software rows for the occupation recounted. Unchanged cites in the toolsNote read at b7fa1bc74d (commerce.controller.ts:1588-1591, commerce-actions.dto.ts:117-128, v1-modules.ts:515). No rating changes; no payload sentence cites a row in ALL_CHANGING_ROWS (hits for 3023 and 991 are hash substrings). The L101c3 4296 reverse check is not a changing row. lean_check LEAN_OK; lane_check LANE_OK."
+}

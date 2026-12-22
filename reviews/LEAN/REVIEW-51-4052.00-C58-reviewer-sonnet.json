@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C58",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4052.00-L518c1.json",
+  "sha256": "7d9117dd51a2b8518788d2673f67d1aa7dedbec1ebb0fbc1947dd35e63f809a7"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-4052.00-L518.json",
+  "sha256": "8687c63ec69d79456bb8b9196232b359a7e87aa18593d3a01c0dd240188d7339"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "C34 also speaks of a surplus L097 holder mention; this payload holds none, so nothing to drop here (the followups file is out of scope for this review)."
+ ],
+ "checked": "revision.of/ofSha256 match the chunk's certified payload (sha256 recomputed). Own leaf walk (review/scripts/check.py): one differing leaf, roleAccess[5].why, listed with exact old and new; replay of revision.changes over the certified payload gives the new file; prior null as the certified payload has no revision; batch and authorSession unchanged; reason names C34 only. git show at 08126e4b7b and b7fa1bc74d: bookings.controller.ts:138-147 is the bookings-write status route (marking Complete), :170-179 the notes route; the remaining 170-179 cite (records[2].basis) accompanies the free-text notes field. C34's L097 holder mention: every string searched, L097 appears here only as the L097c3 15823 precedent, not as a holder. No status change listed or made; 0 covered, 0 partial, 16 missing reproduces productGaps and productGapsNote. No new wording beyond the line range, so no new absolute or law claim. Sweep: ALL_CHANGING_ROWS.json row ids searched in all strings, no rated citation of a changing row. lean_check LEAN_OK; lane_check LANE_OK."
+}

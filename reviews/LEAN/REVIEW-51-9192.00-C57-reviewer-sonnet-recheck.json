@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C57",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9192.00-L516c1.json",
+  "sha256": "87a3434f6389ff779abb565cdcd3a6a2df05779dc2c20b1485a1c8887275e39b"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-9192.00-L516.json",
+  "sha256": "e05dfcc24d188b181a695f220e844dccbbbdc0c9c116f04f43d69f3fe25263f7"
+ },
+ "holdReview": {
+  "file": "REVIEW-51-9192.00-C57-reviewer-sonnet.json",
+  "sha256": "05dfd9a91e86190efffe55a425b52bce6338fe3c2aff8a036b1b90acbd5b651f"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "records",
+    6,
+    "basis"
+   ],
+   "text": "The basis of the not-held log record still lists L046, L207, L083 and L265 without L304 point (1) or the analogy marks; optional to align."
+  }
+ ],
+ "checked": "Re-check of the repaired file, in full. Original sha256 e05dfcc2 matches revision.ofSha256; r c1; reason names C32; prior null as the original has no revision; batch and authorSession unchanged. Leaf walk and replay: 3 changed leaves (productGaps[5].followUp, notes.followUps, productGapsNote), all listed with exact old/new; replay gives the new file with the same key order. notes.followUps now agrees with row 14375: no named draft holds a cycle time per load and no amendment is proposed, L304 point (1) named, L207, L304 and L265 marked by analogy; the old 'left to the L207 readings per run' clause is gone. Other 'cycle time' strings read: none says a draft holds it. productGaps recounted: 0 covered, 1 partial, 10 missing. No status change. ALL_CHANGING_ROWS ids: the one whole-number hit (17731) is a task_statements.csv line number, not a rating citation. lean_check LEAN_OK; lane_check LANE_OK. The followups.json companion file was not reviewed (out of scope)."
+}

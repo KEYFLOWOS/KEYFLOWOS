@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C52",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-19-2011.00-L492c1.json",
+  "sha256": "5dc259f923c2172ddb1fa34c36ed4a6443ff01abcd0f42396a23458969c305c0"
+ },
+ "originalPayload": {
+  "file": "LEAN-19-2011.00-L492.json",
+  "sha256": "6f9241936be0d9db4696622a27c542c77cb34bc82a081c75dd9b2d782c23aa62"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "roleAccessNote changes '(7529)' to '(context to 7529)'. The old text did not say the rating rested on the generator; accepted as the parallel of the '(row 7529)' tag C15 ordered dropped from roleAccess[3].why. A strict reading of the brief's C52 note could treat it as extra rewording.",
+  "toolsNote, records[2], mechanismNote and notes.followUps still tie the generator to row 7529 ('counterpart in part', fields held, 'gaps of the partial row'). None states that the rating rests on it, so left as is."
+ ],
+ "checked": "C15, astronomers. Original sha256 equals the chunk's. Own script (scripts/rv.py): leaf walk finds 7 differences outside revision, equal to the 7 revision.changes with exact old/new; replay over the certified payload gives the new file; prior null, batch and authorSession unchanged, reason names C15. Chunk has no statusChanges; every status is unchanged; counts 0 covered, 1 partial (7529), 16 missing reproduce. The three C15 instructions are applied (productGaps[11].product generator sentence moved to context, journey[3] marked context, roleAccess[3].why '(row 7529)' dropped). scopeStatement, productGapsNote and journeyNote each said the partial rested on the generator, so their rewording is needed. Read at b6402d5724: crm.controller.ts contact and note guards, commerce.controller.ts invoice and payment guards, documents.controller.ts:21, the document status options at page.tsx:909-912, the generate call and Tone select in documents-tab.tsx. Searched payload strings for row ids in ALL_CHANGING_ROWS.json: hits are hashes, filenames or unrelated occupation codes, no statement of a changing row's old rating. lean_check LEAN_OK, lane_check LANE_OK."
+}

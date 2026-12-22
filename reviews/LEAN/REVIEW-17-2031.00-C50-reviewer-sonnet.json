@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C50",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-17-2031.00-L482c1.json",
+  "sha256": "47bf66886d38b2d9f422966f31767dc9e6fdf4598ea0745ca7d2ee512aceb6cc"
+ },
+ "originalPayload": {
+  "file": "LEAN-17-2031.00-L482.json",
+  "sha256": "0bcbe3302a6f76452407393ad269f8fec4159eb22ef61eda4d3c1eba9df706d7"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "records",
+    1,
+    "name"
+   ],
+   "text": "The record name still lists 'project plan' beside a basis citing 21855 as partial. It names what a document can hold and states no rating ground, so it is not held."
+  }
+ ],
+ "checked": "C09 wording for row 21855. Both sha256s verified; revision fields; typed leaf walk and replay: two changed leaves (productGaps[16].product, scopeStatement), both listed. The plan's replacement text is present verbatim. The further rewording in row 16 is judged required: after the replacement, the old relative clauses would attach 'issues to the client' and 'do in part' to the planning, and 'rated partial on the written documents' would still cover the plan. The scopeStatement label change is judged required: '21855 (project plans and capital spending requests), each on the written document the task names' would say the partial rests on plans. Neither adds content. Rating stays partial on the capital spending request the task names (own read of the task and whole row; plan missing within the row, F8). 5 partial and 25 missing match productGapsNote and scopeStatement; no status changed. Plan and 21855 mentions in records, journey, approvals, toolsNote, roleAccess and productGapsNote read. No ALL_CHANGING_ROWS id found in the payload by loose scan. Row 16 code cites read with git show at the payload pin b6402d5724 (scripts/cites.py, first lines of each range) and they point at what the row says. lean_check LEAN_OK; lane_check LANE_OK."
+}

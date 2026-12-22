@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C58",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4072.00-L518c1.json",
+  "sha256": "e04cefec99ffd3c3585f386ec1da97015f232997cdeac5f8585354251302ca1c"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-4072.00-L518r2.json",
+  "sha256": "4ef37a89b2878edb85c7b4b1054ac09784b27e5c983c96a654256e059406a132"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "C35's L097 removal from the 10184 holders belongs to LEAN-L518-followups.json, handled in a separate step (not reviewed here)."
+ ],
+ "checked": "revision.of/ofSha256 match the chunk's certified payload (sha256 recomputed). Own leaf walk (review/scripts/check.py): three differing leaves (productGaps[18].product, productGaps[21].product, records[4].basis), each listed with exact old and new, each only 535-547 -> 534-564; replay gives the new file; revision.prior equals the certified r2 revision object; batch and authorSession unchanged; reason names C35 only. git show of fulfillment-po-inventory.delegate.ts at 08126e4b7b and b7fa1bc74d: 514-516 require a reorder level and compute available stock, 534-548 is the out-of-stock branch and 549-564 the low-stock branch, so the sentence's cite now covers both. No 535-547 remains outside revision history. L097 appears in the payload only as the L097c3 15823 precedent and in prior history, not as a holder of row 10184. No status change listed or made; 0 covered, 3 partial (10184, 10189, 10199), 26 missing reproduces productGaps, productGapsNote and scopeStatement. Sweep: ALL_CHANGING_ROWS.json row ids searched in all strings, no rated citation of a changing row. lean_check LEAN_OK; lane_check LANE_OK."
+}

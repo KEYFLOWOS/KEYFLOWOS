@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C51",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-19-2012.00-L490c1.json",
+  "sha256": "275761b5ec6ba51dd172bc93587ff7cc5160952bc5cde3fe8d03d52609f5d1da"
+ },
+ "originalPayload": {
+  "file": "LEAN-19-2012.00-L490.json",
+  "sha256": "71687fb0730aac663fa2dc119b26d810f900f7c2c5400461b081f9a8e3c7b860"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "The scopeStatement sweep change is tagged C12 although it follows from C09.",
+  "The same sentence still calls it 'the split precedent on project-plan rows', although after this pass the rows it names are all missing.",
+  "'since corrected to missing' holds only once the L066 and L058 correction revisions are certified."
+ ],
+ "checked": "Item C12. revision.of/ofSha256 match the chunk and the file on disk; prior equals the original's revision; batch and authorSession unchanged; reason names C12. Own leaf walk (scripts/rv.py): differences outside revision are records[2].fields[1], scopeStatement and timing.correctionUtc, all listed with exact old and new; replay gives the new file exactly. The download claim checked with git show at b6402d5724 and b7fa1bc74d: handleDownload (documents/[instanceId]/page.tsx:702 onward) returns early only when there is no document, writes the current version's sections to a .txt and tests no status; its button (:1119) has no disabled condition. Searched every string for 'approved' and 'download': the other mentions (the journey branch that approves and then downloads, productGaps, approvals) stay true. Sweep: the scopeStatement rows L066c2 21466 and L058c3 16170 are both partial to missing in ALL_CHANGING_ROWS.json and the rewritten sentence says so; no other sentence states the old rating of a changing row. It rewrites the existing sentence and adds no new cross-reference. productGaps unchanged: 1 partial (21174), 15 missing by script. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK."
+}

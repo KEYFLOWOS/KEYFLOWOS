@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C56",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4021.00-L514c1.json",
+  "sha256": "ad0cca2e05a5cd7b5ad58dff05802ce857cccec00504af9b4146b90bd74b9698"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-4021.00-L514r2.json",
+  "sha256": "0c052267a1640594d4801afff5ea243dbc664bd8ce9c1f34d99ddcd5ba8eccbe"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "'a record with a reorder level also appears on the page's alerts' relies on the preceding low or zero clause; the alert is raised only when quantity less reserved is at or below the reorder level.",
+  "records/toolsNote wording 'a new stock record (SET, ...)' does not say that no movement is written for an opening quantity of zero (pre-existing, not part of C31)."
+ ],
+ "checked": "Certified sha256 equals the chunk's and revision.ofSha256; revision.prior null as in the certified payload; batch and authorSession unchanged; reason names C31. Own walk (scripts/verify.py): the one difference outside revision (row 8488 product) is listed with exact old and new, and replay gives the new file. 16 rows, 1 partial (8488), 15 missing, matching the note; no status changed. All three C31 wording changes are applied. Read with git show at pin 31d2a6d2f5 and at b7fa1bc74d: setInventoryStock returns without a movement when quantityChange is 0 (marketplace.service.ts:644) and writes createdBy for SET (:655); transfers also store the member (:3194, :3197); the alerts loop skips records with no reorderAt (fulfillment-po-inventory.delegate.ts:515); StockBadge shows Out of Stock at zero regardless of reorder level; the alerts tab says reorder levels are required. Other strings on Add Stock and movement reasons were searched and do not restate the removed claim. No ALL_CHANGING_ROWS id appears outside revision. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

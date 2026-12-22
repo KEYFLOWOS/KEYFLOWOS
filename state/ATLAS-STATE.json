@@ -643,7 +643,18 @@
   "CL-LEAN-20261222-A613-r1.json",
   "CL-LEAN-20261222-A614-r1.json",
   "CL-LEAN-20261222-A615-r1.json",
-  "CL-LEAN-20261222-A616-r1.json"
+  "CL-LEAN-20261222-A616-r1.json",
+  "CL-LEAN-20261222-A617-r1.json",
+  "CL-LEAN-20261222-A618-r1.json",
+  "CL-LEAN-20261222-A619-r1.json",
+  "CL-LEAN-20261222-A620-r1.json",
+  "CL-LEAN-20261222-A621-r1.json",
+  "CL-LEAN-20261222-A622-r1.json",
+  "CL-LEAN-20261222-A623-r1.json",
+  "CL-LEAN-20261222-A624-r1.json",
+  "CL-LEAN-20261222-A625-r1.json",
+  "CL-LEAN-20261222-A626-r1.json",
+  "CL-LEAN-20261222-A627-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -5978,6 +5989,94 @@
   },
   {
    "file": "CL-LEAN-20261222-A616-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A617-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A618-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A619-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A620-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A621-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A622-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A623-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A624-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A625-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A626-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A627-r1.json",
    "before": 705,
    "after": 705,
    "admitted": 0,

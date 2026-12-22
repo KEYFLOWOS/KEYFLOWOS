@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D66b-FU",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-L516-followups-c1.json",
+  "sha256": "54285d61f2bf11a27b727a3409e5aa7d269656fd355d51f10c661943e876aa61"
+ },
+ "originalPayload": {
+  "file": "LEAN-L516-followups.json",
+  "sha256": "40cc7d6e6e1cd8245c4070e36851407c463af7e63c39ce055bdd68d6e8b228ac"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": [
+  "revision.of/ofSha256 matches the certified source in src/ (own script)",
+  "every difference outside revision is listed with exact old/new; replaying the changes on the source reproduces the file, key order unchanged",
+  "revision.prior equals the source's revision (null where it has none)",
+  "no follow-up validator exists (lean_check/lane_check reject follow-up files and originals alike, as stated in the task; not run here); not a hold",
+  "no new product code claim or line cite is introduced by the changes, so no pin read was needed",
+  "C32: L304 point (1) named; L207, L304 and L265 marked applied by analogy (drafts read in drive/)",
+  "rowsNote, checkedAgainst and amendsDraftsNote say no draft named holds a cycle time per load and none is proposed",
+  "the custom-fields part of C32 is in the dossier's productGapsNote; the follow-up file has no such claim",
+  "agrees with C57/LEAN-51-9192.00-L516c1.json row follow-up and notes.followUps"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C59",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-3093.00-L485c1.json",
+  "sha256": "2a0782ee03e23205800a65c7fc023d56d6affeab471517dc71e0932720aef64d"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-3093.00-L485.json",
+  "sha256": "50e323ee4c8636011cfa6a6242e927d1dfd429684f5707b588d5fd0258577966"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "notes.followUps: the inserted clause runs into 'and, for weights' without a closing comma ('...applied here by analogy and, for weights, ...').",
+  "The inserted appositive 'written for wind turbines' follows the draft name, so it can read as describing the L055 draft; it describes the L097 amendment. The wording is the plan's C10b text.",
+  "The sweep sentences rest on L089c4, which is part of this pass; record L485c1 with or after it."
+ ],
+ "checked": "51-3093.00: original sha256 equals chunk and revision.ofSha256; own leaf-diff found no unlisted or unchanged-listed path and replay gives the new file; prior null as before; batch L485 and authorSession unchanged; reason names C10b only. No status changed (1 partial 4944, 16 missing, matching productGapsNote). C10b text is in followUp of productGaps 5 and 10 and in notes.followUps, matching the plan's three named fields; L097 amendment read and is for wind energy. Sweep: the L089c3 statements in productGaps 0, 2, 4 and productGapsNote (rows 18722, 18723, 2170) checked against corrected L089c4, which rates all three missing; 'was partial in L089c3 ... rates it missing' rewrites the now-false sentence and adds no new sentence; L089c3 mentions in derivedFrom and precedentsUsed state no rating. Every changing row id searched in the payload. No cite changed; no new absolute. lean_check LEAN_OK, lane_check LANE_OK."
+}

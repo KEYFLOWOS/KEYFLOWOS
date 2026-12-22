@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D66b-FU",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-L513-followups-c1.json",
+  "sha256": "d60454b18cdd6be87154e0ae601b06367eaf7d03c2f90b435cacc6d5089fed37"
+ },
+ "originalPayload": {
+  "file": "LEAN-L513-followups.json",
+  "sha256": "a124cdff556d550cf2510ad1d63c739ffcb00c057c8fa493995129da5408c751"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "The new clause in checkedAgainst says 'the grade on the printed label' twice in one sentence; wording only."
+ ],
+ "checked": [
+  "revision.of/ofSha256 matches the certified source in src/ (own script)",
+  "every difference outside revision is listed with exact old/new; replaying the changes on the source reproduces the file, key order unchanged",
+  "revision.prior equals the source's revision (null where it has none)",
+  "no follow-up validator exists (lean_check/lane_check reject follow-up files and originals alike, as stated in the task; not run here); not a hold",
+  "no new product code claim or line cite is introduced by the changes, so no pin read was needed",
+  "C28: checkedAgainst, rowsNote and amendsDraftsNote say no cited draft puts the grade on the printed label and that the L040 intake ticket holds it",
+  "L137 label fields (no grade), L040 point (1) and label mentions in the L040, L070, L398 and L005 price-label drafts searched and read",
+  "the L137 grade amendment is deferred, not proposed here, as the plan asks",
+  "agrees with C56/LEAN-45-2041.00-L513c1.json"
+ ]
+}

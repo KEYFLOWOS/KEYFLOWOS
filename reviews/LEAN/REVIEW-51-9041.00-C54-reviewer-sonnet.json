@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C54",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9041.00-L503c1.json",
+  "sha256": "fe3f214186989b4af0c7b15dadac062e787d2491c28d79afde1f84a743448391"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-9041.00-L503.json",
+  "sha256": "8b5316ffb1469fc2d41b133bf9db02b66b730a8a4d1296970c29ae22e037f6a4"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "toolsNote",
+   "text": "'a run can only be a calendar event or a booking' is a new 'only' (wording prescribed by plan item C20a). A dated contact task can also hold it; it is projected to the calendar at main (apps/server/src/modules/calendar/projection-mappers.ts:274, backfill.ts:224-249), so it reads as a calendar entry. Softer wording would be 'can be kept as, for example, a calendar event or a booking'."
+  }
+ ],
+ "checked": "Original sha256 matched the chunk and revision.of/ofSha256. review/scripts/check.py: the one leaf that differs outside revision is toolsNote; it is listed with exact old and new; replay gives the new file; prior null equals the certified revision; batch and authorSession unchanged; reason names C20a. The new wording equals item C20a's proposedChange. No productGaps status changed (2 partial, 24 missing; matches productGapsNote). No statusChanges rows for this payload. ALL_CHANGING_ROWS sweep: no changing row id is present; the one changing occupation named (49-3042.00) is cited through row 3001, which does not change. Read calendar.controller.ts:448-451 at b7fa1bc74d (event creation). lean_check LEAN_OK, lane_check LANE_OK."
+}

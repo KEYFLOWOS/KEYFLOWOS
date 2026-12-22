@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C59",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-3091.00-L479c1.json",
+  "sha256": "5356b9ee32d157e8edfa84b598c6141a74b1615ab3c077fb0804dad2f6e5f58e"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-3091.00-L479.json",
+  "sha256": "978b20f0de5bcc869cc23b673f5ee3be9a05523891d2f75221e1ca9fad794559"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "notes.followUps: the inserted clause runs into 'and, for weights' without a closing comma ('...applied here by analogy and, for weights, ...').",
+  "The inserted appositive 'written for wind turbines' follows the draft name, so it can read as describing the L055 draft; it describes the L097 amendment. The wording is the plan's C10b text."
+ ],
+ "checked": "51-3091.00: original sha256 equals chunk and revision.ofSha256; own leaf-diff (scripts/diff.py) found no unlisted or unchanged-listed path and replaying changes gives the new file; prior null as before; batch L479 and authorSession unchanged; reason names C10b only. No status changed (1 partial 10063, 18 missing, matching productGapsNote). C10b text is in followUp of productGaps 3 and 4 and in notes.followUps, every L097 mention in the payload; drive/LEAN-L097-followups.json amendment to FU-ATLAS-METER-READINGS read, it is written for wind energy. Sweep: row 20819 sentence and productGapsNote deletion checked against corrected L317c1 (20819 missing; 11927, 11928, 11929, 11931 partial) and L209c1 (8783, 8789, 8791 partial), none resting on damaged or expired goods, so both are minimal fixes of statements the pass makes false. Every changing row id searched in the payload. No cite changed; no new absolute. lean_check LEAN_OK, lane_check LANE_OK."
+}

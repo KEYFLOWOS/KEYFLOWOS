@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C53",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-7011.00-L496c1.json",
+  "sha256": "286aaff10ab1748d9f8c87ad6a039166d8f75adbd04b6416c188bf8ff2af406a"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-7011.00-L496.json",
+  "sha256": "e3dfca53b95532f42d54b82cb0bc0b6c2a6f2a59200e80784cd336239bcb17aa"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "reason": "The new wording says the Gmail send and contact note are 'named on the row as context'; row 20822 names both as routes under 'What v1 pages do' without using the word 'context'. The statement follows the note's own rating rule and the plan's proposed wording; no change required."
+  }
+ ],
+ "checked": "Item C18. Both sha256 values match (original = chunk and revision.ofSha256). Own script C53/review/scripts/rv.py: the only leaf differing outside revision is productGapsNote (two phrases); revision.changes lists it with exact old and new, replay gives the new file, prior is null as in the original, batch and authorSession unchanged, reason names C18. Statuses unchanged; 20 rows = 0 covered, 1 partial (20822), 19 missing, matching productGapsNote and scopeStatement. Read row 20822 in full: partial on the written specification drafted with the document generator; the email and contact note are not what the duty asks, so the new wording agrees with the row and with the note's Gmail rule. Searched scopeStatement, journeyNote, journey, records, roleAccess, mechanismNote and toolsNote for a remaining claim that the partial rests on Gmail or a contact note: none found. Sweep: no rating sentence about a row in ALL_CHANGING_ROWS.json. No new absolute word in the changes. lean_check LEAN_OK; lane_check LANE_OK."
+}

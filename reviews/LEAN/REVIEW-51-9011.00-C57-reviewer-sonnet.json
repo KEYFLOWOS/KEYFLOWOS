@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C57",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9011.00-L515c1.json",
+  "sha256": "2c36cd3485f0afb85eac2bf924ec1876bf3a484e677a1869e6f42260675fe6a3"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-9011.00-L515r2.json",
+  "sha256": "8db8ac25c9f0dab34f8f49ed95d857d8f8bd2aff94a4a1fec3283fa6fbb01201"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "records",
+    3,
+    "fields",
+    2
+   ],
+   "text": "The wording is the plan's and holds for movements made from the Inventory page. That page's Movements tab also lists the business's other movements, including a legacy store-checkout 'sale' with no reason code (shown as a dash); 'movements made on this page' would be tighter."
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's 8db8ac25 and revision.of/ofSha256; revision.prior equals the original's revision; batch and authorSession unchanged. Own script: 2 changed leaves (records[3].fields[2], productGaps[23].product), both listed with exact old/new, replay gives the new file; wording matches C33's proposedChange. At c4af388346 and b7fa1bc74d read: store-order.service.ts sale movement without reasonCode; other stockMovement.create sites (delivery note SALE, sheet sync SHEET_SYNC, shipment SHIP); SET, EXCEL_IMPORT, TRANSFER, PO_RECEIPT codes; StockBadge and the alerts filter requiring reorderAt; the Movements tab. No status change; 0 covered, 2 partial (12342, 12354), 22 missing recounted. ALL_CHANGING_ROWS ids searched: the hits are digits inside hashes. lean_check LEAN_OK; lane_check LANE_OK."
+}

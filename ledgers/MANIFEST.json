@@ -3393,6 +3393,61 @@
    "file": "CL-LEAN-20261222-A616-r1.json",
    "sha256": "179395ab444d1bccff217d90159ae6b9d510f008e8a9ca60ff992fd9f1d01cee",
    "driveId": "1EZbDNXFHXdajNmeSfF4bEzN5EzrS2qk6"
+  },
+  {
+   "file": "CL-LEAN-20261222-A617-r1.json",
+   "sha256": "a3abb855246be145492167399c159af31185f434df27ac3547c56b9171ba2c2c",
+   "driveId": "1CRHPUKIVRXcQwbJ6hkLSyeD9yrzLDkec"
+  },
+  {
+   "file": "CL-LEAN-20261222-A618-r1.json",
+   "sha256": "2aeefd0029160da219ea22f43078f710fe7c94d101ce2f9db78d500e5427f9ab",
+   "driveId": "1IoTaBkYIGyzVLMOs54nQTu0p-1Sf5Zgl"
+  },
+  {
+   "file": "CL-LEAN-20261222-A619-r1.json",
+   "sha256": "36e64b9e161d750da5ef5f3a34d915d614783cc639cac492b5f459d8627cbe79",
+   "driveId": "1duWkMLBmQpKHfC7RknLD31Yj1ZSJS4i5"
+  },
+  {
+   "file": "CL-LEAN-20261222-A620-r1.json",
+   "sha256": "f09e8403902e1305e687213a58270167c69011412635dee4f7ef6ec1826fa34f",
+   "driveId": "1gPwYzWW2U5TlTlG3tnp158WSUqli4_XT"
+  },
+  {
+   "file": "CL-LEAN-20261222-A621-r1.json",
+   "sha256": "92f8d870dab97ae9fb56899160f09c28cfe9c0c03ef213118471d21e38eef877",
+   "driveId": "1kvNlYNGPma2QRPNcMbSYJQN-9-aJheps"
+  },
+  {
+   "file": "CL-LEAN-20261222-A622-r1.json",
+   "sha256": "34535a572a9e1413415bc177be5c8c3c56dacf939607629d4bb52bdcc1d97b9c",
+   "driveId": "16GdY65xt2OZrQrdpQQKCrx6t7b4RBrbN"
+  },
+  {
+   "file": "CL-LEAN-20261222-A623-r1.json",
+   "sha256": "4e6a3ea1e2da1b3b1fca77c02a96beb608215c0c69c186ea40f9bb6de7791b13",
+   "driveId": "1zXseiEnnT0FDmUn9y6OA6fpo2K5ZRphs"
+  },
+  {
+   "file": "CL-LEAN-20261222-A624-r1.json",
+   "sha256": "28afc17f2f7d9caada9c19fa7de52a91d2f33660ac07014922c172ad49ef6731",
+   "driveId": "14c94RCEgflDICZI80jcKMB4f_MQ07dUx"
+  },
+  {
+   "file": "CL-LEAN-20261222-A625-r1.json",
+   "sha256": "115cf01add27baf2316b11a2f6e6596d0e1b204d8fbbd50e9aac75661ed65df8",
+   "driveId": "109bpFb2DTtCIYJZ0VELZ6JAgKiBq2eF4"
+  },
+  {
+   "file": "CL-LEAN-20261222-A626-r1.json",
+   "sha256": "f4d01efd354c91c2bd5aa40baf0b0a1dac36136a9b2e4d16f031cb7a9fde707b",
+   "driveId": "1L_NPX9vxOCo4kk7aVMojuuEn5FykP_-G"
+  },
+  {
+   "file": "CL-LEAN-20261222-A627-r1.json",
+   "sha256": "cdefbec5fec333d70c6c8704df54964027390de385d8d5f2db32c4d5f10ef6cd",
+   "driveId": "1E4Em9XranrNkKXNP1QSKBuyKWhOzNmtv"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

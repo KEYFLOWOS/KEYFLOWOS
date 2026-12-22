@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C57",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9192.00-L516c1.json",
+  "sha256": "625668cbeba75373147a04dfc5255b0ce623752ddbc0c2df4d5b1ef89475301e"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-9192.00-L516.json",
+  "sha256": "e05dfcc24d188b181a695f220e844dccbbbdc0c9c116f04f43d69f3fe25263f7"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": [
+    "notes",
+    "followUps"
+   ],
+   "reason": "Item C32 is only partly applied. This note still says a cycle time per load 'is left to the L207 readings per run, not drafted', although the L207 amendment's readings (temperature, pressure, vacuum, level, flow rate) name no cycle time and the corrected row 14375 followUp now says no draft holds it and no amendment is proposed. The two statements contradict each other. Fix: reword this clause as the row does, list the change in revision.changes, and in the same sentence name L304 point (1) and mark L207 and L265 'by analogy'."
+  }
+ ],
+ "minorFindings": [
+  {
+   "path": [
+    "records",
+    6,
+    "basis"
+   ],
+   "text": "The basis of the not-held log record lists L046, L207, L083 and L265 but not L304 point (1), and does not mark analogy; optional to align."
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's e05dfcc2 and revision.of/ofSha256; prior null (original has no revision); batch and authorSession unchanged. Own script review/scripts/rv.py: leaf walk finds 2 changed leaves (productGaps[5].followUp, productGapsNote), both listed with exact old/new; replaying changes plus revision gives the new file. Read L304 amendment point (1) (shift entry per order and operator: made, scrapped or reworked, hours), L265 amendment (station transmitter readings), L207 amendment in /home/user/work/drive; search for 'cycle time' in the followups files finds a hit only in L203 (an unrelated warehouse note). settings/layout.tsx:28 is the Custom Fields entry at c4af388346 and b7fa1bc74d, and custom-fields/page.tsx creates definitions. No status changes listed or made; 0 covered, 1 partial, 10 missing recounted. ALL_CHANGING_ROWS ids searched: the hits are digits inside hashes. lean_check LEAN_OK; lane_check LANE_OK. L515/L516 followups files not reviewed (out of scope)."
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C51",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-53-7031.00-L486c1.json",
+  "sha256": "d25e184d5b97ca7cda84227bd57891919e9e1ce37bedba28b58b23afce24e2cb"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-7031.00-L486.json",
+  "sha256": "9695a2a6ff1e72f430785e595446b9cb71714d1f5127b36e05aac8e47176cd17"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "The 'yes' branch of the depth decision on the 15181 step already says the operator pumps water to clear the pipeline (row 15180), and the new final step says it again."
+ ],
+ "checked": "Item C11b (journey only). revision.of/ofSha256 match the chunk and the file on disk; prior equals the original's revision; batch and authorSession unchanged; reason names C11b. Own leaf walk (scripts/rv.py): the only differences outside revision are journey, journeyNote and timing.correctionUtc, all listed; replaying revision.changes over the original gives the new file exactly, so the whole-array old/new are exact. The six O*NET 31.0 tasks of 53-7031.00 (15177-15182) read from task_statements.csv: the winch step is tagged 15179, the lever/pump/boom/cutterhead step 15177 and the new pipeline-clearing step 15180; each of the six tasks now has one step; no task names invoicing. The invoice sentence moved unchanged into journeyNote as commercial context; its cited routes (createInvoice and recordPayment at revenue write) read with git show at b6402d5724 and b7fa1bc74d. Read journey, records and roleAccess for agreement; no journey step logs time. productGaps unchanged: 6 missing by script, matching productGapsNote. Sweep: searched the payload for ids and dossier tags in ALL_CHANGING_ROWS.json; no sentence states an old rating. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK."
+}

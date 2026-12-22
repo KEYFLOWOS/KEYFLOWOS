@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C55",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-2041.00-L508c1.json",
+  "sha256": "420a64d2c304b0c30515bf626498cd421c47475875f5a43c75047832a03b44c0"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-2041.00-L508.json",
+  "sha256": "af86996774e828d48d6370e54e6902062a8371d2e6d12fc68832e7af7c5027f7"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "text": "The note, and productGaps[0].product, still call L024c1 row 2929 a 'Reverse check' although this pass moves it to missing, so it no longer contrasts with this row. Neither sentence now states the old rating as current."
+  }
+ ],
+ "checked": "Original sha256 matches the chunk; revision.of/ofSha256 name it; prior null as in the original; batch and authorSession unchanged; reason names exactly C25. Own leaf walk (review/scripts/rv.py): 3 changed leaves (records[5].basis, productGaps[0].product, productGaps[22].product), each listed with exact old and new; replay gives the new file exactly. No status changes (chunk lists none); 23 missing, 0 partial, 0 covered reproduces the productGapsNote count. C25 applied as written: the fit-up and weld sentence, checked against L046 FU-ATLAS-PRODUCTION-ORDER, the L083 amendment points (1) to (5) and the L328 amendment in drive/ (none holds a fit-up or weld entry; L046 point (1) keeps only an order's responsible person or crew); the doubled calendar wording removed, brackets balance, calendar.controller.ts, create-event-dialog.tsx and event-drawer.tsx lines read with git show at 8a79663928. Sweep change on row 0: row 2929 is partial to missing in ALL_CHANGING_ROWS.json, C6/LEAN-49-1011.00-L024c2.json rates it missing and its review is PASS; the rewrite adds no new sentence. Scanned every string for other changing row ids: only 2929. LEAN_OK and LANE_OK."
+}

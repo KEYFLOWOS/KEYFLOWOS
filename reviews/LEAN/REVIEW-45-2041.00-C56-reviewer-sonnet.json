@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C56",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-45-2041.00-L513c1.json",
+  "sha256": "78e2473033cbad97603c1668b3355a23bf80dcd8118ad33653ada0f7c2302c26"
+ },
+ "originalPayload": {
+  "file": "LEAN-45-2041.00-L513.json",
+  "sha256": "1533e30d13e8ee98a480a42d6071b74bd06a49b7fc5b2238901921b4e72d7f23"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Rows 13350 and 13349 still open with 'Reverse check' on rows 20819, 20716 and 39 (now stated as corrected to missing), while productGapsNote no longer lists them as reverse checks.",
+  "Sweep edits are tagged C05 and C03 in revision.changes, while revision.reason names only the chunk item C28.",
+  "notes.followUps says 'except the grade on the printed label' and then repeats the same words; wording only.",
+  "The companion follow-ups file named by C28 was not reviewed (out of scope, separate step)."
+ ],
+ "checked": "Certified sha256 equals the chunk's and revision.ofSha256; revision.prior null as in the certified payload; batch and authorSession unchanged; reason names C28, the chunk's one item. Own walk (scripts/verify.py): the 5 differences outside revision are all listed with exact old and new, and replaying them gives the new file. productGaps statuses unchanged: 5 rows, 1 partial (13353), 4 missing, matching the note. C28: read the cited drafts L040, L070 (point 5), L331, L362, L398 amendment, L137 amendment and L005 price-label row; none puts a grade on a printed label (L137 and L005 label text has 0 'grade' hits; L362's paint mark is not a printed label), and L040 point (1) has 'the grade set and by whom' on the intake ticket. Sweep edits (productGaps 2 and 3 product, productGapsNote): each replaces a sentence or reference that gave the old partial rating of 20819, 20716 or 39; ALL_CHANGING_ROWS.json moves all three to missing, and the C27, C11 and C2 corrected payloads rate them missing with PASS reviews. Scanned every string outside revision for ids in ALL_CHANGING_ROWS: only 20819, 20716, 39 (now stated as corrected, or plain id and file lists) and a hash fragment '991'. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

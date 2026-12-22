@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C54",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-2092.00-L505c1.json",
+  "sha256": "c7556bef923537f325a7c5200039fc8338d3554c37ea3acdde76f05b68837a8a"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-2092.00-L505r2.json",
+  "sha256": "1556b13deceee79d16cb40573c36c169e5f6d6141685dd70a5b8ad2e0e7e07b4"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[3].product",
+   "text": "'659 was rated missing, since the role ... holds bookings read only' states a past reason the certified L007c2 row does not give: its own text rests on there being no record of who works the register or stockroom, and 659 was not changed by the LC-D64 pass. The role access and the rule are true today (L007c2 roleAccess: Retail supervisor bookings read; D63-consistency r3 items.4 readingApplied (1)). The wording is prescribed by plan item C22. 'is missing under LC-D64(1) as applied, since ...' would be exact."
+  },
+  {
+   "path": "revision.changes[1].rule",
+   "text": "The sweep change is tagged C05 while revision.reason names only C22."
+  },
+  {
+   "path": "productGaps[0].product",
+   "text": "The parenthesis still gives the superseded rating and ledger (partial, A269) before the appended clause; true as history, and L024c2 (row 2929 missing) now supersedes it."
+  },
+  {
+   "path": "toolsNote",
+   "text": "Pre-existing and outside this pass's items: 'no v1 page draws or schedules production' is the same kind of wording C20a corrects in 51-9041.00, while row 8469 keeps assignments as bookings."
+  }
+ ],
+ "checked": "Original sha256 matched the chunk and revision.of/ofSha256. review/scripts/check.py: two leaves differ outside revision (productGaps[0] and [3] product), both listed with exact old and new; replay gives the new file; prior equals the certified r2 revision; batch and authorSession unchanged. C22: the reason was replaced, the 'L304 and L186c3' clause kept and the correction-candidate clause dropped, as the item says; checked against LEAN-41-1011.00-L007c2.json (row 659 missing, supervisor bookings read) and D63-consistency r3 items.4. Sweep on row 20157: judged a minimal fix, not added content, since it only states that the cited L024c1 row 2929 is now rated missing, without which the sentence citing it as partial would be stale; confirmed in the certified C6 revision LEAN-49-1011.00-L024c2.json (row 2929 missing, review PASS). Statuses unchanged (2 partial: 8469, 20161; 9 missing; matches productGapsNote). ALL_CHANGING_ROWS sweep: the one changing row referred to is 2929 (the '39' hit is the code 39-5094.00); other mentions of it state no rating. lean_check LEAN_OK, lane_check LANE_OK."
+}

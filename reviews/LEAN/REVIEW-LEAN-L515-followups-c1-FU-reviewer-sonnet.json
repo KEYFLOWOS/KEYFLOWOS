@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D66b-FU",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-L515-followups-c1.json",
+  "sha256": "5c2d4a669ff8f1aa53c7e881c2515d7bd33efc6622269dfdbbf10e31907f7037"
+ },
+ "originalPayload": {
+  "file": "LEAN-L515-followups.json",
+  "sha256": "5fcdaf357d16a9fff03245cca45135e19d8e50a4bdf3d08ebe582f7474fb8dea"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "checkedAgainst still names the L265 amendment without its own 'by analogy' (the '(by analogy)' before it follows the L317 points). The plan's evidence names amendsDraftsNote only, so not held."
+ ],
+ "checked": [
+  "revision.of/ofSha256 matches the certified source in src/ (own script)",
+  "every difference outside revision is listed with exact old/new; replaying the changes on the source reproduces the file, key order unchanged",
+  "revision.prior equals the source's revision (null where it has none)",
+  "no follow-up validator exists (lean_check/lane_check reject follow-up files and originals alike, as stated in the task; not run here); not a hold",
+  "no new product code claim or line cite is introduced by the changes, so no pin read was needed",
+  "C32 L515 clause: amendsDraftsNote now marks the L265 amendment as written for broadcast transmitter readings and applied by analogy (drive/LEAN-L265-followups.json read)",
+  "C33: the file makes no reason-code or reorder-level claim, so no change is due",
+  "agrees with C57/LEAN-51-9011.00-L515c1.json productGaps[4].followUp"
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C55",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-19-4051.00-L510c1.json",
+  "sha256": "60680af02e12cb50f9bd9353120df47349ad3dc3c314e1a8883434e78a823dc4"
+ },
+ "originalPayload": {
+  "file": "LEAN-19-4051.00-L510.json",
+  "sha256": "5de0456981b56b56472c663f9bbf4bb6090e2deecdb81da63987be0e2f7fb842"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "scopeStatement"
+   ],
+   "text": "The paraphrase of L200 point (1) lists the installation contractor among the generating-plant routes; the draft ties that contractor to a carrier's work orders. notes.followUps has the same wording."
+  },
+  {
+   "path": [
+    "journeyNote"
+   ],
+   "text": "The DRAFT-invoice sentence omits that none is drawn where the booking already has an invoice or the deposit covers the price (bookings.service.ts issueFinalInvoice), and does not say how per-shift drafts relate to the month-end invoicing step."
+  },
+  {
+   "path": [
+    "productGaps",
+    5,
+    "followUp"
+   ],
+   "text": "Unchanged rows 5, 9, 11 and 15 (indexes) put 'radiological records' under L433 point (2), which names operating, dose, test and environmental records; this is outside what C27 names."
+  },
+  {
+   "path": [
+    "records",
+    4,
+    "basis"
+   ],
+   "text": "Tying point (2) only to 'operating records' under-states it, since it also names dose, test and environmental records. It follows the plan's wording."
+  }
+ ],
+ "checked": "Original sha256 matches the chunk; revision.of/ofSha256 name it; prior null as in the original; batch and authorSession unchanged; reason names exactly C27. Own leaf walk (review/scripts/rv.py): 5 changed leaves (productGaps[4].followUp, records[4].basis, journeyNote, scopeStatement, notes.followUps), each listed with exact old and new; replay gives the new file exactly. No status changes; 16 missing reproduces the productGapsNote count. C27 applied: operating against clearance records on row 22312 and records[4] matches L433 point (2) as read in lean-L433/followups.json; the journey keeps the 22308 tag on steps 0 and 4 and says so; the added invoice sentence checked at pin 8a79663928 (bookings.service.ts:719, 734, 990; commerce.service.ts:669 status DRAFT). The L438 quote is verbatim from lean-L438/followups.json (the plan's wording is not in the draft, so quoting the draft is right); L200 point (1) read in drive/LEAN-L200-followups.json. Companion follow-ups file not reviewed (out of scope). Searched every string for L200/L433/L438 paraphrases, clearance wording and changing row ids: no old rating restated. LEAN_OK and LANE_OK."
+}

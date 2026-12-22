@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C50",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-25-1067.00-L442c1.json",
+  "sha256": "bbc75d5e12eb104312242c8f5ea68eb3a967058a21c4ba7c3779338ce38e335d"
+ },
+ "originalPayload": {
+  "file": "LEAN-25-1067.00-L442.json",
+  "sha256": "6ec7f7ae75bebbd6b1d9f3a1ec109c58a37ed1f38315ca11a933756597298835"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    20,
+    "product"
+   ],
+   "text": "Row 6088 (select and obtain materials and supplies) is not strictly a record a head keeps; its partial rests on the purchase record. The plan's item C01 names it and the row's followUp already names 6082 and 6088, so no change is asked."
+  }
+ ],
+ "checked": "C01 only. Both sha256s verified against the chunk; revision.of/ofSha256/prior/reason; typed leaf walk and replay (scripts/verify.py): one changed leaf, productGaps[20].product, (6384, 6387) to (6082, 6088); batch and authorSession unchanged; no status changed; counts 7 partial and 17 missing match productGaps and productGapsNote; rows 6082 and 6088 are partial in this file and their statements match task_statements.csv; 6384/6387 appear nowhere else outside revision; no id from ALL_CHANGING_ROWS.json found in the payload by loose scan, and no 25-1 row is changing; the changed text adds no absolute and no legal claim; lean_check LEAN_OK; lane_check LANE_OK."
+}

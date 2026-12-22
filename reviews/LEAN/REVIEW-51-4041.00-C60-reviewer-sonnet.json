@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C60",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4041.00-L491c1.json",
+  "sha256": "d17a5188c4cc3c7d2e95e766246d6b73febffcd6ac24076f03f8c137f214b1c6"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-4041.00-L491.json",
+  "sha256": "1a4171bc3aa84f82b0bdfe5d9ab1d5d7d5b54560ac58f8d4c17d299dcd4a44ab"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "revision.changes[1..2].rule",
+   "reason": "Sweep entries are labelled C05, which is not one of this dossier's chunk items (C14); revision.reason correctly names C14 only and lane_check passes."
+  },
+  {
+   "path": "productGaps[13].product",
+   "reason": "The sweep rewrite adds a pointer to the correction plan; it restates the rating of 3003 rather than adding a new claim. It depends on the 3003 correction being certified in this pass."
+  }
+ ],
+ "checked": "Original sha256 1a4171bc equals the chunk's value; revision.of/ofSha256/r right, prior null (original has no revision), batch and authorSession unchanged, reason names C14 only. Own leaf walk (review/scripts/rv.py): three differing leaves (productGaps[4].product, productGaps[13].product, productGapsNote), all listed with exact old/new; replay equals the new file. 29 rows all missing by script, statuses unchanged, matching productGapsNote. C14: row 3110 replacement is verbatim the chunk's proposedChange; missing stands (programming act, no record named). Sweep: row 3003 (49-3042.00) goes partial to missing in ALL_CHANGING_ROWS and reads missing in the L092c3 draft in bundle C7, so the old contrast 'It differs from' was false; the rewrite in row 20296 is true. Note edit: the Reverse checks list names contrasting partial rows, 3003 no longer contrasts, so removing '20296 (L092c2 3003)' is a minimal fix. Other cited rows in the reverse checks and sibling sentences (10882, 10115, 21278, 4192, 7284, 21335, 3588, 16598, 1489, 18187, 5336, 18129, 11970, 10102, 10160) are not in ALL_CHANGING_ROWS. Unchanged cites inside row 20296 read by git show at b7fa1bc74d (nav-config.ts:292, workspace-assets-and-state-panel.tsx:111-125 and 234-262, reusable-capabilities.controller.ts:423-431). No new absolute or law claim. lean_check LEAN_OK; lane_check LANE_OK."
+}

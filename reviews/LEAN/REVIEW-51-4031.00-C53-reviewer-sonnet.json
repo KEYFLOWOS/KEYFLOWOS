@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C53",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4031.00-L467c1.json",
+  "sha256": "7f3adb39543bfd443472123c73bc9d58c74407a9bffc356658cc8e9d3946e9a4"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-4031.00-L467.json",
+  "sha256": "d1af4e46f6150e1ae38a06079730cda823c4315a10ab095743f7436dbf91d398"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Item C16. Both sha256 values match (original = chunk and revision.ofSha256). Own script C53/review/scripts/rv.py: the only leaf differing outside revision is productGaps[3].product (row 10115); revision.changes lists exactly it, replay over the certified payload gives the new file, prior is null as in the original, batch and authorSession unchanged, reason names C16. Statuses unchanged; 31 rows = 0 covered, 1 partial (10115), 30 missing, matching productGapsNote. Read at the payload's pin be864ef97f: booking-detail-drawer.tsx:704-711 is the PENDING branch with Confirm, :726-733 the CONFIRMED branch with Complete (no diff to b7fa1bc74d); createBooking sets no status and Booking.status defaults to PENDING; the owner holds bookings write in roleAccess. Searched payload strings for complet/confirm/PENDING: no other sentence or journey branch marks the booking Complete. Sweep: ids from ALL_CHANGING_ROWS.json match only sha256 fragments, CSV line numbers and similar, no rating sentence. No new absolute word in the change. lean_check LEAN_OK; lane_check LANE_OK."
+}

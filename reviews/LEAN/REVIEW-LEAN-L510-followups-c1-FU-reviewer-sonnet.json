@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D66b-FU",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-L510-followups-c1.json",
+  "sha256": "27c6f9240c67e0a0e47700981267ad39bf2a2901cc5fad75e28d379d93fa855d"
+ },
+ "originalPayload": {
+  "file": "LEAN-L510-followups-r2.json",
+  "sha256": "4950f7eee0d750bf38493807d2d13ec66d8f4419557a90029e1e8a7e5b00d932"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": [
+  "revision.of/ofSha256 matches the certified source in src/ (own script)",
+  "every difference outside revision is listed with exact old/new; replaying the changes on the source reproduces the file, key order unchanged",
+  "revision.prior equals the source's revision (null where it has none)",
+  "no follow-up validator exists (lean_check/lane_check reject follow-up files and originals alike, as stated in the task; not run here); not a hold",
+  "no new product code claim or line cite is introduced by the changes, so no pin read was needed",
+  "C27: rowsNote and amendsDraftsNote quote the L438 amendment verbatim with the storage terminal or tank farm limit (lean-L438/followups.json)",
+  "L433 amendment and L200 question (1) read in their files; the audience split stated in rowsNote is true",
+  "clearance records and journey parts of C27 are dossier changes; the follow-up file has no clearance-record claim",
+  "agrees with C55/LEAN-19-4051.00-L510c1.json scopeStatement, productGaps follow-up and notes.followUps"
+ ]
+}
