@@ -14658,8 +14658,13 @@
    "packet": "BIZ-SETTINGS-WEB",
    "r0_case": "apps/web/src/app/app/__tests__/onboarding-manual-path.test.tsx (R0-06-WEB-ONBOARD-MANUAL), three cases",
    "change": "AMEND (owner ruling D-243): the input literal \"usd\" becomes \"USD\" on lines 281, 467 and 497; no case added, removed or renamed, no expectation changed. Upper-casing of a stored lower-case currency stays pinned by manual-setup-currency.test.tsx."
+  },
+  {
+    "packet": "FU-L-098 / FU-L-099",
+    "r0_case": "apps/server/test/onboarding-manual-complete.integration.test.ts (onboarding-manual-complete.json), two V1-FU-BLUEPRINT-CONCURRENT-SEED race cases",
+    "change": "AMEND (owner ruling D-409, #273 7436361548, OQ-R0-RACE-BARRIER-MECHANICS): mechanics only \u2014 replace Prisma SQL text regex and hand-written pg_blocking_pids/pg_stat_activity probe with pg-lock-probe.js lock-mode waiter (waitForLockWaiter) and size each race case timeout via raceBudget; case titles, assertions, and onboarding-manual-complete.json manifest unchanged."
   }
- ],
+],
  "ruling_sensitive": [
   {
    "decision": "hubs",

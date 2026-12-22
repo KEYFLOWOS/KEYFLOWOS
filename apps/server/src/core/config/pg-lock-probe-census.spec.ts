@@ -44,10 +44,12 @@
  * helpers.
  *
  * RELEASE 0. test/onboarding-manual-complete.integration.test.ts is Release 0
- * evidence (manifest onboarding-manual-complete.json). Its race cases change
- * only on the owner's ruling of OQ-R0-RACE-BARRIER-MECHANICS, unruled when this
- * census was cut: until then the whole file stays listed (C06). Three more bound
- * suites hold a bare probe (pg_blocking_pids, no activity column) and stay on
+ * evidence (manifest onboarding-manual-complete.json). Its two race cases were
+ * amended under owner ruling D-409 (#273 7436361548, OQ-R0-RACE-BARRIER-MECHANICS,
+ * mechanics only — titles, assertions and manifest unchanged, recorded as one
+ * r0_register AMEND row) to use pg-lock-probe's lock-mode waiter and raceBudget,
+ * removing it from all four allow-lists below. Three more bound suites hold a
+ * bare probe (pg_blocking_pids, no activity column) and stay on
  * HAND_WRITTEN_PROBE_FILES untouched; one of them,
  * payment-secrets-write-only (manifest whatsapp-config-authority.json), has
  * three race cases on vitest's 5 s default, and contacts-patch-visibility one
@@ -62,8 +64,9 @@
  * by lock mode and runs BCS-01 one trial per case; the race cases of
  * business-v1-settings (V63E-C01, V63E-AD09), booking-settlement (S-04b,
  * S-16, S-18, S-18b, S-19), autonomy-profile-authority (SEC-V103-1, both
- * pipelines) and marketplace-routing-concurrency (RC-08, RC-11, RC-12, RC-13,
- * RC-24, RC-29) take their budget. Six race cases stay short, all in Release 0 bound suites.
+ * pipelines), marketplace-routing-concurrency (RC-08, RC-11, RC-12, RC-13,
+ * RC-24, RC-29), and onboarding-manual-complete (under D-409) take their budget.
+ * Four race cases stay short, all in Release 0 bound suites outside D-409.
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -96,8 +99,6 @@ const MIXED_PROBE_ALLOW_LIST: Record<string, number> = {
   'apps/server/test/booking-settlement.integration.test.ts': 2,
   // The posted-expense barrier probe.
   'apps/server/test/expense-edit-posted.integration.test.ts': 1,
-  // blockedBehind. Release 0 bound: waits on OQ-R0-RACE-BARRIER-MECHANICS (the whole file stays listed).
-  'apps/server/test/onboarding-manual-complete.integration.test.ts': 1,
 };
 
 /** Files with a hand-written pg_blocking_pids probe (the helper aside). */
@@ -114,23 +115,15 @@ const HAND_WRITTEN_PROBE_FILES: readonly string[] = [
   'apps/server/test/invoice-transition-concurrency.integration.test.ts',
   'apps/server/test/ledger-write-door.integration.test.ts',
   'apps/server/test/marketplace-routing-concurrency.integration.test.ts',
-  'apps/server/test/onboarding-manual-complete.integration.test.ts',
   'apps/server/test/payment-secrets-write-only.integration.test.ts',
   'apps/server/test/quote-chain-finish.integration.test.ts',
 ];
 
-/** Regexes matching Prisma-generated SQL text. */
-const PRISMA_SQL_REGEX_ALLOW_LIST: Record<string, string> = {
-  'apps/server/test/onboarding-manual-complete.integration.test.ts::SEED_INSERT':
-    'Release 0 bound (the waiter filter of both V1-FU-BLUEPRINT-CONCURRENT-SEED race cases): waits on OQ-R0-RACE-BARRIER-MECHANICS.',
-};
+/** Regexes matching Prisma-generated SQL text (empty after D-409 OQ-R0-RACE-BARRIER-MECHANICS). */
+const PRISMA_SQL_REGEX_ALLOW_LIST: Record<string, string> = {};
 
 /** Race cases whose timeout is below the time their barrier waits may take. */
 const RACE_BUDGET_ALLOW_LIST: Record<string, string> = {
-  'apps/server/test/onboarding-manual-complete.integration.test.ts::with no blueprint row yet, both seed behind a th':
-    'Release 0 bound: 60 to 70 s of waits and holders as read (two 20 s barrier waits, a 20 s maxWait) under the file\'s 30 s; waits on OQ-R0-RACE-BARRIER-MECHANICS.',
-  "apps/server/test/onboarding-manual-complete.integration.test.ts::with the blueprint row there, the mirror's write":
-    'Release 0 bound: 60 to 70 s of waits and holders as read (two 20 s barrier waits, a 20 s maxWait) under the file\'s 30 s; waits on OQ-R0-RACE-BARRIER-MECHANICS.',
   'apps/server/test/payment-secrets-write-only.integration.test.ts::[SEC2c-C01] RED-BEFORE: the owner clears a secre':
     'Release 0 bound (whatsapp-config-authority.json): 30 s of waits and holder as read, on vitest\'s 5 s default; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
   'apps/server/test/payment-secrets-write-only.integration.test.ts::[SEC2c-C02] RED-BEFORE: a metaData writer that c':
@@ -140,9 +133,6 @@ const RACE_BUDGET_ALLOW_LIST: Record<string, string> = {
   "apps/server/test/contacts-patch-visibility.integration.test.ts::NEGATIVE CONTROL: the owner's and a system (no a":
     'Release 0 bound (contacts-patch-visibility.json): polling waits once per caller, about 44 s as read, under 30 s; an edit needs an owner ruling (not OQ-R0-RACE-BARRIER-MECHANICS).',
 };
-
-/** Files bound by Release 0 whose entries must name the open owner question. */
-const R0_BOUND_PENDING_OQ = 'OQ-R0-RACE-BARRIER-MECHANICS';
 
 interface FileScan {
   mixed: number[];
@@ -871,38 +861,31 @@ describe('V1-TEST-LOCK-PROBE-HELPER: lock probes go through test/helpers/pg-lock
     expect(scan.prisma).toEqual(Object.keys(PRISMA_SQL_REGEX_ALLOW_LIST).sort());
   });
 
-  it('[C06] a listed file bound by Release 0 stays listed whole, its entries naming the open owner question', () => {
+  it('[C06] Release 0 bound suites keep only their unruled entries; onboarding-manual-complete is clear of all four lists after D-409', () => {
     const index = JSON.parse(readFileSync(join(REPO, 'scripts/proof-admission/release0-index.json'), 'utf8'));
     const bound = new Set(Object.keys(index.suites ?? {}).map((f) => `apps/server/${f}`));
     expect(bound.size, 'release0-index.json suites were read').toBeGreaterThan(10);
     const omc = 'apps/server/test/onboarding-manual-complete.integration.test.ts';
     expect(bound.has(omc), `${omc} is Release 0 bound in release0-index.json`).toBe(true);
-    // Every bound file the scan finds stays on every list it is found by.
+    // D-409 (#273 7436361548, OQ-R0-RACE-BARRIER-MECHANICS) moved onboarding-manual-complete
+    // off all four allow-lists; only unruled bound suites remain on bare-probe and race-budget lists.
     const boundMixed = Object.keys(scan.mixed).filter((f) => bound.has(f));
     const boundProbe = scan.probeFiles.filter((f) => bound.has(f));
     const boundPrisma = scan.prisma.filter((k) => bound.has(k.split('::')[0]));
-    expect(boundMixed).toEqual([omc]);
-    // Bare probes (no activity column) in bound suites: listed, never edited by a census packet.
+    expect(boundMixed).toEqual([]);
+    // Bare probes (no activity column) in bound suites outside D-409: listed, never edited by a census packet.
     expect(boundProbe).toEqual([
       'apps/server/test/contacts-patch-visibility.integration.test.ts',
       'apps/server/test/ledger-write-door.integration.test.ts',
-      omc,
       'apps/server/test/payment-secrets-write-only.integration.test.ts',
     ]);
     for (const f of boundProbe) expect(HAND_WRITTEN_PROBE_FILES, f).toContain(f);
-    expect(boundPrisma).toEqual([`${omc}::SEED_INSERT`]);
-    // The mixed list's reasons are comments: the line above a bound file's entry names the question.
-    const lines = readFileSync(__filename, 'utf8').split('\n');
-    for (const f of boundMixed) {
-      const at = lines.findIndex((l) => l.includes(`'${f}': `));
-      expect(lines[at - 1], f).toContain(R0_BOUND_PENDING_OQ);
-    }
-    for (const k of boundPrisma) expect(PRISMA_SQL_REGEX_ALLOW_LIST[k], k).toContain(R0_BOUND_PENDING_OQ);
-    // Race cases: only bound suites are allowed short, the OMC ones tied to the question.
+    expect(boundPrisma).toEqual([]);
+    // Race cases: only Release 0 bound suites outside D-409 remain allowed short.
     for (const [k, reason] of Object.entries(RACE_BUDGET_ALLOW_LIST)) {
       expect(bound.has(k.split('::')[0]), `${k} is in a Release 0 bound suite`).toBe(true);
       expect(reason).toContain('Release 0 bound');
-      if (k.startsWith(`${omc}::`)) expect(reason, k).toContain(R0_BOUND_PENDING_OQ);
+      expect(k.startsWith(`${omc}::`), `${k} must not remain after D-409`).toBe(false);
     }
   });
 
