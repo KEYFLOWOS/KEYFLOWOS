@@ -42,6 +42,40 @@ function isFramed(): boolean {
   }
 }
 
+/**
+ * FU-SSF-WIDGET-RETURN-URL: when the cart widget is embedded inside a host page on the same origin,
+ * return the customer to the embedding page (explicit same-origin `?returnUrl=` or same-origin
+ * `document.referrer`) rather than the bare `/widgets/cart/[slug]` page. Cross-origin and non-http(s)
+ * candidates are rejected so the server's `PUBLIC_URL_ALLOWLIST` never refuses checkout with 400 and
+ * open-redirect / `javascript:` URLs are never forwarded.
+ */
+function resolveWidgetReturnUrl(explicitReturnUrl: string | null): string {
+  const fallback = window.location.href;
+  if (!isFramed()) return fallback;
+
+  const sameOriginCandidate = (raw: string | null | undefined, rejectWidgetPath: boolean): string | null => {
+    if (!raw) return null;
+    try {
+      const parsed = new URL(raw, window.location.origin);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+      if (parsed.origin !== window.location.origin) return null;
+      if (rejectWidgetPath && parsed.pathname.startsWith('/widgets/')) return null;
+      return parsed.href;
+    } catch (__nfErr) {
+      console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      return null;
+    }
+  };
+
+  const fromParam = sameOriginCandidate(explicitReturnUrl, false);
+  if (fromParam) return fromParam;
+
+  const fromReferrer = sameOriginCandidate(document.referrer, true);
+  if (fromReferrer) return fromReferrer;
+
+  return fallback;
+}
+
 interface CartItem {
   productId: string;
   name: string;
@@ -57,6 +91,7 @@ export default function CartWidgetPage() {
   const theme = searchParams.get('theme') || 'dark';
   const primary = searchParams.get('primary') || '#f97316';
   const singleProductId = searchParams.get('productId') || '';
+  const explicitReturnUrl = searchParams.get('returnUrl');
 
   const [step, setStep] = useState<'loading' | 'browse' | 'checkout' | 'success' | 'error' | 'unavailable'>('loading');
   const [products, setProducts] = useState<Product[]>([]);
@@ -146,7 +181,7 @@ export default function CartWidgetPage() {
         items: cart.map((i) => ({ productId: i.productId, quantity: i.quantity })),
         customerInfo: { name: customerName, email: customerEmail, phone: customerPhone },
         paymentMethod: 'STRIPE',
-        returnUrl: window.location.href,
+        returnUrl: resolveWidgetReturnUrl(explicitReturnUrl),
       },
     });
     if (error || !data?.order) {
