@@ -80,6 +80,13 @@ interface CrmContact {
 interface ConnectionStatus {
   connected: boolean;
   destination?: { id: string; platformId?: string; displayName: string | null };
+  coexistence?: {
+    outboundLocked: boolean;
+    lockCode: string;
+    lockReason: string | null;
+    smbEchoesSupported: boolean;
+    voiceNotesSupported: boolean;
+  };
 }
 
 function formatTime(iso: string | null): string {
@@ -304,6 +311,34 @@ export function WhatsAppManageDrawer({ businessId }: { businessId: string }) {
           <Plus className="w-4 h-4 mr-1" /> New
         </Button>
       </div>
+
+      {status.coexistence && (
+        <div
+          data-testid="whatsapp-coexistence-banner"
+          className={`px-4 py-1.5 border-b text-[11px] flex flex-wrap items-center justify-between gap-2 ${
+            status.coexistence.outboundLocked
+              ? "bg-amber-50 border-amber-200 text-amber-800"
+              : "bg-emerald-50/60 border-neutral-200 text-emerald-800"
+          }`}
+        >
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            {status.coexistence.outboundLocked ? (
+              <>
+                <Lock className="w-3.5 h-3.5 shrink-0" />
+                Outbound Locked (D-384 read-only coexistence)
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                Coexistence Ready: Phone Echoes &amp; Voice Notes
+              </>
+            )}
+          </span>
+          {status.coexistence.outboundLocked && status.coexistence.lockReason && (
+            <span className="text-[10px] opacity-85 truncate">{status.coexistence.lockReason}</span>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-1 overflow-hidden">
         {/* Conversations list */}
