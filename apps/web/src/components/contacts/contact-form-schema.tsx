@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { ChevronDown } from "lucide-react";
 import { validateEmail, validatePhone } from "@/lib/validators";
+import { safeHttpHref } from "@/lib/safe-url";
 import { customFieldKeyRefusal } from "./contact-edit";
 import { CONTACT_STATUSES } from "@/lib/crm-constants";
 
@@ -80,12 +81,11 @@ export function contactFormSchemaFor(options: {
       if (!typed || (storedValue && typed.trim() === storedValue.trim())) continue;
       if (validateEmail(typed)) ctx.addIssue({ code: "custom", message: "Invalid email", path: [name] });
     }
-    if (options.storedLinks) {
-      for (const name of LINK_FIELDS) {
-        const typed = data[name].trim();
-        if (!typed || typed === options.storedLinks[name].trim()) continue;
-        if (!isFullLink(typed)) ctx.addIssue({ code: "custom", message: LINK_REFUSAL, path: [name] });
-      }
+    for (const name of LINK_FIELDS) {
+      const typed = data[name].trim();
+      if (!typed) continue;
+      if (options.storedLinks && typed === options.storedLinks[name].trim()) continue;
+      if (!isFullLink(typed)) ctx.addIssue({ code: "custom", message: LINK_REFUSAL, path: [name] });
     }
   });
 }
@@ -98,13 +98,9 @@ export type LinkField = (typeof LINK_FIELDS)[number];
 /** What the form says under a link the member changed to something that is not one. */
 export const LINK_REFUSAL = "Enter the full link, starting with https://";
 
-/** A link as a type="url" box takes it: an absolute URL. */
+/** A web link accepted by the form: only http:// or https:// (FU-CED-LINK-SCHEME). */
 export function isFullLink(value: string): boolean {
-  try {
-    return Boolean(new URL(value));
-  } catch (__nfErr) { console.warn(`[contact-form] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
-    return false;
-  }
+  return safeHttpHref(value) !== null;
 }
 
 export interface CustomFieldEntry {
