@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E2-CADENCE
-source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
-source_head: 29a1e75026a65b9f881dd8896a2d047766bb0f48
+source_main: 2e07801d521a99e6bb6477082714bf1957b05c4b
+source_head: a1af1641365f0fdfb04b04e6c76b833f40198ebf
 implementation_branch: impl/atlas-e2-cadence
 pr_number: 707
 state: RETURNED

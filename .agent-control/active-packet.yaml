@@ -1,6 +1,6 @@
 # Active packet for draft PR 707 (Atlas capability packet, owner ruling LC-D63 build-out).
 packet_id: KF-ATLAS-E2-CADENCE
-source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
+source_main: 2e07801d521a99e6bb6477082714bf1957b05c4b
 implementation_branch: impl/atlas-e2-cadence
 pr_number: 707
 state: IMPLEMENTED_AWAITING_REVIEW
