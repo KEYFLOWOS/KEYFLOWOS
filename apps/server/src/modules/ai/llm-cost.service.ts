@@ -49,13 +49,21 @@ export interface RecordCostInput {
  * rejoining the zero bucket. Input-only models have output 0 by nature.
  */
 export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }> = {
-  // Chat / reasoning: the routing table's primaries and fallbacks.
+  // Chat / reasoning: 2026 frontier + legacy routing table models.
+  'gpt-4.1': { input: 0.002, output: 0.008 },
+  'gpt-4.1-mini': { input: 0.0004, output: 0.0016 },
+  'gpt-4.1-nano': { input: 0.0001, output: 0.0004 },
   'gpt-4o': { input: 0.0025, output: 0.010 },
   'gpt-4o-mini': { input: 0.00015, output: 0.0006 },
+  'claude-sonnet-4-6': { input: 0.003, output: 0.015 },
+  'claude-haiku-4-5': { input: 0.0008, output: 0.004 },
   'claude-3-5-sonnet-20241022': { input: 0.003, output: 0.015 },
   'claude-3-5-haiku-20241022': { input: 0.0008, output: 0.004 },
+  'gemini-2.5-flash': { input: 0.00015, output: 0.0006 },
   'gemini-2.0-flash': { input: 0.0001, output: 0.0004 },
   'gemini-2.5-pro': { input: 0.00125, output: 0.010 },
+  'grok-3': { input: 0.003, output: 0.015 },
+  'grok-3-mini': { input: 0.0003, output: 0.0005 },
   'grok-2': { input: 0.005, output: 0.015 },
   'grok-2-mini': { input: 0.001, output: 0.005 },
   'moonshot-v1-8k': { input: 0.003, output: 0.003 },
@@ -85,10 +93,16 @@ export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }
  *   Gemini: 25% of input on cache read.
  */
 export const CACHED_TOKEN_COST_PER_1K: Record<string, { cachedInput: number; cacheWrite: number }> = {
+  'gpt-4.1': { cachedInput: 0.0005, cacheWrite: 0.002 },
+  'gpt-4.1-mini': { cachedInput: 0.0001, cacheWrite: 0.0004 },
+  'gpt-4.1-nano': { cachedInput: 0.000025, cacheWrite: 0.0001 },
   'gpt-4o': { cachedInput: 0.00125, cacheWrite: 0.0025 },
   'gpt-4o-mini': { cachedInput: 0.000075, cacheWrite: 0.00015 },
+  'claude-sonnet-4-6': { cachedInput: 0.0003, cacheWrite: 0.00375 },
+  'claude-haiku-4-5': { cachedInput: 0.00008, cacheWrite: 0.001 },
   'claude-3-5-sonnet-20241022': { cachedInput: 0.0003, cacheWrite: 0.00375 },
   'claude-3-5-haiku-20241022': { cachedInput: 0.00008, cacheWrite: 0.001 },
+  'gemini-2.5-flash': { cachedInput: 0.0000375, cacheWrite: 0.00015 },
   'gemini-2.0-flash': { cachedInput: 0.000025, cacheWrite: 0.0001 },
   'gemini-2.5-pro': { cachedInput: 0.0003125, cacheWrite: 0.00125 },
 };
