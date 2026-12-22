@@ -580,7 +580,12 @@ export default function FinancialFlowPage() {
         ) : (
           <>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-              <MetricCard label="Cash Balance" value={`${currency} ${(overview?.cashBalance ?? 0).toLocaleString()}`} icon={Wallet} />
+              <MetricCard
+                label="Cash Balance"
+                value={overview ? `${currency} ${(overview.cashBalance ?? 0).toLocaleString()}` : "—"}
+                sub={overview ? undefined : "Not available"}
+                icon={Wallet}
+              />
             </motion.div>
             {/* MONEY-OVERVIEW-OWED (FU-L-060): the overview answer's outstandingInvoices and billsDue, the figures the Today
                 Pulse shows as Owed to you and You owe (today.service.ts loadPulse), so the two screens agree
@@ -615,10 +620,21 @@ export default function FinancialFlowPage() {
               />
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 24 }}>
-              <MetricCard label="Overdue" value={`${currency} ${(overview?.overdueInvoices ?? 0).toLocaleString()}`} icon={Receipt} iconColor="#ef4444" />
+              <MetricCard
+                label="Overdue"
+                value={overview ? `${currency} ${(overview.overdueInvoices ?? 0).toLocaleString()}` : "—"}
+                sub={overview ? undefined : "Not available"}
+                icon={Receipt}
+                iconColor="#ef4444"
+              />
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, type: "spring", stiffness: 300, damping: 24 }}>
-              <MetricCard label="Net Profit (MTD)" value={`${currency} ${(overview?.netProfitThisMonth ?? 0).toLocaleString()}`} icon={TrendingUp} />
+              <MetricCard
+                label="Net Profit (MTD)"
+                value={overview ? `${currency} ${(overview.netProfitThisMonth ?? 0).toLocaleString()}` : "—"}
+                sub={overview ? undefined : "Not available"}
+                icon={TrendingUp}
+              />
             </motion.div>
           </>
         )}
@@ -745,7 +761,7 @@ export default function FinancialFlowPage() {
                       <p className="font-medium">
                         {rec.title}
                         {Number.isFinite(rec.impact) && rec.impact > 0 && (
-                          <span className="ml-1.5 text-muted-foreground font-normal">{forecast.currency || currency} {rec.impact.toLocaleString()}</span>
+                          <span className="ml-1.5 text-muted-foreground font-normal">Estimated impact: {forecast.currency || currency} {rec.impact.toLocaleString()}</span>
                         )}
                       </p>
                       <p className="text-muted-foreground">{rec.description}</p>
