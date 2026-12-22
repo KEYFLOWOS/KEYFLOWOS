@@ -288,7 +288,11 @@ export function validateMcpEndpointUrl(rawUrl: string): McpEndpointUrlValidation
 export function normalizeCanonicalResourceUri(url: string): string {
   const u = new URL(url.trim());
   u.hash = '';
-  const path = u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '');
+  let pathEnd = u.pathname.length;
+  while (pathEnd > 0 && u.pathname[pathEnd - 1] === '/') {
+    pathEnd -= 1;
+  }
+  const path = u.pathname === '/' ? '' : u.pathname.slice(0, pathEnd);
   return `${u.protocol}//${u.host.toLowerCase()}${path}`;
 }
 
