@@ -7434,7 +7434,7 @@
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
-        "apps/server/src/modules/key-cortex/memory-class-read-projection.ts",
+        "apps/server/src/core/memory/memory-class-read-projection.ts",
         "apps/server/src/modules/key-cortex/memory-eval-suite.ts",
         "apps/server/src/modules/key-cortex/memory-path-registry.ts"
       ],
@@ -7451,10 +7451,10 @@
       "proofDepth": "P4_INTEGRATION_DB",
       "policyRuleId": "LC-GENERAL-CODE-LAW",
       "symbolAnchors": [
-        "apps/server/src/modules/key-cortex/memory-class-read-projection.ts#MemoryClassReadMode",
-        "apps/server/src/modules/key-cortex/memory-class-read-projection.ts#getMemoryClassReadMode",
-        "apps/server/src/modules/key-cortex/memory-class-read-projection.ts#ALL_EVENT_DOMAIN_MODULES",
-        "apps/server/src/modules/key-cortex/memory-class-read-projection.ts#backstopTextStatesMoney"
+        "apps/server/src/core/memory/memory-class-read-projection.ts#MemoryClassReadMode",
+        "apps/server/src/core/memory/memory-class-read-projection.ts#getMemoryClassReadMode",
+        "apps/server/src/core/memory/memory-class-read-projection.ts#ALL_EVENT_DOMAIN_MODULES",
+        "apps/server/src/core/memory/memory-class-read-projection.ts#backstopTextStatesMoney"
       ]
     },
     {

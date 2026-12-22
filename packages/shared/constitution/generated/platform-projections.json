@@ -5,7 +5,7 @@
   "totalClauses": 563,
   "ontologyLayers": 8,
   "sourceHashes": {
-    "registrySha256": "7c2a4d21b75f51a36646324a130a05b57f3d9381387afde8db2abc70536b2d1f",
+    "registrySha256": "4af7cdb2ecfc7fbd1395f7c59bf57072b7fc7fe9a63adfd652411c302c6236e0",
     "policyPackSha256": "be22541ac4bc611b497b62b02f2c488e2dc1512216cd3b340dd5bbc1e7b50850",
     "ontologySha256": "f613bd051ee27f81da1b8a7a524928179dc7aefb4d656a5385047d9f57288282"
   },
