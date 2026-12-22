@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L517",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9141.00-L517r2.json",
+  "sha256": "6a2301d24915ab8ef84d03486aff7900a5227aa258a5512bebfdb2f3d81b4225"
+ },
+ "previousPayload": {
+  "file": "LEAN-51-9141.00-L517.json",
+  "sha256": "22ad1c087776b860323b5e1eb37e13b7c84896486dcc9704a59d1a9eaa0d3ed1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "035a9887b355bd7da32ec98ce51795ab04bc374e94c6ffa22a41c2e91d36af6e"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 51-9141.00 r2 (semiconductor processing technicians). Hashes of r2, r1 and followups.json matched. Key-level diff by script: only batch, scopeStatement, journey[5].step, productGaps[3].product (row 12574), productGaps[14].followUp (row 12586) changed, plus revision and timing.revisionUtc added; all 17 rows keep duty and status; character diff shows row 12574 changed only by replacing the repeated Schedule hub sentence with '(D-150, scopeStatement)'. revision.changes lists every change. The r1 hold is fixed: task_statements.csv:17620-17636 searched for saw|crystal|grow|x-ray|axis|segment|ingot finds only 12586 (crystals as material to have thickness removed by etching) and 12582 (etch, lap, polish or grind wafers or ingots); no task names growing crystals, sawing ingots or locating the crystal axis; occupation_data.csv description names all three. Journey invoice step read at pin 08126e4b with git show: bookings.service.ts:719 and 734, autoGenerateInvoiceForCompletedBooking and issueFinalInvoice (contact, service, price, existing-invoice and deposit conditions), createInvoiceForService stores status DRAFT; booking drawer Complete button and commerce.controller.ts cites read; the wording is an example and accurate. The three r1 minor findings are fixed. lean_check LEAN_OK; lane_check LANE_OK; dutyscan DUTYSCAN_OK with LEAN-51-4061.00-L517.json; truncation scan over all 366 strings of r2 (ellipses, bracket balance, cap lengths, unpunctuated endings read) found no truncated string. Unchanged content was not re-reviewed beyond the r1 review.",
+ "findings": [],
+ "followupsVerdict": "PASS: followups.json is byte-identical to the file reviewed with r1 (same sha256); rows and amendsDrafts were found empty then."
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L517",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4061.00-L517.json",
+  "sha256": "a391203cba4d34cfd3a514b231a089bb3290ebf26bade5b0038557a25df8d0a7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "035a9887b355bd7da32ec98ce51795ab04bc374e94c6ffa22a41c2e91d36af6e"
+ },
+ "result": "PASS",
+ "checked": "Model makers, metal and plastic. Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK, lane_check LANE_OK; `python3 /home/user/work/scratch/dutyscan.py LEAN-51-4061.00-L517.json LEAN-51-9141.00-L517.json` DUTYSCAN_OK. Pin 08126e4b7bd8bed5d062209985319092004a5fbf = origin/main; `git diff --stat c4af388346 08126e4b` shows one test file, so no cited line moved. O*NET by own script: 16 tasks (13 Core, 3 Supplemental) at task_statements.csv:16275-16290, text, type, IM value and row numbers, ordering and ranks, 5 software rows (Hot 3, In Demand 0), description row 858, related-occupation indexes. Rows recounted: 0 covered, 1 partial (12029), 15 missing. 12029 is partial on recording only and agrees with L504 14282; L499 rates every row missing. Precedents at atlas de937a3 (545 ledgers) by script: each 'certified' cite's id, task text, status, ledger and batch; precedent file hashes; sibling status claims. Exact-task-text sweep of local certified payloads found none. Every path:line cite printed from a git archive of the pin and read. Journey and roleAccess against booking notes, calendar and permission code; approval filing levels; discount policy enforcement in commerce-policy-authority. Absolute sentences sampled and checked, including: no v1 upload filed against a contact, booking or generated document (createContactFromOcr, the one ContactMedia writer, has no web caller); event description read-only; no General request or document generation with operations read; 0-line term and emit searches; WORK-LEDGER 1 hit (FU-L-076); 'model maker' matches no onboarding keyword. Follow-up index (570 files, 789 entries) and search counts reproduced; L046 with L083/L381/L363, L410, L003, L011, L152/L036 holders read.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 12029 and productGapsNote say Text custom fields are reached through the custom-field endpoint; the web app also has a contact custom-fields component (apps/web/src/components/contacts/contact-custom-fields.tsx). The claim understates and changes no rating.",
+   "fix": "Name the page at the next revision, if any."
+  },
+  {
+   "severity": "minor",
+   "text": "Every missing row, including reading (12022) and conferring (12032), says the act is done at the bench, the lathes, saws and welding and soldering stations; this is boilerplate and fits those two acts poorly.",
+   "fix": "Trim per row."
+  }
+ ],
+ "followupsVerdict": "PASS: rows and amendsDrafts are empty; the holders named for this dossier's partial row were read in their files."
+}

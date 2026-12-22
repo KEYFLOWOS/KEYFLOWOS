@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L517",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9141.00-L517.json",
+  "sha256": "22ad1c087776b860323b5e1eb37e13b7c84896486dcc9704a59d1a9eaa0d3ed1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "035a9887b355bd7da32ec98ce51795ab04bc374e94c6ffa22a41c2e91d36af6e"
+ },
+ "result": "HOLD",
+ "checked": "Semiconductor processing technicians. Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK, lane_check LANE_OK; `python3 /home/user/work/scratch/dutyscan.py LEAN-51-4061.00-L517.json LEAN-51-9141.00-L517.json` DUTYSCAN_OK. Pin 08126e4b7bd8bed5d062209985319092004a5fbf = origin/main; `git diff --stat c4af388346 08126e4b` shows one test file, so no cited line moved. O*NET by own script: 17 tasks (8 Core, 9 Supplemental) at task_statements.csv:17620-17636, text, type, IM value and row numbers, ordering and ranks, 11 software rows (Hot 6, In Demand 5), description row 926, related-occupation indexes, and each task read against the description's functions. Rows recounted: 0 covered, 1 partial (12574), 16 missing; 12574 is partial on recording only, inspecting stays missing, no worker health datum or exposure record, no clean-room or safety rule stated as fact. Precedents at atlas de937a3 by script (ids, task text, status, ledger, batch, hashes, sibling claims; L515r2 and L516 draft statuses). Every path:line cite read on the pin. Journey against booking completion, issueFinalInvoice, status and notes endpoints; technician's lack of Gmail send (revenue write on commerce.controller gmail routes); equipment register. Absolute sentences sampled and checked, including: 0-line term searches (semiconductor, wafer, clean room, photoresist, etch); 0 WORK-LEDGER hits; emit search 0 and booking 14; no General request with operations read; no step logs time or uses the generator; nine approval types; onboarding replays. Follow-up search counts reproduced; L046 points (1), (3), (5) with L207, L083, L381, and L003, L017, L011, L033, L167 holders read.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "scopeStatement: 'Growing crystals and sawing ingots, named in the description, are rated through the tasks but not framed.' This is a wrong O*NET fact. None of the 17 task statements (task_statements.csv:17620-17636) names growing crystals, sawing ingots or locating the crystal axis. A script search for saw|crystal|grow|x-ray|segment finds only 12586, which names crystals as something material is removed from. 12582 names etching, lapping, polishing or grinding ingots, not sawing them, and 12591 scribes or separates wafers, not ingots. So no row rates sawing ingots or growing crystals.",
+   "fix": "Replace the sentence with, for example: 'Growing crystals, sawing ingots and locating the crystal axis, named in the description, are not framed, and no task statement names them as acts (12586 names crystals only as material to be etched; 12582 names etching, lapping, polishing or grinding ingots), so no row rates them.' No rating changes."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey last step: completing the booking also drafts no invoice when a deposit covers the price (bookings.service.ts issueFinalInvoice), besides the two conditions named.",
+   "fix": "Word it as an example ('for example, a priced Service with no invoice yet')."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12574 repeats the Schedule hub sentence inside its own parenthesis ('which is shown because the lab sells a service (the Schedule hub, ... (D-150))').",
+   "fix": "Drop the duplicate."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12586's followUp calls calculating etching time 'a machine-operating or adjusting act'; the product text and productGapsNote call it a calculating act.",
+   "fix": "Say calculating act."
+  }
+ ],
+ "followupsVerdict": "PASS: rows and amendsDrafts are empty; the holders named for this dossier's partial row were read in their files."
+}
