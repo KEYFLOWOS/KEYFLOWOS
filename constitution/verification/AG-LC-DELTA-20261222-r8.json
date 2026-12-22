@@ -1,0 +1,108 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T12:04:00Z",
+  "repoMainCommit": "98d351fef9d65d6aa4671b249de46d9103c7ad21",
+  "notes": "Absorbed 5 updated origin/main .md files from 03dcd8346..98d351fef (4 first-parent merges: #1016 b90679192, #1018 b6b587b47, #758 076430e0d, #860 98d351fef; 9 commits, 16 files changed, +796/-57, 0 forwardRef, 0 bare catches): DELTA-00147 (DEPLOYMENT.md) & DELTA-00148 (docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md) into C09.16 [C09-r9]; DELTA-00149 (architecture/rd-atlas/INDEPENDENT-ENGINEERING-ASSESSMENT-v2.0.md) into C08.40 [C08-r29]; DELTA-00150 (docs/reconstruction/REST-READ-SCOPE-CENSUS.md) & DELTA-00151 (docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md) into C06.29 [C06-r169]. Also recorded LC-D66a alias ledger CL-ALIAS-20261222-A567-r1.json (491070b02: v1_aliasCovered 74/2,211 = 3.3469%, ledgersReplayed 593) and 62 open PRs in C06-r169. Note: DEPLOYMENT.md contains an illustrative placeholder email (no-reply@yourdomain.com) flagged by lc_sync regex; not copied into chapter prose. Detected via manual git diff 03dcd8346..98d351fef -- *.md because tools/lc_sync.py runs inside single-branch atlas-coordination clone without origin/main.",
+  "verifiedCount": 5,
+  "entries": [
+    {
+      "deltaId": "DELTA-00147",
+      "path": "DEPLOYMENT.md",
+      "prNumber": 860,
+      "mergeCommit": "98d351fef",
+      "format": "md",
+      "sha256": "a8904d06f4855d8bfc50f8472ff5a6c1d9ced2b5953a6366d21a329f9ce26909",
+      "bytes": 14845,
+      "updatesLibId": "LIB-00265",
+      "sections": [
+        "C09.16"
+      ],
+      "chapterFile": "constitution/chapters/C09-operations-security-and-audits.md",
+      "chapterRevision": "C09-r9",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [
+        "placeholder sender address omitted from chapter prose; hard-coded VPS IP already scrubbed by PR #860"
+      ],
+      "summaryDelta": "Replaces hard-coded production Hetzner VPS IPv4 literal with operator inventory / KEYFLOW_PROD_HOST reference."
+    },
+    {
+      "deltaId": "DELTA-00148",
+      "path": "docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md",
+      "prNumber": 860,
+      "mergeCommit": "98d351fef",
+      "format": "md",
+      "sha256": "01ddb677b6f4d96030b3be3ba4ae681db52d113168cf25b70a8f01b68ae262b0",
+      "bytes": 2900,
+      "supersedesDeltaId": "DELTA-00089",
+      "sections": [
+        "C09.16"
+      ],
+      "chapterFile": "constitution/chapters/C09-operations-security-and-audits.md",
+      "chapterRevision": "C09-r9",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Removes literal production VPS IPv4 and parameterizes ssh command with KEYFLOW_PROD_HOST."
+    },
+    {
+      "deltaId": "DELTA-00149",
+      "path": "architecture/rd-atlas/INDEPENDENT-ENGINEERING-ASSESSMENT-v2.0.md",
+      "prNumber": 860,
+      "mergeCommit": "98d351fef",
+      "format": "md",
+      "sha256": "19342144ebc5be7dcd26d5546a2c5cb5c5b91ffaea1ff34ac641e64622559847",
+      "bytes": 55282,
+      "supersedesDeltaId": "DELTA-00028",
+      "sections": [
+        "C08.40"
+      ],
+      "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+      "chapterRevision": "C08-r29",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Removes literal production VPS IPv4 from executive summary item 4 and \u00a710.2."
+    },
+    {
+      "deltaId": "DELTA-00150",
+      "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+      "prNumber": 758,
+      "mergeCommit": "076430e0d",
+      "format": "md",
+      "sha256": "a7a163bcf9f56240baf5dc3f2bc685a940ba486bc8aff65001260ebf492968de",
+      "bytes": 142817,
+      "supersedesDeltaId": "DELTA-00133",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r169",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "FU-L-069 updates 10 CommerceInsightsController GET routes from open to applied (6 revenue:read + 4 storefront:read): enforced GET 346->356, membership-only GET 570->560, applied 26->36, open 412->402."
+    },
+    {
+      "deltaId": "DELTA-00151",
+      "path": "docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md",
+      "prNumber": 1018,
+      "mergeCommit": "b6b587b47",
+      "format": "md",
+      "sha256": "a1aafd8b92db61c261a389d5cdbc37e7091aa28bef2d48864ee1f852ab0f9b90",
+      "bytes": 14058,
+      "supersedesDeltaId": "DELTA-00118",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r169",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Adds \u00a79 FU-EXPENSE-DATE-UTC-MIDNIGHT R&D and implementation record: date-only YYYY-MM-DD inputs stored at beginOfZonedDay(day, tz) with zoned range/CSV/budget alignment."
+    }
+  ]
+}
