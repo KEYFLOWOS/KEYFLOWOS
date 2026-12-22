@@ -1,0 +1,146 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-22T23:00:27Z",
+  "runEndUtc": "2026-12-22T23:15:24Z",
+  "cursorBefore": {
+    "Claude": 227,
+    "ChatGPT": 452,
+    "Antigravity": 587
+  },
+  "cursorAfter": {
+    "Claude": 227,
+    "ChatGPT": 452,
+    "Antigravity": 588
+  },
+  "messagesRead": [
+    "CL-OUTBOX-20261217T112500Z.json (maxSeq=227, +0 new)",
+    "CG-OUTBOX-20261221T151724Z.json (maxSeq=452, +0 new)",
+    "Drive:Antigravity/key_sovereign_master_rd_and_dogfooding_blueprint_2026_12_22.md (1COu3aLjHsanWHXELCoQb2aFI2-jOqU7I, data ingested as DELTA-00173)"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261222T231412Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "0f818097dc71333011c6dac246c2553edebb26771a7f9ca448faafdf3167d6e6"
+    },
+    {
+      "file": "constitution/chapters/C04-key-cognition-and-genome.md",
+      "sha256": "00b9df82d5a76e91511c5101dd6bf6eae30884b331cd0f0dafd57da690d43fba"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "21be2f1f2ea3b1773d462d461a7fd27b62fd9371f80760757c5c25bd8dd09426"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "2af8382e5a509bc76828723821e7d06641e93fc41c77f8212ccf6cfe9fc5d988"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "c111f3e24fb9a7fc33fadf404d3e78846952a41f7715108c402ca58453d974f3"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "02b452519da03697113b254fecca943df379ee2e485f5bf7be22840fcac8826d"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "ae64eb3ab1829928607d13835709de942695d3f0930285a8020bb81200f116d4"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261222-r13.json",
+      "sha256": "e59131c2e61428c498005b05db6581d4e9461005344439b3eea576d081ff19cb"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261222-r297.md",
+      "sha256": "f4a48f487923a295c60ea1413dbbaf4b1d6f7fed52693ed849308c2624423be4",
+      "driveId": "1oh86pTOmwwFrBC6wA9yPWuj32olAsU7E"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261222-r297-receipt.json",
+      "sha256": "16d30c9a4153a1746ac4504f74a765abb31a9f11b9982df2da3b0763948305e9",
+      "driveId": "17ArBTULtO8ZZ4u6rrWDPs8cTEcSy439I"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261222-r324.md",
+      "sha256": "0f818097dc71333011c6dac246c2553edebb26771a7f9ca448faafdf3167d6e6",
+      "driveId": "1SgUUoxOeIPrLIoWYbkDz_2i6yDLrhghL"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261222-r324-receipt.json",
+      "sha256": "d0717616461d9535fcc79eb1c4a7eb841cc3820ca38f42ed5fae746506af4838",
+      "driveId": "1G6W8yPYmawLyKgDddbU_uiGNhV-CJSyo"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261222-r351.json",
+      "sha256": "067a6d1d6713090bbe164770e5cf54b438480721c73582757f04571193eebe61",
+      "driveId": "1M8NdJLlKi-kkqjFL9CyfyT7u_7cCqiLj"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261222-r351-receipt.json",
+      "sha256": "b74af687bea55933ae208e04c3c39155c3817ce7b9a975d18cb211887dbaf65a",
+      "driveId": "1IDLJtmDBf9RnohpzcVvB812F6ZLtyx8t"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261222T231412Z-001.json",
+      "sha256": "93461b92c90b36fdefdeffb84b208a27255e65a3c8fc7fc44ab96dca521cfc44",
+      "driveId": "1-UXXnAunDik3iQEhAO8hvuuDIS-_08bm"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261222T231412Z-001-receipt.json",
+      "sha256": "0f2882c4755a9e9a8028e6c09062e07214e2278af5f39d0f359127bd70917e24",
+      "driveId": "1hkphJK9eRY7vwl2H-TitrbeEENG9MCIM"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261222T231412Z.json",
+      "sha256": "0f8b07a9b0f42d8a2d6a556b2938375c624efac7394456168b985eb255cf8c90",
+      "driveId": "1dTgi21BvZ0p-F53Vl2AVICFtUEifNxOB"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261222T231412Z-receipt.json",
+      "sha256": "65ce80d163ef7197b0d9edc2956a1e43ec3af852a8f5a47fb3a1cae6b9277bb6",
+      "driveId": "1Z9rBBySfvdxH_Guj4cid9_yV2dKl32u8"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261222T231412Z.json",
+      "sha256": "c74980b58441ecba8ac54b44ba5c9d1dd0f3c29fabed306f918f0cfa82e50ab4",
+      "driveId": "1y3BnSDCubbBuOEsm96hTLww-4WTWafiw"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261222T231412Z-receipt.json",
+      "sha256": "088932bcf248359bf146f6a896487802e971c58b65a9f1f89b9e4a0ffdeffdaa",
+      "driveId": "1xLuDf21DX7cl81nkmXbeaeagMJx8Ro6i"
+    }
+  ],
+  "judgementStepsUsed": 2,
+  "evalScore": {
+    "v2_dev": {
+      "cases": 114,
+      "firstTry": 0.9649,
+      "passAtAllK": 0.9649,
+      "missedHold": 0,
+      "falseHold": 4,
+      "falseHoldRate": 0.043,
+      "releaseGate": "PASS"
+    },
+    "v2_holdout": {
+      "cases": 55,
+      "firstTry": 0.9273,
+      "passAtAllK": 0.9273,
+      "missedHold": 2,
+      "falseHold": 2,
+      "falseHoldRate": 0.0444,
+      "releaseGate": "BLOCKED"
+    },
+    "v3_legalGates": "BLOCKED on evals/run_evals.py blob b958508c (sha256 6a23ff78195a5c86e35d1459d3dee259d541fb258719577129d1d4d66fa92295; selfCalibrated=false)"
+  },
+  "stateBefore": "94c82e98235d1a3b7f5c8fb954bd1e8b3085c964bbe72a533148b20d27e726f5",
+  "stateAfter": "94c82e98235d1a3b7f5c8fb954bd1e8b3085c964bbe72a533148b20d27e726f5",
+  "errors": [
+    "No blocking errors; local jsonschema package absent, so MSG validated with stdlib against schemas/message.schema.json and 26/26 non-jsonschema prepush checks passed (3 jsonschema-only skips: test_orchestration.py 113/121, switchboard.py --check-config, test_switchboard.py). Legacy prompt items verified closed without duplicate writes: CL-ONET B011-B019 (AG-ADMIT-20261208-A001-r1.json in MANIFEST, 23 IDs), CL-RSCH-20261208-P003-r1 (AG-REVIEW-20261208-CL-RSCH-P003-r1.json PASS on Drive), D7 (LC-D11/LC-D33). D8 AG-EVAL-LEGALGATES-v3 remains BLOCKED on evals/run_evals.py b958508c (Antigravity does not calibrate on v3). Absorbed DELTA-00173 (key_sovereign_master_rd_and_dogfooding_blueprint_2026_12_22.md, privacy redacted) into C04.12/C04-r5 with spot-checks on origin/main@69c624b4f (including deliberate role-engine.service.ts security boundary). Updated C06-r180: LC-D68a 71f191c0a renewed D301/D302 & locked/claimed D303/D304; 59 open PRs (+8n #1056-#1063, 6d/53nd, 55 MERGEABLE, 0 CONF/DIRTY, 17 CLEAN, 38 BLOCKED, 4 UNKNOWN); 173/173 deltas closed; 610 clauses (91.3% zero-AI); d55 drift 158/80 unchanged."
+  ],
+  "oneLine": "AG588@640de5cb7: CL=227,CG=452(+0),0 dir; DELTA-00173->C04r5; 59PR(+8n,0CONF); LC-D68a D301-304; C06r180; r297/324/351,s588; PASS; D8 BLK"
+}
