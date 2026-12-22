@@ -13,6 +13,14 @@ import type { ResolvedEntity } from '../../core/connectors/entity-resolution.ser
 import { STAFF_CHAT_BRIDGE_PORT, StaffChatBridgePort } from '../../core/ports/commerce-structure-ports';
 import { schedulersDisabled } from '../../core/config/env';
 import { WhatsAppMessagingDelegate, type WhatsAppMessagingHost } from './delegates/whatsapp-messaging.delegate';
+import {
+  evaluateVoiceNoteTranscriptionPolicy,
+  evaluateWhatsAppOutboundLock,
+  type ParsedMetaCoexistenceEvent,
+  type WhatsAppCoexistenceStatus,
+  type WhatsAppMediaAttachmentRef,
+  type WhatsAppNormalizedMessageType,
+} from '@keyflow/shared';
 
 export interface WhatsAppGroundedDraftResult {
   readonly conversationId: string;
@@ -47,6 +55,8 @@ export interface WhatsAppInboundPayload {
   externalId?: string;
   senderName?: string;
   provider?: 'twilio' | 'meta';
+  messageType?: WhatsAppNormalizedMessageType;
+  media?: WhatsAppMediaAttachmentRef | null;
   rawPayload?: Record<string, unknown>;
   receivedAt?: Date;
 }
@@ -58,6 +68,8 @@ export interface WhatsAppConfig {
   phoneNumberId?: string;
   accessToken?: string;
   fromNumber?: string;
+  outboundLocked?: boolean;
+  voiceNoteMonthlyBudgetMicroUsd?: number;
 }
 
 export interface WhatsAppTemplateSummary {
@@ -159,7 +171,7 @@ function encryptConfig(config: WhatsAppConfig): WhatsAppConfig {
   for (const field of SENSITIVE_FIELDS) {
     const value = encrypted[field];
     if (value && typeof value === 'string') {
-      (encrypted as Record<string, string | undefined>)[field] = encryptToken(value) ?? undefined;
+      (encrypted as unknown as Record<string, string | undefined>)[field] = encryptToken(value) ?? undefined;
     }
   }
   return encrypted;
@@ -170,7 +182,7 @@ function decryptConfig(config: WhatsAppConfig): WhatsAppConfig {
   for (const field of SENSITIVE_FIELDS) {
     const value = decrypted[field];
     if (value && typeof value === 'string') {
-      (decrypted as Record<string, string | undefined>)[field] = decryptToken(value) ?? undefined;
+      (decrypted as unknown as Record<string, string | undefined>)[field] = decryptToken(value) ?? undefined;
     }
   }
   return decrypted;
@@ -214,7 +226,136 @@ export class WhatsAppService implements OnModuleInit {
   }
 
   async receiveInbound(businessId: string, payload: WhatsAppInboundPayload) {
-    return this.messagingDelegate.receiveInbound(businessId, payload);
+    const resolved = await this.messagingDelegate.receiveInbound(businessId, payload);
+
+    // UH-06: Cost-tracked voice-note transcription policy gate (fail-closed on LLM_DISABLED or budget cap)
+    if (payload.messageType === 'audio' && payload.media && resolved.matchedOn !== 'staff_position') {
+      const cfg = await this.getConfig(businessId);
+      const transcriptionDecision = evaluateVoiceNoteTranscriptionPolicy({
+        mimeType: payload.media.mimeType,
+        durationSec: payload.media.durationSec,
+        sizeBytes: payload.media.sizeBytes,
+        llmDisabled: process.env.LLM_DISABLED === '1',
+        monthlyBudgetMicroUsd: cfg?.voiceNoteMonthlyBudgetMicroUsd,
+      });
+      this.events.emit('whatsapp.voice_note.received', {
+        businessId,
+        contactId: resolved.contactId,
+        externalId: payload.externalId ?? null,
+        from: payload.from,
+        media: payload.media,
+        transcriptionDecision,
+        receivedAt: payload.receivedAt ?? new Date(),
+      });
+    }
+
+    return resolved;
+  }
+
+  /**
+   * UH-06 — WhatsApp Business App Coexistence (`smb_message_echoes`).
+   *
+   * Captures replies sent by the owner/team directly from the physical WhatsApp
+   * Business phone app so CRM history and KEY Inbox never go blind during coexistence.
+   * Deduplicates by `wamid` so messages originated by KEYFLOW OS itself never
+   * double-record, and NEVER triggers staff-chat commands or auto-replies.
+   */
+  async receiveCoexistenceEcho(
+    businessId: string,
+    echo: ParsedMetaCoexistenceEvent,
+  ): Promise<{ captured: boolean; deduplicated: boolean; contactId: string | null }> {
+    return runForTenant(businessId, async () => {
+      const existingWa = await this.prisma.client.whatsAppMessage.findFirst({
+        where: { businessId, wamid: echo.externalId },
+        select: { id: true },
+      });
+      if (existingWa) {
+        return { captured: false, deduplicated: true, contactId: null };
+      }
+
+      const existingInbox = await this.prisma.client.keyInboxMessage.findFirst({
+        where: {
+          businessId,
+          channel: KEY_INBOX_CHANNELS.WHATSAPP,
+          externalMessageId: echo.externalId,
+        },
+        select: { id: true },
+      });
+      if (existingInbox) {
+        return { captured: false, deduplicated: true, contactId: null };
+      }
+
+      const resolved = await this.entityResolution.resolveContact(businessId, {
+        source: 'whatsapp',
+        phone: echo.customerPhone,
+      });
+
+      const normalizedCustomer = this.normalizePhone(echo.customerPhone) ?? echo.customerPhone;
+      const body = echo.body || '';
+      const at = echo.receivedAt ?? new Date();
+
+      await this.recordMessage(businessId, normalizedCustomer, {
+        direction: 'OUTBOUND',
+        body: body || null,
+        status: 'SENT',
+        contactId: resolved.contactId,
+        wamid: echo.externalId,
+        at,
+      });
+
+      try {
+        const thread = await this.keyInbox.upsertThread({
+          businessId,
+          channel: KEY_INBOX_CHANNELS.WHATSAPP,
+          externalThreadId: normalizedCustomer,
+          contactId: resolved.contactId || null,
+          subject: this.truncate(body || 'WhatsApp phone reply', 100),
+          status: 'OPEN',
+          priority: 'NORMAL',
+          metadata: {
+            provider: 'meta',
+            coexistencePhoneEcho: true,
+          },
+        });
+
+        await this.keyInbox.addMessage({
+          businessId,
+          threadId: thread.id,
+          channel: KEY_INBOX_CHANNELS.WHATSAPP,
+          direction: 'OUTBOUND',
+          senderName: 'Owner (WhatsApp Business Phone)',
+          senderPhone: echo.displayPhoneNumber ?? null,
+          senderHandle: echo.displayPhoneNumber ?? echo.phoneNumberId,
+          contentText: body,
+          externalMessageId: echo.externalId,
+          receivedAt: at,
+          skipAnalysis: true,
+          metadata: {
+            provider: 'meta',
+            source: 'whatsapp_coexistence_phone_echo',
+            messageType: echo.messageType,
+            media: echo.media,
+          },
+        });
+      } catch (err: unknown) {
+        this.logger.warn(
+          `Failed to mirror WhatsApp coexistence echo ${echo.externalId} into KEYInbox: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+
+      this.events.emit('whatsapp.coexistence.echo_captured', {
+        businessId,
+        contactId: resolved.contactId,
+        customerPhone: normalizedCustomer,
+        externalId: echo.externalId,
+        messageType: echo.messageType,
+        body,
+        media: echo.media,
+        receivedAt: at,
+      });
+
+      return { captured: true, deduplicated: false, contactId: resolved.contactId };
+    });
   }
 
   private async ingestToKeyInbox(
@@ -508,7 +649,20 @@ export class WhatsAppService implements OnModuleInit {
    */
   async getStatus(businessId: string, opts: { writer?: boolean } = {}) {
     const config = await this.getConfig(businessId);
-    if (!config) return { connected: false as const };
+    const lock = evaluateWhatsAppOutboundLock({
+      provider: config?.provider ?? 'meta',
+      envOutboundLocked: process.env.WHATSAPP_OUTBOUND_LOCKED,
+      tenantOutboundLocked: config?.outboundLocked,
+    });
+    const coexistence: WhatsAppCoexistenceStatus = {
+      outboundLocked: lock.blocked,
+      lockCode: lock.code,
+      lockReason: lock.reason,
+      smbEchoesSupported: true,
+      voiceNotesSupported: true,
+      supportedMediaTypes: ['text', 'audio', 'image', 'document', 'contacts', 'interactive'],
+    };
+    if (!config) return { connected: false as const, coexistence };
     const phoneNumberId = opts.writer ? config.phoneNumberId : undefined;
     const platformId = phoneNumberId ?? config.fromNumber ?? '';
     return {
@@ -518,6 +672,7 @@ export class WhatsAppService implements OnModuleInit {
         platformId,
         displayName: config.fromNumber ?? phoneNumberId ?? null,
       },
+      coexistence,
     };
   }
 
@@ -655,6 +810,16 @@ export class WhatsAppService implements OnModuleInit {
     to: string,
     message: WhatsAppMessage,
   ): Promise<{ success: boolean; error?: string; messageId?: string }> {
+    const lock = evaluateWhatsAppOutboundLock({
+      provider: config.provider,
+      envOutboundLocked: process.env.WHATSAPP_OUTBOUND_LOCKED,
+      tenantOutboundLocked: config.outboundLocked,
+    });
+    if (lock.blocked) {
+      this.logger.warn(`Blocked outbound WhatsApp send to ${to}: ${lock.code}`);
+      return { success: false, error: `${lock.code}: ${lock.reason}` };
+    }
+
     try {
       if (config.provider === 'mock') {
         this.logger.log(`[MOCK WhatsApp] To: ${to}, Body: ${message.body.slice(0, 100)}`);
