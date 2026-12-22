@@ -29,7 +29,7 @@ describe('Sovereign Local-First Native AI Routing & Cost Floor', () => {
   });
 
   const makeGateway = () =>
-    new ModelGatewayService({} as any, {} as any);
+    new ModelGatewayService({} as any, {} as any, {} as any);
 
   it('prices all registered sovereign local models without falling back to gpt-4o rates', () => {
     const localModels = [
