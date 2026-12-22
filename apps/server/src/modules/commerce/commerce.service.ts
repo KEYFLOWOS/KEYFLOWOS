@@ -1772,15 +1772,54 @@ export class CommerceService {
    * (createPaymentLink / publicInvoiceUrl).
    */
   async isBareIdAccessOpen(invoiceId: string, viewer?: { id?: string; role?: string } | null): Promise<boolean> {
-    if (!viewer?.id) return false;
-    if (typeof invoiceId !== 'string' || invoiceId.length === 0) return false;
+    return (await this.bareIdInvoiceRevenueLevel(invoiceId, viewer)) !== null;
+  }
+
+  /**
+   * D-382 (CHECKOUT-BY-ID-HARDENING / FU-L-017): returns the viewer's effective
+   * revenue level for `invoiceId` when the invoice exists, is not soft-deleted,
+   * and the caller has at least `revenue:read`; otherwise returns `null`.
+   *
+   * Returning `null` for anonymous, non-member, and `revenue:none` callers keeps
+   * D-379's unknown-id answer (zero existence oracle), while returning `'read'`
+   * lets checkout-by-id refuse read-only members with HTTP 403.
+   */
+  async bareIdInvoiceRevenueLevel(
+    invoiceId: string,
+    viewer?: { id?: string; role?: string } | null,
+  ): Promise<string | null> {
+    if (!viewer?.id) return null;
+    if (typeof invoiceId !== 'string' || invoiceId.length === 0) return null;
     const invoice = await this.prisma.client.invoice.findUnique({
       where: { id: invoiceId },
       select: { businessId: true, deletedAt: true },
     });
-    if (!invoice || invoice.deletedAt != null) return false;
-    if (viewer.role === 'SUPER_ADMIN') return true;
-    return this.viewerMayReadRevenueOf(invoice.businessId, viewer);
+    if (!invoice || invoice.deletedAt != null) return null;
+    const level = await this.viewerRevenueLevelOf(invoice.businessId, viewer);
+    return rankOf(level) >= LEVEL_RANK.read ? level : null;
+  }
+
+  /**
+   * Mirrors ModuleScopeGuard's legacy answer for `revenue` — an explicit scope
+   * map, else the role defaults, SUPER_ADMIN unconditionally ('admin') — for
+   * routes that cannot carry the guard. Returns 'none' for anonymous or
+   * non-member callers.
+   */
+  async viewerRevenueLevelOf(
+    businessId: string,
+    viewer?: { id?: string; role?: string } | null,
+  ): Promise<string> {
+    if (!viewer?.id) return 'none';
+    if (viewer.role === 'SUPER_ADMIN') return 'admin';
+    const membership = await this.prisma.client.membership.findUnique({
+      where: { userId_businessId: { userId: viewer.id, businessId } },
+    });
+    if (!membership) return 'none';
+    const scopes: Record<string, string> =
+      membership.permissionScopes && typeof membership.permissionScopes === 'object'
+        ? (membership.permissionScopes as Record<string, string>)
+        : defaultScopesForRole(membership.role);
+    return scopes.revenue || 'none';
   }
 
   /**
@@ -1792,17 +1831,7 @@ export class CommerceService {
    * another row (the generic checkout's event ticket) asks the same question.
    */
   async viewerMayReadRevenueOf(businessId: string, viewer?: { id?: string; role?: string } | null): Promise<boolean> {
-    if (!viewer?.id) return false;
-    if (viewer.role === 'SUPER_ADMIN') return true;
-    const membership = await this.prisma.client.membership.findUnique({
-      where: { userId_businessId: { userId: viewer.id, businessId } },
-    });
-    if (!membership) return false;
-    const scopes: Record<string, string> =
-      membership.permissionScopes && typeof membership.permissionScopes === 'object'
-        ? (membership.permissionScopes as Record<string, string>)
-        : defaultScopesForRole(membership.role);
-    return rankOf(scopes.revenue || 'none') >= LEVEL_RANK.read;
+    return rankOf(await this.viewerRevenueLevelOf(businessId, viewer)) >= LEVEL_RANK.read;
   }
 
   /**
