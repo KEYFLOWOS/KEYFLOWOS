@@ -8,6 +8,7 @@ import { contactWhereBase, contactWhereWithId } from './crm.helpers';
 import { resolveCrmAccess, visibilityClause } from './crm-permissions.helper';
 import { DATA_QUALITY_KINDS } from './crm-data-quality.util';
 import { crmRowCarriesMoney, readVisibleActivityPage, resolveTimelineViewer } from '../timeline/timeline-visibility';
+import { CrmStatsAnalyticsDelegate, type CrmStatsAnalyticsHost } from './delegates/crm-stats-analytics.delegate';
 
 export type TopOpenDeal = {
   id: string;
@@ -70,7 +71,7 @@ function withoutRevenueSignals(value: Prisma.JsonValue | null, revenue: Readonly
  * (attachContactStats' terms; the score withoutListMoney in crm.service.ts
  * serves a member without revenue read) and its invoice figures 0.
  */
-function withoutInvoiceTerms(contact: ContactWithStats): ContactWithStats {
+export function withoutInvoiceTerms(contact: ContactWithStats): ContactWithStats {
   const meta = contact.meta;
   if (!meta) return contact;
   return {
@@ -89,17 +90,17 @@ function withoutInvoiceTerms(contact: ContactWithStats): ContactWithStats {
 }
 
 /** The entries GET .../highlights serves in its timeline (CrmTimelineService.buildTimeline's default cut). */
-const HIGHLIGHTS_TIMELINE_ENTRIES = 20;
+export const HIGHLIGHTS_TIMELINE_ENTRIES = 20;
 
 /** A contact scope no contact matches: the highlights of a member without revenue read when the call names no viewer (fail closed). */
-const NO_CONTACT: Prisma.ContactWhereInput = { id: { in: [] } };
+export const NO_CONTACT: Prisma.ContactWhereInput = { id: { in: [] } };
 
 /**
  * W11-CRM-SEGMENTS-VISIBLE (F-10, D-63) and its review repair SEC-W11SV-1
  * (D-133): the live contacts of the business a CRM count reads: all of them
  * with no visibility clause, else the base AND the clause.
  */
-function viewerContactWhere(businessId: string, visibility: Prisma.ContactWhereInput | null): Prisma.ContactWhereInput {
+export function viewerContactWhere(businessId: string, visibility: Prisma.ContactWhereInput | null): Prisma.ContactWhereInput {
   return visibility ? { ...contactWhereBase(businessId), AND: [visibility] } : contactWhereBase(businessId);
 }
 
@@ -120,7 +121,7 @@ export function timelineEntryCarriesMoney(entry: { type: string; title: string }
   return entry.type === 'invoice' || (entry.type === 'event' && crmRowCarriesMoney({ module: 'crm', type: entry.title }));
 }
 
-type ContactHighlight = {
+export type ContactHighlight = {
   contactId: string;
   name: string;
   status: string;
@@ -131,7 +132,7 @@ type ContactHighlight = {
   tags: string[];
 };
 
-type ServiceAffinity = {
+export type ServiceAffinity = {
   serviceId: string;
   serviceName: string;
   bookings: number;
@@ -143,7 +144,7 @@ type ServiceAffinity = {
   };
 };
 
-type SegmentInsight = {
+export type SegmentInsight = {
   key: string;
   label: string;
   description: string;
@@ -151,7 +152,7 @@ type SegmentInsight = {
   contacts: ContactWithStats[];
 };
 
-type TimelineEntry = {
+export type TimelineEntry = {
   id: string;
   type: 'event' | 'note' | 'task' | 'invoice' | 'booking';
   contactId: string;
@@ -165,7 +166,7 @@ type TimelineEntry = {
 
 type NextActionSeverity = 'high' | 'medium' | 'info';
 
-type NextAction = {
+export type NextAction = {
   id: string;
   contactId: string;
   contactName?: string;
@@ -183,7 +184,7 @@ type AiNextAction = {
   priority: 'high' | 'medium' | 'low';
 };
 
-type FlowHighlightsPayload = {
+export type FlowHighlightsPayload = {
   highlights: {
     highPotential: ContactHighlight[];
     overdueReminders: ContactHighlight[];
@@ -204,6 +205,11 @@ export class CrmStatsService {
     @Inject(CrmTimelineService) private readonly timeline: CrmTimelineService,
     @Inject(CrmCacheService) private readonly cache: CrmCacheService,
   ) {}
+
+  private _analyticsDelegate?: CrmStatsAnalyticsDelegate;
+  private get analyticsDelegate(): CrmStatsAnalyticsDelegate {
+    return (this._analyticsDelegate ??= new CrmStatsAnalyticsDelegate(this as unknown as CrmStatsAnalyticsHost));
+  }
 
   invalidateCache(businessId: string): void {
     void this.cache.invalidate(businessId);
@@ -288,79 +294,7 @@ export class CrmStatsService {
    * viewer's and is read at each request.
    */
   async getContactStats(businessId: string, viewerUserId?: string) {
-    const visibility = await this.viewerContactVisibility(businessId, viewerUserId);
-    const cacheKey = `${businessId}:getContactStats`;
-    if (!visibility) {
-      const cached = await this.cache.get(cacheKey);
-      if (cached) return cached;
-    }
-
-    // SEC-W11SV-1 (D-133): with a visibility clause every figure's where is the base AND the clause.
-    const base = viewerContactWhere(businessId, visibility);
-
-    const totalCount = await this.prisma.client.contact.count({
-      where: base,
-    });
-
-    const statusGroups = await this.prisma.client.contact.groupBy({
-      by: ['status'],
-      where: base,
-      _count: { id: true },
-    });
-    const countByStatus: Record<string, number> = { LEAD: 0, PROSPECT: 0, CLIENT: 0, LOST: 0 };
-    for (const g of statusGroups) {
-      countByStatus[g.status] = g._count.id;
-    }
-
-    const sourceGroups = await this.prisma.client.contact.groupBy({
-      by: ['source'],
-      where: base,
-      _count: { id: true },
-    });
-    const countBySource = sourceGroups.map((g) => ({
-      source: g.source ?? 'unknown',
-      count: g._count.id,
-    }));
-
-    const recentGrowth: { week: string; count: number }[] = [];
-    const now = new Date();
-    for (let i = 5; i >= 0; i--) {
-      const weekStart = new Date(now);
-      weekStart.setDate(weekStart.getDate() - i * 7);
-      weekStart.setHours(0, 0, 0, 0);
-      const day = weekStart.getDay();
-      const diff = weekStart.getDate() - day + (day === 0 ? -6 : 1);
-      weekStart.setDate(diff);
-      const weekEnd = new Date(weekStart);
-      weekEnd.setDate(weekEnd.getDate() + 7);
-      const count = await this.prisma.client.contact.count({
-        where: {
-          ...base,
-          createdAt: { gte: weekStart, lt: weekEnd },
-        },
-      });
-      recentGrowth.push({ week: weekStart.toISOString(), count });
-    }
-
-    const allContacts = await this.prisma.client.contact.findMany({
-      where: base,
-      select: { tags: true },
-    });
-    const tagCounts = new Map<string, number>();
-    for (const c of allContacts) {
-      for (const tag of c.tags ?? []) {
-        tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-      }
-    }
-    const topTags = Array.from(tagCounts.entries())
-      .map(([tag, count]) => ({ tag, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 10);
-
-    const result = { totalCount, countByStatus, countBySource, recentGrowth, topTags };
-    // SEC-W11SV-1 (D-133): a viewer's stats are never written to the business cache.
-    if (!visibility) await this.cache.set(cacheKey, result);
-    return result;
+    return this.analyticsDelegate.getContactStats(businessId, viewerUserId);
   }
 
   async attachContactStats(businessId: string, contacts: Contact[]): Promise<ContactWithStats[]> {
@@ -614,97 +548,7 @@ export class CrmStatsService {
   }
 
   async findDuplicates(businessId: string) {
-    const contacts = await this.prisma.client.contact.findMany({
-      where: contactWhereBase(businessId),
-      orderBy: { createdAt: 'desc' },
-      take: 5000,
-      select: {
-        id: true,
-        firstName: true,
-        lastName: true,
-        email: true,
-        emailNormalized: true,
-        phone: true,
-        phoneNormalized: true,
-        status: true,
-        companyName: true,
-        source: true,
-        createdAt: true,
-      },
-    });
-
-    type DuplicateGroup = {
-      field: 'email' | 'phone' | 'name';
-      value: string;
-      contacts: typeof contacts;
-    };
-
-    const groups: DuplicateGroup[] = [];
-    const seenKeys = new Set<string>();
-
-    const emailMap = new Map<string, typeof contacts>();
-    const phoneMap = new Map<string, typeof contacts>();
-    const nameMap = new Map<string, typeof contacts>();
-
-    for (const contact of contacts) {
-      if (contact.emailNormalized) {
-        const key = contact.emailNormalized;
-        if (!emailMap.has(key)) emailMap.set(key, []);
-        emailMap.get(key)!.push(contact);
-      }
-
-      if (contact.phoneNormalized) {
-        const key = contact.phoneNormalized;
-        if (!phoneMap.has(key)) phoneMap.set(key, []);
-        phoneMap.get(key)!.push(contact);
-      }
-
-      const firstName = (contact.firstName ?? '').trim().toLowerCase();
-      const lastName = (contact.lastName ?? '').trim().toLowerCase();
-      if (firstName && lastName) {
-        const key = `${firstName}|${lastName}`;
-        if (!nameMap.has(key)) nameMap.set(key, []);
-        nameMap.get(key)!.push(contact);
-      }
-    }
-
-    for (const [value, dupes] of emailMap) {
-      if (dupes.length > 1) {
-        const key = `email:${value}`;
-        if (!seenKeys.has(key)) {
-          seenKeys.add(key);
-          groups.push({ field: 'email', value, contacts: dupes });
-        }
-      }
-    }
-
-    for (const [value, dupes] of phoneMap) {
-      if (dupes.length > 1) {
-        const key = `phone:${value}`;
-        if (!seenKeys.has(key)) {
-          seenKeys.add(key);
-          groups.push({ field: 'phone', value, contacts: dupes });
-        }
-      }
-    }
-
-    for (const [value, dupes] of nameMap) {
-      if (dupes.length > 1) {
-        const contactIds = new Set(dupes.map((c) => c.id));
-        const alreadyCovered = groups.some(
-          (g) => g.contacts.length === dupes.length && g.contacts.every((c) => contactIds.has(c.id)),
-        );
-        if (!alreadyCovered) {
-          const key = `name:${value}`;
-          if (!seenKeys.has(key)) {
-            seenKeys.add(key);
-            groups.push({ field: 'name', value, contacts: dupes });
-          }
-        }
-      }
-    }
-
-    return { groups: groups.slice(0, 20) };
+    return this.analyticsDelegate.findDuplicates(businessId);
   }
 
   /**
@@ -903,47 +747,7 @@ export class CrmStatsService {
    * member without revenue read (D-100, SEC-W8MS-3).
    */
   async segmentSummary(input: { businessId: string; viewerUserId?: string }) {
-    const visibility = await this.viewerContactVisibility(input.businessId, input.viewerUserId);
-    const cacheKey = `${input.businessId}:segmentSummary`;
-    if (!visibility) {
-      const cached = await this.cache.get(cacheKey);
-      if (cached) return cached;
-    }
-
-    // W11-CRM-SEGMENTS-VISIBLE (F-10; D-63): with a visibility clause every count's where is the base AND the clause.
-    const base = viewerContactWhere(input.businessId, visibility);
-    const now = new Date();
-    const start = new Date(now);
-    start.setHours(0, 0, 0, 0);
-    const day = start.getDay();
-    const diff = start.getDate() - day + (day === 0 ? -6 : 1);
-    start.setDate(diff);
-    const staleCutoff = new Date();
-    staleCutoff.setDate(staleCutoff.getDate() - 30);
-
-    const [lead, prospect, client, lost, unpaid, stale, newThisWeek, atRisk, dormant] = await Promise.all([
-      this.prisma.client.contact.count({ where: { ...base, status: 'LEAD' } }),
-      this.prisma.client.contact.count({ where: { ...base, status: 'PROSPECT' } }),
-      this.prisma.client.contact.count({ where: { ...base, status: 'CLIENT' } }),
-      this.prisma.client.contact.count({ where: { ...base, status: 'LOST' } }),
-      this.prisma.client.contact.count({
-        where: { ...base, invoices: { some: { status: { in: OPEN_RECEIVABLE_STATUS_LIST }, deletedAt: null } } },
-      }),
-      this.prisma.client.contact.count({
-        where: {
-          ...base,
-          createdAt: { lte: staleCutoff },
-          bookings: { none: { startTime: { gte: staleCutoff }, deletedAt: null } },
-        },
-      }),
-      this.prisma.client.contact.count({ where: { ...base, createdAt: { gte: start } } }),
-      this.prisma.client.contact.count({ where: { ...base, relationshipHealth: 'AT_RISK' } }),
-      this.prisma.client.contact.count({ where: { ...base, relationshipHealth: 'DORMANT' } }),
-    ]);
-    const segResult = { lead, prospect, client, lost, unpaid, stale, newThisWeek, atRisk, dormant };
-    // W11-CRM-SEGMENTS-VISIBLE (F-10; D-63): a viewer's counts are never written to the business cache.
-    if (!visibility) await this.cache.set(cacheKey, segResult);
-    return segResult;
+    return this.analyticsDelegate.segmentSummary(input);
   }
 
   /**
@@ -963,21 +767,7 @@ export class CrmStatsService {
    * request.
    */
   async flowHighlights(input: { businessId: string; readsRevenue?: boolean; viewerUserId?: string }): Promise<FlowHighlightsPayload> {
-    const readsRevenue = input.readsRevenue !== false;
-    const visibility = input.viewerUserId
-      ? (visibilityClause(await resolveCrmAccess(this.prisma, input.businessId, input.viewerUserId), input.viewerUserId) as Prisma.ContactWhereInput | null)
-      : null;
-    if (!readsRevenue || visibility) {
-      // W10-MONEY-SIGNALS-REST (D-63, D-100): worked out for this viewer, not cached; no viewer reads no contact (fails closed).
-      return this.buildHighlights(input.businessId, readsRevenue, input.viewerUserId ? visibility : NO_CONTACT);
-    }
-    const cacheKey = `${input.businessId}:flowHighlights`;
-    const cached = await this.cache.get<FlowHighlightsPayload>(cacheKey);
-    if (cached) return cached;
-
-    const flowResult = await this.buildHighlights(input.businessId, true, null);
-    await this.cache.set(cacheKey, flowResult);
-    return flowResult;
+    return this.analyticsDelegate.flowHighlights(input);
   }
 
   /**
@@ -1010,42 +800,7 @@ export class CrmStatsService {
    * is left for that member (crm.controller.ts withoutHighlightsMoney).
    */
   private async buildHighlights(businessId: string, readsRevenue: boolean, scope: Prisma.ContactWhereInput | null): Promise<FlowHighlightsPayload> {
-    // A related row's contact, as the viewer may open it (live and within the clause).
-    const visibleContact: Prisma.ContactWhereInput | null = scope ? { deletedAt: null, AND: [scope] } : null;
-    const rawContacts = await this.prisma.client.contact.findMany({
-      where: scope ? { ...contactWhereBase(businessId), AND: [scope] } : contactWhereBase(businessId),
-      orderBy: { createdAt: 'desc' },
-      take: 200,
-    });
-    const withStats = rawContacts.length > 0
-      ? await this.attachContactStats(businessId, rawContacts)
-      : [];
-    const contacts = readsRevenue ? withStats : withStats.map(withoutInvoiceTerms);
-    const [segments, serviceAffinity, timeline] = await Promise.all([
-      this.buildSegmentInsights(businessId, scope, readsRevenue),
-      this.buildServiceAffinity(businessId, visibleContact),
-      readsRevenue
-        ? this.timeline.buildTimeline(businessId, HIGHLIGHTS_TIMELINE_ENTRIES, { contacts: visibleContact })
-        : this.timelineWithoutMoney(businessId, visibleContact),
-    ]);
-    return {
-      highlights: {
-        highPotential: this.buildHighlightCards(contacts, 4, (meta) => meta.leadScore),
-        overdueReminders: readsRevenue
-          ? this.buildHighlightCards(
-              contacts,
-              4,
-              (meta) => meta.outstandingBalance,
-              (contact) => (contact.meta?.outstandingBalance ?? 0) > 0,
-            )
-          : [],
-        serviceAffinity,
-      },
-      segments,
-      timeline,
-      nextActions: this.buildNextActions(contacts),
-      aiNextActions: [],
-    };
+    return this.analyticsDelegate.buildHighlights(businessId, readsRevenue, scope);
   }
 
   /**
@@ -1169,25 +924,11 @@ export class CrmStatsService {
     metric: (meta: ContactMeta) => number,
     filter: (contact: ContactWithStats) => boolean = () => true,
   ): ContactHighlight[] {
-    const filtered = contacts.filter((contact) => contact.meta && filter(contact));
-    return filtered
-      .sort((a, b) => metric(b.meta!) - metric(a.meta!))
-      .slice(0, limit)
-      .map((contact) => this.contactToHighlight(contact));
+    return this.analyticsDelegate.buildHighlightCards(contacts, limit, metric, filter);
   }
 
   private contactToHighlight(contact: ContactWithStats): ContactHighlight {
-    const meta = contact.meta;
-    return {
-      contactId: contact.id,
-      name: this.formatContactName(contact),
-      status: contact.status,
-      leadScore: meta?.leadScore ?? 50,
-      outstandingBalance: meta?.outstandingBalance ?? 0,
-      unpaidInvoices: meta?.unpaidInvoices ?? 0,
-      lastInteractionAt: meta?.lastInteractionAt ?? null,
-      tags: contact.tags ?? [],
-    };
+    return this.analyticsDelegate.contactToHighlight(contact);
   }
 
   /**
@@ -1199,77 +940,7 @@ export class CrmStatsService {
    * invoice, is not read (the controller leaves it out for that member too).
    */
   private async buildSegmentInsights(businessId: string, scope: Prisma.ContactWhereInput | null = null, readsRevenue = true): Promise<SegmentInsight[]> {
-    const now = new Date();
-    const startOfWeek = new Date(now);
-    startOfWeek.setHours(0, 0, 0, 0);
-    const day = startOfWeek.getDay();
-    const diff = startOfWeek.getDate() - day + (day === 0 ? -6 : 1);
-    startOfWeek.setDate(diff);
-    const staleCutoff = new Date();
-    staleCutoff.setDate(staleCutoff.getDate() - 21);
-
-    const definitions: Array<{
-      key: string;
-      label: string;
-      description: string;
-      take?: number;
-      countWhere: Prisma.ContactWhereInput;
-    }> = [
-      {
-        key: 'new-this-week',
-        label: 'New this week',
-        description: 'Fresh leads created since the start of the week',
-        take: 6,
-        countWhere: { ...contactWhereBase(businessId), createdAt: { gte: startOfWeek } },
-      },
-      {
-        key: 'cold-with-unpaid',
-        label: 'Cold leads with unpaid invoices',
-        description: 'No recent activity plus outstanding invoices',
-        countWhere: {
-          ...contactWhereBase(businessId),
-          invoices: {
-            some: {
-              status: { in: OPEN_RECEIVABLE_STATUS_LIST },
-              deletedAt: null,
-            },
-          },
-          bookings: { none: { startTime: { gte: staleCutoff }, deletedAt: null } },
-        },
-      },
-      {
-        key: 'top-clients',
-        label: 'Top clients',
-        description: 'Clients who book and pay frequently',
-        countWhere: { ...contactWhereBase(businessId), status: 'CLIENT' },
-      },
-    ];
-
-    const insights: SegmentInsight[] = [];
-    for (const def of definitions) {
-      if (!readsRevenue && def.key === 'cold-with-unpaid') continue;
-      const take = def.take ?? 6;
-      const where: Prisma.ContactWhereInput = scope ? { ...def.countWhere, AND: [scope] } : def.countWhere;
-      const [rawContacts, count] = await Promise.all([
-        this.prisma.client.contact.findMany({
-          where,
-          orderBy: { createdAt: 'desc' },
-          take,
-        }),
-        this.prisma.client.contact.count({ where }),
-      ]);
-      const contactsWithStats = rawContacts.length > 0
-        ? await this.attachContactStats(businessId, rawContacts)
-        : [];
-      insights.push({
-        key: def.key,
-        label: def.label,
-        description: def.description,
-        count,
-        contacts: contactsWithStats.slice(0, 6),
-      });
-    }
-    return insights;
+    return this.analyticsDelegate.buildSegmentInsights(businessId, scope, readsRevenue);
   }
 
   /**
@@ -1279,142 +950,10 @@ export class CrmStatsService {
    * service's top contact; null, every booking of the business, as before.
    */
   private async buildServiceAffinity(businessId: string, visibleContact: Prisma.ContactWhereInput | null = null): Promise<ServiceAffinity[]> {
-    const bookingWhere: Prisma.BookingWhereInput = { businessId, deletedAt: null, ...(visibleContact ? { contact: visibleContact } : {}) };
-    const serviceStats = await this.prisma.client.booking.groupBy({
-      by: ['serviceId'],
-      where: bookingWhere,
-      _count: { serviceId: true },
-      orderBy: { _count: { serviceId: 'desc' } },
-      take: 5,
-    });
-    if (serviceStats.length === 0) return [];
-    const serviceIds = serviceStats.map((stat) => stat.serviceId);
-    const services = await this.prisma.client.service.findMany({
-      where: { id: { in: serviceIds } },
-    });
-    const serviceMap = new Map(services.map((service) => [service.id, service]));
-    const contactStats = await this.prisma.client.booking.groupBy({
-      by: ['serviceId', 'contactId'],
-      where: { ...bookingWhere, serviceId: { in: serviceIds } },
-      _count: { contactId: true },
-    });
-    const contactIds = Array.from(new Set(contactStats.map((stat) => stat.contactId)));
-    const contacts = await this.prisma.client.contact.findMany({
-      where: { id: { in: contactIds } },
-      select: { id: true, firstName: true, lastName: true },
-    });
-    const contactMap = new Map(contacts.map((contact) => [contact.id, contact]));
-
-    const affinity = serviceStats.map((stat) => {
-      const service = serviceMap.get(stat.serviceId);
-      if (!service) return null;
-      const bestContact = contactStats
-        .filter((entry) => entry.serviceId === stat.serviceId)
-        .sort((a, b) => b._count.contactId - a._count.contactId)[0];
-      const topContact = bestContact ? contactMap.get(bestContact.contactId) : undefined;
-      const entry: ServiceAffinity = {
-        serviceId: service.id,
-        serviceName: service.name,
-        bookings: stat._count.serviceId,
-        revenue: stat._count.serviceId * Number(service.price),
-      };
-      if (topContact) {
-        entry.topContact = {
-          id: topContact.id,
-          name: this.formatContactName(topContact),
-          bookings: bestContact?._count.contactId ?? 0,
-        };
-      }
-      return entry;
-    });
-    return affinity.filter((entry): entry is ServiceAffinity => entry !== null);
+    return this.analyticsDelegate.buildServiceAffinity(businessId, visibleContact);
   }
 
   private buildNextActions(contacts: ContactWithStats[]): NextAction[] {
-    const actions: NextAction[] = [];
-    const staleCutoff = new Date();
-    staleCutoff.setDate(staleCutoff.getDate() - 7);
-    const soon = new Date();
-    soon.setDate(soon.getDate() + 2);
-    const now = new Date();
-    const pushAction = (action: NextAction) => {
-      if (actions.length >= 6) return;
-      actions.push(action);
-    };
-
-    for (const contact of contacts) {
-      if (!contact.meta) continue;
-      const {
-        outstandingBalance,
-        lastInteractionAt,
-        nextDueTaskAt,
-        overdueTasks,
-        overdueBookings,
-        oldestUnpaidInvoiceDueAt,
-      } = contact.meta;
-      const contactName = this.formatContactName(contact);
-      if (outstandingBalance > 0) {
-        const overdue = oldestUnpaidInvoiceDueAt ? oldestUnpaidInvoiceDueAt < now : false;
-        const dueLabel = oldestUnpaidInvoiceDueAt
-          ? `Oldest due ${oldestUnpaidInvoiceDueAt.toLocaleDateString()}`
-          : `Outstanding balance of ${outstandingBalance.toFixed(2)}`;
-        pushAction({
-          id: `${contact.id}-invoice`,
-          contactId: contact.id,
-          contactName,
-          title: overdue ? 'Overdue invoice follow-up' : 'Invoice payment follow-up',
-          detail: dueLabel,
-          severity: overdue ? 'high' : 'medium',
-          trigger: 'invoice-unpaid',
-        });
-      }
-      if (overdueBookings > 0) {
-        pushAction({
-          id: `${contact.id}-booking`,
-          contactId: contact.id,
-          contactName,
-          title: 'Confirm overdue booking',
-          detail: `${overdueBookings} booking${overdueBookings > 1 ? 's' : ''} awaiting confirmation`,
-          severity: 'high',
-          trigger: 'booking-overdue',
-        });
-      }
-      if (overdueTasks > 0) {
-        pushAction({
-          id: `${contact.id}-task-overdue`,
-          contactId: contact.id,
-          contactName,
-          title: 'Overdue tasks',
-          detail: `${overdueTasks} task${overdueTasks > 1 ? 's' : ''} overdue`,
-          severity: 'medium',
-          trigger: 'task-overdue',
-        });
-      }
-      if (lastInteractionAt <= staleCutoff) {
-        pushAction({
-          id: `${contact.id}-stale`,
-          contactId: contact.id,
-          contactName,
-          title: 'Re-engage stale contact',
-          detail: `No interaction since ${lastInteractionAt.toLocaleDateString()}`,
-          severity: 'medium',
-          trigger: 'stale-contact',
-        });
-      }
-      if (nextDueTaskAt && nextDueTaskAt <= soon) {
-        pushAction({
-          id: `${contact.id}-task`,
-          contactId: contact.id,
-          contactName,
-          title: 'Task due soon',
-          detail: `Next task due ${nextDueTaskAt.toLocaleDateString()}`,
-          severity: 'medium',
-          trigger: 'upcoming-task',
-        });
-      }
-      if (actions.length >= 6) break;
-    }
-
-    return actions;
+    return this.analyticsDelegate.buildNextActions(contacts);
   }
 }
