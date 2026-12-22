@@ -140,3 +140,34 @@ test('PS-06 (FU-ROADMAP-PROGRAMME-STATUS-CHECK): --check writes nothing and exit
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('PS-07 (FU-BOARD-PROGRAMME-STATUS-SOURCE): parses generated BOARD.md Follow-ups table (including CRLF) and skips v1/claimed ids', () => {
+  const generatedBoard = [
+    '# V1 board (generated from the ledger)',
+    '',
+    '## Follow-ups',
+    '',
+    '| Follow-up | Item | Lane | Size | Priority | Status | R&D | Source |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    '| A | Already a v1 packet | web | S | P1 | done | done | M1 |',
+    '| P9 | Claimed by phase 8 | server | M | P2 | todo | needed | M2 |',
+    '| FU-NEW-1 | Real follow-up todo | server | XS | P1 | todo | done | M3 |',
+    '| FU-NEW-2 | Real follow-up in progress | web | M | P2 | in-progress | done | M3 |',
+    '| FU-NEW-3 | Real follow-up closed | docs | — | P3 | done | not_needed | M4 |',
+    '',
+  ].join('\r\n');
+  const rows = parseBoardRows(generatedBoard, { v1Ids: new Set(['A']), claimedRows: new Set(['P9']) });
+  assert.deepEqual(rows, [
+    { id: 'FU-NEW-1', name: 'FU-NEW-1', size: 'XS', unsized: false, status: 'todo' },
+    { id: 'FU-NEW-2', name: 'FU-NEW-2', size: 'M', unsized: false, status: 'in-progress' },
+    { id: 'FU-NEW-3', name: 'FU-NEW-3', size: 'S', unsized: true, status: 'done' },
+  ]);
+  const s = buildProgrammeStatus({ v1Status, plan, boardMd: generatedBoard, boardSource: 'docs/reconstruction/handoff/BOARD.md' });
+  const boardSec = s.sections.find((x) => x.key === 'board');
+  assert.equal(boardSec.packets, 3);
+  assert.equal(boardSec.done, 1);
+  assert.equal(boardSec.in_progress, 1);
+  assert.equal(boardSec.todo, 1);
+  assert.equal(boardSec.unsized, 1);
+  assert.equal(s._generated.board_source, 'docs/reconstruction/handoff/BOARD.md');
+});

@@ -287,3 +287,29 @@ test('BD-07 (FU-DOCS-P49-REVIEW-NOTES): rows held by open owner questions are ma
     }
   }
 });
+
+test('BD-08 (FU-BOARD-PROGRAMME-STATUS-SOURCE): CRLF checkout passes --check (C-N5) and publicLeaks catches S-N1/S-N2 shapes', () => {
+  const ok = scratchRepo();
+  try {
+    assert.equal(spawnSync(NODE, [SCRIPT], { cwd: ok, encoding: 'utf8' }).status, 0);
+    const outPath = path.join(ok, board.BOARD_OUT_MD);
+    const lf = fs.readFileSync(outPath, 'utf8');
+    fs.writeFileSync(outPath, lf.replace(/\n/g, '\r\n'));
+    const r = spawnSync(NODE, [SCRIPT, '--check'], { cwd: ok, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  } finally {
+    fs.rmSync(ok, { recursive: true, force: true });
+  }
+  for (const leak of [
+    'see //staging.example.com/path',
+    'contact mailto:ops@internal',
+    'host ::ffff:10.0.0.1',
+    'host [::1]:3000',
+    'server 10.0.0.5:8080',
+    'https://github.com:8443/KEYFLOWOS/KEYFLOWOS',
+    'https://user@github.com/KEYFLOWOS/KEYFLOWOS',
+  ]) {
+    assert.ok(lib.publicLeaks(leak).length > 0, `expected leak detection for: ${leak}`);
+  }
+  assert.deepEqual(lib.publicLeaks('PR //github.com/KEYFLOWOS/KEYFLOWOS/pull/453 and v1.2.3.4'), []);
+});

@@ -306,12 +306,15 @@ export function mdCell(value) {
 // Public-repo guard (D-24): generated files must not carry an e-mail address or a server address (an IP address or
 // a URL to any host but github.com). Each pattern is anchored at a token start, so a scan stays linear in the line.
 const EMAIL_RE = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/;
-// Dotted quad not inside a longer dotted token ("v1.2.3.4" is a version, not an address); a sentence's full stop may follow.
+const MAILTO_RE = /(?<![A-Za-z0-9+.-])mailto:[^\s)]+/i;
+// Dotted quad not inside a longer dotted token ("v1.2.3.4" is a version, not an address); a sentence's full stop or :port may follow.
 const IPV4_RE = /(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\w|\.\d)/;
-// Colon-hex with "::", or a full eight-group form; a clock time ("05:53:00") is neither.
-const IPV6_RE = /(?<![\w:])(?=[\w:]*[0-9A-Fa-f])(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){7}|(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?)(?![\w:])/;
-// Any scheme://host; the host (after any user:pass@) must be github.com.
+// Colon-hex with "::" (including IPv4-mapped "::ffff:10.0.0.1" and bracketed "[::1]"), or a full eight-group form; a clock time ("05:53:00") is neither.
+const IPV6_RE = /(?<![\w:])(?=[\w:.]*[0-9A-Fa-f])(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){7}|(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?(?::?(?:\d{1,3}\.){3}\d{1,3})?)(?![\w:])/;
+// Any scheme://host; the host (after any user:pass@) must be bare github.com (no userinfo, port, or trailing dot).
 const URL_RE = /(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*:\/\/([^\s/?#]*)/g;
+// S-N1: protocol-relative host reference ("//staging.example.com/path"), not following a scheme colon or word char.
+const PROTO_REL_URL_RE = /(?:^|[\s(<"'])\/\/([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?::\d+)?)(?=[/\s)>?"']|$)/g;
 const ALLOWED_URL_HOSTS = new Set(['github.com']);
 
 /**
@@ -320,12 +323,19 @@ const ALLOWED_URL_HOSTS = new Set(['github.com']);
  */
 export function publicLeaks(text) {
   const out = [];
-  String(text).split('\n').forEach((l, i) => {
-    if (EMAIL_RE.test(l)) out.push({ line: i + 1, kind: 'e-mail' });
+  String(text).replace(/\r\n/g, '\n').split('\n').forEach((l, i) => {
+    if (EMAIL_RE.test(l) || MAILTO_RE.test(l)) out.push({ line: i + 1, kind: 'e-mail' });
     if (IPV4_RE.test(l) || IPV6_RE.test(l)) out.push({ line: i + 1, kind: 'IP address' });
+    let flaggedUrl = false;
     for (const m of l.matchAll(URL_RE)) {
       const authority = m[1];
-      if (authority.includes('@') || !ALLOWED_URL_HOSTS.has(authority.toLowerCase())) { out.push({ line: i + 1, kind: 'URL' }); break; }
+      if (authority.includes('@') || !ALLOWED_URL_HOSTS.has(authority.toLowerCase())) { out.push({ line: i + 1, kind: 'URL' }); flaggedUrl = true; break; }
+    }
+    if (!flaggedUrl) {
+      for (const m of l.matchAll(PROTO_REL_URL_RE)) {
+        const authority = m[1];
+        if (!ALLOWED_URL_HOSTS.has(authority.toLowerCase())) { out.push({ line: i + 1, kind: 'URL' }); break; }
+      }
     }
   });
   return out;

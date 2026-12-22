@@ -21,7 +21,7 @@ export const OUT_MD = 'docs/reconstruction/handoff/NEXT.md';
 
 export const STAGES = ['ready', 'claimed', 'red', 'fix', 'returned', 'review', 'changes_requested', 'queued', 'merged', 'deployed', 'done'];
 export const PARTIES = ['claude', 'antigravity', 'owner', 'pc'];
-const CLOSED_STAGES = new Set(['merged', 'deployed', 'done']);
+export const CLOSED_STAGES = new Set(['merged', 'deployed', 'done']);
 const PRIORITY_RANK = { P0: 0, P1: 1, P2: 2, P3: 3 };
 const TRACK_RANK = { launch: 0, 'follow-on': 1 };
 const rank = (p) => PRIORITY_RANK[p] ?? 9;
