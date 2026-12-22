@@ -17,7 +17,7 @@ import { assertValidRlsBusinessId, RLS_STRICT_SETTING_KEY, RLS_TENANT_SETTING_KE
  * another request.
  *
  * Intentional cross-tenant reads/checks marked via `skipTenantIsolation(...)`
- * (governed by the shrink-only AST census `skip-tenant-isolation-census.spec.ts`)
+ * (governed by the AST-enforced census `skip-tenant-isolation-census.spec.ts`)
  * run inside an internal AsyncLocalStorage bypass scope strictly limited to that
  * single Prisma call — `runWithRlsBypass` is intentionally NOT re-exported from
  * `@keyflow/db` so application code can never bypass RLS outside the census.
