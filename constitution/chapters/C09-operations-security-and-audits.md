@@ -363,3 +363,14 @@ Every document in this section states production implementation is not authorize
 2. **Public-safety literal scrub & shrink-only census (`FU-L-076`, `RND-F-PIPELINE C6`, `D-24`, `D-388`, `[LC]` / `[PROVEN]`):**
    - Removes hard-coded production VPS IPv4 literals from `DEPLOYMENT.md` (host kept in operator inventory / `KEYFLOW_PROD_HOST`), `docs/VPS_HYGIENE_AND_BACKUP_RUNBOOK.md` (`ssh "root@${KEYFLOW_PROD_HOST:?...}"`), `render.yaml`, and `deploy-prod.ps1`, plus personal contact literals from mockups (`Proposed.tsx`). `[IMPLEMENTED]` (`DELTA-00147`, `DELTA-00148`)
    - Adds `scripts/security/tests/public-safety-census.spec.mjs` banning global routable IPv4 literals (outside explicit public DNS resolvers) and personal freemail literals in tracked non-test files outside reasoned shrink-only exemption ledgers registered in `scripts/os/ledger-sizes.mjs` (`security.public_safety_ipv4_exemptions`, `security.public_safety_freemail_exemptions`). `[PROVEN]` (`DELTA-00147`, `DELTA-00148`)
+
+---
+
+## C09.17 Post-Cutoff Intercepted Delta: PR #1022 (`RR-KEY-SAFE-MODE`) `KEY_SAFE_MODE` Kill Switch Runbook (`DELTA-00154`) `[LC]` / `[IMPLEMENTED]` / `[PROVEN]`
+
+1. **Source provenance (`origin/main@130482403`, PR `#1022` `feat/rr-key-safe-mode`, merged `2026-12-22T13:07:18Z`, `32` pass / `8` skip / `0` fail):**
+   - Intercepted and verified under `LC-D33` via `tools/lc_sync.py` (`C09-r10`, `verificationReceipt`: `constitution/verification/AG-LC-DELTA-20261222-r9.json`): **`DELTA-00154`** (`docs/DEPLOY_RUNBOOK.md`, `36,805` B, sha256 `3c5654636461af37fbf6a773525ad4e494c5779c8e94f1efaffea6a7fd19ab59`, superseding `DELTA-00017` in `C09.14`). `[IMPLEMENTED]` (`DELTA-00154`)
+2. **Operational `KEY_SAFE_MODE=1` contract (`[LC]` / `[PROVEN]` / `[OPEN]`):**
+   - **What keeps working:** Identity, authority checks, audit logging, read-only (`effectClass: 'READ'`) KEY tools proved by `isReadOnlyTool`, chat answers, and all human/manual routes (`manualEquivalentRoute`). `[IMPLEMENTED]` (`DELTA-00154`)
+   - **Fail-closed refusals:** Every tool not proved read-only by `isReadOnlyTool` is refused in both `AiOversightService.evaluate` and `KeyCortexToolLoopService.handleToolCalls`; every action-boundary proposal returns `DENY` with code `SAFE_MODE` from `deriveControlRequirement`; and all KEY autonomous crons are disabled (`keyCronsDisabled()` returns `true`). `[PROVEN]` (`DELTA-00154`)
+   - **Precedence & observability:** `KEY_DISABLED=1` wins over `KEY_SAFE_MODE=1` when both are set. API and worker processes log `[boot] KEY_SAFE_MODE=on|off (raw=..., key_disabled=...)` at startup; exit safe mode by unsetting `KEY_SAFE_MODE` (or setting `0`) and restarting. Production `.env.production` rollout remains human-only per `D-239`/`D-240` (`[OPEN]`). (`DELTA-00154`)

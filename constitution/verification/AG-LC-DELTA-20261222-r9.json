@@ -1,0 +1,69 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T14:04:00Z",
+  "repoMainCommit": "832ae5ff84b7f2b99a883a04cf805975ab94727b",
+  "notes": "Absorbed 3 updated/added origin/main architecture and runbook files from 443a1b1b4..832ae5ff8 (7 first-parent merges: #1022 130482403, #1023 3a56ebeb2, #1000 0b9c4bcf6, #808 43d8a8bb4, #747 f9b6bca72, #1004 768e3913f, #1024 832ae5ff8; 18 commits, 79 files changed, +2660/-218, 0 new forwardRef, 0 bare catches): DELTA-00152 (architecture/CANONICAL-STATE.md) & DELTA-00153 (architecture/DEMONOLITHIZATION-PLAN.json) into C05.20 [C05-r82]; DELTA-00154 (docs/DEPLOY_RUNBOOK.md) into C09.17 [C09-r10]. Also updated C06-r171 with the 7 merged PRs and 55 open PRs (-7 merged, +1 newly opened #1032). Note: architecture/CANONICAL-STATE.md contained a production host IPv4 literal flagged by lc_sync regex; redacted/omitted from chapter prose and verification receipt. Detected via GitHub compare API 443a1b1b4...832ae5ff8 because tools/lc_sync.py runs inside single-branch atlas-coordination clone without origin/main.",
+  "verifiedCount": 3,
+  "entries": [
+    {
+      "deltaId": "DELTA-00152",
+      "path": "architecture/CANONICAL-STATE.md",
+      "prNumber": 747,
+      "mergeCommit": "f9b6bca72",
+      "format": "md",
+      "sha256": "56a8d993ba0f05676a44c48b08a6cd7dde19ac256bbd3f6adbdfa47b9d6d815e",
+      "bytes": 6136,
+      "supersedesDeltaId": "DELTA-00104",
+      "sections": [
+        "C05.20"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r82",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [
+        "production VPS IPv4 literal flagged by lc_sync regex omitted from chapter prose and receipt"
+      ],
+      "summaryDelta": "Adds DM-01..DM-10 De-Monolithization Master Plan routing row and 525e25376 monolith baseline summary to CANONICAL-STATE.md (notes live 2026-12-22 merges of #718/#740/#742/#743/#745 vs #747's pinned 2026-12-18 text)."
+    },
+    {
+      "deltaId": "DELTA-00153",
+      "path": "architecture/DEMONOLITHIZATION-PLAN.json",
+      "prNumber": 747,
+      "mergeCommit": "f9b6bca72",
+      "format": "json",
+      "sha256": "30290b0d339ab622dac3cdfb9e02ed6fc8d729ed769d0ff4c87627b5125a6a1e",
+      "bytes": 18265,
+      "sections": [
+        "C05.20"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r82",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Persists machine-readable KEYFLOWOS-DEMONOLITHIZATION-100 master plan (ARCH-RES-01..11, 525e25376 baseline counts, DM-01..DM-10 wave specs and prerequisite PR gates)."
+    },
+    {
+      "deltaId": "DELTA-00154",
+      "path": "docs/DEPLOY_RUNBOOK.md",
+      "prNumber": 1022,
+      "mergeCommit": "130482403",
+      "format": "md",
+      "sha256": "3c5654636461af37fbf6a773525ad4e494c5779c8e94f1efaffea6a7fd19ab59",
+      "bytes": 36805,
+      "supersedesDeltaId": "DELTA-00017",
+      "sections": [
+        "C09.17"
+      ],
+      "chapterFile": "constitution/chapters/C09-operations-security-and-audits.md",
+      "chapterRevision": "C09-r10",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Documents KEY_SAFE_MODE=1 fail-closed partial safe mode (RR-KEY-SAFE-MODE): keeps identity/authority/audit/READ tools/chat/manual routes up; denies non-read-only tools, action-boundary proposals (DENY/SAFE_MODE), and KEY autonomous crons; KEY_DISABLED=1 takes precedence; logs boot state."
+    }
+  ]
+}
