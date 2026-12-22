@@ -11,6 +11,11 @@ import {
 } from './ai-output-contracts';
 import { LLMCostService, priceFor, costStatusFor, computeTokenCost, type CostStatus } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
+import {
+  traceGatewayAttemptError,
+  traceGatewayAttemptUsage,
+  type GatewayTraceMeta,
+} from './model-gateway-trace.helper';
 
 /**
  * RR-PROMPT-CACHE-PREFIX: Anthropic's prompt caching requires >= 1,024 tokens
@@ -137,6 +142,10 @@ export interface GatewayRequest {
   /** LC-D40a: Optional explicit deterministic-first escalation justification (>= 20 chars). */
   llmJustification?: string;
   expectedContract?: ContractType;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: caller correlation id propagated to Langfuse spans as key.correlation_id. */
+  correlationId?: string;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: optional session id propagated to Langfuse spans as langfuse.session.id. */
+  sessionId?: string;
 }
 
 export interface ContractValidationResult {
@@ -1019,20 +1028,9 @@ export class ModelGatewayService {
     if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
       if (budgetCaps && this.hasBudgetCaps(budgetCaps) && budgetCaps.enforceHardCap !== false) {
         const capRefusal = this.budgetCapExceeded(request.businessId, budgetCaps, totalSpend);
-        this.langfuse?.traceLlmCall({
-          businessId: request.businessId,
-          provider: candidates[0].provider,
-          model: candidates[0].model,
-          taskCategory: request.taskCategory,
-          promptTokens: 0,
-          completionTokens: 0,
-          totalTokens: 0,
-          totalCost: 0,
-          latencyMs: 0,
-          fallbackUsed: false,
-          contractType: request.expectedContract ?? null,
-          source: 'complete',
-          errorCode: 'AI_BUDGET_CAP_EXCEEDED',
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidates[0].provider, model: candidates[0].model, source: 'complete',
+          fallbackUsed: false, latencyMs: 0, errorCode: 'AI_BUDGET_CAP_EXCEEDED',
           errorMessage: 'Monthly AI budget cap exceeded',
         });
         throw capRefusal;
@@ -1042,6 +1040,9 @@ export class ModelGatewayService {
       );
       budgetDegraded = true;
     }
+
+    const traceId = randomBytes(16).toString('hex');
+    let attemptIndex = 0;
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
@@ -1058,6 +1059,8 @@ export class ModelGatewayService {
         );
       }
 
+      const currentAttempt = attemptIndex++;
+      const attemptStartMs = Date.now();
       try {
         const result = await this.executeWithRetries(
           request,
@@ -1091,7 +1094,13 @@ export class ModelGatewayService {
               `Contract [${request.expectedContract}] enforcement failed for ${request.taskCategory} (${candidate.provider}/${response.model}): ${errors.join('; ')}`,
             );
             // The call was made and paid for: record it as invalid before moving on.
-            this.recordCostFromResponse(request, response, { outputState: 'invalid', contractErrors: errors }).catch(
+            this.recordCostFromResponse(request, response, {
+              outputState: 'invalid',
+              contractErrors: errors,
+              traceId,
+              attemptIndex: currentAttempt,
+              outcome: 'contract_violation',
+            }).catch(
               (err: unknown) => {
                 this.logger.warn(`Failed to record LLM cost: ${err instanceof Error ? err.message : String(err)}`);
               },
@@ -1107,7 +1116,12 @@ export class ModelGatewayService {
           response.outputState = 'unchecked';
         }
 
-        this.recordCostFromResponse(request, response, { outputState: response.outputState }).catch((err: unknown) => {
+        this.recordCostFromResponse(request, response, {
+          outputState: response.outputState,
+          traceId,
+          attemptIndex: currentAttempt,
+          outcome: 'ok',
+        }).catch((err: unknown) => {
           this.logger.warn(`Failed to record LLM cost: ${err instanceof Error ? err.message : String(err)}`);
         });
 
@@ -1118,6 +1132,12 @@ export class ModelGatewayService {
           throw err;
         }
         lastError = err as Error;
+        const failureClass = classifyProviderFailure(err);
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidate.provider, model: candidate.model, source: 'complete',
+          fallbackUsed, latencyMs: Date.now() - attemptStartMs, errorCode: failureClass,
+          traceId, attemptIndex: currentAttempt,
+        });
         this.logger.error(
           `Provider ${candidate.provider}/${candidate.model} failed: ${lastError.message}`,
         );
@@ -1139,22 +1159,12 @@ export class ModelGatewayService {
     }
     const finalError = lastError || this.noProviderAvailable(rawCandidates, preferences);
     const primary = candidates[0] ?? rawCandidates[0];
-    if (primary) {
-      this.langfuse?.traceLlmCall({
-        businessId: request.businessId,
-        provider: primary.provider,
-        model: primary.model,
-        taskCategory: request.taskCategory,
-        promptTokens: 0,
-        completionTokens: 0,
-        totalTokens: 0,
-        totalCost: 0,
-        latencyMs: 0,
-        fallbackUsed,
-        contractType: request.expectedContract ?? null,
-        source: 'complete',
-        errorCode: finalError.name || 'LLM_DISPATCH_FAILED',
+    if (primary && attemptIndex === 0) {
+      traceGatewayAttemptError(this.langfuse, {
+        request, provider: primary.provider, model: primary.model, source: 'complete',
+        fallbackUsed, latencyMs: 0, errorCode: finalError.name || 'LLM_DISPATCH_FAILED',
         errorMessage: (finalError.message || 'LLM dispatch failed').slice(0, 200),
+        traceId, attemptIndex: 0,
       });
     }
     throw finalError;
@@ -1225,25 +1235,21 @@ export class ModelGatewayService {
   private async recordCostFromResponse(
     request: GatewayRequest,
     response: GatewayResponse,
-    outcome: { outputState: GatewayOutputState | 'invalid'; contractErrors?: string[] } = { outputState: 'unchecked' },
+    outcome: { outputState: GatewayOutputState | 'invalid'; contractErrors?: string[] } & GatewayTraceMeta = {
+      outputState: 'unchecked',
+    },
   ): Promise<void> {
     // Trace FIRST, then cost. recordCost() awaits a DB write that can reject
     // (e.g. a database outage) — and that is precisely when we most want the
     // trace. Emitting it before the await means a cost-write failure, caught by
     // this method's outer .catch, can never swallow the trace with it.
-    this.langfuse.traceLlmCall({
-      businessId: request.businessId,
-      provider: response.provider,
-      model: response.model,
-      taskCategory: request.taskCategory,
-      promptTokens: response.usage.promptTokens,
-      completionTokens: response.usage.completionTokens,
-      totalTokens: response.usage.totalTokens,
-      totalCost: response.usage.estimatedCost,
-      latencyMs: response.latencyMs,
-      fallbackUsed: response.fallbackUsed,
-      contractType: request.expectedContract ?? null,
-      source: 'complete',
+    traceGatewayAttemptUsage(this.langfuse, {
+      request, provider: response.provider, model: response.model, source: 'complete',
+      fallbackUsed: response.fallbackUsed, latencyMs: response.latencyMs,
+      promptTokens: response.usage.promptTokens, completionTokens: response.usage.completionTokens,
+      totalTokens: response.usage.totalTokens, totalCost: response.usage.estimatedCost,
+      traceId: outcome.traceId, attemptIndex: outcome.attemptIndex,
+      outcome: outcome.outcome ?? (outcome.outputState === 'invalid' ? 'contract_violation' : 'ok'),
     });
 
     const respCosts = computeTokenCost(response.model, {
@@ -1288,22 +1294,15 @@ export class ModelGatewayService {
     usage: NonNullable<StreamChunk['usage']>,
     latencyMs: number,
     fallbackUsed: boolean,
+    traceMeta?: GatewayTraceMeta,
   ): Promise<void> {
     // Trace before the cost write, for the same reason as the buffered path: a
     // recordCost() rejection must not take the trace down with it.
-    this.langfuse.traceLlmCall({
-      businessId: request.businessId,
-      provider,
-      model,
-      taskCategory: request.taskCategory,
-      promptTokens: usage.promptTokens,
-      completionTokens: usage.completionTokens,
-      totalTokens: usage.totalTokens,
-      totalCost: usage.estimatedCost,
-      latencyMs,
-      fallbackUsed,
-      contractType: request.expectedContract ?? null,
-      source: 'stream',
+    traceGatewayAttemptUsage(this.langfuse, {
+      request, provider, model, source: 'stream', fallbackUsed, latencyMs,
+      promptTokens: usage.promptTokens, completionTokens: usage.completionTokens,
+      totalTokens: usage.totalTokens, totalCost: usage.estimatedCost,
+      traceId: traceMeta?.traceId, attemptIndex: traceMeta?.attemptIndex, outcome: traceMeta?.outcome ?? 'ok',
     });
 
     const streamCosts = computeTokenCost(model, {
@@ -1423,20 +1422,9 @@ export class ModelGatewayService {
     if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
       if (budgetCaps && this.hasBudgetCaps(budgetCaps) && budgetCaps.enforceHardCap !== false) {
         const capRefusal = this.budgetCapExceeded(request.businessId, budgetCaps, totalSpend);
-        this.langfuse?.traceLlmCall({
-          businessId: request.businessId,
-          provider: candidates[0].provider,
-          model: candidates[0].model,
-          taskCategory: request.taskCategory,
-          promptTokens: 0,
-          completionTokens: 0,
-          totalTokens: 0,
-          totalCost: 0,
-          latencyMs: 0,
-          fallbackUsed: false,
-          contractType: request.expectedContract ?? null,
-          source: 'stream',
-          errorCode: 'AI_BUDGET_CAP_EXCEEDED',
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidates[0].provider, model: candidates[0].model, source: 'stream',
+          fallbackUsed: false, latencyMs: 0, errorCode: 'AI_BUDGET_CAP_EXCEEDED',
           errorMessage: 'Monthly AI budget cap exceeded',
         });
         yield {
@@ -1456,6 +1444,8 @@ export class ModelGatewayService {
     let lastError: Error | null = null;
     let fallbackUsed = false;
     let fallbackProvider: AiProvider | undefined;
+    const traceId = randomBytes(16).toString('hex');
+    let attemptIndex = 0;
 
     for (let i = 0; i < effectiveCandidates.length; i++) {
       const candidate = effectiveCandidates[i];
@@ -1477,8 +1467,9 @@ export class ModelGatewayService {
       // tried only while nothing has been yielded, so no second answer is spliced
       // onto a partial one and no tool deltas of two providers mix.
       let yieldedFromCandidate = false;
+      const currentAttempt = attemptIndex++;
+      const startTime = Date.now();
       try {
-        const startTime = Date.now();
         const stream = this.callProviderStream(
           request,
           candidate.provider,
@@ -1528,7 +1519,11 @@ export class ModelGatewayService {
           };
         }
 
-        this.recordCostFromStream(request, candidate.provider, candidate.model, usage, latencyMs, fallbackUsed).catch((err: unknown) => {
+        this.recordCostFromStream(request, candidate.provider, candidate.model, usage, latencyMs, fallbackUsed, {
+          traceId,
+          attemptIndex: currentAttempt,
+          outcome: 'ok',
+        }).catch((err: unknown) => {
           this.logger.warn(`Failed to record stream LLM cost: ${err instanceof Error ? err.message : String(err)}`);
         });
 
@@ -1541,6 +1536,11 @@ export class ModelGatewayService {
         lastError = err as Error;
         const failureClass = classifyProviderFailure(err);
         this.recordProviderError(candidate.provider, preferences, failureClass);
+        traceGatewayAttemptError(this.langfuse, {
+          request, provider: candidate.provider, model: candidate.model, source: 'stream',
+          fallbackUsed, latencyMs: Date.now() - startTime, errorCode: failureClass,
+          traceId, attemptIndex: currentAttempt,
+        });
         this.logger.error(
           `Stream provider ${candidate.provider}/${candidate.model} failed (${failureClass}): ${lastError.message}`,
         );
