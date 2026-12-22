@@ -123,3 +123,48 @@ test('Audit Finding 3: forward migration enforces FORCE ROW LEVEL SECURITY and s
   assert.match(roleSrc, /NOBYPASSRLS/, 'App role must be NOBYPASSRLS');
   assert.match(roleSrc, /SET app\.rls_strict = 'on'/, 'App role must default to app.rls_strict = on');
 });
+
+test('Audit Finding #1 (2026-12-21): PrismaPg is wrapped by createTenantRlsDriverAdapterFactory and binds strict RLS per active tenant context', () => {
+  const clientPath = path.join(ROOT, 'packages/db/src/client.ts');
+  const adapterPath = path.join(ROOT, 'packages/db/src/rls-adapter.ts');
+  const indexPath = path.join(ROOT, 'packages/db/src/index.ts');
+
+  const clientSrc = fs.readFileSync(clientPath, 'utf8');
+  const adapterSrc = fs.readFileSync(adapterPath, 'utf8');
+  const indexSrc = fs.readFileSync(indexPath, 'utf8');
+
+  assert.match(
+    clientSrc,
+    /createTenantRlsDriverAdapterFactory\(\s*new PrismaPg\(/,
+    'client.ts must wrap PrismaPg with createTenantRlsDriverAdapterFactory',
+  );
+  assert.match(
+    clientSrc,
+    /createTenantRlsDriverAdapterFactory\([\s\S]*?getCurrentBusinessId\s*\)/,
+    'client.ts must bind the ambient AsyncLocalStorage getCurrentBusinessId provider into the RLS adapter',
+  );
+  assert.match(
+    adapterSrc,
+    /set_config\('\$\{RLS_STRICT_SETTING_KEY\}',\s*'on',\s*true\)/,
+    'rls-adapter.ts must set app.rls_strict=on transaction-locally (is_local=true)',
+  );
+  assert.match(
+    adapterSrc,
+    /set_config\('\$\{RLS_TENANT_SETTING_KEY\}',\s*\$1,\s*true\)/,
+    'rls-adapter.ts must set app.current_business_id=$1 transaction-locally (is_local=true)',
+  );
+  assert.match(adapterSrc, /assertValidRlsBusinessId/, 'rls-adapter.ts must fail closed on invalid businessId');
+  assert.match(adapterSrc, /controlSql\('COMMIT'\)/, 'rls-adapter.ts must send explicit COMMIT before releasing standalone tx');
+  assert.match(adapterSrc, /controlSql\('ROLLBACK'\)/, 'rls-adapter.ts must send explicit ROLLBACK before releasing failed tx');
+  assert.doesNotMatch(
+    indexSrc,
+    /\brunWithRlsBypass\b/,
+    'packages/db/src/index.ts must NEVER publicly export runWithRlsBypass (all bypasses must go through AST-censused skipTenantIsolation)',
+  );
+  assert.doesNotMatch(
+    clientSrc,
+    /export\s+\{[^}]*\brunWithRlsBypass\b/,
+    'packages/db/src/client.ts must NEVER publicly re-export runWithRlsBypass',
+  );
+});
+

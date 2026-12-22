@@ -3,6 +3,7 @@ import { Pool } from "pg";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { softDelete } from "./middleware/soft-delete";
 import { tokenEncryptionExtension } from "./middleware/token-encryption";
+import { createTenantRlsDriverAdapterFactory, runWithRlsBypass } from "./rls-adapter";
 export {
   tokenEncryptionKeySource,
   isProductionTokenEncryptionEnv,
@@ -52,7 +53,11 @@ if (connectionString) {
     console.error("[PrismaPool] Unexpected pool error:", err.message);
   });
 
-  adapter = new PrismaPg(pool as any);
+  // Audit Finding #1 (EG-011): Bind transaction-local `app.rls_strict = 'on'`
+  // and `app.current_business_id = $1` on every query and transaction executed
+  // under an active TenantContext so PostgreSQL FORCE ROW LEVEL SECURITY is
+  // actively enforced at the database engine layer, not fail-open.
+  adapter = createTenantRlsDriverAdapterFactory(new PrismaPg(pool as any), getCurrentBusinessId);
 }
 
 export const DEFAULT_FIND_MANY_CAP = 1000;
@@ -738,47 +743,51 @@ export function skipTenantIsolation<T extends object>(args: T): T {
  * `skipTenantIsolation(...)` opts one call out (monitored by the shrink-only AST
  * census in `apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts`).
  */
+function execMaybeBypassingRls<T>(args: unknown, fn: () => T): T {
+  return skipRequested(args) ? runWithRlsBypass(fn) : fn();
+}
+
 const tenantIsolationExtension = Prisma.defineExtension({
   query: {
     $allModels: {
       async findUnique({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findUniqueOrThrow({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findFirst({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findFirstOrThrow({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findMany({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async count({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async update({ model, args, query }) {
-        return query(scopedUpdate(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scopedUpdate(model, args) as never));
       },
       async updateMany({ model, args, query }) {
-        return query(scopedUpdate(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scopedUpdate(model, args) as never));
       },
       async updateManyAndReturn({ model, args, query }) {
-        return query(scopedUpdate(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scopedUpdate(model, args) as never));
       },
       async delete({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async deleteMany({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async aggregate({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async groupBy({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
     },
   },
@@ -803,10 +812,14 @@ const tenantWriteIsolationExtension = Prisma.defineExtension({
     [...BUSINESS_ID_MODELS].map((model) => [
       delegateName(model),
       {
-        create: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
-        createMany: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
-        createManyAndReturn: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
-        upsert: ({ args, query }: HookParams) => query(scopedUpsert(model, args) as never),
+        create: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedCreate(model, args) as never)),
+        createMany: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedCreate(model, args) as never)),
+        createManyAndReturn: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedCreate(model, args) as never)),
+        upsert: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedUpsert(model, args) as never)),
       },
     ]),
   ),
