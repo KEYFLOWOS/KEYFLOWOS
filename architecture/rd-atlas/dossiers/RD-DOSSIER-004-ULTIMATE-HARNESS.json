@@ -171,9 +171,15 @@
       "id": "NC-UH01-04",
       "attackOrMutation": "1-cent tampered closing balance on MT940 or ISO 20022 camt.053 bank statement passed to BankImportService.ingest()",
       "expectedFailure": "conservation.status=MISMATCH (deltaCents=1), blockedByConservationMismatch=true, inserted=0, zero DB writes"
+    },
+    {
+      "id": "NC-UH01-05",
+      "attackOrMutation": "Copyleft (AGPL-3.0/GPL-2.0) or ELv2/RED-gated OSS repository marked ADOPT or ADAPT inside ULTIMATE-HARNESS-ATLAS.json",
+      "expectedFailure": "uh01-deterministic-harness.spec.mjs fails closed with OSS_LICENSE_GATE_VIOLATION"
     }
   ],
   "codePaths": [
+    "architecture/rd-atlas/ULTIMATE-HARNESS-ATLAS.json",
     "packages/shared/src/harness/canonical-hash.ts",
     "packages/shared/src/harness/envelope.ts",
     "packages/shared/src/deterministic/financial-ingestion/money-cents.ts",
@@ -199,7 +205,7 @@
       "apps/server/src/modules/finance/uh01-deterministic-harness.spec.ts"
     ],
     "evaluatorSha256": {
-      "scripts/ci/uh01-deterministic-harness.spec.mjs": "5b90c60bd8db34dd1a5f63e98d22603cc380e289cdb1bdf5dda81edebbbcee36"
+      "scripts/ci/uh01-deterministic-harness.spec.mjs": "6570251b42656e5fc09292a0d27dc76a8fd376e3444048a14edc9e54f03c1526"
     }
   }
 }

@@ -628,7 +628,217 @@
         "scripts/ci/rd-atlas-integrity.spec.mjs"
       ],
       "reconciledAnchor": "origin/main@662c09546"
+    },
+    {
+      "id": "RD-028",
+      "citation": "Rundgren, Jordan & Erdtman (IETF, 2020), RFC 8785: JSON Canonicalization Scheme (JCS)",
+      "sources": [
+        {
+          "label": "IETF RFC 8785",
+          "url": "https://datatracker.ietf.org/doc/html/rfc8785"
+        }
+      ],
+      "evidenceSummary": "Deterministic UTF-16 key-sorted JSON serialization eliminating pipe-delimiter collisions and non-deterministic hash drift across platforms",
+      "proposedTransfer": "Canonical HarnessEnvelopeV1 content-addressed deduplication and provenance hashing in packages/shared/src/harness/",
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Normative RFC inspected and implemented in pure TypeScript with 2,500-trial OpenSSL parity proof",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "packages/shared/src/harness/canonical-hash.ts",
+        "packages/shared/src/harness/envelope.ts",
+        "apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts"
+      ],
+      "proofSpecs": [
+        "apps/server/src/modules/finance/uh01-deterministic-harness.spec.ts",
+        "scripts/ci/uh01-deterministic-harness.spec.mjs"
+      ],
+      "reconciledAnchor": "origin/main@2e07801d5"
+    },
+    {
+      "id": "RD-029",
+      "citation": "ISO 20022 (camt.053.001.08) & Actual Budget (actualbudget/actual, MIT, 30.9k stars)",
+      "sources": [
+        {
+          "label": "ISO 20022 Message Definitions",
+          "url": "https://www.iso20022.org/iso-20022-message-definitions"
+        },
+        {
+          "label": "actualbudget/actual (MIT)",
+          "url": "https://github.com/actualbudget/actual"
+        }
+      ],
+      "evidenceSummary": "Standardized XML bank-to-customer statement schema, HLC/LWW CRDT sync, and real-world bank dialect edge cases (OFX/MT940/CAMT.053/CSV)",
+      "proposedTransfer": "Zero-dependency camt.053 parser, exact BigInt integer-cent opening+credits-debits===closing conservation check (UH-01), and CRDT sync reconciler (UH-02)",
+      "engineIds": [
+        "E05",
+        "E10"
+      ],
+      "reviewDepth": "Normative schema and MIT repo verified; camt.053 & conservation proven across 2,500 E10 trials",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "packages/shared/src/deterministic/financial-ingestion/statement-conservation.ts",
+        "apps/server/src/modules/finance/bank-statement-parsers.ts",
+        "apps/server/src/modules/finance/bank-import.service.ts"
+      ],
+      "proofSpecs": [
+        "apps/server/src/modules/finance/uh01-deterministic-harness.spec.ts",
+        "scripts/ci/uh01-deterministic-harness.spec.mjs"
+      ],
+      "reconciledAnchor": "origin/main@2e07801d5"
+    },
+    {
+      "id": "RD-030",
+      "citation": "UK Ministry of Justice (moj-analytical-services/splink, MIT) & libphonenumber-js (MIT)",
+      "sources": [
+        {
+          "label": "moj-analytical-services/splink (MIT)",
+          "url": "https://github.com/moj-analytical-services/splink"
+        },
+        {
+          "label": "catamphetamine/libphonenumber-js (MIT)",
+          "url": "https://github.com/catamphetamine/libphonenumber-js"
+        }
+      ],
+      "evidenceSummary": "Probabilistic Fellegi-Sunter record linkage with O(n) SQL multi-key blocking, m/u Bayes factors, and compact E.164 phone parsing (+1868 Caribbean & global)",
+      "proposedTransfer": "UH-03 Hybrid Deterministic + Fellegi-Sunter Entity Resolution v2 with 3-tier fail-closed confidence routing",
+      "engineIds": [
+        "E07",
+        "E10"
+      ],
+      "reviewDepth": "MIT repository architecture & Fellegi-Sunter math verified for UH-03 specification",
+      "admissionStatus": "TARGET_CANDIDATE",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-031",
+      "citation": "Neon Electric (neondatabase/electric, Apache-2.0) & Automerge (automerge/automerge, MIT)",
+      "sources": [
+        {
+          "label": "neondatabase/electric (Apache-2.0)",
+          "url": "https://github.com/neondatabase/electric"
+        },
+        {
+          "label": "automerge/automerge (MIT)",
+          "url": "https://github.com/automerge/automerge"
+        }
+      ],
+      "evidenceSummary": "Durable Postgres offset-cursor log replay and formal CRDT field-level conflict resolution semantics",
+      "proposedTransfer": "UH-02 Durable Bi-Directional Sync & Echo-Suppression Kernel replacing in-memory Map in SyncEngineService",
+      "engineIds": [
+        "E01",
+        "E02",
+        "E09"
+      ],
+      "reviewDepth": "Apache-2.0/MIT architectures verified for UH-02 specification",
+      "admissionStatus": "TARGET_CANDIDATE",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-032",
+      "citation": "MCP 2026-07-28 Specification (RFC 8707/9207/9728) & Snyk Agent-Scan (snyk/agent-scan, Apache-2.0)",
+      "sources": [
+        {
+          "label": "modelcontextprotocol/typescript-sdk (MIT)",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+        },
+        {
+          "label": "snyk/agent-scan (Apache-2.0)",
+          "url": "https://github.com/snyk/agent-scan"
+        }
+      ],
+      "evidenceSummary": "OAuth 2.1 token audience binding (RFC 8707), issuer validation (RFC 9207), and SHA-256 tool-description rug-pull pinning against MCP poisoning attacks",
+      "proposedTransfer": "UH-07 Per-Tenant Governed MCP 2026-07-28 Client Harness & OAuth 2.1 Vault with 6 adversarial controls (NC-MCP-01..06)",
+      "engineIds": [
+        "E01",
+        "E03",
+        "E09"
+      ],
+      "reviewDepth": "Normative MCP 2026-07-28 spec and Apache-2.0 scanner verified for UH-07 specification",
+      "admissionStatus": "TARGET_CANDIDATE",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-033",
+      "citation": "PostalSys postal-mime (MIT-0) & mailauth (MIT) — Streaming MIME & DKIM/SPF/DMARC Verification",
+      "sources": [
+        {
+          "label": "postalsys/postal-mime (MIT-0)",
+          "url": "https://github.com/postalsys/postal-mime"
+        },
+        {
+          "label": "postalsys/mailauth (MIT)",
+          "url": "https://github.com/postalsys/mailauth"
+        }
+      ],
+      "evidenceSummary": "Zero-dependency serverless MIME parser and pure TypeScript DKIM/SPF/DMARC authenticator",
+      "proposedTransfer": "UH-05 Inbound Tenant Email Drop feeding UH-01 bank-alert hard DKIM+SPF authentication gate",
+      "engineIds": [
+        "E01",
+        "E05"
+      ],
+      "reviewDepth": "MIT repositories inspected for UH-05 specification",
+      "admissionStatus": "TARGET_CANDIDATE",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-034",
+      "citation": "Obsidian Web Clipper (obsidianmd/obsidian-clipper, MIT) & Standard Webhooks (Apache-2.0) / Svix (MIT)",
+      "sources": [
+        {
+          "label": "obsidianmd/obsidian-clipper (MIT)",
+          "url": "https://github.com/obsidianmd/obsidian-clipper"
+        },
+        {
+          "label": "standard-webhooks/standard-webhooks (Apache-2.0)",
+          "url": "https://github.com/standard-webhooks/standard-webhooks"
+        }
+      ],
+      "evidenceSummary": "Minimal-permission Manifest V3 activeTab-only browser clipper and signed HMAC webhook replay-window delivery contract",
+      "proposedTransfer": "UH-09 Zero-Surveillance Browser Clipper & Universal Signed Webhook Studio",
+      "engineIds": [
+        "E02",
+        "E03",
+        "E09"
+      ],
+      "reviewDepth": "MIT/Apache-2.0 repos and Standard Webhooks spec inspected for UH-09 specification",
+      "admissionStatus": "TARGET_CANDIDATE",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-035",
+      "citation": "tsdav (natelindev/tsdav, MIT) & Cal.com Core (calcom/cal.diy, MIT)",
+      "sources": [
+        {
+          "label": "natelindev/tsdav (MIT)",
+          "url": "https://github.com/natelindev/tsdav"
+        },
+        {
+          "label": "calcom/cal.diy (MIT)",
+          "url": "https://github.com/calcom/cal.diy"
+        }
+      ],
+      "evidenceSummary": "Pure TypeScript Apple iCloud CalDAV/CardDAV sync-token client and multi-calendar availability aggregation",
+      "proposedTransfer": "UH-08 CalendarContactsPort Apple iCloud adapter & UH-09 Booking graduation parity benchmark",
+      "engineIds": [
+        "E02",
+        "E04"
+      ],
+      "reviewDepth": "MIT repositories verified for UH-08/UH-09 specification",
+      "admissionStatus": "TARGET_CANDIDATE",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
     }
   ],
-  "updatedUtc": "2026-12-19T21:12:00Z"
+  "updatedUtc": "2026-12-22T21:16:00Z"
 }
