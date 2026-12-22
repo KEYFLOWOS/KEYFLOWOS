@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "about": "CI-SPEED-02F (Tier 2, owner-approved extension of D-279 worker-proof-inputs.json): Fail-closed workspace dependency graph for CI/CD Pipeline. Any path matching fullMatrixInputs, or ANY path not explicitly covered by a domain below, forces fullMatrix=true (all jobs run unconditionally). Both HEAD and merge-base copies of this file are evaluated (run wins).",
+  "fullMatrixInputs": [
+    {
+      "pattern": "packages/**",
+      "why": "Shared workspace packages (@keyflow/shared, @keyflow/db, @keyflow/api, @keyflow/ui) and Prisma schema affect server, web, proofs, and e2e"
+    },
+    {
+      "pattern": "{pnpm-lock.yaml,pnpm-workspace.yaml,package.json,tsconfig.base.json,tsconfig.json,turbo.json,.nvmrc,.node-version,.npmrc}",
+      "why": "Root workspace manifests, lockfile, TypeScript base config, and Node runtime pin affect every workspace"
+    },
+    {
+      "pattern": ".github/**",
+      "why": "Any workflow or action change must run the full CI matrix"
+    },
+    {
+      "pattern": "scripts/ci/**",
+      "why": "Any CI gate, verifier, or scope-decision change must run the full CI matrix (prevents self-exempting PRs)"
+    },
+    {
+      "pattern": "scripts/proof-admission/**",
+      "why": "Proof-admission evaluator and manifests govern Release 0 proofs and server suites"
+    },
+    {
+      "pattern": "scripts/security/**",
+      "why": "Security harness and scanner changes require full CI verification"
+    },
+    {
+      "pattern": "scripts/typecheck-server-tests.mjs",
+      "why": "Server test typecheck script changes affect server verification"
+    },
+    {
+      "pattern": "{infrastructure/**,Dockerfile*,docker-compose*}",
+      "why": "Runtime container and service topology changes affect all integration and e2e suites"
+    },
+    {
+      "pattern": "docs/development/KEYFLOWOS_*DAG*.yaml",
+      "why": "Programme and platform DAGs are read by multiple cross-cutting contract specs"
+    },
+    {
+      "pattern": "docs/intelligence/research/contracts/**",
+      "why": "Canonical proof profile contracts are read by server and agent-control suites"
+    },
+    {
+      "pattern": "**/.gitattributes",
+      "why": "Line-ending rules affect checkout state across all workspaces"
+    }
+  ],
+  "domains": {
+    "server": {
+      "outputs": ["run_server_tests", "run_proofs"],
+      "patterns": [
+        {
+          "pattern": "apps/server/**",
+          "why": "NestJS backend source, unit, integration, e2e, and smoke tests"
+        },
+        {
+          "pattern": "apps/voice-agent/**",
+          "why": "Voice agent worker depends on server LiveKit contracts"
+        }
+      ]
+    },
+    "web": {
+      "outputs": ["run_web", "run_e2e", "run_web_tests"],
+      "patterns": [
+        {
+          "pattern": "apps/web/**",
+          "why": "Next.js web app source, unit tests, and mocked Playwright E2E specs"
+        }
+      ]
+    },
+    "python": {
+      "outputs": ["run_python"],
+      "patterns": [
+        {
+          "pattern": "scripts/intelligence/**",
+          "why": "Python intelligence harvester unit tests"
+        }
+      ]
+    },
+    "docsOnly": {
+      "outputs": [],
+      "patterns": [
+        {
+          "pattern": "docs/**",
+          "why": "Documentation files (DAGs and proof contracts already force fullMatrix above)"
+        },
+        {
+          "pattern": "architecture/**",
+          "why": "Architecture ledger and state docs (verified by lint-and-typecheck + gate-ledgers)"
+        },
+        {
+          "pattern": ".agent-control/**",
+          "why": "Agent control-plane metadata (verified by agent-control-gate + worker-proof)"
+        },
+        {
+          "pattern": "*.md",
+          "why": "Top-level markdown documentation (e.g. README.md, AGENTS.md, CLAUDE.md)"
+        }
+      ]
+    }
+  }
+}

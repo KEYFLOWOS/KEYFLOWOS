@@ -38,6 +38,45 @@ env:
   PNPM_VERSION: '9.15.0'
 
 jobs:
+  # CI-SPEED-02F (Tier 2, owner-approved extension of D-279 worker-proof-inputs.json):
+  # Fail-closed dual-gate workspace scope classifier. Evaluates BOTH HEAD and
+  # merge-base copies of scripts/ci/workspace-inputs.json (run wins). Any shared
+  # package, Prisma schema, lockfile, workflow, CI script, unknown path, shallow
+  # clone, or scheduled/dispatched run forces full_matrix=true.
+  ci-scope:
+    name: Decide CI Scope (D-279 fail-closed graph)
+    runs-on: ubuntu-latest
+    outputs:
+      full_matrix: ${{ steps.scope.outputs.full_matrix }}
+      run_server_tests: ${{ steps.scope.outputs.run_server_tests }}
+      run_proofs: ${{ steps.scope.outputs.run_proofs }}
+      run_web: ${{ steps.scope.outputs.run_web }}
+      run_e2e: ${{ steps.scope.outputs.run_e2e }}
+      run_web_tests: ${{ steps.scope.outputs.run_web_tests }}
+      run_python: ${{ steps.scope.outputs.run_python }}
+      reason: ${{ steps.scope.outputs.reason }}
+    steps:
+      - name: Checkout full history for merge-base dual-gate
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Decide fail-closed workspace scope
+        id: scope
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          CI_SCOPE_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_SCOPE_MG_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          CI_SCOPE_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CI_SCOPE_MG_HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: node scripts/ci/decide-ci-scope.mjs
+
   # The job id stays `lint-and-typecheck` because `ci-verdict` and the CI gate
   # specs (`ci-verdict.spec.mjs`, `runtime-pin.spec.mjs`, `script-specs-in-ci.spec.mjs`)
   # reference it by id. The display name is corrected — lint runs in its own job below.
@@ -77,7 +116,7 @@ jobs:
       # Explicit files or `<dir>/*.spec.mjs` globs, never a bare directory,
       # and no env (see the step above).
       - name: Check every script spec runs in CI
-        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/ci-cache-keys.spec.mjs scripts/ci/ci-velocity-telemetry.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/lint-rules-upgrade.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/server-tests-typed.spec.mjs scripts/ci/server-tests-typed-r2.spec.mjs scripts/ci/server-tests-typed-r3.spec.mjs scripts/ci/web-types-gaps.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/playwright-spec-census.spec.mjs scripts/ci/playwright-spec-census-r2.spec.mjs scripts/ci/playwright-spec-census-r3.spec.mjs scripts/ci/playwright-spec-census-r4.spec.mjs scripts/ci/playwright-spec-census-r5.spec.mjs scripts/ci/playwright-spec-census-r6.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/verify-main-push-receipt.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/ci/pwsh-provision.spec.mjs scripts/ci/deploy-production-workflow.spec.mjs scripts/ci/agent-control-wave.spec.mjs scripts/ci/v2-beta-convergence-plan.spec.mjs scripts/ci/verify-journey-maps.spec.mjs scripts/ci/tenant-hardcode-census.spec.mjs scripts/ci/journey-sleep-ratchet.spec.mjs scripts/ci/spec-suite-level-work.spec.mjs scripts/ci/constitution-ratchets.spec.mjs scripts/ci/phase3-security-migrations.spec.mjs scripts/ci/phase4-deterministic-engines.spec.mjs scripts/ci/phase3b-auth-hardening.spec.mjs scripts/ci/semantic-data-ownership.spec.mjs scripts/ci/wave6-ledger-parity.spec.mjs scripts/ci/wave7-default-deny-guard.spec.mjs scripts/ci/wave8-metered-ai-gateway.spec.mjs scripts/ci/off-http-tenant-context.spec.mjs scripts/ci/rls-tenant-coverage.spec.mjs scripts/ci/tenant-model-coverage.spec.mjs scripts/ci/honest-capability-registry.spec.mjs scripts/ci/float-money-columns.spec.mjs scripts/ci/money-decimal-fields.spec.mjs scripts/ci/action-boundary-adoption.spec.mjs scripts/ci/module-dag-ratchet.spec.mjs scripts/ci/compile-system-graph.spec.mjs scripts/ci/cca-enforcement.spec.mjs scripts/ci/constitution-371-enforcement.spec.mjs scripts/ci/constitution-architectural-bounds.spec.mjs scripts/ci/rd-atlas-integrity.spec.mjs scripts/ci/constitutional-governance-gate.spec.mjs scripts/ci/constitutional-compiler.spec.mjs scripts/module-factory/factory.spec.mjs scripts/agent-control/build-worker-context.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
+        run: node --test scripts/ci/script-specs-in-ci.spec.mjs scripts/ci/ci-verdict.spec.mjs scripts/ci/ci-cache-keys.spec.mjs scripts/ci/ci-velocity-telemetry.spec.mjs scripts/ci/decide-ci-scope.spec.mjs scripts/ci/lint-gating.spec.mjs scripts/ci/lint-rules-upgrade.spec.mjs scripts/ci/server-tests-linted.spec.mjs scripts/ci/server-tests-typed.spec.mjs scripts/ci/server-tests-typed-r2.spec.mjs scripts/ci/server-tests-typed-r3.spec.mjs scripts/ci/web-types-gaps.spec.mjs scripts/ci/e2e-specs-honesty.spec.mjs scripts/ci/playwright-spec-census.spec.mjs scripts/ci/playwright-spec-census-r2.spec.mjs scripts/ci/playwright-spec-census-r3.spec.mjs scripts/ci/playwright-spec-census-r4.spec.mjs scripts/ci/playwright-spec-census-r5.spec.mjs scripts/ci/playwright-spec-census-r6.spec.mjs scripts/ci/release0-gate.spec.mjs scripts/ci/gate-ledger-monotonic.spec.mjs scripts/ci/gate-ledger-census.spec.mjs scripts/ci/verify-vitest-shards.spec.mjs scripts/ci/unit-guard-in-ci.spec.mjs scripts/ci/workspace-tests-in-ci.spec.mjs scripts/ci/ci-pg-no-password.spec.mjs scripts/ci/merge-queue.spec.mjs scripts/ci/main-red-alert.spec.mjs scripts/ci/verify-main-push-receipt.spec.mjs scripts/ci/ci-misc-hardening.spec.mjs scripts/ci/pwsh-provision.spec.mjs scripts/ci/deploy-production-workflow.spec.mjs scripts/ci/agent-control-wave.spec.mjs scripts/ci/v2-beta-convergence-plan.spec.mjs scripts/ci/verify-journey-maps.spec.mjs scripts/ci/tenant-hardcode-census.spec.mjs scripts/ci/journey-sleep-ratchet.spec.mjs scripts/ci/spec-suite-level-work.spec.mjs scripts/ci/constitution-ratchets.spec.mjs scripts/ci/phase3-security-migrations.spec.mjs scripts/ci/phase4-deterministic-engines.spec.mjs scripts/ci/phase3b-auth-hardening.spec.mjs scripts/ci/semantic-data-ownership.spec.mjs scripts/ci/wave6-ledger-parity.spec.mjs scripts/ci/wave7-default-deny-guard.spec.mjs scripts/ci/wave8-metered-ai-gateway.spec.mjs scripts/ci/off-http-tenant-context.spec.mjs scripts/ci/rls-tenant-coverage.spec.mjs scripts/ci/tenant-model-coverage.spec.mjs scripts/ci/honest-capability-registry.spec.mjs scripts/ci/float-money-columns.spec.mjs scripts/ci/money-decimal-fields.spec.mjs scripts/ci/action-boundary-adoption.spec.mjs scripts/ci/module-dag-ratchet.spec.mjs scripts/ci/compile-system-graph.spec.mjs scripts/ci/cca-enforcement.spec.mjs scripts/ci/constitution-371-enforcement.spec.mjs scripts/ci/constitution-architectural-bounds.spec.mjs scripts/ci/rd-atlas-integrity.spec.mjs scripts/ci/constitutional-governance-gate.spec.mjs scripts/ci/constitutional-compiler.spec.mjs scripts/module-factory/factory.spec.mjs scripts/agent-control/build-worker-context.spec.mjs scripts/research/research-corpus-parse.spec.mjs scripts/agent-memory/tests/*.spec.mjs scripts/intelligence/open_pr_inventory.spec.mjs scripts/agent-control/research/tests/*.spec.mjs
 
       - name: Check Playwright spec census
         run: |
@@ -638,26 +677,39 @@ jobs:
   build-web:
     name: Build Web
     runs-on: ubuntu-latest
+    needs: [ci-scope]
     steps:
+      - name: CI scope fast-pass receipt (web untouched)
+        if: needs.ci-scope.outputs.run_web != 'true'
+        env:
+          SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
+        run: |
+          echo "CI-SCOPE FAST-PASS (build-web): $SCOPE_REASON"
+
       - name: Checkout
+        if: needs.ci-scope.outputs.run_web == 'true'
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        if: needs.ci-scope.outputs.run_web == 'true'
         uses: pnpm/action-setup@v6
         with:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node
+        if: needs.ci-scope.outputs.run_web == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
       - name: Install dependencies
+        if: needs.ci-scope.outputs.run_web == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Restore cached Prisma client and workspace packages
         id: ws_cache
+        if: needs.ci-scope.outputs.run_web == 'true'
         uses: actions/cache@v6
         with:
           path: |
@@ -668,16 +720,17 @@ jobs:
           key: ws-prisma-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/shared/package.json', 'packages/shared/tsconfig*.json', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/db/package.json', 'packages/db/tsconfig*.json', 'packages/api/src/**', 'packages/api/package.json', 'packages/api/tsconfig*.json') }}
 
       - name: Generate Prisma client
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_web == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm db:generate
 
       # Each job checks out fresh, so the workspace packages must be built here
       # too — see the note in lint-and-typecheck.
       - name: Build workspace packages
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_web == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build
 
       - name: Restore Next.js build cache
+        if: needs.ci-scope.outputs.run_web == 'true'
         uses: actions/cache@v6
         with:
           path: apps/web/.next/cache
@@ -686,6 +739,7 @@ jobs:
             nextjs-cache-v1-${{ runner.os }}-web-${{ hashFiles('pnpm-lock.yaml', 'apps/web/next.config.*', 'apps/web/tsconfig.json') }}-
 
       - name: Build web
+        if: needs.ci-scope.outputs.run_web == 'true'
         run: cd apps/web && pnpm run build
         env:
           NEXT_PUBLIC_API_BASE_URL: ${{ secrets.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001' }}
@@ -703,27 +757,40 @@ jobs:
     # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.59.1 cannot install its browser
     # ("Playwright does not support chromium on ubuntu26.04-x64"). Unpin once Playwright supports it.
     runs-on: ubuntu-24.04
+    needs: [ci-scope]
     timeout-minutes: 30
     steps:
+      - name: CI scope fast-pass receipt (e2e untouched)
+        if: needs.ci-scope.outputs.run_e2e != 'true'
+        env:
+          SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
+        run: |
+          echo "CI-SCOPE FAST-PASS (e2e-mocked): $SCOPE_REASON"
+
       - name: Checkout
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         uses: pnpm/action-setup@v6
         with:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
       - name: Install dependencies
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Restore cached Prisma client and workspace packages
         id: ws_cache
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         uses: actions/cache@v6
         with:
           path: |
@@ -734,16 +801,17 @@ jobs:
           key: ws-prisma-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/shared/package.json', 'packages/shared/tsconfig*.json', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/db/package.json', 'packages/db/tsconfig*.json', 'packages/api/src/**', 'packages/api/package.json', 'packages/api/tsconfig*.json') }}
 
       - name: Generate Prisma client
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_e2e == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm db:generate
 
       # Each job checks out fresh, so the workspace packages must be built here
       # too — see the note in lint-and-typecheck.
       - name: Build workspace packages
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_e2e == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build
 
       - name: Restore Next.js build cache (e2e mocked)
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         uses: actions/cache@v6
         with:
           path: apps/web/.next/cache
@@ -752,18 +820,21 @@ jobs:
             nextjs-cache-v1-${{ runner.os }}-e2e-${{ hashFiles('pnpm-lock.yaml', 'apps/web/next.config.*', 'apps/web/tsconfig.json') }}-
 
       - name: Build web against the mocked API host
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         run: cd apps/web && pnpm run build
         env:
           NEXT_PUBLIC_API_BASE_URL: http://api.test.local
 
       - name: Restore cached Playwright Chromium browser
         id: pw_cache
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-browsers-v1-ubuntu24-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright Chromium
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         run: |
           if [ "${{ steps.pw_cache.outputs.cache-hit }}" = "true" ]; then
             cd apps/web && pnpm exec playwright install-deps chromium
@@ -772,6 +843,7 @@ jobs:
           fi
 
       - name: Run Playwright specs (mocked API)
+        if: needs.ci-scope.outputs.run_e2e == 'true'
         run: >-
           cd apps/web && pnpm exec playwright test
           --project=chromium
@@ -818,6 +890,7 @@ jobs:
   test-server:
     name: Run Server Tests (shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
+    needs: [ci-scope]
     strategy:
       fail-fast: false
       matrix:
@@ -854,25 +927,37 @@ jobs:
       REDIS_URL: redis://localhost:6379
 
     steps:
+      - name: CI scope fast-pass receipt (server untouched)
+        if: needs.ci-scope.outputs.run_server_tests != 'true'
+        env:
+          SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
+        run: |
+          echo "CI-SCOPE FAST-PASS (test-server shard ${{ matrix.shard }}): $SCOPE_REASON"
+
       - name: Checkout
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: pnpm/action-setup@v6
         with:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
       - name: Install dependencies
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Restore cached Prisma client and workspace packages
         id: ws_cache
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/cache@v6
         with:
           path: |
@@ -883,20 +968,23 @@ jobs:
           key: ws-prisma-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/shared/package.json', 'packages/shared/tsconfig*.json', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/db/package.json', 'packages/db/tsconfig*.json', 'packages/api/src/**', 'packages/api/package.json', 'packages/api/tsconfig*.json') }}
 
       - name: Generate Prisma client
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_server_tests == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm db:generate
 
       - name: Build workspace packages
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_server_tests == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build
 
       - name: Admit K12 test resources
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         run: node scripts/proof-admission/admit-resources.mjs --manifest scripts/proof-admission/manifests/ci-resources.json
 
       - name: Apply migrations to the test database
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         run: pnpm db:deploy
 
       - name: Quiet the Postgres service log
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         run: >-
           docker exec ${{ job.services.postgres.id }}
           psql -U keyflow -d keyflowos
@@ -906,18 +994,20 @@ jobs:
 
       - name: Restore cached server dist
         id: server_dist_cache
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/cache@v6
         with:
           path: apps/server/dist
           key: server-dist-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/api/src/**', 'apps/server/src/**', 'apps/server/package.json', 'apps/server/tsconfig*.json') }}
 
       - name: Build server
-        if: steps.server_dist_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_server_tests == 'true' && steps.server_dist_cache.outputs.cache-hit != 'true'
         env:
           NODE_OPTIONS: --max-old-space-size=6144
         run: cd apps/server && pnpm run build
 
       - name: Run server unit and integration tests (shard ${{ matrix.shard }}/4)
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         run: |
           mkdir -p apps/server/.proof/server-shards
           cd apps/server
@@ -925,14 +1015,15 @@ jobs:
           pnpm run test:integration --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/shard-${{ matrix.shard }}.json
 
       - name: Run server e2e tests (shard 1)
-        if: matrix.shard == 1
+        if: needs.ci-scope.outputs.run_server_tests == 'true' && matrix.shard == 1
         run: cd apps/server && pnpm run test:e2e --reporter=default --reporter=json --outputFile=.proof/server-shards/e2e-shard.json
 
       - name: Run server smoke tests (shard 2)
-        if: matrix.shard == 2
+        if: needs.ci-scope.outputs.run_server_tests == 'true' && matrix.shard == 2
         run: cd apps/server && pnpm run test:smoke --reporter=default --reporter=json --outputFile=.proof/server-shards/smoke-shard.json
 
       - name: Upload server shard report
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: server-test-shard-${{ matrix.shard }}
@@ -946,17 +1037,27 @@ jobs:
   test:
     name: Run Tests
     runs-on: ubuntu-latest
-    needs: [test-server]
+    needs: [ci-scope, test-server]
     steps:
+      - name: CI scope fast-pass receipt (server untouched)
+        if: needs.ci-scope.outputs.run_server_tests != 'true'
+        env:
+          SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
+        run: |
+          echo "CI-SCOPE FAST-PASS (Run Tests aggregate): $SCOPE_REASON"
+
       - name: Checkout
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/checkout@v7
 
       - name: Setup Node
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Download server shard reports
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         uses: actions/download-artifact@v8
         with:
           pattern: server-test-shard-*
@@ -964,6 +1065,7 @@ jobs:
           merge-multiple: true
 
       - name: Verify disjoint exhaustive server shard coverage
+        if: needs.ci-scope.outputs.run_server_tests == 'true'
         run: node scripts/ci/verify-vitest-shards.mjs --shards-dir .proof/server-shards --total-shards 4 --subdir apps/server --unit-shards-prefix unit-shard --extra-reports e2e-shard.json,smoke-shard.json
 
   # FU-CI-SHARD-PARALLEL (P24, C4): R0-16-PROOF-BINDING and R0-35-EXIT-PROOF
@@ -972,6 +1074,7 @@ jobs:
   test-proofs:
     name: Proof Manifests & Release 0
     runs-on: ubuntu-latest
+    needs: [ci-scope]
     services:
       postgres:
         image: mirror.gcr.io/pgvector/pgvector:pg16
@@ -1003,25 +1106,37 @@ jobs:
       REDIS_URL: redis://localhost:6379
 
     steps:
+      - name: CI scope fast-pass receipt (proofs untouched)
+        if: needs.ci-scope.outputs.run_proofs != 'true'
+        env:
+          SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
+        run: |
+          echo "CI-SCOPE FAST-PASS (test-proofs): $SCOPE_REASON"
+
       - name: Checkout
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         uses: pnpm/action-setup@v6
         with:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
       - name: Install dependencies
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Restore cached Prisma client and workspace packages
         id: ws_cache
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         uses: actions/cache@v6
         with:
           path: |
@@ -1032,20 +1147,23 @@ jobs:
           key: ws-prisma-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/shared/package.json', 'packages/shared/tsconfig*.json', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/db/package.json', 'packages/db/tsconfig*.json', 'packages/api/src/**', 'packages/api/package.json', 'packages/api/tsconfig*.json') }}
 
       - name: Generate Prisma client
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_proofs == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm db:generate
 
       - name: Build workspace packages
-        if: steps.ws_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_proofs == 'true' && steps.ws_cache.outputs.cache-hit != 'true'
         run: pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build
 
       - name: Admit K12 test resources
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         run: node scripts/proof-admission/admit-resources.mjs --manifest scripts/proof-admission/manifests/ci-resources.json
 
       - name: Apply migrations to the test database
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         run: pnpm db:deploy
 
       - name: Quiet the Postgres service log
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         run: >-
           docker exec ${{ job.services.postgres.id }}
           psql -U keyflow -d keyflowos
@@ -1055,25 +1173,28 @@ jobs:
 
       - name: Restore cached server dist
         id: server_dist_cache
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         uses: actions/cache@v6
         with:
           path: apps/server/dist
           key: server-dist-v1-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'packages/shared/src/**', 'packages/db/prisma/**', 'packages/db/src/**', 'packages/api/src/**', 'apps/server/src/**', 'apps/server/package.json', 'apps/server/tsconfig*.json') }}
 
       - name: Refresh mtime of exact-Merkle restored server dist
-        if: steps.server_dist_cache.outputs.cache-hit == 'true'
+        if: needs.ci-scope.outputs.run_proofs == 'true' && steps.server_dist_cache.outputs.cache-hit == 'true'
         run: test -f apps/server/dist/main.js && touch apps/server/dist/main.js
 
       - name: Build server
-        if: steps.server_dist_cache.outputs.cache-hit != 'true'
+        if: needs.ci-scope.outputs.run_proofs == 'true' && steps.server_dist_cache.outputs.cache-hit != 'true'
         env:
           NODE_OPTIONS: --max-old-space-size=6144
         run: cd apps/server && pnpm run build
 
       - name: Evaluate every proof manifest at this head
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         run: node scripts/proof-admission/run-manifests.mjs --skip-build --write-witness .proof/manifests-witness.json
 
       - name: Release 0 exit proof (proof:release0)
+        if: needs.ci-scope.outputs.run_proofs == 'true'
         env:
           KF_RELEASE0_WITNESS: .proof/manifests-witness.json
         run: pnpm --filter server proof:release0 --skip-build
@@ -1083,6 +1204,7 @@ jobs:
   test-web-api:
     name: Run Web, API & Harness Tests
     runs-on: ubuntu-latest
+    needs: [ci-scope]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -1126,7 +1248,15 @@ jobs:
       - name: Admit K12 proof evaluator self-test
         run: pnpm --filter server proof:k12
 
+      - name: CI scope fast-pass receipt (web tests untouched)
+        if: needs.ci-scope.outputs.run_web_tests != 'true'
+        env:
+          SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
+        run: |
+          echo "CI-SCOPE FAST-PASS (Run web tests): $SCOPE_REASON"
+
       - name: Run web tests
+        if: needs.ci-scope.outputs.run_web_tests == 'true'
         run: pnpm --filter web test:unit
 
       # KF-HARNESS-PKG-TESTS-001 (V1-26). packages/api carries specs
@@ -1152,20 +1282,31 @@ jobs:
   test-python-harvester:
     name: Run Intelligence Harvester Tests (Python)
     runs-on: ubuntu-latest
+    needs: [ci-scope]
     permissions:
       contents: read
     steps:
+      - name: CI scope fast-pass receipt (python harvester untouched)
+        if: needs.ci-scope.outputs.run_python != 'true'
+        env:
+          SCOPE_REASON: ${{ needs.ci-scope.outputs.reason }}
+        run: |
+          echo "CI-SCOPE FAST-PASS (test-python-harvester): $SCOPE_REASON"
+
       - name: Checkout
+        if: needs.ci-scope.outputs.run_python == 'true'
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Setup Python
+        if: needs.ci-scope.outputs.run_python == 'true'
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Run harvester unit tests
+        if: needs.ci-scope.outputs.run_python == 'true'
         run: python -m unittest scripts/intelligence/test_project_thread_harvester.py
 
   # RR-ARCH-SCAN-CI (Step 7, P3 gate — D-261, D-262, D-22): run the stdlib
@@ -1251,7 +1392,7 @@ jobs:
   ci-verdict:
     name: CI verdict (gating jobs)
     runs-on: ubuntu-latest
-    needs: [lint-and-typecheck, lint, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester, architecture-scan-diff]
+    needs: [ci-scope, lint-and-typecheck, lint, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester, architecture-scan-diff]
     if: always()
     steps:
       - name: Red unless every gating job succeeded
@@ -1266,6 +1407,7 @@ jobs:
             echo "$job: $result"
             if [ "$result" != success ]; then verdict=1; fi
           done <<'RESULTS'
+          ci-scope=${{ needs.ci-scope.result }}
           lint-and-typecheck=${{ needs.lint-and-typecheck.result }}
           lint=${{ needs.lint.result }}
           security-scan=${{ needs.security-scan.result }}
