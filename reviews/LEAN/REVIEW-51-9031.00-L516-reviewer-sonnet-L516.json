@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L516",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9031.00-L516.json",
+  "sha256": "bf35706e5524c5ea60f35ad2257d5c1b58906586c23d00ecad05fcc0ec3c788f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40cc7d6e6e1cd8245c4070e36851407c463af7e63c39ce055bdd68d6e8b228ac"
+ },
+ "result": "PASS",
+ "checked": "Hand cutters and trimmers. Hash matched; lean_check LEAN_OK, lane_check LANE_OK, `dutyscan.py LEAN-51-9031.00-L516.json LEAN-51-9192.00-L516.json` DUTYSCAN_OK. O*NET by own script: 18 tasks (11 Core, 7 Supplemental), statements, types, IM values, row numbers, order, ranks, 3 software rows, description, related-occupation Index ordinals, emerging-task count. Rows: 0/0/18; every task read for a named record, log or business-kept stock: none found (14354 reads a work order; 14353 marks products; 14355 counts or weighs and bundles with no recording). Named precedent rows checked by script against ledgers at atlas c4a78f3 (544 ledgers) for status, ledger, id and quoted task. Cites read at pin c4af388346 with git show; journey and roleAccess read against them. Term (0 and 0, 3,431 files), WORK-LEDGER (106/361/171, 0 hits), emit (0; booking 14), onboarding replay and follow-up index (569 files, 789 entries) reproduced. Cited holder drafts read (L003, L381, L031). No stock-movement claim. Bracket and string-end scan clean; absolute-word sentences read. followups.json: no row, no amendment.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The journey says completing the booking drafts its invoice for a priced Service with no invoice yet. issueFinalInvoice also drafts none when a deposit covers the price (bookings.service.ts, finalCents <= 0).",
+   "fix": "Add 'and no deposit covering the price'."
+  },
+  {
+   "severity": "minor",
+   "text": "The data rule cites OQ-ALB-01 (WORK-LEDGER.json:9294), which is an open question about service names leaving a strict-tier business; it does not itself state that no health datum enters KEYFLOW.",
+   "fix": "Say it is applied by the batch instruction, as the other dossier does for D-395 and D-396."
+  }
+ ]
+}

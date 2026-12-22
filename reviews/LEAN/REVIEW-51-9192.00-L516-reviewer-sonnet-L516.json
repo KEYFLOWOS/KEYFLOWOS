@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L516",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9192.00-L516.json",
+  "sha256": "e05dfcc24d188b181a695f220e844dccbbbdc0c9c116f04f43d69f3fe25263f7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40cc7d6e6e1cd8245c4070e36851407c463af7e63c39ce055bdd68d6e8b228ac"
+ },
+ "result": "PASS",
+ "checked": "Cleaning, washing and metal pickling operators. Hash matched; lean_check LEAN_OK, lane_check LANE_OK, `dutyscan.py LEAN-51-9031.00-L516.json LEAN-51-9192.00-L516.json` DUTYSCAN_OK. O*NET by own script: 11 tasks (8 Core, 3 Supplemental), statements, types, IM values, row numbers, order, ranks, 2 software rows, description, related ordinals. Rows: 0 covered, 1 partial (14375, recording only, matching the certified record rows it names), 10 missing; no worker health datum, exposure record or chemical or safety rule stated as fact. Named precedent rows checked by script at atlas c4a78f3. Cites read at pin c4af388346 (booking notes, calendar create and drawer, contact notes, custom-field types, time log, roles, documents, completion invoicing, D-395/D-396). Term (pickl 2 lines; kegs, degreas, washers 0), WORK-LEDGER (0 hits), emit, onboarding and follow-up index counts reproduced. Holder drafts read in their files: L046, L207, L083, L381, L055 with L265, L003, L017, L186, L423, L425; also L304. Searched 569 files for processing times, cycle times, dosing, tank and production logs: no draft names a cycle time, as the row says. No stock-movement claim. Bracket and string-end scan clean.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "followups.json and row 14375 leave out L304's amendment of FU-ATLAS-PRODUCTION-ORDER (a shift entry per order and operator with quantity made, scrapped and hours booked), which certified sibling record rows name (L480 4965, L481 20827). The L207 and L265 amendments are written for liquid-process plants and broadcast transmitters; only L046 is labelled 'by analogy'.",
+   "fix": "Name L304 point (1) and mark L207 and L265 as applied by analogy."
+  },
+  {
+   "severity": "minor",
+   "text": "A cycle time per load as a typed value is held by no draft, as the row says, but it is left to the L207 readings per run, whose listed readings (temperature, pressure, vacuum, level, flow rate) do not include a time taken; amendsDraftsNote also says no subject is new beyond the drafts.",
+   "fix": "Add one amendment point for cycle times per load, or say plainly that nothing holds it."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says the partial row also rests on Text custom fields 'reached through the custom-field endpoint'; the row itself says the booking notes are the log, and a v1 page exists (settings/custom-fields).",
+   "fix": "Drop custom fields from what the partial rests on, or name the page."
+  },
+  {
+   "severity": "minor",
+   "text": "The journey's completion step, as in the other dossier, omits that no invoice is drafted when a deposit covers the price.",
+   "fix": "Add the deposit condition."
+  }
+ ]
+}
