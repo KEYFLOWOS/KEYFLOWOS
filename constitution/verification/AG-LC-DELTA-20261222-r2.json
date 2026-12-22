@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-22T03:04:21Z",
+ "repoMainCommit": "512f38954da9966492c5967d7ba72d92db81abc8",
+ "notes": "Absorbed 1 updated origin/main .md file from PR #923 (8cdc1d404, merged 2026-12-22T02:19:21Z; identical blob at main@512f38954): docs/reconstruction/REST-READ-SCOPE-CENSUS.md into C06.29 [C06-r160], superseding DELTA-00132. Detected via GitHub compare API 912ed867d...512f38954 because tools/lc_sync.py::scan_repo_main_md_drift silently skips shallow-clone Invalid revision range 7e14a152..origin/main. Also synced C06-r160 for PRs #852/#923/#846/#930/#931/#933/#932 (108 open PRs; lean=901, ledgers=592).",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00133",
+   "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+   "prNumber": 923,
+   "mergeCommit": "8cdc1d404b6655a50b0d9fa8efc688bff67861d7",
+   "format": "md",
+   "sha256": "c84484a4044a070f2887cb1f2e929f8bfc7a879e8ec32e6a911abfdd36e210d0",
+   "bytes": 142079,
+   "supersedes": "DELTA-00132",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r160",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [],
+   "summaryDelta": "Adds modules/commerce/commerce-ai.controller.ts (1): CommerceAiController.healthCheck GET /commerce/health marked exempt-admin (guard:AdminGuard, FU-COMMERCE-HEALTH-ROUTE-AUTH)."
+  }
+ ]
+}
