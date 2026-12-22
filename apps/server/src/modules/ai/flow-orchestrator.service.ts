@@ -57,7 +57,7 @@ import { CodeExecutorService } from './code-executor.service';
 import type { JobRoleEnvelope } from '../structure/job-role-policy.service';
 import { CANONICAL_MODULE_TOOLS, HOLDER_ONLY_TOOLS, JobRolePolicyService, NO_JOB_ROLE } from '../structure/job-role-policy.service';
 import { LEVEL_RANK, defaultScopesForRole, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
-import { MEMBERLESS_CONTACT_ANSWER, memberlessKeyToolRefusal } from './memberless-key-tools';
+import { MEMBERLESS_CONTACT_ANSWER, memberlessKeyToolRefusal } from './memberless-key-tools'; import { memberlessHandoffOffered, memberlessHandoffPromptRule, readBusinessContactRoute, withoutFollowUpPromises, type BusinessContactRoute } from './memberless-handoff';
 import { PayrollService, canReadPayrollMoney } from '../payroll/payroll.service';
 import { StaffPerformanceService } from '../staff-performance/staff-performance.service';
 import { CrmSequenceService } from '../crm/crm-sequence.service';
@@ -2759,7 +2759,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     // Review M2: a cut is told to the member in a line the server adds, which the model does not write.
     const attachmentNotice = attachmentTruncationNotice(truncatedFiles, exceedsUntrustedCap('attachment', extraction));
 
-    let result = await (async (): Promise<FlowResponse> => {
+    let memberlessHandoff = true; let memberlessContactRoute: BusinessContactRoute | null = null; let result = await (async (): Promise<FlowResponse> => {
     // Staff the turn if roles were not explicitly provided.
     //
     // An explicit `role` argument still pins the turn to exactly that hat — a
@@ -2821,7 +2821,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     const onboardingDirective = isReflexTurn ? '' : await this.buildOnboardingDirective(businessId, pageContext, userId);
 
     // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
-    const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(
+    const toolSight = await this.resolveToolSight(businessId); ({ handoff: memberlessHandoff, contactRoute: memberlessContactRoute } = await this.resolveMemberlessHandoff(businessId, userId, envelope, toolSight)); const selectedTools = await this.selectToolsForRequest(
       businessId,
       crew,
       `${message}\n${pageContext?.route ?? ''}`,
@@ -2855,7 +2855,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; }
+    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; } if (!memberlessHandoff) systemPrompt += memberlessHandoffPromptRule(memberlessContactRoute);
 
     const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -3221,7 +3221,7 @@ ${triage.standingContext}`;
       throw error;
     }
     })();
-    if (attachmentNotice) {
+    if (!memberlessHandoff && typeof result.reply === 'string') { result = { ...result, reply: withoutFollowUpPromises(result.reply, memberlessContactRoute) }; } if (attachmentNotice) {
       result = { ...result, reply: result.reply ? `${attachmentNotice}\n\n${result.reply}` : attachmentNotice };
     }
 
@@ -3350,7 +3350,7 @@ ${triage.standingContext}`;
     const onboardingDirective = isReflexTurn ? '' : await this.buildOnboardingDirective(businessId, pageContext, userId);
 
     // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
-    const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(
+    const toolSight = await this.resolveToolSight(businessId); const { handoff: memberlessHandoff, contactRoute: memberlessContactRoute } = await this.resolveMemberlessHandoff(businessId, userId, envelope, toolSight); const honest = (content: string): string => (memberlessHandoff ? content : withoutFollowUpPromises(content, memberlessContactRoute)); const selectedTools = await this.selectToolsForRequest(
       businessId,
       crew,
       `${message}\n${pageContext?.route ?? ''}`,
@@ -3384,7 +3384,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } }
+    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } } if (!memberlessHandoff) systemPrompt += memberlessHandoffPromptRule(memberlessContactRoute);
 
     const turnCanary = makePromptCanary(); const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -3479,6 +3479,7 @@ ${triage.standingContext}`;
           yield { type: 'thinking', thinking: phase };
         }
 
+        deliberation.text = honest(deliberation.text);
         yield { type: 'content_delta', content: deliberation.text };
 
         // (businessId, sessionId, messages) — NOT the other way round. Both are
@@ -3557,7 +3558,7 @@ ${triage.standingContext}`;
           fullContent += chunk.content;
           // Yield cumulative content so clients can render with replace
           // semantics (raw provider deltas are fragments).
-          yield { type: 'content_delta', content: shown(fullContent) };
+          if (memberlessHandoff) yield { type: 'content_delta', content: shown(fullContent) };
         }
 
         if (chunk.type === 'tool_call_delta' && chunk.toolCall) {
@@ -3591,14 +3592,14 @@ ${triage.standingContext}`;
       };
 
       if (toolCallAccumulator.size === 0) {
-        yield* this.finalizeStreamSession(
+        const honestFull = honest(fullContent); if (!memberlessHandoff && honestFull) yield { type: 'content_delta', content: shown(honestFull) }; yield* this.finalizeStreamSession(
           businessId,
           effectiveSessionId,
           conversationHistory,
           message,
           attachmentContext,
           attachments,
-          shown(fullContent),
+          shown(honestFull),
           undefined,
           undefined,
           undefined,
@@ -3735,7 +3736,7 @@ ${triage.standingContext}`;
           message,
           attachmentContext,
           attachments,
-          shown(fullContent),
+          shown(honest(fullContent)),
           announcedCalls,
           refusedOnly.length ? refusedOnly : undefined,
           pendingConfirmations,
@@ -3791,7 +3792,7 @@ ${triage.standingContext}`;
             // Cumulative, continuing from the pre-tool text so the client
             // can keep rendering with replace semantics.
             const combined = fullContent ? `${fullContent}\n\n${followUpContent}` : followUpContent;
-            yield { type: 'content_delta', content: shown(combined) };
+            if (memberlessHandoff) yield { type: 'content_delta', content: shown(combined) };
           }
           // RR-STREAM-ERROR-NO-EFFECTS review SEC-B / FU-FLOW-SAVE-EXECUTED-TOOL-TURN (D-261):
           // A follow-up that ended in an error is NOT finalized as an answer and
@@ -3831,14 +3832,14 @@ ${triage.standingContext}`;
         }
       }
 
-      yield* this.finalizeStreamSession(
+      const honestFollowUp = honest(followUpContent); if (!memberlessHandoff && (honestFollowUp || fullContent)) { const honestPre = fullContent ? honest(fullContent) : ''; const combinedHonest = honestPre ? (honestFollowUp ? `${honestPre}\n\n${honestFollowUp}` : honestPre) : honestFollowUp; if (combinedHonest) yield { type: 'content_delta', content: shown(combinedHonest) }; } yield* this.finalizeStreamSession(
         businessId,
         effectiveSessionId,
         conversationHistory,
         message,
         attachmentContext,
         attachments,
-        shown(followUpContent),
+        shown(honestFollowUp),
         announcedCalls,
         toolResults,
         undefined,
@@ -9755,6 +9756,11 @@ ${triage.standingContext}`;
    */
   toolSightFor(businessId: string): Promise<KeyToolSight> {
     return this.resolveToolSight(businessId);
+  }
+
+  private async resolveMemberlessHandoff(businessId: string, userId: string | undefined, envelope: JobRoleEnvelope | undefined, toolSight: KeyToolSight): Promise<{ handoff: boolean; contactRoute: BusinessContactRoute | null }> {
+    if (userId || envelope || memberlessHandoffOffered(toolSight)) return { handoff: true, contactRoute: null };
+    return { handoff: false, contactRoute: await readBusinessContactRoute(this.prisma, businessId) };
   }
 
   private toolSightOptions() {

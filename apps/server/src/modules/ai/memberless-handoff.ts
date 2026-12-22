@@ -84,6 +84,15 @@ export function phoneNoHandoffNextStep(route: BusinessContactRoute | null | unde
     : "Tell the caller that no one can be notified from this call, and suggest they try again later or use the business's other channels.";
 }
 
+/** Prompt rule for a memberless FlowOrchestratorService turn when the business's tool sight refuses hand-off. */
+export function memberlessHandoffPromptRule(contactRoute: BusinessContactRoute | null | undefined): string {
+  const route = contactRouteText(contactRoute);
+  const forAPerson = route
+    ? `tell them to ${route}`
+    : "tell them you can't pass the conversation on from here and suggest another of the business's channels";
+  return `\n\nCUSTOMER HAND-OFF RULE:\nNo one on the team is notified from this conversation. Never say that the team, a person or anyone will get back to, call, contact or follow up with the customer. When the customer needs a person, ${forAPerson}.`;
+}
+
 // ------------------------------------------------------------------------------------------- follow-up promises
 //
 // A backstop: prompt rule 8 tells the model no one is notified and gives it the route. Recorded residuals of
