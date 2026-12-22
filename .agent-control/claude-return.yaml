@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E6-ARCHETYPE-PACKS
-source_main: 162672786938b3c2b69d4b2de885a9b4cdb838d4
-source_head: 863a20cb2859b57b9a41dc0b8db8a0b14f566802
+source_main: 2e07801d521a99e6bb6477082714bf1957b05c4b
+source_head: ff6d4545effd5e085c40488e0b69fc9ccc30aa7a
 implementation_branch: impl/atlas-e6-archetype-packs
 pr_number: 704
 state: RETURNED
