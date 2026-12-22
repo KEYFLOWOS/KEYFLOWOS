@@ -1493,7 +1493,7 @@ if (isMainThread) {
       // Negative control 1: renaming the verdict job name in ci-cd.yml must fail offline validation.
       const renamedVerdict = workflows.map((w) =>
         w.path === CI_REL
-          ? { ...w, source: w.source.replace(GATE_NAME, 'CI verdict (renamed)') }
+          ? { ...w, source: w.source.replace(`name: ${GATE_NAME}`, 'name: CI verdict (renamed)') }
           : w,
       );
       assert.ok(
