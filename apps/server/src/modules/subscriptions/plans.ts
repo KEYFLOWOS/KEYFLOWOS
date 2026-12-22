@@ -139,6 +139,10 @@ export const AI_CREDIT_COSTS: Record<string, number> = {
   'creativity-trend-riding': 3,
   'creativity-problem-first': 3,
   voice_realtime_session: 3,
+
+  // ── D-414 Ruling #1 (OQ-RND-P-01): explicit weight 1 for user-facing strategy & opportunities ──
+  marketing_strategy: 1,
+  opportunities: 1,
 };
 
 export const AI_OVERAGE_RATE_TTD = 2.50;
@@ -224,10 +228,10 @@ export const SYSTEM_AI_FEATURES = new Set<string>([
 export const UNPRICED_ACKNOWLEDGED = new Set<string>([
   'plan_decompose', 'cash_flow_forecast', 'business_model', 'seo_score', 'simulate',
   'profile_interview', 'contract_clause_extract', 'strategic_dashboard', 'revenue_forecast',
-  'profitability', 'pricing_advisor', 'seasonal_patterns', 'opportunities', 'risks',
+  'profitability', 'pricing_advisor', 'seasonal_patterns', 'risks',
   'weekly_plan', 'crm_insight', 'crm_churn_risk', 'crm_search', 'commerce_analyze',
   'ai_reminder', 'ai_pricing', 'schedule_optimizer', 'no_show_predictor', 'campaign_content',
-  'marketing_strategy', 'draft_followup_message', 'draft_campaign_bundle',
+  'draft_followup_message', 'draft_campaign_bundle',
   'draft_payment_reminder', 'draft_storefront_copy', 'draft_project_update',
   'key_flow_interpret', 'key_delegation_interpret', 'key_calendar_interpret',
   'key_inbox_classify', 'key_inbox_intelligence', 'key_inbox_brief',
