@@ -18,6 +18,8 @@ Ledger kinds, told apart by their "schema" field:
       whole (nothing frozen) on any failed check. It lifts only when a later depthCertified entry for the same
       ID certifies a newer revision of the frozen batch (higher rN, different payload sha256) with a depth
       reviewer and recorder other than the freezing worker. PROTOCOL section 19.
+  alias recording (LC-D66a)      aliasCovered {mapFile, mapSha256, review, codes[]}: a code from scope/ONET-NOTASK-CODES-31.json
+      counts in aliasCoveredIds / v1_aliasCovered (never in lean or depth) while its canonical stays lean- or depth-certified.
 """
 import hashlib, json, os, re, sys
 
@@ -209,7 +211,150 @@ def lean_errors(fname, d, x):
     return errs
 
 
-def replay(man):
+LC_D66_FROM = "2026-12-22T10:09:00Z"
+ALIAS_MAP_SCHEMA = "peopleworks.atlas.onet-allother-alias-map.v1"
+NOTASK_FILE = ("scope", "ONET-NOTASK-CODES-31.json")  # tools/onet_notask.py builds it from pinned O*NET 31.0
+
+
+def same_session(a, b):
+    """LC-D66a independence: session ids compare after strip() and casefold(), so case or whitespace cannot pass a
+    session off as another."""
+    return a.strip().casefold() == b.strip().casefold()
+
+
+def load_json(path):
+    try:
+        with open(path, "rb") as f:
+            raw = f.read()
+        return raw, json.loads(raw)
+    except (OSError, ValueError):
+        return None, None
+
+
+def notask_codes():
+    """The committed list of O*NET 31.0 codes with zero task statements, or None if it is missing or altered."""
+    _, n = load_json(P(*NOTASK_FILE))
+    codes = n.get("codes") if isinstance(n, dict) else None
+    if not isinstance(codes, list) or not all(isinstance(c, dict) and isinstance(c.get("onetCode"), str) for c in codes):
+        return None
+    ids = [c["onetCode"] for c in codes]
+    if ids != sorted(set(ids)) or n.get("codeCount") != len(ids) or n.get("codesSha256") != sha("\n".join(ids).encode()):
+        return None
+    return set(ids)
+
+
+def _str(x):
+    return isinstance(x, str) and x.strip() != ""
+
+
+def alias_block_errors(fname, d, b):
+    """LC-D66a (owner 2026-12-22 live): a recording ledger may carry aliasCovered {mapFile, mapSha256, review {session,
+    model, result, file, sha256}, codes [{onetCode, canonicalOnetCode, canonicalLedger}]}. The map is a committed file
+    whose real path is under scope/, with that sha256, schema ALIAS_MAP_SCHEMA, ownerDecision LC-D66a, a string
+    authorSession and status exactly "REVIEWED" (anything else, or none, is ALIAS_MAP_DRAFT); the review file lives
+    under reviews/LEAN with that sha256, says PASS by that session and names the map sha256 as payload. Author,
+    reviewer and recorder are three different sessions (strip + casefold). Returns (errors, map entries by onetCode);
+    any error refuses the whole block."""
+    if (d.get("timestampUtc") or "") < LC_D66_FROM:
+        return [f"ALIAS_BEFORE_DECISION {fname}"], {}
+    rec, mf, ms, rv = d.get("recorderSession"), b.get("mapFile"), b.get("mapSha256"), b.get("review")
+    if not _str(rec) or not _str(mf) or not _str(ms) or not isinstance(b.get("codes"), list) or not isinstance(rv, dict):
+        return [f"ALIAS_FIELDS_MISSING {fname}: needs string recorderSession, mapFile and mapSha256, a codes list and a review object"], {}
+    scope = os.path.realpath(P("scope"))
+    p = os.path.realpath(P(mf))
+    if not p.startswith(scope + os.sep) or not os.path.isfile(p):
+        return [f"ALIAS_MAP_FILE {fname}: {mf} does not resolve to a file under scope/"], {}
+    raw, m = load_json(p)
+    if raw is None or sha(raw) != ms:
+        return [f"ALIAS_MAP_HASH {fname}: {mf} sha256 differs or the file is not JSON"], {}
+    if not isinstance(m, dict) or m.get("schema") != ALIAS_MAP_SCHEMA or m.get("ownerDecision") != "LC-D66a" \
+            or not _str(m.get("authorSession")) or not isinstance(m.get("aliases"), list):
+        return [f"ALIAS_MAP_SHAPE {fname}: map needs schema {ALIAS_MAP_SCHEMA}, ownerDecision LC-D66a, a string authorSession and aliases"], {}
+    if m.get("status") != "REVIEWED":
+        return [f"ALIAS_MAP_DRAFT {fname}: {mf} status is {str(m.get('status'))[:40]!r}; only a REVIEWED map is recorded"], {}
+    au = m["authorSession"]
+    if rv.get("result") != "PASS" or not _str(rv.get("session")) or not _str(rv.get("model")):
+        return [f"ALIAS_REVIEW {fname}: needs a PASS review with string session and model"], {}
+    errs = []
+    if same_session(rv["session"], au):
+        errs.append(f"ALIAS_SELF_REVIEW {fname}: map author {au} reviewed it")
+    if same_session(rec, au):
+        errs.append(f"ALIAS_SELF_RECORDED {fname}: map author {au} recorded it")
+    if same_session(rec, rv["session"]):
+        errs.append(f"ALIAS_RECORDER_IS_REVIEWER {fname}: {rec} reviewed and recorded the map")
+    rraw, r = load_json(P("reviews", "LEAN", os.path.basename(str(rv.get("file") or "-"))))
+    if rraw is None or sha(rraw) != rv.get("sha256"):
+        errs.append(f"ALIAS_REVIEW_FILE {fname}: review file missing from reviews/LEAN, not JSON, or sha256 differs")
+    elif not isinstance(r, dict) or r.get("result") != "PASS" or r.get("reviewerSession") != rv["session"] \
+            or not isinstance(r.get("payload"), dict) or r["payload"].get("sha256") != ms:
+        errs.append(f"ALIAS_REVIEW_MISMATCH {fname}: review file must say PASS by this session for this map sha256")
+    entries = {}
+    for e in m["aliases"]:
+        if not isinstance(e, dict) or not isinstance(e.get("onetCode"), str):
+            return errs + [f"ALIAS_MAP_SHAPE {fname}: every map entry needs a string onetCode"], {}
+        entries[e["onetCode"]] = e
+    return errs, entries
+
+
+def apply_alias(fname, d, alias, lean, depth, errors):
+    """Each code is accepted only if it is a string in the committed no-task list, in the map with the same canonical
+    and canonicalLedger, that ledger is the one certifying the canonical (lean or depth) at this point of the replay (an
+    audit check at recording time only, not a continuing pin), the code has never been lean- or depth-certified itself
+    (M5: a code's own certificate history always wins over an alias), and it is not already alias-covered by an alias
+    that still holds. alias = {"codes": id -> {canonical, canonicalLedger, file}, "own": ids ever certified}."""
+    alias["own"].update(lean)
+    alias["own"].update(depth)
+    b = d.get("aliasCovered")
+    if b is None:
+        return
+    if not isinstance(b, dict):
+        errors.append(f"ALIAS_FIELDS_MISSING {fname}: aliasCovered must be an object")
+        return
+    errs, entries = alias_block_errors(fname, d, b)
+    if errs:
+        errors.extend(errs)
+        return
+    notask = notask_codes()
+    if notask is None:
+        errors.append(f"ALIAS_NOTASK_LIST {fname}: {'/'.join(NOTASK_FILE)} is missing or altered (codesSha256); nothing is recorded")
+        return
+    seen, codes = set(), alias["codes"]
+    for x in b["codes"]:
+        if not isinstance(x, dict) or not all(_str(x.get(k)) for k in ("onetCode", "canonicalOnetCode", "canonicalLedger")):
+            errors.append(f"ALIAS_FIELDS_MISSING {fname}: {str(x)[:60]} needs string onetCode, canonicalOnetCode and canonicalLedger")
+            continue
+        i, c, cl = x["onetCode"], x["canonicalOnetCode"], x["canonicalLedger"]
+        e = entries.get(i)
+        if i in seen:
+            errors.append(f"ALIAS_DUPLICATE {fname}: {i} listed twice")
+        elif i not in notask:
+            errors.append(f"ALIAS_NOT_NOTASK {fname}: {i} is not an O*NET 31.0 code with zero task statements")
+        elif e is None:
+            errors.append(f"ALIAS_NOT_IN_MAP {fname}: {i}")
+        elif e.get("canonicalOnetCode") != c or e.get("canonicalLedger") != cl:
+            errors.append(f"ALIAS_CANONICAL_MISMATCH {fname}: {i} map says {e.get('canonicalOnetCode')} via {e.get('canonicalLedger')}")
+        elif cl not in (lean.get(c), depth.get(c)):
+            errors.append(f"ALIAS_CANONICAL_UNCERTIFIED {fname}: {i} canonical {c} is not certified by {cl} at this point")
+        elif i in alias["own"]:
+            errors.append(f"ALIAS_ALREADY_CERTIFIED {fname}: {i} has its own lean or depth certificate history")
+        elif i in codes and (codes[i]["canonical"] in lean or codes[i]["canonical"] in depth):
+            errors.append(f"ALIAS_DOUBLE {fname}: {i} already alias-covered in {codes[i]['file']}")
+        else:
+            codes[i] = {"canonical": c, "canonicalLedger": cl, "file": fname}
+        seen.add(i)
+
+
+def alias_holding(alias, lean, depth):
+    """An alias holds while its canonical is certified by any current ledger (lean or depth): a superseding revision
+    keeps it; a freeze or reversal that leaves the canonical certified nowhere drops it. A code that has ever been
+    lean- or depth-certified itself is never counted as an alias (M5)."""
+    own = alias["own"] | set(lean) | set(depth)
+    return sorted(i for i, a in alias["codes"].items()
+                  if (a["canonical"] in lean or a["canonical"] in depth) and i not in own)
+
+
+def replay(man, alias=None):
+    alias = {"codes": {}, "own": set()} if alias is None else alias  # LC-D66a, filled in place (see apply_alias)
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
     lean = {}   # LC-D52a: id -> ledger that lean-certified it
@@ -231,6 +376,8 @@ def replay(man):
             errors.append(f"HASH_MISMATCH {ent['file']} manifest={ent['sha256'][:12]} file={got[:12]}")
             continue
         d = json.loads(raw)
+        if "aliasCovered" in d and (d.get("schema") == FREEZE_SCHEMA or ent.get("duplicateOf")):
+            errors.append(f"ALIAS_UNSUPPORTED_LEDGER {ent['file']}: aliasCovered is recorded only in an ordinary ledger, not a freeze or duplicate ledger")
         if d.get("schema") == FREEZE_SCHEMA:
             before_depth = len(depth)
             n = apply_freeze(ent["file"], d, depth, cert, frozen, errors)
@@ -334,6 +481,7 @@ def replay(man):
             else:
                 lean[x["id"]] = ent["file"]
                 lean_sha[x["id"]] = x["payload"]["sha256"]
+        apply_alias(ent["file"], d, alias, lean, depth, errors)
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}
@@ -414,7 +562,9 @@ def paired(admitted):
 
 def build():
     man = load_manifest()
-    admitted, count, history, errors, warnings, depth, frozen, lean = replay(man)
+    alias = {"codes": {}, "own": set()}
+    admitted, count, history, errors, warnings, depth, frozen, lean = replay(man, alias)
+    aliased = alias_holding(alias, lean, depth)
     n_pairs, cov = paired(admitted)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
     onet = sum(1 for k in admitted if not k.startswith("PW-DISC-"))
@@ -434,6 +584,8 @@ def build():
                               "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"},
         "v1_leanCertified": {"standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
                              "covered": len(lean), "denominator": v1d, "percent": round(100 * len(lean) / v1d, 4)},
+        "v1_aliasCovered": {"standard": "LC-D66a alias of a no-task O*NET code to a certified sibling; not a dossier; separate from breadth, depth and lean",
+                            "covered": len(aliased), "denominator": v1d, "percent": round(100 * len(aliased) / v1d, 4)},
         "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
         "checks": {"errors": errors, "warnings": warnings, "ok": not errors},
         "history": [{k: v for k, v in h.items() if k != "admittedIds"} for h in history],
@@ -442,6 +594,7 @@ def build():
         "depthCertifiedIds": sorted(depth),
         "depthFrozen": [frozen[k] for k in sorted(frozen)],
         "leanCertifiedIds": sorted(lean),
+        "aliasCoveredIds": aliased,
         "limits": man["limits"],
     }
     return state
@@ -466,6 +619,7 @@ def main():
           f"({s['v2_withPairedNames']['percent']}%)  paired {s['v2_withPairedNames']['pairedNamesCovered']}/455  "
           f"depth {s['v1_depthCertified']['covered']}/{s['v1_depthCertified']['denominator']}  "
           f"lean {s['v1_leanCertified']['covered']}  "
+          f"alias {s['v1_aliasCovered']['covered']}  "
           f"errors {len(s['checks']['errors'])}")
     sys.exit(0 if s["checks"]["ok"] else 1)
 

@@ -38,6 +38,9 @@ jobs:
           python3 tests/test_lc_d60.py
           python3 tests/test_lc_d61.py
           python3 tests/test_lc_d62.py
+          python3 tools/onet_notask.py --check
+          python3 tools/allother_alias_check.py --recorded
+          python3 tests/test_lc_d66.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)

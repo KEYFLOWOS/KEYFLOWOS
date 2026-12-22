@@ -1,0 +1,2953 @@
+{
+ "schema": "peopleworks.atlas.onet-allother-alias-map.v1",
+ "ownerDecision": "LC-D66a",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261222-D66-r1.json",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-22T10:32:55Z",
+ "revision": 4,
+ "supersedes": {
+  "file": "CL-ONET-ALLOTHER-ALIASES-20261222-r3.json",
+  "sha256": "ac0d72ded42a739eff4b1609f44fa5b1122a9fc1ea3bd494626d522db59964d6",
+  "reason": "Adds the map-level fields the recording tool requires (authorSession, status REVIEWED, review citing the r3 PASS review); no other content changed."
+ },
+ "status": "REVIEWED",
+ "authorSession": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/author-alias",
+ "review": {
+  "file": "REVIEW-CL-ONET-ALLOTHER-ALIASES-20261222-r3.json",
+  "sha256": "f49585af793edc71101122266feaa947988781ce70595e2190aec30a17873800",
+  "verdict": "PASS",
+  "reviewerModel": "claude-sonnet-5-6",
+  "subject": {
+   "file": "CL-ONET-ALLOTHER-ALIASES-20261222-r3.json",
+   "sha256": "ac0d72ded42a739eff4b1609f44fa5b1122a9fc1ea3bd494626d522db59964d6"
+  }
+ },
+ "basis": {
+  "queue": "tools/lean_queue.py --n 200 (93 lines) at atlas HEAD 83a4759",
+  "allocation": "scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll",
+  "relevance": "research/RP-DOSSIER-PURPOSE/relevance.csv (tier and score; the allocation file lists codes only)",
+  "onet": "O*NET 31.0 database CSVs (occupation_data, task_statements, related_occupations)",
+  "state": "state/ATLAS-STATE.json (leanCertifiedIds 901, depthCertifiedIds 21); canonicalLedger = last ledger in ledgers/MANIFEST.json order whose leanCertified/depthCertified lists the code"
+ },
+ "socLevelDefinition": {
+  "detailed": "same first 6 characters (e.g. 35-201x); in SOC 2018 terms this is the broad group",
+  "broad": "same first 5 characters (e.g. 35-20xx); not a SOC level by itself, a slice of the minor group",
+  "minor": "same first 4 characters (e.g. 35-2xxx); the SOC minor group",
+  "related": "O*NET related_occupations, highest-ranked certified code",
+  "withinLevel": "O*NET 31 lists no related occupations for any of the 93 codes, so no related_occupations rank is available; within a level an O*NET specialty of the same SOC code (same first 7 characters, e.g. 13-1199.04 for 13-1199.00) is preferred because it is literally part of the residual code, otherwise the closest general case by title."
+ },
+ "relationDefinition": {
+  "broader": "The canonical is an O*NET specialty of the same SOC code (same first 7 characters, e.g. 13-1199.04 under 13-1199.00); the residual 'All Other' code contains it and covers more.",
+  "sibling": "The canonical is a different SOC code in the same SOC group; SOC residual 'All Other' codes exclude the separately listed occupations, so the two sit side by side and the canonical stands in for the residual by resemblance."
+ },
+ "reasonBasisDefinition": {
+  "ONLY_CANDIDATE": "Exactly one certified candidate at the chosen level (the same-code specialties when any exist, otherwise every certified code at that level); the reason states a checkable fact.",
+  "JUDGEMENT": "Several certified candidates; the choice is the author's judgement, the reason starts with 'Judgement:' and names why, and the runners-up are the alternatives.",
+  "PINNED_OVERRIDE": "One of the two overrides pinned in permittedLevelOverrides and in the validator."
+ },
+ "permittedLevelOverrides": {
+  "43-9199.00": {
+   "canonical": "43-9061.00",
+   "skippedPrefix": "43-91",
+   "skippedCertified": [
+    "43-9111.00"
+   ],
+   "condition": "The broad step (first 5 characters 43-91) holds exactly one certified code, 43-9111.00 Statistical Assistants; nothing certified shares 43-919x; the canonical is in the same SOC minor group 43-9000; 43-9111.00 is listed as runnersUp[0]."
+  },
+  "53-7199.00": {
+   "canonical": "53-7062.00",
+   "skippedPrefix": "53-71",
+   "skippedCertified": [
+    "53-7121.00"
+   ],
+   "condition": "The broad step (first 5 characters 53-71) holds exactly one certified code, 53-7121.00 Tank Car, Truck, and Ship Loaders; nothing certified shares 53-719x; the canonical is in the same SOC minor group 53-7000; 53-7121.00 is listed as runnersUp[0]."
+  }
+ },
+ "titleNote": "77 of the 93 titles contain 'All Other'; 16 do not (all are 55-xxxx military occupations that O*NET publishes without task statements), so the decision's '93 All Other codes' wording is inexact for those 16.",
+ "counts": {
+  "total": 93,
+  "bySocLevel": {
+   "None": 19,
+   "broad": 15,
+   "detailed": 57,
+   "minor": 2
+  },
+  "byRuleStep": {
+   "1_detailed": 57,
+   "2_broad": 15,
+   "3_minor": 2,
+   "4_related": 0,
+   "none_pending": 19
+  },
+  "byStatus": {
+   "CERTIFIED_DEPTH": 1,
+   "CERTIFIED_LEAN": 73,
+   "PENDING_CANONICAL": 19
+  },
+  "byRelation": {
+   "None": 19,
+   "broader": 24,
+   "sibling": 50
+  },
+  "byReasonBasis": {
+   "JUDGEMENT": 58,
+   "None": 19,
+   "ONLY_CANDIDATE": 14,
+   "PINNED_OVERRIDE": 2
+  },
+  "sameSocCodeSpecialty": 24,
+  "levelOverrides": 2,
+  "v1ScopeFlagged": 1,
+  "allOtherTitles": 77,
+  "notAllOtherTitles": 16
+ },
+ "aliases": [
+  {
+   "onetCode": "35-2019.00",
+   "title": "Cooks, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 30.0,
+   "canonicalOnetCode": "35-2014.00",
+   "canonicalTitle": "Cooks, Restaurant",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A312-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 5,
+   "reason": "Judgement: among five certified cooks codes in 35-201x, Cooks, Restaurant was chosen; every candidate title names a setting (restaurant, fast food, institution and cafeteria, private household, short order), so no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "35-2012.00",
+     "title": "Cooks, Institution and Cafeteria",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "35-2015.00",
+     "title": "Cooks, Short Order",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "35-2011.00",
+     "title": "Cooks, Fast Food",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "35-9099.00",
+   "title": "Food Preparation and Serving Related Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 30.0,
+   "canonicalOnetCode": "35-9011.00",
+   "canonicalTitle": "Dining Room and Cafeteria Attendants and Bartender Helpers",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A301-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: no certified code shares 35-909x, and among three certified codes in 35-90xx Dining Room and Cafeteria Attendants and Bartender Helpers was chosen because its title spans dining room, cafeteria and bar helping.",
+   "runnersUp": [
+    {
+     "onetCode": "35-9021.00",
+     "title": "Dishwashers",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "35-9031.00",
+     "title": "Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "39-3019.00",
+   "title": "Gambling Service Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 30.0,
+   "canonicalOnetCode": "39-3011.00",
+   "canonicalTitle": "Gambling Dealers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A313-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified codes in 39-301x, Gambling Dealers was chosen over sports book writers and runners; both are gambling service roles, so no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "39-3012.00",
+     "title": "Gambling and Sports Book Writers and Runners",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": {
+    "followUp": "FU-ATLAS-GAMING-SCOPE",
+    "status": "EXCLUDED_V1",
+    "inference": true,
+    "basis": "Owner live 2026-12-13 Q2 (LC-D55b, decisions/AG-OWNER-DECISION-20261213-D55-r1.json) excluded regulated gaming for v1 under FU-ATLAS-GAMING-SCOPE; scope/V1-SCOPE-EXCLUSIONS.json names only 41-2012.00 under excludedOccupations, and the Q2 question itself named 41-2012.00.",
+    "note": "Applying the exclusion to 39-3019.00 is an inference from the ruling's subject (regulated gaming), not a named exclusion; the tools refuse only 41-2012.00. The canonical 39-3011.00 and runner-up 39-3012.00 are gambling occupations too and are lean-certified. The owner should confirm whether the ruling reaches these codes."
+   }
+  },
+  {
+   "onetCode": "39-3099.00",
+   "title": "Entertainment Attendants and Related Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 30.0,
+   "canonicalOnetCode": "39-3091.00",
+   "canonicalTitle": "Amusement and Recreation Attendants",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A302-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 39-309x, Amusement and Recreation Attendants was chosen because its title names no single item or room such as costumes or locker rooms.",
+   "runnersUp": [
+    {
+     "onetCode": "39-3093.00",
+     "title": "Locker Room, Coatroom, and Dressing Room Attendants",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "39-3092.00",
+     "title": "Costume Attendants",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "39-9099.00",
+   "title": "Personal Care and Service Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 30.0,
+   "canonicalOnetCode": "39-9011.00",
+   "canonicalTitle": "Childcare Workers",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A268-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 5,
+   "reason": "Judgement: no certified code shares 39-909x, and among five certified codes in 39-90xx Childcare Workers was chosen as a care role rather than fitness, recreation or residential advising.",
+   "runnersUp": [
+    {
+     "onetCode": "39-9032.00",
+     "title": "Recreation Workers",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "39-9031.00",
+     "title": "Exercise Trainers and Group Fitness Instructors",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "39-9041.00",
+     "title": "Residential Advisors",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "37-2019.00",
+   "title": "Building Cleaning Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "37-2011.00",
+   "canonicalTitle": "Janitors and Cleaners, Except Maids and Housekeeping Cleaners",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A288-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified codes in 37-201x, Janitors and Cleaners, Except Maids and Housekeeping Cleaners was chosen because it covers building cleaning outside the housekeeping setting.",
+   "runnersUp": [
+    {
+     "onetCode": "37-2012.00",
+     "title": "Maids and Housekeeping Cleaners",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "37-3019.00",
+   "title": "Grounds Maintenance Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "37-3011.00",
+   "canonicalTitle": "Landscaping and Groundskeeping Workers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A394-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 37-301x, Landscaping and Groundskeeping Workers was chosen because its title names no single task such as spraying or tree trimming.",
+   "runnersUp": [
+    {
+     "onetCode": "37-3013.00",
+     "title": "Tree Trimmers and Pruners",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "37-3012.00",
+     "title": "Pesticide Handlers, Sprayers, and Applicators, Vegetation",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "41-9099.00",
+   "title": "Sales and Related Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "41-9091.00",
+   "canonicalTitle": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A302-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers is the only certified code in 41-909x.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "43-2099.00",
+   "title": "Communications Equipment Operators, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "43-2011.00",
+   "canonicalTitle": "Switchboard Operators, Including Answering Service",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261212-A024-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: no certified code shares 43-209x, and of the two certified codes in 43-20xx Switchboard Operators, Including Answering Service was chosen because it includes answering services.",
+   "runnersUp": [
+    {
+     "onetCode": "43-2021.00",
+     "title": "Telephone Operators",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "43-3099.00",
+   "title": "Financial Clerks, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "43-3031.00",
+   "canonicalTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A302-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 7,
+   "reason": "Judgement: no certified code shares 43-309x, and among seven certified codes in 43-30xx Bookkeeping, Accounting, and Auditing Clerks was chosen because its title spans three kinds of financial record work.",
+   "runnersUp": [
+    {
+     "onetCode": "43-3021.00",
+     "title": "Billing and Posting Clerks",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "43-3051.00",
+     "title": "Payroll and Timekeeping Clerks",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "43-3061.00",
+     "title": "Procurement Clerks",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "43-4199.00",
+   "title": "Information and Record Clerks, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "43-4171.00",
+   "canonicalTitle": "Receptionists and Information Clerks",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_DEPTH",
+   "canonicalLedger": "AG-ADMIT-20261210-A009-r2.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 8,
+   "reason": "Judgement: no certified code shares 43-419x, and among eight certified codes in 43-41xx Receptionists and Information Clerks was chosen because its title is the only one naming information work in general.",
+   "runnersUp": [
+    {
+     "onetCode": "43-4151.00",
+     "title": "Order Clerks",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "43-4161.00",
+     "title": "Human Resources Assistants, Except Payroll and Timekeeping",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_DEPTH"
+    },
+    {
+     "onetCode": "43-4111.00",
+     "title": "Interviewers, Except Eligibility and Loan",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "43-9199.00",
+   "title": "Office and Administrative Support Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "43-9061.00",
+   "canonicalTitle": "Office Clerks, General",
+   "socLevel": "minor",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261212-A026-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "PINNED_OVERRIDE",
+   "candidateCount": 9,
+   "reason": "Under the pinned override the broad step (prefix 43-91) holds only 43-9111.00 Statistical Assistants, a narrow specialty, so Office Clerks, General is taken from the same SOC minor group 43-9000.",
+   "runnersUp": [
+    {
+     "onetCode": "43-9111.00",
+     "title": "Statistical Assistants",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "43-9022.00",
+     "title": "Word Processors and Typists",
+     "socLevel": "minor",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "43-9021.00",
+     "title": "Data Entry Keyers",
+     "socLevel": "minor",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "levelOverride": "The rule's broad step (prefix 43-91) yields only 43-9111 Statistical Assistants, a narrow specialty; the 5-character prefix is not a real SOC level (43-9061 and 43-9111 sit in the same SOC minor group 43-9000), so the minor-group general case 43-9061 Office Clerks, General is taken instead and 43-9111 is listed as the first runner-up.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "49-9069.00",
+   "title": "Precision Instrument and Equipment Repairers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "49-9062.00",
+   "canonicalTitle": "Medical Equipment Repairers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A295-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: among four certified codes in 49-906x, Medical Equipment Repairers was chosen because medical equipment repair spans more instrument types than cameras, musical instruments or watches.",
+   "runnersUp": [
+    {
+     "onetCode": "49-9061.00",
+     "title": "Camera and Photographic Equipment Repairers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "49-9064.00",
+     "title": "Watch and Clock Repairers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "49-9063.00",
+     "title": "Musical Instrument Repairers and Tuners",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "49-9099.00",
+   "title": "Installation, Maintenance, and Repair Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 25.0,
+   "canonicalOnetCode": "49-9099.01",
+   "canonicalTitle": "Geothermal Technicians",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A336-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Geothermal Technicians is the only certified O*NET specialty of the same SOC code 49-9099 and so is part of the residual code, which the specialty-first rule prefers over runner-up 49-9098.00 Helpers--Installation, Maintenance, and Repair Workers, a separate SOC code that spans more trades but is excluded from the residual.",
+   "runnersUp": [
+    {
+     "onetCode": "49-9098.00",
+     "title": "Helpers--Installation, Maintenance, and Repair Workers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "49-9091.00",
+     "title": "Coin, Vending, and Amusement Machine Servicers and Repairers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "49-9096.00",
+     "title": "Riggers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "13-1199.00",
+   "title": "Business Operations Specialists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "13-1199.04",
+   "canonicalTitle": "Business Continuity Planners",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A386-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: among four certified O*NET specialties of the same SOC code 13-1199, Business Continuity Planners was chosen as a planning role found in any kind of business, though it is itself a narrow specialty.",
+   "runnersUp": [
+    {
+     "onetCode": "13-1199.05",
+     "title": "Sustainability Specialists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "13-1199.07",
+     "title": "Security Management Specialists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "13-1199.06",
+     "title": "Online Merchants",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "13-2099.00",
+   "title": "Financial Specialists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "13-2099.04",
+   "canonicalTitle": "Fraud Examiners, Investigators and Analysts",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A293-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 13-2099, Fraud Examiners, Investigators and Analysts was chosen over quantitative analysts because fraud work is not confined to investment firms.",
+   "runnersUp": [
+    {
+     "onetCode": "13-2099.01",
+     "title": "Financial Quantitative Analysts",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "23-2099.00",
+   "title": "Legal Support Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "23-2093.00",
+   "canonicalTitle": "Title Examiners, Abstractors, and Searchers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A294-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Title Examiners, Abstractors, and Searchers is the only certified code in 23-209x.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "27-1019.00",
+   "title": "Artists and Related Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "27-1013.00",
+   "canonicalTitle": "Fine Artists, Including Painters, Sculptors, and Illustrators",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A295-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: among four certified codes in 27-101x, Fine Artists, Including Painters, Sculptors, and Illustrators was chosen because its title spans several art forms.",
+   "runnersUp": [
+    {
+     "onetCode": "27-1012.00",
+     "title": "Craft Artists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "27-1014.00",
+     "title": "Special Effects Artists and Animators",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "27-1011.00",
+     "title": "Art Directors",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "27-1029.00",
+   "title": "Designers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "27-1024.00",
+   "canonicalTitle": "Graphic Designers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A267-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 7,
+   "reason": "Judgement: among seven certified codes in 27-102x, Graphic Designers was chosen because graphic design is not tied to one product type such as fashion, flowers, interiors or sets.",
+   "runnersUp": [
+    {
+     "onetCode": "27-1021.00",
+     "title": "Commercial and Industrial Designers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "27-1025.00",
+     "title": "Interior Designers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "27-1027.00",
+     "title": "Set and Exhibit Designers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "27-2099.00",
+   "title": "Entertainers and Performers, Sports and Related Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "27-2091.00",
+   "canonicalTitle": "Disc Jockeys, Except Radio",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261212-A044-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Disc Jockeys, Except Radio is the only certified code in 27-209x.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "27-3099.00",
+   "title": "Media and Communication Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "27-3091.00",
+   "canonicalTitle": "Interpreters and Translators",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A295-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified codes in 27-309x, Interpreters and Translators was chosen over court reporters because it is not tied to courts or captioning.",
+   "runnersUp": [
+    {
+     "onetCode": "27-3092.00",
+     "title": "Court Reporters and Simultaneous Captioners",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "27-4099.00",
+   "title": "Media and Communication Equipment Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "27-4011.00",
+   "canonicalTitle": "Audio and Video Technicians",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A311-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 7,
+   "reason": "Judgement: no certified code shares 27-409x, and among seven certified codes in 27-40xx Audio and Video Technicians was chosen because its title spans both audio and video equipment.",
+   "runnersUp": [
+    {
+     "onetCode": "27-4012.00",
+     "title": "Broadcast Technicians",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "27-4014.00",
+     "title": "Sound Engineering Technicians",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "27-4015.00",
+     "title": "Lighting Technicians",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "29-1029.00",
+   "title": "Dentists, All Other Specialists",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "29-1021.00",
+   "canonicalTitle": "Dentists, General",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A297-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: among four certified dentist codes in 29-102x, Dentists, General was chosen because it is the one code not limited to a named specialty, and the residual specialties are separate codes beside it.",
+   "runnersUp": [
+    {
+     "onetCode": "29-1024.00",
+     "title": "Prosthodontists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1023.00",
+     "title": "Orthodontists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1022.00",
+     "title": "Oral and Maxillofacial Surgeons",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "29-1129.00",
+   "title": "Therapists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "29-1129.01",
+   "canonicalTitle": "Art Therapists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A298-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 29-1129, Art Therapists was chosen over music therapists; both are creative-arts therapies, so no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "29-1129.02",
+     "title": "Music Therapists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1122.00",
+     "title": "Occupational Therapists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1123.00",
+     "title": "Physical Therapists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_DEPTH"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "29-1229.00",
+   "title": "Physicians, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "29-1229.02",
+   "canonicalTitle": "Hospitalists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A299-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 6,
+   "reason": "Judgement: among six certified O*NET specialties of the same SOC code 29-1229, Hospitalists was chosen because hospitalists treat general inpatients rather than one organ system or patient group.",
+   "runnersUp": [
+    {
+     "onetCode": "29-1229.04",
+     "title": "Physical Medicine and Rehabilitation Physicians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1229.05",
+     "title": "Preventive Medicine Physicians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1229.01",
+     "title": "Allergists and Immunologists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "29-1249.00",
+   "title": "Surgeons, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "29-1242.00",
+   "canonicalTitle": "Orthopedic Surgeons, Except Pediatric",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A312-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 29-124x, Orthopedic Surgeons, Except Pediatric was chosen because pediatric surgery is limited to children and ophthalmology to the eye; orthopedic surgery is also limited to one body system, so no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "29-1243.00",
+     "title": "Pediatric Surgeons",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1241.00",
+     "title": "Ophthalmologists, Except Pediatric",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "29-1299.00",
+   "title": "Healthcare Diagnosing or Treating Practitioners, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "29-1299.01",
+   "canonicalTitle": "Naturopathic Physicians",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A299-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 29-1299, Naturopathic Physicians was chosen over orthoptists because it diagnoses and treats across conditions rather than one organ.",
+   "runnersUp": [
+    {
+     "onetCode": "29-1299.02",
+     "title": "Orthoptists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1291.00",
+     "title": "Acupuncturists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-1292.00",
+     "title": "Dental Hygienists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "29-2099.00",
+   "title": "Health Technologists and Technicians, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "29-2099.01",
+   "canonicalTitle": "Neurodiagnostic Technologists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A300-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified O*NET specialties of the same SOC code 29-2099, Neurodiagnostic Technologists was chosen as a technical testing role over patient representatives; ophthalmic medical technologists are equally a testing role, so no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "29-2099.05",
+     "title": "Ophthalmic Medical Technologists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-2099.08",
+     "title": "Patient Representatives",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-2091.00",
+     "title": "Orthotists and Prosthetists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "29-9099.00",
+   "title": "Healthcare Practitioners and Technical Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "29-9099.01",
+   "canonicalTitle": "Midwives",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A300-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Midwives is the only certified O*NET specialty of the same SOC code 29-9099.",
+   "runnersUp": [
+    {
+     "onetCode": "29-9091.00",
+     "title": "Athletic Trainers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-9092.00",
+     "title": "Genetic Counselors",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "29-9093.00",
+     "title": "Surgical Assistants",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "31-9099.00",
+   "title": "Healthcare Support Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "31-9099.02",
+   "canonicalTitle": "Endoscopy Technicians",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A301-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 31-9099, Endoscopy Technicians was chosen as clinical procedure support, which it shares with other health support codes such as medical equipment preparers.",
+   "runnersUp": [
+    {
+     "onetCode": "31-9099.01",
+     "title": "Speech-Language Pathology Assistants",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "31-9093.00",
+     "title": "Medical Equipment Preparers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "31-9092.00",
+     "title": "Medical Assistants",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_DEPTH"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "47-3019.00",
+   "title": "Helpers, Construction Trades, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "47-3012.00",
+   "canonicalTitle": "Helpers--Carpenters",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A304-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 6,
+   "reason": "Judgement: among six certified helper codes in 47-301x, Helpers--Carpenters was chosen because carpentry help is used across most building work.",
+   "runnersUp": [
+    {
+     "onetCode": "47-3013.00",
+     "title": "Helpers--Electricians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "47-3015.00",
+     "title": "Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "47-3011.00",
+     "title": "Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and Marble Setters",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "47-4099.00",
+   "title": "Construction and Related Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "47-4099.03",
+   "canonicalTitle": "Weatherization Installers and Technicians",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A304-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Weatherization Installers and Technicians is the only certified O*NET specialty of the same SOC code 47-4099.",
+   "runnersUp": [
+    {
+     "onetCode": "47-4091.00",
+     "title": "Segmental Pavers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "47-5049.00",
+   "title": "Underground Mining Machine Operators, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "47-5044.00",
+   "canonicalTitle": "Loading and Moving Machine Operators, Underground Mining",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A305-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 47-504x, Loading and Moving Machine Operators, Underground Mining was chosen because loading and moving is not tied to one machine such as a continuous miner or roof bolter.",
+   "runnersUp": [
+    {
+     "onetCode": "47-5041.00",
+     "title": "Continuous Mining Machine Operators",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "47-5043.00",
+     "title": "Roof Bolters, Mining",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "47-5099.00",
+   "title": "Extraction Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 20.0,
+   "canonicalOnetCode": "47-5081.00",
+   "canonicalTitle": "Helpers--Extraction Workers",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A366-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 12,
+   "reason": "Judgement: no certified code shares 47-509x, and among twelve certified codes in 47-50xx Helpers--Extraction Workers was chosen because its title is not tied to one machine or to oil and gas.",
+   "runnersUp": [
+    {
+     "onetCode": "47-5071.00",
+     "title": "Roustabouts, Oil and Gas",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "47-5023.00",
+     "title": "Earth Drillers, Except Oil and Gas",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "47-5022.00",
+     "title": "Excavating and Loading Machine and Dragline Operators, Surface Mining",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "11-9039.00",
+   "title": "Education Administrators, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 15.0,
+   "canonicalOnetCode": "11-9032.00",
+   "canonicalTitle": "Education Administrators, Kindergarten through Secondary",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A310-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 11-903x, Education Administrators, Kindergarten through Secondary was chosen as the school-level middle between preschool and postsecondary administration.",
+   "runnersUp": [
+    {
+     "onetCode": "11-9033.00",
+     "title": "Education Administrators, Postsecondary",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "11-9031.00",
+     "title": "Education and Childcare Administrators, Preschool and Daycare",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "11-9179.00",
+   "title": "Personal Service Managers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 15.0,
+   "canonicalOnetCode": "11-9179.02",
+   "canonicalTitle": "Spa Managers",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A296-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 11-9179, Spa Managers was chosen over fitness and wellness coordinators because it manages a personal service business.",
+   "runnersUp": [
+    {
+     "onetCode": "11-9179.01",
+     "title": "Fitness and Wellness Coordinators",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "11-9171.00",
+     "title": "Funeral Home Managers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "11-9199.00",
+   "title": "Managers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 15.0,
+   "canonicalOnetCode": "11-9199.02",
+   "canonicalTitle": "Compliance Managers",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A296-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 6,
+   "reason": "Judgement: among six certified O*NET specialties of the same SOC code 11-9199, Compliance Managers was chosen because compliance management is not tied to one industry such as wind energy or brownfield sites.",
+   "runnersUp": [
+    {
+     "onetCode": "11-9199.01",
+     "title": "Regulatory Affairs Managers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "11-9199.08",
+     "title": "Loss Prevention Managers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "11-9199.11",
+     "title": "Brownfield Redevelopment Specialists and Site Managers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "21-1019.00",
+   "title": "Counselors, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 15.0,
+   "canonicalOnetCode": "21-1014.00",
+   "canonicalTitle": "Mental Health Counselors",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A311-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 5,
+   "reason": "Judgement: among five certified codes in 21-101x, Mental Health Counselors was chosen because its title is not tied to one client group, setting or disorder.",
+   "runnersUp": [
+    {
+     "onetCode": "21-1012.00",
+     "title": "Educational, Guidance, and Career Counselors and Advisors",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "21-1011.00",
+     "title": "Substance Abuse and Behavioral Disorder Counselors",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "21-1015.00",
+     "title": "Rehabilitation Counselors",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "21-1029.00",
+   "title": "Social Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 15.0,
+   "canonicalOnetCode": "21-1021.00",
+   "canonicalTitle": "Child, Family, and School Social Workers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A311-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 21-102x, Child, Family, and School Social Workers was chosen because it serves families in community settings rather than within healthcare or mental health services.",
+   "runnersUp": [
+    {
+     "onetCode": "21-1022.00",
+     "title": "Healthcare Social Workers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "21-1023.00",
+     "title": "Mental Health and Substance Abuse Social Workers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "21-1099.00",
+   "title": "Community and Social Service Specialists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 15.0,
+   "canonicalOnetCode": "21-1093.00",
+   "canonicalTitle": "Social and Human Service Assistants",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261216-A250-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: among four certified codes in 21-109x, Social and Human Service Assistants was chosen because its title is not tied to health education, corrections or community health.",
+   "runnersUp": [
+    {
+     "onetCode": "21-1094.00",
+     "title": "Community Health Workers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "21-1091.00",
+     "title": "Health Education Specialists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "21-1092.00",
+     "title": "Probation Officers and Correctional Treatment Specialists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "21-2099.00",
+   "title": "Religious Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 15.0,
+   "canonicalOnetCode": "21-2021.00",
+   "canonicalTitle": "Directors, Religious Activities and Education",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A294-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: no certified code shares 21-209x, and of the two certified codes in 21-20xx Directors, Religious Activities and Education was chosen over clergy because the residual group holds non-ordained roles.",
+   "runnersUp": [
+    {
+     "onetCode": "21-2011.00",
+     "title": "Clergy",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "15-1299.00",
+   "title": "Computer Occupations, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "15-1299.08",
+   "canonicalTitle": "Computer Systems Engineers/Architects",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A293-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 9,
+   "reason": "Judgement: among nine certified O*NET specialties of the same SOC code 15-1299, Computer Systems Engineers/Architects was chosen because its title names no single domain such as security, forensics, blockchain or GIS.",
+   "runnersUp": [
+    {
+     "onetCode": "15-1299.09",
+     "title": "Information Technology Project Managers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "15-1299.01",
+     "title": "Web Administrators",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "15-1299.05",
+     "title": "Information Security Engineers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "15-2099.00",
+   "title": "Mathematical Science Occupations, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "15-2099.01",
+   "canonicalTitle": "Bioinformatics Technicians",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A484-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Bioinformatics Technicians is the only certified O*NET specialty of the same SOC code 15-2099.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "25-1069.00",
+   "title": "Social Sciences Teachers, Postsecondary, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "25-1067.00",
+   "canonicalTitle": "Sociology Teachers, Postsecondary",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A488-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 7,
+   "reason": "Judgement: among seven certified codes in 25-106x, Sociology Teachers, Postsecondary was chosen as a representative social science teaching role; it is itself one discipline and no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "25-1063.00",
+     "title": "Economics Teachers, Postsecondary",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-1066.00",
+     "title": "Psychology Teachers, Postsecondary",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-1062.00",
+     "title": "Area, Ethnic, and Cultural Studies Teachers, Postsecondary",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "25-1199.00",
+   "title": "Postsecondary Teachers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "25-1194.00",
+   "canonicalTitle": "Career/Technical Education Teachers, Postsecondary",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A393-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 25-119x, Career/Technical Education Teachers, Postsecondary was chosen because career and technical subjects span many fields.",
+   "runnersUp": [
+    {
+     "onetCode": "25-1192.00",
+     "title": "Family and Consumer Sciences Teachers, Postsecondary",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-1193.00",
+     "title": "Recreation and Fitness Studies Teachers, Postsecondary",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "25-2059.00",
+   "title": "Special Education Teachers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "25-2059.01",
+   "canonicalTitle": "Adapted Physical Education Specialists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A469-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Adapted Physical Education Specialists is the only certified O*NET specialty of the same SOC code 25-2059.",
+   "runnersUp": [
+    {
+     "onetCode": "25-2058.00",
+     "title": "Special Education Teachers, Secondary School",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-2057.00",
+     "title": "Special Education Teachers, Middle School",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-2056.00",
+     "title": "Special Education Teachers, Elementary School",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "25-3099.00",
+   "title": "Teachers and Instructors, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "25-3021.00",
+   "canonicalTitle": "Self-Enrichment Teachers",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A448-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: no certified code shares 25-309x, and among four certified codes in 25-30xx Self-Enrichment Teachers was chosen because its subjects are not limited to adult basic education, tutoring or substitute teaching.",
+   "runnersUp": [
+    {
+     "onetCode": "25-3011.00",
+     "title": "Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-3041.00",
+     "title": "Tutors",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-3031.00",
+     "title": "Substitute Teachers, Short-Term",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "25-9049.00",
+   "title": "Teaching Assistants, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "25-9042.00",
+   "canonicalTitle": "Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A294-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 25-904x, Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education was chosen because it spans preschool through secondary school and is not limited to special education or postsecondary teaching.",
+   "runnersUp": [
+    {
+     "onetCode": "25-9043.00",
+     "title": "Teaching Assistants, Special Education",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-9044.00",
+     "title": "Teaching Assistants, Postsecondary",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "25-9099.00",
+   "title": "Educational Instruction and Library Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "25-9031.00",
+   "canonicalTitle": "Instructional Coordinators",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A280-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 5,
+   "reason": "Judgement: no certified code shares 25-909x, and among five certified codes in 25-90xx Instructional Coordinators was chosen because instructional work is not tied to one school level or to farm and home education.",
+   "runnersUp": [
+    {
+     "onetCode": "25-9042.00",
+     "title": "Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-9021.00",
+     "title": "Farm and Home Management Educators",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "25-9043.00",
+     "title": "Teaching Assistants, Special Education",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "53-1049.00",
+   "title": "First-Line Supervisors of Transportation Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "53-1043.00",
+   "canonicalTitle": "First-Line Supervisors of Material-Moving Machine and Vehicle Operators",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A307-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 5,
+   "reason": "Judgement: among five certified codes in 53-104x, First-Line Supervisors of Material-Moving Machine and Vehicle Operators was chosen because it supervises both machine and vehicle operators.",
+   "runnersUp": [
+    {
+     "onetCode": "53-1042.00",
+     "title": "First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-1044.00",
+     "title": "First-Line Supervisors of Passenger Attendants",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-1041.00",
+     "title": "Aircraft Cargo Handling Supervisors",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "53-3099.00",
+   "title": "Motor Vehicle Operators, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "53-3033.00",
+   "canonicalTitle": "Light Truck Drivers",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A307-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 8,
+   "reason": "Judgement: no certified code shares 53-309x, and among eight certified codes in 53-30xx Light Truck Drivers was chosen because light vehicle driving is not tied to passengers, sales or heavy rigs.",
+   "runnersUp": [
+    {
+     "onetCode": "53-3053.00",
+     "title": "Shuttle Drivers and Chauffeurs",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-3032.00",
+     "title": "Heavy and Tractor-Trailer Truck Drivers",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-3031.00",
+     "title": "Driver/Sales Workers",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "53-4099.00",
+   "title": "Rail Transportation Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "53-4031.00",
+   "canonicalTitle": "Railroad Conductors and Yardmasters",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A397-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 5,
+   "reason": "Judgement: no certified code shares 53-409x, and among five certified codes in 53-40xx Railroad Conductors and Yardmasters was chosen because it coordinates train and yard crews rather than operating one machine.",
+   "runnersUp": [
+    {
+     "onetCode": "53-4022.00",
+     "title": "Railroad Brake, Signal, and Switch Operators and Locomotive Firers",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-4011.00",
+     "title": "Locomotive Engineers",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-4041.00",
+     "title": "Subway and Streetcar Operators",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "53-6099.00",
+   "title": "Transportation Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "53-6051.00",
+   "canonicalTitle": "Transportation Inspectors",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A450-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 9,
+   "reason": "Judgement: no certified code shares 53-609x, and among nine certified codes in 53-60xx Transportation Inspectors was chosen because inspection spans every transport mode.",
+   "runnersUp": [
+    {
+     "onetCode": "53-6031.00",
+     "title": "Automotive and Watercraft Service Attendants",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-6061.00",
+     "title": "Passenger Attendants",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-6021.00",
+     "title": "Parking Attendants",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "53-7199.00",
+   "title": "Material Moving Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 10.0,
+   "canonicalOnetCode": "53-7062.00",
+   "canonicalTitle": "Laborers and Freight, Stock, and Material Movers, Hand",
+   "socLevel": "minor",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A403-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "PINNED_OVERRIDE",
+   "candidateCount": 16,
+   "reason": "Under the pinned override the broad step (prefix 53-71) holds only 53-7121.00 Tank Car, Truck, and Ship Loaders, a narrow specialty, so Laborers and Freight, Stock, and Material Movers, Hand is taken from the same SOC minor group 53-7000.",
+   "runnersUp": [
+    {
+     "onetCode": "53-7121.00",
+     "title": "Tank Car, Truck, and Ship Loaders",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-7063.00",
+     "title": "Machine Feeders and Offbearers",
+     "socLevel": "minor",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "53-7064.00",
+     "title": "Packers and Packagers, Hand",
+     "socLevel": "minor",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "levelOverride": "The rule's broad step (prefix 53-71) yields only 53-7121 Tank Car, Truck, and Ship Loaders, a narrow specialty; the 5-character prefix is not a real SOC level (53-7062 and 53-7121 sit in the same SOC minor group 53-7000), so the minor-group general case 53-7062 is taken instead and 53-7121 is listed as the first runner-up.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "17-2199.00",
+   "title": "Engineers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "17-2199.03",
+   "canonicalTitle": "Energy Engineers, Except Wind and Solar",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A293-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 8,
+   "reason": "Judgement: among eight certified O*NET specialties of the same SOC code 17-2199, Energy Engineers, Except Wind and Solar was chosen because energy engineering applies across many building and plant types.",
+   "runnersUp": [
+    {
+     "onetCode": "17-2199.05",
+     "title": "Mechatronics Engineers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "17-2199.08",
+     "title": "Robotics Engineers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "17-2199.07",
+     "title": "Photonics Engineers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "17-3019.00",
+   "title": "Drafters, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "17-3013.00",
+   "canonicalTitle": "Mechanical Drafters",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A548-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 17-301x, Mechanical Drafters was chosen; the residual drafters work outside architectural, civil, electrical, electronic and mechanical drafting alike, so no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "17-3011.00",
+     "title": "Architectural and Civil Drafters",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "17-3012.00",
+     "title": "Electrical and Electronics Drafters",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "17-3029.00",
+   "title": "Engineering Technologists and Technicians, Except Drafters, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "17-3029.01",
+   "canonicalTitle": "Non-Destructive Testing Specialists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A471-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 17-3029, Non-Destructive Testing Specialists was chosen over photonics technicians because testing is used across many industries.",
+   "runnersUp": [
+    {
+     "onetCode": "17-3029.08",
+     "title": "Photonics Technicians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "17-3026.00",
+     "title": "Industrial Engineering Technologists and Technicians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "17-3027.00",
+     "title": "Mechanical Engineering Technologists and Technicians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "19-1029.00",
+   "title": "Biological Scientists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "19-1029.04",
+   "canonicalTitle": "Biologists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A493-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: among four certified O*NET specialties of the same SOC code 19-1029, Biologists was chosen because its title names no sub-field.",
+   "runnersUp": [
+    {
+     "onetCode": "19-1029.02",
+     "title": "Molecular and Cellular Biologists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-1029.03",
+     "title": "Geneticists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-1029.01",
+     "title": "Bioinformatics Scientists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "19-1099.00",
+   "title": "Life Scientists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "19-1029.04",
+   "canonicalTitle": "Biologists",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A493-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 16,
+   "reason": "Judgement: no certified code shares 19-109x, and among sixteen certified codes in 19-10xx Biologists was chosen because its title names no sub-field.",
+   "runnersUp": [
+    {
+     "onetCode": "19-1042.00",
+     "title": "Medical Scientists, Except Epidemiologists",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-1013.00",
+     "title": "Soil and Plant Scientists",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-1031.00",
+     "title": "Conservation Scientists",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "19-2099.00",
+   "title": "Physical Scientists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "19-2099.01",
+   "canonicalTitle": "Remote Sensing Scientists and Technologists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A454-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Remote Sensing Scientists and Technologists is the only certified O*NET specialty of the same SOC code 19-2099.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "19-3039.00",
+   "title": "Psychologists, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "19-3039.02",
+   "canonicalTitle": "Neuropsychologists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A379-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 19-3039, Neuropsychologists was chosen over clinical neuropsychologists because its title is not limited to clinical practice.",
+   "runnersUp": [
+    {
+     "onetCode": "19-3039.03",
+     "title": "Clinical Neuropsychologists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-3033.00",
+     "title": "Clinical and Counseling Psychologists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-3032.00",
+     "title": "Industrial-Organizational Psychologists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "19-3099.00",
+   "title": "Social Scientists and Related Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "19-3099.01",
+   "canonicalTitle": "Transportation Planners",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A464-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Transportation Planners is the only certified O*NET specialty of the same SOC code 19-3099.",
+   "runnersUp": [
+    {
+     "onetCode": "19-3094.00",
+     "title": "Political Scientists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-3091.00",
+     "title": "Anthropologists and Archeologists",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-3093.00",
+     "title": "Historians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "19-4099.00",
+   "title": "Life, Physical, and Social Science Technicians, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "19-4099.01",
+   "canonicalTitle": "Quality Control Analysts",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A554-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 2,
+   "reason": "Judgement: of the two certified O*NET specialties of the same SOC code 19-4099, Quality Control Analysts was chosen over remote sensing technicians because quality control work occurs across industries.",
+   "runnersUp": [
+    {
+     "onetCode": "19-4099.03",
+     "title": "Remote Sensing Technicians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "19-4092.00",
+     "title": "Forensic Science Technicians",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "33-1099.00",
+   "title": "First-Line Supervisors of Protective Service Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "33-1091.00",
+   "canonicalTitle": "First-Line Supervisors of Security Workers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261217-A301-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "First-Line Supervisors of Security Workers is the only certified code in 33-109x.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "33-9099.00",
+   "title": "Protective Service Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "33-9099.02",
+   "canonicalTitle": "Retail Loss Prevention Specialists",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A455-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Retail Loss Prevention Specialists is the only certified O*NET specialty of the same SOC code 33-9099.",
+   "runnersUp": [
+    {
+     "onetCode": "33-9092.00",
+     "title": "Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "33-9091.00",
+     "title": "Crossing Guards and Flaggers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "33-9093.00",
+     "title": "Transportation Security Screeners",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "45-2099.00",
+   "title": "Agricultural Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "45-2092.00",
+   "canonicalTitle": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A525-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 45-209x, Farmworkers and Laborers, Crop, Nursery, and Greenhouse was chosen because its title spans three kinds of crop work.",
+   "runnersUp": [
+    {
+     "onetCode": "45-2093.00",
+     "title": "Farmworkers, Farm, Ranch, and Aquacultural Animals",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "45-2091.00",
+     "title": "Agricultural Equipment Operators",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "45-4029.00",
+   "title": "Logging Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "45-4022.00",
+   "canonicalTitle": "Logging Equipment Operators",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261218-A380-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 45-402x, Logging Equipment Operators was chosen because equipment operation spans felling, skidding and loading.",
+   "runnersUp": [
+    {
+     "onetCode": "45-4021.00",
+     "title": "Fallers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "45-4023.00",
+     "title": "Log Graders and Scalers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "51-2099.00",
+   "title": "Assemblers and Fabricators, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "51-2092.00",
+   "canonicalTitle": "Team Assemblers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A552-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Team Assemblers is the only certified code in 51-209x.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "51-3099.00",
+   "title": "Food Processing Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "51-3092.00",
+   "canonicalTitle": "Food Batchmakers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A497-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 51-309x, Food Batchmakers was chosen because batchmaking is not tied to one process such as cooking, roasting or drying.",
+   "runnersUp": [
+    {
+     "onetCode": "51-3093.00",
+     "title": "Food Cooking Machine Operators and Tenders",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-3091.00",
+     "title": "Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "51-4199.00",
+   "title": "Metal Workers and Plastic Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "51-4191.00",
+   "canonicalTitle": "Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A557-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 4,
+   "reason": "Judgement: among four certified codes in 51-419x, Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic was chosen as a machine-tending role; layout and plating workers are equally plausible and no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "51-4193.00",
+     "title": "Plating Machine Setters, Operators, and Tenders, Metal and Plastic",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-4192.00",
+     "title": "Layout Workers, Metal and Plastic",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-4194.00",
+     "title": "Tool Grinders, Filers, and Sharpeners",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "51-6099.00",
+   "title": "Textile, Apparel, and Furnishings Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "51-6092.00",
+   "canonicalTitle": "Fabric and Apparel Patternmakers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A541-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 3,
+   "reason": "Judgement: among three certified codes in 51-609x, Fabric and Apparel Patternmakers was chosen because it works with both fabric and apparel; it is itself a narrow specialty and no candidate is clearly better.",
+   "runnersUp": [
+    {
+     "onetCode": "51-6093.00",
+     "title": "Upholsterers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-6091.00",
+     "title": "Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "51-7099.00",
+   "title": "Woodworkers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "51-7011.00",
+   "canonicalTitle": "Cabinetmakers and Bench Carpenters",
+   "socLevel": "broad",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A544-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 6,
+   "reason": "Judgement: no certified code shares 51-709x, and among six certified codes in 51-70xx Cabinetmakers and Bench Carpenters was chosen because bench work is not tied to one machine or to finishing.",
+   "runnersUp": [
+    {
+     "onetCode": "51-7042.00",
+     "title": "Woodworking Machine Setters, Operators, and Tenders, Except Sawing",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-7021.00",
+     "title": "Furniture Finishers",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-7041.00",
+     "title": "Sawing Machine Setters, Operators, and Tenders, Wood",
+     "socLevel": "broad",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "51-8099.00",
+   "title": "Plant and System Operators, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "51-8099.01",
+   "canonicalTitle": "Biofuels Processing Technicians",
+   "socLevel": "detailed",
+   "semanticRelation": "broader",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A473-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "ONLY_CANDIDATE",
+   "candidateCount": 1,
+   "reason": "Biofuels Processing Technicians is the only certified O*NET specialty of the same SOC code 51-8099.",
+   "runnersUp": [
+    {
+     "onetCode": "51-8091.00",
+     "title": "Chemical Plant and System Operators",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-8092.00",
+     "title": "Gas Plant Operators",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-8093.00",
+     "title": "Petroleum Pump System Operators, Refinery Operators, and Gaugers",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "51-9199.00",
+   "title": "Production Workers, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 5.0,
+   "canonicalOnetCode": "51-9198.00",
+   "canonicalTitle": "Helpers--Production Workers",
+   "socLevel": "detailed",
+   "semanticRelation": "sibling",
+   "canonicalStatus": "CERTIFIED_LEAN",
+   "canonicalLedger": "CL-LEAN-20261221-A521-r1.json",
+   "relatedOccupationsRank": null,
+   "reasonBasis": "JUDGEMENT",
+   "candidateCount": 11,
+   "reason": "Judgement: among eleven certified codes in 51-919x, Helpers--Production Workers was chosen because helping is not tied to one machine or material.",
+   "runnersUp": [
+    {
+     "onetCode": "51-9191.00",
+     "title": "Adhesive Bonding Machine Operators and Tenders",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-9192.00",
+     "title": "Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    },
+    {
+     "onetCode": "51-9196.00",
+     "title": "Paper Goods Machine Setters, Operators, and Tenders",
+     "socLevel": "detailed",
+     "canonicalStatus": "CERTIFIED_LEAN"
+    }
+   ],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1011.00",
+   "title": "Air Crew Officers",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1012.00",
+   "title": "Aircraft Launch and Recovery Officers",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1013.00",
+   "title": "Armored Assault Vehicle Officers",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1014.00",
+   "title": "Artillery and Missile Officers",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1015.00",
+   "title": "Command and Control Center Officers",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1016.00",
+   "title": "Infantry Officers",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1017.00",
+   "title": "Special Forces Officers",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-1019.00",
+   "title": "Military Officer Special and Tactical Operations Leaders, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-2011.00",
+   "title": "First-Line Supervisors of Air Crew Members",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-2012.00",
+   "title": "First-Line Supervisors of Weapons Specialists/Crew Members",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-2013.00",
+   "title": "First-Line Supervisors of All Other Tactical Operations Specialists",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3011.00",
+   "title": "Air Crew Members",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3012.00",
+   "title": "Aircraft Launch and Recovery Specialists",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3013.00",
+   "title": "Armored Assault Vehicle Crew Members",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3014.00",
+   "title": "Artillery and Missile Crew Members",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3015.00",
+   "title": "Command and Control Center Specialists",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3016.00",
+   "title": "Infantry",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3018.00",
+   "title": "Special Forces",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "pendingNote": "Not an 'All Other' code: a specific military occupation that O*NET publishes without task statements.",
+   "v1ScopeNote": null
+  },
+  {
+   "onetCode": "55-3019.00",
+   "title": "Military Enlisted Tactical Operations and Air/Weapons Specialists and Crew Members, All Other",
+   "taskCount": 0,
+   "relevanceTier": "C",
+   "relevanceScore": 0.0,
+   "canonicalOnetCode": null,
+   "canonicalTitle": null,
+   "socLevel": null,
+   "semanticRelation": null,
+   "canonicalStatus": "PENDING_CANONICAL",
+   "canonicalLedger": null,
+   "relatedOccupationsRank": null,
+   "reason": "No code in the military major group 55 is lean- or depth-certified and O*NET 31 lists no related occupations for this code, so no sibling exists under the rule.",
+   "runnersUp": [],
+   "v1ScopeNote": null
+  }
+ ],
+ "reasonTruthNote": "The validator checks reason structure (one sentence, canonical title named, JUDGEMENT label, fixed templates for ONLY_CANDIDATE, pinned texts for overrides and pending entries); whether free reason text is true is checked only by review, for every reason kind."
+}

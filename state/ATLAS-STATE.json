@@ -783,6 +783,12 @@
   "denominator": 2211,
   "percent": 40.7508
  },
+ "v1_aliasCovered": {
+  "standard": "LC-D66a alias of a no-task O*NET code to a certified sibling; not a dossier; separate from breadth, depth and lean",
+  "covered": 0,
+  "denominator": 2211,
+  "percent": 0.0
+ },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
   "errors": [],
@@ -7153,6 +7159,7 @@
   "53-7081.00",
   "53-7121.00"
  ],
+ "aliasCoveredIds": [],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
   "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."

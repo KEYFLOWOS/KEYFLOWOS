@@ -16,7 +16,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load():
     s = json.load(open(os.path.join(ROOT, "state", "ATLAS-STATE.json")))
-    done = set(s.get("leanCertifiedIds") or []) | set(s.get("depthCertifiedIds") or [])
+    # LC-D66a: a no-task code alias-covered by a recording ledger is done too (no lean dossier is written for it)
+    done = set(s.get("leanCertifiedIds") or []) | set(s.get("depthCertifiedIds") or []) | set(s.get("aliasCoveredIds") or [])
     revs = sorted(glob.glob(os.path.join(ROOT, "scope", "CL-LANE-ALLOCATION-*-r*.json")),
                   key=lambda f: int(re.search(r"-r(\d+)\.json$", f).group(1)))
     a = json.load(open(revs[-1]))  # newest allocation revision (LC-D65)

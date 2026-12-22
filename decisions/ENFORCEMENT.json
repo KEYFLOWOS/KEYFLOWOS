@@ -570,9 +570,13 @@
    "enforcedBy": [
     "tools/lean_queue.py",
     "tools/lane_check.py",
-    "ledgers/MANIFEST.json"
+    "ledgers/MANIFEST.json",
+    "tools/atlas_state.py",
+    "tools/onet_notask.py",
+    "tools/allother_alias_check.py",
+    "tests/test_lc_d66.py"
    ],
-   "note": "LC-D66a alias map for the 93 no-task All Other codes and LC-D66b correction pass: both go through independent review and superseding/recording ledgers checked by tools/prepush.sh and tools/atlas_state.py; the alias map gets its own validator when written."
+   "note": "LC-D66a alias map for the 93 no-task All Other codes and LC-D66b correction pass: both go through independent review and superseding/recording ledgers checked by tools/prepush.sh and tools/atlas_state.py; the alias map gets its own validator when written. LC-D66a recording: atlas_state.py replays a ledger's aliasCovered block into aliasCoveredIds and v1_aliasCovered, never into lean or depth. It requires: the map's real path under scope/, pinned by sha256, status exactly REVIEWED (ALIAS_MAP_DRAFT otherwise), a string authorSession; a PASS review under reviews/LEAN naming the map sha256; author, reviewer and recorder three different sessions after strip and casefold; each code in scope/ONET-NOTASK-CODES-31.json (O*NET 31.0 codes with zero task statements, built and checked by tools/onet_notask.py; ALIAS_NOT_NOTASK), in the map with the same canonical and canonicalLedger, and that ledger certifying the canonical when the alias ledger is replayed; no code with its own lean or depth certificate history. An alias holds while its canonical is lean- or depth-certified by any current ledger and drops when the canonical is certified nowhere. lean_queue.py treats aliasCoveredIds as done. tools/allother_alias_check.py --recorded checks every recorded map in CI (tests/test_lc_d66.py)."
   }
  }
 }

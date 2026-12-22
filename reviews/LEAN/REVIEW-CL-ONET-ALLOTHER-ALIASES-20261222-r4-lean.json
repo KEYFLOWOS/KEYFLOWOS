@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/reviewer-alias",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "CL-ONET-ALLOTHER-ALIASES-20261222-r4.json",
+  "sha256": "11c81c1c1ad864e205881a6e22924a29edf3b05781016dd0bfe91dc9b6f44d36"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "The map authorSession (.../author-alias) and this reviewerSession (.../reviewer-alias) are different strings, as the recorder requires, but share the base session id reported by CLAUDE_CODE_SESSION_ID; they differ by role suffix only.",
+   "fix": "None in the map."
+  }
+ ],
+ "notes": "Confirmation review of the final bytes, not a new substantive review. The substantive review is the r3 review REVIEW-CL-ONET-ALLOTHER-ALIASES-20261222-r3.json (sha256 f49585af793edc71101122266feaa947988781ce70595e2190aec30a17873800), verdict PASS on r3 sha256 ac0d72ded42a739eff4b1609f44fa5b1122a9fc1ea3bd494626d522db59964d6, with its disclosed limits (one minor wording finding; reason truth is checked only by review). Checked here: sha256 of r4, r3 and the r3 review; allother_alias_check.py on r4 against /home/user/atlas prints ALIAS_OK total=93; key-level diff r3 to r4 changes only authorSession, status (to REVIEWED), review, supersedes and revision; the raw text of aliases and of counts is byte-identical; authorSession differs from reviewerSession; the cited verdict and subject sha256 match the r3 review file. The 93 entries and their reasons were not re-judged."
+}
