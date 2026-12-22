@@ -24,7 +24,8 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyCortexPlannerService } from './key-cortex-planner.service';
 import type { AutonomyVerdict } from '../key-autonomy/autonomy-orchestrator.types';
 import { KeyCortexMemoryRetrievalService } from './key-cortex-memory-retrieval.service';
-import { KeyCortexEventService } from './key-cortex-event.service';
+import { BusinessEventType } from '@prisma/client';
+import { KeyCortexEventService, type KeyObservation } from './key-cortex-event.service';
 import { KeyProactiveEngineService } from './key-proactive-engine.service';
 import { TrustExplanationService } from './trust-explanation.service';
 import { KeyCortexLearningService } from './key-cortex-learning.service';
@@ -194,7 +195,7 @@ export class KeyCortexQueryPipelineService {
       queryText: query.text.substring(0, 200),
       v2Enabled: flags.integrationV2Enabled,
       v3Enabled: flags.genomeV3Enabled,
-    });
+    }, query.businessId, query.sessionId);
 
     const safetyCheck = await this.runSafetyCheck(query.text, query.businessId, correlationId);
     if (safetyCheck.blocked) {
@@ -292,7 +293,7 @@ export class KeyCortexQueryPipelineService {
         promptVariant: routeDecision.promptVariant,
         includeGenomeContext: routeDecision.includeGenomeContext,
         includeActions: routeDecision.includeActions,
-      });
+      }, query.businessId, session.id);
 
       let genomeContext: GenomeEnrichedContext | null = null;
       if (
@@ -322,7 +323,7 @@ export class KeyCortexQueryPipelineService {
         dnaScores: genomeContext?.dnaScores ?? null,
         recommendationCount: genomeContext?.recommendations.length ?? 0,
         signalCount: genomeContext?.signals.length ?? 0,
-      });
+      }, query.businessId, session.id);
 
       let memoryFragments: MemoryFragment[] = [];
       if (routeDecision.includeMemoryContext && this.memoryRetrieval) {
@@ -340,7 +341,7 @@ export class KeyCortexQueryPipelineService {
 
       await this.logEvent(correlationId, 'STEP_2B_MEMORY_CONTEXT', {
         memoryFragments: memoryFragments.length,
-      });
+      }, query.businessId, session.id);
 
       let contextSnapshot: CortexContextSnapshot;
       let v2Context: any;
@@ -384,7 +385,7 @@ export class KeyCortexQueryPipelineService {
         v2Available: !!v2Context,
         genomeStage: contextSnapshot.genomeStage,
         executiveReadiness: contextSnapshot.executiveReadiness,
-      });
+      }, query.businessId, session.id);
 
       let parsedCommands: Array<{
         module: string;
@@ -436,7 +437,7 @@ export class KeyCortexQueryPipelineService {
           module: c.module,
           action: c.action,
         })),
-      });
+      }, query.businessId, session.id);
 
       // KF-EXEC-AUTH-FAIL-CLOSED-001 (#155), V1-02: fails closed. The same
       // evaluation gates the stream path (streamQuery) before executeBatch.
@@ -457,6 +458,8 @@ export class KeyCortexQueryPipelineService {
         correlationId,
         'STEP_5_CHECK_AUTONOMY',
         this.autonomyEvidence(parsedCommands.length, parsedAutonomy),
+        query.businessId,
+        session.id,
       );
 
       let rankedRecommendations: GenomeRecommendation[] = [];
@@ -480,7 +483,7 @@ export class KeyCortexQueryPipelineService {
       await this.logEvent(correlationId, 'STEP_6_RANKED_RECOMMENDATIONS', {
         recommendationCount: rankedRecommendations.length,
         topCategories: rankedRecommendations.slice(0, 3).map((r: any) => r.category),
-      });
+      }, query.businessId, session.id);
 
       let detectedPersona: CortexPersona | undefined;
       if (!query.persona) {
@@ -600,7 +603,7 @@ export class KeyCortexQueryPipelineService {
         genomeEnriched: flags.genomeV3Enabled && !!genomeContext,
         expertiseLens: lensLabel,
         detailLevel,
-      });
+      }, query.businessId, session.id);
 
       const taskCategory = routeDecision.taskCategory;
       const structuredInstructions =
@@ -747,7 +750,7 @@ export class KeyCortexQueryPipelineService {
         latencyMs,
         fallbackUsed: completionResult.fallbackUsed,
         fallbackProvider: completionResult.fallbackProvider,
-      });
+      }, query.businessId, session.id);
 
       await this.sessionService.updateSessionCognitionMetadata(session.id, {
         detectedRole: structured.role,
@@ -905,7 +908,7 @@ export class KeyCortexQueryPipelineService {
           actionType: a.actionType,
           status: a.status,
         })),
-      });
+      }, query.businessId, session.id);
 
       if (flags.genomeV3Enabled && this.genomeBridgeService) {
         try {
@@ -955,7 +958,7 @@ export class KeyCortexQueryPipelineService {
       await this.logEvent(correlationId, 'STEP_10_REPORT_OUTCOMES', {
         outcomesReported: executedActions.length,
         genomeEnabled: flags.genomeV3Enabled,
-      });
+      }, query.businessId, session.id);
 
       const suggestions = await this.suggestionService.generateSuggestions(
         query.businessId,
@@ -996,7 +999,7 @@ export class KeyCortexQueryPipelineService {
       await this.logEvent(correlationId, 'STEP_11_GENERATE_RESPONSE', {
         suggestionsCount: suggestions.length,
         proactiveSuggestionsCount: proactiveSuggestions.length,
-      });
+      }, query.businessId, session.id);
 
       await this.sessionService.saveMessage(session.id, {
         role: 'user',
@@ -1009,7 +1012,7 @@ export class KeyCortexQueryPipelineService {
         sessionId: session.id,
         totalLatencyMs: Date.now() - startTime,
         messageId: assistantMessage.id,
-      });
+      }, query.businessId, session.id);
 
       if (this.proactive) {
         try {
@@ -1054,7 +1057,7 @@ export class KeyCortexQueryPipelineService {
       await this.logEvent(correlationId, 'STEP_13_14_COMPLETION_LAYER', {
         proactiveSuggestions: proactiveSuggestions.length,
         hasExplanation: !!explanation,
-      });
+      }, query.businessId, session.id);
 
       let calibratedConfidence = resolvedConfidence;
       let knowledgeGap: string | undefined;
@@ -1115,7 +1118,7 @@ export class KeyCortexQueryPipelineService {
         error: error instanceof Error ? error.message : String(error),
         businessId: query.businessId,
         userId: query.userId,
-      });
+      }, query.businessId, query.sessionId);
 
       throw new ServiceUnavailableException(
         `KEY Cortex reasoning failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -1462,7 +1465,7 @@ export class KeyCortexQueryPipelineService {
           discardedToolCalls: toolCallBuffers.size,
           provider: finalProvider,
           model: finalModel,
-        });
+        }, query.businessId, session.id);
         return;
       }
 
@@ -1586,6 +1589,8 @@ export class KeyCortexQueryPipelineService {
             correlationId,
             'STREAM_CHECK_AUTONOMY',
             this.autonomyEvidence(detectedCommands.length, streamAutonomy),
+            query.businessId,
+            session.id,
           );
           const toStreamConnectorCommand = (
             cmd: (typeof detectedCommands)[number],
@@ -1783,7 +1788,7 @@ export class KeyCortexQueryPipelineService {
         tokens: accumulatedText.length / 4,
         fallbackUsed,
         fallbackProvider,
-      });
+      }, query.businessId, session.id);
 
       this.logger.log(
         `[streamQuery][${correlationId}] Completed in ${latencyMs}ms | provider=${finalProvider} model=${finalModel} taskCategory=${taskCategory}`,
@@ -1798,7 +1803,7 @@ export class KeyCortexQueryPipelineService {
 
       await this.logEvent(correlationId, 'STREAM_QUERY_ERROR', {
         error: error instanceof Error ? error.message : String(error),
-      });
+      }, query.businessId, query.sessionId);
 
       yield {
         type: 'error',
@@ -1811,16 +1816,43 @@ export class KeyCortexQueryPipelineService {
     correlationId: string,
     step: string,
     data: Record<string, unknown>,
+    businessId?: string,
+    sessionId?: string,
   ): Promise<void> {
     if (this.eventService) {
+      const resolvedBusinessId =
+        typeof businessId === 'string' && businessId.trim()
+          ? businessId
+          : typeof data.businessId === 'string' && data.businessId.trim()
+            ? data.businessId
+            : '';
+      const resolvedSessionId =
+        typeof sessionId === 'string' && sessionId.trim()
+          ? sessionId
+          : typeof data.sessionId === 'string' && data.sessionId.trim()
+            ? data.sessionId
+            : undefined;
       try {
-        await (this.eventService as any).logEvent({
+        const observation: KeyObservation & {
+          step: string;
+          data: Record<string, unknown>;
+          timestamp: Date;
+          service: string;
+        } = {
+          businessId: resolvedBusinessId,
+          type: BusinessEventType.SYSTEM_EVENT,
+          module: 'key_cortex',
+          source: 'KeyCortexReasoningService',
+          action: step,
           correlationId,
+          ...(resolvedSessionId ? { sessionId: resolvedSessionId } : {}),
+          payload: data,
           step,
           data,
           timestamp: new Date(),
           service: 'KeyCortexReasoningService',
-        });
+        };
+        await this.eventService.logEvent(observation);
       } catch (__nfErr) { logNonFatalError('key-cortex-query-pipeline.service', __nfErr);
         // Non-critical
       }
