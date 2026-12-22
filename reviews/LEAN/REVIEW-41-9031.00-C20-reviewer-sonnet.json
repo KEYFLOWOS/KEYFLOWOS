@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C20",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-41-9031.00-L026c2.json",
+  "sha256": "eb1398fd6fddf9235817b06498db0579e040c93bdaa024c25ab720388f478385"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-9031.00-L026c1.json",
+  "sha256": "6cd7543a27cedca99e4ede86faa6cd965851374208b66628ec1681681076559c"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps (9684).product",
+   "reason": "Retained clause 'there is no record of the installed unit, its serial number or its fault history' is older text. At main the Settings > Compliance asset panel stores a label and serial number for workspace assets; it is not a customer's installed-unit record or fault history, but the sentence could say so. No rating effect."
+  }
+ ],
+ "checked": "Original sha256 matches chunk_C20 and revision.of/ofSha256; revision.prior equals the c1 revision object; batch and authorSession unchanged. Own leaf walk and replay (review/scripts/verify.py): every differing leaf (9684 and 9687 status and product, productGapsNote, scopeStatement) is listed with exact old/new and replay gives the new file. reason names C05 and C08a. Task texts matched in O*NET 31.0. 9684 (diagnose installed equipment) judged an inspecting act and 9687 (support and services on use, operation and maintenance) advice or hands-on service; a booking, note or task is a record around either, so both missing are right. Cites re-read at 77e04ae52d: bookings.controller.ts:205-208, schema.prisma:3883, crm.controller.ts:1042-1045 and 1279-1282, v1-modules.ts:188-199 and 341-354. Counts by script: 1 covered, 14 partial, 4 missing (9680, 9679, 9687, 9684), matching productGapsNote and scopeStatement. Searched strings for row ids in ALL_CHANGING_ROWS.json: mentions in records, roleAccess and scopeStatement state no old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

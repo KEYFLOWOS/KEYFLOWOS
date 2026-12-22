@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C14",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-2011.00-L076c3.json",
+  "sha256": "cfaa19cb15698b23827716a4e6fe3dad5b31a253f7ba1e319fd26f78d2f8870a"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2011.00-L076c2.json",
+  "sha256": "2472a619fe519408c3cbe69f9378f1144f0d1c70426fd3e0c120fc8b6db019ac"
+ },
+ "holdReview": {
+  "file": "REVIEW-35-2011.00-C14-reviewer-sonnet.json",
+  "sha256": "c631757691e62a1d40b65ebad4ae452c9dfb4446d49a9353973881d1cf3cccfe"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "text": "Pre-existing sentence in productGaps[0] (kept unchanged): a search for kitchen display, order ticket and prep queue 'finds none'; productGaps[4] also says 'no kitchen queue on main'. True at the authoring pin 2476b5bfb, but stale at main b7fa1bc74d: apps/web/src/app/app/display/page.tsx has a Kitchen TV ticket list fed by KITCHEN_ORDER messages from apps/web/src/app/app/commerce/quick-sale/page.tsx:383. Quick sale is behind the D-263 store gate, so a new v1 outlet (the scope rated) is not offered it and no rating changes. Candidate for a later factual correction."
+  },
+  {
+   "text": "productGaps[9] opens 'Around it, as context only, as for 5060:', which reads awkwardly but is true."
+  },
+  {
+   "text": "Other preserved cites (schema.prisma product lines, marketplace.controller.ts:531-542) match at 2476b5bfb on spot check but have moved at main b7fa1bc74d."
+  }
+ ],
+ "checked": "Re-check after the HOLD on row 5058. revision.of/ofSha256 match the certified payload on disk; prior, batch and authorSession unchanged; reason names C05 and C10a. Own leaf diff over the whole file: 16 listed changes, none unlisted or extra, replay exact; the changes outside row 5058 read the same as in the first review. All eight chunk rows are now partial->missing, no other status moved. Row 5058's new text keeps the earlier facts as context and states the duty as the act; missing agrees with F9 and the rating rule. Its cites (InvoiceItem, invoice create route, Staff preset, store gate) were read at 2476b5bfb, and the kitchen-display search was rerun at that pin and at main. Counts by script are 8 missing and 4 partial; no prose sentence states a count or the old rating. LEAN_OK and LANE_OK."
+}

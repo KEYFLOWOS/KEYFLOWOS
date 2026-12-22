@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C20",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-7012.00-L002c1.json",
+  "sha256": "4e0b8b4677c71363cf6061e18a8413aeadc152b2f5e7f8d955913f9fffce0fc0"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-7012.00-L002.json",
+  "sha256": "85a969ecaf740d489ba5c4421aee8eaaa94917eaae86dd50bde926e6f9f262ed"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[8].followUp",
+   "reason": "Unchanged text says 'a contact or tour task ... carries the check today'. The cite (crm.controller.ts:1279-1282) is a contact task; 'tour task' is unclear, and 'carries' could read as doing part of the check. Read as a reminder workaround it does not change the rating."
+  }
+ ],
+ "checked": "Original sha256 matches chunk_C20 and revision.of/ofSha256; prior null as the original has no revision; batch and authorSession unchanged. Own leaf walk and replay (review/scripts/verify.py): the two leaves of productGaps[8] (13161 status and product) are the sole differences, both listed with exact old/new, and replay gives the new file. reason names C05 alone. 13161 (verify amounts and quality of equipment before tours, task text matched in O*NET 31.0 along with the other coreDuties) judged inspecting with no record named: missing is right. Cites re-read at 8c73a95f9d: schema.prisma:5853-5855 (InventoryStock quantity), v1-modules.ts:342-350 (continental_ops hides stock_counts). Grepped that pin for checklist/equipment and found no pre-departure equipment checklist. Counts by script: 6 partial, 3 missing, 0 covered; the payload states no count. Searched strings for row ids in ALL_CHANGING_ROWS.json: the 13161 mentions in records and roleAccess carry no rating; numeric look-alikes are line numbers. lean_check LEAN_OK; lane_check LANE_OK."
+}

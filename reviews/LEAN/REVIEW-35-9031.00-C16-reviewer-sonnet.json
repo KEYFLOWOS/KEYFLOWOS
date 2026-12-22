@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C16",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-9031.00-L035c3.json",
+  "sha256": "fc6117efd14538167796b67582a55b9bf7acc4e5879ab9a800d3276482b83cdc"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-9031.00-L035c2.json",
+  "sha256": "cbbf3160ee0331980894723cc0a48231c6309188d6946f3fbd5726a119beeeff"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "note",
+   "path": "physicalDutiesOutOfProductScope[2].note",
+   "text": "Unchanged text calls the signed-off check 'the inspection record of 18752'. It refers to the dossier's record list and states no rating, so it is left as is.",
+   "fix": "none needed"
+  }
+ ],
+ "checked": "sha256 of the certified payload matches the chunk and revision.ofSha256; revision.of/r/reason (names C05 only) and prior are right; batch and authorSession unchanged. Own leaf walk (scripts/walk.py): 2 differences (productGaps[4].status and .product), both listed with exact old/new; replay over the certified payload gives the new file exactly. Row 18752 (inspect dining and serving areas for cleanliness and setup) judged against the RATING RULE: an inspecting act naming no record, so partial -> missing is right; no other status moved; counts now 11 partial, 3 missing by script, and the payload has no productGapsNote or prose count to update. Cites in the rewritten row read with git show at 16695fb78 (create-event-dialog.tsx:165, client.ts:13031-13032, calendar.controller.ts:448-450, schema.prisma:3029-3089, v1-modules.ts:585-601 and 817-821); the added sentence introduces no new absolute or law claim. All strings scanned for ids in ALL_CHANGING_ROWS.json and for rating words: the only other references to 18752 (records, journey, physical-duty note) state no rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

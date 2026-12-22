@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C14",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-2011.00-L076c3.json",
+  "sha256": "8fd7a2efcdbc82ccba1f72b6c8c05d74dbb7a8670445bd3b62f5fad3c86a883f"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2011.00-L076c2.json",
+  "sha256": "2472a619fe519408c3cbe69f9378f1144f0d1c70426fd3e0c120fc8b6db019ac"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": [
+    "productGaps",
+    0,
+    "status"
+   ],
+   "reason": "Row 5058 is still partial; the chunk and plan (F9, item C10a) set it to missing, and the plan is right. The task is reading order slips or receiving verbal instructions so as to prepare and cook. It is not taking orders, stock or labels, so the F9 record exception does not reach it; taking the order is row 5057, which stays partial. Keeping the order record is not the cook's duty here: invoice lines made by whoever takes the order exist around the cooking, and the row itself says no slip or queue reaches the cook. The same ground moves 5062 to missing.",
+   "fix": "Set productGaps[0].status to missing, rewrite its product text the same way as the other F9 rows (keeping the invoice-line, Staff-preset and order-queue facts as context), and list both leaves in revision.changes under LC-D66b item (C10a) F9. The dossier then has 4 partial and 8 missing."
+  }
+ ],
+ "minorFindings": [
+  {
+   "text": "productGaps[9] now opens 'Around it, as context only, as for 5060:', which reads awkwardly but is true."
+  },
+  {
+   "text": "Preserved cites that are not refreshed (e.g. schema.prisma product lines, marketplace.controller.ts:531-542) match at the authoring pin 2476b5bfb (spot-checked) but have moved at main b7fa1bc74d."
+  }
+ ],
+ "checked": "revision.of/ofSha256 match the chunk and the file on disk; prior equals the old revision; batch and authorSession unchanged; reason names C05 and C10a. Own leaf diff: no unlisted or extra listed change; replay is exact. Seven chunk rows (5053, 5054, 5056, 5060, 5061, 5062, 5066) are partial->missing and were judged correct against their task texts; the eighth, 5058, was left partial and is held. Counts by script are 7 missing and 5 partial; no prose sentence in the payload states a count. Journey, records, roleAccess, physical-duty notes and row cross-references were searched for old ratings; none found. LEAN_OK and LANE_OK. Cross-check for 5058: residualReview.F9, the C10a nearBoundary list, and a script over the payloads on disk (/home/user/work/payloads and d66b/payloads; task starts 'Read', names an order, ticket or slip, and contains 'and'): the matches other than 5058 (e.g. 4948, 8452, 10208, 12530) are rated missing."
+}

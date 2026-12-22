@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C23",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-47-4071.00-L083c2.json",
+  "sha256": "f2e16e61d5ddb151e4f67db5f6e408bdca9fc71843f14c18268fd8668d332090"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-4071.00-L083c1.json",
+  "sha256": "e9be0b210318801a81f7fe4a2ec2f2809168d8aa73e1c2f5034754ddffc639df"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the chunk file and the recomputed sha256 of L083c1; own leaf walk (review/scripts/verify.py): 4 changed leaves (productGaps[2].status and .product for 11613, productGapsNote, scopeStatement), all listed with exact old/new, replay over L083c1 gives L083c2 exactly, prior equals L083c1's revision, batch and authorSession unchanged, reason names C05 only. Only 11613 flips (partial to missing), as the chunk lists. Judged 11613: inspecting manholes to locate stoppages is an inspecting act naming no record; booking notes and the contact's Bookings tab do no part of it, so missing is right. Recounted 0 covered/7 partial/2 missing (11613, 11622) against scopeStatement and productGapsNote. Read all payload text outside revision/timing/sources for a sentence still treating 11613 as partial (records, journey, physical-duty notes, roleAccess): none. Read the 11613 row's cites with git show at 961cb0909 (bookings.controller.ts:138-147, 170-179; schema.prisma:3883-3886; contact bookings page.tsx:40-45, 104; expense-form-sidesheet.tsx:1002-1008; commerce.service.ts:4101; PROGRAMME-PLAN-001.json:1960). New wording adds no unsupported absolute or law claim. Sweep against ALL_CHANGING_ROWS.json: no other changing row id stated with an old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C16",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-37-1012.00-L069c4.json",
+  "sha256": "fdbc8c80f121ecbee5b9f931ff067edc9fba646d1c505d369edd92b8b2d18465"
+ },
+ "originalPayload": {
+  "file": "LEAN-37-1012.00-L069c3.json",
+  "sha256": "c162dcb60fa9954db12fac37dff4aebac55da620476b91091bb3cc9631431b0b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "sha256 of the certified L069c3 payload matches the chunk and revision.ofSha256; revision.of/r/reason (C05) and prior are right; batch and authorSession unchanged. Own leaf walk: 3 differences (productGaps[2].status, productGaps[2].product, productGapsNote), each listed exactly; replay reproduces the new file. Row 11225 (tour grounds to inspect plants and soil): a calendar event or booking notes around the tour do not inspect anything and the task names no record, so missing is right. Counted productGaps by script: 0 covered, 14 partial, 7 missing, matching productGapsNote; its list of partial tools and core gaps stays true. Cites in the row read with git show: calendar.controller.ts:448-451 and bookings.controller.ts:172-180 at 9f09892fa, use-products.ts:384-387 at 23851495b2 (local image refused). Added sentence has no new absolute or law claim. All strings scanned for ids in ALL_CHANGING_ROWS.json and for rating words: no other sentence restates the old rating of 11225 (records[1].basis cites the task as a record source only). lean_check LEAN_OK; lane_check LANE_OK."
+}

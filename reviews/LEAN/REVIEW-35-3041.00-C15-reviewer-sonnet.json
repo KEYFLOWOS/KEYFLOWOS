@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C15",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-3041.00-L107c3.json",
+  "sha256": "e4a5dbdfe0a799efac1e1a3f52f8527a91224d88d9efc52ba80a705332934c8a"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-3041.00-L107c2.json",
+  "sha256": "d014d15fd688916bfb16016c24073d7c552e2180714684c53b69f1a05f34b9e1"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "reason": "Still says a row is partial where 'the sign-off that a side-work duty or procedure check was done' is part of the duty. No row is now partial on a side-work sign-off (that was 11150 cleaning, now missing under F9, under which a sign-off does not make a row partial; side-work row 11155 rests on the stock record). Old reasoning survives. Fix, listed in revision.changes: '(the sign-off that a procedure check was done, the count of stock moved to a station or counter)'."
+  }
+ ],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "text": "The 'Under it' list omits partial rows 11154 and 11162 (also omitted before this revision; no count is stated)."
+  }
+ ],
+ "checked": "For 35-3041.00: chunk and file sha256 of L107c2 (d014d15f) match revision.ofSha256; revision.prior equals the L107c2 revision; batch and authorSession unchanged; reason names C05 and C10a. Own script review/scripts/rv.py: 7 changed leaves outside revision (status and product of 11152, 11150, 11151, and productGapsNote), all listed; replay over L107c2 gives the new file, key order kept. The 3 status changes equal the chunk rows; no other status moved (now 0 covered, 6 partial, 8 missing; the 8 ids the note calls missing match productGaps, and 'No row is covered' holds). Judged against duty text: plating (11152) and cleaning/sterilizing (11150) are physical acts, examining trays (11151) is inspecting with no record named: missing is right. Character diff of 11150 shows only the added prefix and closing clause plus 'the row relies on it only for' rewritten to 'it is the', which keeps the meaning. Cites of the changed rows are unchanged; read at b7fa1bc74d and, where lines had moved, at the row pin 3603e636e4, where they point at what they say. Read journey, records, approvals, roleAccess, ownedEventsNote, toolsNote and scopeStatement and scanned all strings for rating words and ids in ALL_CHANGING_ROWS.json: only the productGapsNote hold. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C18",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-3091.00-L017c2.json",
+  "sha256": "1c8ea89c4673b6f847dff11dd70559b73daca6960eeffd76c6b053030a68b2bd"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-3091.00-L017c1.json",
+  "sha256": "3f64612c6d2ac66221a45ec52169e240b31affaa293778cc0344408272b374ad"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[5].product",
+   "text": "The sentence carried over from the certified row, 'an inspection or a repair can be written only as free text on a dated calendar event', is an absolute this review did not establish for every v1 free-text field (for example an expense description). The Asset Registry form and, on main, the Compliance equipment register were read and show no inspection-note field. The rating does not depend on 'only'."
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's and revision.ofSha256. Own leaf walk (scripts/check.py): 2 changed leaves outside revision (productGaps[5].status and .product), both listed with exact old and new; replaying them over the certified payload gives the new file; prior equals the certified revision; batch and authorSession unchanged; reason names C05 only. Only row 5125 changed status, partial to missing: judged on the duty (inspect equipment and make minor repairs, adjustments or maintenance; no record, report or order named) and the calendar note does none of it, so missing is right. Cites in the row read at 8d25008eae and, for calendar.controller.ts and the v1-modules hidden entries, at b7fa1bc74d: calendar write at bookings write, CalendarEvent model, Fixed assets, Evidence and automations hidden. Counts by script: 0 covered, 9 partial, 1 missing; the payload has no count sentence. No other string states a rating of any row in ALL_CHANGING_ROWS.json; records[4].basis names task 5125 without a rating. The appended sentence adds no listed absolute or law word. LEAN_OK and LANE_OK."
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C19",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-7011.00-L010c1.json",
+  "sha256": "41b9360ae067a675b26471c78e4ce9436be877f2b61fc17a05ed2d0e2efde073"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-7011.00-L010.json",
+  "sha256": "e8c435b6cc636e54d779980c2fa282630ebbfdf71232afb935048b226c20c887"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Outside this correction (rows not listed, unchanged): duties such as 4539 (escorting a tour) and 4538 (conducting educational activities) stay partial on a booking although the act is in person; for the coordinator to consider against the rating rule."
+ ],
+ "checked": "Original sha256 e8c435b6 matches the chunk and revision.of/ofSha256. Own script (review/scripts/verify.py): 2 changed leaves (productGaps[6].status and .product), equal to revision.changes; replay gives the new file; prior is null as the certified payload has no revision; batch and authorSession unchanged; reason names C05 only. Only duty 4553 changed, partial to missing. Judged myself: 'Assemble and check the required supplies and equipment prior to departure' (task_statements.csv line 11858) is assembling and inspecting; it names no stock record to keep, so the stock quantity is context and missing is right. 12 rows now 7 partial, 5 missing; the payload has no scopeStatement, productGapsNote or other count sentence. Cites read at pin 1ebd44cd4c: InventoryStock at schema.prisma:5844, marketplace.controller.ts:531-533 (storefront write, inventory/adjust), v1-modules.ts:342-350 (continental_ops, stock_counts). No new absolute or law claim. The records, journey step and roleAccess lines that name 4553 state no rating. LEAN_OK and LANE_OK run by me."
+}

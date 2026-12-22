@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C21",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-47-1011.00-L111c4.json",
+  "sha256": "ee723dab2f9fa8ef495c91bbeee1167b0312082779b8ae25953a2327d4be8e2f"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-1011.00-L111c3.json",
+  "sha256": "cff4825807295bda56eee1ae8353d19b8a8e2093dc8aa7cc9b178e80e5ec5a80"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[0].product",
+   "finding": "'mark done ... with the findings typed into its description' is wrong for KEYFLOW's own events: the drawer only displays the description (event-drawer.tsx:385-390 at 3603e636e; EXTRA_LESSONS L507/L508r2), so text is typed at creation (Google events excepted). The sentence is carried verbatim from the certified text, so it is minor."
+  },
+  {
+   "path": "coreDutiesSelectionNote",
+   "finding": "Names the tasks rated missing under the physical-act rule and the rating rule (11424, 11430, 11433, 11425, 11427) and does not add 20291. What it says is still true and it states no old rating of 20291; productGapsNote and scopeStatement carry the right count."
+  }
+ ],
+ "checked": "revision.of and ofSha256 against the certified L111c3 payload and the chunk sha256; own leaf walk (review/scripts/verify.py): 4 differing leaves (productGaps[0].status and .product, productGapsNote, scopeStatement), each listed with exact old and new, replay reproduces the file, prior equals the certified revision, batch and authorSession unchanged, reason names C05. Row 20291 judged against plan F4: inspecting work, equipment or sites names no record, report, log, order or request, so missing is right. Recount 0 covered, 9 partial, 6 missing matches both notes, and the two ID lists in productGapsNote match productGaps. Read the whole new row and checked at 3603e636e the calendar create, create dialog, event drawer, booking notes, contact note route, document taxonomy, generator, DocumentInstance, v1-modules and T&T premises cites. Checked journey, records, approvals[4], roleAccess[6] and toolsNote mentions of the row, and ran review/scripts/sweep.py: no sentence restates its old rating or another changing row's rating. lean_check LEAN_OK and lane_check LANE_OK run by me."
+}

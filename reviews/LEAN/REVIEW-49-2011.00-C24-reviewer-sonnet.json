@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C24",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-2011.00-L080c3.json",
+  "sha256": "52bad451802588a3b166fc6e3d5cada53e94f950b6c844fe281cd0143b136b1e"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-2011.00-L080c2.json",
+  "sha256": "b19043dbeafd5db6a7a2a58f6659f4587b5e72cc87dc3079e8531943677fae14"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 against the chunk file and the payload's sha256; own leaf walk and replay (review/scripts/rv.py): every difference outside revision is listed with exact old and new, replay gives the new file, prior equals the certified payload's revision, batch and authorSession unchanged; r c3; reason names C05 and C08a, the chunk's items. Status changes are exactly 11627, 11628, 11630, 11636, partial to missing. Judged each from the duty text and whole row: 11627 is spoken advice to customers (F6); 11628, 11630 and 11636 are testing acts whose task names no record, report, log, order or request (F4). The booking, notes, contact note, Gmail, SOP and Asset Registry only surround them; missing is right for all four. Counts 0 covered, 13 partial, 4 missing reproduce from productGaps in productGapsNote and scopeStatement. Appended sentences carry no new cite or new absolute; cites in the four changed rows were printed with git show at 961cb0909 (review/scripts/cites.py) and match. Searched the other strings (journey, records, roleAccess, approvals, notes, toolsNote, derivedFrom) and ALL_CHANGING_ROWS ids: no sentence still states an old rating. No sweep changes. LEAN_OK and LANE_OK."
+}

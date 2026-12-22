@@ -1,0 +1,159 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261222-A581-r1",
+  "ledgerSequence": "A581",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D66b-C14",
+  "timestampUtc": "2026-12-22T19:39:37Z",
+  "authority": "LC-D52a; LC-D66b (decisions/CL-OWNER-DECISION-20261222-D66-r1.json); plan scope/CL-CORRECTION-D66B-r2.json (review reviews/LEAN/REVIEW-CL-CORRECTION-D66B-r2.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "C14",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "35-1011.00",
+    "35-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-1011.00",
+      "title": "Chefs and Head Cooks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D66b-C14",
+      "authorBatch": "C14",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-35-1011.00-L061c5.json",
+        "sha256": "f1f5027f58cbe7e6dbd2329416fb8115fde3649bab8507e7e27ef2247f2b569b",
+        "bytes": 83198,
+        "driveFileId": "1nnBrI3goADqi2FRU174lEvkGhQV1krkp",
+        "receiptFile": "LEAN-35-1011.00-L061c5-receipt.json",
+        "receiptSha256": "e14d0e7c50e00e86e59f25139cfaf8e08b9f530c0152ece6d74499d36605e449",
+        "receiptDriveFileId": "107PmGBmnMYKM1H94Op-_MTqimoH2ZTHr"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C14",
+        "model": "claude-sonnet-5-6",
+        "result": "PASS",
+        "file": "REVIEW-35-1011.00-C14-reviewer-sonnet.json",
+        "sha256": "64f3916b668d01a85a993c495eab8305c99d210e476edb89a21edbef11b5db7c",
+        "branchPath": "reviews/LEAN/REVIEW-35-1011.00-C14-reviewer-sonnet.json",
+        "driveFileId": "1pRWffTcGbcgDO2K5q5q_2MwgYFeBjFRi",
+        "receiptSha256": "27207ad5e7d4de922f578e78b8f15c15719f1574c1372f781b5c48e28e8b848d",
+        "receiptDriveFileId": "1SAk_liQ6858KLqQVEYpYQ_yWRVGZsBY8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261218-A312-r1.json",
+        "payloadSha256": "ffacfdc9d1acd9d63316576f5d514eb05d18004f67797b2b5b884a279e20c81f",
+        "reason": "LC-D66b item (C05), LC-D66b item (C10a) correction (owner LC-D66b, live 2026-12-22); plan scope/CL-CORRECTION-D66B-r1.json"
+      },
+      "notes": {
+        "summary": "LC-D66b correction chunk C14. Superseding correction of the certified LEAN-35-1011.00-L061c4.json (sha256 ffacfdc9d1acd9d63316576f5d514eb05d18004f67797b2b5b884a279e20c81f, certified by CL-LEAN-20261218-A312-r1.json). Rows changed status, under LC-D66b item(s) C05, C10a: row 11128 partial to missing (F4-inspect-and-test-physical-things); row 11130 partial to missing (F4-inspect-and-test-physical-things); row 11133 partial to missing (F4-inspect-and-test-physical-things); row 11134 partial to missing (F9-food-preparation-hygiene); row 11135 partial to missing (F9-food-preparation-hygiene); row 11143 partial to missing (F9-food-preparation-hygiene). No other row changed status. The payload's revision r 'c5' lists 13 changes. Counts after: covered 0, partial 11, missing 9 (20 rows). Relevance tier A, as the payload declares. The payload keeps its original authorSession and batch. session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C14 (claude-sonnet-5-6) passed this exact sha256; lean_check LEAN_OK and lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Row 11129 (monitor sanitation practices) stays partial on a calendar event and a drafted document. The chunk does not list it and the plan leaves 35-xxxx monitoring rows to a later pass (observedOutOfScope), so it is noted, not held.",
+          "Preserved cites that are not refreshed (e.g. schema.prisma product lines, marketplace.controller.ts:531-542) match at the authoring pin 2476b5bfb (spot-checked) but have moved at main b7fa1bc74d."
+        ]
+      }
+    },
+    {
+      "id": "35-2011.00",
+      "title": "Cooks, Fast Food",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D66b-C14",
+      "authorBatch": "C14",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-35-2011.00-L076c3.json",
+        "sha256": "cfaa19cb15698b23827716a4e6fe3dad5b31a253f7ba1e319fd26f78d2f8870a",
+        "bytes": 65454,
+        "driveFileId": "19E6wbsywQC0JD1Ld93MbM-FfQkEqRPu-",
+        "receiptFile": "LEAN-35-2011.00-L076c3-receipt.json",
+        "receiptSha256": "b021e34c54dca11a7f3d3a52f2ad3a33206d91ca1ccb8b7d56902cfa6fc20288",
+        "receiptDriveFileId": "1zIwVtKJxMASgiow49DpRTCa-H-67OsvI"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C14",
+        "model": "claude-sonnet-5-6",
+        "result": "PASS",
+        "file": "REVIEW-35-2011.00-C14-reviewer-sonnet-recheck.json",
+        "sha256": "7d0e8b292a836dc5c5931637309a235e37e57a4b4fe28722e6bbfb147abe2e32",
+        "branchPath": "reviews/LEAN/REVIEW-35-2011.00-C14-reviewer-sonnet-recheck.json",
+        "driveFileId": "1AtR6LDPthdVvJDPvKV6o-yVL8rst3IZe",
+        "receiptSha256": "c67b4f493c23be9af5470a5c84c464ff0048e080adbedd1905919e717f40d795",
+        "receiptDriveFileId": "1UK31PoYBbVQ5Mxy1Rru6VV5j_9QiWk-C",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261217-A301-r1.json",
+        "payloadSha256": "2472a619fe519408c3cbe69f9378f1144f0d1c70426fd3e0c120fc8b6db019ac",
+        "reason": "LC-D66b item (C05), LC-D66b item (C10a) correction (owner LC-D66b, live 2026-12-22); plan scope/CL-CORRECTION-D66B-r1.json"
+      },
+      "notes": {
+        "summary": "LC-D66b correction chunk C14. Superseding correction of the certified LEAN-35-2011.00-L076c2.json (sha256 2472a619fe519408c3cbe69f9378f1144f0d1c70426fd3e0c120fc8b6db019ac, certified by CL-LEAN-20261217-A301-r1.json). Rows changed status, under LC-D66b item(s) C05, C10a: row 5053 partial to missing (F9-food-preparation-hygiene); row 5054 partial to missing (F9-food-preparation-hygiene); row 5056 partial to missing (F4-inspect-and-test-physical-things); row 5058 partial to missing (F9-food-preparation-hygiene); row 5060 partial to missing (F9-food-preparation-hygiene); row 5061 partial to missing (F9-food-preparation-hygiene); row 5062 partial to missing (F9-food-preparation-hygiene); row 5066 partial to missing (F9-food-preparation-hygiene). No other row changed status. The payload's revision r 'c3' lists 16 changes. Counts after: covered 0, partial 4, missing 8 (12 rows). Relevance tier A, as the payload declares. The payload keeps its original authorSession and batch. session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C14 (claude-sonnet-5-6) passed this exact sha256; lean_check LEAN_OK and lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+        "minorFindings": [
+          "Pre-existing sentence in productGaps[0] (kept unchanged): a search for kitchen display, order ticket and prep queue 'finds none'; productGaps[4] also says 'no kitchen queue on main'. True at the authoring pin 2476b5bfb, but stale at main b7fa1bc74d: apps/web/src/app/app/display/page.tsx has a Kitchen TV ticket list fed by KITCHEN_ORDER messages from apps/web/src/app/app/commerce/quick-sale/page.tsx:383. Quick sale is behind the D-263 store gate, so a new v1 outlet (the scope rated) is not offered it and no rating changes. Candidate for a later factual correction.",
+          "productGaps[9] opens 'Around it, as context only, as for 5060:', which reads awkwardly but is true.",
+          "Other preserved cites (schema.prisma product lines, marketplace.controller.ts:531-542) match at 2476b5bfb on spot check but have moved at main b7fa1bc74d."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-2011.00-C14-reviewer-sonnet.json",
+          "sha256": "c631757691e62a1d40b65ebad4ae452c9dfb4446d49a9353973881d1cf3cccfe",
+          "branchPath": "reviews/LEAN/REVIEW-35-2011.00-C14-reviewer-sonnet.json",
+          "heldPayloadSha256": "8fd7a2efcdbc82ccba1f72b6c8c05d74dbb7a8670445bd3b62f5fad3c86a883f",
+          "driveFileId": "1G6t1ttanFsMbhORcZfb75WUFGVlDO7MH",
+          "receiptSha256": "b0f8218877aadc82fdf366a5d29026159ed5878dfabebcaec4d7d633973dc1c0",
+          "receiptDriveFileId": "1Iq507oshv33PxrlMiZDltSIrxRXLaybo"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": null,
+    "status": "no follow-up file: the chunk lists no companion follow-up file",
+    "notes": [
+      "No follow-up row or amendment is written by C14."
+    ]
+  },
+  "batchNotes": [
+    "SUPERSEDING ledger: LC-D66b correction chunk C14 (2 occupations). Each entry supersedes the ledger that currently lean-certifies the occupation in state/ATLAS-STATE.json ledgersReplayed order; that ledger and payload sha256 equal the chunk list's and the payload's revision.ofSha256 (checked by script). The certified lean total stays 901.",
+    "Inputs: chunk list /home/user/work/d66b/chunks/chunk_C14.json (sha256 4439e48fa0b63ee8f226788f079ca68e90c0742d393cc512eb6d0b1541c7e209), which names plan r1 (r5); the plan of record is scope/CL-CORRECTION-D66B-r2.json (r6, sha256 6485dc1989eedd7027c5ea2d2b48bb858a673bbc78e248d7c975977df9e5c97f), whose batches differ from r1 only in C35.",
+    "HOLD then recheck: 35-2011.00 held in REVIEW-35-2011.00-C14-reviewer-sonnet.json. The held payload was rewritten in place under the same file name, so only the HOLD review is recorded.",
+    "Chunks C13-C24 are recorded in one session, one ledger each.",
+    "Recorder checks: every input sha256; tools/lean_check.py --onet LEAN_OK and tools/lane_check.py LANE_OK on each final payload; status changes compared with the superseded payload; Drive upload to Claude/ of every final payload and review file (HOLD reviews included) with byte-equal readback, receipts via tools/make_receipt.py (stage LEAN_CERTIFIED), each receipt uploaded and read back byte-equal. Recorder model: claude-sonnet-5-6."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 901,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261222-A580-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 901
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

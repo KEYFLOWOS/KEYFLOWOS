@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C15",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-3041.00-L107c3.json",
+  "sha256": "bb04debad83d1f5027e8c6848319ff2d94a3a29afe8ce1db4ce5428b41531fdd"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-3041.00-L107c2.json",
+  "sha256": "d014d15fd688916bfb16016c24073d7c552e2180714684c53b69f1a05f34b9e1"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "text": "The 'Under it' list omits partial rows 11154 and 11162 (also omitted before this revision; no count is stated)."
+  }
+ ],
+ "checked": "Recheck of the fixed 35-3041.00 payload (bb04deba): original L107c2 sha256 d014d15f matches revision.ofSha256; review/scripts/rv.py rerun: revision.prior, batch, authorSession and reason items (C05, C10a) right; 7 changed leaves outside revision, all listed; replay over L107c2 gives the file, key order kept; the status changes equal the chunk's (11152, 11150, 11151 partial to missing; now 0 covered, 6 partial, 8 missing, and the note's 8 missing ids match). Held point fixed: productGapsNote now reads 'the sign-off that a procedure check was done', which matches the only sign-off row, 11158; the listed new value equals the field. Searched all strings for side-work and sign-off wording: no other restatement of the old reasoning. Ratings, cites and other sections are as judged in the first review (same leaf paths and product-text diffs). lean_check: LEAN_OK; lane_check: LANE_OK.",
+ "holdReview": {
+  "file": "REVIEW-35-3041.00-C15-reviewer-sonnet.json",
+  "sha256": "b71f5fc134d6deec0adbdb597c1eda5a44893266a246e17b13f776bdab43bd27"
+ }
+}

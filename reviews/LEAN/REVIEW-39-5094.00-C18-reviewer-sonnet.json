@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C18",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-5094.00-L044c2.json",
+  "sha256": "636b1ae5ff8942565f85b41c126f6da12a8b4404eef7f5629c02a8bdf5bafdf1"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-5094.00-L044c1.json",
+  "sha256": "30b71d9b6cf0ebe7f18c2fad75a2ff24158cfa37ddee26ad1d9761d581c1c7c7"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps (8069, 8075, 8080, 8081, 8086)",
+   "text": "Outside this revision: these rows stay partial although their own text says the sterilizing, treatment, waxing or tinting is physical work. They are not listed in the chunk, so they were rightly left unchanged; the orchestrator may wish to queue them for a residual read."
+  },
+  {
+   "path": "productGaps[5].product",
+   "text": "The unchanged workaround wording says 'the skin condition seen' can be typed into booking or contact notes. The appended sentence adds no storage or proposal of a health datum and the rating does not rest on it; how much health detail a salon may keep stays open (D-395, OQ-A2-03, as scopeStatement says)."
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's and revision.ofSha256. Own leaf walk: 6 changed leaves (status and product of rows 8071 and 8072, productGapsNote, scopeStatement), all listed with exact old and new; replay gives the new file; prior equals the certified c1 revision; batch and authorSession unchanged; reason names C05 and C08a. 8072 judged: examining the skin with lamps or visors to evaluate it is a physical inspecting act, the task names no record, so missing is right; the notes, Bookings tab and contact note surround it. 8071 judged: demonstrating care and recommending a regimen are shown and spoken advice; booking notes and a product invoice line do none of it, so missing is right (the plan's F6 lists it with 8754; its wording about goods is narrower than skin care, but the general rating rule gives the same result). Cites in rows 8071 and 8072 read at the payload pin 6a29120308: booking notes route and textarea, contact Bookings tab, contact note route, ContactMedia model and its create in crm-import, review request on booking.completed. ContactMedia create search also run at b7fa1bc74d. Counts by script 0 covered, 10 partial, 3 missing match productGapsNote and scopeStatement. Read scopeStatement, coreDutiesSelectionNote, records, journey, approvals, ownedEventsNote, roleAccess: none restates an old rating; 'covered by 8071 and 8077' means the task 8082 is subsumed, not a rating. No new listed absolute or law word in the appended sentences. LEAN_OK and LANE_OK."
+}

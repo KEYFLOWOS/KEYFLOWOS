@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C22",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-47-1011.03-L072c5.json",
+  "sha256": "67448c5212c2c28c5b47ff8acef3732e8611ae66ab71e82dcd658f9e5995d96a"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-1011.03-L072c4.json",
+  "sha256": "c494d5ef0dc04096e0c9e966d9e46dc4fc72efa0718996e95df3dc4961524e7d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps 17728, 17727",
+   "reason": "Note only, outside this correction: assessment rows stay partial on booking notes and custom fields; 'assess' is not an F4 verb and the plan lists no change for them."
+  }
+ ],
+ "checked": "47-1011.03 solar installation manager. c4 sha256 c494d5ef matches chunk and revision.of/ofSha256; revision.prior equals c4's revision; batch and authorSession unchanged; reason names C05. Own leaf walk (review/scripts/rv.py): 3 leaves differ (productGaps[5] status and product, scopeStatement), each listed with exact old/new; replay over c4 gives c5. Row 17731 (task_statements.csv:13651, start systems up for testing or customer implementation) read with its whole row and journey step: a physical start-up and testing act naming no record; booking, notes, status and invoice do no part of it, so missing is right. No other status differs; script count 7 partial, 4 missing, 0 covered matches scopeStatement and its four named missing rows. Every non-status string outside revision searched for restated ratings, counts and ids in ALL_CHANGING_ROWS.json: none still states the old rating (the roleAccess match on 2230 is a commerce.controller line number); records, journey, roleAccess, approvals and owned-event notes on start-up/commissioning read. Cites in the 17731 product text read with git show at 9f09892fa (the payload's sources.product pin) and each points at what is said; schema.prisma has no 'serial' there. lean_check LEAN_OK; lane_check LANE_OK."
+}

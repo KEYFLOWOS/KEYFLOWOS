@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C21",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-43-5041.00-L055c2.json",
+  "sha256": "ece3585a0a07ca62e7e0aa1d87d046befa8eca696e866f9dcc532e3053e91b4b"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-5041.00-L055c1.json",
+  "sha256": "788de44c734964444eb5945ce9a644ccaffecc61b44f26625974ac5ecfd0568a"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of and ofSha256 against the certified L055c1 payload and the chunk sha256; own leaf walk (review/scripts/verify.py): 4 differing leaves (productGaps[5].status and .product, productGapsNote, scopeStatement), each listed with exact old and new, replay reproduces the file, prior equals the certified revision, batch and authorSession unchanged, reason names C05. Row 11313 judged against plan F4: meter inspection for tampering and damage names no record, report or log, so missing is right. Recount 0 covered, 9 partial, 2 missing matches both notes. Read the whole new row; its booking-notes, calendar-create and v1-modules cites read at 9f09892fa (booking notes and calendar create also at b7fa1bc74d). Read the whole payload and ran review/scripts/sweep.py: no sentence restates 11313's old rating or another changing row's rating. lean_check LEAN_OK and lane_check LANE_OK run by me."
+}

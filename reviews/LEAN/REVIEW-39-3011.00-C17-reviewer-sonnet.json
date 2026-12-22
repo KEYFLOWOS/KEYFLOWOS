@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C17",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-3011.00-L047c4.json",
+  "sha256": "a1a40a10ed233f93846c4ba08ffc4bbc253ea9d8d330deaefa00df291b0ed789"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-3011.00-L047c3.json",
+  "sha256": "e99a2c604f913aee9d34b7cbf9af236dc4710312947f57f89f79027aa0581e53"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "scopeStatement still lists 'equipment checks' among the parts general records could carry as free text; it states no rating and stays true of the calendar event, but reads oddly beside 4451 now missing.",
+  "productGapsNote chains 'and the fifth ..., and the sixth ..., and the seventh ...', which is hard to read."
+ ],
+ "checked": "Gambling dealers. Original sha256 equals the chunk's (e99a2c60...); revision.of/ofSha256 name it; r c4; reason names exactly C05. Own leaf walk (review/scripts/rv.py): 4 changed leaves (productGaps[2].status and .product, scopeStatement, productGapsNote), all listed with exact old/new; replay over the original gives the new file exactly; prior equals the original revision; batch and authorSession unchanged. Only row 4451 changes status (partial to missing), as the chunk lists. Judged against the rating rule with the task text (task_statements.csv:11493): inspecting cards and equipment is an inspecting act with no record named; the free-text calendar event is context only, so missing is right. Read at b7fa1bc74d: calendar.controller.ts write route at bookings write, create-event-dialog payload, Staff preset in team/page.tsx, CalendarEvent model (no recurrence, checklist or equipment field), v1-modules.ts fixed assets, evidence and automations entries. Counts recounted: 0 covered, 4 partial, 7 missing, matching both count sentences; the seven missing in the note (four gaming, 4457, 20133, 4451) add up, and the workarounds it lists for partial rows (calendar events, journal entries, invoice payments, staff skills) each still appear in one of 4453, 4456, 4462, 4464. Records, journey, roleAccess and approvals read: no old rating restated. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

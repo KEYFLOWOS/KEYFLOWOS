@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C13",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-33-1021.00-L236c2.json",
+  "sha256": "4e48f15aff31cfa2c6dff386df4882f241801a24fb5c6903a8fffb938c73ed25"
+ },
+ "originalPayload": {
+  "file": "LEAN-33-1021.00-L236c1.json",
+  "sha256": "eb886ad8fcfeb1341747922f0f3fb83672084e087499db9ea35c0c90705c3e1e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    1,
+    "product"
+   ],
+   "text": "Under 'context only' the row still says the LC-D57 register caps a row it supports at partial, though the row is now missing; true as a rule statement but no longer bears on the rating."
+  },
+  {
+   "path": [
+    "siblingCheck",
+    1
+   ],
+   "text": "The key differingSiblings (count 10) now lists siblings that agree with the row; the rule text says so."
+  },
+  {
+   "path": [
+    "productGaps",
+    1,
+    "product"
+   ],
+   "text": "Pre-existing wording 'drafted as a generated document drafted with the document generator' is duplicated."
+  }
+ ],
+ "checked": "revision.of/ofSha256 match the chunk file and the payload's sha256 (eb886ad8). Own leaf walk and replay: 5 changed leaves (row 22916 status and product, productGapsNote, siblingCheck[1].thisStatus and .rule), all listed with exact old/new; replay gives the new file exactly; prior, batch and authorSession kept; reason names only C05. O*NET task 22916 read: keeping fire suppression equipment in good condition by periodic checks is inspecting and upkeep, names no record or schedule, so missing is right. productGaps recounted by script: 0 covered, 9 partial (ids match the note), 21 missing, 30 rows; the note says nine. The 10 differingSiblings of siblingCheck[1] are labelled missing and none is changed by this pass. The statement that L095c1 20130 and L102c1 4137 move to missing matches ALL_CHANGING_ROWS.json. Changing-row ids swept in every string: the other mentions are the dated sibling labels (rows 22936, 22933, 22932 and siblingCheck lists), accepted by the brief, and Asset Registry references to row 22916 that stay true. The row's context text is carried over unchanged; sampled cites read at pin c992361c58 and main hold at the pin. lean_check LEAN_OK; lane_check LANE_OK."
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C17",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-37-2021.00-L045c4.json",
+  "sha256": "23424b732c00050312a755d209949c918a06ebf22d6e9f39537b720f3ff4c33a"
+ },
+ "originalPayload": {
+  "file": "LEAN-37-2021.00-L045c3.json",
+  "sha256": "49470201b571863919cc526f6c23f1351496b46207b5c68a6ce964a035e39ad7"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "productGaps[4].product ends 'Inspecting is physical work', repeating the new opening sentence."
+ ],
+ "checked": "Pest control workers. Original sha256 equals the chunk's (49470201...); revision.of/ofSha256 name it; r c4; reason names exactly C05. Own leaf walk (review/scripts/rv.py): 4 changed leaves (productGaps[4].status and .product, scopeStatement, productGapsNote), all listed with exact old/new; replay over the original gives the new file exactly; prior equals the original revision; batch and authorSession unchanged. Only row 7975 changes status (partial to missing), as the chunk lists. Judged against the rating rule with the task text (task_statements.csv:11322): inspecting premises is an inspecting act and names no record; booking, notes and Bookings tab are context only, so missing is right. Read the row's cites at b7fa1bc74d: bookings.controller.ts status/create-invoice/notes/public create, Booking.staffId and location, booking-form submit, drawer Notes, contact bookings page, ContactMedia create in crm-import (the one create found by grep). Counts recounted: 0 covered, 8 partial, 2 missing, matching scopeStatement and productGapsNote. Read the records, journey, roleAccess, approvals and selection note for a restated old rating: none found; searched all strings for ALL_CHANGING_ROWS ids (7975 the one real hit). lean_check: LEAN_OK; lane_check: LANE_OK."
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C22",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-47-2152.04-L064c3.json",
+  "sha256": "5e120d782d9a2cc742f7767fcced6c7b2d133702db9847048665112f1e4a54ab"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-2152.04-L064c2.json",
+  "sha256": "508c6b704e4ca8f7f444ca750caed2722cae19dc69e49e787b2c07d923060521"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps 17776, 17767",
+   "reason": "Note only, outside this correction: installation and maintenance rows stay partial on bookings and expenses although the duties are physical; unchanged here and no status change is listed for them."
+  },
+  {
+   "path": "productGaps[1].product (17773)",
+   "reason": "Pre-existing duplicated words 'with operations write at operations write'; unchanged by this revision."
+  }
+ ],
+ "checked": "47-2152.04 solar thermal installer. c2 sha256 508c6b70 matches chunk and revision.of/ofSha256; revision.prior equals c2's revision; batch and authorSession unchanged; reason names C05 and C08a. Own leaf walk (review/scripts/rv.py): 5 leaves differ (productGaps[0] and [2] status and product, scopeStatement), each listed with exact old/new; replay over c2 gives c3. 17782 (task_statements.csv:14117, test operation of mechanical, plumbing, electrical, control systems): a testing act naming no record, so missing is right; a note field for typed results does not do the test. 17786 (:14122, demonstrate procedures to system owners): shown advice; the visit, Gmail email and SOP draft surround it, so missing is right. Script count 5 partial, 3 missing, 0 covered matches scopeStatement. Strings outside revision searched for old ratings and reasoning, including the out-of-scope duty notes that mention the 17782 commissioning/test record, records, journey, roleAccess and approvals: none restates a rating. Cites in both rewritten rows read with git show at 9f09892fa (the payload's sources.product pin), including the calendar dialog and drawer, CalendarEvent fields, v1-modules evidence/automations, Gmail DTO without attachment, SOP taxonomy line and DocumentInstance; all match. lean_check LEAN_OK; lane_check LANE_OK."
+}

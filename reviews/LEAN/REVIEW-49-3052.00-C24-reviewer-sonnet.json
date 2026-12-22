@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C24",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-3052.00-L082c4.json",
+  "sha256": "fcb95211021afdafd3a8ff6e177f7307f178173db1d9f0a3ea9ff4916ee62974"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3052.00-L082c3.json",
+  "sha256": "cbd549034e215aee5933b9bfdc5de4f1681d4f1aa9b3927e4deedbd70f69a1dd"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 against the chunk file and the payload's sha256; own leaf walk and replay (review/scripts/rv.py): every difference outside revision is listed with exact old and new, replay gives the new file, prior equals the certified payload's revision, batch and authorSession unchanged; r c4; reason names C05 only, the chunk's item. Status changes are exactly 20651, 8354, 8356, partial to missing; 8355 was already missing and 8353 and 23934 are untouched. Judged each from the duty text and whole row: 20651 (mount, balance, change or check tyres), 8354 (connect test panels and measure engine indicators) and 8356 (reassemble and test subassemblies) are physical or inspecting acts that name no record; stock, invoice lines, booking notes and COMPLETED status only surround them. Counts 0 covered, 2 partial, 4 missing reproduce from productGaps. Appended sentences carry no new cite or new absolute; cites in the three changed rows were printed with git show at 961cb0909 (plans.ts at d37089a71f) and match. Searched journey, records, roleAccess, approvals, notes and ALL_CHANGING_ROWS ids: the references to rows 8356, 20651 and 8355 state no rating; the scopeStatement holds no rating count. No sweep changes. LEAN_OK and LANE_OK."
+}

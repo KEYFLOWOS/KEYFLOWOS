@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C14",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-1011.00-L061c5.json",
+  "sha256": "f1f5027f58cbe7e6dbd2329416fb8115fde3649bab8507e7e27ef2247f2b569b"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-1011.00-L061c4.json",
+  "sha256": "ffacfdc9d1acd9d63316576f5d514eb05d18004f67797b2b5b884a279e20c81f"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "text": "Row 11129 (monitor sanitation practices) stays partial on a calendar event and a drafted document. The chunk does not list it and the plan leaves 35-xxxx monitoring rows to a later pass (observedOutOfScope), so it is noted, not held."
+  },
+  {
+   "text": "Preserved cites that are not refreshed (e.g. schema.prisma product lines, marketplace.controller.ts:531-542) match at the authoring pin 2476b5bfb (spot-checked) but have moved at main b7fa1bc74d."
+  }
+ ],
+ "checked": "revision.of/ofSha256 match the chunk and the file on disk; prior equals the old revision; batch and authorSession unchanged; reason names C05 and C10a. Own leaf diff: no unlisted and no extra listed change; replaying revision.changes gives the new file. The six chunk rows 11128, 11130, 11133, 11134, 11135, 11143 are partial->missing and no other status moved. Each was read against its O*NET task and row text: three inspecting/checking acts naming no record (F4), and instructing, demonstrating and decorative display (F9); all agree with the rating rule. scopeStatement's 11 partial / 9 missing and its nine ids reproduce from productGaps. Other prose (journey, records, roleAccess, notes, follow-ups) was searched for the old ratings and none found. LEAN_OK and LANE_OK. New sentences add no unsupported absolute or law claim."
+}

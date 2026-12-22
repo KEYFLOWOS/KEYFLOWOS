@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C19",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-6011.00-L042c2.json",
+  "sha256": "597372427e9b750cb1dd25fece21a878c9d0fcf3bd757bb9fac8db9750fa0a58"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-6011.00-L042c1.json",
+  "sha256": "d7dd9b3ff4399cd058eefb76d903ddcb4bc27c38702c312be0015033e2a9ecd2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Outside this correction (rows not listed, unchanged): duties 2323 (cleaning lobbies) and 2319 (acting as security) stay partial on a calendar event or note although the act itself is physical or in person; for the coordinator to consider against the rating rule."
+ ],
+ "checked": "Original sha256 d7dd9b3f matches the chunk and revision.of/ofSha256. Own script (review/scripts/verify.py): 4 changed leaves (productGaps[10].status and .product, productGapsNote, scopeStatement), equal to revision.changes; replay gives the new file; prior equals the c1 revision; batch and authorSession unchanged; reason names C05 only, as the chunk does. Only duty 2328 changed, partial to missing. Judged myself: 'Inspect guests' rooms to ensure that they are adequately stocked, orderly, and comfortable' (task_statements.csv line 11829) is an inspecting act naming no record, so a calendar event is context and missing is right. Recount: 13 rows, 9 partial, 4 missing, 0 covered, matching both count sentences; all four missing rows name a workaround. Cites read at pin 6a29120308: calendar.controller.ts:449-450 (bookings write), CalendarEvent 3029-3089 (no recurrence field), Service 3794-3818 (no units). No new absolute or law claim. Searched all strings for 2328 and for other ids in ALL_CHANGING_ROWS.json: the records, coreDuties and followUp text state no old rating. LEAN_OK and LANE_OK run by me."
+}

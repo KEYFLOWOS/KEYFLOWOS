@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C23",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-47-4099.03-L095c4.json",
+  "sha256": "f07442bec5608bd76d5d85ac25e99244a15e3b525132b6fb3087c5aaff9377e7"
+ },
+ "originalPayload": {
+  "file": "LEAN-47-4099.03-L095c3.json",
+  "sha256": "5bc71cd948bbf3358aa3c120718468b607589f6243761e24786f620cfeb23f67"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    1,
+    "status"
+   ],
+   "text": "Not a change in this revision and not a hold: 21205 (determine air leakage with a blower door) stays partial on a booked visit and booking notes, although it reads as a testing act of the same kind as 21204. The chunk and plan do not list it (it is not in residualReview.F4, whose verb list has no 'determine'), so the corrector rightly left it. Suggest the plan owner re-read it against the RATING RULE."
+  }
+ ],
+ "checked": "revision.of/ofSha256 match the chunk file and the recomputed sha256 of L095c3; own leaf walk (review/scripts/verify.py): 4 changed leaves (status and product of productGaps[0] 21204 and productGaps[2] 17787), all listed with exact old/new, replay over L095c3 gives L095c4 exactly, prior equals L095c3's revision, batch and authorSession unchanged, reason names C05 only. Flips are exactly 21204 and 17787, partial to missing. Judged both from duty text and whole row: testing gas appliances and inspecting buildings are acts that name no record, report, order or request; visit booking, notes, contact note and quote lines do no part of them. Recounted 0 covered/7 partial/3 missing; scopeStatement's 'No row is covered' holds, and the payload states no partial/missing totals. Checked approvals ('no test record or job hold exists (productGaps 21204)'), journey, records, roleAccess and the timing note for old-rating statements: none. Read the rows' cites with git show at 3c68a23450 (bookings.controller.ts:170-179, 204-209; schema.prisma:3592-3602, 3870, 3883-3884; booking-form.tsx:245-260; booking-detail-drawer.tsx:522-545; crm.controller.ts:1042-1045) and re-ran the 21204 term search over apps and packages with git grep: matches are the whistleblower text, the 'bLowered' test ids and the 'prior-value' comments, as stated. Sweep: the numbers 341 and 2230 that match changing row ids are code line numbers. lean_check LEAN_OK; lane_check LANE_OK."
+}
