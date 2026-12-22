@@ -15,3 +15,4 @@ export * from './growth-marketing';
 export * from './genesis-mission';
 export * from './financial-ingestion';
 export * from './sync-reconciler';
+export * from './entity-matcher';
