@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L515",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9011.00-L515.json",
+  "sha256": "2660d88c9082b8e9d3ddabb263d3dc5be6369c8fbff88e6a88ae9187870ed7de"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5fcdaf357d16a9fff03245cca45135e19d8e50a4bdf3d08ebe582f7474fb8dea",
+  "verdict": "PASS"
+ },
+ "result": "HOLD",
+ "checked": "51-9011.00 only. Hash matched; lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK. O*NET by script: 24 tasks (task_statements.csv:17237-17260, 23 Core, 1 Supplemental), text, type, IM, row cites, order and ranks match; 216 rating rows (151634-151849); 8 software rows (Hot 6, In Demand 4); description row 908; 0 emerging tasks; related rows 16762-16781 (16762, 16763 ordinals; 16774 is 51-9023.00); relevance rows 908 and 1284; scope row 654. Recount: 0 covered, 2 partial, 22 missing. Pin c4af3883464d1fae70805dde6629468882aaec6e read from a git archive, nothing checked out; git diff --stat 31d2a6d2f5..c4af388346 lists 2 files (commerce-hub.tsx and a test), neither cited. Full-path and short cites of both payloads printed and read. 12342 partial on recording only; 12354 task names a stock the business keeps, storefront is on the permission grid (team/page.tsx:93, 582-589), and every stockMovement writer and reasonCode was read (SET, EXCEL_IMPORT, TRANSFER, SHIP, PO_RECEIPT, SALE, SHEET_SYNC, adjust). Certified precedent rows named in the dossiers matched payload sha256, batch, status, task text and ledger by script (149 full mentions, plus 2 back-references). Holder claims read in file: L046, L207, L083, L317, L265, L055, L004, L040, L425, L186, L423, L003, L017, L207 hazardous stock, L200, L443; MD-INV-BATCH items at the pin; ingredient lot per batch unheld. Calendar dialog defaults to Private; the owner still reads it (calendar-permission.service.ts). Own regex: 3,431 files; 0 lines for reactor, kettle, devulcani, viscosit, centrifug, chemical; WORK-LEDGER 106/361/171, 0 rows; emit 0, booking 14, inventory 3; onboarding replay; follow-up index 568 files, 789 entries, chemical 22, reactors 1. Absolute-word sentences listed by script and sampled against code; bracket and string-end scan clean; no health or exposure datum, no chemical or safety rule stated as fact. Follow-ups (no new row, no amendment): PASS.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "records[3].fields[2] ('Supplies ... held as stock') says 'each movement with one of six reasons including Initial Stock Count, a note, and the member who made it'. False on all three counts, and the same sentence held L514 51-4021.00. Only the manual Adjust path takes the six reasons (inventory-command-center.tsx:1965-1972; marketplace.service.ts:3039-3065). A set from the Inventory page writes reasonCode SET with no note (marketplace.service.ts:592, 643-659); the Excel import writes EXCEL_IMPORT with a note and no createdBy (same lines); transfers write TRANSFER (3193-3198); PO receipt, shipping, delivery-note and sheet-sync writers carry PO_RECEIPT, SHIP, SALE and SHEET_SYNC. A note is required only for a Manual Adjustment (marketplace.controller.ts:630).",
+   "fix": "Say: 'each manual adjustment with one of six reasons including Initial Stock Count, a note (required for Manual Adjustment) and the member who made it; other movements, such as a new stock record or an Excel import, carry their own reason codes'. Row 12354's adjustment sentence is correctly scoped and can stay."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12354: 'a stock record at or below its reorder level shows a Low Stock badge'; at zero the badge is Out of Stock (inventory-command-center.tsx:96-101).",
+   "fix": "Say 'above zero and at or below'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12354 does not say where reorder level and cost per unit are set: the page's Add Stock sends product, location and opening quantity (inventory/page.tsx), so the Excel import is the page's path for them.",
+   "fix": "Name the import path."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json amendsDraftsNote counts the L265 amendment (broadcast transmitter readings) as already holding a chemical batch's log; neither it nor row 12342 says this is by analogy (row 12342 says so for L317).",
+   "fix": "Add 'by analogy'."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says every rested-on store, Text custom fields included, is 'reached from a v1 page named on the row'; row 12342 names only the controller and DTO for custom fields.",
+   "fix": "Name a page or drop custom fields from that sentence."
+  }
+ ]
+}

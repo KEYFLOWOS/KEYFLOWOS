@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L515",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-9011.00-L515r2.json",
+  "sha256": "8db8ac25c9f0dab34f8f49ed95d857d8f8bd2aff94a4a1fec3283fa6fbb01201"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5fcdaf357d16a9fff03245cca45135e19d8e50a4bdf3d08ebe582f7474fb8dea",
+  "verdict": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 51-9011.00 r2 against r1 (2660d88c…) after the HOLD. Hashes of r2 and followups.json matched (followups.json unchanged since its r1 PASS; not re-reviewed). Recursive diff: only batch, records[3].fields[2], productGaps[4].followUp (row 12342), productGaps[23].product (row 12354), productGapsNote, timing.r2Utc and the revision block changed; 24 rows, 0 covered, 2 partial, 22 missing, no status changed. Read at KEYFLOWOS c4af388346 by git show: marketplace.service.ts:588-659, 3039-3070, 3193-3198, 3280-3361; marketplace.controller.ts:630 and the inventory routes; inventory-command-center.tsx:95-110, 272, 396-457, 1363-1372, 1965-1972; inventory/page.tsx:142-167, 213-227; every stockMovement.create writer; StockMovement schema; getInventoryAlerts; web senders of reorderAt and costPerUnit; v1-modules.ts store, procurement and connections entries. The hold is fixed: six reasons, note and member are scoped to manual adjustments, note required only for Manual Adjustment, Inventory-page set stores a member and no note, Excel import a note and no member. Badge thresholds, Add Stock body, Excel import path and columns, L265 'by analogy' and the productGapsNote wording verified. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK (r2 with 51-6062.00), bracket and string-end truncation scan clean. O*NET facts and unchanged text rest on the r1 review; they did not change.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "records[3].fields[2] 'other movements ... carry their own reason codes' is not true of every writer: the store checkout writes a 'sale' movement with no reasonCode (apps/server/src/modules/site/store-order.service.ts:2217-2225; StockMovement.reasonCode is optional). That path is the Store checkout, hidden in v1 (packages/shared/src/v1-modules.ts:357-374), and both named examples are correct.",
+   "fix": "Say 'other movements on this page' or drop 'their own reason codes' to the two named examples."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 12354: the alerts clause now follows the Out of Stock badge, but alerts skip any stock record with no reorder level (fulfillment-po-inventory.delegate.ts:515; inventory-command-center.tsx:1372).",
+   "fix": "Say 'and, where a reorder level is set, appears on the page's alerts'."
+  },
+  {
+   "severity": "minor",
+   "text": "timing.r2Utc start and end are the same second, so it does not measure the revision."
+  }
+ ]
+}
