@@ -18,7 +18,16 @@
 /.github/workflows/ @SaCH-PRO
 
 # Test-census guards (FU-K12-P41-PROBE-RACE): owner-reviewed by convention (this requests the owner;
-# the main ruleset does not require code-owner review)
+# the main ruleset does not require code-owner review until scripts/governance/apply-ruleset-hardening.sh --apply is executed)
 /apps/server/src/core/config/test-coverage-gating.spec.ts @SaCH-PRO
 /apps/server/src/core/config/test-file-census-hermetic.spec.ts @SaCH-PRO
 /apps/server/test/helpers/tracked-test-files.js @SaCH-PRO
+
+# Executable Constitution & Governance Control Plane (Wave A)
+/packages/shared/constitution/ @SaCH-PRO
+/scripts/ci/ @SaCH-PRO
+/scripts/os/ledger-sizes.mjs @SaCH-PRO
+/scripts/agent-control/ @SaCH-PRO
+/scripts/governance/ @SaCH-PRO
+/.claude/ @SaCH-PRO
+/.githooks/ @SaCH-PRO
