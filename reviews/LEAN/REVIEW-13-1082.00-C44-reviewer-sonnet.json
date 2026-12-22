@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C44",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-13-1082.00-L066c3.json",
+  "sha256": "379884eb0165ab00e64cefbe90aad40bf6be14e5705555acb4c3f48f1d4ff4cf"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1082.00-L066c2.json",
+  "sha256": "a72de90ab479207937821f8bf47ebf610769c2dcce96471754d470e100943fb6"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Row 21474: 'partial on the written progress and cost tracking reports' rests on expense, bill and P&L records; the row itself says no per-project cost tracking or progress report is held and names no page that writes a progress report. Wording follows plan item C23a.",
+  "approvals 'Send a budget estimate or quote to the client' and roleAccess revenue 'tasks 21463, 21474, 21481: quotes and invoices' still sit 21474 beside quotes; neither states a rating, so not changed by this pass.",
+  "Row 21474 product now begins with a lower-case 'the'."
+ ],
+ "checked": "3 changed leaves (21466 status and product, 21474 product); only status change is 21466 partial to missing. Read O*NET 31.0 text of 21466 and 21474: 21466 is developing/updating a plan with no separate written record, so missing under F8; 21474 stays partial and its new text drops the quote as a budget estimate on LC-D63b (not an open question). Cites in both rows read at pin 9f09892fa (taxonomy 201/206/248, commerce 914-921, 1259-1260, 1291-1297, expenses 163-168, reports 73-74, schema 4368-4369 and 4497, v1-modules 278-287 and 517). 15 partial / 5 missing; no count string in the payload to update. Every ALL_CHANGING_ROWS id searched across all strings outside revision: 21466 appears in records[0].basis and roleAccess[2].why, neither states a rating. Own script review/scripts/rv.py: leaf walk outside revision equals revision.changes (exact old/new), replay over the certified payload gives the new file, ofSha256 matches the chunk and the disk file, prior, batch and authorSession unchanged, reason names exactly the chunk items. lean_check LEAN_OK and lane_check LANE_OK."
+}

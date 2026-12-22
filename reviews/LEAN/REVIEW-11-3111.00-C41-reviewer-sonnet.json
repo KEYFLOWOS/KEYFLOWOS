@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C41",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-3111.00-L191c1.json",
+  "sha256": "424b9c7583149e73ab58bfe4c6ef9ec077ace21328d25f98f161cbaa99b58983"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3111.00-L191r2.json",
+  "sha256": "954be9336f40aec3d756c87137281c4db205edf4828e18ff848f4438144e45cc"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    8,
+    "product"
+   ],
+   "text": "The new 'Not held: a shift or station rota, cover, and a duty list per member' holds at the pin, but it does not mention what v1 does near it: weekly bookable hours per staff member (Availability, schema.prisma:3829-3840)."
+  },
+  {
+   "path": [
+    "productGaps",
+    8,
+    "followUp"
+   ],
+   "text": "The row now says no rota is held, and its followUp (unchanged) names FU-ATLAS-WORK-ASSIGNMENT, not the L004 draft FU-ATLAS-SHIFT-ROTA that the office-supervisor dossier references for schedules."
+  },
+  {
+   "path": [
+    "productGaps",
+    8,
+    "status"
+   ],
+   "text": "Partial follows plan C21 F7 and is the arguable end of it (the plan says so): a booking needs a contact and a service, so much pay and labour-relations staff work has no booking. The row states this."
+  },
+  {
+   "path": [
+    "roleAccess"
+   ],
+   "text": "The manager's bookings-write reason (unchanged) names calendar orientations and hearings, not naming staff on a booking, which the 3270 partial now rests on."
+  }
+ ],
+ "checked": "Payload and certified L191r2 sha256 match the chunk and revision.of/ofSha256. Own script review/scripts/rv.py: leaf walk outside revision shows the changes all listed with exact old/new (productGaps[8] status and product, productGapsNote, timing.correctionUtc); replay over L191r2 gives the new file; prior equals L191r2's revision; batch and authorSession unchanged; reason names C21 only. 3270 missing->partial judged against F7: duty names coordinating staff work; the rated compensation and benefits manager holds bookings write in roleAccess; planning, directing, supervising stay missing inside the row. No other status changed. Counts 0/7/15 and both id lists match productGaps by script. Read at a5c478be0d: bookings.controller.ts:204-208, schema.prisma:3866/3868/3870, booking-form.tsx:245, team/page.tsx:582-589, crm.controller.ts:1279-1282, calendar.controller.ts:448-450, create-event-dialog.tsx:165-174, event-drawer.tsx:302-306. 'Not held' claim: word search for rota/roster in apps and packages (compute-engine roster solver and unrelated hits only, no stored rota) and a schema model-name search for Shift/Rota/Roster/Schedule/Duty/TimeOff/Leave (ScheduledAgentJob only). New absolute 'staff work that serves no contact has no booking' follows from the required contactId. Sweep: searched every string for all ids in ALL_CHANGING_ROWS.json; no sentence restates an old rating; the reverse-check sentence drops 'supervising', consistent with 3270 leaving the missing list. lean_check LEAN_OK; lane_check LANE_OK."
+}

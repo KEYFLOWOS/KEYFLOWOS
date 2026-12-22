@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C47",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-2013.00-L050c1.json",
+  "sha256": "17135a2cb560527e5b28a03316e9094a3d574005ac0939a0a76505f76aa10018"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2013.00-L050r2.json",
+  "sha256": "4c6c61c459f05593bdd9584a531a2af13c28078b9779aa209b99a28d3822eea4"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[9501,9508]",
+   "finding": "Not listed in the chunk and unchanged: 9501 (menu planning) and 9508 (directing kitchen operations) remain partial although their text calls the act judgement or face-to-face work. For the planner to confirm under the rating rule; not a fault of this revision."
+  },
+  {
+   "path": "productGapsNote",
+   "finding": "'Each row names the v1 workaround' now also covers the four missing rows, whose items are context only rather than workarounds."
+  }
+ ],
+ "checked": "Certified original's sha256 matches the chunk and revision.of/ofSha256. Own leaf diff: 10 changes (status and product of 9504, 9506, 9509, 9507; scopeStatement; productGapsNote), equal to revision.changes; replay reproduces the new file; prior, batch and authorSession kept; reason names C10a. Judged each duty: cooking to employers' tastes, preparing special-diet dishes, planning and preparing party food, and creating cuisines are physical, planning or creative acts; the booking, notes, contact field, quote, deposit and product listing do no part of them, so missing is right. Recounted 6 partial, 4 missing, 0 covered over 10 rows. Printed the four rows' cites with git show at 6a29120308 and compared them with the text; reran the repeat-booking and allergen/diet searches and the industry keyword match for 'personal chef' and 'private cook' at 6a29120308 and b7fa1bc74d (no match). Scanned the payload for old-rating statements about any changing row: none found. lean_check LEAN_OK, lane_check LANE_OK."
+}

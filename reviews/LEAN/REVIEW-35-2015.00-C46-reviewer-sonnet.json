@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C46",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-2015.00-L096c3.json",
+  "sha256": "1c41f21d5cd231f9c11eed7adc8b41a41b240677e1ca9d3ffd62b9768a4e679b"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2015.00-L096c2.json",
+  "sha256": "cab4d47db789bc7ea7302b3b349235e0090f8063836aaa2c2ef2143a3b6a8004"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": [
+    "roleAccessNote"
+   ],
+   "reason": "Unchanged sentence 'the cook's rows rely on it [the document generator] only through the owner or head cook' still states the old partial reasoning: the only rows using the generator, 2187 and 18727, are now missing and their documents do no part of the duty. The revision rewrote the same phrase inside both rows but left it here. Fix: e.g. 'so only the owner or head cook can generate the cleaning documents, which do not count toward any row', listed in revision.changes."
+  }
+ ],
+ "minorFindings": [
+  {
+   "path": [
+    "roleAccess",
+    6,
+    "why"
+   ],
+   "text": "Owner or head cook operations write cites 'tasks 2187, 18727' for the checklist and SOP documents; it describes access, not a rating, but those documents are now context only."
+  }
+ ],
+ "checked": "Cooks, Short Order: chunk sha256 of L096c2 and revision.of/ofSha256/prior; own leaf walk found 6 differences, all listed with exact old and new, replay gives the new file exactly; batch and authorSession unchanged; reason names C10a only. Status changes are 2187, 2192, 18727 partial to missing and no other; judged against F9: cleaning stations and dining areas and plating and serving are physical; 2192 says complete orders, not take orders, so the invoice lines do not make it partial. Recount 4 partial, 4 missing, 0 covered of 8; 'No row is covered' holds. Read every row, roleAccess, roleAccessNote, approvals, ownedEvents, records, journey and scopeStatement for restated ratings (one hold). Cites in the changed rows read at the dossier's pin 3c68a23450 (CalendarEvent, Product, InvoiceItem, Staff preset) and main b7fa1bc74d. No new absolute or legal claim. lean_check LEAN_OK; lane_check LANE_OK."
+}

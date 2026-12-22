@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C43",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-43-4121.00-L011c1.json",
+  "sha256": "4307b873e9ab4f4d133f7f398b1dde5fe0c4ec476e186f416f91c49b3cb28daf"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-4121.00-L011.json",
+  "sha256": "e658c35f142875a3abb876b9dfeef8a4274b67b6c88ce9e22ae9e36ec88fa3af"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 equals the chunk's and revision.of/ofSha256 name it. review/scripts/verify.py: leaf walk finds two differences outside revision (productGaps[9] status and product), both listed with exact old and new; replay over the certified payload reproduces the file, key order included; prior is null as in the original; batch and authorSession unchanged; reason names C21 only. Row 18771 partial to missing judged against F7: the task is scheduling, supervising and training staff; roleAccess gives the Library assistant bookings read and the Librarian (supervisor) no bookings entry, so missing is right. No other productGaps status changed; computed statuses are 1 covered, 4 partial, 5 missing and the payload states no count of them. The cites in the retained text (identity.controller.ts:1304-1306, bookings.controller.ts:594-596, schema.prisma:3829, v1-modules.ts:234-242) were read with git show at the dossier pin 1ebd44cd4c and point at what is said. Sweep against ALL_CHANGING_ROWS.json and a read of the rating words outside productGaps: no sentence restates the old partial rating (a '4211' hit is inside a commit hash). lean_check LEAN_OK and lane_check LANE_OK."
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C38",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-27-3041.00-L132c2.json",
+  "sha256": "3929bca3dac0bf538c7c3411ff402a96bd731ce96081ed628c2cbcea6031ae79"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-3041.00-L132c1.json",
+  "sha256": "00cdb8199de6b36b6f4d5a244c29872a26142f34281a12aa302a52f9c0355164"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "At 0c7e9a74ba the Schedule hub is hidden for a products-only business (nav-config.ts, D-150); the row does not say the Bookings door assumes the publisher sells services or both.",
+  "roleAccess Editor bookings 'why' cites tasks 1779 and 1783 only, not 1789."
+ ],
+ "checked": "revision.of/ofSha256 match the chunk and the file on disk; prior, batch L132r2, authorSession unchanged; reason names C21 only. Own leaf walk: 5 differing leaves (row 1789 status and product, productGapsNote, scopeStatement, timing.correctionUtc), all listed, exact replay. Count by script: 0 covered, 7 partial, 12 missing over 19 rows, matching both productGapsNote and scopeStatement. Rating judged on 'Supervise and coordinate work of reporters and other editors': partial on the coordinating half by a booking naming the staff member; supervising stays missing. roleAccess gives the Editor bookings write (Staff preset too). At the dossier pin 0c7e9a74ba: POST booking needs bookings write (controller 204-207) and a contactId, the form requires staff (booking-form 245), schema 3866/3868/3870 are contactId/serviceId/staffId, the service stores staffId. Story-assignment record, row 1785 and the other strings naming 1789 do not restate the old rating. No watched person or child data involved. lean_check LEAN_OK; lane_check LANE_OK."
+}

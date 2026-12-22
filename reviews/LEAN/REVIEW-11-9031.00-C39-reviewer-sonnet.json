@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C39",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-9031.00-L178c4.json",
+  "sha256": "c6656e64ba44b698842077123f62d110ae1bef23421c2846427619bfd32128ef"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9031.00-L178c3.json",
+  "sha256": "7de0a59ece96d94550051c0abf3062604bf4a49d432af645ad5d511c3b9ca0ad"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[4].product (5199)",
+   "text": "Coordinating through bookings is thin for classroom work: a booking needs one contact and names one staff member. The row says so, and the F7 rule still makes it partial.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's (7de0a59e); revision.of/ofSha256/prior/batch/authorSession/reason (C21) correct. Own script (review/scripts/diff.py): 5 changed leaves (row 4 status and product, productGapsNote, scopeStatement, timing.correctionUtc which is a new key), all listed; replay gives the new file exactly; no other status changed. Task 5199 matches task_statements.csv:647. Rating: 'Direct and coordinate activities of teachers or administrators' names coordinating; the Centre administrator holds bookings write in roleAccess and the owner preset is admin on every module but connect, so partial under F7 and directing stays missing. No rest on child data on school runs or participants' answers. At pin 4fabeb7d29 read: bookings.controller.ts:204-207, schema.prisma 3866/3868/3870, booking-form.tsx:245, team/page.tsx 113/123/582-589/615, identity.controller.ts:1363-1365, module-vocabulary.ts ROLE_DEFAULT_SCOPES (the 'every module but connect' absolute holds: connect is none for every role, owner admin elsewhere). Counts 0 covered, 7 partial, 10 missing and the listed ids reproduce from productGaps, in productGapsNote and scopeStatement. Sweep (review/scripts/sweep.py over ALL_CHANGING_ROWS.json): only row 5199 is cited, and no sentence still states it as wholly missing. lean_check LEAN_OK; lane_check LANE_OK."
+}

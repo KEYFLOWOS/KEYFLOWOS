@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C42",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-3031.00-L066c3.json",
+  "sha256": "3472990d0d3ed0964538fbf9504cd3b99593765ff884976c633ff5a420df5b7c"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3031.00-L066c2.json",
+  "sha256": "75f85b367c4253f91ba1e6856681fb5e124dda3b741a86da794e8083e2c7bad1"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 equals the chunk's 75f85b36; revision.of/ofSha256 match. Own script review/scripts/rv.py: full leaf and key-set walk outside revision finds only productGaps[2].status and .product, both listed with exact old/new; replay gives the new file; prior equals the certified revision; batch and authorSession unchanged; reason names exactly C21. Row 21312 partial->missing: read the duty (plan, direct or coordinate activities of workers in branches, offices or departments) and the whole row; roleAccess for the rated Financial manager has revenue, expenses, analytics, crm, team, operations and no bookings entry, so no bookings write at the pin; under plan family F7 the kept access settings, activity feed and approval requests do none of the duty: missing is right. New cites Booking.staffId (schema.prisma:3870) and bookings.controller.ts:204-207 read with git show at 9f09892fa (also 1ebd44cd4). Retained cites in the row (team page 160-166, 582-589, 663-667; identity.controller 1363-1365; approval-request.service 16, 105-118; approval.controller 134-135; v1-modules 469-473) read at 9f09892fa. Counts by script 13/1 -> 12/2 partial/missing; no sentence in the payload states a count or the old rating. Sweep: every string searched for ids in ALL_CHANGING_ROWS; only own row 21312 (coreDuties, roleAccess[4].why, neither states a rating) and a line-number false match '2230'. lean_check LEAN_OK; lane_check LANE_OK."
+}

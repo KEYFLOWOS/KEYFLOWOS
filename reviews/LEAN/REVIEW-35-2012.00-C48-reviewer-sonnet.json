@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C48",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-2012.00-L077c4.json",
+  "sha256": "c22da85f6523193ae4cf2b338528170f563f7938041c27317e3231947431aeb1"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2012.00-L077c3.json",
+  "sha256": "b69c01dbb02f2dd8db4880b874515e0d58d2d17335e22dfa0a089e38792deab5"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[3].product (9486)",
+   "text": "'with any fault typed in its description' is carried over from the certified text; per lessons L507/L508, a KEYFLOW event description is set at creation, so a fault found at sign-off needs a new event or note."
+  },
+  {
+   "path": "productGaps[1].product (9488)",
+   "text": "'cooking is physical' at the end now repeats the new opening sentence."
+  }
+ ],
+ "checked": "Original sha256 matches chunk and revision.of. Own leaf walk (scripts/check.py): 4 changed leaves (status and product of 9488 and 9486), all listed; replay reproduces the file; prior, batch, authorSession right; reason names only C10a. Judged 9488 (cooking to menus, diets, portions) and 9486 (cleaning and inspecting galley equipment): missing is right, since product, custom-field and sales records and the event sign-off do none of the act. Counts 9 partial, 3 missing; no prose states a count. Read all other rows, journey, records, roleAccess and out-of-scope notes: none restates the old rating of 9488 or 9486. Cites in the two changed rows are carried over unchanged; sampled at 3603e636e4 and main b7fa1bc74d (calendar route, custom fields, notes, product routes, revenue report, Product model); schema.prisma grep found no diet or allergen field. No new absolute. LEAN_OK, LANE_OK."
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C45",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-3023.00-L031c2.json",
+  "sha256": "7adf8f06b65d94c87ac02a62e419e32c4e766acc113847ba2fd1a24fcc34fc70"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-3023.00-L031c1.json",
+  "sha256": "50281e5e8c464bdf9cce8390245231497fdfa07be85e78e113a2c44f8a1463f0"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "roleAccess",
+    3,
+    "why"
+   ],
+   "text": "Already in L031c1, not touched by this revision: it calls the business note 'the only free-text cleaning log of 23102', but row 23102 also names a calendar event written at bookings write. Fix at a later revision."
+  }
+ ],
+ "checked": "Original sha256 matches the chunk and revision.ofSha256. Own leaf walk (review/scripts/check.py): 8 listed changes, none unlisted or unused; replaying them over L031c1 gives the new file; prior equals the old revision; batch and authorSession unchanged; reason names C10a only. Rows 23102, 23106, 23123, 23125 went partial to missing as listed; no other status changed; 8 partial and 4 missing by script, and no count of them is written in the payload. Ratings judged per duty: cleaning (23102) and preparing and cooking (23106) are physical; 23123 is carrying orders to the kitchen and serving, and names no order-taking record (the order-taking rows 23104 and 23119 are separate and stay partial); 23125 is planning, preparing and delivering meals, so a dietary custom field or a meal package does none of it. Sweep: the other sentences citing these ids (rows 23104, 23114, 23119, roleAccess, records, physical out-of-scope notes) state no old rating. Cites in the four changed product texts read with git show at a34a5d716d and compared with b7fa1bc74d. lean_check LEAN_OK, lane_check LANE_OK."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C49",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-31-1122.00-L103c3.json",
+  "sha256": "8393ce4bd05f66f40fde1177e6251bae34bc283a5502479df2126f57e4b2e786"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-1122.00-L103c2.json",
+  "sha256": "40b1637a01c6a6297e438076290d26b4e54675d6d2c9bb0846822733032af2d8"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of and ofSha256 equal the chunk file's certified L103c2 and its recomputed sha256. Own script (review/scripts/verify.py): the only leaf differences outside revision are productGaps[6] status and product, both listed with exact old and new; replaying revision.changes over L103c2 gives the new file exactly, key order included; revision.prior equals L103c2's revision; batch AG-SWEEP-01 and authorSession unchanged; reason names LC-D66b item (C10a) only. The one statusChanges row, 2372, is partial to missing and no other status moved. Own rating judgement: the Core duty (cooking, cleaning, washing clothes or dishes, running errands) is physical; the expense, receipt, recharge invoice line and booking note are records around it, so missing is right. Read scopeStatement, journey, records, roleAccess, approvals, notes and the other nine rows: no count of partial or missing to update ('No row is covered' holds: 0 covered, 7 partial, 3 missing) and none restates the old rating of 2372; 'row 2372' in the grocery row cites only the client's money. Numeric ids from ALL_CHANGING_ROWS.json were searched in every string outside revision (2915 hits are plan line numbers). Cites in the rewritten row read with git show at the dossier pin 0e48dcfa7: expenses.controller 163-168, the expense form's Client select, Expense in schema.prisma 4932-4990 with contactId at 4968, commerce.controller revenue write at 914-918, booking notes route 171-172, OQ-ALA-R9 at WORK-LEDGER 9260. The added sentence has no new absolute or law claim. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

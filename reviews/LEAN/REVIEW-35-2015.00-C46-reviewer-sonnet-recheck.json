@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C46",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-2015.00-L096c3.json",
+  "sha256": "3c42a2568c158897e0df16ed67c37be8b2112bd538dfe574cbff8bfa8819cd14"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2015.00-L096c2.json",
+  "sha256": "cab4d47db789bc7ea7302b3b349235e0090f8063836aaa2c2ef2143a3b6a8004"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "roleAccess",
+    6,
+    "why"
+   ],
+   "text": "Not false: the clause names the tasks for which the owner or head cook would generate the checklist and SOP documents, and claims no rating. Row 18727 names only the SOP, not the checklist."
+  }
+ ],
+ "checked": "Recheck of the corrected file: chunk sha256 of L096c2, revision.of/ofSha256/prior, batch, authorSession and reason; own leaf walk now finds 7 differences, all listed with exact old and new, replay gives the new file exactly. The added change is roleAccessNote's clause, now 'so a cook reaches it only through the owner or head cook', which rewrites an existing sentence, adds no content and matches the cook's operations read and settings none; the first hold is cleared. Re-read rows 2187, 2192, 18727 (partial to missing under F9, physical cleaning, plating and serving). Recount 4 partial, 4 missing, 0 covered of 8. Searched all strings outside productGaps for generator, document, rely, covered and partial wording, including roleAccess[3] and [6]; none states an old rating. lean_check LEAN_OK; lane_check LANE_OK.",
+ "holdReview": {
+  "file": "REVIEW-35-2015.00-C46-reviewer-sonnet.json",
+  "sha256": "3852068e041dfc59f5a72f3d695e8768c9ad8ee3f6ff4b0faa599b59433ef469"
+ }
+}

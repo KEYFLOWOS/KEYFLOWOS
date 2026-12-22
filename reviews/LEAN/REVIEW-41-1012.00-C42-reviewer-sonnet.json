@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C42",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-41-1012.00-L012c2.json",
+  "sha256": "b92a5a66b3031b0835fdd2167c0ef4f968a60af1f726fb26c707a7ce04f8b435"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-1012.00-L012c1.json",
+  "sha256": "17df40d8ca54a08ff95d08e72bb4eb7875bb2e576018d79776a77ab43941c9e2"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[5].product",
+   "reason": "Retained certified wording 'there is no work schedule' means no dated rota; it does not mention the weekly bookable-hours Availability per staff member, set at bookings write (bookings.controller.ts:594-596; catalog-capacity-tab.tsx:298-385 at 1ebd44cd4). FU-ATLAS-SHIFT-ROTA draws this distinction. It does not change the rating (the supervisor has no bookings access). Could read 'no shift rota'."
+  },
+  {
+   "path": "productGaps[5].status",
+   "reason": "Note only: bulk customer reassignment (crm write) records which rep holds which account, which touches the 'assign' half; the plan's F7 rule deliberately counts only a booking and moves reassignment to context, so missing is kept."
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's 17df40d8; revision.of/ofSha256 match. Own script review/scripts/rv.py: only productGaps[5].status and .product differ outside revision, both listed with exact old/new; replay gives the new file; prior equals the certified revision; batch and authorSession unchanged; reason names exactly C21. Row 9666 partial->missing: duty is to plan and prepare work schedules and assign employees to duties; the rated Sales supervisor's roleAccess is crm, revenue, storefront write, team and expenses read, settings none, no bookings entry (roleAccessNote also says the bookings-writing Staff preset does not fit). Under plan family F7 missing follows. New cites (schema.prisma:3870; bookings.controller.ts:204-207) and retained ones (crm.controller 758-762, 1297; use-database-state 833; team page 610-611; crm-access 215-221; tasks page 64; use-contact-actions 217-220; task-assignment.controller 26; v1-modules 511-530) read with git show at 1ebd44cd4. Also read the per-staff availability editor and its POST route. Counts by script 8/6 -> 7/7 partial/missing; no count or old-rating sentence elsewhere. Sweep: only own row 9666 is cited (coreDuties, records[0].basis, journey[1] and [4], roleAccess[0].why), none with a rating; '4211' match is inside a commit hash. lean_check LEAN_OK; lane_check LANE_OK."
+}

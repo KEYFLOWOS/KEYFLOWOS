@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C45",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-2014.00-L089c4.json",
+  "sha256": "a8d6450405280856a736ae5ebc7c3ce46944614e95e285f98913795b2884d2a1"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2014.00-L089c3.json",
+  "sha256": "4f061fe826214a461f6cb67cc6604ea3c11e64dbba6608b8015758503d0fe106"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "roleAccessNote"
+   ],
+   "text": "'so the cook's rows rely on it only through the head cook' was left as it was. No cook row now takes its rating from the document generator (18723, 18722, 2170 and 2172 are missing), and roleAccess[3].why already says the cook's rows do not rely on it. It states no rating, so it does not hold. Suggested fix at a later revision: 'so only the head cook or owner can generate the documents the rows name'."
+  }
+ ],
+ "checked": "Original sha256 matches the chunk and revision.ofSha256. Own leaf walk (review/scripts/check.py): 10 listed changes, none unlisted or unused; replaying them over L089c3 gives the new file; prior equals the old revision; batch and authorSession unchanged; reason names C10a only. Rows 18723, 18722, 2173, 2170, 2175 went partial to missing as the chunk lists; no other status changed; 6 partial and 6 missing by script, and no count of them is written in the payload. Each of the five duty texts read against its row: regulating temperature, inspecting and cleaning, portioning and serving, seasoning and cooking, and standing in for cooks are physical or inspecting acts and name no order, stock or label record, so missing is right. The other rows citing these ids (2185, roleAccess, records, out-of-scope notes) state no old rating. Cites in the changed product texts read with git show at a34a5d716d and compared with b7fa1bc74d (review/scripts/cites.py; several lines have moved at main but hold at the dossier's pin; use-app-layout and nav-config also read at 23851495b2). The new 'only the head cook or owner can generate it' matches this dossier's roleAccess. lean_check LEAN_OK, lane_check LANE_OK."
+}

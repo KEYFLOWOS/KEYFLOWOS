@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C47",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-3031.00-L062c3.json",
+  "sha256": "415554ef3b43c1f41c86cdb9159b9b4895e365096f6a623b9a5abc494a87346f"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-3031.00-L062c2.json",
+  "sha256": "d604d197c2ec59bbb0d698711bef696afcaf08d8f3f4132f97c253d194258444"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "physicalDutiesOutOfProductScope[id=2288].note",
+   "finding": "Unchanged sentence calls a set-up round 'the checklist of 18747', while row 18747 says the calendar event has no checklist items. It states no rating; not a hold."
+  }
+ ],
+ "checked": "Certified original's sha256 matches the chunk and revision.of/ofSha256. Own leaf diff: 3 changes (row 18747 status and product, productGapsNote), equal to revision.changes; replaying them over the original gives the new file; prior, batch and authorSession kept; reason names C10a. Row 18747 is the one listed status change (partial to missing); read its duty (sweeping, mopping, vacuuming, trash, bathroom) and judged missing right: a calendar event around cleaning does no part of it. Recounted 12 partial, 2 missing (2293, 18747), 0 covered over 14 rows. Read with git show: calendar.controller.ts:448-450 and schema.prisma:3029-3090, 3048, v1-modules.ts:585-601 and 816-839 at 9f09892fa; use-app-layout.ts:218-226 and nav-config.ts:82 at 23851495b2. Scanned the payload for any changing row id from ALL_CHANGING_ROWS.json stated with an old rating: none found. lean_check LEAN_OK, lane_check LANE_OK."
+}

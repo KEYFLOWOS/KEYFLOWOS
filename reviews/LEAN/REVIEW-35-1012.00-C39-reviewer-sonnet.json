@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C39",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-1012.00-L004c2.json",
+  "sha256": "78cd884caa78cf9450b0c264f2f578e0a3e10d0db3bfea17413aaafb57625d58"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-1012.00-L004c1.json",
+  "sha256": "88643ae949a339f39b04889864bcbaf85189dd61533abfda6cab6f07d979c974"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": "productGaps[2].product (2150)",
+   "reason": "False in the rewritten text: 'besides bookings, the staff time held is a weekly bookable-hours Availability'. At the row's pin bdb9d351ea the Time logged panel also keeps minutes and notes on invoices and quotes, as well as bookings (time-log-widget.tsx; billing-detail-modal.tsx:678; booking-detail-drawer.tsx:781; POST leverage.controller.ts:105-108; TimeCostEntry, schema.prisma:9616).",
+   "fix": "Drop the 'the staff time held is' exclusivity, e.g. 'No shift or station record: a weekly bookable-hours Availability ... says when a staff member can be booked, not who works which shift at which station', or name the Time logged panel beside it; list the change in revision.changes."
+  }
+ ],
+ "minorFindings": [
+  {
+   "path": "productGaps[2].product (2150)",
+   "text": "'so who works at which time is kept' holds only for work entered as a booking.",
+   "fix": "'so who takes each booked piece of work, and when, is kept'"
+  },
+  {
+   "path": "productGaps[2].product (2150)",
+   "text": "Station assignment usually serves no contact, which scope/CL-CORRECTION-D63-CONSISTENCY-r3.json calls arguable; the plan names 2150 partial and the row states the contact and service requirement.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's (88643ae9); revision.of/ofSha256/prior/batch/authorSession/reason (C21) correct. Own script (review/scripts/diff.py): 3 changed leaves (row 2 status and product, timing.correctionUtc which is a new key), all listed; replay gives the new file exactly; no other status changed. Task 2150 matches task_statements.csv:10925. Rating: the task names assigning duties and stations; the Shift supervisor holds bookings write in roleAccess, so partial on the assigning half under F7 is right and the deciding half is kept as not done by the product. No rest on child data or participants' answers. At pin bdb9d351ea read: bookings.controller.ts:204-207 and 594-597, schema.prisma 3829-3840 and 3866/3868/3870/3883, booking-form.tsx:245, flow-router.service.ts:90, plus the time-log widget, controller and service for the staff-time claim. The payload states no covered/partial/missing counts (string walk). Sweep over ALL_CHANGING_ROWS.json: no sentence states an old rating (the 2231 hit is a line number). Rows 18714 and 18717 are unchanged. lean_check LEAN_OK; lane_check LANE_OK."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C49",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-9011.00-L045c2.json",
+  "sha256": "5218260424c1b32a5c6b41b5e14abf553856bd09840412cd6746134823f50436"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-9011.00-L045c1.json",
+  "sha256": "d24d5bc16084b6f5365c033a3c2a5c054398880fc9a975c97baec64cddbc6b4e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of and ofSha256 equal the chunk file's certified L045c1 and its recomputed sha256. Own script (review/scripts/verify.py): the leaf differences outside revision are scopeStatement, productGaps[8] status and product, and productGapsNote, all four listed with exact old and new; replay over L045c1 gives the new file exactly, key order included; revision.prior equals L045c1's own revision field (or null); batch L045 and authorSession unchanged; reason names LC-D66b item (C10a) only. The one statusChanges row, 18758, is partial to missing and no other status moved. Own rating judgement: assisting in preparing food and serving meals and refreshments to children is physical; no record is named in the task, and the food expense and allergy or diet field sit around it, so missing is right. Counts recomputed from productGaps: 0 covered, 10 partial, 2 missing (12 rows), matching scopeStatement and productGapsNote. Read journey, records, roleAccess, approvals, notes, coreDutiesSelectionNote and the other eleven rows: none restates 18758 as partial; ids from ALL_CHANGING_ROWS.json searched in every string outside revision. Cites kept in the rewritten row read with git show (expenses.controller, crm-custom-fields.controller 44-47, ContactCustomFieldValue at schema.prisma 2714-2730, team/page.tsx STAFF default at 126); no allerg match in schema.prisma at b7fa1bc74d. The added sentence has no new absolute or law claim. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

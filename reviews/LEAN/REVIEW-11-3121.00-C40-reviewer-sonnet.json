@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C40",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-3121.00-L197c1.json",
+  "sha256": "c7fb555720ae35870722b62827993349a1018229766f47bbd893e913c1427828"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3121.00-L197r2.json",
+  "sha256": "b53dd80c32d1fdb2240c3572ddb890d67604ef6e242991155985de102a0175ec"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "roleAccess[5].why",
+   "reason": "The HR manager's bookings-write entry names task 984 and calendar events only, not the staff booking row 991 now rests on. The access level itself is right."
+  },
+  {
+   "path": "productGaps[1].followUp",
+   "reason": "The row says a shift or station rota and cover are not held, but the followUp names only the L012 work-assignment draft; the L004 shift-rota draft cited on productGaps[19] is not named here. Unchanged older text."
+  }
+ ],
+ "checked": "Original's sha256 equals the chunk's and revision.ofSha256. review/scripts/check.py: 5 changed leaves outside revision (productGaps[1].status and .product, productGaps[15].product, productGapsNote, timing.correctionUtc), each listed with exact old and new; replaying revision.changes over the certified payload gives the new file exactly; prior equals the certified revision; batch and authorSession unchanged; reason names only C21, the chunk's item. Only status change is 991 missing->partial, as listed. 991 judged from the O*NET statement (plan, direct, supervise and coordinate work of staff): coordinating is named, so partial on that half under LC-D64(1) as applied and plan rule F7; planning, directing and supervising stay missing in the text; no health, participant or child data is relied on. At pin a5c478be0d by git show: bookings.controller.ts:205-208 is the bookings-write create route; schema.prisma:3866/3868/3870 are contactId, serviceId and one nullable staffId; booking-form.tsx:245 requires a staff id; no other Booking-staff join model and no Shift/Rota/Roster model found; Projects task assignee exists but Projects is deferred in v1-modules.ts, so 'duty list per member' is not a counted v1 feature. roleAccess gives the HR manager bookings write. Sweep change on row 995 ('as the directing half of row 991') is a needed rewrite of an existing sentence and adds no content. Counts by script: 0 covered, 7 partial, 19 missing, with id lists matching productGapsNote. review/scripts/grep.py and sweep.py over all strings: no sentence still rates 991 missing; no other dossier's changing row is cited. lean_check LEAN_OK; lane_check LANE_OK."
+}

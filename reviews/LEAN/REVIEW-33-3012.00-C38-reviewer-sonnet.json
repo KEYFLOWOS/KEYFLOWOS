@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C38",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-33-3012.00-L222c2.json",
+  "sha256": "e1c9e6a6c2a556b166007acb2774f977cdafc1c7f3a06f017e1487364f42ac29"
+ },
+ "originalPayload": {
+  "file": "LEAN-33-3012.00-L222c1.json",
+  "sha256": "71882b017ffafb94deebabb2180615f1c5c4a410f3102cfbdc9c497711d41959"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Sweep changes are tagged with their source items (C05, C08a, C10a) while revision.reason names only C21.",
+  "siblingCheck[10], [16] and [17].why get an appended 'now rated missing' clause; it corrects the ratings the sentence rested on and adds no other content.",
+  "The 2118 text relates 17101/9393/24020 (train-and-supervise wording) to the supervising half; carried from the certified text, not a new claim of fact."
+ ],
+ "checked": "revision.of/ofSha256 match the chunk and the file on disk; prior, batch L222r2, authorSession unchanged; reason names C21 only. Own leaf walk (review/scripts/verify.py): 29 differing leaves, 29 listed, exact replay. One status change, 2118 missing->partial, as the chunk asks. Count by script: 0 covered, 2 partial (2109, 2118), 25 missing, matching productGapsNote. Rating judged on the duty 'Supervise and coordinate work of other correctional service officers': coordinating half partial on a booking naming the officer under LC-D64(1); supervising stays missing; the nearest business is a private security company, so nothing rests on the L272 investigation-subject question or on child data. Cites read by git show at d14275281, and also b7fa1bc74d: Booking contactId/serviceId/staffId (schema 3866/3868/3870), bookings write on POST (controller 204-207), form requires staff (booking-form 245), Staff preset gives bookings write. Sweep: every productGaps (1, 10, 13) and siblingCheck (1, 10, 13, 16, 17) edit rewrites an existing sentence on rows listed partial->missing in ALL_CHANGING_ROWS; a script id scan of the strings outside revision and coreDuties found no sentence still stating an old rating as current. lean_check LEAN_OK; lane_check LANE_OK."
+}

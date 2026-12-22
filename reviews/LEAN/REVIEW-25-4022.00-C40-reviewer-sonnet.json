@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C40",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-25-4022.00-L153c3.json",
+  "sha256": "ccf98030709c27b5b86db3b951b605d41e50454cd9697adbab15bad512a24bbb"
+ },
+ "originalPayload": {
+  "file": "LEAN-25-4022.00-L153c2.json",
+  "sha256": "9c3bcce8d7105f8d03f6514ae5672988ecceb5b1172cd4cf2355b99bf104de77"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "statusChanges[0].reason",
+   "reason": "Ends 'Counts now 0 covered, 7 partial, 18 missing.' The entry is the dated r2 record of row 22427 and was true at r2; the current counts are 8 and 17. timing.finalCheckNote holds the same r2 figures. Read as history, so not held."
+  },
+  {
+   "path": "productGaps[2].status",
+   "reason": "The flip is the closest call in F7: the task's verb is 'supervise' and scheduling is one listed activity, and the booking keeps only work tied to a contact and a service. It follows the reviewed plan, which names this row."
+  },
+  {
+   "path": "roleAccess[6].why",
+   "reason": "The librarian's bookings-write entry names tasks 22414 and 22419 'as context' and not task 22413, which now rests on it."
+  }
+ ],
+ "checked": "Original's sha256 equals the chunk's and revision.ofSha256. review/scripts/check.py: 5 changed leaves outside revision (productGaps[2].status and .product, productGapsNote, scopeStatement, timing.correctionUtc), each listed with exact old and new; replay over the certified payload gives the new file exactly; prior equals the certified revision; batch and authorSession unchanged; reason names only C21. Only status change is 22413 missing->partial, as listed. 22413 judged from the O*NET statement: it names scheduling among the personnel activities, so partial on that half under LC-D64(1) as applied and F7; supervising, budgeting, planning, hiring, training and evaluating stay missing in the row text; nothing rests on research-participant answers or child data. At pin f5039c63dc by git show: bookings.controller.ts:205-208 is the bookings-write create route and 595-597 the availability write; schema.prisma:3866/3868/3870 are contactId, serviceId and one nullable staffId; booking-form.tsx:245 requires a staff id; StaffMember has no training or credential field; no Shift/Rota/Roster or second Booking-staff model found. roleAccess gives the librarian bookings write. scopeStatement and productGapsNote now read 0 covered, 8 partial, 17 missing, which matches productGaps by script, including the id lists. grep.py and sweep.py over all strings: no current sentence still rates 22413 missing or cites another dossier's changing row. lean_check LEAN_OK; lane_check LANE_OK."
+}

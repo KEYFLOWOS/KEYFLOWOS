@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C46",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-3011.00-L028c3.json",
+  "sha256": "91c6c5688422c865656c8b05cee28cd5acab513c25f9d219ecc54217701a1a71"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-3011.00-L028c2.json",
+  "sha256": "45da63789be470a8e22fb7e54f1c861d800a3414dc7db26d98269272140ddc88"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    3,
+    "product"
+   ],
+   "text": "'the LC-D66b rule for food preparation and hygiene' (also rows 8 and 10): LC-D66b orders the correction pass; the food rule itself is the reviewed plan's family F9, which the sentence also names."
+  },
+  {
+   "path": [
+    "physicalDutiesOutOfProductScope",
+    0,
+    "note"
+   ],
+   "text": "Unchanged note says 'a signed-off cleaning round is task 2230'; it states no rating, but 2230 is now missing and a sign-off event does not do part of it."
+  }
+ ],
+ "checked": "Bartenders: chunk sha256 of L028c2 and revision.of/ofSha256/prior; own leaf walk found 6 differences, all listed with exact old and new, replay gives the new file exactly; batch and authorSession unchanged; reason names C10a only. Status changes are 2230, 2231, 2241 partial to missing and no other; judged against F9: cleaning bars and tables and mixing drinks are physical, creating recipes is creative, and the task names no orders, stock or labels, so each is missing. Recount 10 partial, 4 missing of 14; no prose count in the payload. Swept strings for ids in ALL_CHANGING_ROWS and rating words: no sentence states an old rating of 2230, 2231 or 2241 (records basis, journey, roleAccess, row 2237 and row 2239 read). Retained cites kept unchanged from the certified text; spot-read calendar controller, team preset, create-event dialog, product-cost client, commerce controller and v1-modules at main b7fa1bc74d. No new absolute or legal claim. lean_check LEAN_OK; lane_check LANE_OK."
+}

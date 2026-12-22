@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C48",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-35-9011.00-L107c3.json",
+  "sha256": "86c275f878f3761c01ed85c4a822eca81fb27ef29a4258d5698b679bd0267298"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-9011.00-L107c2.json",
+  "sha256": "beee0d52b87617ca2d18e2d3e06cb81a718f2a9610d9d79cc7bce40d63eca2f4"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[15].product (11175)",
+   "text": "The new opening restates the duty without 'walls'."
+  },
+  {
+   "path": "productGaps[15].product (11175)",
+   "text": "'notes typed in its description' is carried over; per lessons L507/L508, a KEYFLOW event description is set at creation only."
+  }
+ ],
+ "checked": "Original sha256 matches chunk and revision.of. Own leaf walk: status and product of 11170, 11173, 11175 plus productGapsNote, all listed; replay reproduces the file; prior, batch, authorSession right; reason names only C10a. Judged 11170 (filling dispensers), 11173 (carrying from kitchen or supply department) and 11175 (cleaning, mopping): missing is right; the side-work or cleaning sign-off and stock transfer sit around the act. 11167, 11168, 11171 unchanged. Recount 5 partial, 11 missing, 0 covered; productGapsNote lists all 11 missing ids and its three partial examples match the rows; scopeStatement still true. Read records, journey, out-of-scope notes, roleAccess, approvals: no old rating restated. Changed-row cites carried over unchanged; sampled calendar, event-drawer, team preset, transfer and plan-limit cites at 3603e636e4, b7fa1bc74d and d37089a71f. No new absolute. LEAN_OK, LANE_OK."
+}

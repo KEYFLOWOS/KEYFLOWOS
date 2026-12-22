@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C41",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-43-1011.00-L012c2.json",
+  "sha256": "71951add75a4a5d56bd2f5e1fb2bd6a92eb48f78dc7f9c8038eeda3e36dc78fa"
+ },
+ "originalPayload": {
+  "file": "LEAN-43-1011.00-L012c1.json",
+  "sha256": "1170b5e44e82e14f53aa61aa7970a43d40980542559a8e778c9dbb0b0d0e7f89"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    5,
+    "status"
+   ],
+   "text": "Missing is right for the rated role (Office supervisor, no bookings entry in roleAccess; the owner preset's admin access does not count unless the owner is the rated performer). The supervisor does hold crm write, so a contact task's due date is a deadline record the role can keep; plan C21 names it as context only and the row follows the plan."
+  }
+ ],
+ "checked": "Payload and certified L012c1 sha256 match the chunk and revision.of/ofSha256. Own script review/scripts/rv.py: the leaves differing outside revision are productGaps[5] status and product and timing.correctionUtc, each listed with exact old/new; replay gives the new file; prior equals L012c1's revision (its own prior chain intact); batch and authorSession unchanged; reason names C21 only. 9713 partial->missing judged: the duty is preparing and issuing office staff schedules, deadlines and assignments; v1 keeps no dated work schedule and the rated role holds no bookings access, though roleAccessNote says the owner is the supervisor in a small office. The old row text is kept whole after 'Around it, as context only'. At the row's pin 1ebd44cd4c, schema.prisma:3870 is Booking.staffId, 3302 is dueDate and 3829-3840 is Availability. 6 missing and 10 partial by script; this payload has no productGapsNote and no sentence with a row count. Sweep: searched every string for ids in ALL_CHANGING_ROWS.json and for schedule/assign wording (roleAccess why, records basis, journey, ownedEventsNote): none restates 9713 as partial. lean_check LEAN_OK; lane_check LANE_OK."
+}

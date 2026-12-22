@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C43",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-17-3025.00-L347c1.json",
+  "sha256": "289fa3f2c33bd954f0c0fe01ab51ca12fe992dd81a0a1859e1938b87a3f33f76"
+ },
+ "originalPayload": {
+  "file": "LEAN-17-3025.00-L347r2.json",
+  "sha256": "fc5f9cab24e824fe5ff786fb747ee1ef69b4a2dac988b55b9eaec5d48f31ed0f"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "roleAccessNote"
+   ],
+   "text": "Row 3658 is now partial on the document generator, which needs operations write; the rated technician has operations read and settings none. roleAccessNote speaks only of 20033 as the partial resting on the generator (and Asset Registry) and the Owner's operations reason names only task 20033. Nothing stated is false; a later revision could say that 3658's specifications are also drafted by the owner."
+  },
+  {
+   "path": [
+    "productGaps",
+    15,
+    "product"
+   ],
+   "text": "The generator's type list at the pin has no specification type; Standard Operating Procedure, offered 'for example', is a step-by-step procedure type and only an approximate vehicle for written specifications."
+  }
+ ],
+ "checked": "Original sha256 equals the chunk's and revision.of/ofSha256 name it. review/scripts/verify.py: leaf walk finds three differences outside revision (productGaps[15] status and product, productGapsNote), all listed with exact old and new; replay reproduces the file, key order included; prior equals the certified payload's revision; batch L347r2 and authorSession unchanged; reason names C09 only. Row 3658 missing to partial judged against F8 and the L491 lesson (L488 row 7402 read as precedent): the task names writing specifications, a written document; planning and establishing material, manpower and facilities needs (internal costing) are stated missing within the row. No other status changed; script count 23 rows, 0 covered, 7 partial (3641, 20513, 20033, 3646, 3658, 3654, 3647), 16 missing, matching productGapsNote, with its partial list and sibling row list updated. At pin 114b7eeaf0 read documents.controller.ts (generate route and HiddenModuleWrites legal/operations at :21), document-taxonomy.ts:224 and the type names, documents-tab.tsx:287-294, profile/page.tsx:74, nav-config.ts:279 and schema.prisma DocumentInstance from :7019. Sweep against ALL_CHANGING_ROWS.json and a search of 'work plan', 'specification' and counts: no remaining sentence states the old missing rating. No new law claim; the new 'no written specification' about row 1469 matches the task text quoted. lean_check LEAN_OK and lane_check LANE_OK."
+}

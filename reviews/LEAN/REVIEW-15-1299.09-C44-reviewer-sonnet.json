@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C44",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-15-1299.09-L058c4.json",
+  "sha256": "4b0a085fa3776de4f9b869d6ce20ea4ce98664d311136b0e7c561c0531ccc683"
+ },
+ "originalPayload": {
+  "file": "LEAN-15-1299.09-L058c3.json",
+  "sha256": "7b96dd973f2af1523bab9f4583507086a218dec8f544bf0e4006e9e06dd8109d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "16170's plan-as-missing follows F8; the older EXTRA_LESSONS line rating master plans named as documents partial is not applied to project plans by the reviewed plan."
+ ],
+ "checked": "5 changed leaves (16164 and 16170 status and product, productGapsNote); only those two statuses change, both partial to missing. Read O*NET 31.0 text of both: 16164 is developing implementation plans with cost-benefit/ROI analyses (planning and analysis); 16170 is developing/updating a plan, where 'information specifications' is content of the plan and not a separate record; both missing under F8. Workaround cites read at pin 9f09892fa (taxonomy 201/206/248, commerce 1291-1297, outputs-tab 213, DocumentInstance 7016-7054 has no contact link, schema 4497/4538, v1-modules 517). productGapsNote 0/14/7 and its seven listed ids match productGaps by script. ALL_CHANGING_ROWS ids searched: records[0].basis and roleAccess[2].why cite 16164/16170 without a rating; scopeStatement, journey and followUps restate no old rating. Own script review/scripts/rv.py: leaf walk outside revision equals revision.changes (exact old/new), replay over the certified payload gives the new file, ofSha256 matches the chunk and the disk file, prior, batch and authorSession unchanged, reason names exactly the chunk items. lean_check LEAN_OK and lane_check LANE_OK."
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C39",
+ "reviewerModel": "claude-sonnet-5-6",
+ "holdReview": {
+  "file": "REVIEW-35-1012.00-C39-reviewer-sonnet.json",
+  "sha256": "a9bbc97d2d89a56b72969415c92911f6bba73b76d26d82abf9430bf9f503855c"
+ },
+ "payload": {
+  "file": "LEAN-35-1012.00-L004c2.json",
+  "sha256": "93a5517f47348ea52eb71a0eb92ba568a563c3666797b55a342a5ecfb3ba2079"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-1012.00-L004c1.json",
+  "sha256": "88643ae949a339f39b04889864bcbaf85189dd61533abfda6cab6f07d979c974"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[2].product (2150)",
+   "text": "'so who works at which time is kept' holds only for work entered as a booking.",
+   "fix": "'so who takes each booked piece of work, and when, is kept'"
+  },
+  {
+   "path": "productGaps[2].product (2150)",
+   "text": "Station assignment usually serves no contact, which scope/CL-CORRECTION-D63-CONSISTENCY-r3.json calls arguable; the plan names 2150 partial and the row states the contact and service requirement.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Full re-review of the corrected file (sha256 93a5517f). The hold is fixed: the 'besides bookings, the staff time held is' exclusivity is gone, and the sentence now says only what Availability does. Original sha256 88643ae9; revision.of/ofSha256/prior/batch/authorSession/reason correct. review/scripts/diff.py rerun: 3 changed leaves (row 2 status and product, timing.correctionUtc), all listed; replay gives the new file exactly; no other status changed. Rating re-judged: assigning duties and stations is named, Shift supervisor holds bookings write, so partial under F7 with the deciding half not done by the product. No rest on child data or participants' answers. At bdb9d351ea re-read bookings.controller.ts:204-207 and 594-597, schema.prisma 3829-3840, 3866/3868/3870/3883, booking-form.tsx:245, flow-router.service.ts:90; searched for an emitted 'shift.' event (none found); checked 'duty list per member': apps/web assigneeId hits are calendar and projects, none in CRM tasks. No covered/partial/missing counts are stated; sweep.py shows no sentence with an old rating (2231 is a line number). lean_check LEAN_OK; lane_check LANE_OK."
+}
