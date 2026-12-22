@@ -3341,6 +3341,32 @@
    "state_run": "47583059387"
   },
   {
+   "id": "H11",
+   "file": "h-money.spec.ts",
+   "line": 743,
+   "title": "H11 Books screens load cleanly: reconciliation, journal, and accounting periods",
+   "tags": [],
+   "owners": [],
+   "proposed_owners": [],
+   "surfaces_auto": [
+    "/app/finance/accounting-periods",
+    "/app/finance/journal",
+    "/app/finance/reconciliation"
+   ],
+   "surfaces_extra": [],
+   "state_on_main": "unrecorded",
+   "state_jobs": [],
+   "results": {},
+   "journey": "H",
+   "track": "launch",
+   "surfaces": [
+    "/app/finance/accounting-periods",
+    "/app/finance/journal",
+    "/app/finance/reconciliation"
+   ],
+   "launch_covered": false
+  },
+  {
    "id": null,
    "file": "harness-self-check.spec.ts",
    "line": 70,
