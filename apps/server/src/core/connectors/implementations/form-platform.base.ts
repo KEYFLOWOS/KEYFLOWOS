@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../observability/non-fatal-error';
 import { Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -128,7 +129,7 @@ export abstract class FormPlatformConnector implements IConnector {
     if (!signature || !secret) return false;
     try {
       return signature === secret;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('form-platform.base', __nfErr);
       return false;
     }
   }
@@ -337,7 +338,7 @@ export abstract class FormPlatformConnector implements IConnector {
       const mapping = formMappings[formId];
       if (!mapping) return true;
       return mapping.autoCreate !== false;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('form-platform.base', __nfErr);
       return true;
     }
   }

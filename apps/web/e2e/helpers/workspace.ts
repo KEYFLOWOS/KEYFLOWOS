@@ -144,6 +144,12 @@ export async function seedWorkspace(context: BrowserContext): Promise<void> {
 interface IdentityMockOptions {
   /** Override the business returned from `/identity/businesses/:id`. */
   business?: Record<string, unknown>;
+  /**
+   * FU-SOT-MOCKED-E2E-LEGACY-FIXTURE: per-business legacy module keys returned
+   * by `GET /identity/businesses/:id/legacy-modules` (e.g. `["store"]`).
+   * Defaults to `[]` (no legacy hidden modules).
+   */
+  legacyModules?: string[];
 }
 
 /**
@@ -163,6 +169,7 @@ export async function mockBaseLayout(
     secondaryColor: "#14B8A6",
     currency: "TTD",
     timezone: "America/Port_of_Spain",
+    sells: "both",
     ...options.business,
   };
 
@@ -191,6 +198,19 @@ export async function mockBaseLayout(
         status: 200,
         contentType: "application/json",
         body: JSON.stringify(businessPayload),
+      }),
+  );
+
+  // Registered AFTER the broader `/identity/businesses/:id**` route so
+  // Playwright's LIFO matching serves the legacy-modules array instead of
+  // falling into the business payload object (FU-SOT-MOCKED-E2E-LEGACY-FIXTURE).
+  await page.route(
+    `**/identity/businesses/${TEST_BUSINESS_ID}/legacy-modules**`,
+    (route: Route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(options.legacyModules ?? []),
       }),
   );
 
@@ -232,6 +252,80 @@ export async function mockBaseLayout(
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({ count: 0, connectors: [] }),
+      }),
+  );
+}
+
+export interface LegacyStoreOrderFixture {
+  id: string;
+  orderNumber: string;
+  status: string;
+  customerName: string;
+  customerEmail?: string | null;
+  total: number;
+  currency: string;
+  paymentMethod?: string | null;
+  paymentStatus?: string;
+  type?: string;
+  createdAt: string;
+  updatedAt: string;
+  items?: Array<{ id: string; name: string; quantity: number; unitPrice: number; total: number }>;
+}
+
+/**
+ * FU-SOT-MOCKED-E2E-LEGACY-FIXTURE: seeds a mocked business whose
+ * `/legacy-modules` answer includes `"store"` and serves its store orders page
+ * (`GET /site/businesses/:id/orders`) so mocked browser specs can open
+ * Sales > Orders (`/app/commerce?tab=orders`).
+ */
+export async function mockLegacyStoreWorkspace(
+  page: Page,
+  options: {
+    business?: Record<string, unknown>;
+    legacyModules?: string[];
+    orders?: LegacyStoreOrderFixture[];
+  } = {},
+): Promise<void> {
+  const legacyModules = Array.from(new Set(["store", ...(options.legacyModules ?? [])]));
+  await mockBaseLayout(page, {
+    business: { sells: "both", ...options.business },
+    legacyModules,
+  });
+
+  const orders = options.orders ?? [];
+  await page.route(
+    new RegExp(`/site/businesses/${TEST_BUSINESS_ID}/orders(?:\\?.*)?$`),
+    (route: Route) => {
+      if (route.request().method() !== "GET") return route.fallback();
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          data: orders,
+          total: orders.length,
+          page: 1,
+          pageSize: 20,
+          totalPages: 1,
+        }),
+      });
+    },
+  );
+
+  await page.route(
+    `**/commerce/businesses/${TEST_BUSINESS_ID}/stats**`,
+    (route: Route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          totalRevenue: 0,
+          outstandingAmount: 0,
+          overdueAmount: 0,
+          quoteConversionRate: 0,
+          monthlyPaid: 0,
+          currency: "TTD",
+          invoiceStatusBreakdown: {},
+        }),
       }),
   );
 }

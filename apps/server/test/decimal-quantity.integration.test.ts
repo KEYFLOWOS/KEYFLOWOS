@@ -456,6 +456,7 @@ describe('P108 DECIMALS-SERVER: 2. Validation boundaries', () => {
           }),
       );
       expect(res.status, label).toBe(400);
+      expect(String(res.body?.message ?? ''), label).toMatch(/quantity/i);
       expect(await countBizA()).toEqual(before);
     });
   }
@@ -683,6 +684,7 @@ describe('P108 DECIMALS-SERVER: 4. All document write paths (Quote, Convert, Inv
         }),
     );
     expect(badDecimals.status).toBe(400);
+    expect(String(badDecimals.body?.message ?? '')).toMatch(/decimal places/i);
 
     const stillStored = await db.invoiceItem.findMany({ where: { invoiceId } });
     expect(stillStored).toHaveLength(1);
@@ -986,6 +988,7 @@ describe('P108 DECIMALS-SERVER: 6. R1 review regressions (scientific-notation fl
         }),
     );
     expect(badCreate.status).toBe(400);
+    expect(String(badCreate.body?.message ?? '')).toMatch(/Invoice amount cannot exceed/);
     expect(await countBizA()).toEqual(beforeCreate);
 
     const okCreate = await asA(
@@ -1010,6 +1013,7 @@ describe('P108 DECIMALS-SERVER: 6. R1 review regressions (scientific-notation fl
         .send({ metadata: { items: overflowItems } }),
     );
     expect(badUpdate.status).toBe(400);
+    expect(String(badUpdate.body?.message ?? '')).toMatch(/Invoice amount cannot exceed/);
 
     await db.recurringInvoice.update({ where: { id: scheduleId }, data: { status: 'CANCELLED' } });
   });

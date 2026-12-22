@@ -45,7 +45,7 @@ export const IMAGE_LINK_RULE = "An image link must be a full https:// address, f
 export function isHttpsImageLink(value: string): boolean {
   try {
     return new URL(value.trim()).protocol === "https:";
-  } catch {
+  } catch (__nfErr) { console.warn(`[use-products] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }
@@ -150,6 +150,9 @@ export function useProducts(
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // FU-PRODUCT-FORM-LEAVE-WHILE-SAVING: single-flight guard so Cmd/Ctrl+Enter or a second click
+  // while a save is in flight cannot send a duplicate write. Reset in finally and on business switch.
+  const savingRef = useRef(false);
   // Round 2 (5): the image link the product had when the form opened; an unchanged one is kept as it is.
   const [originalImageUrl, setOriginalImageUrl] = useState("");
   // Round 2 (6): the business a write was asked for; an answer after the business changed is dropped.
@@ -158,6 +161,9 @@ export function useProducts(
   // dropped too.
   const businessRef = useRef(businessId);
   useEffect(() => {
+    if (businessRef.current !== businessId) {
+      savingRef.current = false;
+    }
     businessRef.current = businessId;
   }, [businessId]);
   // Round 6 (SEC-R5-M2): only a storage event on the selection (kf_business_id, or null: localStorage cleared) is a
@@ -165,7 +171,10 @@ export function useProducts(
   useEffect(() => {
     const follow = () => {
       const next = getStoredBusinessId();
-      if (next && next !== businessRef.current) businessRef.current = next;
+      if (next && next !== businessRef.current) {
+        businessRef.current = next;
+        savingRef.current = false;
+      }
     };
     const onStorage = (e: StorageEvent) => {
       if (e.key !== BUSINESS_ID_STORAGE_KEY && e.key !== null) return;
@@ -282,7 +291,9 @@ export function useProducts(
   }, [businessId, productForm, currency, setProducts]);
 
   const handleSaveProduct = useCallback(async () => {
+    if (savingRef.current) return;
     if (!validate() || !businessId) return;
+    savingRef.current = true;
     setSaving(true);
     try {
       if (editingProductId) {
@@ -308,12 +319,15 @@ export function useProducts(
         toast.success("Product created");
       }
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }, [validate, businessId, editingProductId, productForm, setProducts, closeProductForm, create]);
 
   const handleSaveAndAddAnother = useCallback(async () => {
+    if (savingRef.current) return;
     if (!validate() || !businessId) return;
+    savingRef.current = true;
     setSaving(true);
     try {
       const data = await create();
@@ -324,6 +338,7 @@ export function useProducts(
       setFormError(null);
       toast.success(`"${data.name}" created — add another`);
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }, [validate, businessId, create, productForm.category, blankForm]);

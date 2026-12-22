@@ -38,6 +38,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@keyflow/ui";
 import { apiGet, apiPost, API_BASE } from "@/lib/api";
+import { safeRedirectUrl } from "@/lib/safe-url";
 import { pickBusinessId } from "@/app/_lib/presence-sdk";
 import { PresenceTracker } from "@/app/_lib/PresenceTracker";
 import { formatPrice } from "@/lib/format";
@@ -213,7 +214,7 @@ function CopyButton({ text }: { text: string }) {
     setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button
+    <button aria-label="Copy"
       onClick={handleCopy}
       className="ml-2 p-1 rounded hover:bg-white/10 transition-colors"
       title="Copy"
@@ -468,14 +469,15 @@ function TokenPaymentPageInner() {
     if (!res) return;
     const redirectUrl = res.data?.type === "redirect" ? res.data.redirectUrl : null;
 
-    if (res.error || !redirectUrl) {
+    const safeUrl = safeRedirectUrl(redirectUrl);
+    if (res.error || !safeUrl) {
       setError(res.error || "Failed to initiate payment");
       setPaying(false);
       setStep("review");
       return;
     }
 
-    window.location.href = redirectUrl;
+    window.location.href = safeUrl;
   }, [invoice, startCheckout]);
 
   const handlePaypalPay = useCallback(async () => {
@@ -517,14 +519,15 @@ function TokenPaymentPageInner() {
     if (!res) return;
     const redirectUrl = res.data?.type === "redirect" ? res.data.redirectUrl : null;
 
-    if (res.error || !redirectUrl) {
+    const safeStripeUrl = safeRedirectUrl(redirectUrl);
+    if (res.error || !safeStripeUrl) {
       setError(res.error || "Failed to initiate Stripe payment");
       setPaying(false);
       setStep("review");
       return;
     }
 
-    window.location.href = redirectUrl;
+    window.location.href = safeStripeUrl;
   }, [invoice, startCheckout]);
 
   const handleOfflinePayment = useCallback(async (method: "bank_transfer" | "cash") => {
@@ -564,7 +567,23 @@ function TokenPaymentPageInner() {
     setOfflineConfirmed(true);
   }, [invoice, intentPath, payPath]);
 
+  const subtotal = invoice?.subtotal ?? invoice?.total ?? 0;
+  const taxRate = invoice?.taxRate ?? 0;
+  const taxAmount = invoice?.taxAmount ?? 0;
+  const discountAmount = invoice?.discountAmount ?? 0;
+  const total = invoice?.total ?? 0;
+  const currency = invoice?.currency ?? "TTD";
+  // R0-22: what is still owed (the public projection's remaining), not the
+  // total, so a partly paid invoice does not ask for money already received.
+  const amountDue = typeof invoice?.remaining === "number" ? invoice.remaining : total;
+  // FU-QES-ZERO-TOTAL-DOWNSTREAM: a zero-total invoice (e.g. converted from a 0.00 quote)
+  // owes nothing; do not offer payment gateways or a "Pay TTD 0.00" action.
+  const isZeroDue = Boolean(invoice) && !paid && !isSettled(invoice) && Number.isFinite(amountDue) && amountDue <= 0;
+
   const handlePay = useCallback(async () => {
+    if (amountDue <= 0) {
+      return;
+    }
     if (!selectedMethod) {
       setError("Please select a payment method");
       return;
@@ -581,7 +600,7 @@ function TokenPaymentPageInner() {
     } else if (selectedMethod === "bank_transfer" || selectedMethod === "cash") {
       await handleOfflinePayment(selectedMethod);
     }
-  }, [selectedMethod, handleWipayPay, handlePaypalPay, handleStripePay, handleOfflinePayment]);
+  }, [amountDue, selectedMethod, handleWipayPay, handlePaypalPay, handleStripePay, handleOfflinePayment]);
 
   const business = invoice?.business;
   const primaryColor = business?.primaryColor || "#F97316";
@@ -595,16 +614,6 @@ function TokenPaymentPageInner() {
   const bankRoutingNumber = (meta.bankRoutingNumber as string) || "";
   const bankBranch = (meta.bankBranch as string) || "";
   const hasBankDetails = !!(bankName || bankAccountNumber);
-
-  const subtotal = invoice?.subtotal ?? invoice?.total ?? 0;
-  const taxRate = invoice?.taxRate ?? 0;
-  const taxAmount = invoice?.taxAmount ?? 0;
-  const discountAmount = invoice?.discountAmount ?? 0;
-  const total = invoice?.total ?? 0;
-  const currency = invoice?.currency ?? "TTD";
-  // R0-22: what is still owed (the public projection's remaining), not the
-  // total, so a partly paid invoice does not ask for money already received.
-  const amountDue = typeof invoice?.remaining === "number" ? invoice.remaining : total;
 
   const hasWipay = gateways.some((g) => g.id === "wipay");
   const hasPaypal = gateways.some((g) => g.id === "paypal");
@@ -883,8 +892,8 @@ function TokenPaymentPageInner() {
               <span
                 className="text-xs font-medium px-2.5 py-1 rounded-full"
                 style={{
-                  backgroundColor: isSettled(invoice) ? "#10B98120" : `${primaryColor}20`,
-                  color: isSettled(invoice) ? "#10B981" : primaryColor,
+                  backgroundColor: isSettled(invoice) || isZeroDue ? "#10B98120" : `${primaryColor}20`,
+                  color: isSettled(invoice) || isZeroDue ? "#10B981" : primaryColor,
                 }}
               >
                 {invoice?.status || "PENDING"}
@@ -1000,7 +1009,19 @@ function TokenPaymentPageInner() {
           </div>
         </div>
 
-        {!paid && !isSettled(invoice) && (
+        {isZeroDue && (
+          <div
+            className={`${glassCard} p-6 border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center gap-3 text-center`}
+            data-testid="pay-link-no-payment-due"
+          >
+            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+            <p className="text-sm font-medium text-emerald-300">
+              No payment required — nothing is owed on this invoice.
+            </p>
+          </div>
+        )}
+
+        {!paid && !isSettled(invoice) && !isZeroDue && (
           <div className={`${glassCard} overflow-hidden`}>
             <div className="p-6 space-y-5">
               <div className="flex items-center gap-2">
@@ -1056,7 +1077,7 @@ function TokenPaymentPageInner() {
                     {hasWipay && (
                       <button
                         onClick={() => { setSelectedMethod("wipay"); setError(null); }}
-                        className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        className={`text-left p-4 rounded-xl border-2 transition-colors ${
                           selectedMethod === "wipay"
                             ? "bg-white/[0.06] scale-[1.02]"
                             : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1080,7 +1101,7 @@ function TokenPaymentPageInner() {
                     {hasPaypal && (
                       <button
                         onClick={() => { setSelectedMethod("paypal"); setError(null); }}
-                        className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        className={`text-left p-4 rounded-xl border-2 transition-colors ${
                           selectedMethod === "paypal"
                             ? "bg-white/[0.06] scale-[1.02]"
                             : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1104,7 +1125,7 @@ function TokenPaymentPageInner() {
                     {hasStripe && (
                       <button
                         onClick={() => { setSelectedMethod("stripe"); setError(null); }}
-                        className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        className={`text-left p-4 rounded-xl border-2 transition-colors ${
                           selectedMethod === "stripe"
                             ? "bg-white/[0.06] scale-[1.02]"
                             : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1127,7 +1148,7 @@ function TokenPaymentPageInner() {
 
                     <button
                       onClick={() => { setSelectedMethod("bank_transfer"); setError(null); }}
-                      className={`text-left p-4 rounded-xl border-2 transition-all ${
+                      className={`text-left p-4 rounded-xl border-2 transition-colors ${
                         selectedMethod === "bank_transfer"
                           ? "bg-white/[0.06] scale-[1.02]"
                           : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1147,7 +1168,7 @@ function TokenPaymentPageInner() {
 
                     <button
                       onClick={() => { setSelectedMethod("cash"); setError(null); }}
-                      className={`text-left p-4 rounded-xl border-2 transition-all ${
+                      className={`text-left p-4 rounded-xl border-2 transition-colors ${
                         selectedMethod === "cash"
                           ? "bg-white/[0.06] scale-[1.02]"
                           : "border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.02]"
@@ -1274,7 +1295,7 @@ function TokenPaymentPageInner() {
                   {selectedMethod && (
                     <Button
                       onClick={handlePay}
-                      className="w-full text-base py-5 font-semibold transition-all hover:scale-[1.01] active:scale-[0.99]"
+                      className="w-full text-base py-5 font-semibold transition-colors hover:scale-[1.01] active:scale-[0.99]"
                       disabled={paying}
                       style={{ backgroundColor: primaryColor }}
                     >

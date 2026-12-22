@@ -4,6 +4,8 @@
  * GET /api/admin/ops/console, surfaces stale/unavailable status honestly,
  * never issues mutating requests, and exposes no approval/deploy controls.
  */
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, waitFor } from "@testing-library/react";
 import AdminOpsConsolePage, { type OpsConsoleSnapshot } from "../page";
@@ -100,7 +102,7 @@ afterEach(() => {
 });
 
 describe("OPS-CONSOLE-READONLY (/admin/ops)", () => {
-  it("loads GET /api/admin/ops/console read-only and displays ok, stale, and unavailable sections honestly", async () => {
+  it("loads GET /api/admin/ops/console read-only and displays ok, stale, and unavailable sections with timestamps honestly", async () => {
     fetchMock.mockResolvedValueOnce(
       new Response(JSON.stringify(CONSOLE_FIXTURE), { status: 200 }),
     );
@@ -115,11 +117,21 @@ describe("OPS-CONSOLE-READONLY (/admin/ops)", () => {
     expect(screen.getByText(/File not present on build image/i)).toBeTruthy();
     expect(screen.getByText(/^Read-only$/)).toBeTruthy();
 
+    // Every section with a sourceTimestamp surfaces its timestamp beside its freshness badge.
+    expect(screen.getByText(/Updated: 2026-12-13T04:55:00Z/)).toBeTruthy();
+    expect(screen.getByText(/Updated: 2026-12-13T04:50:00Z/)).toBeTruthy();
+    expect(screen.getByText(/Updated: 2026-12-13T04:59:00Z/)).toBeTruthy();
+    expect(screen.getByText(/Updated: 2026-12-10T00:00:00Z/)).toBeTruthy();
+    expect(screen.getAllByText(/^OK$/).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText(/^Stale$/)).toBeTruthy();
+    expect(screen.getByText(/^Unavailable$/)).toBeTruthy();
+
     // Only one GET request; zero mutating actions or approval controls.
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toContain("/api/admin/ops/console");
     expect(init.method).toBe("GET");
+    expect(init.credentials).toBe("include");
     expect(screen.queryByRole("button", { name: /approve|merge|deploy|execute/i })).toBeNull();
   });
 
@@ -131,5 +143,36 @@ describe("OPS-CONSOLE-READONLY (/admin/ops)", () => {
     await waitFor(() => {
       expect(screen.getByRole("alert").textContent).toContain("HTTP 403");
     });
+  });
+
+  it("exposes no server credentials, env tokens, or mutating HTTP methods in the /admin/ops client bundle", () => {
+    const opsDir = path.resolve(__dirname, "..");
+    const adminDir = path.resolve(__dirname, "../..");
+    const bundleFiles = [
+      path.join(opsDir, "page.tsx"),
+      path.join(opsDir, "loading.tsx"),
+      path.join(opsDir, "error.tsx"),
+      path.join(adminDir, "layout.tsx"),
+    ];
+
+    const forbiddenPatterns: Array<[string, RegExp]> = [
+      ["GitHub or server env credential reference", /\b(?:GITHUB_TOKEN|GH_TOKEN|KEY_HUB_[A-Z0-9_]+|SUPABASE_SERVICE_ROLE|OPENAI_API_KEY|ANTHROPIC_API_KEY|DATABASE_URL)\b/],
+      ["NEXT_PUBLIC secret/token env read", /NEXT_PUBLIC_[A-Z0-9_]*(?:TOKEN|SECRET|PASSWORD|PRIVATE_KEY|API_KEY)/],
+      ["hardcoded GitHub PAT", /\b(?:gh[pousr]|github_pat)_[A-Za-z0-9_]{10,}/],
+      ["hardcoded Bearer literal", /Authorization["']?\s*:\s*["']Bearer\s+[A-Za-z0-9._-]{10,}/i],
+      ["direct GitHub API fetch from browser", /https?:\/\/api\.github\.com/i],
+    ];
+
+    for (const filePath of bundleFiles) {
+      const source = fs.readFileSync(filePath, "utf8");
+      for (const [label, pattern] of forbiddenPatterns) {
+        expect(source, `${path.basename(filePath)} must not contain ${label}`).not.toMatch(pattern);
+      }
+    }
+
+    const pageSource = fs.readFileSync(path.join(opsDir, "page.tsx"), "utf8");
+    expect(pageSource).not.toMatch(/method\s*:\s*["'](?:POST|PUT|PATCH|DELETE)["']/i);
+    expect(pageSource).toContain('credentials: "include"');
+    expect(pageSource).toContain("getAuthHeaders()");
   });
 });

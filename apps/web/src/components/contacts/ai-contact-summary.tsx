@@ -56,7 +56,7 @@ export function AiContactSummaryPanel({ contactId }: AiContactSummaryProps) {
       } else {
         toast.error(result.error ?? "Failed to generate summary");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-contact-summary] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to generate AI summary");
     } finally {
       setLoading(false);

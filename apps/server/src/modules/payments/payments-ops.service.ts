@@ -70,11 +70,34 @@ export class PaymentsOpsService {
     return statuses;
   }
 
+  /**
+   * RR-CONNECTOR-CONFORMANCE (OQ-13 / D-336): connectors never report a
+   * business as `connected` on a platform env key alone, while payment ops
+   * (Stripe/PayPal transactions & links under D-138) remain operable on the
+   * platform fallback.
+   */
+  private async isGatewayOperable(id: GatewayId, businessId: string): Promise<boolean> {
+    const connector = id === 'stripe' ? this.stripe : id === 'paypal' ? this.paypal : this.wipay;
+    try {
+      if (typeof connector.healthCheck === 'function') {
+        const health = await connector.healthCheck(businessId);
+        return health.status === 'connected' || health.credentialSource === 'platform';
+      }
+      return await connector.isConnected(businessId);
+    } catch (err: unknown) {
+      this.logger.warn(`isGatewayOperable(${id}) failed: ${err instanceof Error ? err.message : String(err)}`);
+      return false;
+    }
+  }
+
   async listAllTransactions(businessId: string, limit = 50): Promise<MergedTransaction[]> {
     const statuses = await this.getGatewayStatuses(businessId);
-    const tasks = statuses
-      .filter((s) => s.connected)
-      .map(async (s) => {
+    const operable = await Promise.all(
+      statuses.map(async (s) => ({ s, ok: s.connected || (await this.isGatewayOperable(s.id, businessId)) })),
+    );
+    const tasks = operable
+      .filter((entry) => entry.ok)
+      .map(async ({ s }) => {
         try {
           const gw = this.getGateway(s.id);
           return await gw.listRecentTransactions(businessId, limit);
@@ -117,9 +140,15 @@ export class PaymentsOpsService {
 
   async listAllPaymentLinks(businessId: string): Promise<PaymentLinkResult[]> {
     const statuses = await this.getGatewayStatuses(businessId);
-    const tasks = statuses
-      .filter((s) => s.connected && s.supports.paymentLinks)
-      .map(async (s) => {
+    const operable = await Promise.all(
+      statuses.map(async (s) => ({
+        s,
+        ok: s.supports.paymentLinks && (s.connected || (await this.isGatewayOperable(s.id, businessId))),
+      })),
+    );
+    const tasks = operable
+      .filter((entry) => entry.ok)
+      .map(async ({ s }) => {
         try {
           return await this.getGateway(s.id).listPaymentLinks(businessId);
         } catch (err: any) {

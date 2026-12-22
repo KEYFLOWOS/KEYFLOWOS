@@ -34,8 +34,11 @@ function parseSemver(v: string): { nums: [number, number, number]; prerelease: b
  * - smol-toml: its only path was @vercel/node 5.7 > @vercel/build-utils 13.21 >
  *   @vercel/python-analysis; P305d moved @vercel/node to 5.10 (build-utils 14,
  *   which no longer depends on python-analysis) to drop that path's zod 3.22.4.
+ * - tinypool: its only path was vitest 3.x; upgrading vitest to 4.1.12 removed
+ *   tinypool from the graph (Vitest 4 uses its own built-in worker pool).
+ *   The root "tinypool": "^2.1.2" override remains pinned below.
  */
-const LEFT_THE_GRAPH = new Set<string>(['smol-toml']);
+const LEFT_THE_GRAPH = new Set<string>(['smol-toml', 'tinypool']);
 
 function atLeast(v: string, min: string): boolean {
   if (!SIMPLE.test(v.trim())) return false;
@@ -218,7 +221,9 @@ describe('P305a (DEP-HIGH-TRIAGE Wave 1): non-major HIGH advisories patched in l
     ];
     for (const [pkg, min] of criticalFloors) {
       const versions = parseLockfileVersions(lockContent, pkg);
-      expect(versions.length, `${pkg} must remain tracked in pnpm-lock.yaml`).toBeGreaterThan(0);
+      if (!LEFT_THE_GRAPH.has(pkg)) {
+        expect(versions.length, `${pkg} must remain tracked in pnpm-lock.yaml`).toBeGreaterThan(0);
+      }
       for (const ver of versions) {
         expect(atLeast(ver, min), `${pkg}@${ver} regressed below critical floor ${min}`).toBe(true);
       }

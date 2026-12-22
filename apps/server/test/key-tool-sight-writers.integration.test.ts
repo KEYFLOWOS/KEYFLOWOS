@@ -220,14 +220,15 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
       suggestedAction: 'x', toolName, args: {}, oneClickApprove: false, module,
     });
     const hidden = Array.from({ length: 10 }, (_, i) => card('draft_campaign_bundle', 90 + i, 'marketing'));
+    const briefingTarget = briefing as unknown as Record<string, (...args: unknown[]) => Promise<unknown>>;
     const spies = [
-      vi.spyOn(briefing as never, 'scanCommerce' as never).mockResolvedValue(hidden as never),
-      vi.spyOn(briefing as never, 'scanCRM' as never).mockResolvedValue([card('fetch_business_summary', 5, 'system')] as never),
-      vi.spyOn(briefing as never, 'scanBookings' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanProjects' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanPendingApprovals' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanFailedActions' as never).mockResolvedValue([] as never),
-      vi.spyOn(briefing as never, 'scanWorkload' as never).mockResolvedValue([] as never),
+      vi.spyOn(briefingTarget, 'scanCommerce').mockResolvedValue(hidden),
+      vi.spyOn(briefingTarget, 'scanCRM').mockResolvedValue([card('fetch_business_summary', 5, 'system')]),
+      vi.spyOn(briefingTarget, 'scanBookings').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanProjects').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanPendingApprovals').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanFailedActions').mockResolvedValue([]),
+      vi.spyOn(briefingTarget, 'scanWorkload').mockResolvedValue([]),
     ];
     try {
       await briefing.generateBriefing(ID.bizTop);
@@ -361,7 +362,7 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
     expect(await db.keyActionProposal.count({ where: { businessId: ID.bizExec } })).toBe(proposalsBefore);
   });
 
-  it('[KTSW-12] RED-BEFORE: an unregistered template tool in a module the business does not fully see is not stored; one in a core module is left', async () => {
+  it('[KTSW-12] RED-BEFORE: unregistered template tools are not stored in hidden or core modules (FU-WORKFLOW-TEMPLATE-TOOLS)', async () => {
     const step = (order: number, toolName: string, module: string) => ({
       order, toolName, module, action: `${P}${toolName}`, description: 'd', riskTier: 1, dependsOnOrders: [] as number[], inputPayload: {}, expectedBenefit: 'b',
     });
@@ -374,7 +375,7 @@ describe('GUARD-KEY-TOOL-SIGHT: the briefing, template and approval-item writers
       for (const businessId of [ID.bizClean, ID.bizTpl]) {
         const made = await templates.instantiateWorkflow(businessId, tpl.key, ID.owner);
         const rows = await db.aiPlanStep.findMany({ where: { planId: made.planId }, orderBy: { order: 'asc' }, select: { toolName: true } });
-        expect(rows.map((r) => r.toolName), businessId).toEqual(['crm_create_contact', 'draft_welcome_email']);
+        expect(rows.map((r) => r.toolName), businessId).toEqual(['crm_create_contact']);
       }
     } finally {
       lookup.mockRestore();

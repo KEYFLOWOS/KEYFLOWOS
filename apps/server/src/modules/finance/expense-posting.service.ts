@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { PostingService } from './posting.service';
 import { ChartOfAccountsSeederService } from './chart-of-accounts-seeder.service';
+import { roundMoney } from '../commerce/money';
 
 const D = Prisma.Decimal;
 
@@ -561,7 +562,7 @@ export class ExpensePostingService {
     },
     txClient?: Prisma.TransactionClient,
   ) {
-    const gross = Math.round(Number(String(run.totalGross ?? 0)) * 100) / 100;
+    const gross = roundMoney(Number(String(run.totalGross ?? 0)));
     if (!(gross > 0)) return null;
 
     let paymentCoaId = run.paymentCoaId ?? null;

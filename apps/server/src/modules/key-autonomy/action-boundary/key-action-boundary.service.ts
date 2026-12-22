@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   BadRequestException,
   ConflictException,
@@ -55,6 +57,14 @@ import {
 } from './control-clearance';
 import { compareWithLegacy, type ShadowComparison } from './shadow-parity';
 import { evaluateConstitutionalEthicsGate } from './constitutional-ethics-guard';
+import { KeyCortexHomeostasisService } from '../../key-cortex/key-cortex-homeostasis.service';
+import {
+  HEALTHY_BOUNDARY_STATE,
+  healthFromHomeostaticReadings,
+  readBoundaryHealthSafe,
+  tightenForHealth,
+  type ActionBoundaryHealth,
+} from './health-control';
 
 /**
  * The KEY action boundary (KF-EXEC-ACTION-001), first adoption:
@@ -278,6 +288,36 @@ export class KeyActionBoundaryService {
     this.capabilityExecutor = executor;
   }
 
+  /**
+   * Optional per-business health reader override (RR-HEALTH-TIGHTENS-CONTROL).
+   * When unset, `readBusinessHealth` resolves `KeyCortexHomeostasisService`
+   * from `ModuleRef` and maps its per-business `assess(businessId)` readings.
+   */
+  private healthReader: ((businessId: string) => Promise<ActionBoundaryHealth>) | null = null;
+
+  registerHealthReader(reader: ((businessId: string) => Promise<ActionBoundaryHealth>) | null): void {
+    this.healthReader = reader;
+  }
+
+  private async readBusinessHealth(businessId: string): Promise<ActionBoundaryHealth> {
+    if (this.healthReader) {
+      return readBoundaryHealthSafe(this.healthReader, businessId);
+    }
+    let homeostasis: KeyCortexHomeostasisService | null = null;
+    try {
+      homeostasis = this.moduleRef.get(KeyCortexHomeostasisService, { strict: false }) ?? null;
+    } catch {
+      homeostasis = null;
+    }
+    if (!homeostasis || typeof homeostasis.assess !== 'function') {
+      return { ...HEALTHY_BOUNDARY_STATE };
+    }
+    return readBoundaryHealthSafe(async (bizId) => {
+      const readings = await homeostasis!.assess(bizId);
+      return healthFromHomeostaticReadings(readings);
+    }, businessId);
+  }
+
   // Resolved at call time, like every other cross-module edge on the tool
   // path: AiModule, KeyAutonomyModule and KeyCortexModule forwardRef each other.
   private get capabilities(): CapabilityContractService {
@@ -298,7 +338,7 @@ export class KeyActionBoundaryService {
     let legacyModules: LegacyModulesService | null;
     try {
       legacyModules = this.moduleRef.get(LegacyModulesService, { strict: false }) ?? null;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-action-boundary.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       legacyModules = null;
     }
     return keyToolSightFor(this.prisma, businessId, carried ?? null, {
@@ -463,7 +503,8 @@ export class KeyActionBoundaryService {
       : null;
     const crew = ctx.crew?.length ? [...ctx.crew] : [];
     const autonomy = await this.oversight.evaluate(businessId, capability.name, undefined, crew.length ? crew : undefined);
-    const requirement = deriveControlRequirement({ capability, surface, principal, autonomy });
+    const health = await this.readBusinessHealth(businessId);
+    const requirement = deriveControlRequirement({ capability, surface, principal, autonomy, health });
     const shadow = compareWithLegacy(surface, autonomy, requirement);
     if (shadow.parity !== 'SAME') {
       this.logger.log(
@@ -980,7 +1021,7 @@ export class KeyActionBoundaryService {
         const safeResult = (() => {
           try {
             return JSON.parse(JSON.stringify(domainResult ?? null)) as Prisma.InputJsonValue;
-          } catch {
+          } catch (__nfErr) { __kfNfLogger.warn(`[key-action-boundary.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
             return { id: entityId, capability: fresh.capability.name } as Prisma.InputJsonValue;
           }
         })();
@@ -1418,11 +1459,16 @@ export class KeyActionBoundaryService {
     const settings = await this.oversight.getAutonomySettings(businessId, tx);
 
     const surface: ExecutionSurface = isExecutionSurface(record.executionSurface) ? record.executionSurface : 'UNDECLARED';
+    const health = await this.readBusinessHealth(businessId);
     const requirement = deriveControlRequirement({
       capability,
       surface,
       principal: record.requestedBy ? (principals.get(record.requestedBy) ?? null) : null,
       autonomy,
+    });
+    const tightenedRequirement = tightenForHealth(requirement, health, {
+      capabilityRiskTier: capability.riskTier,
+      principalUserId: record.requestedBy ?? null,
     });
 
     return {
@@ -1430,7 +1476,7 @@ export class KeyActionBoundaryService {
       envelope,
       recomputedFingerprint,
       autonomy,
-      requirement,
+      requirement: tightenedRequirement,
       principals,
       approvalTimeoutHours: Number(settings.approvalTimeoutHours) > 0 ? Number(settings.approvalTimeoutHours) : 24,
     };

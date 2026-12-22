@@ -171,6 +171,8 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     payments_list_gateways: 'read', payments_list_links: 'read', payments_list_transactions: 'read',
     payments_refund_charge: 'write', payments_revoke_link: 'write',
     payments_search_transactions: 'read', reports_generate: 'read',
+    // FU-L-069 batch 2: RetainerController GET routes require revenue read
+    retainers_get: 'read', retainers_list: 'read', retainers_summary: 'read',
   },
   bookings: {
     // SWP-CENSUS-V1-A (P87): BookingsController write routes require bookings write
@@ -197,6 +199,9 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     // inventory_advance_purchase_order: POST marketplace purchase-orders/:poId/advance requires expenses write,
     // since a purchase order's receipt posts the purchase (PR195-BOOKS-DOORS, review finding SEC-P195JS-1)
     inventory_advance_purchase_order: 'write',
+    // FU-L-042 (FU-PURCHASE-ORDER-SCOPE, D-146): GET/POST marketplace purchase-orders require expenses read/write
+    inventory_list_purchase_orders: 'read',
+    inventory_create_purchase_order: 'write',
   },
   automations: {},
   // inventory_adjust_stock / inventory_transfer_stock: POST marketplace inventory/adjust and

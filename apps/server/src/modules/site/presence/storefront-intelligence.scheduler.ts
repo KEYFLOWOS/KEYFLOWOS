@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
+import { forEachPageById } from '../../../core/prisma/page-all-by-id';
 import { StorefrontIntelligenceService } from './storefront-intelligence.service';
 import { schedulersDisabled } from '../../../core/config/env';
 
@@ -56,42 +57,46 @@ export class StorefrontIntelligenceScheduler implements OnModuleInit, OnModuleDe
     // every row in the businesses table on a quiet night. We paginate via a
     // stable id cursor so all eligible businesses are covered (no silent cap).
     const PAGE_SIZE = 200;
-    let cursor: string | undefined = undefined;
     let regenerated = 0;
     let failed = 0;
     let scanned = 0;
     // Hard ceiling protects against runaway loops in pathological data; well
     // above any realistic production scale.
     const MAX_PAGES = 500;
-    for (let page = 0; page < MAX_PAGES; page++) {
-      const batch: { id: string }[] = await this.prisma.client.business.findMany({
-        where: {
-          deletedAt: null,
-          OR: [
-            { presenceDailyStats: { some: { day: { gte: since } } } },
-            { marketplaceOrders: { some: { createdAt: { gte: since } } } },
-            { bookings: { some: { deletedAt: null, createdAt: { gte: since } } } },
-          ],
-        },
-        select: { id: true },
-        orderBy: { id: 'asc' },
-        take: PAGE_SIZE,
-        ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
-      });
-      if (batch.length === 0) break;
-      scanned += batch.length;
-      for (const b of batch) {
-        try {
-          await this.intelligence.regenerate(b.id, 30);
-          regenerated++;
-        } catch (e) {
-          failed++;
-          this.logger.warn(`regenerate failed for ${b.id}: ${(e as Error).message}`);
+    await forEachPageById(
+      (afterId) =>
+        this.prisma.client.business.findMany({
+          where: {
+            deletedAt: null,
+            ...(afterId ? { id: { gt: afterId } } : {}),
+            OR: [
+              { presenceDailyStats: { some: { day: { gte: since } } } },
+              { marketplaceOrders: { some: { createdAt: { gte: since } } } },
+              { bookings: { some: { deletedAt: null, createdAt: { gte: since } } } },
+            ],
+          },
+          select: { id: true },
+          orderBy: { id: 'asc' },
+          take: PAGE_SIZE,
+        }),
+      async (batch) => {
+        scanned += batch.length;
+        for (const b of batch) {
+          try {
+            await this.intelligence.regenerate(b.id, 30);
+            regenerated++;
+          } catch (e) {
+            failed++;
+            this.logger.warn(`regenerate failed for ${b.id}: ${(e as Error).message}`);
+          }
         }
-      }
-      cursor = batch[batch.length - 1].id;
-      if (batch.length < PAGE_SIZE) break;
-    }
+      },
+      {
+        source: 'StorefrontIntelligenceScheduler.businesses',
+        pageSize: PAGE_SIZE,
+        maxPages: MAX_PAGES,
+      },
+    );
     this.logger.log(
       `[StorefrontIntelligenceScheduler] regenerated=${regenerated} failed=${failed} businesses=${scanned}`,
     );

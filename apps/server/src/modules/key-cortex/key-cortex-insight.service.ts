@@ -98,13 +98,13 @@ const CLIENT_STATUSES = [CLIENT_STATUS, LEGACY_CLIENT_STATUS, LEGACY_DORMANT_STA
 const AUTOMATED_TASK_CATEGORIES = ['workflow', 'automation', 'delegation_loop'];
 
 const openDealValue = (
-  deals: Array<{ value: number | null; currency?: string | null }>,
+  deals: Array<{ value: number | { toNumber(): number } | null; currency?: string | null }>,
   homeCurrency: string,
 ): number =>
   sumMoney(
     deals
       .filter((d) => (normalizeCurrency(d.currency) || homeCurrency) === homeCurrency)
-      .map((d) => d.value ?? 0),
+      .map((d) => Number(d.value ?? 0)),
   );
 
 /* ─────────────────────────── Types ─────────────────────────── */

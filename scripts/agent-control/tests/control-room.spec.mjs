@@ -56,7 +56,7 @@ test('ledger: the module reads the repository ledger, [80, 273], and the active 
 test('ledger: a malformed ledger is refused, never guessed', async () => {
   const { parseLedger } = await ledgerModule();
   assert.deepEqual(parseLedger({ ledger: [80, 273] }), [80, 273]);
-  for (const bad of [null, {}, { ledger: [] }, { ledger: [273, 80] }, { ledger: [80, 80] }, { ledger: [80, '273'] }, { ledger: [0] }, { ledger: [1.5] }, { ledger: 'x' }]) {
+  for (const bad of [null, {}, { ledger: [] }, { ledger: 273 }, { ledger: [273, 80] }, { ledger: [80, 80] }, { ledger: [80, '273'] }, { ledger: [0] }, { ledger: [1.5] }, { ledger: 'x' }]) {
     assert.throws(() => parseLedger(bad), undefined, JSON.stringify(bad));
   }
 });
@@ -134,4 +134,12 @@ test('rollover: the recorder reports the issue it wrote to', async () => {
   assert.equal(out.outcome, RECORD_OUTCOMES.RECORDED);
   assert.equal(out.issue, 4000);
   assert.deepEqual(posted, [record.body]);
+});
+
+test('rollover (FU-WORKER-LOCK-ROLLOVER): control-plane and operations docs require stopping and restarting the local worker on rollover', async () => {
+  const { readFileSync } = await import('node:fs');
+  const controlPlane = readFileSync('docs/development/AGENT_CONTROL_PLANE.md', 'utf8');
+  const ops = readFileSync('docs/development/AGENT_AUTOPILOT_OPERATIONS.md', 'utf8');
+  assert.match(controlPlane, /rollover[\s\S]*stop every\s+running `claude-worker\.ps1`[\s\S]*restarting the worker/i);
+  assert.match(ops, /control-room ledger rollover[\s\S]*stop every running `claude-worker\.ps1`[\s\S]*restart the worker/i);
 });

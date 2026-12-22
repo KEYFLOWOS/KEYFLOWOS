@@ -126,7 +126,7 @@ export function UpgradePrompt({
               Upgrade
             </button>
             {dismissible && (
-              <button onClick={handleDismiss} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors shrink-0">
+              <button aria-label="Close" onClick={handleDismiss} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors shrink-0">
                 <X className="w-3.5 h-3.5" />
               </button>
             )}
@@ -224,7 +224,7 @@ export function UpgradePrompt({
           Upgrade
         </button>
         {dismissible && (
-          <button onClick={handleDismiss} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors shrink-0">
+          <button aria-label="Close" onClick={handleDismiss} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors shrink-0">
             <X className="w-3.5 h-3.5" />
           </button>
         )}

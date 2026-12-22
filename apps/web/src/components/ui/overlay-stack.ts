@@ -104,6 +104,51 @@ export function hasOpenLayers(): boolean {
  */
 const handledEvents = new WeakSet<Event>();
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function isModalElement(el: HTMLElement): boolean {
+  return (
+    el.getAttribute("aria-modal") === "true" ||
+    el.getAttribute("role") === "dialog" ||
+    el.getAttribute("role") === "alertdialog" ||
+    el.querySelector('[role="dialog"], [role="alertdialog"], [aria-modal="true"]') !== null
+  );
+}
+
+function trapTabInModal(e: KeyboardEvent): void {
+  for (const [el] of layers) {
+    if (!isTopmostModalLayer(el) || !isModalElement(el)) continue;
+    const focusables = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+      (node) => !node.hasAttribute("disabled") && node.getAttribute("aria-hidden") !== "true",
+    );
+    if (focusables.length === 0) {
+      e.preventDefault();
+      el.focus();
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    if (!active || !el.contains(active)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+      return;
+    }
+    if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+      return;
+    }
+    if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+      return;
+    }
+    return;
+  }
+}
+
 function onKeyDown(e: KeyboardEvent) {
   if (handledEvents.has(e)) return;
   if (e.key !== "Escape" || isComposingKey(e) || e.defaultPrevented) return;
@@ -115,6 +160,18 @@ function onKeyDown(e: KeyboardEvent) {
     layer.close();
     return;
   }
+}
+
+/**
+ * Global Tab focus trap fallback registered on `window` (bubble phase) so any
+ * dialog with its own element- or document-level focus trap (e.g. Commerce
+ * SideSheet's P307 trap) runs first and sets `e.defaultPrevented`, while all
+ * other `useOverlayLayer` modals automatically receive Tab / Shift+Tab wrap.
+ */
+function onWindowTabKeyDown(e: KeyboardEvent) {
+  if (e.key !== "Tab" || e.defaultPrevented || handledEvents.has(e)) return;
+  handledEvents.add(e);
+  trapTabInModal(e);
 }
 
 /**
@@ -160,6 +217,7 @@ export function useOverlayLayer(
     if (layers.size === 1) {
       document.addEventListener("keydown", onKeyDown);
       window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keydown", onWindowTabKeyDown);
     }
     return () => {
       const current = registered.current;
@@ -168,6 +226,7 @@ export function useOverlayLayer(
       if (layers.size === 0) {
         document.removeEventListener("keydown", onKeyDown);
         window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keydown", onWindowTabKeyDown);
       }
     };
   }, [open, ref]);

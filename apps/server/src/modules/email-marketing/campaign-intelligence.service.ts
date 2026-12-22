@@ -2,7 +2,7 @@ import { Inject, Injectable, Logger, Optional, NotFoundException, BadRequestExce
 import { Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { NotificationsService } from '../notifications/notifications.service';
 
 interface CampaignMetrics {
@@ -94,7 +94,7 @@ export class CampaignIntelligenceService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Optional() @Inject(AiUsageService) private readonly aiUsage: AiUsageService | null,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | null,
     @Optional() @Inject(NotificationsService) private readonly notifications: NotificationsService | null,
   ) {}
 

@@ -1,3 +1,4 @@
+import { BUSINESS_COMMAND_CENTER_PORT } from '../src/core/ports/domain-ports';
 /**
  * R0-13g-OPS-SCOPE-COMMAND-PROCUREMENT (owner ruling D-40) — the command-centre
  * item routes and the procurement routes require the existing 'operations'
@@ -497,6 +498,7 @@ beforeAll(async () => {
       { provide: CommandGeneratorService, useValue: generator },
       { provide: CommandSchedulerService, useValue: scheduler },
       { provide: BusinessCommandCenterService, useValue: cockpit },
+      { provide: BUSINESS_COMMAND_CENTER_PORT, useExisting: BusinessCommandCenterService },
       { provide: EventEmitter2, useValue: bus },
     ],
   }).compile();

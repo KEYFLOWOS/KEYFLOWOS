@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from "@/lib/api";
+import { apiGet } from "@/lib/api";
 
 export type PayableType = "invoice" | "storefront_order" | "event_ticket" | "mass_comm";
 
@@ -29,18 +29,4 @@ export async function listOpenPayables(businessId: string) {
   return apiGet<OpenPayablesResult>(
     `/payments/businesses/${businessId}/gateways/payables`,
   );
-}
-
-export async function createCheckout(body: {
-  payableType: PayableType;
-  payableId: string;
-  gateway: "stripe" | "paypal" | "wipay";
-  returnUrl?: string;
-  successUrl?: string;
-  cancelUrl?: string;
-}) {
-  return apiPost<{ type: "redirect" | "paypal_order"; redirectUrl?: string; orderId?: string }>({
-    path: "/payments/create-checkout",
-    body,
-  });
 }

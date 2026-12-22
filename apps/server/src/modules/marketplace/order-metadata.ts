@@ -206,7 +206,8 @@ export function removeOrderMetadataKeyIf(
        SET metadata = ${METADATA} - ${key}::text,
            updated_at = NOW()
      WHERE id = ${orderId} AND business_id = ${businessId}
-       AND ${METADATA} -> ${key}::text ->> 'claim' = ${claimToken}`;
+       AND (${METADATA} -> ${key}::text ->> 'claim' = ${claimToken}
+            OR ${METADATA} -> ${key}::text = to_jsonb(${claimToken}::text))`;
 }
 
 /**
@@ -273,6 +274,26 @@ export function mergeOrderMetadataObject(
        SET metadata = ${METADATA} || jsonb_build_object(${key}::text,
              (CASE WHEN jsonb_typeof(metadata -> ${key}::text) = 'object' THEN metadata -> ${key}::text ELSE '{}'::jsonb END)
              || ${JSON.stringify(patch)}::jsonb),
+           updated_at = NOW()
+     WHERE id = ${orderId} AND business_id = ${businessId}`;
+}
+
+/**
+ * W11-ORDER-METADATA-WRITERS (F-27): merges top-level keys of `patch` into the
+ * stored metadata object in one statement (`metadata = stored || patch`),
+ * leaving every other key (statusTimeline, links, publicToken, abandonedFollowupAt)
+ * untouched. Scoped to the business; returns the number of rows updated (0 for
+ * another business or missing order).
+ */
+export function mergeOrderMetadataKeys(
+  client: OrderMetadataClient,
+  businessId: string,
+  orderId: string,
+  patch: Record<string, unknown>,
+): Promise<number> {
+  return client.$executeRaw`
+    UPDATE marketplace_orders
+       SET metadata = ${METADATA} || ${JSON.stringify(patch)}::jsonb,
            updated_at = NOW()
      WHERE id = ${orderId} AND business_id = ${businessId}`;
 }

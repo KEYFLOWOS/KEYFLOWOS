@@ -17,7 +17,7 @@ import type { FeatureUsage, KeyQuality, FeedbackInbox } from "@/lib/api/admin-an
 
 function Section({ title, subtitle, icon: Icon, children }: { title: string; subtitle: string; icon: React.ElementType; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-border/70 bg-slate-950/70 p-5 space-y-4">
+    <div className="rounded-2xl border border-border/70 bg-background/70 p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-semibold">{title}</h3>
@@ -98,7 +98,7 @@ export default function AdminAnalytics() {
       {loading ? (
         <div className="grid gap-4 md:grid-cols-2">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-64 rounded-2xl border border-border/70 bg-slate-950/70 animate-pulse" />
+            <div key={i} className="h-64 rounded-2xl border border-border/70 bg-background/70 animate-pulse" />
           ))}
         </div>
       ) : (
@@ -147,11 +147,11 @@ export default function AdminAnalytics() {
             {keyQuality ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-4">
-                  <div className="rounded-xl border border-border/60 bg-slate-900/70 p-3 text-center flex-1">
+                  <div className="rounded-xl border border-border/60 bg-card/70 p-3 text-center flex-1">
                     <div className="text-lg font-semibold text-primary">{keyQuality.totalSignals}</div>
                     <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Signals</div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/70 p-3 text-center flex-1">
+                  <div className="rounded-xl border border-border/60 bg-card/70 p-3 text-center flex-1">
                     <div className="text-lg font-semibold text-emerald-400 flex items-center justify-center gap-1">
                       {keyQuality.averageRating.toFixed(1)}
                       <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
@@ -207,7 +207,7 @@ export default function AdminAnalytics() {
             {feedback && feedback.items.length > 0 ? (
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {feedback.items.map((f) => (
-                  <div key={f.id} className="text-xs rounded-lg border border-border/40 bg-slate-900/50 px-3 py-2 space-y-1">
+                  <div key={f.id} className="text-xs rounded-lg border border-border/40 bg-card/50 px-3 py-2 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-medium">{f.feedbackType}</span>
                       <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
@@ -231,7 +231,7 @@ export default function AdminAnalytics() {
             {events && events.length > 0 ? (
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {events.map((e) => (
-                  <div key={e.id} className="flex items-center justify-between text-xs rounded-lg border border-border/40 bg-slate-900/50 px-3 py-2">
+                  <div key={e.id} className="flex items-center justify-between text-xs rounded-lg border border-border/40 bg-card/50 px-3 py-2">
                     <div>
                       <span className="font-medium">{e.eventName}</span>
                       {e.module && <span className="text-muted-foreground ml-1">({e.module})</span>}

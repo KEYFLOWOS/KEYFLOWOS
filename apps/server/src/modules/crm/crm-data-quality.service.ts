@@ -12,6 +12,7 @@ import type { Prisma } from '@prisma/client';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { forEachPageById } from '../../core/prisma/page-all-by-id';
 import { contactWhereBase, contactWhereWithId } from './crm.helpers';
 import { CrmService, contactIdentityViolation } from './crm.service';
 import { CrmDuplicateDetectionService } from './crm-duplicate-detection.service';
@@ -150,7 +151,6 @@ export class CrmDataQualityService {
 
     const duplicateContactIds = await this.collectDuplicateIds(businessId);
 
-    let cursor: string | null = null;
     type ContactRow = {
       id: string;
       email: string | null;
@@ -164,27 +164,30 @@ export class CrmDataQualityService {
       lastInteractionAt: Date | null;
       lastVerifiedAt: Date | null;
     };
-    while (true) {
-      const batch: ContactRow[] = await this.prisma.client.contact.findMany({
-        where: { ...contactWhereBase(businessId) },
-        orderBy: { id: 'asc' },
-        take: SCAN_BATCH_SIZE,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
-        select: {
-          id: true,
-          email: true,
-          phone: true,
-          whatsappNumber: true,
-          firstName: true,
-          lastName: true,
-          companyName: true,
-          relationshipType: true,
-          createdAt: true,
-          lastInteractionAt: true,
-          lastVerifiedAt: true,
-        },
-      }) as unknown as ContactRow[];
-      if (batch.length === 0) break;
+    await forEachPageById(
+      async (afterId) =>
+        (await this.prisma.client.contact.findMany({
+          where: {
+            ...contactWhereBase(businessId),
+            ...(afterId ? { id: { gt: afterId } } : {}),
+          },
+          orderBy: { id: 'asc' },
+          take: SCAN_BATCH_SIZE,
+          select: {
+            id: true,
+            email: true,
+            phone: true,
+            whatsappNumber: true,
+            firstName: true,
+            lastName: true,
+            companyName: true,
+            relationshipType: true,
+            createdAt: true,
+            lastInteractionAt: true,
+            lastVerifiedAt: true,
+          },
+        })) as unknown as ContactRow[],
+      async (batch) => {
 
       for (const contact of batch) {
         scanned += 1;
@@ -315,10 +318,9 @@ export class CrmDataQualityService {
           data: { dataQualityScore: score, dataQualityCheckedAt: new Date() },
         });
       }
-
-      if (batch.length < SCAN_BATCH_SIZE) break;
-      cursor = batch[batch.length - 1].id;
-    }
+      },
+      { source: 'CrmDataQualityService.contacts', pageSize: SCAN_BATCH_SIZE },
+    );
 
     await this.prisma.client.business.update({
       where: { id: businessId },

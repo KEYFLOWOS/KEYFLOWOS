@@ -53,7 +53,7 @@ export function WhatsAppShare({
         u.searchParams.set("ref", referralCode);
       }
       return u.toString();
-    } catch {
+    } catch (__nfErr) { console.warn(`[whatsapp-share] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return shareUrl;
     }
   }, [origin, shareUrl, referralCode]);

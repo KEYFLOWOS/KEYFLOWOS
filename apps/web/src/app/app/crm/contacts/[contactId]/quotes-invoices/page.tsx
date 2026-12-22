@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { Card, Button } from "@keyflow/ui";
 import { statusLabel } from "@/lib/status-labels";
-import { FileText, Receipt } from "lucide-react";
+import { ExternalLink, FileText, Receipt } from "lucide-react";
+import { TabLoadErrorBanner, tabReadError, type TabLoadError } from "../tab-load-error";
 
 interface Invoice {
   id: string;
@@ -45,10 +47,16 @@ export default function ContactQuotesInvoicesPage() {
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [activeTab, setActiveTab] = useState<"invoices" | "quotes">("invoices");
   const [loading, setLoading] = useState(true);
+  const [invoicesError, setInvoicesError] = useState<TabLoadError | null>(null);
+  const [quotesError, setQuotesError] = useState<TabLoadError | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
     const load = async () => {
       setLoading(true);
+      setInvoicesError(null);
+      setQuotesError(null);
       // R0-15d: the selected business, never a literal "default" tenant; with
       // none selected there is no request.
       const businessId = getStoredBusinessId();
@@ -56,16 +64,32 @@ export default function ContactQuotesInvoicesPage() {
         setLoading(false);
         return;
       }
-      const [invRes, quoRes] = await Promise.all([
-        apiGet<{ data: Invoice[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/invoices?contactId=${contactId}`),
-        apiGet<{ data: Quote[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/quotes?contactId=${contactId}`),
-      ]);
-      setInvoices(invRes.data?.data ?? []);
-      setQuotes(quoRes.data?.data ?? []);
-      setLoading(false);
+      try {
+        const [invRes, quoRes] = await Promise.all([
+          apiGet<{ data: Invoice[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/invoices?contactId=${contactId}`),
+          apiGet<{ data: Quote[] }>(`/commerce/businesses/${encodeURIComponent(businessId)}/quotes?contactId=${contactId}`),
+        ]);
+        if (cancelled) return;
+        const invErr = tabReadError(invRes, "invoices");
+        const quoErr = tabReadError(quoRes, "quotes");
+        setInvoices(invErr ? [] : (invRes.data?.data ?? []));
+        setQuotes(quoErr ? [] : (quoRes.data?.data ?? []));
+        setInvoicesError(invErr);
+        setQuotesError(quoErr);
+      } catch {
+        if (!cancelled) {
+          setInvoices([]);
+          setQuotes([]);
+          setInvoicesError({ message: "Couldn't load invoices.", retry: true });
+          setQuotesError({ message: "Couldn't load quotes.", retry: true });
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     };
     load();
-  }, [contactId]);
+    return () => { cancelled = true; };
+  }, [contactId, attempt]);
 
   if (loading) return <div className="p-4">Loading documents...</div>;
 
@@ -92,7 +116,7 @@ export default function ContactQuotesInvoicesPage() {
           className="flex items-center gap-1"
         >
           <Receipt className="h-4 w-4" />
-          Invoices ({invoices.length})
+          {invoicesError ? "Invoices" : `Invoices (${invoices.length})`}
         </Button>
         <Button
           variant={activeTab === "quotes" ? "default" : "ghost"}
@@ -101,13 +125,15 @@ export default function ContactQuotesInvoicesPage() {
           className="flex items-center gap-1"
         >
           <FileText className="h-4 w-4" />
-          Quotes ({quotes.length})
+          {quotesError ? "Quotes" : `Quotes (${quotes.length})`}
         </Button>
       </div>
 
       {activeTab === "invoices" && (
         <div className="space-y-2">
-          {invoices.length === 0 ? (
+          {invoicesError ? (
+            <TabLoadErrorBanner error={invoicesError} onRetry={() => setAttempt((n) => n + 1)} />
+          ) : invoices.length === 0 ? (
             <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
               No invoices found for this contact.
             </div>
@@ -151,7 +177,9 @@ export default function ContactQuotesInvoicesPage() {
 
       {activeTab === "quotes" && (
         <div className="space-y-2">
-          {quotes.length === 0 ? (
+          {quotesError ? (
+            <TabLoadErrorBanner error={quotesError} onRetry={() => setAttempt((n) => n + 1)} />
+          ) : quotes.length === 0 ? (
             <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
               No quotes found for this contact.
             </div>
@@ -163,7 +191,13 @@ export default function ContactQuotesInvoicesPage() {
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center gap-2">
                         <FileText className="h-4 w-4 text-muted-foreground" />
-                        <span className="font-medium">{q.quoteNumber || q.id.slice(0, 8)}</span>
+                        <Link
+                          href={`/app/commerce?tab=quotes&quoteId=${encodeURIComponent(q.id)}`}
+                          className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                        >
+                          <span>{q.quoteNumber || q.id.slice(0, 8)}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </Link>
                         <span className={`rounded px-2 py-0.5 text-xs font-medium ${statusColor(q.status)}`}>{statusLabel(q.status)}</span>
                       </div>
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">

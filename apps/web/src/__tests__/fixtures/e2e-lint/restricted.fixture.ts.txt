@@ -19,22 +19,46 @@ export async function restricted(page: Page): Promise<void> {
   expect(n).toBeGreaterThan(0);
   await expect(loc).toBeVisible().then(() => undefined);
 
+  // Clean: try/finally does not swallow an expect's failure.
+  try {
+    await expect(loc).toBeVisible();
+  } finally {
+    holder.label;
+  }
+
   // An expect with no matcher asserts nothing.
   await expect(loc, "no matcher"); // lint: no-restricted-syntax
   expect(loc); // lint: no-restricted-syntax
   await expect.soft(loc); // lint: no-restricted-syntax
   expect.poll(() => 1); // lint: no-restricted-syntax
 
-  // A matcher named but not called asserts nothing.
+  // A matcher named but not called asserts nothing (statement, await, return, or via an alias).
   await expect(loc).toBeVisible; // lint: no-restricted-syntax
   expect(loc).not.toBeVisible; // lint: no-restricted-syntax
   await expect.soft(loc).not.toBeVisible; // lint: no-restricted-syntax
   expect.soft(loc).toBeVisible; // lint: no-restricted-syntax
   await expect(Promise.resolve(1)).resolves.not.toBe; // lint: no-restricted-syntax
   expect.soft(Promise.resolve(1)).resolves.not.toBe; // lint: no-restricted-syntax
+  const returnUncalled = () => {
+    return expect(loc).toBeVisible; // lint: no-restricted-syntax
+  };
+  void returnUncalled;
+  const check = expect;
+  await check(loc).toBeVisible; // lint: no-restricted-syntax
+  check(loc).not.toBeVisible; // lint: no-restricted-syntax
 
-  // An expect whose failure is swallowed asserts nothing.
+  // An expect whose failure is swallowed asserts nothing (direct, computed, spread, or try/catch).
   await expect(loc).toBeVisible().catch(() => {}); // lint: no-restricted-syntax
   await expect(loc).toHaveCount(0).then(() => undefined, () => undefined); // lint: no-restricted-syntax
   await expect.soft(loc).not.toBeVisible().catch(() => null); // lint: no-restricted-syntax
+  await expect(loc).toBeVisible()["catch"](() => {}); // lint: no-restricted-syntax
+  await expect(loc).toBeVisible()[`catch`](() => {}); // lint: no-restricted-syntax
+  const handlers: [() => void, () => void] = [() => {}, () => {}];
+  await expect(loc).toHaveCount(0).then(...handlers); // lint: no-restricted-syntax
+  await expect(loc).toHaveCount(0)["then"](() => undefined, () => undefined); // lint: no-restricted-syntax
+  try {
+    await expect(loc).toBeVisible(); // lint: no-restricted-syntax
+  } catch {
+    // swallowed
+  }
 }

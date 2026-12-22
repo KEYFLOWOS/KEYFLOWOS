@@ -24,6 +24,7 @@ interface PublicReceipt {
   amountDue: number;
   paidAt: string | null;
   issuedAt?: string | null;
+  business?: { name?: string | null; vatNumber?: string | null } | null;
 }
 
 type ReceiptState = { loading: boolean; data: PublicReceipt | null; error: string | null } | null;
@@ -47,7 +48,7 @@ function formatCurrency(amount: number, currency: string) {
     return new Intl.NumberFormat("en-TT", { style: "currency", currency, currencyDisplay: "code" })
       .format(amount)
       .replace(/\u00a0/g, " ");
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency} ${amount.toFixed(2)}`;
   }
 }
@@ -79,7 +80,7 @@ function formatDate(value?: string | null) {
   if (!value) return "—";
   try {
     return new Date(value).toLocaleDateString("en-TT", { dateStyle: "medium" });
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return value;
   }
 }
@@ -111,7 +112,7 @@ export default function PublicInvoicePage() {
         return;
       }
       setReceipt({ loading: false, data: (await res.json()) as PublicReceipt, error: null });
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setReceipt({ loading: false, data: null, error: "We couldn't load the receipt. Please try again." });
     }
   }
@@ -173,7 +174,14 @@ export default function PublicInvoicePage() {
   // total as due and no paid figure, rather than inventing one.
   const balance = state.payload.balance ?? null;
   const servedTotals = (state.payload as typeof state.payload & { totals?: PublicInvoiceTotals | null }).totals ?? null;
-  const totals = servedTotals && breakdownAddsUp(servedTotals, Number(invoice.total)) ? servedTotals : null;
+  const isAllZeroTotals =
+    servedTotals !== null &&
+    Number(invoice.total) <= 0 &&
+    Number(servedTotals.subtotal) <= 0 &&
+    Number(servedTotals.taxAmount) <= 0 &&
+    Number(servedTotals.discountAmount) <= 0;
+  const totals =
+    servedTotals && !isAllZeroTotals && breakdownAddsUp(servedTotals, Number(invoice.total)) ? servedTotals : null;
   const amountDue = balance ? Number(balance.amountDue) : Number(invoice.total);
   const business = invoice.business;
   const accent = business?.primaryColor || "#F97316";
@@ -183,6 +191,9 @@ export default function PublicInvoicePage() {
   // PARTIALLY_CREDITED, so a part-credited invoice with nothing due (the server's amountDue) is
   // settled too: no Pay button, and the settled message instead.
   const isSettledCredit = invoice.status === "PARTIALLY_CREDITED" && balance !== null && Number(balance.amountDue) <= 0;
+  // FU-QES-ZERO-TOTAL-DOWNSTREAM: a zero-total quote converts to a SENT invoice with 0.00 due;
+  // never direct the customer to a payment screen when nothing is owed.
+  const isZeroDue = !isPaid && !isSettledCredit && !isVoid && Number.isFinite(amountDue) && amountDue <= 0;
   // V1-49: a receipt exists once something has been received, with the
   // remaining stated. That is read from the server's paid figure, not the
   // status (review CR-V49-1): a part-paid invoice moved to OVERDUE still has
@@ -221,9 +232,16 @@ export default function PublicInvoicePage() {
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-wider text-slate-400">Invoice from</p>
               <p className="text-sm font-semibold truncate">{business?.name ?? "Business"}</p>
+              {business?.vatNumber?.trim() && (!servedTotals || Number(servedTotals.taxAmount) > 0) && (
+                <p className="text-xs text-slate-400 truncate" data-testid="public-invoice-vat">
+                  VAT No. {business.vatNumber.trim()}
+                </p>
+              )}
             </div>
           </div>
-          <Badge tone={isPaid || isSettledCredit ? "success" : isVoid ? "danger" : "info"}>{statusLabel(invoice.status)}</Badge>
+          <Badge tone={isPaid || isSettledCredit || isZeroDue ? "success" : isVoid ? "danger" : "info"}>
+            {statusLabel(invoice.status)}
+          </Badge>
         </motion.div>
 
         <Card className="p-6 bg-card/80 border-border/50 space-y-5">
@@ -355,6 +373,13 @@ export default function PublicInvoicePage() {
             <div className="flex items-center justify-center gap-2 rounded-xl py-3 bg-slate-500/10 border border-slate-500/30 text-slate-300 text-sm font-medium">
               This invoice has been voided.
             </div>
+          ) : isZeroDue ? (
+            <div
+              className="flex items-center justify-center gap-2 rounded-xl py-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-medium"
+              data-testid="public-invoice-no-payment-due"
+            >
+              <CheckCircle className="w-4 h-4" /> No payment is required: nothing is owed on this invoice.
+            </div>
           ) : (
             <div className="space-y-3">
               <Button
@@ -431,6 +456,14 @@ export default function PublicInvoicePage() {
                       <div className="flex items-center justify-between py-1.5">
                         <dt className="text-slate-400">Paid on</dt>
                         <dd className="font-medium">{formatDate(receipt.data.paidAt)}</dd>
+                      </div>
+                    )}
+                    {receipt.data.business?.vatNumber?.trim() && (
+                      <div className="flex items-center justify-between py-1.5">
+                        <dt className="text-slate-400">VAT No.</dt>
+                        <dd className="font-medium" data-testid="public-receipt-vat">
+                          {receipt.data.business.vatNumber.trim()}
+                        </dd>
                       </div>
                     )}
                   </dl>

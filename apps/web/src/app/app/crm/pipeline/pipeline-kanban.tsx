@@ -328,13 +328,13 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
                 void state.loadContacts();
                 void state.loadFlowData();
                 if (undone) toast.success("Status change undone");
-              } catch {
+              } catch (__nfErr) { console.warn(`[pipeline-kanban] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
                 toast.error("Failed to undo status change");
               }
             },
           },
         });
-      } catch {
+      } catch (__nfErr) { console.warn(`[pipeline-kanban] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         state.setContacts((prev: Contact[]) => prev.map((c) => c.id === contactId ? { ...c, status: previousStatus } : c));
         toast.error("Failed to update contact status");
       }
@@ -376,13 +376,13 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
                 // A refused undo: the card goes back to where the server still holds it.
                 if (!(await saveContactStatus({ businessId, contactId, status: previousStatus }))) putBack(contactId, newStatus);
                 void state.loadFlowData();
-              } catch {
+              } catch (__nfErr) { console.warn(`[pipeline-kanban] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
                 toast.error("Failed to undo status change");
               }
             },
           },
         });
-      } catch {
+      } catch (__nfErr) { console.warn(`[pipeline-kanban] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         state.setContacts((prev: Contact[]) => prev.map((c) => c.id === contactId ? { ...c, status: previousStatus } : c));
         toast.error("Failed to update contact status");
       }
@@ -450,7 +450,7 @@ function PipelineKanbanInner({ state }: PipelineKanbanProps) {
             >
               <div className="flex items-center justify-between px-4 py-3 border-b border-border/30">
                 <h3 className="text-sm font-semibold">Contact Details</h3>
-                <button
+                <button aria-label="Close"
                   onClick={handleCloseModal}
                   className="p-1.5 rounded-lg hover:bg-white/[0.06] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
                 >

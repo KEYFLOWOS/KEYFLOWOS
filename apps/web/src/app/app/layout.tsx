@@ -1,19 +1,18 @@
 "use client";
 
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 // OWNER-ALERTS-WEB (COR-OAW-2): holds the browser's install prompt whichever page loads first (components/install-app-step.tsx).
 import "@/lib/install-prompt";
 import { OriginAwareBreadcrumbs } from "@/components/ui/origin-aware-breadcrumbs";
 import { NavigationContextProvider } from "@/lib/navigation-context";
 import { AiContextProvider } from "@/contexts/ai-context";
 import { NotesProvider } from "@/components/keyflow/notes-context";
-import { KeyflowNotesDrawer } from "@/components/keyflow/keyflow-notes-drawer";
 import { NotesQueryParamTrigger } from "@/components/keyflow/notes-query-param-trigger";
 import { GuideProvider } from "@/contexts/guide-context";
 import { GenomeProvider } from "@/contexts/genome-context";
 import { PlanLimitDialog } from "@/components/ui/upgrade-prompt";
 
-import { CelebrationListener } from "@/components/ui/celebration-listener";
 import { RequireAuth } from "@/components/require-auth";
 import { KeyAgent } from "@/components/key";
 import { KeyChatProvider } from "@/components/key/chat";
@@ -26,11 +25,26 @@ import { useAppLayout } from "@/hooks/use-app-layout";
 import { useGenomeGate } from "@/hooks/use-genome-gate";
 import { useKeyboardShortcuts, useRouteKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { PageTransition } from "@/components/transitions/page-transition";
-import { KeyboardShortcutsHelp } from "@/components/functional/keyboard-shortcuts-help";
-import { FounderFlightRecorder } from "@/components/functional/founder-flight-recorder";
 import { MobileGestureProvider } from "@/components/functional/mobile-gesture-provider";
 import { TtsProvider } from "@/components/tts";
 import { getCachedBusiness } from "@/lib/workspace";
+
+const KeyflowNotesDrawer = dynamic(
+  () => import("@/components/keyflow/keyflow-notes-drawer").then((m) => m.KeyflowNotesDrawer),
+  { ssr: false },
+);
+const CelebrationListener = dynamic(
+  () => import("@/components/ui/celebration-listener").then((m) => m.CelebrationListener),
+  { ssr: false },
+);
+const KeyboardShortcutsHelp = dynamic(
+  () => import("@/components/functional/keyboard-shortcuts-help").then((m) => m.KeyboardShortcutsHelp),
+  { ssr: false },
+);
+const FounderFlightRecorder = dynamic(
+  () => import("@/components/functional/founder-flight-recorder").then((m) => m.FounderFlightRecorder),
+  { ssr: false },
+);
 
 function AppLayoutInner({ children }: { children: React.ReactNode }) {
   const layout = useAppLayout();
@@ -68,57 +82,64 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         below. overflow-hidden alone stops the wheel, not a script (scrollIntoView still scrolled it), so where the
         engine has it the root is overflow-clip, which no scroll can move; hidden stays for engines without clip. */}
     <div className="h-dvh bg-background text-foreground overflow-hidden supports-[overflow:clip]:overflow-clip relative">
-      {/* Subtle mesh gradient background */}
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-40 animate-mesh-shift"
+      {/* Subtle static mesh gradient background (avoids continuous full-viewport GPU repaint) */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-40"
+        aria-hidden="true"
         style={{
           background: "radial-gradient(ellipse at 20% 30%, hsl(var(--kf-accent1) / 0.04) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, hsl(var(--kf-accent2) / 0.03) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, hsl(var(--kf-violet-accent) / 0.02) 0%, transparent 60%)",
         }}
       />
       <div className="flex h-full relative">
-        <DesktopSidebar
-          drawerSurface={layout.drawerSurface}
-          setDrawerSurface={layout.setDrawerSurface}
-          isPrimaryActive={layout.isPrimaryActive}
-          visibleHubs={layout.visibleHubs}
-          visibleOperateSections={layout.visibleOperateSections}
-          visibleBuildSections={layout.visibleBuildSections}
-          visibleMoreNav={layout.visibleMoreNav}
-          meNav={layout.meNav}
-          isSecondaryActive={layout.isSecondaryActive}
-          isFeatureLocked={layout.isFeatureLocked}
-          connectorAlertCount={layout.connectorAlertCount}
-          isAdminUser={layout.isAdminUser}
-        />
+        {!isOnboardingRoute && (
+          <DesktopSidebar
+            drawerSurface={layout.drawerSurface}
+            setDrawerSurface={layout.setDrawerSurface}
+            isPrimaryActive={layout.isPrimaryActive}
+            visibleHubs={layout.visibleHubs}
+            visibleOperateSections={layout.visibleOperateSections}
+            visibleBuildSections={layout.visibleBuildSections}
+            visibleMoreNav={layout.visibleMoreNav}
+            meNav={layout.meNav}
+            isSecondaryActive={layout.isSecondaryActive}
+            isFeatureLocked={layout.isFeatureLocked}
+            connectorAlertCount={layout.connectorAlertCount}
+            isAdminUser={layout.isAdminUser}
+          />
+        )}
 
         <main role="main" className="flex-1 flex flex-col h-full min-w-0">
-          <AppHeader
-            setMobileDrawerOpen={layout.setMobileDrawerOpen}
-            copilotModule={layout.copilotModule}
-            addMenuOpen={layout.addMenuOpen}
-            setAddMenuOpen={layout.setAddMenuOpen}
-            notifications={layout.notifications}
-            unreadCount={layout.unreadCount}
-            notifOpen={layout.notifOpen}
-            setNotifOpen={layout.setNotifOpen}
-            notifRef={layout.notifRef}
-            markAllRead={layout.markAllRead}
-            displayName={layout.displayName}
-            initials={layout.initials}
-            avatarUrl={layout.avatarUrl}
-            isAdminUser={layout.isAdminUser}
-            userMenuOpen={layout.userMenuOpen}
-            setUserMenuOpen={layout.setUserMenuOpen}
-            userMenuRef={layout.userMenuRef}
-            handleLogout={layout.handleLogout}
-            signingOut={layout.signingOut}
-            moduleLevels={layout.moduleLevels}
-          />
+          {!isOnboardingRoute && (
+            <AppHeader
+              setMobileDrawerOpen={layout.setMobileDrawerOpen}
+              copilotModule={layout.copilotModule}
+              addMenuOpen={layout.addMenuOpen}
+              setAddMenuOpen={layout.setAddMenuOpen}
+              notifications={layout.notifications}
+              unreadCount={layout.unreadCount}
+              notifOpen={layout.notifOpen}
+              setNotifOpen={layout.setNotifOpen}
+              notifRef={layout.notifRef}
+              markAllRead={layout.markAllRead}
+              displayName={layout.displayName}
+              initials={layout.initials}
+              avatarUrl={layout.avatarUrl}
+              isAdminUser={layout.isAdminUser}
+              userMenuOpen={layout.userMenuOpen}
+              setUserMenuOpen={layout.setUserMenuOpen}
+              userMenuRef={layout.userMenuRef}
+              handleLogout={layout.handleLogout}
+              signingOut={layout.signingOut}
+              moduleLevels={layout.moduleLevels}
+            />
+          )}
           {/* SWP-REMOVED-MEMBER-NOTICE: a member who lost access to a business is told so, by name, until they dismiss it. */}
           <RemovedBusinessNotice />
-          <div className="px-3 md:px-6 pt-1">
-            <OriginAwareBreadcrumbs />
-          </div>
+          {!isOnboardingRoute && (
+            <div className="px-3 md:px-6 pt-1">
+              <OriginAwareBreadcrumbs />
+            </div>
+          )}
           {/* FU-SHELL-BOTTOM-PADDING R2 (review A): below md the bottom navigation is raised by the safe-area inset
               (mobile-bottom-nav-v2.tsx pads by it), so the page's end clears it by the same inset: 7rem plus
               env(safe-area-inset-bottom).
@@ -131,40 +152,44 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      <MobileDrawer
-        mobileDrawerOpen={layout.mobileDrawerOpen}
-        setMobileDrawerOpen={layout.setMobileDrawerOpen}
-        pathname={layout.pathname}
-        displayName={layout.displayName}
-        initials={layout.initials}
-        avatarUrl={layout.avatarUrl}
-        visibleOperateSections={layout.visibleOperateSections}
-        visibleBuildSections={layout.visibleBuildSections}
-        visibleMoreNav={layout.visibleMoreNav}
-        meNav={layout.meNav}
-        isSecondaryActive={layout.isSecondaryActive}
-        isFeatureLocked={layout.isFeatureLocked}
-        connectorAlertCount={layout.connectorAlertCount}
-        isAdminUser={layout.isAdminUser}
-        handleLogout={layout.handleLogout}
-        signingOut={layout.signingOut}
-      />
+      {!isOnboardingRoute && (
+        <MobileDrawer
+          mobileDrawerOpen={layout.mobileDrawerOpen}
+          setMobileDrawerOpen={layout.setMobileDrawerOpen}
+          pathname={layout.pathname}
+          displayName={layout.displayName}
+          initials={layout.initials}
+          avatarUrl={layout.avatarUrl}
+          visibleOperateSections={layout.visibleOperateSections}
+          visibleBuildSections={layout.visibleBuildSections}
+          visibleMoreNav={layout.visibleMoreNav}
+          meNav={layout.meNav}
+          isSecondaryActive={layout.isSecondaryActive}
+          isFeatureLocked={layout.isFeatureLocked}
+          connectorAlertCount={layout.connectorAlertCount}
+          isAdminUser={layout.isAdminUser}
+          handleLogout={layout.handleLogout}
+          signingOut={layout.signingOut}
+        />
+      )}
 
-      <MobileBottomNavV2
-        pathname={layout.pathname}
-        mobileDrawerOpen={layout.mobileDrawerOpen}
-        setMobileDrawerOpen={layout.setMobileDrawerOpen}
-        notifOpen={layout.notifOpen}
-        setNotifOpen={layout.setNotifOpen}
-        unreadCount={layout.unreadCount}
-        addMenuOpen={layout.addMenuOpen}
-        setAddMenuOpen={layout.setAddMenuOpen}
-        bottomBarHubs={layout.bottomBarHubs}
-        businessIndustry={businessIndustry}
-        visibleOperateSections={layout.visibleOperateSections}
-        visibleBuildSections={layout.visibleBuildSections}
-        visibleMoreNav={layout.visibleMoreNav}
-      />
+      {!isOnboardingRoute && (
+        <MobileBottomNavV2
+          pathname={layout.pathname}
+          mobileDrawerOpen={layout.mobileDrawerOpen}
+          setMobileDrawerOpen={layout.setMobileDrawerOpen}
+          notifOpen={layout.notifOpen}
+          setNotifOpen={layout.setNotifOpen}
+          unreadCount={layout.unreadCount}
+          addMenuOpen={layout.addMenuOpen}
+          setAddMenuOpen={layout.setAddMenuOpen}
+          bottomBarHubs={layout.bottomBarHubs}
+          businessIndustry={businessIndustry}
+          visibleOperateSections={layout.visibleOperateSections}
+          visibleBuildSections={layout.visibleBuildSections}
+          visibleMoreNav={layout.visibleMoreNav}
+        />
+      )}
 
       <PlanLimitDialog planLimit={layout.planLimitHit} onClose={layout.clearPlanLimit} />
       {!isOnboardingRoute && <KeyAgent currentModule={layout.copilotModule} />}

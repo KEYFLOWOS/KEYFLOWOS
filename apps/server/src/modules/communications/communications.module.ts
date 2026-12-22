@@ -1,4 +1,4 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { CommunicationsController } from './communications.controller';
 import { CommunicationsService } from './communications.service';
 import { ChannelConnectionService } from './channel-connection.service';
@@ -18,7 +18,6 @@ import { OmnichannelProcessorService } from './omnichannel-processor.service';
 import { MessageIntakeController } from './message-intake.controller';
 import { MessageIntakeOrchestrator } from './message-intake-orchestrator.service';
 import { MessageIntakeListener } from './message-intake.listener';
-import { AiModule } from '../ai/ai.module';
 import { CommandModule } from '../command/command.module';
 import { CrmModule } from '../crm/crm.module';
 import { TaskAssignmentModule } from '../task-assignments/task-assignment.module';
@@ -29,7 +28,7 @@ import { StructureModule } from '../structure/structure.module';
 import { WhatsAppModule } from '../whatsapp/whatsapp.module';
 
 @Module({
-  imports: [forwardRef(() => AiModule), CommandModule, CrmModule, TaskAssignmentModule, TimelineModule, KeyInboxModule, PrismaModule, StructureModule, WhatsAppModule],
+  imports: [CommandModule, CrmModule, TaskAssignmentModule, TimelineModule, KeyInboxModule, PrismaModule, StructureModule, WhatsAppModule],
   controllers: [
     CommunicationsController,
     InboundCommunicationsController,

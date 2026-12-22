@@ -30,7 +30,7 @@ export function useServiceWorker() {
         reg.active?.postMessage({ type: 'TRIGGER_SYNC' });
       }
       setSyncStatus('synced');
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-service-worker] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setSyncStatus('error');
     }
   }, []);

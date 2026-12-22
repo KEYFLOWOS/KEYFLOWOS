@@ -26,7 +26,7 @@ export function isAdminTokenUsable(token: string | null | undefined, now: number
     const payload = JSON.parse(base64UrlDecode(parts[1])) as Record<string, unknown>;
     if (payload.type !== "admin") return false;
     return typeof payload.exp === "number" && payload.exp > now;
-  } catch {
+  } catch (__nfErr) { console.warn(`[admin-session] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }

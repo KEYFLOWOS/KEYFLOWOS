@@ -5,10 +5,13 @@ import * as ts from 'typescript';
 import { describe, it, expect } from 'vitest';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { AuthGuard } from './auth.guard';
+import { AdminGuard } from './admin.guard';
 import { OptionalAuthGuard } from './optional-auth.guard';
+import { PUBLIC_ROUTE_METADATA_KEY } from './public.decorator';
 import { CommunityController } from '../../modules/community/community.controller';
 import { IdentityController } from '../../modules/identity/identity.controller';
 import { CrmController } from '../../modules/crm/crm.controller';
+import { CommerceAiController } from '../../modules/commerce/commerce-ai.controller';
 
 const SRC = path.join(__dirname, '..', '..');
 const PUBLIC_SURFACE_SPEC = path.join(__dirname, 'public-surface.spec.ts');
@@ -152,5 +155,14 @@ describe('P315 (FG-PUBLIC-SURFACE-AST): AST public-surface gate & previously hid
     }
 
     expect(acknowledged).toEqual(measured);
+  });
+
+  it('[FU-COMMERCE-HEALTH-ROUTE-AUTH] CommerceAiController.healthCheck requires AuthGuard and AdminGuard (no @Public bypass)', () => {
+    const fn = CommerceAiController.prototype.healthCheck;
+    const guards: unknown[] = Reflect.getMetadata(GUARDS_METADATA, fn) ?? [];
+    expect(guards).toContain(AuthGuard);
+    expect(guards).toContain(AdminGuard);
+    expect(guards).not.toContain(OptionalAuthGuard);
+    expect(Reflect.getMetadata(PUBLIC_ROUTE_METADATA_KEY, fn)).toBeUndefined();
   });
 });

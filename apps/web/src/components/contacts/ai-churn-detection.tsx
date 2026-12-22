@@ -39,7 +39,7 @@ export function AiChurnDetectionPanel({ onSelectContact }: AiChurnDetectionProps
       } else {
         toast.error(result.error ?? "Failed to detect churn risk");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-churn-detection] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to run churn detection");
     } finally {
       setLoading(false);

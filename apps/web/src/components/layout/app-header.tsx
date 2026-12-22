@@ -28,7 +28,7 @@ import {
   Shield,
   LogOut,
   Calculator,
-  Radio,
+  Bell,
 } from "lucide-react";
 
 interface AppHeaderProps {
@@ -68,18 +68,26 @@ const KEY_SEARCH_PHRASES = [
 
 function KEYSearchPlaceholder() {
   const [index, setIndex] = useState(0);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(KEY_SEARCH_PHRASES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const current = KEY_SEARCH_PHRASES[index];
     const speed = isDeleting ? 30 : 80;
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
     const timer = setTimeout(() => {
       if (!isDeleting) {
         if (text.length < current.length) {
           setText(current.slice(0, text.length + 1));
         } else {
-          setTimeout(() => setIsDeleting(true), 2000);
+          pauseTimer = setTimeout(() => setIsDeleting(true), 2000);
         }
       } else {
         if (text.length > 0) {
@@ -90,13 +98,16 @@ function KEYSearchPlaceholder() {
         }
       }
     }, speed);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (pauseTimer !== undefined) clearTimeout(pauseTimer);
+    };
   }, [text, isDeleting, index]);
 
   return (
     <span className="truncate">
       {text}
-      <span className="inline-block w-[1px] h-3.5 bg-[hsl(var(--kf-accent2))] ml-0.5 animate-pulse" />
+      <span className="inline-block w-[1px] h-3.5 bg-[hsl(var(--kf-accent2))] ml-0.5 animate-pulse" aria-hidden="true" />
     </span>
   );
 }
@@ -142,7 +153,7 @@ export function AppHeader({
       // click-catcher (the popover layer) and dialog backdrop (the modal
       // layer) are over it (LAY-CR-2, FU-OVERLAY-LAYER-TABLE). Inside the
       // header, menus and their backdrops stack locally (z-10, z-20).
-      className="h-12 border-b border-border px-3 md:px-5 flex items-center justify-between flex-shrink-0 z-[var(--kf-z-header)] relative"
+      className="min-h-12 pt-safe border-b border-border px-3 md:px-5 flex items-center justify-between flex-shrink-0 z-[var(--kf-z-header)] relative"
       style={{
         background: "hsl(var(--kf-header-bg))",
       }}
@@ -243,12 +254,13 @@ export function AppHeader({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setAddMenuOpen((v) => !v)}
-            className="kf-btn-glow inline-flex items-center gap-1.5 !px-2.5 !py-1.5 !text-xs !rounded-xl"
+            className="kf-btn-glow inline-flex items-center gap-1.5 !px-2.5 !py-1.5 !text-xs !rounded-xl min-h-[44px] md:min-h-0"
             title="New (⌘N)"
+            aria-label="New"
             aria-haspopup="menu"
             aria-expanded={addMenuOpen}
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">New</span>
             <kbd className="hidden sm:inline px-1 py-0.5 rounded bg-black/20 text-[9px] font-mono">⌘N</kbd>
           </motion.button>
@@ -265,17 +277,17 @@ export function AppHeader({
           </AnimatePresence>
         </div>
 
-        {/* Notifications — Signal Wave Icon */}
+        {/* Notifications */}
         <div className="relative" ref={notifRef}>
           <button
             onClick={() => { setNotifOpen((v) => !v); }}
             className={cn(
-              "relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-all",
+              "relative min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors",
               unreadCount > 0 && "text-[hsl(var(--kf-accent1))]"
             )}
             aria-label="Notifications"
           >
-            <Radio className="w-4 h-4" />
+            <Bell className="w-4 h-4" aria-hidden="true" />
             {unreadCount > 0 && (
               <span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full text-[9px] font-bold flex items-center justify-center text-white animate-slow-pulse" style={{ background: "linear-gradient(135deg, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)))" }}>
                 {unreadCount > 9 ? "9+" : unreadCount}
@@ -285,24 +297,29 @@ export function AppHeader({
           <AnimatePresence>
             {notifOpen && (
               <>
-                <div className="fixed inset-0 z-10 md:hidden bg-black/40" onClick={() => setNotifOpen(false)} />
+                <div className="fixed inset-0 z-10 md:hidden bg-black/40" onClick={() => setNotifOpen(false)} aria-hidden="true" />
                 <motion.div
                   initial={{ opacity: 0, y: -8, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.97 }}
                   transition={{ duration: 0.15 }}
-                  className="fixed inset-x-0 bottom-0 top-auto md:absolute md:right-0 md:left-auto md:bottom-auto md:top-full mt-0 md:mt-2 w-full md:w-80 max-h-[70vh] md:max-h-96 overflow-y-auto rounded-t-2xl md:rounded-xl border border-border bg-card/95 backdrop-blur-xl shadow-xl z-20"
+                  className="fixed inset-x-0 bottom-0 top-auto md:absolute md:right-0 md:left-auto md:bottom-auto md:top-full mt-0 md:mt-2 w-full md:w-80 max-h-[70dvh] md:max-h-96 overflow-y-auto rounded-t-2xl md:rounded-xl border border-border bg-card/95 backdrop-blur-xl shadow-xl z-20"
                 >
                   <div className="flex items-center justify-between px-4 py-3 border-b border-border sticky top-0 bg-card z-10">
                     <span className="text-sm font-semibold">Notifications</span>
                     <div className="flex items-center gap-3">
                       {unreadCount > 0 && (
-                        <button onClick={markAllRead} className="text-xs hover:underline text-gradient-key">
+                        <button onClick={markAllRead} className="text-xs hover:underline text-gradient-key min-h-[44px] md:min-h-0 flex items-center">
                           Mark all read
                         </button>
                       )}
-                      <button onClick={() => setNotifOpen(false)} className="md:hidden p-1 text-muted-foreground">
-                        <X className="w-4 h-4" />
+                      <button
+                        type="button"
+                        onClick={() => setNotifOpen(false)}
+                        aria-label="Close notifications"
+                        className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
+                      >
+                        <X className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>

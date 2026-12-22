@@ -160,6 +160,7 @@ export default function PerformancePage() {
               variant="compact"
             />
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
@@ -203,6 +204,7 @@ export default function PerformancePage() {
                 })}
               </tbody>
             </table>
+            </div>
           )}
         </SectionCard>
 

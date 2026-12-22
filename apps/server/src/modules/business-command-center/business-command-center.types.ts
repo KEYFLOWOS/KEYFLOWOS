@@ -2,7 +2,7 @@ import type {
   GenomeAutonomyGateResult,
   GenomeCrossDomainOpportunityCandidate,
   GenomeRankedRecommendation,
-} from '../business-genome/key-genome/key-genome.types';
+} from '../../core/genome/key-genome.types';
 
 export type CommandCenterPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 

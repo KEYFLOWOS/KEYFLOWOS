@@ -6,6 +6,7 @@ import { AdminEventController } from './admin-event.controller';
 import { AdminOpsConsoleController } from './admin-ops-console.controller';
 import { AdminOpsConsoleService, OPS_CONSOLE_OPTIONS } from './admin-ops-console.service';
 import { GdprPurgeService } from './gdpr-purge.service';
+import { GdprErasureRequestService } from './gdpr-erasure-request.service';
 
 @Module({
   imports: [PrismaModule],
@@ -17,9 +18,10 @@ import { GdprPurgeService } from './gdpr-purge.service';
   ],
   providers: [
     GdprPurgeService,
+    GdprErasureRequestService,
     AdminOpsConsoleService,
     { provide: OPS_CONSOLE_OPTIONS, useValue: {} },
   ],
-  exports: [GdprPurgeService],
+  exports: [GdprPurgeService, GdprErasureRequestService],
 })
 export class AdminPlatformModule {}

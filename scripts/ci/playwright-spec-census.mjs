@@ -417,6 +417,7 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
   const positionalArgs = [];
   const projects = [];
   let hasHarnessGrepInvert = false;
+  let workers = null;
   for (let a = 0; a < rawArgs.length; a += 1) {
     const arg = rawArgs[a];
     if (arg.startsWith('-')) {
@@ -435,6 +436,8 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
         }
         if (flagName === '--project') {
           projects.push(val);
+        } else if (flagName === '--workers' || flagName === '-j') {
+          workers = val;
         }
         continue;
       }
@@ -471,7 +474,7 @@ function parseStrictPlaywrightStep(runScript, { allowHarnessGrepInvert = false, 
     }
   }
 
-  return { ok: true, positionalArgs, projects, hasHarnessGrepInvert };
+  return { ok: true, positionalArgs, projects, hasHarnessGrepInvert, workers };
 }
 
 /**
@@ -1153,6 +1156,59 @@ export function evaluatePlaywrightCensus({ diskSpecs, mockedSpecs, liveSpecs, ex
 }
 
 /**
+ * FU-L-065 (RND-D-V1-JOURNEYS G2 R0-A): verify that every `e2e/release0-live.spec.ts`
+ * invocation in `e2e-live.yml` (covering both `journeys` and `journeys-ai-on`)
+ * runs serially with `--workers=1` so phone and desktop projects cannot collide
+ * on the closedBy spec's `Date.now()` RUN prefix.
+ */
+export function validateRelease0LiveWorkers(liveYaml) {
+  const violations = [];
+  const parsed = parseYamlSafe(liveYaml);
+  if (!parsed.ok) {
+    return [`e2e-live.yml failed strict YAML parse: ${parsed.error}`];
+  }
+  const jobs = parsed.doc?.jobs;
+  if (!jobs || typeof jobs !== 'object' || Array.isArray(jobs)) {
+    return ['e2e-live.yml is missing top-level `jobs:` mapping'];
+  }
+
+  const requiredJobs = ['journeys', 'journeys-ai-on'];
+  const seenRequired = new Set();
+
+  for (const [jobId, job] of Object.entries(jobs)) {
+    if (!job || typeof job !== 'object') continue;
+    const steps = Array.isArray(job.steps) ? job.steps : [];
+    for (const step of steps) {
+      if (!step || typeof step !== 'object' || typeof step.run !== 'string') continue;
+      if (!step.run.includes('e2e/release0-live.spec.ts')) continue;
+      const stepLabel = `e2e-live.yml ${jobId} step "${step.name ?? step.id ?? '<unnamed>'}"`;
+      const pw = parseStrictPlaywrightStep(step.run, { allowHarnessGrepInvert: true, mode: 'live' });
+      if (!pw || !pw.ok) {
+        violations.push(`${stepLabel} runs release0-live.spec.ts in an unparseable Playwright command (${pw?.reason ?? 'not a playwright test step'})`);
+        continue;
+      }
+      if (!pw.positionalArgs.includes('e2e/release0-live.spec.ts')) continue;
+      if (requiredJobs.includes(jobId)) {
+        seenRequired.add(jobId);
+      }
+      if (pw.workers !== '1') {
+        violations.push(
+          `${stepLabel} must pass --workers=1 for e2e/release0-live.spec.ts (got ${JSON.stringify(pw.workers)}) to prevent phone/desktop RUN timestamp collision (FU-L-065)`,
+        );
+      }
+    }
+  }
+
+  for (const jobId of requiredJobs) {
+    if (!seenRequired.has(jobId)) {
+      violations.push(`e2e-live.yml job "${jobId}" must invoke e2e/release0-live.spec.ts with --workers=1 (FU-L-065)`);
+    }
+  }
+
+  return violations;
+}
+
+/**
  * Run the full repository Playwright spec census.
  */
 export function runPlaywrightCensus(repoRoot = REPO_ROOT) {
@@ -1172,6 +1228,7 @@ export function runPlaywrightCensus(repoRoot = REPO_ROOT) {
 
   const census = evaluatePlaywrightCensus({ diskSpecs, mockedSpecs, liveSpecs, exemptionDoc });
   const liveWorkflowViolations = validateE2eLiveWorkflow(liveYaml);
+  const release0WorkerViolations = validateRelease0LiveWorkers(liveYaml);
 
   const verdictViolations = [];
   const verdictNeeds = mockedInspection.doc?.jobs?.['ci-verdict']?.needs;
@@ -1188,6 +1245,7 @@ export function runPlaywrightCensus(repoRoot = REPO_ROOT) {
     ...mockedInspection.violations,
     ...census.violations,
     ...liveWorkflowViolations,
+    ...release0WorkerViolations,
     ...verdictViolations,
   ];
   return {

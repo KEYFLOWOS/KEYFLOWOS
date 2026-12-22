@@ -19,8 +19,12 @@
  *      non-financial HUMAN_WORKFLOW approval) created through real writers are
  *      stamped `carriesMoney = false` and VISIBLE to a non-revenue reader with
  *      module read.
- *   3. Untagged legacy rows (`carriesMoney = null`) fail closed via the
- *      existing text/provenance heuristic backstop.
+ *   3. FU-L-041 (FU-PROPOSAL-LEGACY-FAIL-CLOSED, D-234): untagged legacy rows
+ *      (`carriesMoney = null`) fail closed unconditionally (even non-money action
+ *      with benign wording is withheld from revenue-none readers), and the
+ *      structural backfill CLI (`scripts/backfill-proposal-money-tag.ts`) dry-runs
+ *      without writing and stamps `carriesMoney` structurally on `--apply`
+ *      (including genome recommendation provenance).
  *   4. Anti-spoofing & monotonicity: untrusted HTTP/payload `carriesMoney: false`
  *      cannot downgrade a financial proposal or financial tool.
  *   5. Cross-tenant isolation holds across businesses.
@@ -34,6 +38,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { main as runProposalMoneyTagBackfill } from '../scripts/backfill-proposal-money-tag';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -52,6 +57,7 @@ const ID = {
   legacyFin: `${P}legacy_fin`,
   legacyUnclassified: `${P}legacy_unclass`,
   legacyNonFin: `${P}legacy_nonfin`,
+  legacyRecFin: `${P}legacy_rec_fin`,
 };
 
 let db: any;
@@ -253,6 +259,18 @@ beforeAll(async () => {
         requiresApproval: true,
         payload: {},
       },
+      {
+        id: ID.legacyRecFin,
+        businessId: ID.bizA,
+        sourceType: 'GENOME',
+        actionType: 'CREATE_TASK',
+        module: 'crm',
+        title: 'Legacy: follow up from genome review',
+        status: 'PENDING',
+        riskLevel: 'LOW',
+        requiresApproval: true,
+        payload: { recommendationId: ID.recFinA },
+      },
     ],
   });
 }, 30_000);
@@ -437,6 +455,7 @@ describe('FU-PROPOSAL-MONEY-TAG (V1-88, D-238, D-227)', () => {
         const redacted = await proposals.viewForReader(ID.bizA, created, { id: ID.revNoneA, role: 'USER' });
         expect(redacted).toEqual({ id: created.id, status: created.status });
       },
+      30_000,
     );
   });
 
@@ -552,32 +571,114 @@ describe('FU-PROPOSAL-MONEY-TAG (V1-88, D-238, D-227)', () => {
     );
   });
 
-  describe('3. Untagged legacy rows (carriesMoney = null) fail closed via the text/provenance backstop', () => {
-    it('withholds untagged financial and unclassified legacy rows while keeping clearly non-financial legacy rows visible', async () => {
-      const [finRow, unclassRow, nonFinRow] = await Promise.all([
+  describe('3. FU-L-041 (FU-PROPOSAL-LEGACY-FAIL-CLOSED, D-234): untagged legacy rows fail closed until structurally backfilled', () => {
+    it('withholds ALL untagged legacy rows (carriesMoney = null) from revenue-none readers — including non-money actions with benign wording — while keeping them visible to revenue readers', async () => {
+      const [finRow, unclassRow, nonFinRow, recFinRow] = await Promise.all([
         proposals.get(ID.bizA, ID.legacyFin),
         proposals.get(ID.bizA, ID.legacyUnclassified),
         proposals.get(ID.bizA, ID.legacyNonFin),
+        proposals.get(ID.bizA, ID.legacyRecFin),
       ]);
       expect(finRow.carriesMoney ?? null).toBeNull();
       expect(unclassRow.carriesMoney ?? null).toBeNull();
       expect(nonFinRow.carriesMoney ?? null).toBeNull();
+      expect(recFinRow.carriesMoney ?? null).toBeNull();
 
-      const [resFin, resUnclass, resNonFin, resList] = await Promise.all([
+      const [resFin, resUnclass, resNonFin, resRecFin, resList, resOwnerNonFin] = await Promise.all([
         getProposal(ID.bizA, ID.legacyFin, ID.revNoneA),
         getProposal(ID.bizA, ID.legacyUnclassified, ID.revNoneA),
         getProposal(ID.bizA, ID.legacyNonFin, ID.revNoneA),
+        getProposal(ID.bizA, ID.legacyRecFin, ID.revNoneA),
         listProposals(ID.bizA, ID.revNoneA),
+        getProposal(ID.bizA, ID.legacyNonFin, ID.ownerA),
       ]);
 
+      // Intended reversal under D-234 (RND-A-ACCESS-SIGHT FU-PROPOSAL-LEGACY-FAIL-CLOSED):
+      // untagged legacy rows fail closed unconditionally rather than relying on the wording heuristic.
       expect(resFin.status).toBe(404);
       expect(resUnclass.status).toBe(404);
-      expect(resNonFin.status).toBe(200);
+      expect(resNonFin.status).toBe(404);
+      expect(resRecFin.status).toBe(404);
       expect(resList.status).toBe(200);
       const ids = new Set((resList.body as any[]).map((p) => p.id));
       expect(ids.has(ID.legacyFin)).toBe(false);
       expect(ids.has(ID.legacyUnclassified)).toBe(false);
+      expect(ids.has(ID.legacyNonFin)).toBe(false);
+      expect(ids.has(ID.legacyRecFin)).toBe(false);
+      // Owner / revenue reader still sees the legacy row
+      expect(resOwnerNonFin.status).toBe(200);
+    });
+
+    it('backfill CLI dry-runs without writing, stamps carriesMoney structurally on --apply (including recommendation provenance), and is idempotent', async () => {
+      const dryLogs: string[] = [];
+      const dryErrors: string[] = [];
+      const dryCode = await runProposalMoneyTagBackfill([`--business=${ID.bizA}`], {
+        db,
+        log: (...a) => dryLogs.push(a.join(' ')),
+        error: (...a) => dryErrors.push(a.join(' ')),
+      });
+      expect(dryCode).toBe(0);
+      expect(dryErrors).toEqual([]);
+      expect(dryLogs.some((l) => l.includes(`${ID.legacyFin}  true`))).toBe(true);
+      expect(dryLogs.some((l) => l.includes(`${ID.legacyUnclassified}  true`))).toBe(true);
+      expect(dryLogs.some((l) => l.includes(`${ID.legacyRecFin}  true`))).toBe(true);
+      expect(dryLogs.some((l) => l.includes(`${ID.legacyNonFin}  false`))).toBe(true);
+
+      // Dry-run wrote nothing: legacyNonFin is still NULL and still withheld
+      const afterDry = await proposals.get(ID.bizA, ID.legacyNonFin);
+      expect(afterDry.carriesMoney ?? null).toBeNull();
+      expect((await getProposal(ID.bizA, ID.legacyNonFin, ID.revNoneA)).status).toBe(404);
+
+      // Apply stamps every legacy row structurally
+      const applyLogs: string[] = [];
+      const applyErrors: string[] = [];
+      const applyCode = await runProposalMoneyTagBackfill(['--apply', `--business=${ID.bizA}`], {
+        db,
+        log: (...a) => applyLogs.push(a.join(' ')),
+        error: (...a) => applyErrors.push(a.join(' ')),
+      });
+      expect(applyCode).toBe(0);
+      expect(applyErrors).toEqual([]);
+
+      const [finRow, unclassRow, nonFinRow, recFinRow] = await Promise.all([
+        proposals.get(ID.bizA, ID.legacyFin),
+        proposals.get(ID.bizA, ID.legacyUnclassified),
+        proposals.get(ID.bizA, ID.legacyNonFin),
+        proposals.get(ID.bizA, ID.legacyRecFin),
+      ]);
+      expect(finRow.carriesMoney).toBe(true);
+      expect(unclassRow.carriesMoney).toBe(true);
+      expect(recFinRow.carriesMoney).toBe(true);
+      expect(nonFinRow.carriesMoney).toBe(false);
+
+      // After structural backfill, nonFinRow is visible to revenue-none while financial/unclassified/recFin stay withheld
+      const [resFin, resUnclass, resRecFin, resNonFin, resList] = await Promise.all([
+        getProposal(ID.bizA, ID.legacyFin, ID.revNoneA),
+        getProposal(ID.bizA, ID.legacyUnclassified, ID.revNoneA),
+        getProposal(ID.bizA, ID.legacyRecFin, ID.revNoneA),
+        getProposal(ID.bizA, ID.legacyNonFin, ID.revNoneA),
+        listProposals(ID.bizA, ID.revNoneA),
+      ]);
+      expect(resFin.status).toBe(404);
+      expect(resUnclass.status).toBe(404);
+      expect(resRecFin.status).toBe(404);
+      expect(resNonFin.status).toBe(200);
+      expect(resNonFin.body.carriesMoney).toBe(false);
+      const ids = new Set((resList.body as Array<{ id: string }>).map((p) => p.id));
+      expect(ids.has(ID.legacyFin)).toBe(false);
+      expect(ids.has(ID.legacyUnclassified)).toBe(false);
+      expect(ids.has(ID.legacyRecFin)).toBe(false);
       expect(ids.has(ID.legacyNonFin)).toBe(true);
+
+      // Second apply is a no-op (idempotent, never downgrades tagged rows)
+      const secondLogs: string[] = [];
+      const secondCode = await runProposalMoneyTagBackfill(['--apply', `--business=${ID.bizA}`], {
+        db,
+        log: (...a) => secondLogs.push(a.join(' ')),
+        error: (...a) => secondLogs.push(a.join(' ')),
+      });
+      expect(secondCode).toBe(0);
+      expect(secondLogs.some((l) => /proposals_scanned\s+0\b/.test(l))).toBe(true);
     });
   });
 

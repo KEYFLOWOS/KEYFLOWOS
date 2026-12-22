@@ -211,7 +211,7 @@ function ModelCard({
       role="radio"
       aria-checked={selected}
       onClick={onClick}
-      className="rounded-xl text-left transition-all w-full group relative"
+      className="rounded-xl text-left transition-colors w-full group relative"
       style={{
         background: selected ? "hsl(var(--kf-accent1)/0.06)" : "hsl(var(--kf-card))",
         border: selected ? `2px solid ${primary}66` : "1px solid hsl(var(--kf-border)/0.4)",
@@ -297,7 +297,7 @@ function AIPalettePanel({
         <button
           type="button"
           onClick={handleGenerate}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-white transition-all hover:scale-[1.02]"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-white transition-colors hover:scale-[1.02]"
           style={{ background: "hsl(var(--kf-accent1))" }}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -312,7 +312,7 @@ function AIPalettePanel({
               key={preset.id}
               type="button"
               onClick={() => onApply(preset.primary, preset.secondary, preset.accent)}
-              className="flex items-center gap-3 p-3 rounded-xl text-left transition-all hover:scale-[1.01]"
+              className="flex items-center gap-3 p-3 rounded-xl text-left transition-colors hover:scale-[1.01]"
               style={{
                 background: "hsl(var(--kf-muted)/0.15)",
                 border: "1px solid hsl(var(--kf-border)/0.4)",
@@ -338,7 +338,7 @@ function AIPalettePanel({
               key={preset.id}
               type="button"
               onClick={() => onApply(preset.primary, preset.secondary, preset.accent)}
-              className="flex items-center gap-2 p-2.5 rounded-xl text-left transition-all hover:scale-[1.01]"
+              className="flex items-center gap-2 p-2.5 rounded-xl text-left transition-colors hover:scale-[1.01]"
               style={{
                 background: "hsl(var(--kf-muted)/0.15)",
                 border: "1px solid hsl(var(--kf-border)/0.4)",
@@ -399,7 +399,7 @@ export function AppearanceCustomizer({ config, onConfigChange, onSave, saving, b
         <button
           onClick={onSave}
           disabled={saving}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-white transition-all hover:scale-[1.02] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-white transition-colors hover:scale-[1.02] disabled:opacity-50"
           style={{ background: "hsl(var(--kf-accent1))" }}
         >
           {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
@@ -568,7 +568,7 @@ export function AppearanceCustomizer({ config, onConfigChange, onSave, saving, b
             <button
               type="button"
               onClick={() => setShowAIPalette(!showAIPalette)}
-              className="flex items-center gap-2 text-xs font-medium transition-all py-2 px-3 rounded-xl w-full"
+              className="flex items-center gap-2 text-xs font-medium transition-colors py-2 px-3 rounded-xl w-full"
               style={{
                 background: showAIPalette ? "hsl(var(--kf-accent1)/0.1)" : "hsl(var(--kf-muted)/0.15)",
                 border: `1px solid ${showAIPalette ? "hsl(var(--kf-accent1)/0.3)" : "hsl(var(--kf-border)/0.4)"}`,
@@ -791,7 +791,7 @@ export function AppearanceCustomizer({ config, onConfigChange, onSave, saving, b
                   key={pairing.id}
                   type="button"
                   onClick={() => onConfigChange("appearance", { fontPairing: pairing.id })}
-                  className="flex flex-col items-start gap-1.5 p-3 rounded-xl text-left transition-all relative"
+                  className="flex flex-col items-start gap-1.5 p-3 rounded-xl text-left transition-colors relative"
                   style={{
                     background: isActive ? "hsl(var(--kf-accent1)/0.1)" : "hsl(var(--kf-muted)/0.2)",
                     border: isActive ? "2px solid hsl(var(--kf-accent1)/0.4)" : "1px solid hsl(var(--kf-border)/0.5)",
@@ -847,7 +847,7 @@ export function AppearanceCustomizer({ config, onConfigChange, onSave, saving, b
                     key={style}
                     type="button"
                     onClick={() => onConfigChange("appearance", { cardStyle: style })}
-                    className="flex flex-col items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium transition-all"
+                    className="flex flex-col items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium transition-colors"
                     style={{
                       background: isActive ? "hsl(var(--kf-accent1)/0.1)" : "hsl(var(--kf-muted)/0.2)",
                       border: isActive ? "2px solid hsl(var(--kf-accent1)/0.3)" : "1px solid hsl(var(--kf-border)/0.5)",
@@ -886,7 +886,7 @@ export function AppearanceCustomizer({ config, onConfigChange, onSave, saving, b
                     key={opt.key}
                     type="button"
                     onClick={() => onConfigChange("appearance", { density: opt.key })}
-                    className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-all"
+                    className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-colors"
                     style={{
                       background: isActive ? "hsl(var(--kf-accent1)/0.1)" : "hsl(var(--kf-muted)/0.2)",
                       border: isActive ? "1px solid hsl(var(--kf-accent1)/0.3)" : "1px solid hsl(var(--kf-border)/0.5)",
@@ -990,7 +990,7 @@ export function AppearanceCustomizer({ config, onConfigChange, onSave, saving, b
                       key={opt.key}
                       type="button"
                       onClick={() => onConfigChange("sectionStyles", { faq: { ...(config.sectionStyles?.faq ?? {}), style: opt.key } })}
-                      className="flex-1 py-2 rounded-xl text-xs font-medium transition-all"
+                      className="flex-1 py-2 rounded-xl text-xs font-medium transition-colors"
                       style={{
                         background: isActive ? "hsl(var(--kf-accent1)/0.1)" : "hsl(var(--kf-muted)/0.2)",
                         border: isActive ? "1px solid hsl(var(--kf-accent1)/0.3)" : "1px solid hsl(var(--kf-border)/0.5)",

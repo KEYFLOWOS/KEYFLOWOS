@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import { Inject, Injectable, Logger, NestMiddleware } from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
 import { SupabaseAuthService } from './supabase-auth.service';
@@ -13,6 +14,7 @@ import {
   updateUserMetaLocked,
 } from './sign-in-cutoff';
 import type { AuthenticatedUser, AuthKind } from '../decorators/current-user.decorator';
+import { extractAuthTokenFromRequest } from './session-cookie.util';
 
 export type { AuthKind };
 
@@ -310,7 +312,7 @@ function sessionMayHaveSignedInWithPassword(token: string): boolean {
   let payload: { amr?: unknown } | null;
   try {
     payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as typeof payload;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('auth.middleware', __nfErr);
     return true;
   }
   const amr = payload?.amr;
@@ -406,7 +408,7 @@ export async function signInCutoffRefusalOfIssuedSession(
   let sub: unknown;
   try {
     sub = (JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as { sub?: unknown } | null)?.sub;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('auth.middleware', __nfErr);
     return null;
   }
   if (typeof sub !== 'string' || sub === '') return null;
@@ -450,7 +452,7 @@ function sessionAuthenticatedAt(token: string): number | null {
   let payload: { iat?: unknown; amr?: unknown; session_id?: unknown } | null;
   try {
     payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as typeof payload;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('auth.middleware', __nfErr);
     return null;
   }
   const iat = payload?.iat;
@@ -558,11 +560,7 @@ export class AuthMiddleware implements NestMiddleware {
     // D-291: never inherit a pre-populated authKind; only a verified token below sets it.
     delete (req as { authKind?: unknown }).authKind;
 
-    const header = req.headers['authorization'];
-    const token =
-      typeof header === 'string' && header.startsWith('Bearer ')
-        ? header.replace('Bearer ', '').trim()
-        : undefined;
+    const token = extractAuthTokenFromRequest(req);
 
     if (!token) {
       next();

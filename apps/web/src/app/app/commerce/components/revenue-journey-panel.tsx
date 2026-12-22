@@ -39,7 +39,7 @@ export function RevenueJourneyPanel({ businessId }: RevenueJourneyPanelProps) {
     try {
       const res = await commerceAiRevenueJourney(businessId);
       if (res.data) setData(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[revenue-journey-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to analyze revenue journey. Please try again.");
     }
     setLoading(false);

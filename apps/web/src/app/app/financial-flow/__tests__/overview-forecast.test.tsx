@@ -143,7 +143,10 @@ async function renderOverview(forecast: unknown) {
 beforeEach(() => {
   vi.clearAllMocks();
 });
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe("Money > Overview: the 90-day cash forecast as the server answers it (FU-WEB-MONEY-OVERVIEW-RECS-CRASH)", () => {
   it("MOF-01 each recommendation shows its title, description and impact, and the page does not crash", async () => {
@@ -158,12 +161,28 @@ describe("Money > Overview: the 90-day cash forecast as the server answers it (F
   });
 
   it("MOF-02 Expected, Conservative and Optimistic are each scenario's closing cash; the first danger date is named", async () => {
+    // FU-WEB-FORECAST-TEST-TZ: pin locale output to a literal expected date ("12/5/2026")
+    // and assert the formatted Date's local calendar parts stay on 2026-12-05 regardless
+    // of the runner's timezone or locale (never shifting back to 12/4/2026 behind UTC).
+    const origToLocaleDateString = Date.prototype.toLocaleDateString;
+    const formattedCalendarParts: Array<{ year: number; month: number; day: number }> = [];
+    vi.spyOn(Date.prototype, "toLocaleDateString").mockImplementation(function (this: Date) {
+      formattedCalendarParts.push({
+        year: this.getFullYear(),
+        month: this.getMonth() + 1,
+        day: this.getDate(),
+      });
+      return origToLocaleDateString.call(this, "en-US");
+    });
+
     const card = await renderOverview(FORECAST);
     const text = textOf(card);
     expect(text).toContain("TTD 1,250 Expected");
     expect(text).toContain("TTD 870 Conservative");
     expect(text).toContain("TTD 1,640 Optimistic");
-    expect(text).toContain(`Danger: ${new Date("2026-12-05T00:00:00").toLocaleDateString()}`);
+    expect(text).toContain("Danger: 12/5/2026");
+    expect(text).not.toContain("Danger: 12/4/2026");
+    expect(formattedCalendarParts).toContainEqual({ year: 2026, month: 12, day: 5 });
   });
 
   it("MOF-03 a scenario with no points shows no figure (never a made-up 0); no recommendations and no danger show none", async () => {

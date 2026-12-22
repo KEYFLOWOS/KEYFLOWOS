@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { GenomeChatService } from './genome-chat.service';
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { BlueprintService } from '../blueprint/blueprint.service';
-import type { AiUsageService } from '../ai/ai-usage.service';
+import type { AiUsagePort } from '../../core/ports/ai-usage.port';
 import type { GenomeIntegrityResult } from '../blueprint/blueprint.types';
 import type { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
 import type { GenomeEvidenceService } from '../business-genome/key-genome/genome-evidence.service';
@@ -85,7 +85,7 @@ function makeService(responseContent: string) {
       latencyMs: 200,
       fallbackUsed: false,
     }),
-  } as unknown as AiUsageService;
+  } as unknown as AiUsagePort;
 
   const genomeFact = {
     upsertFact: vi.fn().mockImplementation((input) =>

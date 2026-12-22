@@ -51,7 +51,7 @@ permissions:
 
 concurrency:
   group: agent-control-worker-proof-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
 
 jobs:
   portable:
@@ -63,7 +63,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
       # V1-FU-CI-PWSH-PROVISION: the runner image is not trusted to ship pwsh
       # (an ubuntu-26.04 image without it failed 23 proofs on 2026-12-02).
       # Install the pinned PowerShell, verified by SHA-256 before install, and
@@ -117,7 +117,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
       - name: Prove the gate's own logic
         run: node --test scripts/ci/worker-proof-inputs.spec.mjs scripts/ci/worker-proof-shards.spec.mjs scripts/ci/worker-proof-workflow.spec.mjs
       - name: Decide whether the Windows proof runs (D-279)
@@ -149,7 +149,7 @@ jobs:
         run: test -n "$EXPECTED" && test "$(git rev-parse HEAD)" = "$EXPECTED"
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
       - name: Portable and Windows proofs
         timeout-minutes: 15
         shell: bash
@@ -180,7 +180,7 @@ jobs:
         run: test -n "$EXPECTED" && test "$(git rev-parse HEAD)" = "$EXPECTED"
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
       - name: Negative controls, shard ${{ matrix.shard }} of 4 (every proof must fail with its defect restored)
         shell: bash
         run: node scripts/ci/worker-proof-shard.mjs --manifest scripts/agent-control/negative-controls.yaml --shard ${{ matrix.shard }} --of 4 --out .proof/worker-proof/shard-${{ matrix.shard }}.json
@@ -208,7 +208,7 @@ jobs:
           ref: ${{ needs.gate.outputs.sha }}
       - uses: actions/setup-node@v7
         with:
-          node-version: '20.18.1'
+          node-version: '22.23.4'
       - name: Download the shard reports
         if: needs.gate.outputs.run == 'true'
         uses: actions/download-artifact@v8

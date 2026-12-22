@@ -52,6 +52,8 @@ export interface KeyChatMessage {
   content: string;
   timestamp: number;
   attachments?: KeyChatAttachment[];
+  /** FU-ATTACHMENT-PERSIST-SEPARATE: true when the server persisted a separate fenced attachmentContext for this turn. */
+  hasAttachmentContext?: boolean;
   pendingConfirmations?: FlowPendingConfirmation[];
   plan?: KeyChatPlanStep[];
   toolResults?: FlowToolResult[];

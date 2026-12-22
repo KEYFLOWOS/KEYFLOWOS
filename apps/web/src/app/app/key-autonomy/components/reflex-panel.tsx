@@ -97,7 +97,7 @@ export function ReflexPanel({ businessId }: { businessId: string }) {
     <section className="rounded-xl border bg-card">
       <header className="flex items-start justify-between gap-4 border-b p-4">
         <div>
-          <h2 className="text-sm font-semibold">Autopilot reflexes</h2>
+          <h2 className="text-sm font-semibold">Assistant reflexes</h2>
           <p className="mt-1 text-xs text-muted-foreground">
             Events KEY responds to without being asked. All start switched off.
           </p>

@@ -554,6 +554,7 @@ beforeAll(async () => {
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },
       { provide: AiOversightService, useValue: { resolveApproval: async () => undefined } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT'), useValue: { resolveApproval: async () => undefined } },
       { provide: CreditNoteService, useValue: {} },
       // W7-DRIVE-INTAKE-SCOPE review repair (PA-18g): the real data-inbox
       // service and ingestion orchestrator; the items seeded here are

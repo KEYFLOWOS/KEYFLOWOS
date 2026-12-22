@@ -66,9 +66,9 @@ const MODULES: HubModule[] = [
   },
   {
     id: "invoices",
-    label: "Invoices & Pipeline",
+    label: "Invoices",
     description: "Quotes, invoices, collections, and revenue flow.",
-    href: "/app/commerce?tab=pipeline",
+    href: "/app/commerce/invoices",
     icon: Receipt,
     color: "hsl(210 80% 60%)",
   },

@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { ownStockRows } from '../../core/inventory/inventory-mode';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -98,7 +99,7 @@ Respond in valid JSON:
         seoKeywords: Array.isArray(parsed.seoKeywords) ? parsed.seoKeywords : [],
         improvements: Array.isArray(parsed.improvements) ? parsed.improvements : [],
       };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('commerce-intelligence.service', __nfErr);
       return {
         originalTitle: product.name,
         originalDescription: product.description ?? '',
@@ -201,7 +202,7 @@ Respond in valid JSON:
         marginImpact: parsed.marginImpact ?? '',
         strategies: Array.isArray(parsed.strategies) ? parsed.strategies : [],
       };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('commerce-intelligence.service', __nfErr);
       return {
         currentPrice: Number(product.price),
         landedCost,
@@ -310,7 +311,7 @@ Respond in valid JSON:
         tradeoffs: Array.isArray(parsed.tradeoffs) ? parsed.tradeoffs : [],
         actionSteps: Array.isArray(parsed.actionSteps) ? parsed.actionSteps : [],
       };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('commerce-intelligence.service', __nfErr);
       return {
         currentModel: product.fulfillmentModel,
         recommendedModel: 'dropship',
@@ -427,7 +428,7 @@ Respond in valid JSON:
         promotionCandidates: Array.isArray(parsed.promotionCandidates) ? parsed.promotionCandidates : [],
         summary: parsed.summary ?? '',
       };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('commerce-intelligence.service', __nfErr);
       return {
         underperformers: [],
         bundleOpportunities: [],

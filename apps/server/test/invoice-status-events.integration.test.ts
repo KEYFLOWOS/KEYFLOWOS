@@ -1,3 +1,4 @@
+import { REPUTATION_PORT } from '../src/core/ports/domain-ports';
 /**
  * V1-42c-INVOICE-STATUS-EVENTS — a collections reminder still reminds, and a
  * full refund's reopen to SENT emits a status event its listeners act on
@@ -577,6 +578,7 @@ beforeAll(async () => {
   const { LandedCostEngine } = await import('../src/modules/commerce/landed-cost-engine.service');
   const { ReviewSolicitationService } = await import('../src/modules/conversion/review-solicitation.service');
   const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
+  const { TRANSACTIONAL_EMAIL_PORT } = await import('../src/core/ports/platform-ports');
 
   // The dispatcher's outbound POSTs: recorded and answered 200 for the fixture URLs; anything else is refused (no network).
   vi.stubGlobal('fetch', async (input: unknown, init?: { headers?: Record<string, string>; body?: unknown }) => {
@@ -648,6 +650,7 @@ beforeAll(async () => {
       ReferralRewardService,
       CrmNetworkService,
       { provide: ReputationService, useValue: { recalculate: async () => null } },
+      { provide: REPUTATION_PORT, useExisting: ReputationService },
       ProjectRevenueListener,
       { provide: LandedCostEngine, useFactory: (p: any) => new LandedCostEngine(p), inject: [PrismaService] },
       {
@@ -660,6 +663,7 @@ beforeAll(async () => {
         provide: TransactionalEmailService,
         useValue: { send: async (a: any) => { transactionalSends.push(a); return { sent: true }; } },
       },
+      { provide: TRANSACTIONAL_EMAIL_PORT, useExisting: TransactionalEmailService },
       { provide: ExpensePostingService, useValue: { onProductSold: async () => null } },
       {
         provide: CrmService,

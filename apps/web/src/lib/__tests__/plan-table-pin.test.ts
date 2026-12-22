@@ -15,7 +15,9 @@ import {
   TRIAL_DURATION_DAYS,
   AI_OVERAGE_RATE_TTD,
   AI_OVERAGE_RATE_USD,
+  AI_CREDIT_COSTS,
 } from "../../../../server/src/modules/subscriptions/plans";
+import { forbiddenPlanCopyIn } from "@/test/plan-copy";
 import * as planTable from "../plan-table";
 import { PLAN_TABLE, PLAN_TIERS, PLAN_FEATURES, PLAN_FEATURE_CATEGORIES } from "../plan-table";
 
@@ -49,6 +51,21 @@ describe("lib/plan-table.ts carries the server's trial length and overage rate (
     const { TRIAL_DAYS, AI_OVERAGE_RATE } = planTable as Record<string, unknown>;
     expect(TRIAL_DAYS).toBe(TRIAL_DURATION_DAYS);
     expect(AI_OVERAGE_RATE).toEqual({ TTD: AI_OVERAGE_RATE_TTD, USD: AI_OVERAGE_RATE_USD });
+  });
+});
+
+describe("AI-USAGE-LABELS (FU-L-086, RND-B T6): every priced AI feature key has a human label", () => {
+  it("[PT-W17] AI_FEATURE_LABELS covers every key in server AI_CREDIT_COSTS with no raw key or forbidden copy", () => {
+    const labels = (planTable as Record<string, unknown>).AI_FEATURE_LABELS as Record<string, string> | undefined;
+    expect(labels, "plan-table.ts must export AI_FEATURE_LABELS").toBeDefined();
+
+    const missing = Object.keys(AI_CREDIT_COSTS).filter((k) => !labels?.[k]?.trim());
+    expect(missing, "every AI_CREDIT_COSTS key must have a human-readable label").toEqual([]);
+
+    for (const [key, label] of Object.entries(labels ?? {})) {
+      expect(label, `label for ${key} must not contain raw underscores`).not.toContain("_");
+      expect(forbiddenPlanCopyIn(label), `label for ${key} ("${label}") must not match FORBIDDEN_PLAN_COPY`).toEqual([]);
+    }
   });
 });
 

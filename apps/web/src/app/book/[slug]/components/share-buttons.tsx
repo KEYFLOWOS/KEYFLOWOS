@@ -28,7 +28,7 @@ export function ShareButtons({ url, title, description, primaryColor = "#F97316"
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[share-buttons] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   };
 
   const buttonClass = compact
@@ -92,7 +92,7 @@ export function ShareStoreButton({ url, storeName, primaryColor = "#F97316" }: {
       try {
         await navigator.share({ title: storeName, text: `Check out ${storeName}!`, url });
         return;
-      } catch {}
+      } catch (__nfErr) { console.warn(`[share-buttons] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     setShowMenu(!showMenu);
   };

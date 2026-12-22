@@ -382,7 +382,7 @@ describe("MOUNT-QUOTES: Sales > Quotes mounts the quotes panel", () => {
     expect(screen.getByTestId("quote-detail").getAttribute("data-date-label-2")).toBe("Expires");
   });
 
-  it("QPM-07 RED-BEFORE: the real detail prints the status in plain words and the total formatted", () => {
+  it("QPM-07 RED-BEFORE: the real detail prints the status in plain words and the total formatted", async () => {
     installServer();
     const Real = (detailModule as unknown as { RealBillingDetailModal: typeof detailModule.BillingDetailModal }).RealBillingDetailModal;
     render(
@@ -409,6 +409,9 @@ describe("MOUNT-QUOTES: Sales > Quotes mounts the quotes panel", () => {
         onClose={() => {}}
       />,
     );
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
     expect(screen.queryAllByText("ACCEPTED")).toEqual([]);
     expect(screen.getAllByText("Accepted").length).toBeGreaterThan(0);
     expect(screen.getAllByText("TTD 1,066.00").length).toBeGreaterThan(0);

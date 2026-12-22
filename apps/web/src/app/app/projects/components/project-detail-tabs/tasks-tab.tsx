@@ -374,7 +374,7 @@ function TaskRow({ task, projectId, assigneeOptions, onToggle, onDelete, onUpdat
       {!task.dueDate && !task.isCompleted && (
         <input
           type="date"
-          className="opacity-0 group-hover:opacity-100 transition-opacity bg-transparent text-[10px] text-muted-foreground w-[100px] focus:outline-none"
+          className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity bg-transparent text-[10px] text-muted-foreground w-[100px] focus:outline-none"
           onChange={(e) => {
             if (e.target.value) onUpdate(projectId, task.id, { dueDate: e.target.value });
           }}
@@ -382,7 +382,7 @@ function TaskRow({ task, projectId, assigneeOptions, onToggle, onDelete, onUpdat
       )}
       <button
         onClick={() => onDelete(projectId, task.id)}
-        className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity shrink-0"
+        className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 text-muted-foreground hover:text-red-400 transition-opacity shrink-0"
       >
         <Trash2 className="w-3.5 h-3.5" />
       </button>

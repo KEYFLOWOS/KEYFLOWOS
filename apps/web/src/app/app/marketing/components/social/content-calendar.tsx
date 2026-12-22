@@ -126,7 +126,7 @@ function InlineBookingForm({
     try {
       await onSubmit({ date: bookDate, time: bookTime, serviceId, staffId });
       onClose();
-    } catch {
+    } catch (__nfErr) { console.warn(`[content-calendar] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to create booking");
     } finally {
       setSubmitting(false);
@@ -154,7 +154,7 @@ function InlineBookingForm({
               <span className="text-muted-foreground font-normal">{dateLabel}</span>
             )}
           </div>
-          <button onClick={onClose} className="p-0.5 rounded hover:bg-muted/50">
+          <button aria-label="Close" onClick={onClose} className="p-0.5 rounded hover:bg-muted/50">
             <X className="w-3.5 h-3.5 text-muted-foreground" />
           </button>
         </div>
@@ -264,7 +264,7 @@ function EventDetailPopover({
           <span className={`w-2 h-2 rounded-full flex-shrink-0 ${sc.dot}`} />
           <span className="text-xs font-semibold truncate">{event.title}</span>
         </div>
-        <button onClick={onClose} className="p-0.5 rounded hover:bg-muted/50 flex-shrink-0">
+        <button aria-label="Close" onClick={onClose} className="p-0.5 rounded hover:bg-muted/50 flex-shrink-0">
           <X className="w-3 h-3" />
         </button>
       </div>
@@ -462,13 +462,13 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
             ))}
           </div>
           <div className="flex items-center gap-1">
-            <button onClick={prev} className="kf-btn-secondary w-7 h-7 flex items-center justify-center !p-0">
+            <button aria-label="Previous" onClick={prev} className="kf-btn-secondary w-7 h-7 flex items-center justify-center !p-0">
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button onClick={() => setCurrentDate(new Date())} className="kf-btn-secondary text-[10px] !px-2 !py-1">
               Today
             </button>
-            <button onClick={next} className="kf-btn-secondary w-7 h-7 flex items-center justify-center !p-0">
+            <button aria-label="Next" onClick={next} className="kf-btn-secondary w-7 h-7 flex items-center justify-center !p-0">
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -549,7 +549,7 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
                         <button
                           key={ev.id}
                           onClick={(e) => handleEventClick(ev, e)}
-                          className={`w-full flex items-center gap-1 rounded-md px-1 py-0.5 text-[9px] ${sc.bg} border ${sc.border} ${sc.text} hover:brightness-125 transition-all truncate text-left`}
+                          className={`w-full flex items-center gap-1 rounded-md px-1 py-0.5 text-[9px] ${sc.bg} border ${sc.border} ${sc.text} hover:brightness-125 transition-colors truncate text-left`}
                         >
                           <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${sc.dot}`} />
                           <span className="truncate">{ev.title.slice(0, 18)}</span>
@@ -590,7 +590,7 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
                 return (
                   <div
                     key={ds}
-                    className="p-2 text-center cursor-pointer hover:brightness-110 transition-all"
+                    className="p-2 text-center cursor-pointer hover:brightness-110 transition-colors"
                     style={{
                       background: isToday ? "hsl(var(--kf-accent1) / 0.08)" : "hsl(var(--kf-muted))",
                     }}
@@ -620,7 +620,7 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
                   return (
                     <div
                       key={`${ds}-${hour}`}
-                      className="min-h-[36px] p-0.5 relative cursor-pointer hover:brightness-110 transition-all"
+                      className="min-h-[36px] p-0.5 relative cursor-pointer hover:brightness-110 transition-colors"
                       style={{ background: "hsl(var(--kf-card))" }}
                       onClick={() => openBookingForm(ds, hour)}
                     >
@@ -630,7 +630,7 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
                           <button
                             key={ev.id}
                             onClick={(e) => handleEventClick(ev, e)}
-                            className={`w-full flex items-center gap-1 rounded px-1 py-0.5 text-[9px] mb-0.5 ${sc.bg} border ${sc.border} ${sc.text} hover:brightness-125 transition-all truncate text-left`}
+                            className={`w-full flex items-center gap-1 rounded px-1 py-0.5 text-[9px] mb-0.5 ${sc.bg} border ${sc.border} ${sc.text} hover:brightness-125 transition-colors truncate text-left`}
                           >
                             <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${sc.dot}`} />
                             <span className="truncate">{ev.title.slice(0, 14)}</span>
@@ -656,7 +656,7 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
             return (
               <div
                 key={hour}
-                className="grid grid-cols-[60px_1fr] gap-px relative group cursor-pointer hover:brightness-110 transition-all"
+                className="grid grid-cols-[60px_1fr] gap-px relative group cursor-pointer hover:brightness-110 transition-colors"
                 style={{ background: "hsl(var(--kf-border))" }}
                 onClick={() => openBookingForm(dayDateStr, hour)}
               >
@@ -686,7 +686,7 @@ export function ContentCalendar({ posts, bookings, services, staff, onSelectPost
                         <button
                           key={ev.id}
                           onClick={(e) => handleEventClick(ev, e)}
-                          className={`w-full flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs ${sc.bg} border ${sc.border} ${sc.text} hover:brightness-125 transition-all text-left`}
+                          className={`w-full flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs ${sc.bg} border ${sc.border} ${sc.text} hover:brightness-125 transition-colors text-left`}
                         >
                           <span className={`w-2 h-2 rounded-full flex-shrink-0 ${sc.dot}`} />
                           <span className="truncate flex-1">{ev.title}</span>

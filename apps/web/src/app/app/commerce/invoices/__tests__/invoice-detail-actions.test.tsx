@@ -662,4 +662,32 @@ describe("SWP-INV-DETAIL review round 1 (31861dcf): pins and repairs", () => {
     const endInPoints = 841.89 - (tableEnds[0] * 72) / 25.4;
     expect(subtotal, `the totals (y ${subtotal}) start above the items table's end (y ${endInPoints})`).toBeLessThan(endInPoints);
   }, 20_000);
+
+  it("VAT-BASICS (D-165 / E4): owner invoice page and downloaded PDF include business vatNumber only when taxAmount > 0", async () => {
+    await mountDetail(invoice("SENT", [], { paidAmount: 0, remaining: 337.5 }, {
+      total: 337.5,
+      subtotal: 300,
+      taxRate: 12.5,
+      taxAmount: 37.5,
+      business: { id: BIZ, name: "Island Events", vatNumber: "VAT-E4-PROOF" },
+    }));
+    expect(screen.getByTestId("invoice-vat-number")).toHaveTextContent("VAT-E4-PROOF");
+    const taxedPdf = await downloadedPdf();
+    expect(taxedPdf).toContain("(VAT No.) Tj");
+    expect(taxedPdf).toContain("(VAT-E4-PROOF) Tj");
+
+    cleanup();
+
+    await mountDetail(invoice("SENT", [], { paidAmount: 0, remaining: 300 }, {
+      total: 300,
+      subtotal: 300,
+      taxRate: 0,
+      taxAmount: 0,
+      business: { id: BIZ, name: "Island Events", vatNumber: "VAT-E4-PROOF" },
+    }));
+    expect(screen.queryByTestId("invoice-vat-number")).not.toBeInTheDocument();
+    const untaxedPdf = await downloadedPdf();
+    expect(untaxedPdf).not.toContain("VAT-E4-PROOF");
+  }, 20_000);
 });
+

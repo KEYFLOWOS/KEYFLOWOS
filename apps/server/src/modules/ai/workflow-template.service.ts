@@ -4,7 +4,6 @@ import { PlannerService } from './planner.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { resolveKeyToolSight } from './key-tool-sight';
 import { getToolByName } from './flow-tool-registry';
-import { V1_HIDDEN_MODULES, type V1HiddenModule } from '@keyflow/shared';
 
 export interface WorkflowTemplate {
   key: string;
@@ -129,11 +128,11 @@ export class WorkflowTemplateService {
       return { ...step, inputPayload: payload };
     });
 
-    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399): a step whose tool this business does not see (a module v1
-    // hides from it, or a v1 removal) is not stored, and neither is a step that depends on a dropped one (followed to
-    // a fixed point). A template with no step left answers 400. A tool name the registry does not list is dropped
-    // when its step's module is one v1 hides and the business does not see in full; in a v1 core module it is left as
-    // it is (FU-WORKFLOW-TEMPLATE-TOOLS decides those).
+    // GUARD-KEY-TOOL-SIGHT (FU-KTDH-NESTED-PLAN; D-399) + FU-WORKFLOW-TEMPLATE-TOOLS (OQ-WORKFLOW-TEMPLATE-TOOLS
+    // restrictive default): a step whose tool this business does not see (a module v1 hides from it, or a v1 removal)
+    // or whose tool name the registry does not list (including in core modules, matching PlannerService) is not
+    // stored, and neither is a step that depends on a dropped one (followed to a fixed point). A template with no
+    // step left answers 400.
     const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
       onReadFailure: (part, error) =>
         this.logger.warn(`[tool-sight] ${part} read failed; answering fail-closed: ${error instanceof Error ? error.message : String(error)}`),
@@ -146,10 +145,9 @@ export class WorkflowTemplateService {
         // The executor runs `toolName ?? action`, so a step with no tool is judged by its action (review round 1).
         const runs = step.toolName ?? step.action;
         let refused = runs ? toolSight.invocationRefusal(runs, step.inputPayload) !== null : false;
-        // A tool the registry does not list has no known effect, so in a module v1 hides it needs the module's full
-        // sight (review round 2); unregistered names in a v1 core module are left to FU-WORKFLOW-TEMPLATE-TOOLS.
-        const hidden = step.module ? (V1_HIDDEN_MODULES as readonly V1HiddenModule[]).find((m) => m.key === step.module) : undefined;
-        if (!refused && step.toolName && !getToolByName(step.toolName) && hidden && toolSight.moduleSight(hidden) !== 'full') {
+        // A tool the registry does not list has no executor handler, so drop it in core and hidden modules alike
+        // (matching PlannerService.registryToolName).
+        if (!refused && step.toolName && !getToolByName(step.toolName)) {
           refused = true;
         }
         if (refused || step.dependsOnOrders.some((o) => dropped.has(o))) {

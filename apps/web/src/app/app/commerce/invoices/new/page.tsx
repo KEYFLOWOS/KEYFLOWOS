@@ -27,7 +27,7 @@ import {
 } from "@/lib/client";
 import { refreshWorkspace, getStoredBusinessId, getCachedBusiness } from "@/lib/workspace";
 import { formatAmount } from "../../utils/commerce-utils";
-import { documentAmountsFromForm, formNumber, lineAmount, computeDocumentAmounts, lineQuantityErrors, lineTakesWholeUnits } from "@/lib/finance/document-amounts";
+import { documentAmountsFromForm, formNumber, lineAmount, computeDocumentAmounts, lineQuantityErrors, lineTakesWholeUnits, documentLinePayload, type DocumentLinePayload } from "@/lib/finance/document-amounts";
 import { InvoiceLineItem, generateItemId, getDueDateFromTerms, PAYMENT_TERMS } from "../../components/commerce-types";
 import { useLineItemHandlers, linePickerValue, SERVICE_OPTION_PREFIX } from "../../hooks/use-line-item-handlers";
 import { useLineServices } from "../../hooks/use-line-services";
@@ -50,7 +50,7 @@ function readDuplicateInvoiceDraft(): DuplicateInvoiceDraft | null {
   if (!dup) return null;
   try {
     return JSON.parse(dup) as DuplicateInvoiceDraft;
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -109,7 +109,7 @@ export default function NewInvoicePage() {
         if (!mountedRef.current) return;
         setContacts(contactsRes.data?.contacts ?? []);
         setProducts((productsRes.data ?? []).map(p => p as Product));
-      } catch { toast.error("Failed to load data"); }
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to load data"); }
       finally { if (mountedRef.current) setLoading(false); }
     };
     void init();
@@ -181,11 +181,29 @@ export default function NewInvoicePage() {
     // DECIMALS-WEB: the quantity typed is the quantity billed (it was parseInt(quantity) || 1: 2.5 hours billed 2).
     if (validItems.some(item => quantityErrors[item.id])) { setFormError("Check the quantity marked below."); return; }
 
+    const createdProductIds = new Map<string, string>();
     const toCatalog = validItems.filter(item => item.isNewItem && item.addToCatalog);
     for (const item of toCatalog) {
       const name = item.newItemName || item.description;
-      const { error: pe } = await createProduct({ businessId, name, price: parseFloat(item.unitPrice), category: item.newItemCategory || "SERVICE", description: item.description || "", isActive: true });
+      const { data: createdProduct, error: pe } = await createProduct({ businessId, name, price: parseFloat(item.unitPrice), category: item.newItemCategory || "SERVICE", description: item.description || "", isActive: true });
       if (pe) { setFormError(`Failed to add "${name}" to catalog: ${pe}`); return; }
+      if (createdProduct?.id) createdProductIds.set(item.id, createdProduct.id);
+    }
+
+    // INVOICE-LINE-PAYLOAD (FU-L-080): build every line through documentLinePayload so productId reaches the server
+    // (where stock whole-unit checks and inventory linkage run) and form sentinels never leak.
+    const linePayloads: DocumentLinePayload[] = [];
+    for (const item of validItems) {
+      const createdId = createdProductIds.get(item.id);
+      const built = documentLinePayload(
+        createdId ? { ...item, isNewItem: false, description: item.newItemName || item.description, productId: createdId } : item,
+        products,
+      );
+      if (!built.ok) {
+        setFormError(built.field === "quantity" ? "Check the quantity marked below." : built.error);
+        return;
+      }
+      linePayloads.push(built.line);
     }
 
     if (send) {
@@ -198,7 +216,7 @@ export default function NewInvoicePage() {
         // SWP-INV-LIST (BUG-007): the invoice is in the business currency the form shows (lib/client.ts no longer
         // fills in "TTD"; the server would apply the same currency, this names it).
         businessId, contactId: contactId || undefined, currency: businessCurrency,
-        items: validItems.map(item => ({ description: item.isNewItem ? (item.newItemName || item.description) : item.description, quantity: Number(item.quantity), unitPrice: parseFloat(item.unitPrice) })),
+        items: linePayloads,
         dueDate: dueDate || undefined, taxRate: formNumber(taxRate),
         discountType: discountValue ? discountType : undefined, discountValue: discountValue ? parseFloat(discountValue) : undefined,
         notes: notes || undefined,

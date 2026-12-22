@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
 import type { InvoiceStatus } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -180,6 +182,107 @@ export interface CurrencyCommerceStats {
   revenueByMonth: Array<{ month: string; revenue: number; invoiceCount: number }>;
 }
 
+/**
+ * Extract the tenant `businessId` from a Nest EventEmitter2 domain payload.
+ * Supports flat `{ businessId }` as well as nested `{ invoice | payment | order | quote | creditNote | product: { businessId } }`.
+ */
+export function extractBusinessIdFromEvent(payload: unknown): string | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const p = payload as Record<string, unknown>;
+  if (typeof p.businessId === 'string' && p.businessId.length > 0) return p.businessId;
+  for (const key of ['invoice', 'payment', 'order', 'quote', 'creditNote', 'product'] as const) {
+    const nested = p[key];
+    if (nested && typeof nested === 'object') {
+      const b = (nested as Record<string, unknown>).businessId;
+      if (typeof b === 'string' && b.length > 0) return b;
+    }
+  }
+  return null;
+}
+
+function resolveValidTimeZone(timeZone?: string | null): string | null {
+  if (typeof timeZone !== 'string' || timeZone.trim().length === 0) return null;
+  const trimmed = timeZone.trim();
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: trimmed });
+    return trimmed;
+  } catch {
+    return null;
+  }
+}
+
+function zonedLocalMidnightUtc(year: number, monthIndex0: number, timeZone: string): Date {
+  // Normalize overflow/underflow months (e.g. monthIndex0 = -2 or 13).
+  const ref = new Date(Date.UTC(year, monthIndex0, 1, 0, 0, 0, 0));
+  const targetYear = ref.getUTCFullYear();
+  const targetMonth = ref.getUTCMonth() + 1;
+  const targetUtcWall = Date.UTC(targetYear, targetMonth - 1, 1, 0, 0, 0, 0);
+
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
+
+  // Two-pass convergence handles all IANA offsets (including half-hour zones like Asia/Kolkata and DST transitions).
+  let guess = targetUtcWall;
+  for (let i = 0; i < 2; i++) {
+    const parts = Object.fromEntries(fmt.formatToParts(new Date(guess)).map((pt) => [pt.type, pt.value]));
+    const wall = Date.UTC(
+      Number(parts.year),
+      Number(parts.month) - 1,
+      Number(parts.day),
+      Number(parts.hour === '24' ? '0' : parts.hour),
+      Number(parts.minute),
+      Number(parts.second),
+    );
+    const diff = targetUtcWall - wall;
+    if (diff === 0) break;
+    guess += diff;
+  }
+  return new Date(guess);
+}
+
+/**
+ * Compute `[start, end)` UTC instants and display label for the calendar month
+ * at `monthOffset` relative to `now` in the business's IANA timezone (falling back
+ * to server local calendar month when no valid timezone is stored).
+ */
+export function zonedMonthBounds(
+  now: Date,
+  timeZone?: string | null,
+  monthOffset = 0,
+): { start: Date; end: Date; label: string } {
+  const tz = resolveValidTimeZone(timeZone);
+  if (!tz) {
+    const start = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
+    const end = new Date(now.getFullYear(), now.getMonth() + monthOffset + 1, 1);
+    const label = start.toLocaleDateString('en-TT', { year: 'numeric', month: 'short' });
+    return { start, end, label };
+  }
+
+  const nowParts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: tz,
+      year: 'numeric',
+      month: '2-digit',
+    })
+      .formatToParts(now)
+      .map((pt) => [pt.type, pt.value]),
+  );
+  const year = Number(nowParts.year);
+  const monthIndex0 = Number(nowParts.month) - 1 + monthOffset;
+  const start = zonedLocalMidnightUtc(year, monthIndex0, tz);
+  const end = zonedLocalMidnightUtc(year, monthIndex0 + 1, tz);
+  const label = start.toLocaleDateString('en-TT', { year: 'numeric', month: 'short', timeZone: tz });
+  return { start, end, label };
+}
+
 @Injectable()
 export class CommerceStatsService {
   private readonly logger = new Logger(CommerceStatsService.name);
@@ -267,7 +370,6 @@ export class CommerceStatsService {
 
     const start = Date.now();
     const now = new Date();
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
 
     const invoiceWhere = { businessId, deletedAt: null };
 
@@ -281,7 +383,7 @@ export class CommerceStatsService {
       statusGroups,
       quoteStatusGroups,
     ] = await Promise.all([
-      this.prisma.client.business.findUnique({ where: { id: businessId }, select: { currency: true } }),
+      this.prisma.client.business.findUnique({ where: { id: businessId }, select: { currency: true, timezone: true } }),
       this.prisma.client.product.count({ where: { businessId, deletedAt: null } }),
       this.prisma.client.product.count({ where: { businessId, deletedAt: null, isActive: true } }),
       this.prisma.client.invoice.count({ where: invoiceWhere }),
@@ -299,6 +401,9 @@ export class CommerceStatsService {
         _count: { id: true },
       }),
     ]);
+
+    const businessTimeZone = (business as { timezone?: string | null } | null)?.timezone ?? null;
+    const { start: monthStart } = zonedMonthBounds(now, businessTimeZone, 0);
 
     const businessCurrency = normalizeCurrency(business?.currency) || 'TTD';
     const currencies = new Set<string>([...D13_CURRENCIES, businessCurrency]);
@@ -347,7 +452,7 @@ export class CommerceStatsService {
         invoiceCount: all.length,
         invoiceStatusBreakdown,
         topProducts: topProductsByCurrency.get(currency) ?? [],
-        revenueByMonth: this.buildRevenueByMonth(cash, now),
+        revenueByMonth: this.buildRevenueByMonth(cash, now, businessTimeZone),
       };
     }
 
@@ -430,13 +535,15 @@ export class CommerceStatsService {
    * (V1-64), and the number of invoices that money moved on in it. A month
    * whose refunds outweigh its receipts is below zero.
    */
-  private buildRevenueByMonth(cash: Array<{ amount: number; at: Date | null; invoiceId: string }>, now: Date) {
+  private buildRevenueByMonth(
+    cash: Array<{ amount: number; at: Date | null; invoiceId: string }>,
+    now: Date,
+    timeZone?: string | null,
+  ) {
     const months: { month: string; revenue: number; invoiceCount: number }[] = [];
 
     for (let i = 5; i >= 0; i--) {
-      const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
-      const label = start.toLocaleDateString('en-TT', { year: 'numeric', month: 'short' });
+      const { start, end, label } = zonedMonthBounds(now, timeZone, -i);
       const inMonth = cash.filter((row) => !!row.at && new Date(row.at) >= start && new Date(row.at) < end);
 
       months.push({
@@ -453,7 +560,7 @@ export class CommerceStatsService {
     try {
       await this.prisma.client.$queryRaw`SELECT 1`;
       return true;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[commerce-stats.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return false;
     }
   }

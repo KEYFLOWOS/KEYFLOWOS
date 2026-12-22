@@ -173,7 +173,7 @@ export function workflowProblems(text) {
     const firstNode = list.findIndex((s) => /\bnode\b/.test(runOf(s)));
     if (verifyAt < 0) p(`${leg} must verify the checked-out HEAD is the gate's head`);
     else if (firstNode >= 0 && verifyAt > firstNode) p(`${leg} runs node before verifying its HEAD`);
-    if (!list.some((s) => isSetupNode(s) && String(s.with?.['node-version']) === '20.18.1')) p(`${leg} must pin Node 20.18.1`);
+    if (!list.some((s) => isSetupNode(s) && String(s.with?.['node-version']) === '22.23.4')) p(`${leg} must pin Node 22.23.4`);
   }
   const suites = jobs.suites;
   if (suites) {

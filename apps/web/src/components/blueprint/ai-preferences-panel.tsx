@@ -41,7 +41,7 @@ export function AiPreferencesPanel({ preferences, onChange }: AiPreferencesPanel
           <option value={1}>Draft — Prepare messages and quotes</option>
           <option value={2}>Internal — Create tasks and reminders</option>
           <option value={3}>External with Approval — Send after review</option>
-          <option value={4}>Trusted Autopilot — Execute low-risk workflows</option>
+          <option value={4}>Trusted Delegations — Prepare low-risk workflows for review</option>
         </select>
       </div>
       <div>

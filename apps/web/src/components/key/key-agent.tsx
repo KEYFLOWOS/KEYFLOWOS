@@ -39,7 +39,7 @@ function teardownRecorder(mr: MediaRecorder | null) {
   if (mr.state !== "inactive") {
     try {
       mr.stop();
-    } catch {
+    } catch (__nfErr) { console.warn(`[key-agent] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // ignore recorder teardown failure
     }
   }

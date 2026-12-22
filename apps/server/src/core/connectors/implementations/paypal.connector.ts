@@ -39,20 +39,30 @@ export class PayPalConnector implements IConnector, IPaymentGatewayConnector {
       select: { metaData: true },
     });
     const meta = (business?.metaData as Record<string, unknown>) ?? {};
-    const hasPayPal = !!(meta.paypalClientId || process.env.PAYPAL_CLIENT_ID) &&
-                      !!(meta.paypalClientSecret || process.env.PAYPAL_CLIENT_SECRET);
-    const realStatus = hasPayPal ? 'connected' : 'disconnected';
+    const hasOwnId = Boolean(typeof meta.paypalClientId === 'string' ? meta.paypalClientId.trim() : meta.paypalClientId);
+    const hasOwnSecret = Boolean(typeof meta.paypalClientSecret === 'string' ? meta.paypalClientSecret.trim() : meta.paypalClientSecret);
+    const hasOwnPayPal = hasOwnId && hasOwnSecret;
+    const hasPlatformPayPal =
+      Boolean((meta.paypalClientId || process.env.PAYPAL_CLIENT_ID?.trim()) && (meta.paypalClientSecret || process.env.PAYPAL_CLIENT_SECRET?.trim())) &&
+      !hasOwnPayPal;
+    const realStatus = hasOwnPayPal ? 'connected' : 'disconnected';
+    const credentialSource: ConnectorHealth['credentialSource'] = hasOwnPayPal
+      ? 'business'
+      : hasPlatformPayPal
+        ? 'platform'
+        : 'none';
 
     const stored = await this.getConnectorStatus(businessId);
     return {
       status: realStatus,
+      credentialSource,
       lastSyncAt: stored?.lastSyncAt ?? null,
       lastErrorAt: stored?.lastErrorAt ?? null,
       lastError: stored?.lastError ?? null,
       errorCount: stored?.errorCount ?? 0,
       syncCount: stored?.syncCount ?? 0,
       connectedAt: stored?.connectedAt ?? null,
-      connectedAccount: hasPayPal ? (stored?.connectedAccount ?? 'PayPal Business') : null,
+      connectedAccount: hasOwnPayPal ? (stored?.connectedAccount ?? 'PayPal Business') : null,
     };
   }
 

@@ -14,7 +14,7 @@ import { checkWebhookUrl, WebhookUrlRefusedError } from './webhook-url';
 import { maskWebhookUrl, webhookEventModule, webhookEventReads } from './webhook-events';
 import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { LEVEL_RANK, type AccessLevel } from '../../core/authority/module-vocabulary';
-import { resolveCrmAccess } from '../crm/crm-permissions.helper';
+import { resolveCrmAccess } from '../../core/crm/crm-permissions.helper';
 import { CreateWebhookDto, ToggleWebhookDto } from './dto/webhook-management.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { Public } from '../../core/auth/public.decorator';

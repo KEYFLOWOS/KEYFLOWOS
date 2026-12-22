@@ -1,4 +1,4 @@
-import type { DnaSectionKey } from '../blueprint/blueprint.types';
+import type { DnaSectionKey } from '../../core/blueprint/blueprint.types';
 
 export type GenomeEvolutionProposalStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'EDITED';
 

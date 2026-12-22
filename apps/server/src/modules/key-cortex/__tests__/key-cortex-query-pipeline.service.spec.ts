@@ -486,7 +486,7 @@ describe('W10-CORTEX-CHAT-SCOPE: the chat reads episodic memory as the requestin
         // D-238: a non-financial proposal (a task), as the propose ledger row carries it (toolName, module, actionType, title).
         {
           ...fragment('mf_proposal_pending', 'business_event', 'GOVERNANCE_DECISION', 'v96r a pending KEY proposal', 'key_action_proposal'),
-          metadata: { metadata: { actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'v96r a pending KEY proposal' } },
+          metadata: { metadata: { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'v96r a pending KEY proposal' } },
         },
       ];
       for (const access of [{ id: 'biz-1' }, null]) {

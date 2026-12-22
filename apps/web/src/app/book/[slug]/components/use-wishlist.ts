@@ -21,7 +21,7 @@ function loadWishlist(slug: string): WishlistItem[] {
   try {
     const raw = localStorage.getItem(getStorageKey(slug));
     return raw ? JSON.parse(raw) : [];
-  } catch {
+  } catch (__nfErr) { console.warn(`[use-wishlist] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }
@@ -29,7 +29,7 @@ function loadWishlist(slug: string): WishlistItem[] {
 function saveWishlist(slug: string, items: WishlistItem[]) {
   try {
     localStorage.setItem(getStorageKey(slug), JSON.stringify(items));
-  } catch {}
+  } catch (__nfErr) { console.warn(`[use-wishlist] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 export function useWishlist(slug: string) {

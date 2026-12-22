@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from '../ai/ai-usage.service';
@@ -259,7 +261,7 @@ export class AutopilotAiService {
     try {
       const match = raw.match(/\{[\s\S]*\}/);
       if (match) return JSON.parse(match[0]);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[autopilot-ai.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       this.logger.warn('Failed to parse AI JSON response');
     }
     return {};

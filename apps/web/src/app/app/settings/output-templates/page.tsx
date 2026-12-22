@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { apiGet, apiPost, apiDelete, apiPut } from "@/lib/api";
+import { showRefusal } from "@/lib/failure-kit";
 import { toast } from "sonner";
 
 type OutputCategory = "documents" | "messages" | "reports" | "briefings" | "marketing" | "general";
@@ -115,7 +116,7 @@ export default function OutputTemplatesPage() {
     try {
       const res = await apiGet<OutputTemplate[]>(`/api/ai/businesses/${businessId}/output-templates`);
       if (res.data) setTemplates(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load output templates");
     }
     setLoading(false);
@@ -165,57 +166,66 @@ export default function OutputTemplatesPage() {
         isDefault: form.isDefault,
       };
       if (editingId) {
-        await apiPut(`/api/ai/businesses/${businessId}/output-templates/${editingId}`, body);
+        const res = await apiPut(`/api/ai/businesses/${businessId}/output-templates/${editingId}`, body);
+        if (showRefusal(res, { what: "update this template" })) return;
         toast.success("Template updated");
       } else {
-        await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates`, body });
+        const res = await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates`, body });
+        if (showRefusal(res, { what: "create this template" })) return;
         toast.success("Template created");
       }
       setShowForm(false);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save template");
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   };
 
   const handleDelete = async (id: string) => {
     if (!businessId) return;
     setDeleting(id);
     try {
-      await apiDelete(`/api/ai/businesses/${businessId}/output-templates/${id}`);
+      const res = await apiDelete(`/api/ai/businesses/${businessId}/output-templates/${id}`);
+      if (showRefusal(res, { what: "delete this template" })) return;
       toast.success("Template deleted");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete template");
+    } finally {
+      setDeleting(null);
     }
-    setDeleting(null);
   };
 
   const handleSetDefault = async (id: string) => {
     if (!businessId) return;
     setSettingDefault(id);
     try {
-      await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates/${id}/set-default`, body: {} });
+      const res = await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates/${id}/set-default`, body: {} });
+      if (showRefusal(res, { what: "set the default template" })) return;
       toast.success("Default template updated");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to set default");
+    } finally {
+      setSettingDefault(null);
     }
-    setSettingDefault(null);
   };
 
   const handleReset = async (category: OutputCategory) => {
     if (!businessId) return;
     setResetting(category);
     try {
-      await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates/reset/${category}`, body: {} });
+      const res = await apiPost({ path: `/api/ai/businesses/${businessId}/output-templates/reset/${category}`, body: {} });
+      if (showRefusal(res, { what: "reset this category" })) return;
       toast.success(`${CATEGORY_META[category].label} reset to system defaults`);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to reset category");
+    } finally {
+      setResetting(null);
     }
-    setResetting(null);
   };
 
   const addSection = () => {

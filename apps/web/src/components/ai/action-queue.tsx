@@ -90,7 +90,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       if (historyRes.data) {
         setHandledItems(historyRes.data.filter(i => i.status !== "pending"));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load action queue");
     } finally {
       setLoading(false);
@@ -118,7 +118,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
         if (historyRes.data) {
           setHandledItems(historyRes.data.filter(i => i.status !== "pending"));
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load action queue");
       } finally {
         if (!cancelled) setLoading(false);
@@ -174,7 +174,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       } else {
         toast.error(res.error || "Failed to resolve");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to resolve action");
     } finally {
       setResolving(null);
@@ -200,7 +200,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       } else {
         toast.error(res.error || "Batch resolve failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Batch resolve failed");
     } finally {
       setBatchResolving(false);
@@ -226,7 +226,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
       } else {
         toast.error(res.error || "Batch approve failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[action-queue] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Batch approve failed");
     } finally {
       setBatchResolving(false);
@@ -287,7 +287,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
                 role="tab"
                 aria-selected={view === tab.id}
                 onClick={() => setView(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                   view === tab.id
                     ? "bg-background text-foreground shadow-sm"
                     : "text-muted-foreground/60 hover:text-foreground/80"
@@ -314,7 +314,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
           <button
             onClick={handleApproveAllLowRisk}
             disabled={batchResolving}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-medium hover:bg-emerald-500/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-medium hover:bg-emerald-500/25 transition-colors disabled:opacity-50"
           >
             {batchResolving ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3 h-3" />}
             Approve All Low-Risk
@@ -322,7 +322,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
           <button
             onClick={() => handleBatchResolve("approved")}
             disabled={batchResolving}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))] text-xs font-medium hover:bg-[hsl(var(--kf-accent1))]/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))] text-xs font-medium hover:bg-[hsl(var(--kf-accent1))]/25 transition-colors disabled:opacity-50"
           >
             {batchResolving ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3 h-3" />}
             Approve All
@@ -330,7 +330,7 @@ export function ActionQueue({ maxItems, showFilters = true, onCountChange }: Act
           <button
             onClick={() => handleBatchResolve("rejected")}
             disabled={batchResolving}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-red-500/15 text-red-400 text-xs font-medium hover:bg-red-500/25 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-red-500/15 text-red-400 text-xs font-medium hover:bg-red-500/25 transition-colors disabled:opacity-50"
           >
             {batchResolving ? <Loader2 className="w-3 h-3 animate-spin" /> : <AlertTriangle className="w-3 h-3" />}
             Reject All
@@ -510,13 +510,13 @@ function EditPanel({
       <div className="flex items-center gap-2 mt-3">
         <button
           onClick={() => onApprove(item.id, editedPayload)}
-          className="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/20 transition-all"
+          className="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/20 transition-colors"
         >
           {hasPayload ? "Approve with changes" : "Approve"}
         </button>
         <button
           onClick={() => onReject(item.id)}
-          className="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 transition-all"
+          className="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 transition-colors"
         >
           Reject
         </button>

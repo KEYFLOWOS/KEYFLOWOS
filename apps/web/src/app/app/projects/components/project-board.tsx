@@ -120,7 +120,7 @@ export function ProjectBoard({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to update project status"); }
+    } catch (__nfErr) { console.warn(`[project-board] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to update project status"); }
     setMenuOpen(null);
   };
 
@@ -135,7 +135,7 @@ export function ProjectBoard({
       } else {
         onProjectsChange((prev: Project[]) => prev.filter((p) => p.id !== projectId));
       }
-    } catch { toast.error("Failed to delete project"); }
+    } catch (__nfErr) { console.warn(`[project-board] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to delete project"); }
     setMenuOpen(null);
   };
 
@@ -152,7 +152,7 @@ export function ProjectBoard({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to add task"); }
+    } catch (__nfErr) { console.warn(`[project-board] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to add task"); }
   };
 
   const handleToggleTask = async (projectId: string, task: ProjectTask) => {
@@ -171,7 +171,7 @@ export function ProjectBoard({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to update task"); }
+    } catch (__nfErr) { console.warn(`[project-board] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to update task"); }
   };
 
   const handleDeleteTask = async (projectId: string, taskId: string) => {
@@ -187,7 +187,7 @@ export function ProjectBoard({
           p.id === projectId ? { ...p, tasks: p.tasks.filter((t) => t.id !== taskId) } : p,
         ),
       );
-    } catch { toast.error("Failed to delete task"); }
+    } catch (__nfErr) { console.warn(`[project-board] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to delete task"); }
   };
 
   const handleUpdateTask = async (projectId: string, taskId: string, data: { dueDate?: string | null }) => {
@@ -206,7 +206,7 @@ export function ProjectBoard({
       } else if (res.error) {
         toast.error(res.error);
       }
-    } catch { toast.error("Failed to update task"); }
+    } catch (__nfErr) { console.warn(`[project-board] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed to update task"); }
   };
 
   const toggleExpand = (projectId: string) => {

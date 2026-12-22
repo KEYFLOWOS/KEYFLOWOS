@@ -7,14 +7,13 @@ import { SocialAnalyticsService } from './social-analytics.service';
 import { SocialSchedulerService } from './social-scheduler.service';
 import { SocialGapDetectorService } from './social-gap-detector.service';
 import { MetaSocialIngestionService } from './meta-social-ingestion.service';
-import { KeyInboxModule } from '../key-inbox/key-inbox.module';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
 
 @Module({
-  imports: [KeyInboxModule, SubscriptionsModule],
+  imports: [SubscriptionsModule],
   controllers: [SocialController],
   providers: [
     SocialService,

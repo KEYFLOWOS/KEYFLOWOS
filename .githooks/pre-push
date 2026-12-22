@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Wave C — Local Constitutional Pre-Push Hook.
+# Install locally via: git config core.hooksPath .githooks
+set -euo pipefail
+
+echo "[constitutional pre-push] Running fast constitutional verification..."
+node scripts/constitution/compile-constitution.mjs --check
+node --test \
+  scripts/ci/constitution-371-enforcement.spec.mjs \
+  scripts/ci/constitution-ratchets.spec.mjs \
+  scripts/ci/constitutional-governance-gate.spec.mjs \
+  scripts/ci/constitutional-compiler.spec.mjs
+echo "[constitutional pre-push] Passed."

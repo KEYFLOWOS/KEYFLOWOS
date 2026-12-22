@@ -138,10 +138,14 @@ fi
 set +e                                 # from here each browser run reports its own exit code, and any failure fails the block
 FAILED=0
 
-# The browser runs (the harness starts the standalone web server on 5000)
+# The browser runs (the harness starts the standalone web server on 5000).
+# When the run's database is not `keyflowos_e2e`, also export E2E_DATABASE_URL pointing at that database so
+# specs that query Postgres directly (including the expense sweeps) read the same DB as the API.
 cd $WT/apps/web
 export E2E_LIVE=1 E2E_VARIANT=ai-disabled E2E_API_URL=http://localhost:3001 E2E_WEB_COMMAND=standalone \
   E2E_BASE_URL=http://127.0.0.1:5000 E2E_PORT=5000 E2E_JWT_SECRET="$(cat ~/.kf-e2e-jwt-secret)"
+# Optional when using a dedicated DB other than keyflowos_e2e:
+# export E2E_DATABASE_URL=postgresql://keyflow:keyflow@127.0.0.1:5432/<run-db>
 pnpm exec playwright test e2e/journeys/d-quote-deposit.spec.ts e2e/journeys/e-invoice-paid.spec.ts \
   --project=phone --project=desktop --trace off
 RC=$?; echo "JOURNEYS EXIT=$RC"; [ $RC -eq 0 ] || FAILED=1
@@ -154,6 +158,12 @@ cd $WT; test "$(git rev-parse HEAD)" = "$(git rev-parse "$H^{commit}")" || { ech
 **Mocked sweeps** (the mocked CI job): build with `NEXT_PUBLIC_API_BASE_URL=http://api.test.local` and run
 `E2E_WEB_COMMAND=standalone E2E_PORT=5100 pnpm exec playwright test e2e/<spec> --project=chromium`. No API is
 needed; the spec answers `api.test.local` with `page.route`.
+
+**Standalone web server (`next-server`) cleanup:** Next's standalone server runs as a child `next-server` process, not
+the wrapper shell or `pnpm` PID. Stopping only the wrapper PID can leave an older `next-server` build listening on
+port 5000 or 5100 (and Playwright's `reuseExistingServer` would silently test that older build). Before switching
+between live and mocked builds on the same port, check `lsof -iTCP:$PORT -sTCP:LISTEN`, verify the `next-server`
+process's working directory (`/proc/<pid>/cwd`) belongs to your `$WT`, and stop that `next-server` PID directly.
 
 **RED in a browser:**
 - Build the packet's base, copy only the new spec in (`git checkout <head> -- apps/web/e2e/<spec>`), run it, and

@@ -141,6 +141,7 @@ test.describe("the app shell's root never scrolls (V1-FU-WEB-SHELL-ROOT-SCROLL)"
         const scroller = root.querySelector<HTMLElement>('[data-scroll-root="app"]')!;
         return {
           overflowY: getComputedStyle(root).overflowY,
+          supportsClip: typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("overflow", "clip"),
           clientHeight: root.clientHeight,
           scrollHeight: root.scrollHeight,
           scrollTop: root.scrollTop,
@@ -152,7 +153,14 @@ test.describe("the app shell's root never scrolls (V1-FU-WEB-SHELL-ROOT-SCROLL)"
     // Preconditions: the stylesheet is in force (the shell root clips and is the screen's height) and the status
     // line is absolutely positioned, as at the base.
     const before = await measure();
-    expect(["hidden", "clip"], `the shell root's overflow-y (${before.overflowY})`).toContain(before.overflowY);
+    if (before.supportsClip) {
+      expect(
+        before.overflowY,
+        `FU-SHELL-ROOT-SCROLL-HARNESS-CLIP: the shell root's computed overflow-y must be clip when supported (got ${before.overflowY})`,
+      ).toBe("clip");
+    } else {
+      expect(before.overflowY, `the shell root's overflow-y fallback (${before.overflowY})`).toBe("hidden");
+    }
     expect(before.clientHeight, "the shell root is the screen's height (h-dvh)").toBe(900);
     expect(before.statusPosition, "the sr-only status line is absolutely positioned").toBe("absolute");
     expect(before.scrollTop).toBe(0);

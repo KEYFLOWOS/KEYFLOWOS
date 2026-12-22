@@ -5,6 +5,7 @@ import { BriefcaseBusiness, FolderKanban, CheckSquare, FileText, Layers, ArrowRi
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 import { FlowShell } from "@/components/layout/flow-shell";
 import { FlowQuickLauncher } from "@/components/layout/flow-quick-launcher";
 import type { ModuleLauncherSection } from "@/components/ui/module-launcher-sheet";
@@ -38,6 +39,7 @@ export default function OperationsFlowPage() {
     setSaving(true);
     try {
       const res = await createSop(businessId, { title: newTitle.trim(), department: newDept.trim() || undefined, body: newBody.trim() || "No content yet." });
+      if (showRefusal(res, { what: "create this SOP" })) return;
       if (res.data) {
         setSops((prev) => [res.data!, ...prev]);
         setNewTitle("");
@@ -52,7 +54,8 @@ export default function OperationsFlowPage() {
 
   const handleDelete = async (id: string) => {
     if (!businessId) return;
-    await deleteSop(businessId, id);
+    const res = await deleteSop(businessId, id);
+    if (showRefusal(res, { what: "delete this SOP" })) return;
     setSops((prev) => prev.filter((s) => s.id !== id));
   };
 
@@ -199,6 +202,7 @@ export default function OperationsFlowPage() {
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{sop.body}</p>
                 </div>
                 <button
+                  aria-label="Delete SOP"
                   onClick={() => handleDelete(sop.id)}
                   className="text-muted-foreground hover:text-red-500 transition-colors flex-shrink-0"
                 >

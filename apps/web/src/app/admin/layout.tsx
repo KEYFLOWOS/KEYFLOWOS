@@ -100,7 +100,7 @@ function GuardedAdminShell({ children, pathname }: { children: ReactNode; pathna
                       : "text-muted-foreground hover:text-foreground hover:bg-slate-900/60 hover:border-border/60",
                   )}
                 >
-                  <span className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 blur-xl bg-primary/20 pointer-events-none transition-opacity" />
+                  <span className="absolute inset-0 rounded-3xl opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 blur-xl bg-primary/20 pointer-events-none transition-opacity" />
                   <Icon className="w-4 h-4 shrink-0" />
                   <span className="relative z-10">{item.label}</span>
                 </Link>

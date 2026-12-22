@@ -15,6 +15,7 @@ import {
   Clock,
 } from "lucide-react";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 import { UnifiedPageShell } from "@/components/layout/unified-page-shell";
 import {
   fetchFlowRoles,
@@ -92,7 +93,8 @@ export default function KeyFlowsRolePage() {
     if (!businessId) return;
     setActingId(signalId);
     try {
-      await resolveFlowSignal(businessId, signalId);
+      const res = await resolveFlowSignal(businessId, signalId);
+      if (showRefusal(res, { what: "resolve this signal" })) return;
       await loadQueue();
     } finally {
       setActingId(null);
@@ -103,7 +105,8 @@ export default function KeyFlowsRolePage() {
     if (!businessId) return;
     setActingId(signalId);
     try {
-      await markFlowSignalActionRequired(businessId, signalId);
+      const res = await markFlowSignalActionRequired(businessId, signalId);
+      if (showRefusal(res, { what: "mark this signal as action required" })) return;
       await loadQueue();
     } finally {
       setActingId(null);
@@ -114,7 +117,8 @@ export default function KeyFlowsRolePage() {
     if (!businessId || !snoozeUntil) return;
     setActingId(signalId);
     try {
-      await snoozeFlowSignal(businessId, signalId, new Date(snoozeUntil).toISOString());
+      const res = await snoozeFlowSignal(businessId, signalId, new Date(snoozeUntil).toISOString());
+      if (showRefusal(res, { what: "snooze this signal" })) return;
       setSnoozeUntil("");
       await loadQueue();
     } finally {

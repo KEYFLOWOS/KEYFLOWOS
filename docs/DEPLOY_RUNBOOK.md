@@ -745,6 +745,21 @@ INTELLIGENCE_SCANS_DISABLED=1
 
 ---
 
+## KEY Safe Mode (`KEY_SAFE_MODE`, `RR-KEY-SAFE-MODE`)
+
+Set `KEY_SAFE_MODE=1` in `.env.production` (and restart the API/worker processes) to enter partial safe mode without taking KEY reads or chat answers offline:
+
+```bash
+KEY_SAFE_MODE=1
+```
+
+- **What keeps working:** Identity, authority checks, audit, read-only (`effectClass: 'READ'`) KEY tools, chat answers, and all human/manual routes (`manualEquivalentRoute`).
+- **What is refused fail-closed:** Every tool not proved read-only by `isReadOnlyTool` (in both `AiOversightService.evaluate` and `KeyCortexToolLoopService.handleToolCalls`), every action-boundary proposal (`deriveControlRequirement` returns `DENY` with code `SAFE_MODE`), and all KEY autonomous crons (`keyCronsDisabled()` becomes `true`).
+- **Precedence:** If `KEY_DISABLED=1` is also set, `KEY_DISABLED` wins (safe mode is ignored).
+- **Observability:** Both API and worker processes log `[boot] KEY_SAFE_MODE=on|off (raw=..., key_disabled=...)` at startup. To exit safe mode, unset `KEY_SAFE_MODE` (or set `KEY_SAFE_MODE=0`) and restart.
+
+---
+
 ## Migration Set B Rehearsal (`MIGRATION-SET-B`, Owner Ruling: Option A — Synthetic Snapshot)
 
 Rehearsed on **2026-12-13** against an ephemeral `pgvector/pgvector:pg16` database (authorized by the owner under Option A: synthetic production-like snapshot; zero production hosts touched) at `origin/main@faff7f1a1`:

@@ -104,4 +104,17 @@ describe("SWP-STORE-FRAME: the cart widget's payment step opens at the top level
     expect(link.getAttribute("href")).toBe("/pay/return?order=ord_ssf_1");
     expect(link.getAttribute("target")).toBe("_top");
   });
+
+  for (const [label, badUrl] of [
+    ["cleartext http:// non-localhost", "http://checkout.provider.test/c/pay/cs_ssf_1"],
+    ["protocol-relative //", "//checkout.provider.test/c/pay/cs_ssf_1"],
+    ["embedded userinfo", `${"https://"}acct${"@"}checkout.provider.test/c/pay/cs_ssf_1`],
+  ] as const) {
+    it(`SSF-W5 (FU-SSF-WIDGET-REDIRECT-HTTPS): refuses ${label} redirect`, async () => {
+      setFramed(true);
+      await placeOrder(badUrl);
+      expect(nav.push).not.toHaveBeenCalled();
+      expect(screen.queryByRole("link", { name: /continue to payment/i })).toBeNull();
+    });
+  }
 });

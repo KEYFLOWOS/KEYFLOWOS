@@ -243,6 +243,40 @@ describe("General Ledger page (V1-66 SWP-FIN-LEDGER)", () => {
     expect(lastLedgerCall(calls).query.get("pageSize")).toBe("25");
     expect(lastLedgerCall(calls).query.has("limit")).toBe(false);
   });
+
+  it("LPF-08 (FU-LEDGER-ZONED-FROM): dates render in the business's IANA timezone, independent of viewer zone", async () => {
+    // 2026-03-11T01:30:00.000Z is Mar 10 in America/Port_of_Spain (UTC-4) and Mar 11 in Asia/Tokyo (UTC+9) / UTC.
+    const boundaryRow = line({ entryId: "le_tz_1", reference: "INV-TZ-01", date: "2026-03-11T01:30:00.000Z", debit: "50", runningBalance: "50" });
+
+    ledgerServer({
+      ledger: () => jsonResponse(200, { rows: [boundaryRow], total: 1, page: 1, pageSize: 25, timezone: "America/Port_of_Spain" }),
+    });
+    const first = render(<GeneralLedgerPage />);
+    await screen.findByText("INV-TZ-01");
+    expect(screen.getByText("Mar 10, 2026")).toBeInTheDocument();
+    expect(screen.queryByText("Mar 11, 2026")).toBeNull();
+    first.unmount();
+
+    ledgerServer({
+      ledger: () => jsonResponse(200, { rows: [boundaryRow], total: 1, page: 1, pageSize: 25, timezone: "Asia/Tokyo" }),
+    });
+    const second = render(<GeneralLedgerPage />);
+    await screen.findByText("INV-TZ-01");
+    expect(screen.getByText("Mar 11, 2026")).toBeInTheDocument();
+    expect(screen.queryByText("Mar 10, 2026")).toBeNull();
+    second.unmount();
+
+    // Invalid timezone degrades gracefully without throwing.
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    ledgerServer({
+      ledger: () => jsonResponse(200, { rows: [boundaryRow], total: 1, page: 1, pageSize: 25, timezone: "Not/A_Zone" }),
+    });
+    render(<GeneralLedgerPage />);
+    await screen.findByText("INV-TZ-01");
+    const fallbackShown = new Date(boundaryRow.date as string).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    expect(screen.getByText(fallbackShown)).toBeInTheDocument();
+    warnSpy.mockRestore();
+  });
 });
 
 describe("Accounts opens its tab (V1-66 SWP-FIN-LEDGER)", () => {

@@ -3,194 +3,23 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CONTACT_EVENT_TYPES_BY_CATEGORY, normalizeContactEventType, getContactEventCategory } from '@keyflow/shared';
 import type { ContactEvent, Invoice, Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { contactWhereBase } from './crm.helpers';
-import {
-  WHATSAPP_INBOUND_SOURCE,
-  isInboundWhatsAppEvent,
-  stripInboundWhatsAppBody,
-} from './whatsapp-inbound-exclusion';
+import { WHATSAPP_INBOUND_SOURCE, isInboundWhatsAppEvent, stripInboundWhatsAppBody } from './whatsapp-inbound-exclusion';
 import { TimelineService } from '../timeline/timeline.service';
-import {
-  TIMELINE_SCAN_LIMIT,
-  crmRowCarriesMoney,
-  readVisibleActivityPage,
-  resolveTimelineViewer,
-} from '../timeline/timeline-visibility';
+import { TIMELINE_SCAN_LIMIT, crmRowCarriesMoney, readVisibleActivityPage, resolveTimelineViewer } from '../timeline/timeline-visibility';
 import { EvidenceService } from '../evidence/evidence.service';
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import { ContactAuditService, type ContactAuditActor, type ContactAuditContext } from './privacy/contact-audit.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
+import { contactWhereBase } from './crm.helpers';
+import { CONTACT_EVENTS_DEFAULT_LIMIT, CONTACT_EVENTS_MAX_LIMIT, CONTACT_TASK_SUMMARY_SELECT, encodeContactEventCursor, decodeContactEventCursor, contactEventCopyCategory, contactEventActivityRow, TIMELINE_EVENTS, EVENT_SCAN_BATCH, formatNoteEventPreview, isPlainRecord, type TimelineEntry } from './crm-timeline.helpers';
+import { CrmTimelineTasksAutopilotDelegate, type CrmTimelineTasksAutopilotHost } from './delegates/crm-timeline-tasks-autopilot.delegate';
 
-export const CONTACT_EVENTS_DEFAULT_LIMIT = 20;
-export const CONTACT_EVENTS_MAX_LIMIT = 200;
-const MAX_CONTACT_EVENT_CURSOR_LENGTH = 512;
-
-export function encodeContactEventCursor(event: { createdAt: Date; id: string }): string {
-  return Buffer.from(
-    JSON.stringify({ createdAt: event.createdAt.toISOString(), id: event.id }),
-    'utf8',
-  ).toString('base64url');
-}
-
-export function decodeContactEventCursor(raw: string): { createdAt: Date; id: string } {
-  if (
-    typeof raw !== 'string' ||
-    raw.length === 0 ||
-    raw.length > MAX_CONTACT_EVENT_CURSOR_LENGTH ||
-    !/^[A-Za-z0-9_-]+$/.test(raw)
-  ) {
-    throw new BadRequestException('Invalid cursor');
-  }
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(Buffer.from(raw, 'base64url').toString('utf8'));
-  } catch {
-    throw new BadRequestException('Invalid cursor');
-  }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new BadRequestException('Invalid cursor');
-  }
-  const obj = parsed as Record<string, unknown>;
-  const keys = Object.keys(obj);
-  if (keys.length !== 2 || !Object.prototype.hasOwnProperty.call(obj, 'createdAt') || !Object.prototype.hasOwnProperty.call(obj, 'id')) {
-    throw new BadRequestException('Invalid cursor');
-  }
-  if (typeof obj.createdAt !== 'string' || typeof obj.id !== 'string') {
-    throw new BadRequestException('Invalid cursor');
-  }
-  // SEC-P66-2: reject empty/oversized IDs, ASCII C0/DEL control characters, and unpaired UTF-16 surrogates.
-  if (
-    obj.id.length === 0 ||
-    obj.id.length > 128 ||
-    // eslint-disable-next-line no-control-regex
-    /[\x00-\x1f\x7f]/.test(obj.id) ||
-    Buffer.from(obj.id, 'utf8').toString('utf8') !== obj.id
-  ) {
-    throw new BadRequestException('Invalid cursor');
-  }
-  // SEC-P66-1 / COR-P66-1: require strict 4-digit positive UTC ISO-8601 timestamp (reject ±YYYYYY and year 0000).
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(obj.createdAt)) {
-    throw new BadRequestException('Invalid cursor');
-  }
-  const createdAt = new Date(obj.createdAt);
-  if (
-    Number.isNaN(createdAt.getTime()) ||
-    createdAt.getUTCFullYear() < 1 ||
-    createdAt.getUTCFullYear() > 9999 ||
-    createdAt.toISOString() !== obj.createdAt
-  ) {
-    throw new BadRequestException('Invalid cursor');
-  }
-  // COR-P66-2: require exact canonical base64url + JSON framing (rejects len%4===1, non-zero trailing bits, invalid UTF-8, whitespace/reordered JSON).
-  if (encodeContactEventCursor({ createdAt, id: obj.id }) !== raw) {
-    throw new BadRequestException('Invalid cursor');
-  }
-  return { createdAt, id: obj.id };
-}
-
-type TimelineEntry = {
-  id: string;
-  type: 'event' | 'note' | 'task' | 'invoice' | 'booking';
-  contactId: string;
-  contactName?: string;
-  contactEmail?: string | null;
-  title: string;
-  description?: string;
-  timestamp: Date;
-  meta?: Record<string, unknown>;
-};
-
-/**
- * The contact a task list names (GET tasks/due, GET tasks): who it is and how
- * to reach them, never the stored row (notesInternal, custom fields, the stored
- * money fields). W9-CRM-RESIDUALS SEC-L81-3; V1-63 review repair SEC-OB-1 /
- * OB-COR-1 (D-37, D-63, D-90, D-100).
- */
-const CONTACT_TASK_SUMMARY_SELECT = {
-  id: true,
-  firstName: true,
-  lastName: true,
-  displayName: true,
-  email: true,
-  phone: true,
-  status: true,
-} as const satisfies Prisma.ContactSelect;
-
-/**
- * The top-level ContactEvent data fields that carry an amount, as the copy
- * writers put them (an invoice or order total, a payment, a refund, a
- * storefront booking's deposit, a referral's invoice total).
- */
-const MONEY_DATA_KEYS = ['amount', 'total', 'subtotal', 'invoiceTotal', 'totalPaid', 'paymentAmount', 'refundAmount', 'depositAmount'] as const;
-
-/**
- * W4-FEED-COPY-COMPLETE review SEC-FCC-1 (owner rulings D-90 and D-63, the
- * V1-84 timeline rule): the Activity category of a ContactEvent's CRM copy.
- *
- * A copy that carries money is COMMERCE, which canReadActivityRow
- * (timeline-visibility.ts) reads as a revenue row, so a member without revenue
- * read is not served its amount: every sales_revenue type (@keyflow/shared
- * getContactEventCategory), and any other type whose data carries an amount
- * (MONEY_DATA_KEYS: store_order.paid / refunded, checkout.*, payment.completed,
- * a storefront booking.created's deposit, a referral note.created's invoice
- * total). The map this replaces was keyed by category names @keyflow/shared no
- * longer uses ('revenue', 'booking', 'payment', ...), so every copy was CONTACT
- * and a member with crm read and revenue 'none' read those amounts.
- *
- * Every other copy stays CONTACT, as it has been written since those names
- * changed, so ?category=CONTACT keeps returning it (V55-12a parity).
- */
-function contactEventCopyCategory(type: string, data: unknown): 'COMMERCE' | 'CONTACT' {
-  if (getContactEventCategory(type) === 'sales_revenue') return 'COMMERCE';
-  if (data && typeof data === 'object' && !Array.isArray(data)) {
-    const fields = data as Record<string, unknown>;
-    if (MONEY_DATA_KEYS.some((key) => fields[key] !== null && fields[key] !== undefined)) return 'COMMERCE';
-  }
-  return 'CONTACT';
-}
-
-/**
- * A ContactEvent as the feed rule (canReadActivityRow, timeline-visibility.ts)
- * judges it: the row of its CRM copy (module crm, naming the contact; logEvent),
- * its type as action and type, its data. GET contacts/:contactId/events
- * (listContactEvents) and the highlights timeline (buildTimeline withoutMoney;
- * W10-MONEY-SIGNALS-REST review repair SEC-W10MSR-1, owner rulings D-100, D-90
- * and D-63) judge the same row.
- */
-function contactEventActivityRow(event: Pick<ContactEvent, 'type' | 'contactId' | 'data'>) {
-  return { module: 'crm', action: event.type, type: event.type, contactId: event.contactId, data: event.data };
-}
-
-/** The ContactEvents buildTimeline reads: the 10 newest. */
-const TIMELINE_EVENTS = 10;
-
-/** The batch buildTimeline reads money-free events in (eventsWithoutMoney). */
-const EVENT_SCAN_BATCH = 100;
-
-const NOTE_EVENT_PREVIEW_MAX = 120;
-
-export function formatNoteEventPreview(body: string): string {
-  const normalized = body.replace(/\s+/g, ' ').trim();
-  if (!normalized) return '';
-  const chars = Array.from(normalized);
-  return chars.length > NOTE_EVENT_PREVIEW_MAX
-    ? `${chars.slice(0, NOTE_EVENT_PREVIEW_MAX).join('')}…`
-    : normalized;
-}
-
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
+export { CONTACT_EVENTS_DEFAULT_LIMIT, CONTACT_EVENTS_MAX_LIMIT, encodeContactEventCursor, decodeContactEventCursor, formatNoteEventPreview } from './crm-timeline.helpers';
 
 /**
  * P239 (FU-TIMELINE-NOTE-TEXT, D-319/Q40): hydrate ordinary `note.created`
  * ContactEvent rows with live `body` and `description` from `ContactNote`,
  * strictly scoped to `{ businessId, contactId, id: { in: noteIds } }`.
- *
- * Reading live `ContactNote` covers historical and newly created notes alike,
- * reflects edits immediately, strips any stale `body`/`description` when a note
- * was deleted, never hydrates cross-tenant or cross-contact note ids, and
- * leaves referral `note.created` events (`data.kind` without `noteId`) untouched.
  */
 export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'type' | 'data'>>(
   prisma: PrismaService,
@@ -204,9 +33,7 @@ export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'typ
     if (event.type !== 'note.created' || !isPlainRecord(event.data)) continue;
     if (typeof event.data.kind === 'string') continue;
     const noteId = event.data.noteId;
-    if (typeof noteId === 'string' && noteId.length > 0) {
-      noteIds.add(noteId);
-    }
+    if (typeof noteId === 'string' && noteId.length > 0) noteIds.add(noteId);
   }
   if (noteIds.size === 0) return events;
 
@@ -214,9 +41,7 @@ export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'typ
   if (prefetchedNotes) {
     for (const note of prefetchedNotes) {
       if (note.businessId !== businessId || note.contactId !== contactId) continue;
-      if (noteIds.has(note.id) && typeof note.body === 'string') {
-        bodyById.set(note.id, note.body);
-      }
+      if (noteIds.has(note.id) && typeof note.body === 'string') bodyById.set(note.id, note.body);
     }
   }
 
@@ -227,9 +52,7 @@ export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'typ
       select: { id: true, body: true },
     });
     for (const note of fetched) {
-      if (typeof note.body === 'string') {
-        bodyById.set(note.id, note.body);
-      }
+      if (typeof note.body === 'string') bodyById.set(note.id, note.body);
     }
   }
 
@@ -244,11 +67,8 @@ export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'typ
     if (liveBody !== undefined) {
       nextData.body = liveBody;
       const preview = formatNoteEventPreview(liveBody);
-      if (preview.length > 0) {
-        nextData.description = preview;
-      } else {
-        delete nextData.description;
-      }
+      if (preview.length > 0) nextData.description = preview;
+      else delete nextData.description;
     } else {
       delete nextData.body;
       delete nextData.description;
@@ -260,6 +80,7 @@ export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'typ
 @Injectable()
 export class CrmTimelineService {
   private readonly logger = new Logger(CrmTimelineService.name);
+
   private readonly contactAudit: ContactAuditService;
   private readonly nonPhiBoundary: NonPhiBoundaryService;
 
@@ -283,6 +104,11 @@ export class CrmTimelineService {
     return actor.type === 'USER' && actor.id
       ? { kind: 'member' as const, userId: actor.id }
       : undefined;
+  }
+
+  private _tasksAutopilotDelegate?: CrmTimelineTasksAutopilotDelegate;
+  private get tasksAutopilotDelegate(): CrmTimelineTasksAutopilotDelegate {
+    return (this._tasksAutopilotDelegate ??= new CrmTimelineTasksAutopilotDelegate(this as unknown as CrmTimelineTasksAutopilotHost));
   }
 
   private resolveAuditActor(audit?: ContactAuditContext | null, fallbackUserId?: string | null): ContactAuditActor {
@@ -644,94 +470,7 @@ export class CrmTimelineService {
     },
     audit?: ContactAuditContext,
   ) {
-    await this.assertContact(input.businessId, input.contactId);
-    await this.nonPhiBoundary.enforce({
-      businessId: input.businessId,
-      surface: 'crm.task.add',
-      payload: { title: input.title },
-      actor: this.nonPhiActor(audit, input.creatorId),
-      entity: { type: 'contact', id: input.contactId },
-    });
-    const actor = this.resolveAuditActor(audit, input.creatorId);
-
-    const task = await this.prisma.client.$transaction(async (tx) => {
-      const created = await tx.contactTask.create({
-        data: {
-          businessId: input.businessId,
-          contactId: input.contactId,
-          title: input.title,
-          dueDate: this.parseDateOrNull(input.dueDate),
-          priority: input.priority ?? 'NORMAL',
-          assigneeId: input.assigneeId ?? null,
-          remindAt: this.parseDateOrNull(input.remindAt),
-          source: input.source ?? 'manual',
-        },
-      });
-
-      // Phase 3: polymorphic task assignment (atomic)
-      if (input.assigneeId) {
-        let assignableType: string = (input.assigneeType as any) ?? 'User';
-        const [user, staff] = await Promise.all([
-          tx.user.findUnique({ where: { id: input.assigneeId }, select: { id: true } }),
-          tx.staffMember.findUnique({ where: { id: input.assigneeId }, select: { id: true } }),
-        ]);
-        if (staff) assignableType = 'StaffMember';
-        else if (user) assignableType = 'User';
-
-        await tx.taskAssignment.create({
-          data: {
-            taskType: 'ContactTask',
-            taskId: created.id,
-            assignableType,
-            assignableId: input.assigneeId,
-            assignedBy: input.creatorId ?? 'system',
-            reason: 'task_created',
-          },
-        });
-      }
-
-      // D-25 / D-207 (FU-CONTACT-AUDIT-RESIDUAL): task, assignment, audit row
-      // and task.created event commit or roll back atomically.
-      await this.contactAudit.write(
-        {
-          businessId: input.businessId,
-          contactId: input.contactId,
-          action: 'task_added',
-          entityType: 'task',
-          entityId: created.id,
-          after: {
-            title: created.title,
-            dueDate: input.dueDate ?? null,
-            priority: created.priority,
-            assigneeId: created.assigneeId,
-          },
-          actor,
-          ip: audit?.ip ?? null,
-          userAgent: audit?.userAgent ?? null,
-          reason: audit?.reason ?? null,
-        },
-        tx,
-      );
-
-      await this.logEvent(
-        input.businessId,
-        input.contactId,
-        'task.created',
-        {
-          title: input.title,
-          dueDate: input.dueDate,
-          priority: input.priority ?? 'NORMAL',
-          assigneeId: input.assigneeId,
-        },
-        { actorType: actor.type, actorId: actor.id ?? undefined, source: input.source ?? 'crm' },
-        tx,
-      );
-
-      return created;
-    });
-
-    this.events.emit('contact_task.created', { task, businessId: input.businessId });
-    return task;
+    return this.tasksAutopilotDelegate.addTask(input, audit);
   }
 
   async updateNote(
@@ -836,205 +575,28 @@ export class CrmTimelineService {
     input: { businessId: string; taskId: string; title?: string; dueDate?: string; priority?: string; remindAt?: string },
     audit?: ContactAuditContext,
   ) {
-    if (input.title !== undefined) {
-      await this.nonPhiBoundary.enforce({
-        businessId: input.businessId,
-        surface: 'crm.task.update',
-        payload: { title: input.title },
-        actor: this.nonPhiActor(audit),
-        entity: { type: 'task', id: input.taskId },
-      });
-    }
-    const actor = this.resolveAuditActor(audit);
-    const { task, updated } = await this.prisma.client.$transaction(async (tx) => {
-      const existing = await tx.contactTask.findFirst({
-        where: { id: input.taskId, businessId: input.businessId },
-      });
-      if (!existing) throw new NotFoundException('Task not found');
-      const data: any = {};
-      if (input.title !== undefined) data.title = input.title;
-      if (input.dueDate !== undefined) data.dueDate = input.dueDate ? new Date(input.dueDate) : null;
-      if (input.priority !== undefined) data.priority = input.priority;
-      if (input.remindAt !== undefined) data.remindAt = input.remindAt ? new Date(input.remindAt) : null;
-      const next = await tx.contactTask.update({
-        where: { id: input.taskId },
-        data,
-      });
-      await this.contactAudit.write(
-        {
-          businessId: input.businessId,
-          contactId: existing.contactId,
-          action: 'task_updated',
-          entityType: 'task',
-          entityId: existing.id,
-          before: { title: existing.title, dueDate: existing.dueDate, priority: existing.priority, remindAt: existing.remindAt },
-          after: { title: next.title, dueDate: next.dueDate, priority: next.priority, remindAt: next.remindAt },
-          actor,
-          ip: audit?.ip ?? null,
-          userAgent: audit?.userAgent ?? null,
-          reason: audit?.reason ?? null,
-        },
-        tx,
-      );
-      await this.logEvent(
-        input.businessId,
-        existing.contactId,
-        'task.updated',
-        { taskId: existing.id, title: next.title },
-        this.eventMetaForAudit(audit),
-        tx,
-      );
-      return { task: existing, updated: next };
-    });
-    this.events.emit('contact_task.updated', { task: updated, businessId: input.businessId });
-    if (input.dueDate !== undefined && input.dueDate !== (task.dueDate?.toISOString?.() ?? null)) {
-      this.events.emit('contact_task.rescheduled', { task: updated, businessId: input.businessId });
-    }
-    return updated;
+    return this.tasksAutopilotDelegate.updateTask(input, audit);
   }
 
   async deleteTask(
     input: { businessId: string; taskId: string },
     audit?: ContactAuditContext,
   ) {
-    const actor = this.resolveAuditActor(audit);
-    const taskId = await this.prisma.client.$transaction(async (tx) => {
-      const task = await tx.contactTask.findFirst({
-        where: { id: input.taskId, businessId: input.businessId },
-      });
-      if (!task) throw new NotFoundException('Task not found');
-      await tx.contactTask.delete({ where: { id: input.taskId } });
-      await this.contactAudit.write(
-        {
-          businessId: input.businessId,
-          contactId: task.contactId,
-          action: 'task_deleted',
-          entityType: 'task',
-          entityId: task.id,
-          before: { title: task.title, status: task.status, priority: task.priority },
-          actor,
-          ip: audit?.ip ?? null,
-          userAgent: audit?.userAgent ?? null,
-          reason: audit?.reason ?? null,
-        },
-        tx,
-      );
-      await this.logEvent(
-        input.businessId,
-        task.contactId,
-        'task.deleted',
-        { taskId: task.id, title: task.title },
-        this.eventMetaForAudit(audit),
-        tx,
-      );
-      return task.id;
-    });
-    this.events.emit('contact_task.deleted', { businessId: input.businessId, taskId });
-    return { deleted: true };
+    return this.tasksAutopilotDelegate.deleteTask(input, audit);
   }
 
   async completeTask(
     input: { businessId: string; taskId: string; evidenceIds?: string[] },
     audit?: ContactAuditContext,
   ) {
-    const task = await this.prisma.client.contactTask.findFirst({
-      where: { id: input.taskId, businessId: input.businessId },
-    });
-    if (!task) throw new NotFoundException('Task not found');
-
-    // Phase 2: Check evidence requirement
-    if (task.evidenceRequired) {
-      const check = await this.evidence.checkTaskEvidence('ContactTask', input.taskId);
-      if (!check.hasEvidence && (!input.evidenceIds || input.evidenceIds.length === 0)) {
-        throw new BadRequestException(
-          `This task requires evidence before completion. Please submit proof (photo, file, note, etc.) and try again.`
-        );
-      }
-    }
-
-    const actor = this.resolveAuditActor(audit);
-    const updated = await this.prisma.client.$transaction(async (tx) => {
-      const next = await tx.contactTask.update({
-        where: { id: input.taskId },
-        data: { status: 'DONE', completedAt: new Date() },
-      });
-      await this.contactAudit.write(
-        {
-          businessId: input.businessId,
-          contactId: task.contactId,
-          action: 'task_completed',
-          entityType: 'task',
-          entityId: task.id,
-          before: { status: task.status },
-          after: { status: 'DONE' },
-          actor,
-          ip: audit?.ip ?? null,
-          userAgent: audit?.userAgent ?? null,
-          reason: audit?.reason ?? null,
-        },
-        tx,
-      );
-      await this.logEvent(
-        input.businessId,
-        task.contactId,
-        'task.completed',
-        {
-          taskId: task.id,
-          title: task.title,
-          evidenceIds: input.evidenceIds ?? [],
-        },
-        this.eventMetaForAudit(audit),
-        tx,
-      );
-      return next;
-    });
-    this.events.emit('contact_task.completed', { task: updated, businessId: input.businessId });
-    return updated;
+    return this.tasksAutopilotDelegate.completeTask(input, audit);
   }
 
   async reopenTask(
     input: { businessId: string; taskId: string },
     audit?: ContactAuditContext,
   ) {
-    const actor = this.resolveAuditActor(audit);
-    const updated = await this.prisma.client.$transaction(async (tx) => {
-      const task = await tx.contactTask.findFirst({
-        where: { id: input.taskId, businessId: input.businessId },
-      });
-      if (!task) throw new NotFoundException('Task not found');
-
-      const next = await tx.contactTask.update({
-        where: { id: input.taskId },
-        data: { status: 'OPEN', completedAt: null },
-      });
-      await this.contactAudit.write(
-        {
-          businessId: input.businessId,
-          contactId: task.contactId,
-          action: 'task_updated',
-          entityType: 'task',
-          entityId: task.id,
-          before: { status: task.status },
-          after: { status: 'OPEN' },
-          actor,
-          ip: audit?.ip ?? null,
-          userAgent: audit?.userAgent ?? null,
-          reason: audit?.reason ?? 'task.reopened',
-        },
-        tx,
-      );
-      await this.logEvent(
-        input.businessId,
-        task.contactId,
-        'task.reopened',
-        { taskId: task.id, title: task.title },
-        this.eventMetaForAudit(audit),
-        tx,
-      );
-      return next;
-    });
-    this.events.emit('contact_task.reopened', { task: updated, businessId: input.businessId });
-    return updated;
+    return this.tasksAutopilotDelegate.reopenTask(input, audit);
   }
 
   async logCommunication(input: {
@@ -1174,137 +736,15 @@ export class CrmTimelineService {
    * a contact summary, never the full row (notesInternal, custom fields).
    */
   async dueTasks(input: { businessId: string; windowDays?: number; visibility?: Prisma.ContactWhereInput | null }) {
-    const windowDays = input.windowDays ?? 7;
-    const now = new Date();
-    const soon = new Date();
-    soon.setDate(soon.getDate() + windowDays);
-    return this.prisma.client.contactTask.findMany({
-        where: {
-          businessId: input.businessId,
-          status: { not: 'DONE' },
-          OR: [
-            { dueDate: { lte: now } },
-            { dueDate: { lte: soon } },
-            { remindAt: { lte: soon } },
-          ],
-          ...(input.visibility ? { contact: { ...contactWhereBase(input.businessId), AND: [input.visibility] } } : {}),
-        },
-      orderBy: { dueDate: 'asc' },
-      include: { contact: { select: CONTACT_TASK_SUMMARY_SELECT } },
-      take: 50,
-    });
+    return this.tasksAutopilotDelegate.dueTasks(input);
   }
 
   async approveAutopilotAction(input: { businessId: string; actionId: string }) {
-    const parts = input.actionId.split('_');
-    const actionType = parts[0];
-    const id = parts.slice(1).join('_');
-    let contactId = id;
-
-    const ACTION_TASK_MAP: Record<string, { titleFn: (name: string) => string; priority: string }> = {
-      checkin: { titleFn: (n) => `Check in with ${n} — scheduled by autopilot`, priority: 'MEDIUM' },
-      nudge: { titleFn: (n) => `Send nurture email to ${n} — cold lead re-engagement`, priority: 'MEDIUM' },
-      autowelcome: { titleFn: (n) => `Send welcome message to ${n}`, priority: 'HIGH' },
-      stalenudge: { titleFn: (n) => `Send incentive offer to ${n} — stale prospect`, priority: 'MEDIUM' },
-      postbooking: { titleFn: (n) => `Send post-session follow-up`, priority: 'MEDIUM' },
-    };
-
-    try {
-      if (actionType === 'overdue' && parts[1] === 'inv') {
-        const invoiceId = parts.slice(2).join('_');
-        const invoice = await this.prisma.client.invoice.findFirst({
-          where: { id: invoiceId, businessId: input.businessId },
-        });
-        contactId = invoice?.contactId || invoiceId;
-        if (contactId) {
-          await this.prisma.client.contactTask.create({
-            data: {
-              businessId: input.businessId,
-              contactId,
-              title: `Send payment reminder for invoice ${invoice?.invoiceNumber || invoiceId}`,
-              status: 'OPEN',
-              priority: 'HIGH',
-              dueDate: new Date(),
-              source: 'autopilot',
-            },
-          });
-        }
-      } else if (ACTION_TASK_MAP[actionType]) {
-        const mapping = ACTION_TASK_MAP[actionType];
-        if (actionType === 'postbooking') {
-          const booking = await this.prisma.client.booking.findFirst({
-            where: { id, contact: { businessId: input.businessId, deletedAt: null } },
-            select: { contactId: true, contact: { select: { firstName: true } } },
-          });
-          if (booking?.contactId) {
-            contactId = booking.contactId;
-            const name = booking.contact?.firstName || 'client';
-            await this.prisma.client.contactTask.create({
-              data: {
-                businessId: input.businessId,
-                contactId,
-                title: mapping.titleFn(name),
-                status: 'OPEN',
-                priority: mapping.priority,
-                dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000),
-                source: 'autopilot',
-              },
-            });
-          }
-        } else {
-          contactId = id;
-          const contact = await this.prisma.client.contact.findFirst({
-            where: { id: contactId, businessId: input.businessId, deletedAt: null },
-          });
-          if (contact) {
-            await this.prisma.client.contactTask.create({
-              data: {
-                businessId: input.businessId,
-                contactId,
-                title: mapping.titleFn(contact.firstName || 'contact'),
-                status: 'OPEN',
-                priority: mapping.priority,
-                dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000),
-                source: 'autopilot',
-              },
-            });
-          }
-        }
-      }
-    } catch (err: any) {
-      console.error('Error creating task for autopilot approval:', err);
-    }
-
-    await this.logEvent(input.businessId, contactId, 'autopilot.approved', {
-      actionId: input.actionId,
-    });
-    return { approved: true, actionId: input.actionId };
+    return this.tasksAutopilotDelegate.approveAutopilotAction(input);
   }
 
   async denyAutopilotAction(input: { businessId: string; actionId: string }) {
-    const parts = input.actionId.split('_');
-    const actionType = parts[0];
-    const id = parts.slice(1).join('_');
-    let contactId = id;
-
-    if (actionType === 'overdue' && parts[1] === 'inv') {
-      const invoiceId = parts.slice(2).join('_');
-      const invoice = await this.prisma.client.invoice.findFirst({
-        where: { id: invoiceId, businessId: input.businessId },
-      });
-      contactId = invoice?.contactId || invoiceId;
-    } else if (actionType === 'postbooking') {
-      const booking = await this.prisma.client.booking.findFirst({
-        where: { id, contact: { businessId: input.businessId, deletedAt: null } },
-        select: { contactId: true },
-      });
-      contactId = booking?.contactId || id;
-    }
-
-    await this.logEvent(input.businessId, contactId, 'autopilot.denied', {
-      actionId: input.actionId,
-    });
-    return { denied: true, actionId: input.actionId };
+    return this.tasksAutopilotDelegate.denyAutopilotAction(input);
   }
 
   async getContactTimeline(

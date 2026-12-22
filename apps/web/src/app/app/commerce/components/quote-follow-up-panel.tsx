@@ -46,7 +46,7 @@ export function QuoteFollowUpPanel({ businessId, quoteId, quoteNumber, quoteAmou
     try {
       const res = await commerceAiQuoteFollowUp(quoteId, businessId);
       if (res.data) setData(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[quote-follow-up-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to analyze follow-up strategy. Please try again.");
     }
     setLoading(false);

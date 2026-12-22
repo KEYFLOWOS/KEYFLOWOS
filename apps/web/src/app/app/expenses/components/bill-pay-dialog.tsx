@@ -193,7 +193,7 @@ export function BillPayDialog({
       const refusal = refusalMessage(res, { what: "pay this bill" });
       if (refusal !== null) refused(refusal);
       else onPaid(res.data ?? null);
-    } catch {
+    } catch (__nfErr) { console.warn(`[bill-pay-dialog] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (live()) refused("Couldn't pay this bill.");
     } finally {
       inFlight.current = false;

@@ -21,14 +21,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-semibold text-sm transition-all focus-ring disabled:opacity-50 disabled:pointer-events-none",
-          variant === "primary" && "btn-v2-primary",
-          variant === "glow" && "btn-v2-glow",
-          variant === "soft" && "btn-v2-soft",
+          "inline-flex items-center justify-center gap-2 font-semibold text-sm transition-colors focus-ring disabled:opacity-50 disabled:pointer-events-none",
+          variant === "primary" && "btn-v2-primary min-h-[44px]",
+          variant === "glow" && "btn-v2-glow min-h-[44px]",
+          variant === "soft" && "btn-v2-soft min-h-[44px]",
           variant === "ghost" &&
             "text-foreground hover:bg-muted rounded-xl px-3 py-2 min-h-[44px]",
           variant === "icon" &&
-            "h-10 w-10 rounded-xl text-foreground hover:bg-muted focus-ring",
+            "min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-10 sm:w-10 rounded-xl text-foreground hover:bg-muted focus-ring",
           className,
         )}
         {...props}

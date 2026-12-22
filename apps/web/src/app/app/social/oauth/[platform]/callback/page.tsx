@@ -41,7 +41,7 @@ function notifyOpener(data: OAuthMessage, onFallbackRedirect: (path: string) => 
         }, 2000);
       }
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     if (data.type === "social-oauth-success") {
       setTimeout(() => {
         onFallbackRedirect("/app/key-connect?tab=social");

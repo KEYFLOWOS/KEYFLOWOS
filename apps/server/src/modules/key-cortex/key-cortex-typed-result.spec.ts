@@ -100,11 +100,11 @@ function createPipelineHarness() {
 
   const modelGateway = {
     complete: vi.fn(),
-    trackAndComplete(businessId: string, _u: unknown, _f: string, req: any) {
+    trackAndComplete(businessId: string, _u: unknown, _f: string, req: Record<string, unknown>) {
       return this.complete({ businessId, ...req });
     },
     streamComplete: vi.fn(),
-    trackAndStream(businessId: string, _u: unknown, _f: string, req: any) {
+    trackAndStream(businessId: string, _u: unknown, _f: string, req: Record<string, unknown>) {
       return this.streamComplete({ businessId, ...req });
     },
   };
@@ -184,19 +184,19 @@ function createPipelineHarness() {
   };
 
   const pipeline = new KeyCortexQueryPipelineService(
-    modelGateway as any,
-    prisma as any,
-    redis as any,
-    personalityService as any,
-    contextService as any,
-    actionsService as any,
-    sessionService as any,
-    promptContextService as any,
-    toolLoopService as any,
-    actionDetectionService as any,
-    suggestionService as any,
-    genomeContextService as any,
-    systemPromptService as any,
+    modelGateway as never,
+    prisma as never,
+    redis as never,
+    personalityService as never,
+    contextService as never,
+    actionsService as never,
+    sessionService as never,
+    promptContextService as never,
+    toolLoopService as never,
+    actionDetectionService as never,
+    suggestionService as never,
+    genomeContextService as never,
+    systemPromptService as never,
     structuredOutputService,
     moodDetectionService,
     undefined, // memoryRetrieval
@@ -209,11 +209,11 @@ function createPipelineHarness() {
     undefined, // eventService
     undefined, // proactive
     undefined, // trustExplanation
-    learningService as any,
+    learningService as never,
   );
 
   for (const level of ['error', 'warn', 'log', 'debug']) {
-    vi.spyOn((pipeline as any).logger, level).mockImplementation(() => undefined);
+    vi.spyOn((pipeline as unknown as { logger: Record<string, () => void> }).logger, level).mockImplementation(() => undefined);
   }
 
   return {
@@ -248,11 +248,11 @@ function createReasoningService(
   };
   const modelGateway = {
     complete: vi.fn(),
-    trackAndComplete(businessId: string, _u: unknown, _f: string, req: any) {
+    trackAndComplete(businessId: string, _u: unknown, _f: string, req: Record<string, unknown>) {
       return this.complete({ businessId, ...req });
     },
     streamComplete: vi.fn(),
-    trackAndStream(businessId: string, _u: unknown, _f: string, req: any) {
+    trackAndStream(businessId: string, _u: unknown, _f: string, req: Record<string, unknown>) {
       return this.streamComplete({ businessId, ...req });
     },
     getProviderHealth: vi.fn(),
@@ -277,44 +277,44 @@ function createReasoningService(
     executeActions: vi.fn().mockResolvedValue([]),
   };
 
-  const sessionService = new KeyCortexSessionService(prisma as any, redis as any);
+  const sessionService = new KeyCortexSessionService(prisma as never, redis as never);
   const promptContextService = new KeyCortexPromptContextService(
-    contextService as any,
+    contextService as never,
   );
   const moodDetectionService = new KeyCortexMoodDetectionService();
   const actionDetectionService = new KeyCortexActionDetectionService();
   const providerSelectionService = new KeyCortexProviderSelectionService();
   const systemPromptService = new KeyCortexSystemPromptService(
-    personalityService as any,
+    personalityService as never,
   );
-  const genomeContextService = new KeyCortexGenomeContextService(redis as any);
+  const genomeContextService = new KeyCortexGenomeContextService(redis as never);
   const suggestionService = new KeyCortexSuggestionService(
-    modelGateway as any,
-    contextService as any,
+    modelGateway as never,
+    contextService as never,
   );
   const legacyInsightService = new KeyCortexLegacyInsightService(
-    modelGateway as any,
-    prisma as any,
-    contextService as any,
+    modelGateway as never,
+    prisma as never,
+    contextService as never,
   );
   const toolLoopService = new KeyCortexToolLoopService(
-    modelGateway as any,
-    prisma as any,
+    modelGateway as never,
+    prisma as never,
   );
-  const interactionService = new KeyCortexInteractionService(    prisma as any,
-    redis as any,
+  const interactionService = new KeyCortexInteractionService(    prisma as never,
+    redis as never,
     genomeContextService,
   );
   const commandExecutionService = new KeyCortexCommandExecutionService(
-    prisma as any,
+    prisma as never,
   );
   const queryPipeline = new KeyCortexQueryPipelineService(
-    modelGateway as any,
-    prisma as any,
-    redis as any,
-    personalityService as any,
-    contextService as any,
-    actionsService as any,
+    modelGateway as never,
+    prisma as never,
+    redis as never,
+    personalityService as never,
+    contextService as never,
+    actionsService as never,
     sessionService,
     promptContextService,
     toolLoopService,
@@ -326,11 +326,11 @@ function createReasoningService(
     moodDetectionService,
   );
 
-  return new KeyCortexReasoningService(    prisma as any,
-    redis as any,
-    personalityService as any,
-    contextService as any,
-    actionsService as any,
+  return new KeyCortexReasoningService(    prisma as never,
+    redis as never,
+    personalityService as never,
+    contextService as never,
+    actionsService as never,
     sessionService,
     promptContextService,
     toolLoopService,
@@ -366,7 +366,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
     const parser = new KeyCortexStructuredOutputService();
 
     it('returns state "unstructured" and confidence null for plain text with no sections', () => {
-      const parsed = parser.parseStructuredResponse(PLAIN_ANSWER) as any;
+      const parsed = parser.parseStructuredResponse(PLAIN_ANSWER) as unknown as Record<string, unknown>;
 
       expect(parsed.state).toBe('unstructured');
       expect(parsed.confidence).toBeNull();
@@ -375,7 +375,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
 
     it('returns state "unstructured" and confidence null for bold text with no recognized sections', () => {
       const text = 'Plain answer with **bold emphasis** and no sections';
-      const parsed = parser.parseStructuredResponse(text) as any;
+      const parsed = parser.parseStructuredResponse(text) as unknown as Record<string, unknown>;
 
       expect(parsed.state).toBe('unstructured');
       expect(parsed.confidence).toBeNull();
@@ -385,7 +385,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
     it('returns state "sections" and confidence null when sections exist but Confidence is absent', () => {
       const parsed = parser.parseStructuredResponse(
         SECTIONS_NO_CONFIDENCE,
-      ) as any;
+      ) as unknown as Record<string, unknown>;
 
       expect(parsed.state).toBe('sections');
       expect(parsed.confidence).toBeNull();
@@ -396,7 +396,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
     it('returns state "sections" and confidence null when Confidence section has no number', () => {
       const parsed = parser.parseStructuredResponse(
         '**Recommendation**: Focus on retention.\n**Confidence**: Unable to quantify',
-      ) as any;
+      ) as unknown as Record<string, unknown>;
 
       expect(parsed.state).toBe('sections');
       expect(parsed.confidence).toBeNull();
@@ -405,7 +405,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
     it('returns state "sections" and numeric confidence for **Confidence**\\n85% (positive control)', () => {
       const parsed = parser.parseStructuredResponse(
         SECTIONS_BOLD_CONFIDENCE,
-      ) as any;
+      ) as unknown as Record<string, unknown>;
 
       expect(parsed.state).toBe('sections');
       expect(parsed.confidence).toBe(85);
@@ -415,7 +415,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
     it('returns state "sections" and numeric confidence for Confidence: 85 (positive control)', () => {
       const parsed = parser.parseStructuredResponse(
         SECTIONS_COLON_CONFIDENCE,
-      ) as any;
+      ) as unknown as Record<string, unknown>;
 
       expect(parsed.state).toBe('sections');
       expect(parsed.confidence).toBe(85);
@@ -424,7 +424,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
     it('preserves explicit 0% confidence as 0 rather than null', () => {
       const parsed = parser.parseStructuredResponse(
         '**Recommendation**: Wait for audited numbers.\n**Confidence**: 0%',
-      ) as any;
+      ) as unknown as Record<string, unknown>;
 
       expect(parsed.state).toBe('sections');
       expect(parsed.confidence).toBe(0);
@@ -448,7 +448,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
         fallbackUsed: false,
       });
 
-      const calcSpy = vi.spyOn(pipeline as any, 'calculateConfidence');
+      const calcSpy = vi.spyOn(pipeline as unknown as { calculateConfidence: (...args: unknown[]) => number }, 'calculateConfidence');
 
       const response = await pipeline.processQuery(baseQuery, baseFlags);
 
@@ -476,11 +476,11 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
       );
 
       const savedAssistant = sessionService.saveMessage.mock.calls
-        .map(([, msg]: any[]) => msg)
-        .find((m: any) => m.role === 'assistant');
+        .map((call: unknown[]) => call[1] as { role?: string; metadata?: Record<string, unknown> })
+        .find((m) => m?.role === 'assistant');
       expect(savedAssistant).toBeDefined();
-      expect('confidence' in savedAssistant.metadata).toBe(false);
-      expect(savedAssistant.metadata.parseState).toBe('unstructured');
+      expect('confidence' in savedAssistant!.metadata!).toBe(false);
+      expect(savedAssistant!.metadata!.parseState).toBe('unstructured');
     });
 
     it('omits metadata.confidence and uses estimated confidence when sections exist without Confidence', async () => {
@@ -499,7 +499,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
         fallbackUsed: false,
       });
 
-      const calcSpy = vi.spyOn(pipeline as any, 'calculateConfidence');
+      const calcSpy = vi.spyOn(pipeline as unknown as { calculateConfidence: (...args: unknown[]) => number }, 'calculateConfidence');
 
       const response = await pipeline.processQuery(baseQuery, baseFlags);
 
@@ -532,7 +532,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
         fallbackUsed: false,
       });
 
-      const calcSpy = vi.spyOn(pipeline as any, 'calculateConfidence');
+      const calcSpy = vi.spyOn(pipeline as unknown as { calculateConfidence: (...args: unknown[]) => number }, 'calculateConfidence');
 
       const response = await pipeline.processQuery(baseQuery, baseFlags);
 
@@ -570,19 +570,19 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
         yield { type: 'done', provider: 'openai', model: 'gpt-4o' };
       });
 
-      const calcSpy = vi.spyOn(pipeline as any, 'calculateConfidence');
+      const calcSpy = vi.spyOn(pipeline as unknown as { calculateConfidence: (...args: unknown[]) => number }, 'calculateConfidence');
 
       for await (const _chunk of pipeline.streamQuery(baseQuery, baseFlags)) {
         void _chunk;
       }
 
       const savedAssistant = sessionService.saveMessage.mock.calls
-        .map(([, msg]: any[]) => msg)
-        .find((m: any) => m.role === 'assistant');
+        .map((call: unknown[]) => call[1] as { role?: string; metadata?: Record<string, unknown> })
+        .find((m) => m?.role === 'assistant');
       expect(savedAssistant).toBeDefined();
-      expect('confidence' in savedAssistant.metadata).toBe(false);
-      expect(savedAssistant.metadata.confidence).toBeUndefined();
-      expect(savedAssistant.metadata.parseState).toBe('unstructured');
+      expect('confidence' in savedAssistant!.metadata!).toBe(false);
+      expect(savedAssistant!.metadata!.confidence).toBeUndefined();
+      expect(savedAssistant!.metadata!.parseState).toBe('unstructured');
 
       expect(calcSpy).toHaveBeenCalledTimes(1);
       const estimated = calcSpy.mock.results[0].value as number;
@@ -610,18 +610,18 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
         yield { type: 'done', provider: 'openai', model: 'gpt-4o' };
       });
 
-      const calcSpy = vi.spyOn(pipeline as any, 'calculateConfidence');
+      const calcSpy = vi.spyOn(pipeline as unknown as { calculateConfidence: (...args: unknown[]) => number }, 'calculateConfidence');
 
       for await (const _chunk of pipeline.streamQuery(baseQuery, baseFlags)) {
         void _chunk;
       }
 
       const savedAssistant = sessionService.saveMessage.mock.calls
-        .map(([, msg]: any[]) => msg)
-        .find((m: any) => m.role === 'assistant');
+        .map((call: unknown[]) => call[1] as { role?: string; metadata?: Record<string, unknown> })
+        .find((m) => m?.role === 'assistant');
       expect(savedAssistant).toBeDefined();
-      expect(savedAssistant.metadata.confidence).toBe(0.85);
-      expect(savedAssistant.metadata.parseState).toBe('sections');
+      expect(savedAssistant!.metadata!.confidence).toBe(0.85);
+      expect(savedAssistant!.metadata!.parseState).toBe('sections');
       expect(calcSpy).not.toHaveBeenCalled();
 
       expect(learningService.recordObservation).toHaveBeenCalledTimes(1);
@@ -664,7 +664,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
       const createMock = vi.fn().mockResolvedValue({ id: 'cm_1' });
       const learning = new KeyCortexLearningService({
         client: { cognitionMemory: { create: createMock } },
-      } as any);
+      } as never);
 
       await learning.recordObservation({
         sessionId: 'sess-1',
@@ -674,7 +674,7 @@ describe('RR-CORTEX-TYPED-RESULT: typed structured output & honest confidence', 
         confidence: 0.5,
         confidenceSource: 'estimated',
         metadata: { parseState: 'unstructured' },
-      } as any);
+      } as never);
 
       expect(createMock).toHaveBeenCalledWith(
         expect.objectContaining({

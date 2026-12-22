@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, forwardRef, NotFoundException, BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException, type OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { createHash, randomUUID } from 'crypto';
@@ -27,6 +28,7 @@ import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiOversightService, type GovernanceDecision } from './ai-oversight.service';
 import { ConversationGenomeExtractorService } from './conversation-genome-extractor.service';
 import { describeFlowToolCall, formatFlowToolSuccess } from './flow-tool-presentation.helpers';
+import { createKeyRunBudget, toolCallBudgetExceededMessage } from './key-run-budget';
 import {
   parseAccountingBasis,
   parsePortalSettingsArgs,
@@ -55,7 +57,7 @@ import { CodeExecutorService } from './code-executor.service';
 import type { JobRoleEnvelope } from '../structure/job-role-policy.service';
 import { CANONICAL_MODULE_TOOLS, HOLDER_ONLY_TOOLS, JobRolePolicyService, NO_JOB_ROLE } from '../structure/job-role-policy.service';
 import { LEVEL_RANK, defaultScopesForRole, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
-import { MEMBERLESS_CONTACT_ANSWER, memberlessKeyToolRefusal } from './memberless-key-tools';
+import { MEMBERLESS_CONTACT_ANSWER, memberlessKeyToolRefusal } from './memberless-key-tools'; import { memberlessHandoffOffered, memberlessHandoffPromptRule, readBusinessContactRoute, withoutFollowUpPromises, type BusinessContactRoute } from './memberless-handoff';
 import { PayrollService, canReadPayrollMoney } from '../payroll/payroll.service';
 import { StaffPerformanceService } from '../staff-performance/staff-performance.service';
 import { CrmSequenceService } from '../crm/crm-sequence.service';
@@ -68,7 +70,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service'; import { appendPromptCanary, containsPromptCanary, makePromptCanary, PROMPT_CANARY_REFUSAL_REASON, PROMPT_LEAK_EVENT_TYPE, stripPromptCanary, type PromptCanary } from './prompt-canary';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -144,10 +146,8 @@ import { BusinessGenesisService } from '../business-genesis/business-genesis.ser
 // Value import for the static EVIDENCE_DISCIPLINE only — no DI, no module coupling.
 import { KeyCortexExpertiseLensService } from '../key-cortex/key-cortex-expertise-lens.service';
 import { KeyCortexPersonalityService } from '../key-cortex/key-cortex-personality.service';
-import {
-  CognitiveTriageService,
-  type TriageVerdict,
-} from '../key-cortex/cognitive-triage.service';
+import { CognitiveTriageService, deriveTriageRiskContext, type TriageVerdict } from '../key-cortex/cognitive-triage.service';
+import { resolveTriagePendingControl } from './triage-pending-control';
 import { UnifiedMemoryRetrievalService } from '../key-cortex/unified-memory-retrieval.service';
 import type { MemoryFragment } from '../key-cortex/unified-memory.types';
 import {
@@ -277,7 +277,7 @@ export function parseToolArguments(raw: string | null | undefined): { ok: true; 
     if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
       return { ok: true, args: parsed as Record<string, unknown> };
     }
-  } catch {
+  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
     // fall through: refused
   }
   return { ok: false };
@@ -310,7 +310,7 @@ function formatToolCallError(err: unknown): string {
   }
   try {
     return String(err);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
     return 'unknown error';
   }
 }
@@ -582,7 +582,7 @@ async function turnMemorySight(
       try {
         const policy = self.getJobRolePolicy();
         return policy.isIssued(server.jobRoleEnvelope) ? policy.perceptionOf(server.jobRoleEnvelope) : null;
-      } catch {
+      } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
         return null;
       }
     })();
@@ -753,7 +753,7 @@ function readFlowBoundConfirmation(value: unknown): { bound: FlowBoundConfirmati
   let args: unknown;
   try {
     args = JSON.parse(v.argsJson);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
     return null;
   }
   if (!args || typeof args !== 'object' || Array.isArray(args)) return null;
@@ -1175,7 +1175,7 @@ export class FlowOrchestratorService implements OnModuleInit {
           this.executeToolAction(businessId, toolName, args, action),
         );
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       // Minimal unit test modules that instantiate FlowOrchestratorService without KeyActionBoundaryService.
     }
   }
@@ -1206,7 +1206,7 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getTriage(): CognitiveTriageService | null {
     try {
       return this.moduleRef.get(CognitiveTriageService, { strict: false });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       return null;
     }
   }
@@ -1595,7 +1595,7 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getUnifiedMemory(): UnifiedMemoryRetrievalService | null {
     try {
       return this.moduleRef.get(UnifiedMemoryRetrievalService, { strict: false });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       return null;
     }
   }
@@ -1800,7 +1800,7 @@ export class FlowOrchestratorService implements OnModuleInit {
         id: userId,
         role: user?.role ?? undefined,
       });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       return false;
     }
   }
@@ -2099,7 +2099,7 @@ export class FlowOrchestratorService implements OnModuleInit {
         });
         return '\n' + lines.join('\n') + '\n\nBusiness Genome facts (working knowledge):\n' + factLines.join('\n');
       }
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       // facts are additive; the blueprint summary above is the baseline
     }
     return '\n' + lines.join('\n');
@@ -2580,9 +2580,9 @@ export class FlowOrchestratorService implements OnModuleInit {
     assistantPendingConfirmations: PendingConfirmation[] | undefined,
     usage: { promptTokens: number; completionTokens: number; totalTokens: number; creditsUsed: number },
     /** Owner of the conversation, so the session it persists is private to them. */
-    userId?: string, variantKey?: string,
+    userId?: string, variantKey?: string, turnCanary?: PromptCanary,
   ): AsyncGenerator<FlowStreamChunk> {
-    const sessionMessages: FlowMessage[] = [...conversationHistory];
+    const cleanAssistantContent = turnCanary && containsPromptCanary(assistantContent, turnCanary) ? (void this.recordPromptLeakEvent(businessId, turnCanary, 'reply'), stripPromptCanary(assistantContent, turnCanary)) : assistantContent; const sessionMessages: FlowMessage[] = [...conversationHistory];
     if (message.trim() || attachments?.length) {
       sessionMessages.push({
         role: 'user',
@@ -2594,7 +2594,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     }
     sessionMessages.push({
       role: 'assistant',
-      content: assistantContent,
+      content: cleanAssistantContent,
       toolCalls: assistantToolCalls,
       toolResults: assistantToolResults,
       pendingConfirmations: assistantPendingConfirmations,
@@ -2719,16 +2719,14 @@ export class FlowOrchestratorService implements OnModuleInit {
    * ModuleScopeGuard reads the membership; no viewer or a failed read: no module). The one membership read is skipped
    * when no triage service is wired.
    */
-  private async triageForViewer(
-    businessId: string,
-    message: string,
-    hasAttachments: boolean,
-    userId: string | undefined,
-  ): Promise<TriageVerdict | null> {
+  private async triageForViewer(businessId: string, message: string, hasAttachments: boolean, userId: string | undefined, sessionId?: string, pendingConfirmation?: { toolCallId?: string; confirmationId?: string }): Promise<TriageVerdict | null> {
     const triage = this.getTriage();
     if (!triage) return null;
-    const sight = await readersModuleSight(this.prisma, businessId, userId ?? null, this.logger, 'standing');
-    return triage.triage(businessId, message, hasAttachments, sight);
+    const [sight, pendingControl] = await Promise.all([
+      readersModuleSight(this.prisma, businessId, userId ?? null, this.logger, 'standing'),
+      resolveTriagePendingControl({ prisma: this.prisma, logger: this.logger, businessId, sessionId, userId, pendingConfirmation, confirmationKeyPrefix: FLOW_CONFIRMATION_KEY_PREFIX, confirmationTtlMs: FLOW_CONFIRMATION_TTL_MS, readBoundConfirmation: readFlowBoundConfirmation }),
+    ]);
+    return triage.triage(businessId, message, hasAttachments, sight, deriveTriageRiskContext(message, pendingControl));
   }
 
   async chat(
@@ -2752,7 +2750,7 @@ export class FlowOrchestratorService implements OnModuleInit {
 
     // Enrich message with any uploaded document/PDF/image context so role detection
     // and the LLM prompt both see the attachment contents.
-    const effectiveSessionId = sessionId || randomUUID();
+    const effectiveSessionId = sessionId || randomUUID(); const turnCanary = makePromptCanary();
     // RR-UNTRUSTED-CONTENT-FENCE: the extraction is text a third party wrote. It is fenced, and it
     // reaches the model as a message of its own beside the member's, never inside it.
     const truncatedFiles: number[] = [];
@@ -2761,7 +2759,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     // Review M2: a cut is told to the member in a line the server adds, which the model does not write.
     const attachmentNotice = attachmentTruncationNotice(truncatedFiles, exceedsUntrustedCap('attachment', extraction));
 
-    let result = await (async (): Promise<FlowResponse> => {
+    let memberlessHandoff = true; let memberlessContactRoute: BusinessContactRoute | null = null; let result = await (async (): Promise<FlowResponse> => {
     // Staff the turn if roles were not explicitly provided.
     //
     // An explicit `role` argument still pins the turn to exactly that hat — a
@@ -2787,7 +2785,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     // Zero model calls: regex classifiers plus in-memory reads, after one
     // membership read for the viewer's module sight (MEM-SALIENCE-SIGHT).
     // Never throws; on any failure it returns today's exact parameters.
-    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
+    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId, sessionId, pendingConfirmation);
     const isReflexTurn = triage?.tier === 'reflex';
 
     // PR195-PORT (owner PR #195 part 4): the standing context carries the treasury, pipeline and support
@@ -2823,7 +2821,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     const onboardingDirective = isReflexTurn ? '' : await this.buildOnboardingDirective(businessId, pageContext, userId);
 
     // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
-    const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(
+    const toolSight = await this.resolveToolSight(businessId); ({ handoff: memberlessHandoff, contactRoute: memberlessContactRoute } = await this.resolveMemberlessHandoff(businessId, userId, envelope, toolSight)); const selectedTools = await this.selectToolsForRequest(
       businessId,
       crew,
       `${message}\n${pageContext?.route ?? ''}`,
@@ -2857,7 +2855,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; }
+    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; } if (!memberlessHandoff) systemPrompt += memberlessHandoffPromptRule(memberlessContactRoute);
 
     const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -2988,7 +2986,7 @@ ${triage.standingContext}`;
 
     if (attachmentContext) messages.push({ role: 'user', content: attachmentContext });
     if (message.trim() || !attachmentContext) messages.push({ role: 'user', content: message });
-    withUntrustedContentRuleWhereFenced(messages);
+    withUntrustedContentRuleWhereFenced(messages); if (typeof messages[0].content === 'string') messages[0].content = appendPromptCanary(messages[0].content, turnCanary);
 
     try {
       const gatewayResponse = await this.aiUsage.trackAndComplete(
@@ -3052,16 +3050,27 @@ ${triage.standingContext}`;
       // the other calls of the same response run as before.
       // `slots` keeps the model's call order: a refused call's result sits in
       // its own position, a parsed call's position is filled once it ran.
+      const budget = createKeyRunBudget();
       const slots: Array<FlowToolResult | null> = [];
       const toolCalls: FlowToolCall[] = [];
       // Every call the model made, for the turn's result and the saved session:
-      // a refused call appears with no arguments and the refusal as its
-      // description, so the saved calls pair with the saved results (the next
-      // turn's history rebuild gives every tool message a tool_call to answer).
+      // a refused or over-budget call appears with no arguments and the reason
+      // as its description, so the saved calls pair with the saved results (the
+      // next turn's history rebuild gives every tool message a tool_call to answer).
       const announcedCalls: FlowToolCall[] = [];
       const refusedCalls: FlowToolCall[] = [];
+      let toolCallsUsed = 0;
       for (const tc of assistantMessage.tool_calls) {
         const tool = getToolByName(tc.function.name);
+        if (toolCallsUsed >= budget.maxToolCallsPerResponse) {
+          const budgetMsg = toolCallBudgetExceededMessage(budget.maxToolCallsPerResponse);
+          slots.push(this.budgetExceededToolResult(tc.id, tc.function.name, budget.maxToolCallsPerResponse));
+          const skipped: FlowToolCall = { id: tc.id, name: tc.function.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: budgetMsg };
+          announcedCalls.push(skipped);
+          refusedCalls.push(skipped);
+          continue;
+        }
+        toolCallsUsed += 1;
         const parsed = parseToolArguments(tc.function.arguments);
         if (!parsed.ok) {
           this.logger.warn(`Flow chat: tool call ${tc.function.name} refused, arguments were not valid JSON`);
@@ -3103,7 +3112,7 @@ ${triage.standingContext}`;
             sourceId: tc.id,
             sessionId: effectiveSessionId, toolSight,
             ...(envelope && !userId ? { staffBridge: true } : {}),
-          }, tc.name, server));
+          }, tc.name, server), turnCanary);
         }),
       );
 
@@ -3120,26 +3129,10 @@ ${triage.standingContext}`;
       }
 
       if (needsFormalApproval.length > 0) {
-        for (const { tc, decision, proposalId } of needsFormalApproval) {
-          // The action boundary has already filed this one as a proposal.
-          if (proposalId) continue;
-          this.governance.createApprovalItem(businessId, {
-            toolName: tc.name,
-            title: this.describeToolCall(tc.name, tc.arguments),
-            description: `Tier ${decision.tier} action requested via Flow chat — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval`,
-            rationale: decision.reason,
-            inputPayload: tc.arguments,
-          }).catch((e: unknown) => {
-            this.logger.error(`Failed to create approval item for ${tc.name}: ${e instanceof Error ? e.message : String(e)}`);
-          });
-        }
-
-        const approvalMessages = needsFormalApproval.map(({ tc, decision }) =>
-          `• ${this.describeToolCall(tc.name, tc.arguments)} (Tier ${decision.tier}${decision.requiresAdminApproval ? ', admin required' : ''})`
-        ).join('\n');
+        const formalReply = await this.queueFormalApprovalsReply(businessId, needsFormalApproval, userId);
 
         return {
-          reply: `These actions require formal approval and have been added to your approval queue:\n${approvalMessages}`,
+          reply: formalReply,
           ...refusedTurn,
           usage,
         };
@@ -3228,7 +3221,7 @@ ${triage.standingContext}`;
       throw error;
     }
     })();
-    if (attachmentNotice) {
+    if (!memberlessHandoff && typeof result.reply === 'string') { result = { ...result, reply: withoutFollowUpPromises(result.reply, memberlessContactRoute) }; } if (attachmentNotice) {
       result = { ...result, reply: result.reply ? `${attachmentNotice}\n\n${result.reply}` : attachmentNotice };
     }
 
@@ -3243,7 +3236,7 @@ ${triage.standingContext}`;
       attachments,
       timestamp: new Date(),
     };
-    const assistantMessage: FlowMessage = {
+    if (containsPromptCanary(result.reply, turnCanary)) { await this.recordPromptLeakEvent(businessId, turnCanary, 'reply'); result.reply = stripPromptCanary(result.reply, turnCanary); } const assistantMessage: FlowMessage = {
       role: 'assistant',
       content: result.reply,
       toolCalls: result.toolCalls,
@@ -3327,7 +3320,7 @@ ${triage.standingContext}`;
     // Zero model calls: regex classifiers plus in-memory reads, after one
     // membership read for the viewer's module sight (MEM-SALIENCE-SIGHT).
     // Never throws; on any failure it returns today's exact parameters.
-    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
+    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId, sessionId);
     const isReflexTurn = triage?.tier === 'reflex';
 
     // PR195-PORT, PR195-KEY-GATES review repair (SEC-P195KG-2): as chat(), the figures this member may read (the
@@ -3357,7 +3350,7 @@ ${triage.standingContext}`;
     const onboardingDirective = isReflexTurn ? '' : await this.buildOnboardingDirective(businessId, pageContext, userId);
 
     // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
-    const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(
+    const toolSight = await this.resolveToolSight(businessId); const { handoff: memberlessHandoff, contactRoute: memberlessContactRoute } = await this.resolveMemberlessHandoff(businessId, userId, envelope, toolSight); const honest = (content: string): string => (memberlessHandoff ? content : withoutFollowUpPromises(content, memberlessContactRoute)); const selectedTools = await this.selectToolsForRequest(
       businessId,
       crew,
       `${message}\n${pageContext?.route ?? ''}`,
@@ -3391,9 +3384,9 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } }
+    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } } if (!memberlessHandoff) systemPrompt += memberlessHandoffPromptRule(memberlessContactRoute);
 
-    const messages: GatewayMessage[] = [
+    const turnCanary = makePromptCanary(); const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
     ];
 
@@ -3431,7 +3424,7 @@ ${triage.standingContext}`;
 
     if (attachmentContext) messages.push({ role: 'user', content: attachmentContext });
     if (message.trim() || !attachmentContext) messages.push({ role: 'user', content: message });
-    withUntrustedContentRuleWhereFenced(messages);
+    withUntrustedContentRuleWhereFenced(messages); if (typeof messages[0].content === 'string') messages[0].content = appendPromptCanary(messages[0].content, turnCanary);
 
     // Publish the thalamic verdict before the answer starts. Nothing branches
     // on this — it exists so the tier distribution over real traffic can be
@@ -3486,6 +3479,7 @@ ${triage.standingContext}`;
           yield { type: 'thinking', thinking: phase };
         }
 
+        deliberation.text = honest(deliberation.text);
         yield { type: 'content_delta', content: deliberation.text };
 
         // (businessId, sessionId, messages) — NOT the other way round. Both are
@@ -3564,7 +3558,7 @@ ${triage.standingContext}`;
           fullContent += chunk.content;
           // Yield cumulative content so clients can render with replace
           // semantics (raw provider deltas are fragments).
-          yield { type: 'content_delta', content: shown(fullContent) };
+          if (memberlessHandoff) yield { type: 'content_delta', content: shown(fullContent) };
         }
 
         if (chunk.type === 'tool_call_delta' && chunk.toolCall) {
@@ -3598,19 +3592,19 @@ ${triage.standingContext}`;
       };
 
       if (toolCallAccumulator.size === 0) {
-        yield* this.finalizeStreamSession(
+        const honestFull = honest(fullContent); if (!memberlessHandoff && honestFull) yield { type: 'content_delta', content: shown(honestFull) }; yield* this.finalizeStreamSession(
           businessId,
           effectiveSessionId,
           conversationHistory,
           message,
           attachmentContext,
           attachments,
-          shown(fullContent),
+          shown(honestFull),
           undefined,
           undefined,
           undefined,
           usage,
-          userId, activeVariantKey,
+          userId, activeVariantKey, turnCanary,
         );
         return;
       }
@@ -3620,16 +3614,25 @@ ${triage.standingContext}`;
       // the boundary, confirmation or execution. The assistant turn the model
       // sees next still lists every call it made, with its raw arguments, so the
       // refusal's tool message has a tool_call to answer.
+      const budget = createKeyRunBudget();
       const slots: Array<FlowToolResult | null> = [];
       const rawToolCalls: NonNullable<GatewayMessage['tool_calls']> = [];
       const toolCalls: FlowToolCall[] = [];
-      // Every call the model made, for the member's plan card: a refused call is
-      // announced with no arguments and the refusal as its description, so the
-      // card shows a step that then reads "Failed: not run ...".
+      // Every call the model made, for the member's plan card: a refused or
+      // over-budget call is announced with no arguments and the reason as its
+      // description, so the card shows a step that then reads "Failed: not run ...".
       const announcedCalls: FlowToolCall[] = [];
+      let toolCallsUsed = 0;
       for (const [, acc] of toolCallAccumulator) {
         rawToolCalls.push({ id: acc.id, type: 'function' as const, function: { name: acc.name, arguments: acc.arguments } });
         const tool = getToolByName(acc.name);
+        if (toolCallsUsed >= budget.maxToolCallsPerResponse) {
+          const budgetMsg = toolCallBudgetExceededMessage(budget.maxToolCallsPerResponse);
+          slots.push(this.budgetExceededToolResult(acc.id, acc.name, budget.maxToolCallsPerResponse));
+          announcedCalls.push({ id: acc.id, name: acc.name, arguments: {}, riskLevel: tool?.riskLevel ?? 'low', description: budgetMsg });
+          continue;
+        }
+        toolCallsUsed += 1;
         const parsed = parseToolArguments(acc.arguments);
         if (!parsed.ok) {
           this.logger.warn(`Flow stream chat: tool call ${acc.name} refused, arguments were not valid JSON`);
@@ -3661,7 +3664,7 @@ ${triage.standingContext}`;
             crew,
             sourceId: tc.id,
             sessionId: effectiveSessionId, toolSight,
-          });
+          }, turnCanary);
         }),
       );
 
@@ -3685,31 +3688,13 @@ ${triage.standingContext}`;
           refusedOnly.length ? refusedOnly : undefined,
           undefined,
           usage,
-          userId,
+          userId, undefined, turnCanary,
         );
         return;
       }
 
       if (needsFormalApproval.length > 0) {
-        for (const { tc, decision, proposalId } of needsFormalApproval) {
-          // The action boundary has already filed this one as a proposal.
-          if (proposalId) continue;
-          this.governance.createApprovalItem(businessId, {
-            toolName: tc.name,
-            title: this.describeToolCall(tc.name, tc.arguments),
-            description: `Tier ${decision.tier} action requested via Flow chat — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval`,
-            rationale: decision.reason,
-            inputPayload: tc.arguments,
-          }).catch((e: unknown) => {
-            this.logger.error(`Failed to create approval item for ${tc.name}: ${e instanceof Error ? e.message : String(e)}`);
-          });
-        }
-
-        const approvalMessages = needsFormalApproval.map(({ tc, decision }) =>
-          `• ${this.describeToolCall(tc.name, tc.arguments)} (Tier ${decision.tier}${decision.requiresAdminApproval ? ', admin required' : ''})`
-        ).join('\n');
-
-        const formalMessage = `These actions require formal approval and have been added to your approval queue:\n${approvalMessages}`;
+        const formalMessage = await this.queueFormalApprovalsReply(businessId, needsFormalApproval, userId);
         if (refusedOnly.length) yield { type: 'tool_results', toolResults: refusedOnly };
         yield { type: 'content_delta', content: shown(formalMessage) };
         yield* this.finalizeStreamSession(
@@ -3724,7 +3709,7 @@ ${triage.standingContext}`;
           refusedOnly.length ? refusedOnly : undefined,
           undefined,
           usage,
-          userId,
+          userId, undefined, turnCanary,
         );
         return;
       }
@@ -3751,12 +3736,12 @@ ${triage.standingContext}`;
           message,
           attachmentContext,
           attachments,
-          shown(fullContent),
+          shown(honest(fullContent)),
           announcedCalls,
           refusedOnly.length ? refusedOnly : undefined,
           pendingConfirmations,
           usage,
-          userId,
+          userId, undefined, turnCanary,
         );
         return;
       }
@@ -3807,7 +3792,7 @@ ${triage.standingContext}`;
             // Cumulative, continuing from the pre-tool text so the client
             // can keep rendering with replace semantics.
             const combined = fullContent ? `${fullContent}\n\n${followUpContent}` : followUpContent;
-            yield { type: 'content_delta', content: shown(combined) };
+            if (memberlessHandoff) yield { type: 'content_delta', content: shown(combined) };
           }
           // RR-STREAM-ERROR-NO-EFFECTS review SEC-B / FU-FLOW-SAVE-EXECUTED-TOOL-TURN (D-261):
           // A follow-up that ended in an error is NOT finalized as an answer and
@@ -3847,19 +3832,19 @@ ${triage.standingContext}`;
         }
       }
 
-      yield* this.finalizeStreamSession(
+      const honestFollowUp = honest(followUpContent); if (!memberlessHandoff && (honestFollowUp || fullContent)) { const honestPre = fullContent ? honest(fullContent) : ''; const combinedHonest = honestPre ? (honestFollowUp ? `${honestPre}\n\n${honestFollowUp}` : honestPre) : honestFollowUp; if (combinedHonest) yield { type: 'content_delta', content: shown(combinedHonest) }; } yield* this.finalizeStreamSession(
         businessId,
         effectiveSessionId,
         conversationHistory,
         message,
         attachmentContext,
         attachments,
-        shown(followUpContent),
+        shown(honestFollowUp),
         announcedCalls,
         toolResults,
         undefined,
         usage,
-        userId, activeVariantKey,
+        userId, activeVariantKey, turnCanary,
       );
     } catch (error: any) {
       this.logger.error(`Flow stream chat error: ${(error as Error).message}`);
@@ -3890,6 +3875,70 @@ ${triage.standingContext}`;
   }
 
   /**
+   * RR-KEY-RUN-BUDGET: visible tool result for a call beyond the per-turn tool-call cap.
+   * Never silently dropped; `notExecuted` marks that the tool never ran.
+   */
+  private budgetExceededToolResult(toolCallId: string, toolName: string, limit: number): FlowToolResult {
+    const tool = getToolByName(toolName);
+    return {
+      toolCallId,
+      name: toolName,
+      result: null,
+      changedEntities: [],
+      followOnSuggestions: [],
+      family: tool?.family ?? 'crud',
+      riskTier: tool?.riskTier ?? 1,
+      success: false,
+      error: toolCallBudgetExceededMessage(limit),
+      notExecuted: true,
+    };
+  }
+
+  /**
+   * FU-GUARD-CHAT-APPROVAL-HONESTY: await formal approval-item creation so KEY never
+   * replies "added to your approval queue" when the approval-item writer refused or failed.
+   */
+  private async queueFormalApprovalsReply(
+    businessId: string,
+    needsFormalApproval: Array<{ tc: FlowToolCall; decision: GovernanceDecision; proposalId?: string }>,
+    userId?: string,
+  ): Promise<string> {
+    const queuedLines: string[] = [];
+    const refusedLines: string[] = [];
+
+    for (const { tc, decision, proposalId } of needsFormalApproval) {
+      const label = `${this.describeToolCall(tc.name, tc.arguments)} (Tier ${decision.tier}${decision.requiresAdminApproval ? ', admin required' : ''})`;
+      if (proposalId) {
+        queuedLines.push(`• ${label}`);
+        continue;
+      }
+      try {
+        await this.governance.createApprovalItem(businessId, {
+          toolName: tc.name,
+          title: this.describeToolCall(tc.name, tc.arguments),
+          description: `Tier ${decision.tier} action requested via Flow chat — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval`,
+          rationale: decision.reason,
+          inputPayload: tc.arguments,
+          ...(userId ? { userId } : {}),
+        });
+        queuedLines.push(`• ${label}`);
+      } catch (e: unknown) {
+        const reason = e instanceof Error ? e.message : String(e);
+        this.logger.error(`Failed to create approval item for ${tc.name}: ${reason}`);
+        refusedLines.push(`• ${label} — ${reason}`);
+      }
+    }
+
+    if (refusedLines.length === 0) {
+      return `These actions require formal approval and have been added to your approval queue:\n${queuedLines.join('\n')}`;
+    }
+    if (queuedLines.length === 0) {
+      return `I couldn't add these actions to your approval queue:\n${refusedLines.join('\n')}`;
+    }
+    return `These actions require formal approval and have been added to your approval queue:\n${queuedLines.join('\n')}\n\nThese actions could not be added to your approval queue:\n${refusedLines.join('\n')}`;
+  }
+
+  /**
    * Put one chat tool call through the action boundary, when the boundary has
    * adopted its capability (KF-EXEC-ACTION-001).
    *
@@ -3903,9 +3952,9 @@ ${triage.standingContext}`;
     businessId: string,
     tc: FlowToolCall,
     legacy: GovernanceDecision,
-    ctx: KeyDispatchAction,
+    ctx: KeyDispatchAction, turnCanary?: PromptCanary,
   ): Promise<GovernedToolCall> {
-    const boundary = this.getActionBoundary();
+    if (turnCanary && containsPromptCanary(tc.arguments, turnCanary)) { await this.recordPromptLeakEvent(businessId, turnCanary, 'tool_call', tc.name); return { tc, decision: { tier: legacy.tier, allowed: false, requiresQuickConfirm: false, requiresFormalApproval: false, requiresAdminApproval: false, reason: PROMPT_CANARY_REFUSAL_REASON } }; } const boundary = this.getActionBoundary();
     if (!legacy.allowed) return { tc, decision: legacy };
     // V1-84 (FOLLOW3-D16, owner ruling D-40): a call the member's operations scope does not reach is
     // neither proposed for confirmation nor filed for approval. It goes to the executor, which
@@ -6265,7 +6314,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? '', body: parsed.body ?? '', channel, contactName: name };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: `Follow up with ${name}`, body: result.content, channel, contactName: name };
         }
       }
@@ -6295,7 +6344,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? objective, body: parsed.body ?? '', cta: parsed.callToAction ?? '', audience };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: objective, body: result.content, cta: '', audience };
         }
       }
@@ -6332,7 +6381,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? `Payment Reminder - #${invoice.invoiceNumber}`, body: parsed.body ?? '', invoiceNumber: invoice.invoiceNumber, amountDue: Number(invoice.total) };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: `Payment Reminder - #${invoice.invoiceNumber}`, body: result.content, invoiceNumber: invoice.invoiceNumber, amountDue: Number(invoice.total) };
         }
       }
@@ -6360,7 +6409,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { productName: product.name, description: parsed.description ?? '', tagline: parsed.headline ?? product.name };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { productName: product.name, description: result.content, tagline: product.name };
         }
       }
@@ -6401,7 +6450,7 @@ ${triage.standingContext}`;
         try {
           const parsed = JSON.parse(result.content);
           return { subject: parsed.subject ?? `Update: ${project.name}`, body: parsed.body ?? '', projectName: project.name, progress };
-        } catch {
+        } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
           return { subject: `Update: ${project.name}`, body: result.content, projectName: project.name, progress };
         }
       }
@@ -7012,7 +7061,7 @@ ${triage.standingContext}`;
                 metaTitle = parsed.metaTitle ?? undefined;
                 metaDescription = parsed.metaDescription ?? undefined;
                 h1 = parsed.h1 ?? undefined;
-              } catch { /* fall through with no meta changes */ }
+              } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr); /* fall through with no meta changes */ }
             }
             const data: Record<string, string> = {};
             if (metaTitle) { data.metaTitle = metaTitle; applied.metaTitle = metaTitle; }
@@ -9143,8 +9192,8 @@ ${triage.standingContext}`;
     let registry: KeyCortexToolRegistryService;
     try {
       registry = this.moduleRef.get(KeyCortexToolRegistryService, { strict: false });
-    } catch {
-      throw new Error(`${toolName} is unavailable: the cortex registry is not loaded`);
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
+      throw new Error(`${toolName} is unavailable: the cortex registry is not loaded`, { cause: __nfErr });
     }
 
     if (!registry.hasTool(cortexName)) {
@@ -9289,6 +9338,42 @@ ${triage.standingContext}`;
     } catch (err) {
       this.logger.debug(
         `[doNotSay] check skipped: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  /**
+   * RR-KEY-PROMPT-CANARY: record a `key.prompt_leak_detected` BusinessEvent
+   * scoped to `businessId` carrying ONLY the turn id, channel, and optional
+   * tool name — never tool arguments, prompt text, or reply content.
+   */
+  private async recordPromptLeakEvent(
+    businessId: string,
+    canary: PromptCanary,
+    channel: 'tool_call' | 'reply',
+    toolName?: string,
+  ): Promise<void> {
+    try {
+      await this.prisma?.client?.businessEvent?.create?.({
+        data: {
+          businessId,
+          eventType: PROMPT_LEAK_EVENT_TYPE,
+          subjectType: 'flow_turn',
+          subjectId: canary.turnId,
+          actorType: 'ai',
+          actorId: 'key',
+          action: 'block',
+          source: 'ai',
+          metadata: {
+            turnId: canary.turnId,
+            channel,
+            ...(toolName ? { toolName } : {}),
+          },
+        },
+      });
+    } catch (err) {
+      this.logger.warn(
+        `[promptCanary] failed to persist leak event for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
   }
@@ -9549,15 +9634,24 @@ ${triage.standingContext}`;
           continue;
         }
         if (decision.requiresFormalApproval) {
-          await this.governance.createApprovalItem(businessId, {
-            toolName: step.toolName,
-            title: step.action,
-            description: `${step.description ?? step.action} — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval (Tier ${decision.tier})`,
-            rationale: decision.reason,
-            inputPayload: step.inputPayload as Record<string, any> | undefined,
-            planId,
-            planStepId: step.id,
-          });
+          try {
+            await this.governance.createApprovalItem(businessId, {
+              toolName: step.toolName,
+              title: step.action,
+              description: `${step.description ?? step.action} — requires ${decision.requiresAdminApproval ? 'admin' : 'formal'} approval (Tier ${decision.tier})`,
+              rationale: decision.reason,
+              inputPayload: step.inputPayload as Record<string, any> | undefined,
+              planId,
+              planStepId: step.id,
+            });
+          } catch (e: unknown) {
+            const reason = e instanceof Error ? e.message : String(e);
+            this.logger.warn(`Flow executePlan: approval item refused for ${step.toolName} on step ${step.id}: ${reason}`);
+            await this.planner.updateStepStatus(step.id, 'blocked', null, reason);
+            stepsSkipped++;
+            results.push({ stepId: step.id, action: step.action, status: 'blocked', error: reason });
+            continue;
+          }
           await this.planner.updateStepStatus(step.id, 'awaiting_approval');
           stepsSkipped++;
           results.push({ stepId: step.id, action: step.action, status: 'awaiting_approval' });
@@ -9664,11 +9758,16 @@ ${triage.standingContext}`;
     return this.resolveToolSight(businessId);
   }
 
+  private async resolveMemberlessHandoff(businessId: string, userId: string | undefined, envelope: JobRoleEnvelope | undefined, toolSight: KeyToolSight): Promise<{ handoff: boolean; contactRoute: BusinessContactRoute | null }> {
+    if (userId || envelope || memberlessHandoffOffered(toolSight)) return { handoff: true, contactRoute: null };
+    return { handoff: false, contactRoute: await readBusinessContactRoute(this.prisma, businessId) };
+  }
+
   private toolSightOptions() {
     let legacyModules: LegacyModulesService | null;
     try {
       legacyModules = this.moduleRef?.get(LegacyModulesService, { strict: false }) ?? null;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
       legacyModules = null;
     }
     return {

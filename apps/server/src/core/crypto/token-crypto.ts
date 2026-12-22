@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'crypto';
 
 const ALGORITHM = 'aes-256-gcm';
@@ -45,8 +46,8 @@ function parseKeyRing(): ParsedKeyRing | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawRing);
-  } catch {
-    throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a JSON object mapping key IDs to secrets');
+  } catch (__nfErr) { logNonFatalError('token-crypto', __nfErr);
+    throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a JSON object mapping key IDs to secrets', { cause: __nfErr });
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error('Invalid TOKEN_ENCRYPTION_KEY_RING: must be a non-empty JSON object');
@@ -233,7 +234,7 @@ export function inspectTokenKeyVersion(value: string | null | undefined): TokenK
   let activeKeyId: string | null;
   try {
     activeKeyId = parseKeyRing()?.activeKeyId ?? null;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('token-crypto', __nfErr);
     activeKeyId = null;
   }
   const v2 = parseV2Token(value);

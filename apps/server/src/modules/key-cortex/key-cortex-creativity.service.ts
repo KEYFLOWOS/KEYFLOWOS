@@ -46,72 +46,29 @@ import { RedisService } from '../../core/redis/redis.service';
 import { claimOccurrence, utcDateSlot } from '../../core/scheduling/occurrence-claim';
 import { dnaScoresForReader, isFinanceRecommendation, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 
-/* ─────────────────────────── Type Definitions ─────────────────────────── */
+import { CreativityFallbacksDelegate } from './creativity/creativity-fallbacks';
+import { CreativityTechniquesDelegate } from './creativity/creativity-techniques.delegate';
+import type {
+  BrainstormResult,
+  CreativeCategory,
+  CreativeIdea,
+  CreativityTechnique,
+  IdeaStatus,
+  LateralRefame,
+} from './creativity/creativity.types';
 
-export type CreativeCategory = 'product' | 'marketing' | 'operations' | 'pricing' | 'partnership' | 'automation' | 'strategy';
-export type IdeaStatus = 'generated' | 'pending' | 'implemented' | 'rejected' | 'validated' | 'experimenting';
-export type CreativityTechnique =
-  | 'combination'
-  | 'inversion'
-  | 'analogy'
-  | 'constraint_removal'
-  | 'extreme_users'
-  | 'trend_riding'
-  | 'problem_first';
+export type {
+  BrainstormResult,
+  CreativeCategory,
+  CreativeIdea,
+  CreativityTechnique,
+  IdeaStatus,
+  LateralRefame,
+  TrendOpportunity,
+} from './creativity/creativity.types';
 
-export interface CreativeIdea {
-  id: string;
-  title: string;
-  description: string;
-  category: CreativeCategory;
-  novelty: number; // 0–1 how unique?
-  feasibility: number; // 0–1 can we actually do this?
-  estimatedImpact: number; // 0–1 potential business impact
-  implementationSteps: string[];
-  risks: string[];
-  requiredResources: string[];
-  inspiration: string; // what sparked this idea
-  technique: CreativityTechnique;
-  businessId: string;
-  status: IdeaStatus;
-  score: number; // novelty × feasibility × impact
-  generatedAt: Date;
-  implementedAt?: Date;
-  feedback?: string;
-  tags: string[];
-}
 
-/** KeyCortexMemory discriminator for persisted creative ideas. */
 const MEMORY_TYPE_CREATIVE_IDEA = 'creative_idea';
-
-export interface BrainstormResult {
-  prompt: string;
-  ideas: CreativeIdea[];
-  themes: string[];
-  wildcards: CreativeIdea[];
-  favorites: CreativeIdea[];
-  techniquesUsed: CreativityTechnique[];
-  totalIdeasGenerated: number;
-  sessionId: string;
-  generatedAt: Date;
-}
-
-export interface LateralRefame {
-  originalProblem: string;
-  reframe: string;
-  reframeDescription: string;
-  solutions: CreativeIdea[];
-}
-
-export interface TrendOpportunity {
-  trend: string;
-  description: string;
-  relevance: number;
-  actionIdeas: string[];
-  timeframe: string;
-}
-
-/* ─────────────────────────── Service ─────────────────────────── */
 
 @Injectable()
 export class KeyCortexCreativityService {
@@ -146,13 +103,31 @@ export class KeyCortexCreativityService {
     { name: 'Outcome-based pricing', description: 'Charging based on results rather than seats/usage', timeframe: '2-3 years' },
   ];
 
+  private readonly fallbacksDelegate: CreativityFallbacksDelegate;
+  private readonly techniquesDelegate: CreativityTechniquesDelegate;
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly aiUsage: AiUsageService,
     private readonly contextService: KeyCortexContextV2Service,
     private readonly insightService: KeyCortexInsightService,
     @Optional() @Inject(RedisService) private readonly redis?: RedisService,
-  ) {}
+  ) {
+    this.fallbacksDelegate = new CreativityFallbacksDelegate(
+      (partial, businessId, sessionId) =>
+        this.enrichIdea(partial, businessId, sessionId),
+    );
+    this.techniquesDelegate = new CreativityTechniquesDelegate(
+      this.aiUsage,
+      this.logger,
+      this.analogyCompanies,
+      (partial, businessId, sessionId) =>
+        this.enrichIdea(partial, businessId, sessionId),
+      (context) => this.extractBusinessElements(context),
+      (industry, count) => this.selectRelevantTrends(industry, count),
+      this.fallbacksDelegate,
+    );
+  }
 
   /* ═══════════════════════════════════════════════════════════════
      PUBLIC API — Brainstorming
@@ -183,7 +158,7 @@ export class KeyCortexCreativityService {
     const startedAt = Date.now();
     const requestedCount = options?.count ?? 10;
     const enableWildcards = options?.wildcards ?? true;
-    const techniquesToUse = options?.techniques ?? this.allTechniques();
+    const techniquesToUse = options?.techniques ?? this.techniquesDelegate.allTechniques();
 
     this.logger.log(`[Creativity:${sessionId}] 🎨 Brainstorming "${prompt.slice(0, 60)}..." for ${businessId}`);
 
@@ -197,7 +172,7 @@ export class KeyCortexCreativityService {
 
     for (const technique of techniquesToUse) {
       try {
-        const techniqueIdeas = await this.runTechnique(technique, prompt, businessId, businessContext as unknown as Record<string, unknown>, genomeInsights, requestedCount);
+        const techniqueIdeas = await this.techniquesDelegate.runTechnique(technique, prompt, businessId, businessContext as unknown as Record<string, unknown>, genomeInsights, requestedCount);
         allIdeas.push(...techniqueIdeas);
         this.logger.debug(`[Creativity:${sessionId}] Technique "${technique}" generated ${techniqueIdeas.length} ideas`);
       } catch (error) {
@@ -341,9 +316,9 @@ Return JSON:
             sessionId,
           ),
         );
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Fallback: generate ideas using techniques
-      ideas = await this.fallbackStrategyGeneration(businessId, goal, businessContext as unknown as Record<string, unknown>);
+      ideas = await this.fallbacksDelegate.fallbackStrategyGeneration(businessId, goal, businessContext as unknown as Record<string, unknown>);
     }
 
     // 5. Score and rank
@@ -449,7 +424,7 @@ Return JSON:
         );
       } catch (error) {
         this.logger.warn(`Lateral reframe "${reframe.reframe}" failed: ${error instanceof Error ? error.message : String(error)}`);
-        reframe.solutions = this.fallbackLateralSolutions(problem, reframe.reframe, businessId, sessionId);
+        reframe.solutions = this.fallbacksDelegate.fallbackLateralSolutions(problem, reframe.reframe, businessId, sessionId);
       }
     }
 
@@ -510,7 +485,7 @@ Return JSON:
     // Update database
     try {
       // model absent from schema.prisma; call short-circuited to undefined and never ran
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       // Table may not exist
     }
 
@@ -602,7 +577,7 @@ explanations this signal suggests. Ground every idea in the business's own data.
           if (parsed.description) {
             out.push({ description: parsed.description, confidence: row.confidence });
           }
-        } catch {
+        } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
           // one malformed row must not lose the rest
         }
       }
@@ -616,550 +591,6 @@ explanations this signal suggests. Ground every idea in the business's own data.
     }
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     PRIVATE — 7 CREATIVITY TECHNIQUES
-     ═══════════════════════════════════════════════════════════════ */
-
-  private allTechniques(): CreativityTechnique[] {
-    return ['combination', 'inversion', 'analogy', 'constraint_removal', 'extreme_users', 'trend_riding', 'problem_first'];
-  }
-
-  private async runTechnique(
-    technique: CreativityTechnique,
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    genomeInsights: string[],
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    switch (technique) {
-      case 'combination':
-        return this.techniqueCombination(prompt, businessId, businessContext, genomeInsights, count);
-      case 'inversion':
-        return this.techniqueInversion(prompt, businessId, businessContext, count);
-      case 'analogy':
-        return this.techniqueAnalogy(prompt, businessId, businessContext, count);
-      case 'constraint_removal':
-        return this.techniqueConstraintRemoval(prompt, businessId, businessContext, count);
-      case 'extreme_users':
-        return this.techniqueExtremeUsers(prompt, businessId, businessContext, count);
-      case 'trend_riding':
-        return this.techniqueTrendRiding(prompt, businessId, businessContext, count);
-      case 'problem_first':
-        return this.techniqueProblemFirst(prompt, businessId, businessContext, count);
-      default:
-        return [];
-    }
-  }
-
-  /**
-   * TECHNIQUE 1: COMBINATION
-   * "What if we combined X + Y?"
-   * Examples: Uber = taxis + smartphones, Netflix = movies + subscription
-   */
-  private async techniqueCombination(
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    genomeInsights: string[],
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    const businessElements = this.extractBusinessElements(businessContext);
-
-    const aiPrompt = `You are using the COMBINATION creativity technique.
-
-PROMPT: ${prompt}
-
-Business elements available:
-${businessElements.join(', ')}
-
-Genome insights:
-${genomeInsights.slice(0, 5).join('\n')}
-
-Generate ${count} ideas that combine TWO or more of these elements in novel ways.
-Think: What unlikely combinations could create something new?
-
-Return JSON:
-[{
-  "title": "...",
-  "description": "...",
-  "category": "product|marketing|operations|pricing|partnership|automation|strategy",
-  "novelty": 0.0-1.0,
-  "feasibility": 0.0-1.0,
-  "estimatedImpact": 0.0-1.0,
-  "implementationSteps": ["..."],
-  "risks": ["..."],
-  "requiredResources": ["..."],
-  "inspiration": "Combined X + Y"
-}]`;
-
-    try {
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'creativity-combination',
-        {
-          messages: [{ role: 'user' as const, content: aiPrompt }],
-        temperature: 0.85, maxTokens: 2500
-        },
-      );
-
-      const parsed = JSON.parse(response.content ?? '[]') as Array<{
-        title: string;
-        description: string;
-        category: string;
-        novelty: number;
-        feasibility: number;
-        estimatedImpact: number;
-        implementationSteps: string[];
-        risks: string[];
-        requiredResources: string[];
-        inspiration: string;
-      }>;
-
-      return parsed.map((p) =>
-        this.enrichIdea({ ...p, technique: 'combination', tags: ['combination', 'creative'] }, businessId),
-      );
-    } catch {
-      return this.fallbackCombinationIdeas(businessId, prompt, businessElements);
-    }
-  }
-
-  /**
-   * TECHNIQUE 2: INVERSION
-   * "What if we did the OPPOSITE?"
-   * Examples: Netflix = no late fees, Dollar Shave Club = no retail
-   */
-  private async techniqueInversion(
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    const currentApproach = (businessContext?.currentApproach as string) ?? (businessContext?.businessModel as string) ?? 'current approach';
-
-    const aiPrompt = `You are using the INVERSION creativity technique.
-
-PROMPT: ${prompt}
-Current approach: ${currentApproach}
-
-Generate ${count} ideas by doing the EXACT OPPOSITE of what is normally done.
-Think: What if we removed the most important feature? What if we charged the opposite way?
-What if we targeted the opposite customer?
-
-Return JSON:
-[{
-  "title": "...",
-  "description": "...",
-  "category": "product|marketing|operations|pricing|partnership|automation|strategy",
-  "novelty": 0.0-1.0,
-  "feasibility": 0.0-1.0,
-  "estimatedImpact": 0.0-1.0,
-  "implementationSteps": ["..."],
-  "risks": ["..."],
-  "requiredResources": ["..."],
-  "inspiration": "Opposite of: ${currentApproach}"
-}]`;
-
-    try {
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'creativity-inversion',
-        {
-          messages: [{ role: 'user' as const, content: aiPrompt }],
-        temperature: 0.9, maxTokens: 2500
-        },
-      );
-
-      const parsed = JSON.parse(response.content ?? '[]') as Array<{
-        title: string;
-        description: string;
-        category: string;
-        novelty: number;
-        feasibility: number;
-        estimatedImpact: number;
-        implementationSteps: string[];
-        risks: string[];
-        requiredResources: string[];
-        inspiration: string;
-      }>;
-
-      return parsed.map((p) => this.enrichIdea({ ...p, technique: 'inversion', tags: ['inversion', 'opposite'] }, businessId));
-    } catch {
-      return this.fallbackInversionIdeas(businessId, prompt, currentApproach as string);
-    }
-  }
-
-  /**
-   * TECHNIQUE 3: ANALOGY
-   * "What would Amazon/Apple/Tesla do?"
-   * Transfer patterns from one domain to another.
-   */
-  private async techniqueAnalogy(
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    // Pick 3 random analogy companies
-    const shuffled = [...this.analogyCompanies].sort(() => Math.random() - 0.5);
-    const selected = shuffled.slice(0, 3);
-
-    const ideas: CreativeIdea[] = [];
-
-    for (const company of selected) {
-      const aiPrompt = `You are using the ANALOGY creativity technique.
-
-PROMPT: ${prompt}
-
-Apply ${company.name}'s principles to this problem:
-${company.principles.map((p) => `- ${p}`).join('\n')}
-
-What would ${company.name} do? Generate ${Math.ceil(count / 3)} ideas.
-
-Return JSON:
-[{
-  "title": "...",
-  "description": "...",
-  "category": "product|marketing|operations|pricing|partnership|automation|strategy",
-  "novelty": 0.0-1.0,
-  "feasibility": 0.0-1.0,
-  "estimatedImpact": 0.0-1.0,
-  "implementationSteps": ["..."],
-  "risks": ["..."],
-  "requiredResources": ["..."],
-  "inspiration": "What ${company.name} would do: ${company.principles.join(', ')}"
-}]`;
-
-      try {
-        const response = await this.aiUsage.trackAndComplete(
-          businessId,
-          undefined,
-          'creativity-analogy',
-          {
-            messages: [{ role: 'user' as const, content: aiPrompt }],
-          temperature: 0.8, maxTokens: 2000
-          },
-        );
-
-        const parsed = JSON.parse(response.content ?? '[]') as Array<{
-          title: string;
-          description: string;
-          category: string;
-          novelty: number;
-          feasibility: number;
-          estimatedImpact: number;
-          implementationSteps: string[];
-          risks: string[];
-          requiredResources: string[];
-          inspiration: string;
-        }>;
-
-        ideas.push(...parsed.map((p) => this.enrichIdea({ ...p, technique: 'analogy', tags: ['analogy', company.name] }, businessId)));
-      } catch {
-        ideas.push(
-          ...this.fallbackAnalogyIdea(businessId, company.name, company.principles),
-        );
-      }
-    }
-
-    return ideas;
-  }
-
-  /**
-   * TECHNIQUE 4: CONSTRAINT REMOVAL
-   * "What if money/time/technology were unlimited?"
-   * Dream big, then scale back to reality.
-   */
-  private async techniqueConstraintRemoval(
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    const constraints = ['money', 'time', 'technology', 'talent', 'market size', 'regulations'];
-
-    const aiPrompt = `You are using the CONSTRAINT REMOVAL creativity technique.
-
-PROMPT: ${prompt}
-
-Imagine ALL these constraints were removed: ${constraints.join(', ')}.
-You have unlimited resources. What would you build?
-
-Generate ${count} unconstrained ideas, then note how each could be adapted
-to work with realistic constraints.
-
-Return JSON:
-[{
-  "title": "...",
-  "description": "... (include unconstrained vision + realistic adaptation)",
-  "category": "product|marketing|operations|pricing|partnership|automation|strategy",
-  "novelty": 0.0-1.0,
-  "feasibility": 0.0-1.0,
-  "estimatedImpact": 0.0-1.0,
-  "implementationSteps": ["..."],
-  "risks": ["..."],
-  "requiredResources": ["..."],
-  "inspiration": "Unconstrained: unlimited ${constraints[Math.floor(Math.random() * constraints.length)]}"
-}]`;
-
-    try {
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'creativity-constraint-removal',
-        {
-          messages: [{ role: 'user' as const, content: aiPrompt }],
-        temperature: 0.95, maxTokens: 2500
-        },
-      );
-
-      const parsed = JSON.parse(response.content ?? '[]') as Array<{
-        title: string;
-        description: string;
-        category: string;
-        novelty: number;
-        feasibility: number;
-        estimatedImpact: number;
-        implementationSteps: string[];
-        risks: string[];
-        requiredResources: string[];
-        inspiration: string;
-      }>;
-
-      return parsed.map((p) => this.enrichIdea({ ...p, technique: 'constraint_removal', tags: ['unconstrained', 'blue-sky'] }, businessId));
-    } catch {
-      return this.fallbackConstraintRemovalIdeas(businessId, prompt, count);
-    }
-  }
-
-  /**
-   * TECHNIQUE 5: EXTREME USERS
-   * "What would a power user want? A first-timer?"
-   * Design for the extremes, cover the middle.
-   */
-  private async techniqueExtremeUsers(
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    const userTypes = [
-      { name: 'power_user', description: 'Uses your product 10× per day, knows every feature, has complex workflows' },
-      { name: 'first_timer', description: 'Never used your product before, easily confused, needs hand-holding' },
-      { name: 'enterprise_buyer', description: 'CTO evaluating your product for 10,000 employees, needs compliance, security, SLAs' },
-      { name: 'price_sensitive', description: 'Will switch for $5 cheaper, uses only free features' },
-    ];
-
-    const ideas: CreativeIdea[] = [];
-    const perUserType = Math.ceil(count / userTypes.length);
-
-    for (const userType of userTypes) {
-      const aiPrompt = `You are using the EXTREME USERS creativity technique.
-
-PROMPT: ${prompt}
-
-Design for this extreme user: ${userType.name}
-Description: ${userType.description}
-
-Generate ${perUserType} ideas that would DELIGHT this specific user type.
-Don't average — go to the extreme.
-
-Return JSON:
-[{
-  "title": "...",
-  "description": "...",
-  "category": "product|marketing|operations|pricing|partnership|automation|strategy",
-  "novelty": 0.0-1.0,
-  "feasibility": 0.0-1.0,
-  "estimatedImpact": 0.0-1.0,
-  "implementationSteps": ["..."],
-  "risks": ["..."],
-  "requiredResources": ["..."],
-  "inspiration": "Designed for ${userType.name}: ${userType.description}"
-}]`;
-
-      try {
-        const response = await this.aiUsage.trackAndComplete(
-          businessId,
-          undefined,
-          'creativity-extreme-users',
-          {
-            messages: [{ role: 'user' as const, content: aiPrompt }],
-          temperature: 0.85, maxTokens: 2000
-          },
-        );
-
-        const parsed = JSON.parse(response.content ?? '[]') as Array<{
-          title: string;
-          description: string;
-          category: string;
-          novelty: number;
-          feasibility: number;
-          estimatedImpact: number;
-          implementationSteps: string[];
-          risks: string[];
-          requiredResources: string[];
-          inspiration: string;
-        }>;
-
-        ideas.push(...parsed.map((p) => this.enrichIdea({ ...p, technique: 'extreme_users', tags: ['extreme-user', userType.name] }, businessId)));
-      } catch {
-        ideas.push(this.fallbackExtremeUserIdea(businessId, userType.name, userType.description));
-      }
-    }
-
-    return ideas;
-  }
-
-  /**
-   * TECHNIQUE 6: TREND RIDING
-   * "What emerging trends can we exploit?"
-   * Ride the wave rather than swimming against it.
-   */
-  private async techniqueTrendRiding(
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    // Select top 5 most relevant trends
-    const industry = (businessContext?.industry as string) ?? 'general';
-    const relevantTrends = this.selectRelevantTrends(industry, 5);
-
-    const ideas: CreativeIdea[] = [];
-    const perTrend = Math.ceil(count / relevantTrends.length);
-
-    for (const trend of relevantTrends) {
-      const aiPrompt = `You are using the TREND RIDING creativity technique.
-
-PROMPT: ${prompt}
-
-Ride this emerging trend: ${trend.name}
-Description: ${trend.description}
-Timeframe: ${trend.timeframe}
-
-Generate ${perTrend} ideas for how this business can exploit this trend.
-Be specific about HOW the trend creates opportunity.
-
-Return JSON:
-[{
-  "title": "...",
-  "description": "...",
-  "category": "product|marketing|operations|pricing|partnership|automation|strategy",
-  "novelty": 0.0-1.0,
-  "feasibility": 0.0-1.0,
-  "estimatedImpact": 0.0-1.0,
-  "implementationSteps": ["..."],
-  "risks": ["..."],
-  "requiredResources": ["..."],
-  "inspiration": "Riding trend: ${trend.name} (${trend.timeframe})"
-}]`;
-
-      try {
-        const response = await this.aiUsage.trackAndComplete(
-          businessId,
-          undefined,
-          'creativity-trend-riding',
-          {
-            messages: [{ role: 'user' as const, content: aiPrompt }],
-          temperature: 0.8, maxTokens: 2000
-          },
-        );
-
-        const parsed = JSON.parse(response.content ?? '[]') as Array<{
-          title: string;
-          description: string;
-          category: string;
-          novelty: number;
-          feasibility: number;
-          estimatedImpact: number;
-          implementationSteps: string[];
-          risks: string[];
-          requiredResources: string[];
-          inspiration: string;
-        }>;
-
-        ideas.push(...parsed.map((p) => this.enrichIdea({ ...p, technique: 'trend_riding', tags: ['trend', trend.name] }, businessId)));
-      } catch {
-        ideas.push(this.fallbackTrendIdea(businessId, trend));
-      }
-    }
-
-    return ideas;
-  }
-
-  /**
-   * TECHNIQUE 7: PROBLEM FIRST
-   * "What's the biggest unsolved customer problem?"
-   * Start from pain, work backwards to solution.
-   */
-  private async techniqueProblemFirst(
-    prompt: string,
-    businessId: string,
-    businessContext: Record<string, unknown>,
-    count: number,
-  ): Promise<CreativeIdea[]> {
-    const aiPrompt = `You are using the PROBLEM-FIRST creativity technique.
-
-PROMPT: ${prompt}
-
-Instead of brainstorming solutions, first identify the DEEPEST, most
-PAINFUL unsolved problems your customers face. Then generate solutions
-for each problem.
-
-Follow this structure:
-1. What are customers complaining about most?
-2. What do they WISH your product could do?
-3. What workaround are they using instead?
-4. What would make them cry tears of joy if solved?
-
-Generate ${count} ideas — each solving a different deep problem.
-
-Return JSON:
-[{
-  "title": "...",
-  "description": "Problem: ...\nSolution: ...",
-  "category": "product|marketing|operations|pricing|partnership|automation|strategy",
-  "novelty": 0.0-1.0,
-  "feasibility": 0.0-1.0,
-  "estimatedImpact": 0.0-1.0,
-  "implementationSteps": ["..."],
-  "risks": ["..."],
-  "requiredResources": ["..."],
-  "inspiration": "Solving: [the deep problem this addresses]"
-}]`;
-
-    try {
-      const response = await this.aiUsage.trackAndComplete(
-        businessId,
-        undefined,
-        'creativity-problem-first',
-        {
-          messages: [{ role: 'user' as const, content: aiPrompt }],
-        temperature: 0.85, maxTokens: 2500
-        },
-      );
-
-      const parsed = JSON.parse(response.content ?? '[]') as Array<{
-        title: string;
-        description: string;
-        category: string;
-        novelty: number;
-        feasibility: number;
-        estimatedImpact: number;
-        implementationSteps: string[];
-        risks: string[];
-        requiredResources: string[];
-        inspiration: string;
-      }>;
-
-      return parsed.map((p) => this.enrichIdea({ ...p, technique: 'problem_first', tags: ['problem-first', 'customer-pain'] }, businessId));
-    } catch {
-      return this.fallbackProblemFirstIdeas(businessId, prompt, count);
-    }
-  }
 
   /* ═══════════════════════════════════════════════════════════════
      PRIVATE — SCORING & ENRICHMENT
@@ -1270,7 +701,7 @@ Return JSON:
           ),
       };
       return Object.entries(visible).map(([k, v]) => `${k}: ${JSON.stringify(v).slice(0, 200)}`);
-    } catch {
+    } catch (err) { this.logger.warn(`[key-cortex-creativity.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return [];
     }
   }
@@ -1345,323 +776,11 @@ Return JSON:
   }
 
   /* ═══════════════════════════════════════════════════════════════
-     PRIVATE — FALLBACK GENERATORS
-     ═══════════════════════════════════════════════════════════════ */
-
-  private fallbackCombinationIdeas(businessId: string, prompt: string, elements: string[]): CreativeIdea[] {
-    if (elements.length < 2) return [];
-
-    const ideas: CreativeIdea[] = [];
-    for (let i = 0; i < Math.min(elements.length - 1, 3); i++) {
-      const a = elements[i];
-      const b = elements[i + 1];
-      ideas.push(
-        this.enrichIdea(
-          {
-            title: `Combine ${a} + ${b}`,
-            description: `What if we integrated ${a} directly with ${b}? This combination could create a unique value proposition that neither element provides alone. Inspired by: ${prompt}`,
-            category: 'product',
-            novelty: 0.6,
-            feasibility: 0.5,
-            estimatedImpact: 0.6,
-            implementationSteps: [`Map ${a} and ${b} integration points`, 'Build prototype integration', 'Test with 5 customers', 'Measure combined value metric', 'Scale if validated'],
-            risks: ['Integration complexity', 'May cannibalize existing usage'],
-            requiredResources: ['Engineering: 2-3 weeks', 'Design: 1 week'],
-            inspiration: `Combination: ${a} + ${b}`,
-            technique: 'combination',
-            tags: ['combination', a, b],
-          },
-          businessId,
-        ),
-      );
-    }
-    return ideas;
-  }
-
-  private fallbackInversionIdeas(businessId: string, prompt: string, currentApproach: string): CreativeIdea[] {
-    return [
-      this.enrichIdea(
-        {
-          title: `The Opposite: No ${currentApproach}`,
-          description: `What if we completely eliminated ${currentApproach} and did the opposite? Instead of pushing, we pull. Instead of charging, we give away. Inspired by: ${prompt}`,
-          category: 'strategy',
-          novelty: 0.75,
-          feasibility: 0.25,
-          estimatedImpact: 0.7,
-          implementationSteps: ['Define the exact opposite approach', 'Identify 3 businesses that succeeded with this inversion', 'Model the unit economics', 'Run a 30-day experiment', 'Measure against current approach'],
-          risks: ['Counter-intuitive to stakeholders', 'Short-term revenue impact'],
-          requiredResources: ['Leadership buy-in', 'Experiment budget'],
-          inspiration: `Inversion: opposite of ${currentApproach}`,
-          technique: 'inversion',
-          tags: ['inversion', 'opposite'],
-        },
-        businessId,
-      ),
-    ];
-  }
-
-  private fallbackAnalogyIdea(businessId: string, company: string, principles: string[]): CreativeIdea[] {
-    return [
-      this.enrichIdea(
-        {
-          title: `${company}-Style ${principles[0] ?? 'Approach'}`,
-          description: `Apply ${company}'s principle of "${principles[0] ?? 'excellence'}" to our business. What would change if we truly embodied this principle?`,
-          category: 'strategy',
-          novelty: 0.5,
-          feasibility: 0.6,
-          estimatedImpact: 0.5,
-          implementationSteps: [`Research how ${company} implements this principle`, 'Identify 3 applications in our business', 'Prioritize by impact', 'Implement top priority', 'Measure results'],
-          risks: ['May not fit our context', 'Requires cultural shift'],
-          requiredResources: ['Research: 3 days', 'Implementation: varies'],
-          inspiration: `Analogy: ${company} (${principles.join(', ')})`,
-          technique: 'analogy',
-          tags: ['analogy', company],
-        },
-        businessId,
-      ),
-    ];
-  }
-
-  private fallbackConstraintRemovalIdeas(businessId: string, prompt: string, count: number): CreativeIdea[] {
-    const ideas: CreativeIdea[] = [];
-    const constraints = ['money', 'time', 'technology', 'talent'];
-
-    for (let i = 0; i < Math.min(count, constraints.length); i++) {
-      ideas.push(
-        this.enrichIdea(
-          {
-            title: `Unlimited ${constraints[i]} Vision`,
-            description: `If ${constraints[i]} were unlimited: ${prompt}. What would we build? Then scale back to a realistic MVP.`,
-            category: 'strategy',
-            novelty: 0.7,
-            feasibility: 0.3,
-            estimatedImpact: 0.7,
-            implementationSteps: [`Dream: unlimited ${constraints[i]}`, 'Document the vision', 'Identify the core value', 'Build MVP with current resources', 'Validate and iterate'],
-            risks: ['Reality check may demotivate', 'Scope creep risk'],
-            requiredResources: ['Workshop: 2 hours', 'MVP: 2-4 weeks'],
-            inspiration: `Unconstrained: unlimited ${constraints[i]}`,
-            technique: 'constraint_removal',
-            tags: ['unconstrained', 'blue-sky'],
-          },
-          businessId,
-        ),
-      );
-    }
-    return ideas;
-  }
-
-  private fallbackExtremeUserIdea(businessId: string, userType: string, description: string): CreativeIdea {
-    return this.enrichIdea(
-      {
-        title: `Extreme ${userType} Feature`,
-        description: `Design a feature specifically for the extreme ${userType}: ${description}. What would make them absolutely love us?`,
-        category: 'product',
-        novelty: 0.6,
-        feasibility: 0.45,
-        estimatedImpact: 0.55,
-        implementationSteps: [`Interview 3 ${userType} users`, 'Identify top pain point', 'Design extreme solution', 'Build MVP', 'Test with extreme users'],
-        risks: ['May not appeal to average user', 'Narrow market'],
-        requiredResources: ['User research: 1 week', 'Engineering: 2-3 weeks'],
-        inspiration: `Designed for ${userType}: ${description}`,
-        technique: 'extreme_users',
-        tags: ['extreme-user', userType],
-      },
-      businessId,
-    );
-  }
-
-  private fallbackTrendIdea(businessId: string, trend: { name: string; description: string; timeframe: string }): CreativeIdea {
-    return this.enrichIdea(
-      {
-        title: `Ride: ${trend.name}`,
-        description: `Exploit the emerging trend of ${trend.name}: ${trend.description}. Timeframe: ${trend.timeframe}.`,
-        category: 'strategy',
-        novelty: 0.55,
-        feasibility: 0.5,
-        estimatedImpact: 0.6,
-        implementationSteps: [`Research ${trend.name} in our industry`, 'Identify first-mover opportunity', 'Build quick prototype', 'Launch to early adopters', 'Iterate based on feedback'],
-        risks: ['Trend may not materialize', 'Competition may move faster'],
-        requiredResources: ['Research: 3 days', 'Prototype: 2-4 weeks'],
-        inspiration: `Riding trend: ${trend.name} (${trend.timeframe})`,
-        technique: 'trend_riding',
-        tags: ['trend', trend.name],
-      },
-      businessId,
-    );
-  }
-
-  private fallbackProblemFirstIdeas(businessId: string, prompt: string, count: number): CreativeIdea[] {
-    const ideas: CreativeIdea[] = [];
-    const problems = [
-      'customers spending too much time on manual tasks',
-      'customers not getting value fast enough',
-      'customers struggling to justify cost to stakeholders',
-      'customers unable to integrate with their existing tools',
-    ];
-
-    for (let i = 0; i < Math.min(count, problems.length); i++) {
-      ideas.push(
-        this.enrichIdea(
-          {
-            title: `Solve: ${problems[i].slice(0, 40)}`,
-            description: `Deep problem: ${problems[i]}. ${prompt}. How can we make this problem disappear entirely?`,
-            category: 'product',
-            novelty: 0.5,
-            feasibility: 0.55,
-            estimatedImpact: 0.65,
-            implementationSteps: [`Interview 5 customers about ${problems[i]}`, 'Quantify the pain', 'Design solution', 'Prototype and test', 'Ship and measure relief'],
-            risks: ['Problem may be symptoms of larger issue', 'Solution may create new problems'],
-            requiredResources: ['Customer interviews: 3 days', 'Engineering: 2-4 weeks'],
-            inspiration: `Solving: ${problems[i]}`,
-            technique: 'problem_first',
-            tags: ['problem-first', 'customer-pain'],
-          },
-          businessId,
-        ),
-      );
-    }
-    return ideas;
-  }
-
-  private fallbackStrategyGeneration(
-    businessId: string,
-    goal: string,
-    businessContext: Record<string, unknown>,
-  ): Promise<CreativeIdea[]> {
-    const ideas = [
-      this.enrichIdea(
-        {
-          title: `AI-Powered ${goal.slice(0, 30)}`,
-          description: `Leverage AI to accelerate ${goal}. Use automation and personalization to achieve goals faster and at scale. Context: ${businessContext?.name ?? 'business'} in ${businessContext?.industry ?? 'industry'}.`,
-          category: 'automation',
-          novelty: 0.6,
-          feasibility: 0.5,
-          estimatedImpact: 0.7,
-          implementationSteps: ['Audit current manual processes', 'Identify AI automation opportunities', 'Implement top 3 automations', 'Measure time savings', 'Scale successful automations'],
-          risks: ['AI quality may not meet standards', 'Requires training data'],
-          requiredResources: ['AI platform access', 'Engineering: 3-4 weeks'],
-          inspiration: 'AI automation trend + business context',
-          technique: 'combination',
-          tags: ['AI', 'automation', 'strategy'],
-        },
-        businessId,
-      ),
-      this.enrichIdea(
-        {
-          title: 'Community-Led Growth Loop',
-          description: `Build a community of power users who help each other achieve ${goal}. Community members become advocates, reducing CAC and increasing retention.`,
-          category: 'marketing',
-          novelty: 0.65,
-          feasibility: 0.55,
-          estimatedImpact: 0.75,
-          implementationSteps: ['Identify 10 power users', 'Create community platform', 'Seed with valuable content', 'Enable peer-to-peer support', 'Reward top contributors'],
-          risks: ['Community may not engage', 'Requires ongoing moderation'],
-          requiredResources: ['Community platform', 'Community manager: 0.5 FTE'],
-          inspiration: 'Trend riding: community-led growth',
-          technique: 'trend_riding',
-          tags: ['community', 'growth', 'marketing'],
-        },
-        businessId,
-      ),
-      this.enrichIdea(
-        {
-          title: 'Reverse the Funnel',
-          description: `Instead of chasing leads for ${goal}, make leads chase you. Create irresistible content/tools that attract inbound interest.`,
-          category: 'marketing',
-          novelty: 0.7,
-          feasibility: 0.4,
-          estimatedImpact: 0.8,
-          implementationSteps: ['Identify biggest customer pain point', 'Create free tool solving it', 'Gate with email capture', 'Nurture captured leads', 'Convert to paid'],
-          risks: ['Free tool may cannibalize paid product', 'Long payback period'],
-          requiredResources: ['Engineering: 4-6 weeks', 'Content: 2 weeks'],
-          inspiration: 'Inversion: make customers come to you',
-          technique: 'inversion',
-          tags: ['inbound', 'content', 'growth'],
-        },
-        businessId,
-      ),
-      this.enrichIdea(
-        {
-          title: 'Strategic Partnership Channel',
-          description: `Partner with complementary businesses to co-sell or integrate. Leverage their customer base to accelerate ${goal}.`,
-          category: 'partnership',
-          novelty: 0.5,
-          feasibility: 0.6,
-          estimatedImpact: 0.7,
-          implementationSteps: ['Map complementary businesses', 'Rank by customer overlap', 'Reach out to top 10', 'Negotiate pilot partnership', 'Scale successful partnerships'],
-          risks: ['Partner dependency', 'Revenue sharing complexity'],
-          requiredResources: ['BD lead: 0.5 FTE', 'Integration: 2-4 weeks'],
-          inspiration: 'Analogy: Airbnb partnership model',
-          technique: 'analogy',
-          tags: ['partnership', 'growth', 'channel'],
-        },
-        businessId,
-      ),
-      this.enrichIdea(
-        {
-          title: 'Outcome-Based Pricing Pivot',
-          description: `Switch from seat-based to outcome-based pricing. Charge only when customers achieve ${goal}. Aligns incentives and reduces buyer risk.`,
-          category: 'pricing',
-          novelty: 0.8,
-          feasibility: 0.3,
-          estimatedImpact: 0.85,
-          implementationSteps: ['Define measurable outcome metric', 'Model unit economics', 'Build outcome tracking', 'Pilot with 3 customers', 'Iterate pricing model'],
-          risks: ['Revenue unpredictability', 'Outcome attribution complexity'],
-          requiredResources: ['Finance modeling: 1 week', 'Engineering: 3-4 weeks'],
-          inspiration: 'Trend riding: outcome-based pricing',
-          technique: 'trend_riding',
-          tags: ['pricing', 'innovation', 'model'],
-        },
-        businessId,
-      ),
-    ];
-
-    return Promise.resolve(ideas);
-  }
-
-  private fallbackLateralSolutions(problem: string, reframe: string, businessId: string, sessionId: string): CreativeIdea[] {
-    const reframeDescriptions: Record<string, string> = {
-      scale_up: 'At massive scale, this becomes a distribution/infrastructure problem.',
-      resource_flip: 'With the constraint flipped, the bottleneck moves elsewhere.',
-      benefit_flip: 'This problem signals unmet demand we can capture.',
-    };
-
-    return [
-      this.enrichIdea(
-        {
-          title: `${reframe} Solution for ${problem.slice(0, 30)}`,
-          description: `${reframeDescriptions[reframe] ?? 'Reframed solution'} Apply lateral thinking to transform this problem into an opportunity.`,
-          category: 'strategy',
-          novelty: 0.6,
-          feasibility: 0.45,
-          estimatedImpact: 0.6,
-          implementationSteps: ['Validate reframe assumption', 'Design solution for reframed problem', 'Test with users', 'Iterate'],
-          risks: ['Reframe may not hold', 'Solution may miss original problem'],
-          requiredResources: ['Research: 2-3 days'],
-          inspiration: `Lateral thinking: ${reframe} reframe`,
-          technique: 'problem_first',
-          tags: ['lateral-thinking', reframe],
-        },
-        businessId,
-        sessionId,
-      ),
-    ];
-  }
-
-  /* ═══════════════════════════════════════════════════════════════
      PRIVATE — PERSISTENCE & HELPERS
      ═══════════════════════════════════════════════════════════════ */
 
   /**
    * Persist generated ideas so they survive the process that thought of them.
-   *
-   * The database half of this was a dead loop with a comment explaining that
-   * the model was absent from schema.prisma. Everything this service produced
-   * lived only in `creativeHistory`, an in-memory Map — so every idea, from
-   * every brainstorm, novel-strategy run and lateral-thinking reframe, was lost
-   * on restart. 1,596 lines and a real model call per invocation, leaving
-   * nothing behind.
-   *
    * Stored in KeyCortexMemory, which already has the shape needed (type
    * discriminator, free-form value, confidence), so no schema migration is
    * required. Called from brainstorm, generateNovelStrategy and

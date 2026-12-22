@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { BadRequestException, Inject, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { createHmac, randomBytes } from 'crypto';
@@ -285,7 +287,7 @@ export class MicrosoftOAuthService {
       const state: OAuthState = JSON.parse(payload);
       if (state.exp < Date.now()) return null;
       return state;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[microsoft-oauth.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }

@@ -313,6 +313,11 @@
       "packet": "V1-06-BK-BASELINE-PARITY"
     },
     {
+      "prefix": "v06k_",
+      "owner": "apps/server/test/cursor-paging-keyset.integration.test.ts",
+      "packet": "V1-06 (FU-L-006 CURSOR-PAGING-KEYSET)"
+    },
+    {
       "prefix": "v09a_",
       "owner": "apps/server/test/key-command-ask-governed.integration.test.ts",
       "packet": "V1-09-KEY-COMMAND-GOVERNED"
@@ -623,9 +628,19 @@
       "packet": "V1-72 (RR-WEBHOOK-INGRESS-CENSUS)"
     },
     {
+      "prefix": "v72e_",
+      "owner": "apps/server/test/key-action-boundary-health.integration.test.ts",
+      "packet": "V1-72 (RR-HEALTH-TIGHTENS-CONTROL)"
+    },
+    {
       "prefix": "v72p_",
       "owner": "apps/server/test/job-tenant-context.integration.test.ts",
       "packet": "V1-72 (RR-JOB-TENANT-CONTEXT)"
+    },
+    {
+      "prefix": "v72q_",
+      "owner": "apps/server/test/change-order-decisions.integration.test.ts",
+      "packet": "V1-72 (RR-CHANGE-ORDER-APPROVE-COMMAND)"
     },
     {
       "prefix": "v80m_",
@@ -1153,6 +1168,11 @@
       "packet": "V1-71 (FU-MEMORY-COPIES-REWRITE)"
     },
     {
+      "prefix": "v71q_",
+      "owner": "apps/server/test/temporal-memory-duplicates-cleanup.integration.test.ts",
+      "packet": "V1-71 (MEM-TEMPORAL-EMBED-DEDUP)"
+    },
+    {
       "prefix": "v63j_",
       "owner": "apps/server/test/contact-audit-durable.integration.test.ts",
       "packet": "V1-63 (TOF-CONTACT-AUDIT-AWAIT)"
@@ -1293,6 +1313,11 @@
       "packet": "V1-66 (W11-CALLS-LIST-PAGING)"
     },
     {
+      "prefix": "v66j_",
+      "owner": "apps/server/test/order-metadata-writers.integration.test.ts",
+      "packet": "V1-66 (W11-ORDER-METADATA-WRITERS)"
+    },
+    {
       "prefix": "v66k_",
       "owner": "apps/server/test/census-v1-a.integration.test.ts",
       "packet": "V1-66 (SWP-CENSUS-V1-A)"
@@ -1301,6 +1326,11 @@
       "prefix": "v66m_",
       "owner": "apps/server/test/census-marketplace.integration.test.ts",
       "packet": "V1-66 (SWP-CENSUS-MARKETPLACE)"
+    },
+    {
+      "prefix": "v68a_",
+      "owner": "apps/server/test/v1-scheduler-run.integration.test.ts",
+      "packet": "V1-68 (GATE-SCHEDULER-RUN)"
     },
     {
       "prefix": "v63h_",
@@ -1350,6 +1380,11 @@
       "prefix": "v72x_",
       "owner": "apps/server/test/contact-export-retention.integration.test.ts",
       "packet": "V1-72 (RR-RETENTION-EXPIRED-EXPORTS)"
+    },
+    {
+      "prefix": "v72y_",
+      "owner": "apps/server/test/gdpr-erasure-two-step.integration.test.ts",
+      "packet": "V1-72 (RR-ERASE-BUSINESS-TWO-STEP)"
     },
     {
       "prefix": "v71w_",
@@ -1842,6 +1877,11 @@
       "packet": "V1-28 (BOOKING-DEPOSIT-ISSUED, JOURNEYS-GREEN F4, D-402 (5))"
     },
     {
+      "prefix": "v66r_",
+      "owner": "apps/server/test/reports-zoned-range.integration.test.ts",
+      "packet": "V1-66 (V1-FU-REPORTS-ZONED-RANGE-SERVER, journey H1: a date-only report range is the business-zone days, the BUG-029 rule)"
+    },
+    {
       "prefix": "v67g_",
       "owner": "apps/server/test/key-tool-sight-writers.integration.test.ts",
       "packet": "V1-67 (GUARD-KEY-TOOL-SIGHT, FU-KTDH-NESTED-PLAN; follow-up of KEY-TOOL-DOMAIN-HIDE)"
@@ -1850,6 +1890,26 @@
       "prefix": "v95a_",
       "owner": "apps/server/test/key-genesis-mission-orchestrator.integration.test.ts",
       "packet": "V1-95 (KEY-GENESIS-001 KG-05 durable mission, fencing & crash-resume)"
+    },
+    {
+      "prefix": "v96a_",
+      "owner": "apps/server/test/attachment-persist-separate.integration.test.ts",
+      "packet": "V1-96 (FU-ATTACHMENT-PERSIST-SEPARATE real-DB Postgres flow_sessions persistence, legacy replay fencing & genome separation)"
+    },
+    {
+      "prefix": "v72f_",
+      "owner": "apps/server/test/key-safe-mode.integration.test.ts",
+      "packet": "V1-72 (RR-KEY-SAFE-MODE)"
+    },
+    {
+      "prefix": "v72g_",
+      "owner": "apps/server/test/key-action-understanding.integration.test.ts",
+      "packet": "V1-72 (RR-ACTION-UNDERSTANDING-SERVER)"
+    },
+    {
+      "prefix": "v72l_",
+      "owner": "apps/server/test/key-flow-trajectory.integration.test.ts",
+      "packet": "V1-72 (RR-KEY-FAKE-MODEL-TRAJECTORY)"
     }
   ],
   "pendingRenames": [],

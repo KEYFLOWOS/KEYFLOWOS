@@ -4,6 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { WhatsAppService } from '../whatsapp/whatsapp.service';
 import { SystemEmailService } from '../notifications/system-email.service';
 import { redactAddresses } from '../../core/security/redaction';
+import { escapeHtmlWithBreaks } from '../../core/security/html-escape';
 
 export type ApprovalRouteMethod = 'delegation_rule' | 'job_role_match' | 'owner_fallback' | 'unresolved';
 
@@ -244,7 +245,7 @@ export class ApprovalRoutingService {
         await email.sendTransactional({
           to: route.contactEmail,
           subject: `Approval needed: ${item.title}`,
-          html: `<p>${body.replace(/\n/g, '<br>')}</p>`,
+          html: `<p>${escapeHtmlWithBreaks(body)}</p>`,
         });
         return { sent: true };
       } catch (err: any) {

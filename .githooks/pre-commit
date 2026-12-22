@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Wave C — Local Constitutional Pre-Commit Hook.
+# Install locally via: git config core.hooksPath .githooks
+set -euo pipefail
+
+staged="$(git diff --cached --name-only)"
+if [[ -z "$staged" ]]; then
+  exit 0
+fi
+
+# 1. Block .turbo cache, *.tar.zst archives, and committed .env secrets
+while IFS= read -r f; do
+  case "$f" in
+    .turbo/*|*.tar.zst|.env|.env.local|.env.production)
+      echo "[constitutional pre-commit] BLOCKED: forbidden file staged: $f" >&2
+      exit 1
+      ;;
+  esac
+done <<< "$staged"
+
+# 2. Block BAN-001 (prisma db push) and KEYFLOW_DEV_AUTH_BYPASS=true in staged workflow/script diffs
+diff_added="$(git diff --cached -U0 -- .github/workflows/ scripts/ | grep '^+' | grep -v '^+++' || true)"
+if echo "$diff_added" | grep -Eqi 'prisma[[:space:]]+db[[:space:]]+push'; then
+  echo "[constitutional pre-commit] BLOCKED (BAN-001): prisma db push detected in staged diff." >&2
+  exit 1
+fi
+if echo "$diff_added" | grep -Eqi 'KEYFLOW_DEV_AUTH_BYPASS[[:space:]]*=[[:space:]]*["'\'']?(true|1)'; then
+  echo "[constitutional pre-commit] BLOCKED (Tier-2 Auth): KEYFLOW_DEV_AUTH_BYPASS=true detected." >&2
+  exit 1
+fi
+
+# 3. Verify Constitutional Compiler projections have zero drift if constitution files changed
+if echo "$staged" | grep -q '^packages/shared/constitution/'; then
+  node scripts/constitution/compile-constitution.mjs --check
+fi

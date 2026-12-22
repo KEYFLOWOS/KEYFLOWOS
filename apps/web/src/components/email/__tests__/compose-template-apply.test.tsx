@@ -171,4 +171,48 @@ describe("MOUNT-QUOTES: the Send Quote compose", () => {
     expect(subjectInput().disabled, "once the contacts answered").toBe(true);
     expect(subjectInput().value, "once the contacts answered").toBe("Quote #Q-7 from Acme Bakery");
   });
+
+  it("CTA-07 XSS: malicious contactName and businessName are HTML-escaped in template body and safe in preview", async () => {
+    installServer();
+    const send = vi.fn(async (_d: SendDraft) => ({}));
+    const xssPayload = '<img src=x onerror=alert(1)>';
+    open({
+      to: "evil@example.test",
+      context: {
+        ...quoteContext(null),
+        contactName: xssPayload,
+        businessName: `<script>alert('biz')</script>Acme`,
+      },
+      send,
+    });
+    // Toggle ComposeModal Preview mode and inspect rendered DOM
+    const previewBtns = screen.getAllByRole("button", { name: /^preview$/i });
+    fireEvent.click(previewBtns[previewBtns.length - 1]!);
+    await settle();
+    expect(document.querySelector("img[onerror]")).toBeNull();
+    expect(document.querySelector("script")).toBeNull();
+    // Send and verify htmlBody carries escaped entities, not raw tags
+    fireEvent.click(sendButton());
+    await waitFor(() => expect(send).toHaveBeenCalledTimes(1));
+    const draft = send.mock.calls[0]![0];
+    expect(draft.htmlBody).not.toContain("<img");
+    expect(draft.htmlBody).not.toContain("<script");
+    expect(draft.htmlBody).toContain("&lt;img src=x onerror=alert(1)&gt;");
+  });
+
+  it("CTA-08 XSS: raw script and event-handler markup in initial draft body is stripped in preview", async () => {
+    installServer();
+    open({
+      to: "ana@example.test",
+      subject: "Draft check",
+      body: `<p>Safe intro</p><script>alert(1)</script><img src=x onerror="alert(2)" /><a href="javascript:alert(3)">click</a>`,
+    });
+    const previewBtns = screen.getAllByRole("button", { name: /^preview$/i });
+    fireEvent.click(previewBtns[previewBtns.length - 1]!);
+    await settle();
+    expect(screen.getByText("Safe intro")).toBeTruthy();
+    expect(document.querySelector("script")).toBeNull();
+    expect(document.querySelector("img[onerror]")).toBeNull();
+    expect(document.querySelector('a[href^="javascript:"]')).toBeNull();
+  });
 });

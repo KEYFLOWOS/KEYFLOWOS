@@ -1,0 +1,78 @@
+name: CD-01 Continuous Staging Preview
+
+# Grounded in Wiener (1948), Astrom & Murray (2008), Humble & Farley (2010),
+# Google SRE (2016), DORA Accelerate (2018), and SLSA (2021).
+#
+# Strictly enforces D-239 / D-240:
+#  - Deploys ONLY to isolated `staging` environment from green `main` CI builds.
+#  - ZERO production secrets, ZERO production environments, ZERO production traffic.
+#  - Gracefully reports SKIPPED_UNCONFIGURED until owner configures STAGING_* secrets.
+
+on:
+  workflow_run:
+    workflows:
+      - "CI/CD Pipeline"
+    types:
+      - completed
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: "Optional main commit SHA to deploy to staging preview"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: keyflow-staging-preview-deploy
+  cancel-in-progress: false
+
+jobs:
+  staging-preview:
+    name: Deploy & Verify Staging Preview (Air-Gapped from Prod)
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 15
+    if: >
+      github.repository == 'KEYFLOWOS/KEYFLOWOS' &&
+      (
+        (github.event_name == 'workflow_run' &&
+         github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.head_branch == 'main') ||
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+      )
+    steps:
+      - name: Checkout main commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.commit_sha || github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Verify D-239/D-240 staging air-gap contract
+        run: node --test scripts/agent-memory/tests/cd-01-staging-airgap.spec.mjs
+
+      - name: Trigger staging preview & verify health with hysteresis (3 consecutive 200s)
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha || github.event.workflow_run.head_sha || github.sha }}
+          STAGING_DEPLOY_WEBHOOK_URL: ${{ secrets.STAGING_DEPLOY_WEBHOOK_URL }}
+          STAGING_DEPLOY_TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
+          STAGING_HEALTH_URL: ${{ secrets.STAGING_HEALTH_URL }}
+          STAGING_PREVIEW_URL: ${{ vars.STAGING_PREVIEW_URL }}
+        run: |
+          if [ -z "${STAGING_DEPLOY_WEBHOOK_URL:-}" ] || [ -z "${STAGING_HEALTH_URL:-}" ]; then
+            echo "## CD-01 Staging Preview: SKIPPED_UNCONFIGURED" >> "$GITHUB_STEP_SUMMARY"
+            echo "Configure \`STAGING_DEPLOY_WEBHOOK_URL\` and \`STAGING_HEALTH_URL\` in the \`staging\` GitHub Environment to activate automatic phone-ready staging previews on every green \`main\` merge." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          node scripts/orchestration/staging-airgap-verifier.mjs \
+            --probe-staging \
+            --commit-sha "$TARGET_SHA" >> "$GITHUB_STEP_SUMMARY"

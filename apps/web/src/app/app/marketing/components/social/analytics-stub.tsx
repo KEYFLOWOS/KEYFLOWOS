@@ -75,7 +75,7 @@ export function AnalyticsPanel({ posts }: Props) {
     try {
       const result = await fetchSocialAnalytics();
       if (result.data) setAnalytics(result.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[analytics-stub] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setLoading(false);
     }
@@ -87,7 +87,7 @@ export function AnalyticsPanel({ posts }: Props) {
       try {
         const result = await fetchSocialAnalytics();
         if (!cancelled && result.data) setAnalytics(result.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[analytics-stub] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       } finally {
         if (!cancelled) setLoading(false);
       }

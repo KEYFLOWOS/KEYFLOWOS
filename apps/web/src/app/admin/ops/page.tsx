@@ -252,7 +252,7 @@ export default function AdminOpsConsolePage() {
           type="button"
           onClick={() => void loadSnapshot()}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-border/70 bg-slate-900/80 px-3 py-2 text-xs font-medium hover:border-primary/50 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-border/70 bg-card/80 px-3 py-2 text-xs font-medium hover:border-primary/50 disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh snapshot
@@ -270,14 +270,14 @@ export default function AdminOpsConsolePage() {
       )}
 
       {loading && !snapshot && (
-        <div className="rounded-2xl border border-border/70 bg-slate-950/60 p-6 text-sm text-muted-foreground">
+        <div className="rounded-2xl border border-border/70 bg-background/60 p-6 text-sm text-muted-foreground">
           Loading read-only engineering snapshot...
         </div>
       )}
 
       {snapshot && (
         <>
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-border/70 bg-slate-950/60 px-4 py-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-border/70 bg-background/60 px-4 py-3 text-xs text-muted-foreground">
             <span>
               Repository: <strong className="text-foreground">{snapshot.canonicalControlPlane.repository ?? "Unconfigured"}</strong>
             </span>
@@ -291,26 +291,26 @@ export default function AdminOpsConsolePage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             {/* V1 Progress */}
-            <section className="rounded-2xl border border-border/70 bg-slate-950/60 p-5">
+            <section className="rounded-2xl border border-border/70 bg-background/60 p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold">V1 Programme Progress</h2>
                 <StatusBadge status={snapshot.v1Progress.status} />
               </div>
               {snapshot.v1Progress.data ? (
                 <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-muted-foreground">Packets Done</div>
                     <div className="mt-1 text-lg font-semibold">
                       {snapshot.v1Progress.data.donePackets} / {snapshot.v1Progress.data.totalPackets}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-muted-foreground">Launch Track</div>
                     <div className="mt-1 text-lg font-semibold">
                       {snapshot.v1Progress.data.launchDone ?? "—"} / {snapshot.v1Progress.data.launchTotal ?? "—"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-muted-foreground">By Points</div>
                     <div className="mt-1 text-lg font-semibold">
                       {snapshot.v1Progress.data.pctByPoints !== null
@@ -318,19 +318,19 @@ export default function AdminOpsConsolePage() {
                         : "—"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-muted-foreground">In Progress</div>
                     <div className="mt-1 text-base font-medium">
                       {snapshot.v1Progress.data.inProgressPackets ?? "—"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-muted-foreground">Ready (Launch)</div>
                     <div className="mt-1 text-base font-medium">
                       {snapshot.v1Progress.data.readyLaunchCount ?? "—"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-muted-foreground">Stalled / Uncertain</div>
                     <div className="mt-1 text-base font-medium">
                       {snapshot.v1Progress.data.stalledCount ?? "—"} / {snapshot.v1Progress.data.uncertainCount ?? "—"}
@@ -344,7 +344,7 @@ export default function AdminOpsConsolePage() {
             </section>
 
             {/* Latest Main */}
-            <section className="rounded-2xl border border-border/70 bg-slate-950/60 p-5">
+            <section className="rounded-2xl border border-border/70 bg-background/60 p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-semibold">
                   <GitCommit className="w-4 h-4 text-primary" />
@@ -355,7 +355,7 @@ export default function AdminOpsConsolePage() {
               {snapshot.latestMain.data ? (
                 <div className="mt-4 space-y-2 text-xs">
                   <div className="flex items-center gap-2">
-                    <code className="rounded bg-slate-900 px-2 py-0.5 font-mono text-primary">
+                    <code className="rounded bg-card px-2 py-0.5 font-mono text-primary">
                       {snapshot.latestMain.data.shortSha}
                     </code>
                     <span className="font-medium text-foreground">{snapshot.latestMain.data.subject}</span>
@@ -383,7 +383,7 @@ export default function AdminOpsConsolePage() {
           </div>
 
           {/* Open Pull Requests */}
-          <section className="rounded-2xl border border-border/70 bg-slate-950/60 p-5">
+          <section className="rounded-2xl border border-border/70 bg-background/60 p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
                 <GitPullRequest className="w-4 h-4 text-primary" />
@@ -434,7 +434,7 @@ export default function AdminOpsConsolePage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             {/* Blockers */}
-            <section className="rounded-2xl border border-border/70 bg-slate-950/60 p-5">
+            <section className="rounded-2xl border border-border/70 bg-background/60 p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-semibold">
                   <ShieldAlert className="w-4 h-4 text-amber-400" />
@@ -462,7 +462,7 @@ export default function AdminOpsConsolePage() {
             </section>
 
             {/* Control Room */}
-            <section className="rounded-2xl border border-border/70 bg-slate-950/60 p-5">
+            <section className="rounded-2xl border border-border/70 bg-background/60 p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-semibold">
                   <MessageSquare className="w-4 h-4 text-primary" />
@@ -475,7 +475,7 @@ export default function AdminOpsConsolePage() {
                   {snapshot.controlRoom.data.items.map((c) => (
                     <li
                       key={c.id}
-                      className="rounded-xl border border-border/60 bg-slate-900/50 p-3 space-y-1"
+                      className="rounded-xl border border-border/60 bg-card/50 p-3 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                         <span className="font-medium text-foreground">{c.author}</span>
@@ -508,7 +508,7 @@ export default function AdminOpsConsolePage() {
           </div>
 
           {snapshot.runtimePosture && (
-            <section className="rounded-2xl border border-border/70 bg-slate-950/60 p-5">
+            <section className="rounded-2xl border border-border/70 bg-background/60 p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-semibold">
                   <Lock className="w-4 h-4 text-primary" />
@@ -518,31 +518,31 @@ export default function AdminOpsConsolePage() {
               </div>
               {snapshot.runtimePosture.data ? (
                 <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-[11px] text-muted-foreground">KEY Safe Mode</div>
                     <div className="mt-1 font-semibold">
                       {snapshot.runtimePosture.data.keySafeMode ? "ACTIVE (Tier ≥ 2 held)" : "Normal"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-[11px] text-muted-foreground">KEY Kill Switch</div>
                     <div className="mt-1 font-semibold">
                       {snapshot.runtimePosture.data.keyDisabled ? "DISABLED" : "Enabled"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-[11px] text-muted-foreground">KEY Crons</div>
                     <div className="mt-1 font-semibold">
                       {snapshot.runtimePosture.data.keyCronsDisabled ? "Paused" : "Active"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-[11px] text-muted-foreground">Schedulers</div>
                     <div className="mt-1 font-semibold">
                       {snapshot.runtimePosture.data.schedulersDisabled ? "Paused" : "Active"}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                  <div className="rounded-xl border border-border/60 bg-card/50 p-3">
                     <div className="text-[11px] text-muted-foreground">Runtime Errors</div>
                     <div className="mt-1 font-semibold">
                       {snapshot.runtimePosture.data.errorTotals.total} total (

@@ -326,17 +326,28 @@ describe('RR-UNTRUSTED-CONTENT-FENCE controls: no authority change, no change wi
     { role: 'user', content: MEMBER_TEXT },
   ];
 
+  const stripTrailingCanary = (msgs: Array<{ role: string; content: string | null }>) =>
+    msgs.map((m, idx) =>
+      idx === 0 && typeof m.content === 'string'
+        ? { ...m, content: m.content.replace(/\n\n\[CONTEXT-GUARD:kf_canary_[0-9a-f]{24}\]$/, '') }
+        : m,
+    );
+
   it('chat: a turn with no attachment hands the gateway exactly the messages it did before (no block, no rule)', async () => {
     const h = makeHarness();
     await h.chat(undefined, HISTORY);
     expect(h.extract).not.toHaveBeenCalled();
-    expect(JSON.stringify(h.messagesOf(h.trackAndComplete))).toBe(JSON.stringify(expectedNoAttachment()));
+    const sent = h.messagesOf(h.trackAndComplete);
+    expect(sent[0]?.content).toMatch(/\n\n\[CONTEXT-GUARD:kf_canary_[0-9a-f]{24}\]$/);
+    expect(JSON.stringify(stripTrailingCanary(sent))).toBe(JSON.stringify(expectedNoAttachment()));
   });
 
   it('streamChat: a turn with no attachment hands the gateway exactly the messages it did before (no block, no rule)', async () => {
     const h = makeHarness();
     await h.stream(undefined, HISTORY);
-    expect(JSON.stringify(h.messagesOf(h.trackAndStream))).toBe(JSON.stringify(expectedNoAttachment()));
+    const sent = h.messagesOf(h.trackAndStream);
+    expect(sent[0]?.content).toMatch(/\n\n\[CONTEXT-GUARD:kf_canary_[0-9a-f]{24}\]$/);
+    expect(JSON.stringify(stripTrailingCanary(sent))).toBe(JSON.stringify(expectedNoAttachment()));
   });
 });
 

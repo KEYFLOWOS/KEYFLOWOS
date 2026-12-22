@@ -22,7 +22,7 @@ export function CookieConsentBanner() {
         if (stored === "all" || stored === "essential") {
           setConsent(stored);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[cookie-consent] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // localStorage may be blocked
       }
     }, 0);
@@ -36,7 +36,7 @@ export function CookieConsentBanner() {
     try {
       if (value) localStorage.setItem(CONSENT_KEY, value);
       else localStorage.removeItem(CONSENT_KEY);
-    } catch {
+    } catch (__nfErr) { console.warn(`[cookie-consent] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // ignore
     }
     setConsent(value);
@@ -84,7 +84,7 @@ export function getCookieConsent(): ConsentValue {
   try {
     const stored = localStorage.getItem(CONSENT_KEY);
     if (stored === "all" || stored === "essential") return stored;
-  } catch {
+  } catch (__nfErr) { console.warn(`[cookie-consent] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // ignore
   }
   return null;

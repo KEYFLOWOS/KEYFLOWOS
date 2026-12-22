@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { percentOf, sumMoney } from './money';
 
 export interface LandedCostBreakdown {
   productId: string;
@@ -62,8 +63,8 @@ export class LandedCostEngine {
 
     if (profile) {
       sourceCost = Number(profile.sourceCost);
-      shippingEstimate = profile.shippingEstimate;
-      dutiesEstimate = profile.dutiesEstimate;
+      shippingEstimate = Number(profile.shippingEstimate);
+      dutiesEstimate = Number(profile.dutiesEstimate);
       packagingCost = Number(profile.packagingCost);
       transactionCost = Number(profile.transactionCost);
     } else if (sourceLinks.length > 0) {
@@ -72,7 +73,7 @@ export class LandedCostEngine {
       shippingEstimate = this.estimateShipping(sourceCost);
       dutiesEstimate = this.estimateDuties(sourceCost);
       packagingCost = this.estimatePackaging(sourceCost);
-      transactionCost = this.estimateTransaction(sourceCost + shippingEstimate);
+      transactionCost = this.estimateTransaction(sumMoney([sourceCost, shippingEstimate]));
     } else {
       return {
         productId: product.id,
@@ -90,7 +91,7 @@ export class LandedCostEngine {
       };
     }
 
-    const landedCostEstimate = sourceCost + shippingEstimate + dutiesEstimate + packagingCost + transactionCost;
+    const landedCostEstimate = sumMoney([sourceCost, shippingEstimate, dutiesEstimate, packagingCost, transactionCost]);
 
     const breakdown = landedCostEstimate > 0 ? {
       sourceCostPct: Math.round((sourceCost / landedCostEstimate) * 100),
@@ -153,21 +154,21 @@ export class LandedCostEngine {
 
   private estimateShipping(sourceCost: number): number {
     if (sourceCost <= 0) return 0;
-    return Math.round(sourceCost * 0.12 * 100) / 100;
+    return percentOf(sourceCost, 12);
   }
 
   private estimateDuties(sourceCost: number): number {
     if (sourceCost <= 0) return 0;
-    return Math.round(sourceCost * 0.15 * 100) / 100;
+    return percentOf(sourceCost, 15);
   }
 
   private estimatePackaging(sourceCost: number): number {
     if (sourceCost <= 0) return 0;
-    return Math.round(sourceCost * 0.03 * 100) / 100;
+    return percentOf(sourceCost, 3);
   }
 
   private estimateTransaction(baseAmount: number): number {
     if (baseAmount <= 0) return 0;
-    return Math.round(baseAmount * 0.025 * 100) / 100;
+    return percentOf(baseAmount, 2.5);
   }
 }

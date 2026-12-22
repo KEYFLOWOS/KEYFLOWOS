@@ -126,7 +126,7 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
 
   const rowClass = (idx: number) =>
     cn(
-      "flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-md text-sm hover:bg-muted transition-colors",
+      "flex items-center justify-between gap-2.5 px-3 py-2.5 min-h-[44px] md:min-h-0 md:py-2 rounded-lg text-sm hover:bg-muted transition-colors",
       focusIdx === idx && "bg-muted",
     );
 
@@ -134,9 +134,15 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
   return (
     <>
       {whatsAppSheet}
-      {!whatsAppOpen && <div className="fixed inset-0 z-10" onClick={onClose} />}
+      {!whatsAppOpen && <div className="fixed inset-0 z-10 bg-black/40 md:bg-transparent" onClick={onClose} aria-hidden="true" />}
       {!whatsAppOpen && (
-        <div ref={menuRef} className="absolute right-0 mt-1.5 w-56 kf-glass-surface p-1.5 z-50 max-h-[70vh] overflow-y-auto" role="menu">
+        <div
+          ref={menuRef}
+          className="fixed inset-x-0 bottom-0 pb-safe rounded-t-2xl md:rounded-xl md:pb-1.5 md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:mt-1.5 w-full md:w-56 kf-glass-surface p-2 md:p-1.5 z-20 max-h-[75dvh] overflow-y-auto shadow-2xl"
+          role="menu"
+          aria-label="Create new"
+        >
+          <div className="md:hidden mx-auto mb-2 h-1 w-10 rounded-full bg-muted-foreground/30" aria-hidden="true" />
           {items.map((action, idx) => {
             const ActionIcon = action.icon;
             if (action.action === "whatsapp") {
@@ -150,8 +156,8 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
                   className={cn(rowClass(idx), "w-full text-left")}
                 >
                   <div className="flex items-center gap-2.5">
-                    <ActionIcon className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                    <span className="text-[13px]">{action.label}</span>
+                    <ActionIcon className="w-4 h-4 text-emerald-500 flex-shrink-0" aria-hidden="true" />
+                    <span className="text-sm md:text-[13px]">{action.label}</span>
                   </div>
                 </button>
               );
@@ -166,11 +172,11 @@ export function NewEntityMenu({ onClose, levels = null }: { onClose: () => void;
                 className={rowClass(idx)}
               >
                 <div className="flex items-center gap-2.5">
-                  <ActionIcon className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                  <span className="text-[13px]">{action.label}</span>
+                  <ActionIcon className="w-4 h-4 text-muted-foreground flex-shrink-0" aria-hidden="true" />
+                  <span className="text-sm md:text-[13px]">{action.label}</span>
                 </div>
                 {action.shortcut && (
-                  <kbd className="px-1 py-0.5 rounded bg-muted text-[9px] font-mono text-muted-foreground">{action.shortcut}</kbd>
+                  <kbd className="hidden md:inline px-1 py-0.5 rounded bg-muted text-[10px] font-mono text-muted-foreground">{action.shortcut}</kbd>
                 )}
               </Link>
             );

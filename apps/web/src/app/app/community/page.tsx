@@ -133,7 +133,7 @@ function CommunityPageInner() {
       if (Array.isArray(res.data)) setPosts(res.data);
       else if (res.data && Array.isArray((res.data as { data?: unknown[] }).data)) setPosts((res.data as { data: typeof posts }).data);
       else setPosts([]);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [filterType]);
 
@@ -146,7 +146,7 @@ function CommunityPageInner() {
       ]);
       if (cohortsRes.data) setCohorts(cohortsRes.data);
       if (myCohortsRes.data) setMyCohorts(myCohortsRes.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -213,12 +213,12 @@ function CommunityPageInner() {
                     return;
                   }
                 }
-              } catch {}
+              } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
             }
           })();
         }
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [businessId]);
 
   const handleLike = useCallback(async (postId: string) => {
@@ -228,7 +228,7 @@ function CommunityPageInner() {
         setPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, likes: (p.likes || 0) + 1 } : p)));
         setExpandedPost((prev) => (prev?.id === postId ? { ...prev, likes: (prev.likes || 0) + 1 } : prev));
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, []);
 
   const handleExpandPost = useCallback(async (postId: string) => {
@@ -237,7 +237,7 @@ function CommunityPageInner() {
       if (res.data) {
         setExpandedPost(res.data);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, []);
 
   const handleCollapsePost = useCallback(() => setExpandedPost(null), []);
@@ -259,7 +259,7 @@ function CommunityPageInner() {
           )
         );
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setSubmittingComment(false);
   }, [businessId, expandedPost]);
 
@@ -269,7 +269,7 @@ function CommunityPageInner() {
     try {
       await joinCohort(businessId, cohortId);
       await loadCohorts();
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setJoiningCohort(null);
   }, [businessId, loadCohorts]);
 
@@ -279,7 +279,7 @@ function CommunityPageInner() {
     try {
       await leaveCohort(businessId, cohortId);
       await loadCohorts();
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setJoiningCohort(null);
   }, [businessId, loadCohorts]);
 

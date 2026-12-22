@@ -3,7 +3,6 @@ import { ReportsController } from './reports.controller';
 import { ReportsService } from './reports.service';
 import { LedgerReportingService } from './ledger-reporting.service';
 import { PrismaModule } from '../../core/prisma/prisma.module';
-import { AiModule } from '../ai/ai.module';
 import { FinanceModule } from '../finance/finance.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
@@ -15,7 +14,7 @@ import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
  * `ReceivablesService`, instead of summing source rows.
  */
 @Module({
-  imports: [PrismaModule, AiModule, FinanceModule, SubscriptionsModule],
+  imports: [PrismaModule, FinanceModule, SubscriptionsModule],
   controllers: [ReportsController],
   providers: [ReportsService, LedgerReportingService],
   exports: [LedgerReportingService],

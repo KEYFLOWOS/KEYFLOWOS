@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { pageAllById } from '../../core/prisma/page-all-by-id';
 import { contactWhereBase } from './crm.helpers';
 import { normalizeEmail, normalizePhone } from './crm-duplicate.util';
 
@@ -117,22 +118,21 @@ export class CrmDuplicateDetectionService {
       createdAt: true,
     } as const;
     type ContactRow = Prisma.ContactGetPayload<{ select: typeof select }>;
-    const contacts: ContactRow[] = [];
-    let cursorId: string | undefined;
-    // Order by id (stable, indexed) for deterministic cursoring.
-    while (true) {
-      const batch = await this.prisma.client.contact.findMany({
-        where: contactWhereBase(businessId),
-        orderBy: { id: 'asc' },
-        take: CHUNK,
-        ...(cursorId ? { cursor: { id: cursorId }, skip: 1 } : {}),
-        select,
-      });
-      if (batch.length === 0) break;
-      contacts.push(...batch);
-      if (batch.length < CHUNK) break;
-      cursorId = batch[batch.length - 1].id;
-    }
+    // Order by id (stable, indexed) with keyset paging so deleting a boundary row
+    // between pages cannot truncate the scan (FU-L-006).
+    const contacts: ContactRow[] = await pageAllById(
+      (afterId) =>
+        this.prisma.client.contact.findMany({
+          where: {
+            ...contactWhereBase(businessId),
+            ...(afterId ? { id: { gt: afterId } } : {}),
+          },
+          orderBy: { id: 'asc' },
+          take: CHUNK,
+          select,
+        }),
+      { source: 'CrmDuplicateDetectionService.contacts', pageSize: CHUNK },
+    );
 
     const candidates: DuplicateCandidate[] = contacts.map((c) => ({
       id: c.id,

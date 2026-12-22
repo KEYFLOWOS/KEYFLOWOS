@@ -1,11 +1,11 @@
-import { Injectable, Inject, Logger } from '@nestjs/common';
-import { AiUsageService } from '../ai/ai-usage.service';
-import { coerceToContractState } from '../ai/ai-output-contracts';
+import { Injectable, Inject, Logger , Optional } from '@nestjs/common';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
+import { coerceToContractState } from '../../core/ai/ai-output-contracts';
 import type {
   GenesisSwotPestlePositioningResult,
   GenesisCompetitorResult,
   GenesisLaunchPlanResult,
-} from '../ai/ai-output-contracts';
+} from '../../core/ai/ai-output-contracts';
 
 const SWOT_FALLBACK: GenesisSwotPestlePositioningResult = {
   swot: { strengths: [], weaknesses: [], opportunities: [], threats: [] },
@@ -25,7 +25,7 @@ export class MarketStrategyAiGenerator {
   private readonly logger = new Logger(MarketStrategyAiGenerator.name);
 
   constructor(
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
   ) {}
 
   async generateSwotPestlePositioning(businessId: string, context: string): Promise<GenesisSwotPestlePositioningResult> {
@@ -154,10 +154,10 @@ Return ONLY valid JSON matching this schema:
   private async safeComplete(
     businessId: string,
     label: string,
-    params: Parameters<AiUsageService['trackAndComplete']>[3],
+    params: Parameters<AiUsagePort['trackAndComplete']>[3],
   ): Promise<string | null> {
     try {
-      const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'marketing_strategy', params);
+      const response = await this.aiUsage!.trackAndComplete(businessId, undefined, 'marketing_strategy', params);
       return response.content ?? null;
     } catch (err: any) {
       this.logger.warn(`AI usage call failed for ${label}: ${(err as Error).message}; using fallback`);

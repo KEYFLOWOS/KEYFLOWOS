@@ -17,11 +17,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { V1_HIDDEN_MODULES, v1ModuleSight, type V1HiddenModule } from '@keyflow/shared';
 import {
+  CARRIED_SIGHT_MAX_AGE_MS,
   LEGACY_LIST_TTL_MS,
   invalidateKeyToolSight,
+  isKeyToolSightFresh,
+  keyToolSightFor,
   keyToolSightFrom,
   keyToolSightInvocationRefusal,
   resolveKeyToolSight,
+  toolSightCarriedBy,
 } from './key-tool-sight';
 import { v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist';
 import { getToolByName } from './flow-tool-registry';
@@ -187,5 +191,117 @@ describe('KEY-TOOL-DOMAIN-HIDE: one sight per business, from its own records and
     const prisma = prismaDouble({});
     await expect(keyToolSightInvocationRefusal(prisma, 'biz_i', 'EXECUTE_TOOL', { toolName: 'crm_add_task' })).resolves.toBeNull();
     expect(prisma.client.business.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('[KTS-07] (FU-KTDH-PHONE-SIGHT-AGE) carried sights expire after CARRIED_SIGHT_MAX_AGE_MS and on invalidation', async () => {
+    vi.useFakeTimers();
+    const prisma = prismaDouble({ advancedCrm: false });
+    const reader = { getLegacyModules: vi.fn(async () => ['projects']) };
+
+    const carried = keyToolSightFrom('biz_age_1', ['projects'], { advancedCrm: true });
+    expect(typeof carried.resolvedAt).toBe('number');
+    expect(isKeyToolSightFresh(carried, 'biz_age_1')).toBe(true);
+    expect(isKeyToolSightFresh(carried, 'biz_other')).toBe(false);
+
+    // Within max age, keyToolSightFor reuses carried sight without touching DB, and toolSightCarriedBy returns it.
+    vi.advanceTimersByTime(CARRIED_SIGHT_MAX_AGE_MS - 1);
+    expect(toolSightCarriedBy({ toolSight: carried }, 'biz_age_1')).toBe(carried);
+    const reused = await keyToolSightFor(prisma, 'biz_age_1', carried, { legacyModules: reader });
+    expect(reused).toBe(carried);
+    expect(prisma.client.business.findUnique).not.toHaveBeenCalled();
+
+    // At/past CARRIED_SIGHT_MAX_AGE_MS, carried sight is stale: toolSightCarriedBy returns null and keyToolSightFor re-resolves.
+    vi.advanceTimersByTime(1);
+    expect(isKeyToolSightFresh(carried, 'biz_age_1')).toBe(false);
+    expect(toolSightCarriedBy({ toolSight: carried }, 'biz_age_1')).toBeNull();
+    const refreshed = await keyToolSightFor(prisma, 'biz_age_1', carried, { legacyModules: reader });
+    expect(refreshed).not.toBe(carried);
+    expect(refreshed.offered('deals_create')).toBe(false);
+    expect(prisma.client.business.findUnique).toHaveBeenCalledTimes(1);
+
+    // Invalidation immediately expires a fresh carried sight even before CARRIED_SIGHT_MAX_AGE_MS elapses.
+    const fresh = keyToolSightFrom('biz_age_2', ['projects'], { advancedCrm: true });
+    expect(isKeyToolSightFresh(fresh, 'biz_age_2')).toBe(true);
+    vi.advanceTimersByTime(5);
+    invalidateKeyToolSight('biz_age_2');
+    expect(isKeyToolSightFresh(fresh, 'biz_age_2')).toBe(false);
+    expect(toolSightCarriedBy({ toolSight: fresh }, 'biz_age_2')).toBeNull();
+    vi.advanceTimersByTime(5);
+    const afterInv = await keyToolSightFor(prisma, 'biz_age_2', fresh, { legacyModules: reader });
+    expect(afterInv).not.toBe(fresh);
+
+    // Unstamped carried sights (missing resolvedAt) fail closed as stale so they are always re-resolved.
+    const unstamped = { ...fresh, resolvedAt: undefined };
+    expect(isKeyToolSightFresh(unstamped, 'biz_age_2')).toBe(false);
+    expect(toolSightCarriedBy({ toolSight: unstamped }, 'biz_age_2')).toBeNull();
+
+    // Cached legacy list carries its original readAt into resolvedAt (cannot stretch TTL past CARRIED_SIGHT_MAX_AGE_MS).
+    const cachePrisma = prismaDouble({});
+    const cacheReader = { getLegacyModules: vi.fn(async () => ['projects']) };
+    const firstResolved = await resolveKeyToolSight(cachePrisma, 'biz_age_cache', { legacyModules: cacheReader });
+    vi.advanceTimersByTime(CARRIED_SIGHT_MAX_AGE_MS - 5_000);
+    const cachedResolved = await resolveKeyToolSight(cachePrisma, 'biz_age_cache', { legacyModules: cacheReader });
+    expect(cacheReader.getLegacyModules).toHaveBeenCalledTimes(1);
+    expect(cachedResolved.resolvedAt).toBe(firstResolved.resolvedAt);
+    vi.advanceTimersByTime(5_000);
+    expect(isKeyToolSightFresh(cachedResolved, 'biz_age_cache')).toBe(false);
+
+    // Invalidation occurring while resolveKeyToolSight is in flight triggers a retry so post-invalidation state is returned.
+    const racePrisma = prismaDouble({});
+    let raceCalls = 0;
+    const raceReader = {
+      getLegacyModules: vi.fn(async () => {
+        raceCalls += 1;
+        if (raceCalls === 1) {
+          vi.advanceTimersByTime(5);
+          invalidateKeyToolSight('biz_age_race');
+          vi.advanceTimersByTime(5);
+          return ['projects'];
+        }
+        return [];
+      }),
+    };
+    const postRace = await resolveKeyToolSight(racePrisma, 'biz_age_race', { legacyModules: raceReader });
+    expect(raceReader.getLegacyModules).toHaveBeenCalledTimes(2);
+    expect(postRace.offered('projects_list')).toBe(false);
+    expect(isKeyToolSightFresh(postRace, 'biz_age_race')).toBe(true);
+
+    // Case 1 (review): cached legacy list expires while the settings query is in flight -> retries once and reads fresh legacy list.
+    const expiryLegacyCalls = vi.fn<() => Promise<string[]>>()
+      .mockResolvedValueOnce(['projects'])
+      .mockResolvedValueOnce([]);
+    const expirySettingsFind = vi.fn()
+      .mockResolvedValueOnce({ metaData: {} })
+      .mockImplementationOnce(async () => {
+        vi.advanceTimersByTime(5_000);
+        return { metaData: {} };
+      })
+      .mockResolvedValueOnce({ metaData: {} });
+    const expiryPrisma = { client: { business: { findUnique: expirySettingsFind } } } as unknown as PrismaService;
+    await resolveKeyToolSight(expiryPrisma, 'biz_age_expiry_inflight', { legacyModules: { getLegacyModules: expiryLegacyCalls } });
+    vi.advanceTimersByTime(CARRIED_SIGHT_MAX_AGE_MS - 2_000);
+    const afterExpiry = await resolveKeyToolSight(expiryPrisma, 'biz_age_expiry_inflight', {
+      legacyModules: { getLegacyModules: expiryLegacyCalls },
+    });
+    expect(expiryLegacyCalls).toHaveBeenCalledTimes(2);
+    expect(afterExpiry.offered('projects_list')).toBe(false);
+    expect(isKeyToolSightFresh(afterExpiry, 'biz_age_expiry_inflight')).toBe(true);
+
+    // Case 2 (review): another invalidation occurs during the single retry -> fails closed instead of returning a stale sight.
+    const doubleInvPrisma = prismaDouble({});
+    let doubleInvCalls = 0;
+    const doubleInvReader = {
+      getLegacyModules: vi.fn(async () => {
+        doubleInvCalls += 1;
+        vi.advanceTimersByTime(5);
+        invalidateKeyToolSight('biz_age_double_inv');
+        vi.advanceTimersByTime(5);
+        return ['projects'];
+      }),
+    };
+    const doubleInvSight = await resolveKeyToolSight(doubleInvPrisma, 'biz_age_double_inv', { legacyModules: doubleInvReader });
+    expect(doubleInvCalls).toBe(2);
+    expect(doubleInvSight.failedClosed).toBe(true);
+    expect(doubleInvSight.offered('projects_list')).toBe(false);
   });
 });

@@ -133,10 +133,12 @@ describe('KeyCortexController new endpoints', () => {
       const observable = controller.streamEvents('biz_1');
       const values: any[] = [];
       const sub = observable.subscribe((v) => values.push(v.data));
-
-      vi.advanceTimersByTime(16000);
-      sub.unsubscribe();
-      vi.useRealTimers();
+      try {
+        vi.advanceTimersByTime(16000);
+      } finally {
+        sub.unsubscribe();
+        vi.useRealTimers();
+      }
 
       expect(values.length).toBeGreaterThan(0);
       expect(values[0]).toMatchObject({ type: 'heartbeat', businessId: 'biz_1' });

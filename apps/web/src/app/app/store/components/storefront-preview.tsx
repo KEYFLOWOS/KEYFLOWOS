@@ -153,22 +153,22 @@ export function StorefrontPreview({ businessData, services, commerceProducts, co
     switch (ts.tabStyle) {
       case "underline":
         return {
-          className: `px-2 py-1 text-[9px] font-medium transition-all border-b ${active ? "text-white" : "text-white/35 border-transparent"}`,
+          className: `px-2 py-1 text-[9px] font-medium transition-colors border-b ${active ? "text-white" : "text-white/35 border-transparent"}`,
           style: active ? { borderColor: pc, color: pc } as React.CSSProperties : {} as React.CSSProperties,
         };
       case "block":
         return {
-          className: `px-2 py-1 text-[9px] ${ts.headerWeight} transition-all ${ts.buttonRadius} ${active ? "text-white" : "text-white/35"}`,
+          className: `px-2 py-1 text-[9px] ${ts.headerWeight} transition-colors ${ts.buttonRadius} ${active ? "text-white" : "text-white/35"}`,
           style: active ? { backgroundColor: `${pc}25`, color: pc, border: `1px solid ${pc}35` } as React.CSSProperties : { border: "1px solid transparent" } as React.CSSProperties,
         };
       case "chip":
         return {
-          className: `px-2 py-0.5 text-[9px] font-medium transition-all rounded-full ${active ? "text-white" : "text-white/35"}`,
+          className: `px-2 py-0.5 text-[9px] font-medium transition-colors rounded-full ${active ? "text-white" : "text-white/35"}`,
           style: active ? { backgroundColor: `${pc}15`, color: pc, border: `1px solid ${pc}20` } as React.CSSProperties : { border: "1px solid transparent" } as React.CSSProperties,
         };
       default:
         return {
-          className: `px-2 py-1 text-[9px] font-medium transition-all rounded-lg ${active ? "text-white" : "text-white/35 bg-white/[0.03]"}`,
+          className: `px-2 py-1 text-[9px] font-medium transition-colors rounded-lg ${active ? "text-white" : "text-white/35 bg-white/[0.03]"}`,
           style: active ? { backgroundColor: `${pc}20`, color: pc } as React.CSSProperties : {} as React.CSSProperties,
         };
     }
@@ -213,7 +213,7 @@ export function StorefrontPreview({ businessData, services, commerceProducts, co
     return (
       <div
         key={item.id}
-        className={`overflow-hidden transition-all group ${ts.cardRadius}`}
+        className={`overflow-hidden transition-colors group ${ts.cardRadius}`}
         style={{
           background: ts.cardBg,
           border: ts.cardBorder,
@@ -268,7 +268,7 @@ export function StorefrontPreview({ businessData, services, commerceProducts, co
     return (
       <div
         key={item.id}
-        className={`flex gap-2.5 transition-all ${ts.cardRadius} ${ts.spacing === "relaxed" ? "p-3" : "p-2.5"}`}
+        className={`flex gap-2.5 transition-colors ${ts.cardRadius} ${ts.spacing === "relaxed" ? "p-3" : "p-2.5"}`}
         style={{
           background: ts.cardBg,
           border: ts.cardBorder,
@@ -474,7 +474,7 @@ export function StorefrontPreview({ businessData, services, commerceProducts, co
 
         {showWhatsApp && businessData?.phone && (
           <div
-            className={`flex items-center gap-2 px-3 py-2 cursor-pointer transition-all ${ts.cardRadius}`}
+            className={`flex items-center gap-2 px-3 py-2 cursor-pointer transition-colors ${ts.cardRadius}`}
             style={{
               background: "rgba(16, 185, 129, 0.06)",
               border: "1px solid rgba(16, 185, 129, 0.12)",
@@ -805,7 +805,7 @@ export function StorefrontPreview({ businessData, services, commerceProducts, co
               href={`/book/${slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-xl transition-all duration-200 hover:bg-white/[0.04]"
+              className="flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-xl transition-colors duration-200 hover:bg-white/[0.04]"
               style={{ color: pc }}
             >
               <Store className="w-3.5 h-3.5" />

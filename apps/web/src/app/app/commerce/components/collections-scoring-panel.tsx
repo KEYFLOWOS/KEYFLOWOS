@@ -49,7 +49,7 @@ export function CollectionsScoringPanel({ businessId }: CollectionsScoringPanelP
     try {
       const res = await commerceAiCollectionsScore(businessId);
       if (res.data) setData(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[collections-scoring-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to score overdue invoices. Please try again.");
     }
     setLoading(false);

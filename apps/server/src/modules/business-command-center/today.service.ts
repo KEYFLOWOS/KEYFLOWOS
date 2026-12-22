@@ -16,7 +16,7 @@ import { ReadyToSendService } from '../commerce/ready-to-send.service';
 import { CommerceService } from '../commerce/commerce.service';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { appliedCreditsOf, balanceOfStoredRows, creditAwareBalance } from '../commerce/invoice-workflow.service';
-import { roundMoney } from '../commerce/money';
+import { roundMoney } from '../../core/commerce/money';
 import { readGettingPaid } from '@keyflow/shared';
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import type {

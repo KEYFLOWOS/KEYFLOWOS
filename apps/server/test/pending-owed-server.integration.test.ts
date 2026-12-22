@@ -479,13 +479,21 @@ describe('V1-86 (FU-PENDING-OWED-SERVER; D-256): every server owed figure counts
       expect(overview.outstandingInvoiceCount).toBe(2);
     });
 
-    it('PO-02: CashflowForecastService.forecast includes upcoming PENDING invoice (250) and excludes DRAFT', async () => {
+    it('PO-02: CashflowForecastService.forecast includes past-due (500) and upcoming (250) PENDING invoices and excludes DRAFT', async () => {
       const svc = new mods.CashflowForecastService(prisma);
       const fc = await svc.forecast(ID.biz, 30);
-      const totalInvoiceInflow = (fc.inflows ?? [])
-        .filter((i: any) => i.source === 'invoice')
-        .reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0);
-      expect(totalInvoiceInflow).toBe(250);
+      const inflows: Array<{ source?: string; amount?: number; probability?: number }> = fc.inflows ?? [];
+      const invoiceInflows = inflows.filter((i) => i.source === 'invoice');
+      const totalInvoiceInflow = invoiceInflows.reduce((s, i) => s + Number(i.amount ?? 0), 0);
+      const overdueInflow = invoiceInflows
+        .filter((i) => Number(i.probability) < 0.8)
+        .reduce((s, i) => s + Number(i.amount ?? 0), 0);
+      const upcomingInflow = invoiceInflows
+        .filter((i) => Number(i.probability) >= 0.8)
+        .reduce((s, i) => s + Number(i.amount ?? 0), 0);
+      expect(totalInvoiceInflow).toBe(750);
+      expect(overdueInflow).toBe(500);
+      expect(upcomingInflow).toBe(250);
     });
 
     it('PO-03: OsService.getCommandCenter counts PENDING (750) in flows.financial.outstandingInvoices', async () => {

@@ -1,7 +1,7 @@
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import { BusinessAssetStatus } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { TemporalFlowService } from '../temporal-flow/temporal-flow.service';
+import { TEMPORAL_FLOW_PORT, type TemporalFlowPort } from '../../core/ports/domain-ports';
 import type { BusinessAssetType } from './dto/create-business-asset.dto';
 
 export interface CreateBusinessAssetInput {
@@ -40,7 +40,7 @@ export class BusinessAssetsService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(TemporalFlowService) private readonly temporal: TemporalFlowService,
+    @Inject(TEMPORAL_FLOW_PORT) private readonly temporal: TemporalFlowPort,
   ) {}
 
   list(businessId: string) {

@@ -18,6 +18,7 @@
  * @module key-cortex-emotion.service
  * @layer  1
  */
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -509,7 +510,7 @@ export class KeyCortexEmotionService {
         intensity: this.clamp(parsed.intensity, 0, 1),
         confidence: this.clamp(parsed.confidence, 0, 1),
       };
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-emotion.service', __nfErr);
       return { emotion: 'calm', intensity: 0.3, confidence: 0.5 };
     }
   }
@@ -542,7 +543,7 @@ export class KeyCortexEmotionService {
       const stressScore = Math.min(recentStressCount / 10, 1.0);
 
       return stressScore;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-emotion.service', __nfErr);
       // If we can't assess, assume moderate stress
       return 0.3;
     }
@@ -834,7 +835,7 @@ export class KeyCortexEmotionService {
         if (meta?.emotion) states.push(meta.emotion);
       }
       return states;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-emotion.service', __nfErr);
       return [];
     }
   }

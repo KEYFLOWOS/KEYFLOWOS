@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { isInboundWhatsAppEvent, stripInboundWhatsAppBody } from '../crm/whatsapp-inbound-exclusion';
+import { isInboundWhatsAppEvent, stripInboundWhatsAppBody } from '../../core/communications/whatsapp-inbound-exclusion';
 
 export type JourneyStage =
   | 'AWARENESS'

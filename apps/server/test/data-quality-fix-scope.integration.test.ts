@@ -899,6 +899,7 @@ describe('bulk-apply takes issue ids, nothing else (review SEC-DQ-2)', () => {
     const miss = await bulkApply(ID.staffBook, [{ startsWith: `${P}zzz` }]);
     expect(answerOf(hit)).toEqual(answerOf(miss));
     expect(hit.status).toBe(400);
+    expect(hit.body?.message).toBe('issueIds must be a list of issue ids');
   });
 
   it("CONTROL: the same member's bulk-apply of the issue's id applies it", async () => {

@@ -2,10 +2,15 @@
 
 import { AlertTriangle } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
+import { NoAccessState } from "@/components/ui/no-access-state";
+import { readState as classifyReadState, type ReadState } from "@/lib/failure-kit";
 
 interface TabFrameProps {
   loading: boolean;
   error?: string | null;
+  readState?: ReadState | null;
+  /** FU-SALES-REFUSED-PAGE: defer when another surface on the page already displays NoAccessState. */
+  suppressNoAccess?: boolean;
   isEmpty?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
@@ -18,6 +23,8 @@ interface TabFrameProps {
 export function TabFrame({
   loading,
   error,
+  readState,
+  suppressNoAccess = false,
   isEmpty,
   emptyTitle,
   emptyDescription,
@@ -45,7 +52,17 @@ export function TabFrame({
       </div>
     );
   }
-  if (error) {
+  const effectiveRead: ReadState | null =
+    readState && readState.kind !== "ok"
+      ? readState
+      : error
+        ? classifyReadState({ data: null, error }, { what: "this view" })
+        : null;
+  if (effectiveRead?.kind === "no-access") {
+    if (suppressNoAccess) return null;
+    return <NoAccessState variant="compact" message={effectiveRead.message} what="sales" />;
+  }
+  if (effectiveRead?.kind === "failed") {
     return (
       <div
         className="rounded-xl border px-4 py-4 text-sm flex items-start gap-2"
@@ -59,7 +76,7 @@ export function TabFrame({
         <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
         <div>
           <p className="font-semibold">Couldn&apos;t load this view</p>
-          <p className="text-xs mt-1 opacity-80">{error}</p>
+          <p className="text-xs mt-1 opacity-80">{effectiveRead.message}</p>
         </div>
       </div>
     );

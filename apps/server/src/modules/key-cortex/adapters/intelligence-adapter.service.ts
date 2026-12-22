@@ -1,18 +1,17 @@
-import { Injectable, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Inject } from '@nestjs/common';
 import { ConnectorCommand, ConnectorResult } from '../key-cortex-connector.types';
 import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
 import { BusinessIntelligenceService } from '../../intelligence/business-intelligence.service';
 import { GrowthIntelligenceService } from '../../growth-intelligence/growth-intelligence.service';
-import { BusinessCommandCenterService } from '../../business-command-center/business-command-center.service';
-import { AnalyticsEngineService } from '../../analytics/analytics-engine.service';
+import { ANALYTICS_ENGINE_PORT, BUSINESS_COMMAND_CENTER_PORT, type AnalyticsEnginePort, type BusinessCommandCenterPort } from '../../../core/ports/domain-ports';
 
 @Injectable()
 export class IntelligenceAdapterService {
   constructor(
     private readonly businessIntelligence: BusinessIntelligenceService,
     private readonly growth: GrowthIntelligenceService,
-    @Inject(forwardRef(() => BusinessCommandCenterService)) private readonly commandCenter: BusinessCommandCenterService,
-    private readonly analytics: AnalyticsEngineService,
+    @Inject(BUSINESS_COMMAND_CENTER_PORT) private readonly commandCenter: BusinessCommandCenterPort,
+    @Inject(ANALYTICS_ENGINE_PORT) private readonly analytics: AnalyticsEnginePort,
   ) {}
 
   async execute(command: ConnectorCommand): Promise<ConnectorResult> {

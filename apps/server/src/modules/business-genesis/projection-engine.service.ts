@@ -3,7 +3,7 @@ import type {
   BlueprintFinancials,
   BlueprintProjectionProfile,
   ProjectionMonth,
-} from '../blueprint/blueprint.types';
+} from '../../core/blueprint/blueprint.types';
 
 @Injectable()
 export class GenesisProjectionService {

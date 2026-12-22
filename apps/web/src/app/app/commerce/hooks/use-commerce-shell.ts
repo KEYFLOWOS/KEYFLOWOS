@@ -12,11 +12,43 @@ import {
   Quote,
 } from "@/lib/client";
 import { apiGet } from "@/lib/api";
+import { readState as classifyReadState, scopeRefusalOf, type ReadState } from "@/lib/failure-kit";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import { getAllProductImages } from "@/lib/image-store";
 import { useCommerceIntegrations } from "./use-commerce-integrations";
 
-export function useCommerceShell() {
+export interface UseCommerceShellOptions {
+  /** FU-SALES-REFUSED-PAGE: skip revenue list reads when member's revenue level is known to be none. */
+  skipRevenueReads?: boolean;
+}
+
+export interface CommerceListReadStates {
+  products: ReadState;
+  invoices: ReadState;
+  contacts: ReadState;
+  quotes: ReadState;
+}
+
+function deriveContactsFromDocuments(quotes: Quote[], invoices: Invoice[]): Contact[] {
+  const byId = new Map<string, Contact>();
+  const add = (c: { id?: string; firstName?: string | null; lastName?: string | null; email?: string | null; phone?: string | null } | null | undefined, fallbackId?: string | null) => {
+    const id = c?.id ?? fallbackId ?? null;
+    if (!id || byId.has(id)) return;
+    byId.set(id, {
+      id,
+      firstName: c?.firstName ?? null,
+      lastName: c?.lastName ?? null,
+      email: c?.email ?? null,
+      phone: c?.phone ?? null,
+    } as Contact);
+  };
+  for (const q of quotes) add(q.contact, q.contactId);
+  for (const inv of invoices) add(inv.contact, inv.contactId);
+  return [...byId.values()];
+}
+
+export function useCommerceShell(options?: UseCommerceShellOptions) {
+  const skipRevenueReads = Boolean(options?.skipRevenueReads);
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [businessCurrency, setBusinessCurrency] = useState<string>("TTD");
   const [workspaceLoading, setWorkspaceLoading] = useState(true);
@@ -26,11 +58,14 @@ export function useCommerceShell() {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
+  const [contactsPermissionDenied, setContactsPermissionDenied] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [readStates, setReadStates] = useState<CommerceListReadStates | null>(null);
+  const [readState, setReadState] = useState<ReadState | null>(null);
   const [cachedImages, setCachedImages] = useState<Record<string, string>>({});
 
-  const integrations = useCommerceIntegrations(businessId);
+  const integrations = useCommerceIntegrations(skipRevenueReads ? null : businessId);
   const requestIdRef = useRef(0);
   const mountedRef = useRef(true);
 
@@ -53,10 +88,16 @@ export function useCommerceShell() {
 
   useEffect(() => {
     if (!businessId) return;
+    if (skipRevenueReads) {
+      requestIdRef.current += 1;
+      return;
+    }
     const currentRequestId = ++requestIdRef.current;
     const load = async () => {
       setLoading(true);
       setError(null);
+      setReadState(null);
+      setContactsPermissionDenied(false);
       try {
         // MOUNT-QUOTES (D-153): no Gmail probe on load. Nothing on the Sales
         // page read the status (the invoices list and detail fetch their
@@ -72,10 +113,17 @@ export function useCommerceShell() {
         // Ignore stale responses
         if (currentRequestId !== requestIdRef.current || !mountedRef.current) return;
 
+        const loadedInvoices = invoicesRes.data ?? [];
+        const loadedQuotes = quotesRes.data ?? [];
+        // FU-QES-QUOTES-TAB-CRM-SCOPE: a member with revenue access and no CRM read scope gets 403
+        // from /crm/.../contacts. Do not block the Sales/Quotes tabs with a CRM refusal; surface
+        // only the contact summaries already returned on the member's quotes and invoices.
+        const crmDenied = scopeRefusalOf(contactsRes)?.module === "crm";
+        setContactsPermissionDenied(crmDenied);
         setProducts((productsRes.data ?? []).map((p) => ({ ...p, currency: p.currency ?? "TTD" } as Product)));
-        setInvoices(invoicesRes.data ?? []);
-        setContacts(contactsRes.data?.contacts ?? []);
-        setQuotes(quotesRes.data ?? []);
+        setInvoices(loadedInvoices);
+        setContacts(crmDenied ? deriveContactsFromDocuments(loadedQuotes, loadedInvoices) : (contactsRes.data?.contacts ?? []));
+        setQuotes(loadedQuotes);
         if (bizRes.data) {
           const biz = bizRes.data as Record<string, unknown>;
           if (typeof biz.currency === "string" && biz.currency) {
@@ -89,21 +137,43 @@ export function useCommerceShell() {
             });
           }
         }
-        if (productsRes.error) setError(productsRes.error);
-        if (invoicesRes.error && !productsRes.error) setError(invoicesRes.error);
-        if (contactsRes.error && !productsRes.error && !invoicesRes.error) setError(contactsRes.error);
-        if (quotesRes.error && !productsRes.error && !invoicesRes.error && !contactsRes.error) setError(quotesRes.error);
+        const states: CommerceListReadStates = {
+          products: classifyReadState(productsRes, { what: "products" }),
+          invoices: classifyReadState(invoicesRes, { what: "invoices" }),
+          contacts: classifyReadState(contactsRes, { what: "contacts" }),
+          quotes: classifyReadState(quotesRes, { what: "quotes" }),
+        };
+        setReadStates(states);
+        const ordered = [
+          states.products,
+          states.invoices,
+          ...(crmDenied ? [] : [states.contacts]),
+          states.quotes,
+        ];
+        const noAccess = ordered.find((s) => s.kind === "no-access");
+        const failed = ordered.find((s) => s.kind === "failed");
+        setReadState(noAccess ?? failed ?? { kind: "ok" });
+
+        const firstBlockingError =
+          productsRes.error ||
+          invoicesRes.error ||
+          (crmDenied ? null : contactsRes.error) ||
+          quotesRes.error ||
+          null;
+        if (firstBlockingError) setError(firstBlockingError);
         try {
           const imgs = await getAllProductImages();
           if (currentRequestId === requestIdRef.current && mountedRef.current) {
             setCachedImages(imgs);
           }
-        } catch {
+        } catch (__nfErr) { console.warn(`[use-commerce-shell] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           // silently ignore image fetch failures
         }
       } catch (err) {
         if (currentRequestId !== requestIdRef.current || !mountedRef.current) return;
-        setError(err instanceof Error ? err.message : "Failed to load data");
+        const msg = err instanceof Error ? err.message : "Failed to load data";
+        setError(msg);
+        setReadState({ kind: "failed", message: `Couldn't load the sales records: ${msg}` });
       } finally {
         if (currentRequestId === requestIdRef.current && mountedRef.current) {
           setLoading(false);
@@ -112,10 +182,10 @@ export function useCommerceShell() {
     };
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [businessId]);
+  }, [businessId, skipRevenueReads]);
 
   useEffect(() => {
-    if (!businessId) return;
+    if (!businessId || skipRevenueReads) return;
     const handleVisibility = () => {
       if (document.visibilityState === "visible" && businessId && mountedRef.current) {
         const reload = async () => {
@@ -124,7 +194,7 @@ export function useCommerceShell() {
             if (mountedRef.current) {
               setProducts((productsRes.data ?? []).map((p) => ({ ...p, currency: p.currency ?? "TTD" } as Product)));
             }
-          } catch {
+          } catch (__nfErr) { console.warn(`[use-commerce-shell] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
             // ignore visibility reload errors
           }
         };
@@ -133,19 +203,19 @@ export function useCommerceShell() {
     };
     document.addEventListener("visibilitychange", handleVisibility);
     return () => document.removeEventListener("visibilitychange", handleVisibility);
-  }, [businessId]);
+  }, [businessId, skipRevenueReads]);
 
   const refreshProducts = useCallback(async () => {
-    if (!businessId) return;
+    if (!businessId || skipRevenueReads) return;
     try {
       const res = await fetchProducts(businessId);
       if (mountedRef.current) {
         setProducts((res.data ?? []).map((p) => ({ ...p, currency: p.currency ?? "TTD" } as Product)));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-commerce-shell] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // ignore refresh errors
     }
-  }, [businessId]);
+  }, [businessId, skipRevenueReads]);
 
   return {
     businessId,
@@ -159,8 +229,11 @@ export function useCommerceShell() {
     quotes,
     setQuotes,
     contacts,
-    loading,
-    error,
+    contactsPermissionDenied,
+    loading: skipRevenueReads ? false : loading,
+    error: skipRevenueReads ? null : error,
+    readStates: skipRevenueReads ? null : readStates,
+    readState: skipRevenueReads ? null : readState,
     cachedImages,
     setCachedImages,
     refreshProducts,
