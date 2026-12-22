@@ -44,6 +44,7 @@ import { CommunicationsService } from '../communications/communications.service'
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { McpClientManagerService } from '../mcp/mcp-client-manager.service';
 import { isMcpToolName } from '../mcp/mcp.types';
+import { resolveToolMenuBudget, selectTopKToolsDeterministic } from './deterministic-tool-ranker';
 import { CodeExecutorService } from './code-executor.service';
 import type { JobRoleEnvelope } from '../structure/job-role-policy.service';
 import { CANONICAL_MODULE_TOOLS, HOLDER_ONLY_TOOLS, JobRolePolicyService, NO_JOB_ROLE } from '../structure/job-role-policy.service';
@@ -2157,42 +2158,34 @@ export class FlowOrchestratorService implements OnModuleInit {
       candidates = candidates.filter((t) => !memberlessKeyToolRefusal(t.function.name));
     }
 
-    // MCP IS DELIBERATELY NOT BRIDGED HERE. See the comment below — this is a
-    // landmine, not an omission.
-    //
-    // The bridging block that used to sit at this point awaited
-    // `listBridgedTools` inline with CONNECT_TIMEOUT_MS = 10_000, so a dead or
-    // slow MCP server added up to ten seconds to EVERY chat turn. That has been
-    // harmless only because this whole method had zero callers — it was dead
-    // code, and the cost was never paid. Wiring the method up without removing
-    // this would have activated a ten-second stall on the hot path as a side
-    // effect of a role-scoping change, and it would have looked like the model
-    // being slow.
-    //
-    // MCP tool listing belongs behind a Redis-cached table refreshed by a
-    // worker (capability-map item #23), not behind a synchronous connect on the
-    // request path. Until that exists, bridged tools are not advertised. No
-    // capability is lost that anyone had: MCP_REMOTE_SERVERS is empty in
-    // .env.example and `isConfigured()` is false in every environment today.
-
-    const MAX_TOOLS = 128;
-    if (candidates.length <= MAX_TOOLS) return candidates;
-
-    const tokens = new Set(
-      contextText
-        .toLowerCase()
-        .split(/[^a-z0-9]+/)
-        .filter((w) => w.length > 2),
-    );
-    const scored = candidates.map((t, index) => {
-      let score = 0;
-      for (const part of t.function.name.split('_')) {
-        if (part.length > 2 && tokens.has(part)) score += 1;
+    // Non-blocking MCP tool bridging (0 ms hot-path, D-261/D-262 tenant-bound, PR195-KEY-GATES member-only):
+    // Reads only the in-memory background-refreshed cache (never awaits connect() on a chat turn),
+    // and advertises tenant-bound MCP tools strictly to authenticated business members (!envelope && principalUserId) —
+    // never to memberless customer DMs or unprivileged position envelopes.
+    if (!envelope && principalUserId) {
+      try {
+        const mcp = typeof this.getMcp === 'function' ? this.getMcp() : undefined;
+        if (mcp?.isConfigured?.()) {
+          const bridged = mcp.listCachedBridgedTools(businessId);
+          if (bridged.length > 0) {
+            const bridgedDefs = bridged.map((tool) => ({
+              type: 'function' as const,
+              function: {
+                name: tool.bridgedName,
+                description: tool.description,
+                parameters: (tool.inputSchema ?? { type: 'object', properties: {} }) as any,
+              },
+            }));
+            candidates = [...candidates, ...bridgedDefs];
+          }
+        }
+      } catch {
+        // Prototype-only unit harnesses without Nest ModuleRef safely skip MCP bridging.
       }
-      return { t, score, index };
-    });
-    scored.sort((a, b) => (b.score - a.score) || (a.index - b.index));
-    return scored.slice(0, MAX_TOOLS).map((s) => s.t);
+    }
+
+    const maxTools = resolveToolMenuBudget();
+    return selectTopKToolsDeterministic(candidates, contextText, maxTools);
   }
 
   /**
