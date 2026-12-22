@@ -100,7 +100,7 @@ describe('FED-INF-04: Live Multi-Node Pool Controller, Laptop-Sleep Failover & C
           authToken: NODE_TOKEN,
           models: ['qwen2.5:7b-instruct'],
           costPer1MTokensUsd: 0,
-          initialLatencyMs: 50,
+          initialLatencyMs: 10,
           allowPhi: false,
         },
         {
@@ -112,7 +112,7 @@ describe('FED-INF-04: Live Multi-Node Pool Controller, Laptop-Sleep Failover & C
           authToken: NODE_TOKEN,
           models: ['qwen2.5:7b-instruct'],
           costPer1MTokensUsd: 0,
-          initialLatencyMs: 90,
+          initialLatencyMs: 5_000,
           allowPhi: false,
         },
       ],
