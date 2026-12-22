@@ -79,7 +79,11 @@ function assertSafeHttpsUrl(rawUrl: string, fieldName: string): string {
   ) {
     throw new BadRequestException(`${fieldName} host "${host}" is blocked by SSRF policy`);
   }
-  return parsed.href.replace(/\/+$/, '');
+  let end = parsed.href.length;
+  while (end > 0 && parsed.href[end - 1] === '/') {
+    end -= 1;
+  }
+  return parsed.href.slice(0, end);
 }
 
 function getStringField(

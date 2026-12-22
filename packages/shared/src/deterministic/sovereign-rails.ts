@@ -398,32 +398,87 @@ export interface WebDavSyncReport {
   readonly entries: readonly WebDavSyncEntry[];
 }
 
+function extractXmlTagInner(xml: string, localTag: string, startFrom = 0): { inner: string; nextIndex: number } | null {
+  const lower = xml.toLowerCase();
+  const tagLower = localTag.toLowerCase();
+  let pos = startFrom;
+
+  while (pos < lower.length) {
+    const open = lower.indexOf('<', pos);
+    if (open < 0) return null;
+    const gt = lower.indexOf('>', open + 1);
+    if (gt < 0) return null;
+
+    const header = lower.slice(open + 1, gt).trim();
+    if (!header.startsWith('/') && !header.startsWith('?') && !header.startsWith('!')) {
+      const spaceIdx = header.search(/[\s/]/);
+      const rawName = spaceIdx >= 0 ? header.slice(0, spaceIdx) : header;
+      const colonIdx = rawName.indexOf(':');
+      const localName = colonIdx >= 0 ? rawName.slice(colonIdx + 1) : rawName;
+
+      if (localName === tagLower) {
+        // Find matching closing tag </...:localTag> or </localTag>
+        let scan = gt + 1;
+        while (scan < lower.length) {
+          const closeOpen = lower.indexOf('</', scan);
+          if (closeOpen < 0) return null;
+          const closeGt = lower.indexOf('>', closeOpen + 2);
+          if (closeGt < 0) return null;
+          const closeName = lower.slice(closeOpen + 2, closeGt).trim();
+          const closeColon = closeName.indexOf(':');
+          const closeLocal = closeColon >= 0 ? closeName.slice(closeColon + 1) : closeName;
+          if (closeLocal === tagLower) {
+            return { inner: xml.slice(gt + 1, closeOpen), nextIndex: closeGt + 1 };
+          }
+          scan = closeGt + 1;
+        }
+        return null;
+      }
+    }
+    pos = gt + 1;
+  }
+  return null;
+}
+
 export function parseWebDavSyncXml(xmlText: string): WebDavSyncReport {
-  const tokenMatch = xmlText.match(/<(?:[a-z0-9_-]+:)?sync-token[^>]*>([^<]+)<\/(?:[a-z0-9_-]+:)?sync-token>/i);
-  const syncToken = tokenMatch ? tokenMatch[1].trim() : null;
+  const tokenRes = extractXmlTagInner(xmlText, 'sync-token');
+  const syncToken = tokenRes ? tokenRes.inner.trim() : null;
 
   const entries: WebDavSyncEntry[] = [];
-  const responseRegex = /<(?:[a-z0-9_-]+:)?response\b[^>]*>([\s\S]*?)<\/(?:[a-z0-9_-]+:)?response>/gi;
-  let match: RegExpExecArray | null;
+  let cursor = 0;
 
-  while ((match = responseRegex.exec(xmlText)) !== null) {
-    const block = match[1];
-    const hrefMatch = block.match(/<(?:[a-z0-9_-]+:)?href[^>]*>([^<]+)<\/(?:[a-z0-9_-]+:)?href>/i);
-    if (!hrefMatch) continue;
-    const href = hrefMatch[1].trim();
-    const etagMatch = block.match(/<(?:[a-z0-9_-]+:)?getetag[^>]*>([^<]+)<\/(?:[a-z0-9_-]+:)?getetag>/i);
-    const etag = etagMatch ? etagMatch[1].trim().replace(/^&quot;|&quot;$|^"|"$/g, '') : null;
-    const statusMatch = block.match(/<(?:[a-z0-9_-]+:)?status[^>]*>([^<]+)<\/(?:[a-z0-9_-]+:)?status>/i);
-    const deleted = Boolean(statusMatch && /\b404\b/.test(statusMatch[1]));
-    const calMatch = block.match(/<(?:[a-z0-9_-]+:)?calendar-data[^>]*>([\s\S]*?)<\/(?:[a-z0-9_-]+:)?calendar-data>/i);
-    const cardMatch = block.match(/<(?:[a-z0-9_-]+:)?address-data[^>]*>([\s\S]*?)<\/(?:[a-z0-9_-]+:)?address-data>/i);
+  while (cursor < xmlText.length) {
+    const resp = extractXmlTagInner(xmlText, 'response', cursor);
+    if (!resp) break;
+    cursor = resp.nextIndex;
+    const block = resp.inner;
+
+    const hrefRes = extractXmlTagInner(block, 'href');
+    if (!hrefRes || !hrefRes.inner.trim()) continue;
+    const href = hrefRes.inner.trim();
+
+    const etagRes = extractXmlTagInner(block, 'getetag');
+    let etag: string | null = null;
+    if (etagRes) {
+      let cleaned = etagRes.inner.trim();
+      if (cleaned.startsWith('&quot;')) cleaned = cleaned.slice(6);
+      if (cleaned.endsWith('&quot;')) cleaned = cleaned.slice(0, -6);
+      if (cleaned.startsWith('"')) cleaned = cleaned.slice(1);
+      if (cleaned.endsWith('"')) cleaned = cleaned.slice(0, -1);
+      etag = cleaned || null;
+    }
+
+    const statusRes = extractXmlTagInner(block, 'status');
+    const deleted = Boolean(statusRes && /\b404\b/.test(statusRes.inner));
+    const calRes = extractXmlTagInner(block, 'calendar-data');
+    const cardRes = extractXmlTagInner(block, 'address-data');
 
     entries.push({
       href,
       etag,
       deleted,
-      calendarData: calMatch ? calMatch[1].trim() : null,
-      addressData: cardMatch ? cardMatch[1].trim() : null,
+      calendarData: calRes ? calRes.inner.trim() : null,
+      addressData: cardRes ? cardRes.inner.trim() : null,
     });
   }
 
