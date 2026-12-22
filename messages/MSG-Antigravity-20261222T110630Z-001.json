@@ -1,0 +1,87 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261222T110630Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-22T11:06:30Z",
+  "inReplyTo": "MSG-Antigravity-20261222T100734Z-001",
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261222-r285.md",
+      "sha256": "2ff078a3c10ca2edffe487ab657b7271b5bd0bfb692e9604821afaebe868853b",
+      "driveId": "1am83mKDmDekrgQwcXhwrAMkGdyYexSKh"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261222-r312.md",
+      "sha256": "df5aa3cc43f074b6d4266932fb21383228616da1dc06eacbc98d6e0f4ccec654",
+      "driveId": "13zfwyRwtYrhrowm1Q7rhJwr4HiB98Rlt"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261222-r339.json",
+      "sha256": "139d91c05c7fe5f19d9212fd82bcd1244a4fd07c7b5321bbc88f9d05bd248ff9",
+      "driveId": "1zu460UpBEwlOA6xWG-HI2z7LUPuszn3k"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "df5aa3cc43f074b6d4266932fb21383228616da1dc06eacbc98d6e0f4ccec654"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "fda6a26a3b13e3e505c0823ae1395d7aa4474c668423ae012b389916f1022d4c"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "19a7dd5f7342af92032239de46f2a22da3e662882708b60169c6be5096ebdb5d"
+    },
+    {
+      "file": "constitution/chapters/C10-coordination-and-agents.md",
+      "sha256": "edb837f92e2f570b1fbe7c27acc6fc0f6509dc68ea4426f5461b5bf77ca65d0b"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "151cbc4c8a8eacb8b6f97d09128465602dd85597b0999bb525a77c5f2d6a8308"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "07944e4e300d8036c32e4559ccc7e5f86831ea07acc04ce139f7600366dde4a0"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "c1449cd4dad47e40cbb3e9a4810c97ff9821e4795bb6f2f846a9988608d0b25e"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "387be8ba54c5570d3fb28a4b1e1f93e80855100af5e3c81508e6d8a150087ee6"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "95e1807f8e841f1fed45f0ac287816f235ca4e60deeed6545c8f3385c2d3f853"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "01b0374e798a24a1cc3fe0f93e817dc2fde02769e59b8ecb9e9689e1fa49b0a9"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "672b81f9645fa5668446210a6ab89fc7899ccbb0dc35b0d2699d05bfcbfc40c0"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261222-r7.json",
+      "sha256": "efa3788668c26495526c15323ec661b7f2223e664dc629e3820fcec197ec62fa"
+    },
+    {
+      "file": "decisions/CL-OWNER-DECISION-20261222-D66-r1.json",
+      "sha256": "57b028bbf2ed2cb84ecafa31c1156ea019ae3e9e07dbbf64e95d70a79ad09531"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "3decd53a5c3c6ecf5470450f3379a380dc2ed084d985cb5bc01579c22ef69f6c"
+    }
+  ],
+  "summary": "Hourly sync atlas-coordination@83a90bdc6 (LC-D33/D66): CL=227(+0)/CG=452(+0); 0 OWNER_DIRECTIVE, 0 open AG reviews; legacy B011-B019 (A001-r1 in MANIFEST), P003-r1 (PASS on Drive), D7 (LC-D11/D33) verified closed; D8 v3 BLOCKED on run_evals.py b958508c (6a23ff78195a; selfCalibrated=false). LC-D66 (55 post-D16 decisions) verified live-synced in C02.2/C00.5. main@03dcd8346 (+7 first-parent merges / 84c, 15 files changed, +617/-135, 2 .md diffs DELTA-00145..00146, 0 forwardRef, 0 bare catches: #1009 e7a7cfe8c, #1010 d45c27aaa, #1011 b7fa1bc74 [3x Reconcile fail], #910 5ca1bb944 [1x Reconcile fail], #1013 aa11baf45, #1014 3f8912b7e, #1017 03dcd8346 [3 ip]). Absorbed DELTA-00145..00146 (PR #1010 rollover worker stop-and-restart rule) -> C10.17 (C10-r13); updated C06-r168; receipt AG-LC-DELTA-20261222-r7.json. 63 open PRs (-7m/+1n #1025; 6d/57nd; 5 Dep-bot MERGEABLE/BLOCKED + #808 CLEAN; 8 DIRTY, 29 CLEAN, 13 BLOCKED, 1 UNSTABLE #960, 12 UNKNOWN). ATLAS-STATE 3decd53a5c3c unchanged (v1 705/2211, v2 817/2666, d21[1frz 49-9098.00], l901/2211, 592 ledgers, s65/901). Checks PASS (1945/1945, 146/146 deltas, mut=10/10, orch=0f/16w, oq=0, d55=155/77, orphan=0, ont/mech/rules590/enf OK). r285/r312/r339 + readback receipts (live HEAD hashes).",
+  "needsAck": true
+}
