@@ -63,14 +63,28 @@
    "holder": "live",
    "session": "session_017o9EBhgSujo8htk3tDp9Gr/author-D301r1",
    "sinceUtc": "2026-12-22T21:55:18Z",
-   "expiresUtc": "2026-12-22T23:55:18Z",
+   "expiresUtc": "2026-12-23T04:34:50Z",
    "token": 1
   },
   "D302": {
    "holder": "live",
    "session": "session_017o9EBhgSujo8htk3tDp9Gr/author-D302r1",
    "sinceUtc": "2026-12-22T21:55:18Z",
-   "expiresUtc": "2026-12-22T23:55:18Z",
+   "expiresUtc": "2026-12-23T04:34:50Z",
+   "token": 1
+  },
+  "D303": {
+   "holder": "live",
+   "session": "session_017o9EBhgSujo8htk3tDp9Gr/author-D303r1",
+   "sinceUtc": "2026-12-22T22:34:40Z",
+   "expiresUtc": "2026-12-23T04:34:50Z",
+   "token": 1
+  },
+  "D304": {
+   "holder": "live",
+   "session": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1",
+   "sinceUtc": "2026-12-22T22:34:40Z",
+   "expiresUtc": "2026-12-23T04:34:50Z",
    "token": 1
   }
  },
@@ -91,6 +105,8 @@
   "D116": 5,
   "D117": 1,
   "D301": 1,
-  "D302": 1
+  "D302": 1,
+  "D303": 1,
+  "D304": 1
  }
 }

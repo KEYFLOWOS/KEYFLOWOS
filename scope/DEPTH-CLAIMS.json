@@ -233,28 +233,56 @@
    "code": "43-4051.00",
    "by": "Claude",
    "batch": "CL-ONET-20261222-D301-r1",
-   "until": "2026-12-23T03:55:27Z",
+   "until": "2026-12-23T04:34:40Z",
    "status": "AUTHORING"
   },
   {
    "code": "43-5032.00",
    "by": "Claude",
    "batch": "CL-ONET-20261222-D301-r1",
-   "until": "2026-12-23T03:55:27Z",
+   "until": "2026-12-23T04:34:40Z",
    "status": "AUTHORING"
   },
   {
    "code": "43-3021.00",
    "by": "Claude",
    "batch": "CL-ONET-20261222-D302-r1",
-   "until": "2026-12-23T03:55:27Z",
+   "until": "2026-12-23T04:34:40Z",
    "status": "AUTHORING"
   },
   {
    "code": "43-3031.00",
    "by": "Claude",
    "batch": "CL-ONET-20261222-D302-r1",
-   "until": "2026-12-23T03:55:27Z",
+   "until": "2026-12-23T04:34:40Z",
+   "status": "AUTHORING"
+  },
+  {
+   "code": "13-2011.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261222-D303-r1",
+   "until": "2026-12-23T04:34:40Z",
+   "status": "AUTHORING"
+  },
+  {
+   "code": "11-1021.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261222-D303-r1",
+   "until": "2026-12-23T04:34:40Z",
+   "status": "AUTHORING"
+  },
+  {
+   "code": "31-1121.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261222-D304-r1",
+   "until": "2026-12-23T04:34:40Z",
+   "status": "AUTHORING"
+  },
+  {
+   "code": "31-1122.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261222-D304-r1",
+   "until": "2026-12-23T04:34:40Z",
    "status": "AUTHORING"
   }
  ]
