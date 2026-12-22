@@ -3,8 +3,8 @@
  "ownerDecision": "LC-D40 / LC-D41",
  "ontologySha256": "74841c2d68b84d7277039dc061cf1dc58b44b1e1af07ee6d239f87ced6e88c6c",
  "rulesLedgerSummary": {
-  "totalExtractedClauses": 583,
-  "zeroAiDeterministicCount": 531,
+  "totalExtractedClauses": 586,
+  "zeroAiDeterministicCount": 534,
   "zeroAiDeterministicPercent": 91.1,
   "byMechanism": {
    "MECH:M01": 189,
@@ -15,7 +15,7 @@
    "MECH:M06": 7,
    "MECH:M07": 9,
    "MECH:M08": 9,
-   "MECH:M09": 175,
+   "MECH:M09": 178,
    "MECH:M10": 6,
    "MECH:M11": 29,
    "MECH:M12": 23
@@ -23,18 +23,18 @@
   "byStatus": {
    "ENFORCED_IN_CODE": 65,
    "HUMAN_OR_POLICY_ONLY": 17,
-   "PARTIALLY_ENFORCED": 98,
+   "PARTIALLY_ENFORCED": 99,
    "SUPERSEDED_OR_WITHDRAWN": 19,
-   "UNENFORCED_PRINCIPLE_ONLY": 384
+   "UNENFORCED_PRINCIPLE_ONLY": 386
   },
   "byPlane": {
    "both": 31,
    "orchestration": 66,
-   "production-main": 486
+   "production-main": 489
   },
   "byTrack": {
    "track_a_declarative_policy": 9,
-   "track_b_code_pr": 531,
+   "track_b_code_pr": 534,
    "track_h_human_only": 43
   }
  },

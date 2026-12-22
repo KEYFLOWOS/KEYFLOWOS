@@ -1,0 +1,163 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T10:05:00Z",
+  "repoMainCommit": "2a14ba58f5dd6edeb7b4d35c078156455d454860",
+  "notes": "Absorbed 8 updated origin/main .md files from 4 first-parent merges (d3485590d..2a14ba58f): 7 handoff docs from PR #1002 (3754987e5, merged 2026-12-22T09:47:19Z) into C06.29 [C06-r167] (DELTA-00137..DELTA-00143 superseding DELTA-00121..DELTA-00127), and docs/development/agent-memory/README.md from PR #1005 (2a14ba58f, merged 2026-12-22T09:53:12Z) into C10.16 [C10-r12] (DELTA-00144 updating LIB-00531; cleared erroneous basename-collision supersedes=DELTA-00136 emitted by lc_sync.py ingest). Also recorded non-.md merges PR #1006 (9ff093ccf) and PR #1007 (80fa721ae) in C06-r167 (69 open PRs incl. newly opened #1024 and newly conflicting #998; lean=901, ledgers=592). Detected via git diff d3485590d..2a14ba58f -- '*.md' because tools/lc_sync.py::scan_repo_main_md_drift skips shallow-clone Invalid revision range.",
+  "verifiedCount": 8,
+  "entries": [
+    {
+      "deltaId": "DELTA-00137",
+      "path": "docs/reconstruction/handoff/BOARD.md",
+      "prNumber": 1002,
+      "mergeCommit": "3754987e559ab521e1c601fa0007b8ee29172049",
+      "format": "md",
+      "sha256": "9cff0cdfccdf08eb58cb00d6126cf45b4a683962793599361cefda42498fc33b",
+      "bytes": 176466,
+      "supersedes": "DELTA-00121",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r167",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "BOARD.md regenerated (+82/-82, 80 lines transitioning to done including FU-L-080/089/094/102, FU-PRODUCT-FORM-LEAVE-WHILE-SAVING, FU-REPORTS-ASOF-ZONED, FU-KEY-DIRECT-GATEWAY-METERING and -A)."
+    },
+    {
+      "deltaId": "DELTA-00138",
+      "path": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
+      "prNumber": 1002,
+      "mergeCommit": "3754987e559ab521e1c601fa0007b8ee29172049",
+      "format": "md",
+      "sha256": "b9c707db180a5f1a2eff1c2473d20312934886cfcf6b36d4a4a24b2918e7d365",
+      "bytes": 434682,
+      "supersedes": "DELTA-00122",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r167",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "MASTER-TIMELINE.md regenerated: 1,277 total packets, 720 left to code (was 805), 127 ready to code now (was 165); M1 14 left / 19.5 pts, M2 206 left / 178.5 pts."
+    },
+    {
+      "deltaId": "DELTA-00139",
+      "path": "docs/reconstruction/handoff/NEXT.md",
+      "prNumber": 1002,
+      "mergeCommit": "3754987e559ab521e1c601fa0007b8ee29172049",
+      "format": "md",
+      "sha256": "de35cd497e7a7de2e56c49daef99266a82be8434073a9059b3df011e5568a93e",
+      "bytes": 15295,
+      "supersedes": "DELTA-00123",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r167",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "NEXT.md regenerated from main 8273808d: open in flight 22, follow-ups to do 174 (was 253), owner questions open 48, unclustered 133."
+    },
+    {
+      "deltaId": "DELTA-00140",
+      "path": "docs/reconstruction/handoff/PACKET-MAP.md",
+      "prNumber": 1002,
+      "mergeCommit": "3754987e559ab521e1c601fa0007b8ee29172049",
+      "format": "md",
+      "sha256": "34df93d3307f1f6c1dd4fb16f07ea4fc062b10203652f7c7216ec6cab3b96bf3",
+      "bytes": 413983,
+      "supersedes": "DELTA-00124",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r167",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "PACKET-MAP.md regenerated (+437/-437): lane done counts updated (both 11/24, docs 22/58, gate 32/82, server 81/215, web 92/199)."
+    },
+    {
+      "deltaId": "DELTA-00141",
+      "path": "docs/reconstruction/handoff/PROGRAMME-STATUS.md",
+      "prNumber": 1002,
+      "mergeCommit": "3754987e559ab521e1c601fa0007b8ee29172049",
+      "format": "md",
+      "sha256": "31fabc06ecdfbbe0170e8e26ff0377554b9c38a1aa5ca760e199d3fadc8fe99b",
+      "bytes": 1973,
+      "supersedes": "DELTA-00125",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r167",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "PROGRAMME-STATUS.md regenerated from main 8273808d: v1 351/396 done (90.2%, was 89.3%), whole programme 490/1,170 done (38% claimed/proven points, was 37.7%)."
+    },
+    {
+      "deltaId": "DELTA-00142",
+      "path": "docs/reconstruction/handoff/ROADMAP.md",
+      "prNumber": 1002,
+      "mergeCommit": "3754987e559ab521e1c601fa0007b8ee29172049",
+      "format": "md",
+      "sha256": "e26532ee0a5a78a10d6d79a11c357abcd76894b4b06fc65347de9aff2eacb14d",
+      "bytes": 12095,
+      "supersedes": "DELTA-00126",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r167",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "ROADMAP.md regenerated 2026-12-20 from main 8273808d: 1,064.5 pts left / 527 done (33.1%, was 31.5%); M1 96.2% (2026-12-21..24), M2 12.7% (2026-12-31..2027-02-01)."
+    },
+    {
+      "deltaId": "DELTA-00143",
+      "path": "docs/reconstruction/handoff/V1-STATUS.md",
+      "prNumber": 1002,
+      "mergeCommit": "3754987e559ab521e1c601fa0007b8ee29172049",
+      "format": "md",
+      "sha256": "d35a9fd8d6f0232facefd4a5e5539424547f9abe791f1a9eb162ec321fc095b0",
+      "bytes": 5575,
+      "supersedes": "DELTA-00127",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r167",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "V1-STATUS.md regenerated from main 8273808d (2026-12-21T16:12:04Z): done 351 / 514.5 pts (90.2%), in-progress 3 / 5 pts (0.9%), todo 42 / 51 pts (8.9%)."
+    },
+    {
+      "deltaId": "DELTA-00144",
+      "path": "docs/development/agent-memory/README.md",
+      "prNumber": 1005,
+      "mergeCommit": "2a14ba58f5dd6edeb7b4d35c078156455d454860",
+      "format": "md",
+      "sha256": "036d6a7fff0bf425628920da0ca98c054567a139cc1bde8bcd7bdc6e4b5a5958",
+      "bytes": 23842,
+      "supersedesLibId": "LIB-00531",
+      "sections": [
+        "C10.16"
+      ],
+      "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+      "chapterRevision": "C10-r12",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Documents that master-timeline.mjs --check is now enforced in CI by master-timeline.spec.mjs (MT-17), allowing V1-STATUS-only waves (FU-TIMELINE-CHECK-IN-CI)."
+    }
+  ]
+}
