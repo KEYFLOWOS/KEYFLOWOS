@@ -67,7 +67,7 @@ export type FormState = {
   country: string;
 };
 
-function businessToForm(data: Business): FormState {
+export function businessToForm(data: Business): FormState {
   return {
     name: data.name || "",
     slug: data.slug || "",
@@ -87,7 +87,7 @@ function businessToForm(data: Business): FormState {
     whatsapp: data.whatsapp || "",
     primaryColor: data.primaryColor || "#F97316",
     secondaryColor: data.secondaryColor || "#14B8A6",
-    defaultTaxRate: (data.defaultTaxRate ?? 12.5).toString(),
+    defaultTaxRate: data.defaultTaxRate != null ? data.defaultTaxRate.toString() : "",
     vatNumber: data.vatNumber || "",
     invoiceTemplate: data.invoiceTemplate || "classic",
     quoteTemplate: data.quoteTemplate || "classic",
@@ -104,7 +104,7 @@ const emptyForm: FormState = {
   facebook: "", instagram: "", twitter: "", linkedin: "",
   tiktok: "", youtube: "", whatsapp: "",
   primaryColor: "#F97316", secondaryColor: "#14B8A6",
-  defaultTaxRate: "12.5", vatNumber: "", invoiceTemplate: "classic", quoteTemplate: "classic",
+  defaultTaxRate: "", vatNumber: "", invoiceTemplate: "classic", quoteTemplate: "classic",
   tagline: "", description: "",
   city: "", country: "",
 };

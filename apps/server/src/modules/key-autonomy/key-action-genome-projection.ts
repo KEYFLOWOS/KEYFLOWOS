@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { ForbiddenException } from '@nestjs/common';
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, rankOf } from '../../core/authority/module-vocabulary';
@@ -164,7 +166,7 @@ export async function readableGenomeEvolutionEvents(
         })
       : [];
     rows = new Map(found.map((r: { id: string } & GenomeEvolutionFields) => [r.id, r]));
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[key-action-genome-projection] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return events.map(() => false);
   }
   return events.map((e) => {

@@ -31,7 +31,7 @@ import { VisualWorkflowCanvas } from "./components/visual-workflow-canvas";
 
 const TABS = [
   { key: "flows", label: "My Flows", icon: Workflow, tooltip: "Active flows and playbooks running in your business." },
-  { key: "autopilot", label: "Autopilot", icon: Bot, tooltip: "Delegation loops that continuously scan and act on your behalf." },
+  { key: "autopilot", label: "AI Assistant", icon: Bot, tooltip: "Scheduled assistant checks that prepare actions for your review." },
   { key: "templates", label: "Templates", icon: LayoutGrid, tooltip: "Pre-built flow recipes you can activate with one click." },
   { key: "log", label: "Activity Log", icon: Clock, tooltip: "History of all flow executions, triggers, and outcomes." },
 ];

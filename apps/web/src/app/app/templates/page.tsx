@@ -82,7 +82,7 @@ export default function TemplatesPage() {
     try {
       const res = await fetchTemplates();
       if (res.data) setTemplates(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, []);
 
@@ -126,7 +126,7 @@ export default function TemplatesPage() {
         </div>
         <div className="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="rounded-2xl border border-border/60 bg-slate-950/70 p-4 h-48 animate-pulse" />
+            <div key={i} className="rounded-2xl border border-border/60 bg-background p-4 h-48 animate-pulse" />
           ))}
         </div>
       </div>
@@ -143,14 +143,14 @@ export default function TemplatesPage() {
         <p className="text-sm text-muted-foreground">Jumpstart your business with pre-built templates</p>
       </div>
 
-      <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-4">
+      <div className="bg-muted/40 backdrop-blur border border-border rounded-xl p-4">
         <p className="text-sm text-muted-foreground">
           Templates pre-configure your business with industry-specific products, services, and expense categories so you can start operating faster.
         </p>
       </div>
 
       {templates.length === 0 ? (
-        <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-12 text-center">
+        <div className="bg-muted/40 backdrop-blur border border-border rounded-xl p-12 text-center">
           <Layers className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
           <h3 className="text-lg font-semibold mb-1">No templates available</h3>
           <p className="text-sm text-muted-foreground">Templates will appear here once they are configured.</p>
@@ -165,7 +165,7 @@ export default function TemplatesPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
-                className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-5 hover:border-white/20 transition-all flex flex-col"
+                className="bg-muted/40 backdrop-blur border border-border rounded-xl p-5 hover:border-border transition-colors flex flex-col"
               >
                 <div className="flex items-start gap-3 mb-3">
                   <div
@@ -182,12 +182,12 @@ export default function TemplatesPage() {
 
                 <div className="flex items-center gap-2 mb-4 flex-wrap">
                   {template.industry && (
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-muted-foreground">
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-muted/60 text-muted-foreground">
                       {template.industry}
                     </span>
                   )}
                   {template.archetype && (
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-muted-foreground">
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-muted/60 text-muted-foreground">
                       {template.archetype}
                     </span>
                   )}
@@ -238,7 +238,7 @@ export default function TemplatesPage() {
                       <button
                         onClick={() => setConfirmId(template.id)}
                         disabled={!!applying}
-                        className="w-full px-4 py-2 rounded-xl text-sm font-medium bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all disabled:opacity-50"
+                        className="w-full px-4 py-2 rounded-xl text-sm font-medium bg-muted/40 border border-border hover:bg-muted/60 hover:border-border transition-colors disabled:opacity-50"
                       >
                         Apply Template
                       </button>

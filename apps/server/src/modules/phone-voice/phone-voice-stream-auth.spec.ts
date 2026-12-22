@@ -243,7 +243,8 @@ beforeAll(async () => {
 afterAll(async () => {
   for (const c of clients) c.terminate();
   await new Promise<void>((resolve) => server.close(() => resolve()));
-  process.env = { ...savedEnv };
+  for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+  for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
 });
 
 beforeEach(() => {

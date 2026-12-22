@@ -204,6 +204,7 @@ export default function PayrollPage() {
               variant="compact"
             />
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
@@ -226,6 +227,7 @@ export default function PayrollPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </SectionCard>
 
@@ -245,6 +247,7 @@ export default function PayrollPage() {
               variant="compact"
             />
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
@@ -279,6 +282,7 @@ export default function PayrollPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </SectionCard>
       </div>
@@ -389,6 +393,7 @@ function RunRow({
                   {detail.paidAt && <span>Paid {formatDate(detail.paidAt)}</span>}
                   {detail.notes && <span>Notes: {detail.notes}</span>}
                 </div>
+                <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border/60">
@@ -409,6 +414,7 @@ function RunRow({
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             ) : (
               <div className="text-sm text-muted-foreground">Run details unavailable.</div>

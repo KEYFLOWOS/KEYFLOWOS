@@ -148,12 +148,10 @@ const CONTROL_PLANE = 'control-plane workflow; D-21 left open who authorizes cha
 
 /** Workflows whose Node pin is recorded, not aligned. Values are exact. */
 const KNOWN_EXCEPTIONS = {
-  'agent-control-autopilot.yml': { pins: ['20.18.1'], reason: CONTROL_PLANE },
   'agent-control-gate.yml': {
     pins: [RUNNER_DEFAULT],
     reason: `${CONTROL_PLANE}; its agent-control job runs node scripts/agent-control/auto-merge-admitted.mjs --grant-only with no setup-node`,
   },
-  'agent-control-worker-proof.yml': { pins: ['20.18.1'], reason: CONTROL_PLANE },
 };
 
 const DOCS = ['AGENTS.md', 'README.md', 'DEPLOYMENT.md', 'docs/LAUNCH_GUIDE.md'];
@@ -1289,13 +1287,13 @@ describe('V1-39 negative controls: review mutations are rejected', () => {
   });
 
   // Case 5, AGENTS.md: a stale caveat, or an exception the doc forgets, fails.
-  const AGENTS_GATE = "and `agent-control-gate.yml` runs its merge-grant check with no setup-node, on the runner image's Node";
+  const AGENTS_GATE = "`agent-control-gate.yml` runs its merge-grant check with no setup-node, on the runner image's Node";
   it('AGENTS.md exceptions: rejects a caveat for an aligned workflow', () => {
     const source = mutate(read('AGENTS.md'), AGENTS_GATE, `${AGENTS_GATE}; \`native-dast.yml\` and \`e2e-live.yml\` pin \`20.18.1\``);
     assert.notDeepEqual(agentsExceptionProblems(source), []);
   });
   it('AGENTS.md exceptions: rejects a recorded exception the doc leaves out', () => {
-    const source = mutate(read('AGENTS.md'), `, ${AGENTS_GATE}`, '');
+    const source = mutate(read('AGENTS.md'), `Recorded exception in that spec, not yet aligned: ${AGENTS_GATE}.`, '');
     assert.notDeepEqual(agentsExceptionProblems(source), []);
   });
   // RC2-3 (PIN-R3): one-line edits that disabled the old check while this

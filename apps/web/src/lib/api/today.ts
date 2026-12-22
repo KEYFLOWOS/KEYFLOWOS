@@ -1,4 +1,5 @@
 import { apiGet, apiPostSimple } from "@/lib/api";
+import type { ActionUnderstanding } from "@/lib/api/key-autonomy";
 
 /**
  * TODAY-4BLOCK: the client for Today's one server read, GET /business-command-center/businesses/:b/today
@@ -30,6 +31,7 @@ export interface TodayNeedsYouItem {
   createdAt: string;
   href: string;
   actions: TodayNeedsYouAction[];
+  understanding?: ActionUnderstanding | null;
 }
 
 export interface TodayBookingItem {

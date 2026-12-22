@@ -190,8 +190,8 @@ governance.privacy.tier_updated,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules
 graph.cache_invalidated,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules/ai/ai.listener.ts,
 ingestion.item.received,2,1,OK,,apps/server/src/modules/ai/connector-intelligence.service.ts apps/server/test/perception-module-scope.integration.test.ts,apps/server/src/modules/ingestion/ingestion.listener.ts
 inventory.*,1,0,OK,TRUE,apps/server/src/modules/site/store-order.service.ts,
-inventory.low,1,2,OK,,apps/server/src/modules/marketplace/fulfillment-routing.service.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/marketplace/commerce-integration.service.ts
-inventory.out,1,2,OK,,apps/server/src/modules/marketplace/fulfillment-routing.service.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/marketplace/commerce-integration.service.ts
+inventory.low,1,2,OK,,apps/server/src/modules/marketplace/fulfillment-po-inventory.delegate.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/marketplace/commerce-integration.service.ts
+inventory.out,1,2,OK,,apps/server/src/modules/marketplace/fulfillment-po-inventory.delegate.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/marketplace/commerce-integration.service.ts
 invoice.created,3,4,OK,,apps/server/src/modules/commerce/commerce.service.ts apps/server/src/modules/commerce/recurring-invoice.service.ts apps/server/test/perception-module-scope.integration.test.ts,apps/server/src/modules/calendar/listeners/commerce.listener.ts apps/server/src/modules/crm/revenue-event.listener.ts apps/server/src/modules/flow/activity-event.listener.ts apps/server/src/modules/whatsapp/whatsapp-notifications.listener.ts
 invoice.deleted,1,1,OK,,apps/server/src/modules/commerce/commerce.service.ts,apps/server/src/modules/calendar/listeners/commerce.listener.ts
 invoice.due_date_changed,1,1,OK,,apps/server/src/modules/commerce/commerce.service.ts,apps/server/src/modules/calendar/listeners/commerce.listener.ts
@@ -244,6 +244,7 @@ key.cortex.execution.completed,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules/
 key.cortex.execution.rollback,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules/key-cortex/key-cortex-executor.service.ts,
 key.cortex.execution.started,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules/key-cortex/key-cortex-executor.service.ts,
 key.genome.signal_merged,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules/business-genome/key-genome/genome-signal.service.ts,
+KEYFLOWOS.PORT.ANALYTICS_ENGINE,1,0,EMITTED_NO_LISTENER,,apps/server/src/core/ports/domain-ports.ts,
 lead_form.created,1,1,OK,,apps/server/src/modules/lead-forms/lead-forms.service.ts,apps/server/src/modules/ai/ai.listener.ts
 lead_form.submitted,2,4,OK,,apps/server/src/core/connectors/implementations/form-platform.base.ts apps/server/src/modules/lead-forms/lead-forms.service.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/flow/cross-module-agent.service.ts apps/server/src/modules/growth-intelligence/journey-listener.service.ts apps/server/src/modules/key-cortex/organs/storelink-adapter.service.ts
 lead.created,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules/key-cortex/__tests__/key-cortex-event-bus.service.spec.ts,
@@ -282,7 +283,7 @@ project.created,2,1,OK,,apps/server/src/modules/projects/projects.service.ts app
 project.deleted,1,1,OK,,apps/server/src/modules/projects/projects.service.ts,apps/server/src/modules/calendar/listeners/projects.listener.ts
 project.status_advanced,1,0,EMITTED_NO_LISTENER,,apps/server/src/modules/projects/project-revenue.listener.ts,
 project.updated,1,1,OK,,apps/server/src/modules/projects/projects.service.ts,apps/server/src/modules/calendar/listeners/projects.listener.ts
-purchaseOrder.received,1,2,OK,,apps/server/src/modules/marketplace/fulfillment-routing.service.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/marketplace/commerce-integration.service.ts
+purchaseOrder.received,1,2,OK,,apps/server/src/modules/marketplace/fulfillment-po-inventory.delegate.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/marketplace/commerce-integration.service.ts
 quote.accepted,2,5,OK,,apps/server/src/modules/commerce/commerce.service.ts apps/server/test/crm-lifecycle-paid-invoice.integration.test.ts,apps/server/src/modules/commerce/quote-notifications.listener.ts apps/server/src/modules/commerce/revenue-action.service.ts apps/server/src/modules/crm/revenue-event.listener.ts apps/server/src/modules/flow/activity-event.listener.ts apps/server/src/modules/product-analytics/compounding-intelligence.service.ts
 quote.converted,1,6,OK,,apps/server/src/modules/commerce/commerce.service.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/calendar/listeners/commerce.listener.ts apps/server/src/modules/crm/revenue-event.listener.ts apps/server/src/modules/flow/activity-event.listener.ts apps/server/src/modules/flow/cross-module-agent.service.ts apps/server/src/modules/growth-intelligence/journey-listener.service.ts
 quote.created,2,5,OK,,apps/server/src/modules/commerce/commerce.service.ts apps/server/test/ai.listener.test.ts,apps/server/src/modules/ai/ai.listener.ts apps/server/src/modules/calendar/listeners/commerce.listener.ts apps/server/src/modules/crm/revenue-event.listener.ts apps/server/src/modules/flow/activity-event.listener.ts apps/server/src/modules/growth-intelligence/journey-listener.service.ts

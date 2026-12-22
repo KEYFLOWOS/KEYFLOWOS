@@ -12,6 +12,8 @@
  *  - Real DB lookup errors fail CLOSED (`DNC_LOOKUP_FAILED`) so transient failures never
  *    leak messages to suppressed contacts.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 export const CONTACT_DO_NOT_CONTACT_CODE = 'CONTACT_DO_NOT_CONTACT';
 export const CONSENT_REVOKED_CODE = 'CONSENT_REVOKED';
@@ -110,7 +112,7 @@ export async function evaluateOutboundContactEligibility(
     }
 
     return { allowed: true };
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[outbound-dnc-guard] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return {
       allowed: false,
       code: DNC_LOOKUP_FAILED_CODE,

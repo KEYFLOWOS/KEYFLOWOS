@@ -220,6 +220,26 @@ describe("Store orders: money withheld below revenue read (FU-STORE-ORDERS-MONEY
     expect(screen.getByText("Top Customers by Spend")).toBeTruthy();
     expect(screen.getAllByText("$240.00").length).toBeGreaterThan(0);
     expect(screen.queryByText(WITHHELD)).toBeNull();
+    // FU-L-070: orders in one month must show honest empty-trend note, never fabricated $185/$210/$245 bars
+    expect(screen.getByText(/Monthly AOV trend appears once orders span 2 or more months/)).toBeTruthy();
+    expect(document.querySelector('[title="$185.00"]')).toBeNull();
+    expect(document.querySelector('[title="$245.00"]')).toBeNull();
+  });
+
+  it("[FU-L-070] CustomersPanel renders real monthly AOV trend bars when priced orders span 2+ months", async () => {
+    apiGet.mockResolvedValue(
+      page([
+        fullOrder(1, { customerEmail: "oct@test.local", total: 120, createdAt: "2026-10-12T12:00:00.000Z" }),
+        fullOrder(2, { customerEmail: "nov@test.local", total: 360, createdAt: "2026-11-15T12:00:00.000Z" }),
+      ]),
+    );
+    render(<CustomersPanel />);
+
+    await screen.findByText("oct@test.local");
+    expect(screen.getByText("AOV Trend")).toBeTruthy();
+    expect(document.querySelector('[title="Oct 26: $120.00"]')).toBeTruthy();
+    expect(document.querySelector('[title="Nov 26: $360.00"]')).toBeTruthy();
+    expect(document.querySelector('[title="$185.00"]')).toBeNull();
   });
 
   it("[SOMW-06] Profit shows a withheld state and no figure built from the withheld parts", async () => {

@@ -11,7 +11,7 @@ export function tokenSubject(token: string | null | undefined): string | null {
     const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
     const payload = JSON.parse(atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4))) as { sub?: unknown } | null;
     return payload && typeof payload.sub === "string" && payload.sub !== "" ? payload.sub : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[token-subject] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }

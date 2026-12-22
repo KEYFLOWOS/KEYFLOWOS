@@ -196,7 +196,7 @@ function selectionOf(el: Element): [number, number] | null {
   if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return null;
   try {
     return el.selectionStart === null || el.selectionEnd === null ? null : [el.selectionStart, el.selectionEnd];
-  } catch {
+  } catch (__nfErr) { console.warn(`[side-sheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null; // input types with no selection (number, date, ...) throw on read in some engines
   }
 }
@@ -421,7 +421,7 @@ export function SideSheet({
     // The caret is put back explicitly: in Chromium focus() keeps an input's caret, so this is equivalent there (the
     // jsdom mutant survives for the same reason); WebKit and Firefox may move it on focus, so it is kept for them.
     if (selection && (last instanceof HTMLInputElement || last instanceof HTMLTextAreaElement)) {
-      try { last.setSelectionRange(selection[0], selection[1]); } catch { /* a type with no selection */ }
+      try { last.setSelectionRange(selection[0], selection[1]); } catch (__nfErr) { console.warn(`[side-sheet] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* a type with no selection */ }
     }
   }); // every commit: the swap is handled in the commit that made it
   const detachContainers = useCallback(() => {

@@ -87,38 +87,43 @@ afterEach(() => {
 });
 
 describe("WEDGE-WA-INBOUND-CAPTURE: the New menu's From WhatsApp door", () => {
-  it("NEM-01 crm write: From WhatsApp is listed, with the doors the menu already had", () => {
+  it("NEM-01 crm write: From WhatsApp is listed, with the doors the menu already had", async () => {
     state.levels = { crm: "write", revenue: "write", bookings: "write" };
     render(<NewEntityMenu onClose={onClose} />);
+    await settle();
     expect(fromWhatsApp()).not.toBeNull();
     const labels = screen.getAllByRole("menuitem").map((el) => el.textContent?.replace(/⌘.*/, "").trim());
     expect(labels).toEqual(expect.arrayContaining(["Contact", "Invoice", "Quote", "Booking"]));
   });
 
-  it("NEM-01b crm admin: From WhatsApp is listed", () => {
+  it("NEM-01b crm admin: From WhatsApp is listed", async () => {
     state.levels = { crm: "admin" };
     render(<NewEntityMenu onClose={onClose} />);
+    await settle();
     expect(fromWhatsApp()).not.toBeNull();
   });
 
-  it("NEM-02 access unknown: From WhatsApp is listed (the server still refuses)", () => {
+  it("NEM-02 access unknown: From WhatsApp is listed (the server still refuses)", async () => {
     state.levels = null;
     render(<NewEntityMenu onClose={onClose} />);
+    await settle();
     expect(fromWhatsApp()).not.toBeNull();
   });
 
   for (const level of ["read", "none"] as const) {
-    it(`NEM-03 crm ${level}: From WhatsApp is not listed, the other doors stay`, () => {
+    it(`NEM-03 crm ${level}: From WhatsApp is not listed, the other doors stay`, async () => {
       state.levels = { crm: level, revenue: "write" };
       render(<NewEntityMenu onClose={onClose} />);
+      await settle();
       expect(fromWhatsApp()).toBeNull();
       expect(screen.getByRole("menuitem", { name: /^invoice/i })).toBeInTheDocument();
     });
   }
 
-  it("NEM-04 choosing it opens the New from WhatsApp sheet in place of the menu", () => {
+  it("NEM-04 choosing it opens the New from WhatsApp sheet in place of the menu", async () => {
     state.levels = { crm: "write" };
     render(<NewEntityMenu onClose={onClose} />);
+    await settle();
     fireEvent.click(fromWhatsApp()!);
     const sheet = screen.getByRole("dialog", { name: /new from whatsapp/i });
     expect(within(sheet).getByLabelText(/whatsapp number/i)).toBeInTheDocument();
@@ -129,18 +134,20 @@ describe("WEDGE-WA-INBOUND-CAPTURE: the New menu's From WhatsApp door", () => {
     expect(state.push).not.toHaveBeenCalled();
   });
 
-  it("NEM-04b closing the sheet closes the New menu", () => {
+  it("NEM-04b closing the sheet closes the New menu", async () => {
     state.levels = { crm: "write" };
     render(<NewEntityMenu onClose={onClose} />);
+    await settle();
     fireEvent.click(fromWhatsApp()!);
     const sheet = screen.getByRole("dialog", { name: /new from whatsapp/i });
     fireEvent.click(within(sheet).getAllByRole("button", { name: /^close$/i })[0]);
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("NEM-05 the menu's arrow and Enter keys do nothing while the sheet is open", () => {
+  it("NEM-05 the menu's arrow and Enter keys do nothing while the sheet is open", async () => {
     state.levels = { crm: "write" };
     render(<NewEntityMenu onClose={onClose} />);
+    await settle();
     fireEvent.click(fromWhatsApp()!);
     const message = within(screen.getByRole("dialog", { name: /new from whatsapp/i })).getByLabelText(/their message/i);
     message.focus();

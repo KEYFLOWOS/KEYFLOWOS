@@ -31,7 +31,7 @@ function parseConditionFromPlaybook(condition: string | null | undefined): Condi
     if (parsed && typeof parsed === "object" && Array.isArray(parsed.conditions)) {
       return { operator: parsed.operator || "AND", conditions: parsed.conditions.length ? parsed.conditions : [""] };
     }
-  } catch {}
+  } catch (__nfErr) { console.warn(`[playbook-editor] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   return { operator: "AND", conditions: [condition] };
 }
 
@@ -165,7 +165,7 @@ export function PlaybookEditor({ open, onClose, onSaved, template, editingPlaybo
                 <Workflow className="w-4 h-4" style={{ color: "hsl(var(--kf-accent1))" }} />
                 {isEditing ? `Edit: ${editingPlaybook!.name}` : template ? `Create from: ${template.name}` : "New Flow"}
               </h3>
-              <button
+              <button aria-label="Close"
                 onClick={onClose}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
               >

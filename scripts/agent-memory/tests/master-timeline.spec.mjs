@@ -1,6 +1,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build, renderMd, recordIndex, isDeterministicDod, READINESS } from '../master-timeline.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  build,
+  renderMd,
+  renderPacketMap,
+  recordIndex,
+  isDeterministicDod,
+  READINESS,
+  checkMasterTimelineFiles,
+  TIMELINE_OUTPUTS,
+} from '../master-timeline.mjs';
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 const v1Plan = { packets: [
   { id: 'A-1', title: 'a', lane: 'web', size: 'S', priority: 'P1', kind: 'new', depends_on: [], decisions: ['D-1'], definition_of_done: 'Tests first with a recorded RED on the base' },
@@ -191,4 +206,78 @@ test('MT-16 a record that writes V1-<id> or pkt/V1-<id> names the packet; a long
     { file: 'c.md', text: 'V1-X-1-B and FU-X-1' },
   ], ['X-1']);
   assert.deepEqual(idx.get('X-1'), ['a.md', 'b.md']);
+});
+
+test('MT-17 (FU-TIMELINE-CHECK-IN-CI) committed timeline outputs stay current without failing V1-STATUS-only waves', () => {
+  // 1) Committed repo outputs are fresh (wave-safe check).
+  const live = checkMasterTimelineFiles(REPO_ROOT, { allowV1StatusAhead: true });
+  assert.equal(
+    live.ok,
+    true,
+    `MASTER-TIMELINE outputs are stale (${live.staleFiles.join(', ')}): run node scripts/agent-memory/master-timeline.mjs`,
+  );
+
+  // 2) Isolated temp fixture proving strict vs V1-STATUS-ahead behavior and negative controls.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-mt17-'));
+  try {
+    const put = (rel, content) => {
+      const abs = path.join(tmp, rel);
+      fs.mkdirSync(path.dirname(abs), { recursive: true });
+      fs.writeFileSync(abs, content);
+    };
+    const statusAtSha1 = {
+      _generated: { main_sha: '111111111111' },
+      packets: v1Status.packets,
+    };
+    const unlocksDoc = { milestones: [{ id: 'M1', unlocks: ['Core launch'] }] };
+    put('docs/reconstruction/V1-PLAN-RECUT.json', JSON.stringify(v1Plan));
+    put('docs/reconstruction/handoff/V1-STATUS.json', JSON.stringify(statusAtSha1));
+    put('docs/reconstruction/WORK-LEDGER.json', JSON.stringify(ledger));
+    put('docs/reconstruction/PROGRAMME-PLAN-001.json', JSON.stringify(plan));
+    put('docs/reconstruction/handoff/ROADMAP.json', JSON.stringify(roadmap));
+    put('docs/reconstruction/ROADMAP-UNLOCKS.json', JSON.stringify(unlocksDoc));
+    put('docs/reconstruction/rnd/RND-X.md', 'covers A-2 and B-10, not B-1x');
+
+    const built = build({ v1Plan, v1Status: statusAtSha1, ledger, plan, roadmap, records });
+    put(TIMELINE_OUTPUTS.json, `${JSON.stringify(built, null, 1)}\n`);
+    put(TIMELINE_OUTPUTS.md, renderMd(built));
+    put(TIMELINE_OUTPUTS.map, renderPacketMap(built, { M1: ['Core launch'] }));
+
+    assert.equal(checkMasterTimelineFiles(tmp, { allowV1StatusAhead: false }).ok, true);
+    assert.equal(checkMasterTimelineFiles(tmp, { allowV1StatusAhead: true }).ok, true);
+
+    // Regenerating ONLY V1-STATUS.json onto a newer main_sha fails strict --check but passes wave-safe CI check.
+    const statusAtSha2 = {
+      _generated: { main_sha: '222222222222' },
+      packets: [
+        { id: 'A-1', status: 'done', track: 'launch' },
+        { id: 'A-2', status: 'todo', track: 'launch' },
+        { id: 'A-3', status: 'done', track: 'follow-on' },
+      ],
+    };
+    put('docs/reconstruction/handoff/V1-STATUS.json', JSON.stringify(statusAtSha2));
+    assert.equal(checkMasterTimelineFiles(tmp, { allowV1StatusAhead: false }).ok, false);
+    const waveSafe = checkMasterTimelineFiles(tmp, { allowV1StatusAhead: true });
+    assert.equal(waveSafe.ok, true);
+    assert.equal(waveSafe.mode, 'v1-status-ahead');
+
+    // Negative control: mutating WORK-LEDGER.json still FAILS wave-safe check even when V1-STATUS.json moved ahead.
+    const mutatedLedger = {
+      ...ledger,
+      follow_ups: [...ledger.follow_ups, { id: 'FU-NEW', title: 'new', lane: 'gate', size: 'XS', priority: 'P2', status: 'todo', rnd: { state: 'needed' } }],
+    };
+    put('docs/reconstruction/WORK-LEDGER.json', JSON.stringify(mutatedLedger));
+    const ledgerDrift = checkMasterTimelineFiles(tmp, { allowV1StatusAhead: true });
+    assert.equal(ledgerDrift.ok, false);
+    assert.ok(ledgerDrift.staleFiles.includes(TIMELINE_OUTPUTS.json));
+
+    // Negative control: mutating MASTER-TIMELINE.md alone fails even when inputs match.
+    put('docs/reconstruction/WORK-LEDGER.json', JSON.stringify(ledger));
+    put(TIMELINE_OUTPUTS.md, '# tampered\n');
+    const mdDrift = checkMasterTimelineFiles(tmp, { allowV1StatusAhead: true });
+    assert.equal(mdDrift.ok, false);
+    assert.deepEqual(mdDrift.staleFiles, [TIMELINE_OUTPUTS.md]);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

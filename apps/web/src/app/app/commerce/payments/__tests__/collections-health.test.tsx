@@ -594,9 +594,9 @@ describe("V1-64 owner ruling D-256: a PENDING invoice counts as owed everywhere"
   });
 });
 
-describe("V1-64 owner ruling D-256: the web's owed statuses cannot drift from the server's", () => {
-  it("CH-33: OWED_STATUSES is the server's OPEN_RECEIVABLE_STATUSES less PARTIALLY_CREDITED (list rows carry no credit note, so what is left of one cannot be told)", () => {
-    expect([...OWED_STATUSES].sort()).toEqual(["OVERDUE", "PARTIALLY_PAID", "PENDING", "SENT"]);
+describe("V1-64 owner ruling D-256 & FU-LIST-CREDIT-AWARE-REMAINING: the web's owed statuses match the server's exactly", () => {
+  it("CH-33: OWED_STATUSES equals the server's OPEN_RECEIVABLE_STATUSES exactly (including PARTIALLY_CREDITED)", () => {
+    expect([...OWED_STATUSES].sort()).toEqual(["OVERDUE", "PARTIALLY_CREDITED", "PARTIALLY_PAID", "PENDING", "SENT"]);
     // The server list (apps/server/src/modules/commerce/commerce-stats.service.ts), read as source text: no
     // import crosses the package boundary.
     const source = readFileSync(resolve(__dirname, "../../../../../../../server/src/modules/commerce/commerce-stats.service.ts"), "utf8");
@@ -605,7 +605,17 @@ describe("V1-64 owner ruling D-256: the web's owed statuses cannot drift from th
     // Only string literals: an entry this read cannot see (an enum member, a spread, a comment) fails here.
     expect(match![1].replace(/'[A-Z_]+'/g, "").replace(/[,\s]/g, ""), "the server list holds string literals only").toBe("");
     const server = [...match![1].matchAll(/'([A-Z_]+)'/g)].map((m) => m[1]);
-    expect(server.filter((status) => status !== "PARTIALLY_CREDITED").sort()).toEqual([...OWED_STATUSES].sort());
+    expect(server.sort()).toEqual([...OWED_STATUSES].sort());
     expect(server).toContain("PARTIALLY_CREDITED");
+  });
+
+  it("CH-34 (FU-LIST-CREDIT-AWARE-REMAINING): a 500 PARTIALLY_CREDITED invoice credited by 100 (remaining 400) owes 400 on the Payments tab; a settled one (remaining 0) owes 0", () => {
+    mount([
+      invoice("credOpen", "PARTIALLY_CREDITED", 500, [], { creditedAmount: 100, remaining: 400 }),
+      invoice("credSettled", "PARTIALLY_CREDITED", 200, [payment("credSettled", 150)], { creditedAmount: 50, remaining: 0 }),
+    ]);
+    expect(strip("Pending")).toBe("TTD 400");
+    expect(within(health()).getByTestId("collections-to-collect").textContent).toBe("TTD 400");
+    expect(strip("Received")).toBe("TTD 150");
   });
 });

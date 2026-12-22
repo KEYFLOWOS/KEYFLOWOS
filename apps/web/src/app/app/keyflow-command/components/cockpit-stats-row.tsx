@@ -95,7 +95,6 @@ export function CockpitStatsRow({
       label: "Upcoming bookings",
       value: <AnimatedCounter value={upcomingBookings} />,
       color: "hsl(var(--kf-accent2))",
-      sparkData: [3, 5, 4, 7, 6, 8, upcomingBookings || 5],
     },
     {
       icon: AlertTriangle,
@@ -107,21 +106,18 @@ export function CockpitStatsRow({
       ),
       subtext: overdueInvoices > 0 ? `${overdueInvoices} invoice${overdueInvoices !== 1 ? "s" : ""}` : undefined,
       color: "hsl(var(--kf-warning))",
-      sparkData: [2, 3, 1, 4, 2, 3, overdueInvoices || 0],
     },
     {
       icon: Users,
       label: "Stale leads",
       value: <AnimatedCounter value={staleLeads} />,
       color: "hsl(var(--kf-info))",
-      sparkData: [5, 3, 4, 2, 3, 1, staleLeads || 0],
     },
     {
       icon: CheckCircle2,
       label: "Pending approvals",
       value: <AnimatedCounter value={pendingApprovals} />,
       color: "hsl(var(--kf-success))",
-      sparkData: [1, 2, 1, 3, 2, 1, pendingApprovals || 0],
     },
   ];
 

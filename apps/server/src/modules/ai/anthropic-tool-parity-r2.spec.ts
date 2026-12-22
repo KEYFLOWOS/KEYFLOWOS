@@ -137,7 +137,8 @@ describe.each<DispatchPath>(['callAnthropic', 'streamAnthropic'])(
 
     afterEach(() => {
       vi.unstubAllGlobals();
-      process.env = savedEnv;
+      for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+      for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
     });
 
     it('[SEC-P157-1a] missing or blank tool_call_id never emits tool_result with empty tool_use_id', async () => {

@@ -723,7 +723,7 @@ describe('RR-STATUS-PATCH-CENSUS: generic Update*Dto and inline @Patch/@Put stat
     const openDtos = STATUS_PATCH_CENSUS.filter((e) => e.mode === 'OPEN')
       .map((e) => e.dtoName)
       .sort();
-    expect(openDtos).toEqual(['UpdateChangeOrderDto', 'UpdateContractDto']);
+    expect(openDtos).toEqual(['UpdateContractDto']);
   });
 
   it('NEGATIVE CONTROLS: catches unregistered direct/inherited/computed/constructor/inline status surfaces, rejects skipped/todo/describe.skip/non-test/missing evidence, and flags field mismatches and stale/duplicate entries', () => {

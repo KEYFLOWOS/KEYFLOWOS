@@ -5,6 +5,7 @@ import { Megaphone, Mail, PenTool, Share2, Target, ArrowRight, Plus, Loader2, Tr
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 import { FlowShell } from "@/components/layout/flow-shell";
 import { FlowQuickLauncher } from "@/components/layout/flow-quick-launcher";
 import type { ModuleLauncherSection } from "@/components/ui/module-launcher-sheet";
@@ -39,6 +40,7 @@ export default function MarketingFlowPage() {
     setSaving(true);
     try {
       const res = await createCampaignPlan(businessId, { name: newName.trim(), goal: newGoal.trim() || undefined, channel: newChannel.trim() || undefined, budget: newBudget ? Number(newBudget) : undefined });
+      if (showRefusal(res, { what: "create this campaign plan" })) return;
       if (res.data) {
         setCampaigns((prev) => [res.data!, ...prev]);
         setNewName("");
@@ -54,7 +56,8 @@ export default function MarketingFlowPage() {
 
   const handleDelete = async (id: string) => {
     if (!businessId) return;
-    await deleteCampaignPlan(businessId, id);
+    const res = await deleteCampaignPlan(businessId, id);
+    if (showRefusal(res, { what: "delete this campaign plan" })) return;
     setCampaigns((prev) => prev.filter((c) => c.id !== id));
   };
 
@@ -225,6 +228,7 @@ export default function MarketingFlowPage() {
                 </div>
                 <div className="flex items-center gap-1 flex-shrink-0">
                   <button
+                    aria-label="Delete campaign plan"
                     onClick={() => handleDelete(c.id)}
                     className="text-muted-foreground hover:text-red-500 transition-colors"
                   >

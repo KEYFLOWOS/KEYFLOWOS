@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BusinessGenesisService } from './business-genesis.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import type { AiUsagePort } from '../../core/ports/ai-usage.port';
 import { GenesisProjectionService } from './projection-engine.service';
 import { GenesisReadinessScorer } from './readiness-scorer.service';
 import { GenesisActionPlanBuilder } from './action-plan-builder.service';
@@ -40,7 +40,7 @@ describe('BusinessGenesisService', () => {
     service = new BusinessGenesisService(
       blueprint as unknown as BlueprintService,
       prisma as unknown as PrismaService,
-      {} as AiUsageService,
+      {} as AiUsagePort,
       {} as GenesisProjectionService,
       readiness as unknown as GenesisReadinessScorer,
       {} as GenesisActionPlanBuilder,

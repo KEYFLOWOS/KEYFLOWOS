@@ -75,7 +75,7 @@ export default function TemplateGalleryPage() {
       if (data) {
         setActivated((prev) => new Set(prev).add(template.id));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setActivating(null);
     }

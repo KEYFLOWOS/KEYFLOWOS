@@ -108,6 +108,7 @@ export class CrmDealsController {
   @Get('businesses/:businessId/deals/intelligence/forecast')
   getForecast(
     @Param('businessId') businessId: string,
+    @Req() req: { user?: { id?: string; role?: string } },
     @Query('windowDays') windowDays?: string,
     @Query('currency') currency?: string,
   ) {
@@ -115,6 +116,7 @@ export class CrmDealsController {
       businessId,
       windowDays: windowDays ? Number(windowDays) : undefined,
       currency: currency || undefined,
+      actor: req?.user ?? null,
     });
   }
 
@@ -122,8 +124,11 @@ export class CrmDealsController {
   @RequireModuleScope('crm', 'read')
   @CrmRateLimit(60, 60_000)
   @Get('businesses/:businessId/deals/intelligence/velocity')
-  getVelocity(@Param('businessId') businessId: string) {
-    return this.velocity.getReport(businessId);
+  getVelocity(
+    @Param('businessId') businessId: string,
+    @Req() req: { user?: { id?: string; role?: string } },
+  ) {
+    return this.velocity.getReport(businessId, req?.user ?? null);
   }
 
   // ---- won/lost reasons ----
@@ -216,7 +221,7 @@ export class CrmDealsController {
   @CrmRateLimit(120, 60_000)
   @Get('businesses/:businessId/deals')
   async listDeals(
-    @Req() req: { user: { id: string } },
+    @Req() req: { user: { id: string; role?: string } },
     @Param('businessId') businessId: string,
     @Query('stageIds') stageIds?: string | string[],
     @Query('ownerId') ownerId?: string,
@@ -256,6 +261,7 @@ export class CrmDealsController {
       accountId: accountId || undefined,
       skip: skip ? Number(skip) : undefined,
       take: take ? Number(take) : undefined,
+      actor: req?.user ?? null,
     });
   }
 
@@ -268,15 +274,19 @@ export class CrmDealsController {
     @Body() body: CreateDealDto,
     @Req() req: any,
   ) {
-    return this.deals.createDeal({ ...body, businessId, actorId: req?.user?.id });
+    return this.deals.createDeal({ ...body, businessId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('crm', 'read')
   @CrmRateLimit(120, 60_000)
   @Get('businesses/:businessId/deals/:dealId')
-  getDeal(@Param('businessId') businessId: string, @Param('dealId') dealId: string) {
-    return this.deals.getDeal({ businessId, dealId });
+  getDeal(
+    @Param('businessId') businessId: string,
+    @Param('dealId') dealId: string,
+    @Req() req: { user?: { id?: string; role?: string } },
+  ) {
+    return this.deals.getDeal({ businessId, dealId, actor: req?.user ?? null });
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -289,7 +299,7 @@ export class CrmDealsController {
     @Body() body: UpdateDealDto,
     @Req() req: any,
   ) {
-    return this.deals.updateDeal({ ...body, businessId, dealId, actorId: req?.user?.id });
+    return this.deals.updateDeal({ ...body, businessId, dealId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -337,7 +347,7 @@ export class CrmDealsController {
     @Body() body: MoveDealStageDto,
     @Req() req: any,
   ) {
-    return this.deals.moveStage({ businessId, dealId, stageId: body.stageId, actorId: req?.user?.id });
+    return this.deals.moveStage({ businessId, dealId, stageId: body.stageId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -350,7 +360,7 @@ export class CrmDealsController {
     @Body() body: WinDealDto,
     @Req() req: any,
   ) {
-    return this.deals.winDeal({ ...body, businessId, dealId, actorId: req?.user?.id ?? undefined });
+    return this.deals.winDeal({ ...body, businessId, dealId, actorId: req?.user?.id ?? undefined, actor: req?.user ?? null });
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -363,7 +373,7 @@ export class CrmDealsController {
     @Body() body: LoseDealDto,
     @Req() req: any,
   ) {
-    return this.deals.loseDeal({ ...body, businessId, dealId, actorId: req?.user?.id });
+    return this.deals.loseDeal({ ...body, businessId, dealId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -373,7 +383,7 @@ export class CrmDealsController {
   async listContactDeals(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Req() req: { user: { id: string } },
+    @Req() req: { user: { id: string; role?: string } },
     @Query('status') status?: string,
   ) {
     // FOLLOW3-D3: only for a contact the caller may open by the GET crm
@@ -385,6 +395,7 @@ export class CrmDealsController {
       businessId,
       contactId,
       status: status && validStatus.includes(status) ? (status as 'OPEN' | 'WON' | 'LOST' | 'ALL') : undefined,
+      actor: req?.user ?? null,
     });
   }
 }

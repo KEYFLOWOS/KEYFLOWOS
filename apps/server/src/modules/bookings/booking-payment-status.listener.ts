@@ -46,121 +46,17 @@ const ADVANCES_FROM: Record<'DEPOSIT_PAID' | 'PAID', string[]> = {
  */
 const REDERIVES_FROM: ReadonlySet<string> = new Set(['UNPAID', 'DEPOSIT_PAID', 'PAID']);
 
-/** D-13: money compared and subtracted in integer cents on the Float columns. */
-export const toCents = (amount: number | null | undefined) => Math.round(Number(amount ?? 0) * 100);
+import {
+  toCents,
+  SETTLEMENT_INVOICE_SHAPE,
+  settlementInvoiceSelect,
+  NOTHING_LEFT_TO_COLLECT,
+  depositPosition,
+  type SettlementInvoice,
+} from '../commerce/booking-deposit-position';
 
-/**
- * V1-28: the invoice columns a booking's settlement is read from: the status,
- * the total, its payment rows (refunds included) and its APPLIED credit notes
- * (CreditNoteService.apply counts exactly those).
- */
-const SETTLEMENT_INVOICE_SHAPE = {
-  id: true,
-  invoiceNumber: true,
-  status: true,
-  total: true,
-  currency: true,
-  payments: { select: { amount: true, status: true } },
-  creditNotes: { where: { status: 'APPLIED' }, select: { amount: true } },
-} as const satisfies Prisma.InvoiceSelect;
-
-export type SettlementInvoice = Prisma.InvoiceGetPayload<{ select: typeof SETTLEMENT_INVOICE_SHAPE }>;
-
-/**
- * The settlement select for an invoice read under `businessId` (trial-N
- * N1-SEC): its payment rows of that business only. Payment sits outside the
- * tenant extension and has no FK to Business (M31), so a row carrying another
- * businessId is not this invoice's money, as the receipt, the receivables and
- * the payments-ops balance readers already hold (SEC-V29B-1, SEC-V49-1). Every
- * settlement read passes the business it reads the invoice under. The rows
- * come in the order they were written (trial-N round 2, RC-DEP-1): whether a
- * deposit was paid in full is read from that order (depositPosition).
- */
-export function settlementInvoiceSelect(businessId: string) {
-  return {
-    ...SETTLEMENT_INVOICE_SHAPE,
-    payments: {
-      where: { businessId },
-      select: SETTLEMENT_INVOICE_SHAPE.payments.select,
-      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-    },
-  } satisfies Prisma.InvoiceSelect;
-}
-
-/** Invoice statuses with nothing left to collect on the invoice itself. */
-const NOTHING_LEFT_TO_COLLECT: ReadonlySet<string> = new Set(['PAID', 'FULLY_CREDITED']);
-
-/**
- * Trial-N round 2 (RC-DEP-1): whether a deposit's own payment rows, read in
- * the order they were written (settlementInvoiceSelect), paid what it bills
- * in full since it last stood at nothing received. The running net follows
- * the balance contract (balanceOfStoredRows: SUCCESSFUL rows in, D-14 negative
- * REFUNDED rows out, a legacy positive REFUNDED flip read as its payment then
- * its refund; PENDING and FAILED rows are not money). A net back at nothing
- * is D-14's full refund, which reopens an invoice to SENT with paidAt cleared,
- * owed afresh: what was paid before it no longer counts. The gross received
- * (paid >= billed) counted refund and repayment churn: 20 paid, refunded, then
- * 10 paid read as settled and held the 10.
- */
-function paidInFullSinceReopened(rows: SettlementInvoice['payments'], billedCents: number): boolean {
-  let netCents = 0;
-  let paidInFull = false;
-  for (const row of readStoredPayments(rows)) {
-    if (row.status === 'SUCCESSFUL') netCents += toCents(Number(row.amount));
-    else if (row.status === 'REFUNDED') netCents -= Math.abs(toCents(Number(row.amount)));
-    else continue;
-    if (netCents <= 0) paidInFull = false;
-    else if (netCents >= billedCents) paidInFull = true;
-  }
-  return paidInFull;
-}
-
-/**
- * What a booking's live deposit invoice (not VOID, not deleted) stands for, in
- * integer cents (V1-28 review: SEC-V28-3, CR-V28-2).
- *
- *   billed  its total less the credit notes applied to it (all of it once it
- *           is FULLY_CREDITED, the status CreditNoteService.apply writes)
- *   held    money it holds for the booking, at most what it bills, read
- *           from the shared balance contract (balanceOfStoredRows: SUCCESSFUL
- *           rows less D-14's negative REFUNDED rows; a legacy positive REFUNDED
- *           flip reads as net 0):
- *             - a deposit that was never settled holds nothing: a part payment
- *               on a deposit still owed does not make the booking DEPOSIT_PAID,
- *               and a refund of part of it does not either (trial-N N4), nor
- *               does refund and repayment churn (trial-N round 2, RC-DEP-1). A
- *               deposit was settled when it is PAID (its status is the
- *               evidence: a legacy deposit marked PAID with no rows, FAILED or
- *               PENDING rows only, or rows short of its total, from before
- *               R0-20 recorded every payment, was paid, and the final invoice
- *               netted it as paid) or when its rows, in the order they were
- *               written, paid what it bills in full since it last stood at
- *               nothing received (paidInFullSinceReopened: a paid deposit a
- *               credit note was then applied to, D-28 PARTIALLY_CREDITED, or
- *               one a D-14 refund reopened to PARTIALLY_PAID; one refunded
- *               back to nothing, D-14's SENT, is owed afresh);
- *             - a settled deposit something was refunded on (PAID, or reopened
- *               by a D-14 refund to PARTIALLY_PAID or SENT) holds its net
- *               received;
- *             - a settled deposit nothing was refunded on holds what it bills.
- *   covers  the part of the price the deposit accounts for, which the final
- *           invoice nets out: a deposit with nothing left to collect (PAID,
- *           FULLY_CREDITED) covers what it holds; any other live deposit,
- *           including one D-14 reopened by a refund, is still owed on its own
- *           invoice, so it covers what it bills.
- */
-export function depositPosition(deposit: SettlementInvoice): { billedCents: number; heldCents: number; coversCents: number } {
-  const totalCents = toCents(Number(deposit.total));
-  const appliedCents = deposit.creditNotes.reduce((sum, cn) => sum + toCents(Number(String(cn.amount))), 0);
-  const creditedCents = deposit.status === 'FULLY_CREDITED' ? totalCents : Math.min(totalCents, appliedCents);
-  const billedCents = Math.max(0, totalCents - creditedCents);
-  const balance = balanceOfStoredRows(Number(deposit.total), deposit.payments, deposit.currency);
-  const netHeldCents = Math.min(billedCents, Math.max(0, toCents(balance.net)));
-  const refunded = toCents(balance.refunded) > 0;
-  const settled = deposit.status === 'PAID' || paidInFullSinceReopened(deposit.payments, billedCents);
-  const heldCents = !settled ? 0 : refunded ? netHeldCents : billedCents;
-  return { billedCents, heldCents, coversCents: NOTHING_LEFT_TO_COLLECT.has(deposit.status) ? heldCents : billedCents };
-}
+export { toCents, settlementInvoiceSelect, depositPosition, type SettlementInvoice };
+void SETTLEMENT_INVOICE_SHAPE;
 
 /**
  * Booking.paymentStatus as the booking's two invoices state it (V1-28 review,

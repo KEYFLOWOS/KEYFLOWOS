@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { AiUsageService } from './ai-usage.service';
 import { GenomeSignalService } from '../business-genome/key-genome/genome-signal.service';
@@ -137,7 +139,7 @@ function parseCandidates(raw: string): FactCandidate[] {
         typeof (c as FactCandidate).section === 'string' &&
         typeof (c as FactCandidate).domain === 'string',
     );
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[conversation-genome-extractor.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return [];
   }
 }

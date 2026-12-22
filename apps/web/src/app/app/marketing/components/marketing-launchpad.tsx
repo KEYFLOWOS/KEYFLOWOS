@@ -34,7 +34,7 @@ function loadState(): LaunchpadState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { dismissed: false, completedMissions: [], lastSeen: 0 };
     return JSON.parse(raw);
-  } catch {
+  } catch (__nfErr) { console.warn(`[marketing-launchpad] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return { dismissed: false, completedMissions: [], lastSeen: 0 };
   }
 }
@@ -42,7 +42,7 @@ function loadState(): LaunchpadState {
 function saveState(s: LaunchpadState) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-  } catch {}
+  } catch (__nfErr) { console.warn(`[marketing-launchpad] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 interface Mission {

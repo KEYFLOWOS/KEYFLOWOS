@@ -43,6 +43,7 @@ import {
 } from "@/lib/client";
 import { toast } from "sonner";
 import { apiGet } from "@/lib/api";
+import { showRefusal } from "@/lib/failure-kit";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 type TabKey = "capacity" | "skills" | "authority";
@@ -180,7 +181,7 @@ async function readKeySettings(businessId: string): Promise<KeySettingsRead> {
       members: capacityRes.data ?? null,
       errors,
     };
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return { ok: false };
   }
 }
@@ -378,7 +379,7 @@ function CapacityTab({
         else toast.success("Staff settings updated");
       }
       onChange();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save");
     } finally {
       setSaving(false);
@@ -661,23 +662,24 @@ function SkillsTab({
                     const businessId = getStoredBusinessId();
                     if (!businessId || !selectedSkill) return;
                     setProcessing(true);
-                    if (hasSkill) {
-                      if (m.type === "membership") {
-                        await removeSkillFromMembership(businessId, m.id, selectedSkill.id);
+                    try {
+                      if (hasSkill) {
+                        const res = m.type === "membership"
+                          ? await removeSkillFromMembership(businessId, m.id, selectedSkill.id)
+                          : await removeSkillFromStaff(businessId, m.id, selectedSkill.id);
+                        if (showRefusal(res, { what: "remove this skill" })) return;
+                        toast.success("Skill removed");
                       } else {
-                        await removeSkillFromStaff(businessId, m.id, selectedSkill.id);
+                        const res = m.type === "membership"
+                          ? await assignSkillToMembership(businessId, m.id, selectedSkill.id)
+                          : await assignSkillToStaff(businessId, m.id, selectedSkill.id);
+                        if (showRefusal(res, { what: "assign this skill" })) return;
+                        toast.success("Skill assigned");
                       }
-                      toast.success("Skill removed");
-                    } else {
-                      if (m.type === "membership") {
-                        await assignSkillToMembership(businessId, m.id, selectedSkill.id);
-                      } else {
-                        await assignSkillToStaff(businessId, m.id, selectedSkill.id);
-                      }
-                      toast.success("Skill assigned");
+                      onChange();
+                    } finally {
+                      setProcessing(false);
                     }
-                    setProcessing(false);
-                    onChange();
                   }}
                   disabled={processing}
                 >

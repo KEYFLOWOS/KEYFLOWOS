@@ -34,6 +34,7 @@
  *   QIF      structured, no id                  — old but widely exported
  *   CSV      unstructured, headers guessed      — the fallback, and the norm
  */
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 
 import { Prisma } from '@prisma/client';
 
@@ -119,7 +120,7 @@ export function parseOfx(content: string): ParseOutcome {
 
     let amount: Prisma.Decimal;
     try { amount = new D(amtRaw.replace(/,/g, '')); }
-    catch { errors.push(`Transaction ${i + 1}: unreadable TRNAMT "${amtRaw}"`); return; }
+    catch (__nfErr) { logNonFatalError('bank-statement-parsers', __nfErr); errors.push(`Transaction ${i + 1}: unreadable TRNAMT "${amtRaw}"`); return; }
 
     // NAME is the counterparty, MEMO the free-text. Banks populate one or the
     // other inconsistently, so join whichever exist rather than picking.
@@ -190,7 +191,7 @@ export function parseQif(content: string): ParseOutcome {
 
     let amount: Prisma.Decimal;
     try { amount = new D(amtRaw.replace(/[,\s]/g, '')); }
-    catch { errors.push(`Record ${i + 1}: unreadable amount "${amtRaw}"`); return; }
+    catch (__nfErr) { logNonFatalError('bank-statement-parsers', __nfErr); errors.push(`Record ${i + 1}: unreadable amount "${amtRaw}"`); return; }
 
     const payee = field('P');
     const memo = field('M');
@@ -264,7 +265,7 @@ export function parseMt940(content: string): ParseOutcome {
     try {
       // Comma is the decimal separator in MT940, never a thousands separator.
       amount = new D(amountRaw.replace(',', '.'));
-    } catch { errors.push(`Line ${i + 1}: unreadable amount "${amountRaw}"`); return; }
+    } catch (__nfErr) { logNonFatalError('bank-statement-parsers', __nfErr); errors.push(`Line ${i + 1}: unreadable amount "${amountRaw}"`); return; }
 
     // D = debit (money out) so it must be negative; RC/RD are reversals.
     const isDebit = mark === 'D' || mark === 'RC';

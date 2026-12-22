@@ -77,7 +77,7 @@ export default function ProcurementDetailPage() {
         if (cancelled) return;
         if (res.data) setReq(res.data);
         else toast.error("Request not found");
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load request");
       } finally {
         if (!cancelled) setLoadedRequestId(requestId);
@@ -100,7 +100,7 @@ export default function ProcurementDetailPage() {
       } else {
         toast.error(res.error || "Failed to submit");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to submit request");
     } finally {
       setSubmitting(false);
@@ -119,7 +119,7 @@ export default function ProcurementDetailPage() {
       } else {
         toast.error(res.error || "Failed to approve");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to approve request");
     } finally {
       setSubmitting(false);
@@ -140,7 +140,7 @@ export default function ProcurementDetailPage() {
       } else {
         toast.error(res.error || "Failed to reject");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to reject request");
     } finally {
       setSubmitting(false);
@@ -171,7 +171,7 @@ export default function ProcurementDetailPage() {
       } else {
         toast.error("Failed to select vendor");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to select vendor");
     } finally {
       setSubmitting(false);
@@ -190,7 +190,7 @@ export default function ProcurementDetailPage() {
       } else {
         toast.error("Failed to issue PO");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to issue PO");
     } finally {
       setSubmitting(false);
@@ -204,7 +204,7 @@ export default function ProcurementDetailPage() {
     try {
       const res = await acknowledgeProcurementVendor(biz, requestId);
       if (res.data) { toast.success("Vendor acknowledged"); setReq(res.data); }
-    } catch { toast.error("Failed"); }
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed"); }
     finally { setSubmitting(false); }
   };
 
@@ -215,7 +215,7 @@ export default function ProcurementDetailPage() {
     try {
       const res = await fulfillProcurementRequest(biz, requestId);
       if (res.data) { toast.success("Marked as fulfilled"); setReq(res.data); }
-    } catch { toast.error("Failed"); }
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed"); }
     finally { setSubmitting(false); }
   };
 
@@ -226,7 +226,7 @@ export default function ProcurementDetailPage() {
     try {
       const res = await invoiceProcurementRequest(biz, requestId);
       if (res.data) { toast.success("Marked as invoiced"); setReq(res.data); }
-    } catch { toast.error("Failed"); }
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); toast.error("Failed"); }
     finally { setSubmitting(false); }
   };
 

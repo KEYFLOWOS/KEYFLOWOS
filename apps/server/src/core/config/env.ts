@@ -13,6 +13,11 @@
  */
 
 import { z } from 'zod';
+import {
+  resolveProcessRole,
+  shouldRunSchedulers,
+  validateProcessRoleEnv,
+} from './process-role';
 
 const optionalNonEmpty = z
   .string()
@@ -208,6 +213,7 @@ export function validateServerEnv(env: NodeJS.ProcessEnv = process.env): EnvVali
   warnings.push(...placeholder.warnings);
 
   missingRequired.push(...validateS3Group(env));
+  missingRequired.push(...validateProcessRoleEnv(env));
   warnings.push(...validateOAuthGroups(env));
 
   return {
@@ -255,7 +261,8 @@ export function envFlagOn(value: string | undefined): boolean {
  * at boot (the tenants' AI cron triggers and the temporal-flow-memory
  * compaction: not registered, and not run by this process; V1-24b review
  * SEC-V124b-1, CR-V124b-1). True when DISABLE_SCHEDULERS or
- * KF_DISABLE_SCHEDULERS is on, or NODE_ENV is 'test' (the repo convention since
+ * KF_DISABLE_SCHEDULERS is on, or KEYFLOW_PROCESS_ROLE=api (DM-02 Twelve-Factor
+ * bulkhead), or NODE_ENV is 'test' (the repo convention since
  * invoice-overdue.scheduler.ts, now in one place) unless the test opted in with
  * ENABLE_SCHEDULERS_IN_TEST. KF_DISABLE_SCHEDULERS is the older spelling
  * calendar-sync and crm-data-quality read; it is honoured here so either name
@@ -271,6 +278,7 @@ export function schedulersDisabled(): boolean {
   return (
     envFlagOn(process.env.DISABLE_SCHEDULERS) ||
     envFlagOn(process.env.KF_DISABLE_SCHEDULERS) ||
+    !shouldRunSchedulers(resolveProcessRole(process.env)) ||
     (process.env.NODE_ENV === 'test' && !schedulersOptedInForTest())
   );
 }
@@ -343,19 +351,39 @@ export function speechModelsDisabled(): boolean {
   return envFlagOn(process.env.SPEECH_MODELS_DISABLED);
 }
 
+export const KEY_SAFE_MODE_REFUSAL =
+  'KEY is in safe mode: it can read and answer but not act' as const;
+
+/**
+ * Operator-set partial safe mode (RR-KEY-SAFE-MODE, D-261, D-262):
+ * KEY keeps identity, authority checks, audit and read answers while refusing
+ * every non-read-only tool, every action-boundary proposal, and KEY crons.
+ * False by default; ignored when KEY_DISABLED is set (KEY_DISABLED still wins).
+ */
+export function keySafeMode(env: Record<string, string | undefined> = process.env): boolean {
+  if (envFlagOn(env.KEY_DISABLED)) return false;
+  return envFlagOn(env.KEY_SAFE_MODE);
+}
+
+/** Boot-time log line for KEY_SAFE_MODE entry/exit visibility. */
+export function formatKeySafeModeBootLog(env: Record<string, string | undefined> = process.env): string {
+  const raw = env.KEY_SAFE_MODE ?? 'unset';
+  return `[boot] KEY_SAFE_MODE=${keySafeMode(env) ? 'on' : 'off'} (raw=${raw}, key_disabled=${envFlagOn(env.KEY_DISABLED)})`;
+}
+
 /**
  * Spacecraft Safe Mode (L4-P5 / LC-D56 Lens 4): KEY_SAFE_MODE.
  * When active, KeyActionBoundaryService holds autonomous Tier >= 2 writes
  * (fail-closed SAFE_MODE_ACTIVE) while keeping authentication, read APIs,
  * diagnostics, and audit surfaces online.
  */
-export function keySafeModeActive(): boolean {
-  return envFlagOn(process.env.KEY_SAFE_MODE);
+export function keySafeModeActive(env: Record<string, string | undefined> = process.env): boolean {
+  return envFlagOn(env.KEY_SAFE_MODE);
 }
 
 /**
- * The guard every cortex @Cron handler runs first: KEY is off, or schedulers
- * are switched off (schedulersDisabled(): DISABLE_SCHEDULERS,
+ * The guard every cortex @Cron handler runs first: KEY is off, safe mode is on,
+ * or schedulers are switched off (schedulersDisabled(): DISABLE_SCHEDULERS,
  * KF_DISABLE_SCHEDULERS, or NODE_ENV=test without ENABLE_SCHEDULERS_IN_TEST).
  * V1-24 left NODE_ENV=test out because the cortex specs call these handlers
  * directly; but a spawned test server that does not set DISABLE_SCHEDULERS
@@ -364,7 +392,7 @@ export function keySafeModeActive(): boolean {
  * directly opts in with ENABLE_SCHEDULERS_IN_TEST.
  */
 export function keyCronsDisabled(): boolean {
-  return keyDisabled() || schedulersDisabled() || envFlagOn(process.env.KEY_CRONS_DISABLED);
+  return keyDisabled() || keySafeMode() || schedulersDisabled() || envFlagOn(process.env.KEY_CRONS_DISABLED);
 }
 
 /**

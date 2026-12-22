@@ -406,6 +406,7 @@ describe('W11-STOREFRONT-FULFIL-STEPS (V1-66, Journey G)', () => {
 
     const procRes = await fulfil(order.id, { action: 'process', note: 'Should refuse unpaid' });
     expect(procRes.status).toBe(400);
+    expect(procRes.body?.message).toBe('Cannot process order in CONFIRMED status');
 
     const after = await db.marketplaceOrder.findUniqueOrThrow({ where: { id: order.id } });
     expect(`${after.status}/${after.paymentStatus}`).toBe('CONFIRMED/PENDING');
@@ -434,6 +435,7 @@ describe('W11-STOREFRONT-FULFIL-STEPS (V1-66, Journey G)', () => {
     });
     const stdProc = await fulfil(stdOrder.id, { action: 'process' });
     expect(stdProc.status).toBe(400);
+    expect(stdProc.body?.message).toBe('Cannot process order in CONFIRMED status');
     const stdAfter = await db.marketplaceOrder.findUniqueOrThrow({ where: { id: stdOrder.id } });
     expect(stdAfter.status).toBe('CONFIRMED');
     expect(await db.fulfillmentRoute.count({ where: { businessId: ID.biz, orderId: stdOrder.id } })).toBe(0);

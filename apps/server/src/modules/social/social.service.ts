@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, NotFoundException, Optional, BadRequestException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -90,20 +92,26 @@ export class SocialService {
     if ((channelIds && channelIds.length > 0) || connections.length > 0) {
       const results = await this.publishingService.publishToChannels(businessId, postId, channelIds);
       const updatedPost = await this.prisma.client.socialPost.findUnique({ where: { id: postId } });
+      const anySuccess = Array.isArray(results) && results.some((r) => r.success === true);
 
-      const payload: PostPublishedPayload = {
-        post: updatedPost!,
-        businessId,
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        eventName: 'post.published',
-      };
-      this.events.emit('post.published', payload);
+      // FU-SOCIAL-PUBLISHED-ON-ALL-FAILED: only emit post.published (and Meta connector
+      // telemetry) when at least one destination actually succeeded. If every channel
+      // failed or none matched, listeners must not treat a failed post as published.
+      if (anySuccess) {
+        const payload: PostPublishedPayload = {
+          post: updatedPost!,
+          businessId,
+          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // @ts-ignore
+          eventName: 'post.published',
+        };
+        this.events.emit('post.published', payload);
 
-      this.metaConnector?.emitPostPublished(businessId, {
-        platform: 'meta',
-        postId,
-      }).catch((e) => this.logger.warn(`Meta connector event emission failed: ${e.message}`));
+        this.metaConnector?.emitPostPublished(businessId, {
+          platform: 'meta',
+          postId,
+        }).catch((e) => this.logger.warn(`Meta connector event emission failed: ${e.message}`));
+      }
 
       return { post: updatedPost, results };
     }
@@ -135,7 +143,7 @@ export class SocialService {
         try {
           const recent = await this.publishingService.listRecentPosts(c.platform, c);
           return recent;
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[social.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           return [];
         }
       }),

@@ -1,3 +1,4 @@
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 /**
  * W11-PROVIDER-OUTAGE-CONNECT (R-5 part 3; owner ruling D-73) — the Google
  * connect clients (People sync, Forms, Business Profile), the Microsoft Graph
@@ -334,6 +335,7 @@ beforeAll(async () => {
       { provide: CalendarConflictService, useValue: {} },
       { provide: CalendarInsightService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useValue: {} },
       { provide: GoogleCalendarTemporalSyncService, useValue: {} },
     ],
   }).compile();

@@ -908,6 +908,7 @@ describe('V1-17 review repairs — un-deleting a contact whose email or phone a 
 
     const again = await revert(ID.owner, mergeId);
     expect(again.status).toBe(400);
+    expect(again.body?.message).toBe('Merge has already been reverted');
   });
 
   it('NEGATIVE CONTROL — a restore that fails for any other reason answers 400 "Failed to restore duplicate contact" with no database text, and the merge stays unreverted', async () => {
@@ -1085,6 +1086,7 @@ describe('V1-17 review repairs CR-1 / V117-ST-2 (FOLLOW3-D8) — cancelling a GD
 
     const again = await cancel(ID.owner, xId);
     expect(again.status).toBe(400);
+    expect(again.body?.message).toMatch(/already cancelled|no longer open/i);
   });
 
   it("CONTROL (PF-04) — two concurrent POST .../forget on one live contact never answer 5xx: each is 2xx or 404 'Contact not found' (the live-only visibility check, when the other forget committed first), at least one is 2xx, and exactly one ContactForgetRequest row is left, 'requested' (the native upsert on the unique contactId); a later forget answers 404 the same way", async () => {

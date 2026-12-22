@@ -201,15 +201,15 @@ Two reads of the Sales page failed only under load, and both pass when re-run:
   Sales"); the spec reads it after a fixed `settle(page, 2_000)`. Alone it is green 4/4 (two repeats, both widths).
 
 Cause on the page, by reading the code at the head: `commerce-kpi-strip.tsx` shows figures computed in the browser from
-the invoices and quotes it has been given until its own server read answers, and keeps those figures for good if that
-read fails (it stores the server's figures only when the answer carries data). The browser figures are empty while the
-lists load, and even once loaded they follow a different rule from the server's: they count only PAID invoices as
-revenue, where the server counts deposits and part payments (SWP-INV-MONEY-TOTALS, D-249 to D-252). So while loading,
-and permanently after a failed read, Sales can show Revenue TTD 0 and Owed TTD 0, or another wrong figure, for a business
-that has money owed and received, with nothing saying the figures are not the server's. A false Owed 0 is a silent
-all-clear on receivables. That is a truthfulness defect on money: the plan treats truthfulness as a blocking class
-(D-339), money signals are never silent (D-107, D-135), and FAILURE-KIT's rule is a stated state "instead of zeros".
-FU-S3-02 (web, major).
+the invoices and quotes it has been given until its own server read answers, and keeps those figures until a later
+successful read replaces them if that read fails (it stores the server's figures only when the answer carries data).
+The browser figures are empty while the lists load, and even once loaded they follow a different rule from the server's:
+they count only PAID invoices as revenue, where the server counts deposits and part payments (SWP-INV-MONEY-TOTALS,
+D-249 to D-252). So while loading, and after a failed read until a later successful read replaces them, Sales can show
+Revenue TTD 0 and Owed TTD 0, or another wrong figure, for a business that has money owed and received, with nothing
+saying the figures are not the server's. A false Owed 0 is a silent all-clear on receivables. That is a truthfulness
+defect on money: the plan treats truthfulness as a blocking class (D-339), by analogy with D-107 and D-135 (money
+signals are never silent), and FAILURE-KIT's rule is a stated state "instead of zeros". FU-S3-02 (web, major).
 
 Every commerce stats read in both API logs answered 200, so what this run observed is the loading half; the failed-read
 half is a code reading. No other tenant's data is shown in either half: the strip draws zeros or this business's own
@@ -259,32 +259,13 @@ refusal into a pass.
 | Id | Surface | Severity | Evidence |
 |---|---|---|---|
 | FU-S3-01 | `apps/web/e2e/release0-live.spec.ts` run id (prefix plus `Date.now()` at module load) | minor (test) | 4.6: phone and desktop minted the same tenant ids in one run at `36dc23cf7`; the desktop case read `isNewBusiness: false`. Add the worker index (as journey-helpers does) or another per-project part |
-| FU-S3-02 | Sales KPI strip (`apps/web/src/app/app/commerce/components/commerce-kpi-strip.tsx`, /app/commerce) | major (web; truthfulness on money: D-339, D-107, D-135, D-249 to D-252) | 4.5: under load Sales showed Revenue TTD 0 and Owed TTD 0 for a business owed 600 with 400 received (D7 phone, key-disabled); by the code, a failed stats read keeps browser-computed PAID-only figures for good. Show a loading state while the read is pending, a failure state on a failed read and the no-access state on a scope refusal, never browser-computed figures in place of the server's. Check the hypothesis in 4.5 (a member without revenue read). The fix should unit-test the loading, failed-read and refused states, with no zero figure in any. Related: FU-MONEY-TILES-REFUSED-ZERO |
+| FU-S3-02 | Sales KPI strip (`apps/web/src/app/app/commerce/components/commerce-kpi-strip.tsx`, /app/commerce) | major (web; truthfulness on money: D-339, D-249 to D-252, and by analogy D-107, D-135) | 4.5: under load Sales showed Revenue TTD 0 and Owed TTD 0 for a business owed 600 with 400 received (D7 phone, key-disabled); by the code, a failed stats read keeps browser-computed PAID-only figures until a later successful read replaces them. Show a loading state while the read is pending, a failure state on a failed read and the no-access state on a scope refusal, never browser-computed figures in place of the server's. Check the hypothesis in 4.5 (a member without revenue read). The fix should unit-test the loading, failed-read and refused states, with no zero figure in any. Related: FU-MONEY-TILES-REFUSED-ZERO |
 | FU-S3-03 | Journey D7's Sales read (`apps/web/e2e/journeys/d-quote-deposit.spec.ts`, the `expect.poll` near line 551); `apps/web/e2e/sweep-deposit-totals.spec.ts` | minor (test) | 4.5: D7's wait is met by the placeholder "TTD 0"; the deposit-totals sweep reads `main` after a fixed delay and read only the header on desktop in both full runs (green alone 4/4). Wait for the strip's loaded figures (a loaded marker once FU-S3-02 adds one); correct RND-E2E-SETTLE-READINESS's "Retried" class for this read |
 
 Not proposed (already owned or already proposed): E4 (VAT-BASICS web half), L3 (QUICK-SALE-WEB), H1 (not exercised;
 V1-FU-REPORTS-ZONED-RANGE-SERVER and V1-FU-E2E-H1-F1-REGRESSION, RND-REPORTS-ZONED-RANGE.md, BUG-029), FU-S2-01,
 FU-S2-02, FU-S2-03, FU-S2-05 (step-2.md), the D1 phone race (FU-QES-JOURNEY-D1-PHONE-RACE, fixed by PR #519 after this head), BUG-119 (HARNESS-REMOVAL), BUG-094 FREE-count half (DEMO-PREVIEW), UTB-01 toast
 overlap (ledgered P287 follow-up), the NAV-A1 h1 (ruled by D-394).
-
-## 7. Round 2 (review of `909b7ff71`)
-
-Security CHANGES_REQUESTED (one blocker, wording), correctness CONFIRMED (seven non-blocking). Fixed here; no run, result
-or count changed:
-
-- B-1 (security): FU-S3-02 split. The web half is now major (truthfulness on money; D-339, D-107, D-135, D-249 to D-252,
-  FAILURE-KIT's "instead of zeros"); the test half is FU-S3-03, minor. 4.5 adds the failed-read consequence, the
-  no-other-tenant statement and the unverified refusal hypothesis; 4.3 names the new major outside step 3.
-- NB-1 (security): FU-S3-02 asks for unit tests of the loading, failed-read and refused states with no zeros.
-- N1: BUG-016's evidence is journey J1; `sweep-team` is cited only as the same screen's other bugs.
-- N2: section 0 says ORCHESTRATOR-STATE lists S2 as uncounted only from docs wave P49 (#517), after the head.
-- N3: section 2 says the other step-3 packets are many more than the examples, and none names a bug.
-- N4: 4.5 records that RND-E2E-SETTLE-READINESS classed D7's read "Retried" and was wrong, and names
-  FU-MONEY-TILES-REFUSED-ZERO and the FU-PENDING-OWED-WEB commits as related.
-- N5: the Redis disturbance is stated as the artefacts show it (queue connection dropped at 06:21; two FLUSHDB calls
-  recorded since about 05:33), without a window or an author; the reasons no result depends on it are kept.
-- N6: 4.3's "None" is limited to the surfaces this sweep reached.
-- N7: the cut-off run ended at about 06:12.
 
 ## 6. What did not run, and why
 
@@ -308,3 +289,22 @@ or count changed:
 - **Posting the results.** The definition of done says "results posted to #80 with the head SHA". #80 is archived, so
   that post is owed on #273 (D-319), naming main `36dc23cf7` and this branch's head. The orchestrator posts it; this
   packet does not.
+
+## 7. Round 2 (review of `909b7ff71`)
+
+Security CHANGES_REQUESTED (one blocker, wording), correctness CONFIRMED (seven non-blocking). Fixed here; no run, result
+or count changed:
+
+- B-1 (security): FU-S3-02 split. The web half is now major (truthfulness on money; D-339, D-249 to D-252, by analogy
+  D-107 and D-135, and FAILURE-KIT's "instead of zeros"); the test half is FU-S3-03, minor. 4.5 adds the failed-read
+  consequence, the no-other-tenant statement and the unverified refusal hypothesis; 4.3 names the new major outside step 3.
+- NB-1 (security): FU-S3-02 asks for unit tests of the loading, failed-read and refused states with no zeros.
+- N1: BUG-016's evidence is journey J1; `sweep-team` is cited only as the same screen's other bugs.
+- N2: section 0 says ORCHESTRATOR-STATE lists S2 as uncounted only from docs wave P49 (#517), after the head.
+- N3: section 2 says the other step-3 packets are many more than the examples, and none names a bug.
+- N4: 4.5 records that RND-E2E-SETTLE-READINESS classed D7's read "Retried" and was wrong, and names
+  FU-MONEY-TILES-REFUSED-ZERO and the FU-PENDING-OWED-WEB commits as related.
+- N5: the Redis disturbance is stated as the artefacts show it (queue connection dropped at 06:21; two FLUSHDB calls
+  recorded since about 05:33), without a window or an author; the reasons no result depends on it are kept.
+- N6: 4.3's "None" is limited to the surfaces this sweep reached.
+- N7: the cut-off run ended at about 06:12.

@@ -5,7 +5,7 @@ import { TenantInterceptor } from '../../core/tenant/tenant.interceptor';
 import { getTenantContext } from '../../core/tenant/tenant-context';
 import { TimelineService } from './timeline.service';
 import { QueryTimelineDto, parseTimelineLimit } from './dto/query-timeline.dto';
-import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 
 /**
  * The caller of a read of `businessId`: the user of the tenant scope

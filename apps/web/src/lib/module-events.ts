@@ -82,14 +82,14 @@ class ModuleEventBus {
     const typeListeners = this.listeners.get(type);
     if (typeListeners) {
       typeListeners.forEach(fn => {
-        try { fn(event as ModuleEvent); } catch {}
+        try { fn(event as ModuleEvent); } catch (__nfErr) { console.warn(`[module-events] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       });
     }
 
     const wildcardListeners = this.listeners.get("*");
     if (wildcardListeners) {
       wildcardListeners.forEach(fn => {
-        try { fn(event as ModuleEvent); } catch {}
+        try { fn(event as ModuleEvent); } catch (__nfErr) { console.warn(`[module-events] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       });
     }
 

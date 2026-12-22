@@ -54,7 +54,7 @@ function CapacityBadge({ capacity, accepting }: { capacity?: string; accepting: 
 }
 
 function ReputationBadge({ score }: { score: number }) {
-  let color = "text-zinc-400";
+  let color = "text-muted-foreground";
   let bg = "bg-zinc-500/15";
   if (score >= 80) { color = "text-emerald-400"; bg = "bg-emerald-500/15"; }
   else if (score >= 60) { color = "text-blue-400"; bg = "bg-blue-500/15"; }
@@ -136,7 +136,7 @@ export function ProfileCard({ businessId, isOpen, onClose }: ProfileCardProps) {
             <div className="kf-card border border-border/50 rounded-2xl overflow-hidden shadow-2xl max-h-[80vh] overflow-y-auto">
               <div className="relative h-24 bg-gradient-to-br from-[hsl(var(--kf-accent1))] via-[hsl(var(--kf-accent1))]/60 to-[hsl(var(--kf-accent2))]">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.15),transparent_50%)]" />
-                <button
+                <button aria-label="Close"
                   onClick={onClose}
                   className="absolute top-3 right-3 p-1.5 rounded-full bg-black/20 hover:bg-black/40 text-white transition-colors"
                 >
@@ -193,14 +193,14 @@ export function ProfileCard({ businessId, isOpen, onClose }: ProfileCardProps) {
                       <ReputationBadge score={trustSignals.reputationScore} />
                     )}
                     {profile.leadTime && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-white/10 text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-muted/60 text-muted-foreground">
                         <Clock className="w-2.5 h-2.5" /> {profile.leadTime}
                       </span>
                     )}
                   </div>
 
                   {trustSignals && ((trustSignals.totalCompleted ?? 0) > 0 || (trustSignals.onTimeRate ?? 0) > 0) && (
-                    <div className="grid grid-cols-3 gap-2 p-2 rounded-lg bg-white/5">
+                    <div className="grid grid-cols-3 gap-2 p-2 rounded-lg bg-muted/40">
                       <div className="text-center">
                         <div className="text-sm font-bold">{trustSignals.totalCompleted ?? 0}</div>
                         <div className="text-[9px] text-muted-foreground">completed</div>
@@ -261,7 +261,7 @@ export function ProfileCard({ businessId, isOpen, onClose }: ProfileCardProps) {
                   {profile.skills.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
                       {profile.skills.slice(0, 6).map((skill) => (
-                        <span key={skill} className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/10 text-muted-foreground border border-white/5">
+                        <span key={skill} className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted/60 text-muted-foreground border border-border">
                           {skill}
                           {trustSignals?.topEndorsedSkills.some(s => s.skill === skill) && (
                             <Award className="w-2 h-2 inline ml-0.5 text-amber-400" />
@@ -277,7 +277,7 @@ export function ProfileCard({ businessId, isOpen, onClose }: ProfileCardProps) {
                   )}
 
                   {topOffering && (
-                    <div className="flex items-center gap-2 p-2.5 rounded-lg bg-white/5 border border-white/10">
+                    <div className="flex items-center gap-2 p-2.5 rounded-lg bg-muted/40 border border-border">
                       <Store className="w-4 h-4 text-[hsl(var(--kf-accent1))] flex-shrink-0" />
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-medium truncate">{topOffering.name}</p>
@@ -351,7 +351,7 @@ export function ProfileCard({ businessId, isOpen, onClose }: ProfileCardProps) {
                           onClose();
                           router.push(`/book/${profile.slug}?action=quote`);
                         }}
-                        className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-muted-foreground text-xs font-medium transition-colors border border-white/10"
+                        className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-muted/40 hover:bg-muted/60 text-muted-foreground text-xs font-medium transition-colors border border-border"
                       >
                         <Send className="w-3.5 h-3.5" />
                         Request Quote
@@ -362,7 +362,7 @@ export function ProfileCard({ businessId, isOpen, onClose }: ProfileCardProps) {
                         onClose();
                         router.push(`/app/community?message=${profile.id}`);
                       }}
-                      className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-muted-foreground text-xs font-medium transition-colors border border-white/10"
+                      className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-muted/40 hover:bg-muted/60 text-muted-foreground text-xs font-medium transition-colors border border-border"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       Send Message
@@ -372,7 +372,7 @@ export function ProfileCard({ businessId, isOpen, onClose }: ProfileCardProps) {
                         onClose();
                         router.push(`/app/community/profile/${profile.id}`);
                       }}
-                      className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-muted-foreground text-xs font-medium transition-colors border border-white/10 col-span-2"
+                      className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-muted/40 hover:bg-muted/60 text-muted-foreground text-xs font-medium transition-colors border border-border col-span-2"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Full Profile

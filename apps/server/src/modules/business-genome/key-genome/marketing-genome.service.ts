@@ -645,7 +645,7 @@ export class MarketingGenomeService {
     period: string | null;
     channelMix: unknown;
     leadVolumeEstimate: number | null;
-    blendedCac: number | null;
+    blendedCac: number | { toNumber(): number } | null;
     contentConsistencyScore: number;
     channelDiversificationScore: number;
     funnelConversionEstimate: number | null;
@@ -663,7 +663,7 @@ export class MarketingGenomeService {
         ? (row.channelMix as GenomeMarketingGrowthChannelMixItem[])
         : [],
       leadVolumeEstimate: row.leadVolumeEstimate,
-      blendedCac: row.blendedCac,
+      blendedCac: row.blendedCac != null ? Number(row.blendedCac) : null,
       contentConsistencyScore: row.contentConsistencyScore,
       channelDiversificationScore: row.channelDiversificationScore,
       funnelConversionEstimate: row.funnelConversionEstimate,

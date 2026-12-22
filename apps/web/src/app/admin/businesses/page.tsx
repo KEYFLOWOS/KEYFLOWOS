@@ -58,9 +58,9 @@ export default function AdminBusinesses() {
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border/70 bg-slate-950/70">
+      <div className="overflow-x-auto rounded-2xl border border-border/70 bg-background/70">
         <table className="min-w-full text-sm">
-          <thead className="bg-slate-900/70 text-muted-foreground">
+          <thead className="bg-card/70 text-muted-foreground">
             <tr>
               <th className="px-4 py-3 text-left font-medium">Business</th>
               <th className="px-4 py-3 text-left font-medium">Owner</th>

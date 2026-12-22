@@ -84,8 +84,9 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'commerce_update_invoice',
   'commerce_update_product',
   'draft_payment_reminder',
-  'marketplace_list_listings',
-  'marketplace_list_orders',
+  // FU-KTDH-STOREFRONT (D-263): marketplace_list_listings and marketplace_list_orders
+  // live under V1_HIDDEN_MODULES['store'] (legacyAccess: 'read-write'). Core Product and
+  // paid-Invoice tools stay available to every v1 business:
   'store_list_products',
   'store_list_recent_orders',
   'inventory_adjust_stock',

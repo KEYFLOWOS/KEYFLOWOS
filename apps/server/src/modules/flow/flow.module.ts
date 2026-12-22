@@ -16,7 +16,6 @@ import { FlowActionRegistry } from './flow-action.registry';
 import { BookingsModule } from '../bookings/bookings.module';
 import { CrmModule } from '../crm/crm.module';
 import { CommerceModule } from '../commerce/commerce.module';
-import { NotificationsModule } from '../notifications/notifications.module';
 import { CommunicationsModule } from '../communications/communications.module';
 
 @Module({
@@ -27,7 +26,6 @@ import { CommunicationsModule } from '../communications/communications.module';
     BookingsModule,
     forwardRef(() => CrmModule),
     forwardRef(() => CommerceModule),
-    NotificationsModule,
     CommunicationsModule,
   ],
   controllers: [FlowController],

@@ -489,7 +489,7 @@ function AiAdvicePanel({
           </div>
           <span className="text-sm font-semibold">AI Recommendations</span>
         </div>
-        <button
+        <button aria-label="Refresh"
           onClick={loadAdvice}
           disabled={loading}
           className="p-1.5 rounded-lg transition-colors hover:bg-[hsl(var(--kf-muted)/0.15)]"

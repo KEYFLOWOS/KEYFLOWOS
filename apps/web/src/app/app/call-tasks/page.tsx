@@ -141,12 +141,16 @@ function CallTasksPage() {
     const fd = new FormData(form);
     setCreating(true);
     try {
-      await createCallTask(businessId, {
+      const res = await createCallTask(businessId, {
         contactId: fd.get("contactId") as string,
         scheduledAt: new Date(fd.get("scheduledAt") as string).toISOString(),
         script: (fd.get("script") as string) || undefined,
         notes: (fd.get("notes") as string) || undefined,
       });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Call task created");
       setShowCreate(false);
       load();
@@ -161,11 +165,15 @@ function CallTasksPage() {
     if (!businessId || !showComplete) return;
     setCompletingId(showComplete);
     try {
-      await completeCallTask(businessId, showComplete, {
+      const res = await completeCallTask(businessId, showComplete, {
         outcome,
         duration: duration ? Number(duration) * 60 : undefined,
         notes: notes || undefined,
       });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Call logged");
       setShowComplete(null);
       setOutcome("reached");
@@ -183,7 +191,11 @@ function CallTasksPage() {
     if (!businessId) return;
     if (!confirm("Delete this call task?")) return;
     try {
-      await deleteCallTask(businessId, id);
+      const res = await deleteCallTask(businessId, id);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Call task deleted");
       load();
     } catch {
@@ -323,6 +335,7 @@ function CallTasksPage() {
           />
         ) : (
           <SectionCard title="Call History" icon={BarChart3} compact noPadding>
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-muted/50">
                 <tr>
@@ -403,6 +416,7 @@ function CallTasksPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </SectionCard>
         )}
       </div>

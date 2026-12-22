@@ -32,10 +32,12 @@
  *   - a read that fails or times out gives the fail-closed answer (no legacy modules and every switch off), the caller
  *     carries on (a turn is not aborted), and a failed read is never cached.
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { v1ModuleSight, type V1HiddenModule, type V1ModuleSightLevel } from '@keyflow/shared';
 import { readBusinessSettings } from '../../core/prisma/business-meta';
 import type { PrismaService } from '../../core/prisma/prisma.service';
-import { LegacyModulesService } from '../identity/legacy-modules.service';
+import { LegacyModulesService } from '../../core/identity/legacy-modules.service';
 import {
   v1HiddenModuleForTool,
   v1ToolArgumentRefusalReason,
@@ -48,6 +50,12 @@ import {
 /** How long one server instance keeps a business's legacy list (I-6: the bound on a stale answer). */
 export const LEGACY_LIST_TTL_MS = 30_000;
 
+/**
+ * Maximum age of a carried `KeyToolSight` (e.g. held across a phone call or long-lived session)
+ * before callers must re-resolve it (FU-KTDH-PHONE-SIGHT-AGE; matches the I-6 staleness bound).
+ */
+export const CARRIED_SIGHT_MAX_AGE_MS = LEGACY_LIST_TTL_MS;
+
 /** One business's answer: which hidden modules it sees, and how much. */
 export interface KeyToolSight {
   readonly businessId: string;
@@ -57,6 +65,8 @@ export interface KeyToolSight {
   readonly settings: Readonly<Record<string, unknown>>;
   /** True when a read failed and this is the fail-closed answer. */
   readonly failedClosed: boolean;
+  /** Epoch ms when this sight was resolved, used to bound carried sight age (FU-KTDH-PHONE-SIGHT-AGE). */
+  readonly resolvedAt?: number;
   /** `off`, `read` or `full` for one hidden module. */
   moduleSight(module: V1HiddenModule): V1ModuleSightLevel;
   /** Why `toolName` (with `args`) is not available to this business, or null. */
@@ -73,13 +83,14 @@ export function keyToolSightFrom(
   legacyKeys: Iterable<string>,
   settings: Readonly<Record<string, unknown>> | null | undefined,
   failedClosed = false,
+  resolvedAt?: number,
 ): KeyToolSight {
   const keys: ReadonlySet<string> = new Set(legacyKeys);
   const settingsRead: Readonly<Record<string, unknown>> = Object.freeze({ ...(settings ?? {}) });
   return keyToolSightOf(
     businessId,
     (module) => v1ModuleSight(module, { legacyKeys: keys, settings: settingsRead }),
-    { legacyKeys: keys, settings: settingsRead, failedClosed },
+    { legacyKeys: keys, settings: settingsRead, failedClosed, resolvedAt },
   );
 }
 
@@ -90,7 +101,12 @@ export function keyToolSightFrom(
 export function keyToolSightOf(
   businessId: string,
   moduleSight: (module: V1HiddenModule) => V1ModuleSightLevel,
-  read: { legacyKeys?: ReadonlySet<string>; settings?: Readonly<Record<string, unknown>>; failedClosed?: boolean } = {},
+  read: {
+    legacyKeys?: ReadonlySet<string>;
+    settings?: Readonly<Record<string, unknown>>;
+    failedClosed?: boolean;
+    resolvedAt?: number;
+  } = {},
 ): KeyToolSight {
   const refusal = (toolName: string, args?: unknown): string | null => v1ToolSightRefusal(toolName, moduleSight, args);
   return Object.freeze({
@@ -98,6 +114,7 @@ export function keyToolSightOf(
     legacyKeys: read.legacyKeys ?? new Set<string>(),
     settings: read.settings ?? Object.freeze({}),
     failedClosed: read.failedClosed ?? false,
+    resolvedAt: read.resolvedAt ?? now(),
     moduleSight,
     refusal,
     offered: (toolName: string) => refusal(toolName) === null,
@@ -147,13 +164,13 @@ function cacheFor(prisma: object): Map<string, CachedLegacyList> {
   return cache;
 }
 
-function freshCached(prisma: object, businessId: string): readonly string[] | null {
+function freshCached(prisma: object, businessId: string): CachedLegacyList | null {
   const entry = legacyListCaches.get(prisma)?.get(businessId);
   if (!entry) return null;
   const at = now();
   if (at - entry.readAt >= LEGACY_LIST_TTL_MS) return null;
   if (entry.readAt <= (invalidatedAt.get(businessId) ?? -Infinity)) return null;
-  return entry.keys;
+  return entry;
 }
 
 function remember(prisma: object, businessId: string, keys: readonly string[], readAt: number): void {
@@ -178,6 +195,10 @@ export interface ResolveKeyToolSightOptions {
 /**
  * Resolves one business's sight. Never throws: when a read fails the answer is the fail-closed one and the caller
  * carries on. Only a successful legacy-list read is cached; the settings are read every time.
+ *
+ * FU-KTDH-PHONE-SIGHT-AGE: stamps `resolvedAt` with the oldest source-read timestamp (including cached `readAt`)
+ * so a nearly expired cache entry cannot extend total lifetime past `CARRIED_SIGHT_MAX_AGE_MS`. If an invalidation
+ * overlaps with an in-flight resolution, retries once so pre-invalidation reads are not stamped fresh.
  */
 export async function resolveKeyToolSight(
   prisma: PrismaService | null | undefined,
@@ -190,47 +211,84 @@ export async function resolveKeyToolSight(
   const report = (part: 'legacy-list' | 'settings', error: unknown) => {
     try {
       options.onReadFailure?.(part, error);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[key-tool-sight] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       /* a reporter's failure changes no answer */
     }
   };
 
-  const legacyRead = (async (): Promise<{ keys: readonly string[]; failed: boolean }> => {
-    const cached = freshCached(prisma, businessId);
-    if (cached) return { keys: cached, failed: false };
-    const startedAt = now();
-    try {
-      const reader = options.legacyModules ?? new LegacyModulesService(prisma);
-      const keys = await reader.getLegacyModules(businessId);
-      if (!Array.isArray(keys)) throw new Error('legacy list read returned no list');
-      remember(prisma, businessId, keys, startedAt);
-      return { keys, failed: false };
-    } catch (error: unknown) {
-      report('legacy-list', error);
-      return { keys: [], failed: true };
-    }
-  })();
+  const resolveOnce = async (): Promise<{ sight: KeyToolSight; failed: boolean; resolvedAt: number }> => {
+    const legacyRead = (async (): Promise<{ keys: readonly string[]; failed: boolean; readAt: number }> => {
+      const cached = freshCached(prisma, businessId);
+      if (cached) return { keys: cached.keys, failed: false, readAt: cached.readAt };
+      const startedAt = now();
+      try {
+        const reader = options.legacyModules ?? new LegacyModulesService(prisma);
+        const keys = await reader.getLegacyModules(businessId);
+        if (!Array.isArray(keys)) throw new Error('legacy list read returned no list');
+        remember(prisma, businessId, keys, startedAt);
+        return { keys, failed: false, readAt: startedAt };
+      } catch (error: unknown) {
+        report('legacy-list', error);
+        return { keys: [], failed: true, readAt: startedAt };
+      }
+    })();
 
-  const settingsRead = (async (): Promise<{ settings: Record<string, unknown>; failed: boolean }> => {
-    try {
-      const row = await prisma.client.business.findUnique({ where: { id: businessId }, select: { metaData: true } });
-      return { settings: readBusinessSettings(row?.metaData) as unknown as Record<string, unknown>, failed: false };
-    } catch (error: unknown) {
-      report('settings', error);
-      return { settings: readBusinessSettings(undefined) as unknown as Record<string, unknown>, failed: true };
-    }
-  })();
+    const settingsRead = (async (): Promise<{ settings: Record<string, unknown>; failed: boolean; readAt: number }> => {
+      const startedAt = now();
+      try {
+        const row = await prisma.client.business.findUnique({ where: { id: businessId }, select: { metaData: true } });
+        return { settings: readBusinessSettings(row?.metaData) as unknown as Record<string, unknown>, failed: false, readAt: startedAt };
+      } catch (error: unknown) {
+        report('settings', error);
+        return { settings: readBusinessSettings(undefined) as unknown as Record<string, unknown>, failed: true, readAt: startedAt };
+      }
+    })();
 
-  const [legacy, settings] = await Promise.all([legacyRead, settingsRead]);
-  // Either read failing gives the whole fail-closed answer (no legacy modules AND every switch off): half an answer
-  // could still open a module (a switch read without the list it is checked against, or the reverse).
-  if (legacy.failed || settings.failed) return failClosedKeyToolSight(businessId);
-  return keyToolSightFrom(businessId, legacy.keys, settings.settings);
+    const [legacy, settings] = await Promise.all([legacyRead, settingsRead]);
+    const resolvedAt = Math.min(legacy.readAt, settings.readAt);
+    // Either read failing gives the whole fail-closed answer (no legacy modules AND every switch off): half an answer
+    // could still open a module (a switch read without the list it is checked against, or the reverse).
+    if (legacy.failed || settings.failed) {
+      return { sight: failClosedKeyToolSight(businessId), failed: true, resolvedAt };
+    }
+    return {
+      sight: keyToolSightFrom(businessId, legacy.keys, settings.settings, false, resolvedAt),
+      failed: false,
+      resolvedAt,
+    };
+  };
+
+  const first = await resolveOnce();
+  if (first.failed) return first.sight;
+  if (isKeyToolSightFresh(first.sight, businessId)) return first.sight;
+  const retried = await resolveOnce();
+  if (retried.failed) return retried.sight;
+  return isKeyToolSightFresh(retried.sight, businessId)
+    ? retried.sight
+    : failClosedKeyToolSight(businessId);
 }
 
 /**
- * The sight a caller was given for this business, else a freshly resolved one. A sight for another business is
- * never reused.
+ * FU-KTDH-PHONE-SIGHT-AGE: returns true iff `sight` belongs to `businessId`, carries a finite `resolvedAt`
+ * timestamp, has not exceeded `maxAgeMs`, and has not been superseded by `invalidateKeyToolSight(businessId)`.
+ * Missing or non-finite timestamps fail closed as stale so unstamped carried sights are always re-resolved.
+ */
+export function isKeyToolSightFresh(
+  sight: KeyToolSight | null | undefined,
+  businessId: string,
+  maxAgeMs = CARRIED_SIGHT_MAX_AGE_MS,
+): boolean {
+  if (!sight || sight.businessId !== businessId) return false;
+  if (typeof sight.resolvedAt !== 'number' || !Number.isFinite(sight.resolvedAt)) return false;
+  const at = now();
+  if (at - sight.resolvedAt >= maxAgeMs) return false;
+  if (sight.resolvedAt <= (invalidatedAt.get(businessId) ?? -Infinity)) return false;
+  return true;
+}
+
+/**
+ * The sight a caller was given for this business (if still fresh), else a freshly resolved one.
+ * A sight for another business, an aged carried sight, or an invalidated sight is never reused.
  */
 export async function keyToolSightFor(
   prisma: PrismaService | null | undefined,
@@ -238,7 +296,7 @@ export async function keyToolSightFor(
   given?: KeyToolSight | null,
   options?: ResolveKeyToolSightOptions,
 ): Promise<KeyToolSight> {
-  if (given && given.businessId === businessId) return given;
+  if (given && isKeyToolSightFresh(given, businessId)) return given;
   return resolveKeyToolSight(prisma, businessId, options);
 }
 
@@ -290,10 +348,10 @@ export async function keyToolSightInvocationRefusal(
   return sight.invocationRefusal(toolOrActionName, payload);
 }
 
-/** The sight a dispatch context carries (`KeyDispatchAction.toolSight`), if it carries one for this business. */
+/** The sight a dispatch context carries (`KeyDispatchAction.toolSight`), if it carries a fresh one for this business. */
 export function toolSightCarriedBy(ctx: unknown, businessId: string): KeyToolSight | null {
   if (!ctx || typeof ctx !== 'object') return null;
   const sight = (ctx as { toolSight?: unknown }).toolSight as KeyToolSight | undefined;
-  if (!sight || typeof sight.refusal !== 'function' || sight.businessId !== businessId) return null;
+  if (!sight || typeof sight.refusal !== 'function' || !isKeyToolSightFresh(sight, businessId)) return null;
   return sight;
 }

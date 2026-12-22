@@ -2,7 +2,7 @@ import { ForbiddenException } from '@nestjs/common';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import { CANONICAL_MODULE_TOOLS, GOVERNED_UNGRANTED } from '../structure/job-role-policy.service';
-import { keyOrganToolAuthority } from '../key-cortex/key-cortex-organ-tool-authority';
+import { keyOrganToolAuthority } from '../../core/authority/key-cortex-organ-tool-authority';
 import {
   KEY_BOOKS_MEMBERSHIP_READ_TOOLS,
   NO_MEMBER_LEDGER_WRITE_TOOLS,

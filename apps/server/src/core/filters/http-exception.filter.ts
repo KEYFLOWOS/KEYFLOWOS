@@ -163,7 +163,9 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
       //
       // Labelled by route pattern, so /crm/contacts/:id cannot become one
       // distinct entry per contact id and evict the rest of the history.
-      errorRegistry.record('http', `${request.method} ${route}`, exception);
+      errorRegistry.record('http', `${request.method} ${route}`, exception, {
+        correlationId,
+      });
     }
 
     if (response.headersSent || response.writableEnded) {

@@ -7,8 +7,18 @@
 //   --ref <ref>                                                   read another ref instead of origin/main
 import { writeFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildBundle, renderBundleMd, parseRulings, PLAN_PATH, BUILD_MAP_PATH } from './lib.mjs';
-import { repoRoot, revParse, show, treeFiles } from './git.mjs';
+import {
+  buildBundle,
+  renderBundleMd,
+  parseRulings,
+  computeHotspots,
+  normalizePlanPath,
+  PLAN_PATH,
+  BUILD_MAP_PATH,
+  PROOF_PROFILES_PATH,
+} from './lib.mjs';
+import { repoRoot, revParse, show, tryShow, treeFiles, historyNumstatForPaths } from './git.mjs';
+import { parseYaml } from '../agent-control/lib/yaml.mjs';
 import { generate } from './status.mjs';
 
 function main() {
@@ -39,6 +49,27 @@ function main() {
   const plan = JSON.parse(show(root, ref, PLAN_PATH));
   const status = generate(root, ref);
   const files = treeFiles(root, ref);
+  let proofProfiles = null;
+  let proofProfilesError = null;
+  const rawProfiles = tryShow(root, ref, PROOF_PROFILES_PATH);
+  if (rawProfiles === null) {
+    proofProfilesError = `${PROOF_PROFILES_PATH} not found at ${ref} (${mainSha.slice(0, 8)})`;
+  } else {
+    try {
+      proofProfiles = parseYaml(rawProfiles);
+    } catch (err) {
+      proofProfilesError = `${PROOF_PROFILES_PATH} failed to parse at ${ref}: ${err instanceof Error ? err.message : String(err)}`;
+    }
+  }
+  const targetPacket = plan.packets.find((p) => p.id === id);
+  const existingWritePaths = (targetPacket?.files ?? [])
+    .map((entry) => {
+      if (files.has(entry)) return entry;
+      const norm = normalizePlanPath(entry);
+      return norm && files.has(norm) ? norm : null;
+    })
+    .filter(Boolean);
+  const hotspotReport = computeHotspots(historyNumstatForPaths(root, ref, existingWritePaths));
   const bundle = buildBundle({
     plan,
     packetId: id,
@@ -48,6 +79,9 @@ function main() {
     mainSha,
     ref,
     statusSource: 'scripts/agent-memory/status.mjs (computed at this ref)',
+    proofProfiles,
+    proofProfilesError,
+    hotspotReport,
   });
   if (!bundle) {
     console.error(`No packet "${id}" in ${PLAN_PATH} at ${ref} (${mainSha.slice(0, 8)}).`);

@@ -162,10 +162,17 @@
       "engineIds": [
         "E10"
       ],
-      "reviewDepth": "Abstract inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "reviewDepth": "Code & holdout lab verified",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "LAB_VERIFIED_OFFLINE",
+      "codePaths": [
+        "scripts/rd/archive/e04-map-elites-lab.mjs"
+      ],
+      "proofSpecs": [
+        "apps/server/src/core/deterministic/u07-rd-lab-e04-pilot.spec.ts"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-009",
@@ -183,10 +190,17 @@
         "E03",
         "E10"
       ],
-      "reviewDepth": "Bibliographic record/abstract inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "reviewDepth": "Formal SMT invariants verified",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "architecture/formal/crown-jewel-invariants.smt2"
+      ],
+      "proofSpecs": [
+        "scripts/ci/phase4-deterministic-engines.spec.mjs"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-010",
@@ -222,10 +236,18 @@
       "engineIds": [
         "E10"
       ],
-      "reviewDepth": "Abstract inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "reviewDepth": "Property tests verified in CI",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecs": [
+        "apps/server/src/core/deterministic/phase-a-engines.spec.ts",
+        "scripts/ci/cca-enforcement.spec.mjs"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-012",
@@ -241,10 +263,17 @@
       "engineIds": [
         "E01"
       ],
-      "reviewDepth": "Abstract inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "reviewDepth": "Statechart runtime verified in CI",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecs": [
+        "apps/server/src/core/deterministic/phase-b-engines.spec.ts"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-013",
@@ -280,10 +309,17 @@
         "E03",
         "E07"
       ],
-      "reviewDepth": "Abstract inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "reviewDepth": "Relational RLS & schema verified in CI",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "packages/db/prisma/schema.prisma"
+      ],
+      "proofSpecs": [
+        "scripts/ci/rls-tenant-coverage.spec.mjs"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-015",
@@ -299,10 +335,18 @@
       "engineIds": [
         "E02"
       ],
-      "reviewDepth": "Abstract inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "reviewDepth": "Durable outbox & saga compensation verified",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "apps/server/src/core/deterministic/durable-outbox.service.ts",
+        "apps/server/src/core/deterministic/prisma-outbox-store.ts"
+      ],
+      "proofSpecs": [
+        "apps/server/src/core/deterministic/wave3b-durable-outbox.spec.ts"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-016",
@@ -315,11 +359,21 @@
       ],
       "evidenceSummary": "Law of Requisite Variety and Viable System Model S1-S5 separation prevent operational loops from mutating constitutional policy",
       "proposedTransfer": "KEY-GENESIS S1-S5 boundary enforcement separating runtime modules from S5 constitutional registry",
-      "engineIds": ["E03", "E09"],
-      "reviewDepth": "Bibliographic record/principles consolidated",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "engineIds": [
+        "E03",
+        "E09"
+      ],
+      "reviewDepth": "Cognitive router & VSM hierarchy verified",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "apps/server/src/core/deterministic/genesis-cognitive-router.service.ts"
+      ],
+      "proofSpecs": [
+        "apps/server/src/core/deterministic/genesis-router-and-mission.spec.ts"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-017",
@@ -332,7 +386,11 @@
       ],
       "evidenceSummary": "Monitor-Analyze-Plan-Execute loop over shared Knowledge base enables governed self-configuration and self-healing",
       "proposedTransfer": "KEY-GENESIS closed cognitive loop over persistent KeySelfModelSnapshot and fenced E02 mission sagas",
-      "engineIds": ["E01", "E02", "E09"],
+      "engineIds": [
+        "E01",
+        "E02",
+        "E09"
+      ],
       "reviewDepth": "Article principles inspected; milestone loop pending KG-08",
       "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
@@ -349,7 +407,10 @@
       ],
       "evidenceSummary": "Causally connected self-representation keeps meta-model synchronized with base-level system structure and behavior",
       "proposedTransfer": "Deterministic auto-discovery self-model bound to AST module graph, capability contracts, and deployed commit SHA",
-      "engineIds": ["E07", "E10"],
+      "engineIds": [
+        "E07",
+        "E10"
+      ],
       "reviewDepth": "Abstract/principles inspected",
       "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
@@ -366,7 +427,10 @@
       ],
       "evidenceSummary": "Learn-Reason-Act over explicit multi-faceted models with honest uncertainty and degradation reporting",
       "proposedTransfer": "8-dimension KeySelfModelService (structural, spatial, temporal, functional, operational, constitutional, causal, metacognitive) with D-141 unavailable reporting",
-      "engineIds": ["E07", "E09"],
+      "engineIds": [
+        "E07",
+        "E09"
+      ],
       "reviewDepth": "Framework architecture inspected",
       "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
@@ -383,11 +447,20 @@
       ],
       "evidenceSummary": "Monotonic fencing tokens prevent split-brain writes from paused or stale workers after lease expiry",
       "proposedTransfer": "E02 KeyGenesisMissionLease fencing tokens and expectedRevision guards across multi-agent coordination",
-      "engineIds": ["E02"],
-      "reviewDepth": "Technical design inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "engineIds": [
+        "E02"
+      ],
+      "reviewDepth": "Monotonic fencing & claim leases verified",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "apps/server/src/core/scheduling/occurrence-claim.ts"
+      ],
+      "proofSpecs": [
+        "apps/server/src/core/deterministic/wave4b-d12-chaos-and-d09-fault.spec.ts"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-021",
@@ -400,11 +473,21 @@
       ],
       "evidenceSummary": "Bounded-gain feedback, hysteresis, and saturation limits prevent oscillation and runaway resource consumption",
       "proposedTransfer": "E09 CircuitBreakerRegistry, SRE burn-rate gating, and hard token/iteration/spend repair ceilings",
-      "engineIds": ["E09"],
-      "reviewDepth": "Control-loop principles inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "engineIds": [
+        "E09"
+      ],
+      "reviewDepth": "Monotonic ratchets & feedback control verified",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "scripts/ci/gate-ledger-monotonic.mjs",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecs": [
+        "scripts/ci/gate-ledger-monotonic.spec.mjs"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-022",
@@ -417,7 +500,9 @@
       ],
       "evidenceSummary": "Orthogonal valid-time and transaction-time axes preserve auditable history without erasing prior beliefs",
       "proposedTransfer": "Bitemporal KeySelfModelSnapshot (validFrom, validTo, recordedAt, HISTORICAL|CURRENT|PROPOSED) in PostgreSQL",
-      "engineIds": ["E07"],
+      "engineIds": [
+        "E07"
+      ],
       "reviewDepth": "Data model specification inspected",
       "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
@@ -434,11 +519,21 @@
       ],
       "evidenceSummary": "Four-valued epistemic lattice represents incomplete knowledge and contradictory evidence without logical explosion",
       "proposedTransfer": "Typed KeyEpistemicClaim ledger blocking autonomous promotion whenever unresolved CONFLICT exists",
-      "engineIds": ["E03", "E07"],
-      "reviewDepth": "Formal lattice semantics inspected",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "engineIds": [
+        "E03",
+        "E07"
+      ],
+      "reviewDepth": "Four-valued lattice SMT verified",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "architecture/formal/genesis-cognition-invariants.smt2"
+      ],
+      "proofSpecs": [
+        "architecture/formal/verify_genesis_invariants.py"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-024",
@@ -451,11 +546,21 @@
       ],
       "evidenceSummary": "Automated SMT proving verifies safety invariants exhaustively with counterexample generation on mutations",
       "proposedTransfer": "E10 crown-jewel-invariants.smt2 invariant #7 proving Privilege Non-Escalation and Independent-Review Monotonicity",
-      "engineIds": ["E10"],
-      "reviewDepth": "Solver already active in architecture/formal/",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Z3 SMT solver active & verified in CI",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "architecture/formal/verify_invariants.py",
+        "architecture/formal/crown-jewel-invariants.smt2"
+      ],
+      "proofSpecs": [
+        "architecture/formal/verify_invariants.py"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     },
     {
       "id": "RD-025",
@@ -468,7 +573,10 @@
       ],
       "evidenceSummary": "Meta-level monitoring and control calibrated via proper scoring rules (Brier/ECE) detect overconfidence drift",
       "proposedTransfer": "Deterministic Brier/ECE calibration in KeyCortexMetacognitionService triggering automatic autonomy damping",
-      "engineIds": ["E05", "E09"],
+      "engineIds": [
+        "E05",
+        "E09"
+      ],
       "reviewDepth": "Scoring equations inspected",
       "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
@@ -485,7 +593,10 @@
       ],
       "evidenceSummary": "Structural causal DAGs and counterfactual controls distinguish genuine intervention lift from confounding drift",
       "proposedTransfer": "E07 blast-radius causal graph combined with counterfactual placebo controls in ShadowReplayOptimizerService",
-      "engineIds": ["E05", "E07"],
+      "engineIds": [
+        "E05",
+        "E07"
+      ],
       "reviewDepth": "Causal DAG principles inspected",
       "admissionStatus": "RESEARCH_ONLY",
       "replicationStatus": "NOT_RUN",
@@ -502,11 +613,22 @@
       ],
       "evidenceSummary": "Mutation negative controls prove test suites reject faulty code and catch weakened assertions",
       "proposedTransfer": "Isolated git worktree evolution harness with mandatory pre-fix RED, post-fix GREEN, and test-weakening rejection",
-      "engineIds": ["E10"],
-      "reviewDepth": "Principles inspected; harness pending KG-06",
-      "admissionStatus": "RESEARCH_ONLY",
-      "replicationStatus": "NOT_RUN",
-      "productionStatus": "NOT_VERIFIED"
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Mutation negative controls active in CI",
+      "admissionStatus": "ADAPTED_IN_CODE",
+      "replicationStatus": "REPRODUCED_IN_CI",
+      "productionStatus": "CI_ENFORCED",
+      "codePaths": [
+        "scripts/ci/rd-atlas-integrity.spec.mjs",
+        "scripts/agent-memory/tests/founder-standards-guard.spec.mjs"
+      ],
+      "proofSpecs": [
+        "scripts/ci/rd-atlas-integrity.spec.mjs"
+      ],
+      "reconciledAnchor": "origin/main@662c09546"
     }
-  ]
+  ],
+  "updatedUtc": "2026-12-19T21:12:00Z"
 }

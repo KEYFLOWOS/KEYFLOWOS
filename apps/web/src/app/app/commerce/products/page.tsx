@@ -14,6 +14,7 @@ import { hadBrowserOnlyPhotos } from "@/lib/image-store";
 import { useProducts } from "../hooks/use-products";
 import { ProductsPanel } from "./products-panel";
 import { ProductFormModal } from "./product-form-modal";
+import { PendingWritesBanner } from "@/components/pending-writes-banner";
 
 /**
  * Sales > Products (CATALOG-1, BUG-005; journey B1, B5, B6).
@@ -181,7 +182,7 @@ function ProductsPageInner() {
   // SEC-CAT-4: a browser that kept product photos (the old IndexedDB store) is told once; the store is not opened.
   useEffect(() => {
     let dismissed = false;
-    try { dismissed = window.localStorage.getItem(PHOTO_NOTICE_DISMISSED) === "1"; } catch { /* private mode */ }
+    try { dismissed = window.localStorage.getItem(PHOTO_NOTICE_DISMISSED) === "1"; } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* private mode */ }
     if (dismissed) return;
     let live = true;
     void hadBrowserOnlyPhotos().then((had) => { if (live && had) setPhotoNotice(true); });
@@ -190,7 +191,7 @@ function ProductsPageInner() {
 
   const dismissPhotoNotice = useCallback(() => {
     setPhotoNotice(false);
-    try { window.localStorage.setItem(PHOTO_NOTICE_DISMISSED, "1"); } catch { /* private mode */ }
+    try { window.localStorage.setItem(PHOTO_NOTICE_DISMISSED, "1"); } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); /* private mode */ }
   }, []);
 
   // A product is created and priced in the business currency, so New product waits for it; never while the page
@@ -243,6 +244,11 @@ function ProductsPageInner() {
     return own && !NEW_PRODUCT_CATEGORIES.includes(own) ? [own, ...NEW_PRODUCT_CATEGORIES] : NEW_PRODUCT_CATEGORIES;
   }, [editing]);
 
+  const productNamesById = useMemo(
+    () => new Map(products.map((p) => [p.id, p.name])),
+    [products],
+  );
+
   return (
     <div className="space-y-4">
       <PageHeader
@@ -259,6 +265,8 @@ function ProductsPageInner() {
         actionIcon={Plus}
         onAction={openAdd}
       />
+
+      <PendingWritesBanner businessId={businessId} itemNamesById={productNamesById} />
 
       {photoNotice && (
         <div role="status" aria-label="Photos kept in this browser" className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm">

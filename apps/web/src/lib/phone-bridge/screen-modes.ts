@@ -82,7 +82,7 @@ export async function toggleElementFullscreen(el?: HTMLElement | null): Promise<
       await target.requestFullscreen();
       return true;
     }
-  } catch {
+  } catch (__nfErr) { console.warn(`[screen-modes] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Fullscreen denied or unsupported
   }
   return false;

@@ -14,6 +14,7 @@ import {
   getRemovedBusinessNoticeUserId,
   raiseRemovedBusinessNotice,
 } from "./removed-business-notice";
+import { purgePendingWrites } from "./pending-writes";
 
 const BUSINESS_ID_KEY = "kf_business_id";
 const TOKEN_KEY = "kf_token";
@@ -131,7 +132,7 @@ export function getCachedBusiness(): CachedBusiness | null {
     try {
       businessCache = JSON.parse(cached);
       return businessCache;
-    } catch {
+    } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
       return null;
     }
   }
@@ -152,7 +153,7 @@ export function getCachedUser(): CachedUser | null {
     try {
       userCache = JSON.parse(cached);
       return userCache;
-    } catch {
+    } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
       return null;
     }
   }
@@ -311,7 +312,7 @@ export async function refreshAccessToken(): Promise<boolean> {
         setStoredRefreshToken(data.refreshToken);
       }
       return true;
-    } catch {
+    } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
       // R2 (MINOR): a request that failed outright, the same.
       return rotatedBySameUser();
     } finally {
@@ -343,7 +344,7 @@ export function purgeOnboardingTranscripts() {
         if (key?.startsWith(ONBOARDING_TRANSCRIPT_KEY_PREFIX)) keys.push(key);
       }
       for (const key of keys) store.removeItem(key);
-    } catch {
+    } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
       // Storage unavailable (private mode, blocked): nothing was kept there.
     }
   }
@@ -360,7 +361,7 @@ export function purgeOnboardingTranscripts() {
 export function dismissSessionToasts() {
   try {
     toast.dismiss();
-  } catch {
+  } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
     // No toast layer (a test, a page without the Toaster): nothing is shown.
   }
 }
@@ -375,6 +376,7 @@ export function clearAdminSession() {
   // never to the next person on the device (SWP-REMOVED-MEMBER-NOTICE, security review MAJOR-1). Silently: the
   // session is ending or starting, so the gate must not react to it (correctness review R-MINOR-1).
   dismissRemovedBusinessNotice({ silent: true });
+  purgePendingWrites();
   for (const key of ADMIN_SESSION_KEYS) {
     window.localStorage.removeItem(key);
     if (typeof document !== "undefined") {
@@ -400,7 +402,7 @@ export async function adminSignOut(): Promise<void> {
       method: "POST",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
-  } catch {
+  } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
     // the local clearing above is what matters
   }
 }
@@ -437,6 +439,7 @@ export function clearStoredBusinessId(options: { keepAdminSession?: boolean } = 
   if (typeof window === "undefined") return;
   dismissRemovedBusinessNotice({ silent: true });
   purgeOnboardingTranscripts();
+  purgePendingWrites();
   // RR-ADMIN-LOGOUT: no sign-out leaves the admin bearer behind. P241 R5: except an admin session that is someone
   // else's (one that signed in at /admin/login while a member's sign-out was under way): the caller says so.
   if (!options.keepAdminSession) clearAdminSession();
@@ -484,6 +487,7 @@ export function selectBusiness(id: string) {
   window.localStorage.removeItem(BUSINESS_CACHE_KEY);
   window.localStorage.removeItem(USER_CACHE_KEY);
   purgeOnboardingTranscripts();
+  purgePendingWrites();
   businessCache = null;
   userCache = null;
   window.dispatchEvent(new CustomEvent(BUSINESS_CHANGED_EVENT, { detail: { businessId: id } }));
@@ -506,7 +510,7 @@ async function getWithSession(path: string): Promise<unknown> {
     if (res.status === 401 && (await refreshAccessToken())) res = await send();
     if (!res.ok) return null;
     return await res.json().catch(() => null);
-  } catch {
+  } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
     return null;
   }
 }
@@ -659,7 +663,7 @@ export function getCachedAdminUser(): CachedUser | null {
   if (cached) {
     try {
       return JSON.parse(cached) as CachedUser;
-    } catch {
+    } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
       return null;
     }
   }
@@ -682,7 +686,7 @@ export function hasAdminSession(): boolean {
   if (typeof window === "undefined") return false;
   try {
     return isAdminTokenUsable(window.localStorage.getItem(ADMIN_TOKEN_KEY));
-  } catch {
+  } catch (err) { console.warn(`[workspace] operation failed:`, err instanceof Error ? err.message : String(err));
     return false;
   }
 }

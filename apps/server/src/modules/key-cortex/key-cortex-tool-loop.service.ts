@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import type { GatewayMessage, TaskCategory } from '../ai/model-gateway.service';
@@ -10,6 +12,9 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyAutonomySafetyService } from '../key-autonomy/key-autonomy-safety.service';
 import { AutonomyLevelService } from '../key-autonomy/autonomy-level.service';
 import { v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
+import { isReadOnlyTool } from '../ai/flow-tool-registry';
+import { keySafeMode, KEY_SAFE_MODE_REFUSAL } from '../../core/config/env';
+import { createKeyRunBudget, toolCallBudgetExceededMessage } from '../ai/key-run-budget';
 
 /**
  * Executes the LLM ↔ tool-call loop.
@@ -34,7 +39,7 @@ function parseToolArguments(raw: string | null | undefined): { ok: true; args: R
     if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
       return { ok: true, args: parsed as Record<string, unknown> };
     }
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-tool-loop.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     // fall through: refused
   }
   return { ok: false };
@@ -94,13 +99,30 @@ export class KeyCortexToolLoopService {
       correlationId: turnIdentity?.correlationId,
     };
 
+    const budget = createKeyRunBudget();
     const toolMessages: GatewayMessage[] = [];
     const executedActions: CortexActionResult[] = [];
+    let toolCallsUsed = 0;
 
     for (const tc of toolCalls) {
       const toolName = tc.function?.name;
       const startedAt = Date.now();
       let result: any;
+
+      // RR-KEY-RUN-BUDGET: cap the number of tool calls executed from a single
+      // model response. Over-budget calls are not run and return a visible
+      // not-run tool result so the model and member see the cap.
+      if (toolCallsUsed >= budget.maxToolCallsPerResponse) {
+        result = {
+          success: false,
+          error: toolCallBudgetExceededMessage(budget.maxToolCallsPerResponse),
+          notExecuted: true,
+        };
+        executedActions.push(this.buildActionResult(toolName, result));
+        toolMessages.push(this.buildToolMessage(tc, result));
+        continue;
+      }
+      toolCallsUsed += 1;
 
       // RR-TOOL-ARGS-MALFORMED-NEVER-RUN: arguments that do not parse to a JSON
       // object refuse the call here, before the safety gate, the autonomy
@@ -117,6 +139,23 @@ export class KeyCortexToolLoopService {
         continue;
       }
       const args: Record<string, unknown> = parsed.args;
+
+      // RR-KEY-SAFE-MODE (D-261, D-262): under operator-set safe mode, refuse
+      // every tool call isReadOnlyTool does not answer true for (every dotted
+      // cortex tool, as cortex tools carry no effect class) before safety,
+      // autonomy, and toolRegistry.execute.
+      if (keySafeMode() && !isReadOnlyTool(toolName)) {
+        this.logger.warn(`[handleToolCalls] ${toolName} refused: KEY_SAFE_MODE is active`);
+        result = {
+          success: false,
+          error: KEY_SAFE_MODE_REFUSAL,
+          notExecuted: true,
+          requiresApproval: false,
+        };
+        executedActions.push(this.buildActionResult(toolName, result));
+        toolMessages.push(this.buildToolMessage(tc, result));
+        continue;
+      }
 
       // 0. V1 tool allowlist gate (before safety/autonomy approval creation)
       const v1Refusal = v1ToolRefusalReasonForInvocation(toolName, args);

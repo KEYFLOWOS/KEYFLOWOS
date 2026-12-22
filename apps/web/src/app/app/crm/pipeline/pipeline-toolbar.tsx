@@ -228,7 +228,7 @@ function PipelineToolbarInner({
             value={searchInput}
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search contacts"
-            className="w-full pl-9 pr-8 py-2 text-sm bg-white/[0.03] border border-border/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-all"
+            className="w-full pl-9 pr-8 py-2 text-sm bg-white/[0.03] border border-border/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-colors"
           />
           {searchInput && (
             <button
@@ -248,7 +248,7 @@ function PipelineToolbarInner({
             aria-controls={CONTACTS_INSIGHTS_PANEL_ID}
             aria-label={insightsLabel}
             title={insightsLabel}
-            className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs font-medium transition-all flex-shrink-0 ${insightsOpen ? "border-[hsl(var(--kf-accent1))]/40 bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))]" : "border-border/50 bg-white/[0.03] text-foreground hover:bg-white/[0.06] hover:border-border/70"}`}
+            className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs font-medium transition-colors flex-shrink-0 ${insightsOpen ? "border-[hsl(var(--kf-accent1))]/40 bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))]" : "border-border/50 bg-white/[0.03] text-foreground hover:bg-white/[0.06] hover:border-border/70"}`}
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span className="hidden sm:inline">Insights</span>
@@ -276,7 +276,7 @@ function PipelineToolbarInner({
         {onImport && (
           <button
             onClick={onImport}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border/50 bg-white/[0.03] text-foreground hover:bg-white/[0.06] hover:border-border/70 text-xs font-medium transition-all flex-shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border/50 bg-white/[0.03] text-foreground hover:bg-white/[0.06] hover:border-border/70 text-xs font-medium transition-colors flex-shrink-0"
             aria-label="Import contacts"
             title="Import contacts"
           >
@@ -290,7 +290,7 @@ function PipelineToolbarInner({
         <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
           <button
             onClick={handleToggleFilters}
-            className={`p-2 rounded-xl transition-all flex-shrink-0 ${showFilters ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+            className={`p-2 rounded-xl transition-colors flex-shrink-0 ${showFilters ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
             aria-label="Filters"
             title="Filters"
           >
@@ -299,7 +299,7 @@ function PipelineToolbarInner({
           <div className="relative">
             <button
               onClick={handleToggleSort}
-              className={`p-2 rounded-xl transition-all flex-shrink-0 ${showSort ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`p-2 rounded-xl transition-colors flex-shrink-0 ${showSort ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="Sort contacts"
               aria-haspopup="listbox"
               aria-expanded={showSort}
@@ -331,7 +331,7 @@ function PipelineToolbarInner({
           </div>
           <button
             onClick={onToggleSelectMode}
-            className={`p-2 rounded-xl transition-all flex-shrink-0 ${selectMode ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+            className={`p-2 rounded-xl transition-colors flex-shrink-0 ${selectMode ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
             aria-label={selectMode ? "Exit select mode" : "Select contacts"}
             title={selectMode ? "Exit select mode" : "Select contacts"}
           >
@@ -340,7 +340,7 @@ function PipelineToolbarInner({
           <button
             onClick={onRefresh}
             disabled={loading}
-            className="p-2 rounded-xl text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground transition-all disabled:opacity-40 flex-shrink-0"
+            className="p-2 rounded-xl text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground transition-colors disabled:opacity-40 flex-shrink-0"
             aria-label="Refresh"
             title="Refresh"
           >
@@ -351,7 +351,7 @@ function PipelineToolbarInner({
           <div className="flex items-center gap-0.5 border-l border-border/30 pl-2 flex-shrink-0">
             <button
               onClick={() => onViewModeChange("focus")}
-              className={`px-2.5 py-2 rounded-xl transition-all text-xs font-medium ${viewMode === "focus" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`px-2.5 py-2 rounded-xl transition-colors text-xs font-medium ${viewMode === "focus" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="Focus view"
               title="Focus view"
             >
@@ -359,7 +359,7 @@ function PipelineToolbarInner({
             </button>
             <button
               onClick={() => onViewModeChange("list")}
-              className={`px-2.5 py-2 rounded-xl transition-all text-xs font-medium ${viewMode === "list" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`px-2.5 py-2 rounded-xl transition-colors text-xs font-medium ${viewMode === "list" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="List view"
               title="List view"
             >
@@ -367,7 +367,7 @@ function PipelineToolbarInner({
             </button>
             <button
               onClick={() => onViewModeChange("kanban")}
-              className={`px-2.5 py-2 rounded-xl transition-all text-xs font-medium ${viewMode === "kanban" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`px-2.5 py-2 rounded-xl transition-colors text-xs font-medium ${viewMode === "kanban" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="Pipeline view"
               title="Pipeline view"
             >
@@ -375,7 +375,7 @@ function PipelineToolbarInner({
             </button>
             <button
               onClick={() => onViewModeChange("table")}
-              className={`px-2.5 py-2 rounded-xl transition-all text-xs font-medium ${viewMode === "table" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`px-2.5 py-2 rounded-xl transition-colors text-xs font-medium ${viewMode === "table" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="Table view"
               title="Table view"
             >
@@ -383,7 +383,7 @@ function PipelineToolbarInner({
             </button>
             <button
               onClick={() => onViewModeChange("data-quality")}
-              className={`px-2.5 py-2 rounded-xl transition-all text-xs font-medium ${viewMode === "data-quality" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`px-2.5 py-2 rounded-xl transition-colors text-xs font-medium ${viewMode === "data-quality" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="Data Quality view"
               title="Data Quality view"
             >
@@ -405,7 +405,7 @@ function PipelineToolbarInner({
               <button
                 key={s}
                 onClick={() => onStatusFilterChange(s)}
-                className={`px-3 py-1.5 text-[11px] rounded-lg transition-all font-medium ${
+                className={`px-3 py-1.5 text-[11px] rounded-lg transition-colors font-medium ${
                   statusFilter === s
                     ? "bg-white/[0.08] border border-border/60 " + (STATUS_COLORS[s] || "")
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05] hover:text-muted-foreground"
@@ -427,7 +427,7 @@ function PipelineToolbarInner({
               <button
                 onClick={() => onSegmentChange(isActive ? null : key)}
                 aria-pressed={isActive}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] rounded-lg transition-all whitespace-nowrap flex-shrink-0 font-medium ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] rounded-lg transition-colors whitespace-nowrap flex-shrink-0 font-medium ${
                   isActive
                     ? "bg-white/[0.08] border border-border/50"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05] hover:text-muted-foreground"
@@ -452,7 +452,7 @@ function PipelineToolbarInner({
         {activeSegment && (
           <button
             onClick={() => onSegmentChange(null)}
-            className="p-1.5 rounded-md text-muted-foreground/50 hover:text-muted-foreground hover:bg-white/[0.05] flex-shrink-0 transition-all"
+            className="p-1.5 rounded-md text-muted-foreground/50 hover:text-muted-foreground hover:bg-white/[0.05] flex-shrink-0 transition-colors"
             aria-label="Clear segment"
           >
             <X className="w-3.5 h-3.5" />
@@ -471,7 +471,7 @@ function PipelineToolbarInner({
             role="tab"
             aria-selected={activeListTab === key}
             onClick={() => onListTabChange(key)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-all font-medium ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-colors font-medium ${
               activeListTab === key
                 ? "bg-white/[0.08] text-foreground"
                 : "text-muted-foreground/60 hover:text-muted-foreground hover:bg-white/[0.04]"
@@ -503,7 +503,7 @@ function AddContactButton({
       aria-expanded={expanded}
       title="Add contact"
       data-walkthrough="crm-add"
-      className="group relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white font-semibold text-xs shadow-lg shadow-[hsl(var(--kf-accent1))]/30 hover:shadow-[hsl(var(--kf-accent1))]/50 transition-all flex-shrink-0 overflow-hidden"
+      className="group relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-white font-semibold text-xs shadow-lg shadow-[hsl(var(--kf-accent1))]/30 hover:shadow-[hsl(var(--kf-accent1))]/50 transition-colors flex-shrink-0 overflow-hidden"
       style={{
         background:
           "linear-gradient(135deg, hsl(var(--kf-accent1)) 0%, hsl(var(--kf-accent1)) 45%, hsl(var(--kf-accent2, var(--kf-accent1))) 100%)",
@@ -848,7 +848,7 @@ function AddContactControl({
               <button
                 onClick={() => void handleQuick()}
                 disabled={!canQuick || saving}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[hsl(var(--kf-accent1))] text-white text-xs font-semibold shadow-sm hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[hsl(var(--kf-accent1))] text-white text-xs font-semibold shadow-sm hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {saving ? (
                   <>

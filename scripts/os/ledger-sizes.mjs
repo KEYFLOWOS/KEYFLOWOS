@@ -61,6 +61,7 @@ export const LEDGERS = [
   { name: 'prisma.business_meta_allowlist', file: 'apps/server/src/core/prisma/business-meta-writers.spec.ts', constant: 'D13_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'prisma.business_meta_ceiling', file: 'apps/server/src/core/prisma/business-meta-writers.spec.ts', constant: 'ALLOWLIST_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'prisma.paged_order_allow_listed', file: 'apps/server/src/core/prisma/paged-order-census.spec.ts', constant: 'ALLOW_LISTED', kind: 'object-keys', direction: 'shrink' },
+  { name: 'prisma.cursor_paging_allowed_sites', file: 'apps/server/src/core/prisma/cursor-paging-keyset-census.spec.ts', constant: 'ALLOWED_CURSOR_SITES', kind: 'object-keys', direction: 'shrink' },
   { name: 'tenant.acknowledged_unindexed', file: 'apps/server/src/core/prisma/tenant-index-coverage.spec.ts', constant: 'ACKNOWLEDGED_UNINDEXED', kind: 'object-keys', direction: 'shrink' },
   { name: 'ai.direct_provider_census', file: 'apps/server/src/modules/ai/direct-provider-census.ts', constant: 'DIRECT_PROVIDER_CENSUS', kind: 'array-elements', direction: 'shrink' },
   // GUARD-KEY-TOOL-SIGHT (K7): the stored-tool census's two shrink-only ceilings.
@@ -158,6 +159,16 @@ export const LEDGERS = [
   { name: 'constitution.enforced_in_code', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'ENFORCED_IN_CODE' }, kind: 'json-array', direction: 'grow' },
   { name: 'constitution.unenforced_code_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'UNENFORCED_CODE_LAW' }, kind: 'json-array', direction: 'shrink' },
   { name: 'constitution.partially_enforced_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'PARTIALLY_ENFORCED' }, kind: 'json-array', direction: 'shrink' },
+  // P09 Code-Hygiene & God-File Shrink-Only CI Ratchet (Wave 8): bare catch ceilings and legacy god-file allowlist only shrink.
+  { name: 'hygiene.server_bare_catches', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'SERVER_BARE_CATCH_CEILING', kind: 'number', direction: 'shrink' },
+  { name: 'hygiene.web_bare_catches', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'WEB_BARE_CATCH_CEILING', kind: 'number', direction: 'shrink' },
+  { name: 'hygiene.legacy_god_files', file: 'apps/server/src/core/config/code-hygiene-ratchet.spec.ts', constant: 'LEGACY_GOD_FILE_CAPS', kind: 'object-keys', direction: 'shrink' },
+  // RR-FORWARDREF-RATCHET: shrink-only per-file forwardRef() ceiling map.
+  { name: 'arch.forwardref_ratchet_files', file: 'apps/server/src/core/config/forwardref-ratchet.spec.ts', constant: 'FORWARDREF_CEILINGS', kind: 'record-keys', direction: 'shrink' },
+  { name: 'arch.forwardref_ratchet_sites', file: 'apps/server/src/core/config/forwardref-ratchet.spec.ts', constant: 'FORWARDREF_CEILINGS', kind: 'record-sum', direction: 'shrink' },
+  // FU-L-076 (PUBLIC-SAFETY-SCRUB): shrink-only public-safety IPv4 and freemail exemption ledgers.
+  { name: 'security.public_safety_ipv4_exemptions', file: 'scripts/security/tests/public-safety-census.spec.mjs', constant: 'IPV4_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
+  { name: 'security.public_safety_freemail_exemptions', file: 'scripts/security/tests/public-safety-census.spec.mjs', constant: 'FREEMAIL_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

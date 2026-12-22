@@ -23,7 +23,7 @@ import {
   isRowUnconditionallySecret,
   projectTemporalMemoryRowsForReader,
   type MemoryReaderContext,
-} from '../key-cortex/memory-class-read-projection';
+} from '../../core/memory/memory-class-read-projection';
 
 const EMBEDDING_CONFIDENCE_THRESHOLD = 0.7;
 

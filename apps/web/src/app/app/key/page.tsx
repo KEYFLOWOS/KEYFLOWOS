@@ -141,7 +141,7 @@ export function KeyWorkerPageContent() {
       if (logRes.data) setExecutionLogs(logRes.data ?? []);
       if (cfgRes.data) setAgentConfig(cfgRes.data);
       if (pulseRes.data) setPulse(pulseRes.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // fail gracefully without fabricating metrics
     } finally {
       setLoading(false);
@@ -168,7 +168,7 @@ export function KeyWorkerPageContent() {
         if (logRes.data) setExecutionLogs(logRes.data ?? []);
         if (cfgRes.data) setAgentConfig(cfgRes.data);
         if (pulseRes.data) setPulse(pulseRes.data);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // fail gracefully without fabricating metrics
       } finally {
         if (!cancelled) setLoading(false);
@@ -186,7 +186,7 @@ export function KeyWorkerPageContent() {
       try {
         const res = await fetchAiExecutionLogs(businessId, { limit: logLimit });
         if (!cancelled && res.data) setExecutionLogs(res.data ?? []);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // silently fail
       } finally {
         if (!cancelled) setLogLoading(false);
@@ -706,7 +706,7 @@ export function KeyWorkerPageContent() {
 
         {/* Sidebar */}
         <div className="space-y-4">
-          <SectionCard icon={Zap} title="Autopilot" compact>
+          <SectionCard icon={Zap} title="AI Assistant" compact>
             {loading || !governance ? (
               <div className="animate-pulse space-y-2">
                 <div className="h-4 bg-muted rounded w-3/4" />

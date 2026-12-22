@@ -110,7 +110,7 @@ function CapacityBadge({ capacity, accepting }: { capacity?: string; accepting: 
 }
 
 function ReputationIndicator({ score }: { score: number }) {
-  let color = "text-zinc-400";
+  let color = "text-muted-foreground";
   let bg = "bg-zinc-500/15";
   if (score >= 80) { color = "text-emerald-400"; bg = "bg-emerald-500/15"; }
   else if (score >= 60) { color = "text-blue-400"; bg = "bg-blue-500/15"; }
@@ -219,7 +219,7 @@ function RecommendationCard({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="kf-card border border-[hsl(var(--kf-accent1))]/20 rounded-xl p-4 space-y-3 cursor-pointer hover:border-[hsl(var(--kf-accent1))]/40 transition-all group relative overflow-hidden"
+      className="kf-card border border-[hsl(var(--kf-accent1))]/20 rounded-xl p-4 space-y-3 cursor-pointer hover:border-[hsl(var(--kf-accent1))]/40 transition-colors group relative overflow-hidden"
       onClick={() => onViewProfile(biz.id)}
     >
       <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[hsl(var(--kf-accent1))]/5 to-transparent rounded-bl-full pointer-events-none" />
@@ -255,7 +255,7 @@ function RecommendationCard({
       {biz.skills.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {biz.skills.slice(0, 3).map((skill) => (
-            <span key={skill} className="px-2 py-0.5 rounded-full text-[10px] bg-white/10 text-muted-foreground border border-white/5">
+            <span key={skill} className="px-2 py-0.5 rounded-full text-[10px] bg-muted/60 text-muted-foreground border border-border">
               {skill}
             </span>
           ))}
@@ -286,7 +286,7 @@ function RecommendationCard({
           className={`flex items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-medium transition-colors ${
             feedbackGiven === 'HELPFUL'
               ? "bg-emerald-500/20 text-emerald-400"
-              : "bg-white/5 hover:bg-emerald-500/15 text-muted-foreground hover:text-emerald-400"
+              : "bg-muted/40 hover:bg-emerald-500/15 text-muted-foreground hover:text-emerald-400"
           }`}
           title="Helpful match"
         >
@@ -295,7 +295,7 @@ function RecommendationCard({
         </button>
         <button
           onClick={(e) => handleFeedback(e, 'DISMISSED')}
-          className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-medium bg-white/5 hover:bg-red-500/15 text-muted-foreground hover:text-red-400 transition-colors ml-auto"
+          className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-medium bg-muted/40 hover:bg-red-500/15 text-muted-foreground hover:text-red-400 transition-colors ml-auto"
           title="Not relevant"
         >
           <XCircle className="w-3 h-3" />
@@ -372,19 +372,19 @@ function RelationshipInsightTile({
             e.stopPropagation();
             setMenuOpen((v) => !v);
           }}
-          className="p-1 rounded-md text-muted-foreground/70 hover:text-foreground hover:bg-white/10 transition-colors opacity-60 group-hover:opacity-100 focus:opacity-100"
+          className="p-1 rounded-md text-muted-foreground/70 hover:text-foreground hover:bg-muted/60 transition-colors opacity-60 group-hover:opacity-100 focus:opacity-100"
         >
           <MoreHorizontal className="w-3.5 h-3.5" />
         </button>
         {menuOpen && (
           <div
-            className="absolute right-0 top-full mt-1 z-20 min-w-[170px] rounded-lg border border-white/10 bg-[hsl(var(--kf-surface,222_18%_10%))] shadow-lg overflow-hidden"
+            className="absolute right-0 top-full mt-1 z-20 min-w-[170px] rounded-lg border border-border bg-[hsl(var(--kf-surface,222_18%_10%))] shadow-lg overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => { setMenuOpen(false); void onDismiss(item.businessId, 30); }}
-              className="flex items-center gap-2 w-full px-3 py-2 text-[11px] text-left text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 text-[11px] text-left text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
             >
               <BellOff className="w-3 h-3 text-amber-400" />
               Snooze for 30 days
@@ -392,7 +392,7 @@ function RelationshipInsightTile({
             <button
               type="button"
               onClick={() => { setMenuOpen(false); void onDismiss(item.businessId); }}
-              className="flex items-center gap-2 w-full px-3 py-2 text-[11px] text-left text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors border-t border-white/5"
+              className="flex items-center gap-2 w-full px-3 py-2 text-[11px] text-left text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors border-t border-border"
             >
               <EyeOff className="w-3 h-3 text-red-400" />
               Don&apos;t show again
@@ -423,7 +423,7 @@ function DirectoryCard({ biz, onViewProfile }: { biz: DirectoryBusiness; onViewP
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="kf-card border border-border/30 rounded-xl p-4 space-y-3 cursor-pointer hover:border-[hsl(var(--kf-accent1))]/30 transition-all group"
+      className="kf-card border border-border/30 rounded-xl p-4 space-y-3 cursor-pointer hover:border-[hsl(var(--kf-accent1))]/30 transition-colors group"
       onClick={() => onViewProfile(biz.id)}
     >
       <div className="flex items-start gap-3">
@@ -492,7 +492,7 @@ function DirectoryCard({ biz, onViewProfile }: { biz: DirectoryBusiness; onViewP
       {biz.skills.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {biz.skills.slice(0, 4).map((skill) => (
-            <span key={skill} className="px-2 py-0.5 rounded-full text-[10px] bg-white/10 text-muted-foreground border border-white/5">
+            <span key={skill} className="px-2 py-0.5 rounded-full text-[10px] bg-muted/60 text-muted-foreground border border-border">
               {skill}
             </span>
           ))}
@@ -545,13 +545,13 @@ function DirectoryCard({ biz, onViewProfile }: { biz: DirectoryBusiness; onViewP
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); router.push(`/book/${biz.slug}?action=quote`); }}
-            className="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-muted-foreground text-[10px] font-medium transition-colors"
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-muted/40 hover:bg-muted/60 text-muted-foreground text-[10px] font-medium transition-colors"
           >
             <Send className="w-3 h-3" /> Quote
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); router.push(`/app/community?message=${biz.id}`); }}
-            className="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-muted-foreground text-[10px] font-medium transition-colors ml-auto"
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-muted/40 hover:bg-muted/60 text-muted-foreground text-[10px] font-medium transition-colors ml-auto"
           >
             <MessageSquare className="w-3 h-3" /> Message
           </button>
@@ -612,7 +612,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
     try {
       const res = await fetchAiSuggestionFunnel(businessId);
       if (res.data) setFunnel(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [businessId]);
 
   useEffect(() => {
@@ -633,7 +633,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
       } else {
         setRecsError(true);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setRecsError(true);
     }
     setRecsLoading(false);
@@ -655,7 +655,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
           setRecommendations((prev) => prev.filter((r) => r.businessId !== targetBusinessId));
         }, 600);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     }
   }, [businessId]);
 
@@ -668,7 +668,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
     } : prev);
     try {
       await dismissRelationshipInsight(businessId, targetBusinessId, snoozeDays);
-    } catch {
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // On failure, refetch to restore state.
       fetchRelationshipInsights(businessId).then((res) => {
         if (res.data) setInsights(res.data);
@@ -698,7 +698,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
         setBusinesses(res.data.data);
         setTotal(res.data.total);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[directory] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [search, filters, page]);
 
@@ -741,7 +741,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
             </div>
             <button
               onClick={() => setShowFunnel(false)}
-              className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+              className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
               title="Hide AI performance"
             >
               <X className="w-3.5 h-3.5" />
@@ -814,7 +814,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
       {!showFunnel && funnel && funnel.totals.clicked > 0 && !hasActiveSearch && (
         <button
           onClick={() => setShowFunnel(true)}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-muted-foreground hover:text-foreground bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted/60 border border-border transition-colors"
         >
           <TrendingUp className="w-3.5 h-3.5 text-[hsl(var(--kf-accent1))]" />
           Show AI Match Performance
@@ -843,7 +843,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
                 <button
                   onClick={() => void loadRecommendations(true)}
                   disabled={recsLoading}
-                  className="flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors disabled:opacity-50"
+                  className="flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors disabled:opacity-50"
                   title="Refresh recommendations"
                 >
                   <RefreshCw className={`w-3 h-3 ${recsLoading ? "animate-spin" : ""}`} />
@@ -851,7 +851,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
                 </button>
                 <button
                   onClick={() => setShowRecs(false)}
-                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
                   title="Hide recommendations"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -920,7 +920,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
       {!showRecs && recommendations.length > 0 && !hasActiveSearch && (
         <button
           onClick={() => setShowRecs(true)}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-muted-foreground hover:text-foreground bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted/60 border border-border transition-colors"
         >
           <Sparkles className="w-3.5 h-3.5 text-[hsl(var(--kf-accent1))]" />
           Show AI Recommendations ({recommendations.length})
@@ -947,7 +947,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               </div>
               <button
                 onClick={() => setShowInsights(false)}
-                className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+                className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
                 title="Hide insights"
               >
                 <X className="w-3.5 h-3.5" />
@@ -989,7 +989,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
       {!showInsights && insights && insights.underutilized.length > 0 && !hasActiveSearch && (
         <button
           onClick={() => setShowInsights(true)}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-muted-foreground hover:text-foreground bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted/60 border border-border transition-colors"
         >
           <Heart className="w-3.5 h-3.5 text-emerald-400" />
           Show Relationship Insights ({insights.underutilized.length})
@@ -1004,7 +1004,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
             placeholder="Search businesses, skills, services..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50 transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 bg-muted/40 border border-border rounded-xl text-sm focus:outline-none focus:border-[hsl(var(--kf-accent1))]/50 transition-colors"
           />
         </div>
         <button
@@ -1012,7 +1012,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
           className={`flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium border transition-colors ${
             showFilters || activeFilterCount > 0
               ? "border-[hsl(var(--kf-accent1))]/50 bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))]"
-              : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10"
+              : "border-border bg-muted/40 text-muted-foreground hover:bg-muted/60"
           }`}
         >
           <Filter className="w-3.5 h-3.5" />
@@ -1026,7 +1026,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
         <select
           value={filters.sort}
           onChange={(e) => setFilters((f) => ({ ...f, sort: e.target.value }))}
-          className="px-3 py-2.5 rounded-xl text-xs bg-white/5 border border-white/10 text-muted-foreground focus:outline-none"
+          className="px-3 py-2.5 rounded-xl text-xs bg-muted/40 border border-border text-muted-foreground focus:outline-none"
         >
           {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
@@ -1037,7 +1037,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-xl bg-white/5 border border-white/10"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-xl bg-muted/40 border border-border"
         >
           <div>
             <label className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1 block">Industry</label>
@@ -1045,7 +1045,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               placeholder="e.g. Technology"
               value={filters.industry}
               onChange={(e) => setFilters((f) => ({ ...f, industry: e.target.value }))}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-xs focus:outline-none"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg text-xs focus:outline-none"
             />
           </div>
           <div>
@@ -1054,7 +1054,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               placeholder="e.g. Port of Spain"
               value={filters.city}
               onChange={(e) => setFilters((f) => ({ ...f, city: e.target.value }))}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-xs focus:outline-none"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg text-xs focus:outline-none"
             />
           </div>
           <div>
@@ -1062,7 +1062,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
             <select
               value={filters.businessStage}
               onChange={(e) => setFilters((f) => ({ ...f, businessStage: e.target.value }))}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-xs focus:outline-none"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg text-xs focus:outline-none"
             >
               {STAGE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
@@ -1072,7 +1072,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
             <select
               value={filters.currentCapacity}
               onChange={(e) => setFilters((f) => ({ ...f, currentCapacity: e.target.value }))}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-xs focus:outline-none"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg text-xs focus:outline-none"
             >
               {CAPACITY_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
@@ -1083,7 +1083,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               placeholder="e.g. Branding, Web Dev"
               value={filters.serviceType}
               onChange={(e) => setFilters((f) => ({ ...f, serviceType: e.target.value }))}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-xs focus:outline-none"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg text-xs focus:outline-none"
             />
           </div>
           <div>
@@ -1093,7 +1093,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               placeholder="0"
               value={filters.priceMin}
               onChange={(e) => setFilters((f) => ({ ...f, priceMin: e.target.value }))}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-xs focus:outline-none"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg text-xs focus:outline-none"
             />
           </div>
           <div>
@@ -1103,7 +1103,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               placeholder="No limit"
               value={filters.priceMax}
               onChange={(e) => setFilters((f) => ({ ...f, priceMax: e.target.value }))}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-xs focus:outline-none"
+              className="w-full px-3 py-2 bg-muted/40 border border-border rounded-lg text-xs focus:outline-none"
             />
           </div>
           <div className="col-span-2 md:col-span-4 flex items-center justify-between">
@@ -1160,7 +1160,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10 disabled:opacity-50"
+                className="px-3 py-1.5 rounded-lg text-xs bg-muted/40 border border-border disabled:opacity-50"
               >
                 Previous
               </button>
@@ -1168,7 +1168,7 @@ export function Directory({ onViewProfile }: DirectoryProps) {
               <button
                 disabled={page >= Math.ceil(total / 20)}
                 onClick={() => setPage((p) => p + 1)}
-                className="px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10 disabled:opacity-50"
+                className="px-3 py-1.5 rounded-lg text-xs bg-muted/40 border border-border disabled:opacity-50"
               >
                 Next
               </button>

@@ -988,6 +988,8 @@ ModuleScopeGuard at class level).
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `AdminBusinessController.gdprDelete` | POST | `/api/admin/businesses/:businessId/gdpr-delete` | exempt-guard | guard:AdminGuard (platform admin, not a business member route) |
+| `AdminBusinessController.gdprDeleteConfirm` | POST | `/api/admin/businesses/:businessId/gdpr-delete/:requestId/confirm` | exempt-guard | guard:AdminGuard (platform admin, not a business member route; RR-ERASE-BUSINESS-TWO-STEP) |
+| `AdminBusinessController.gdprDeleteCancel` | POST | `/api/admin/businesses/:businessId/gdpr-delete/:requestId/cancel` | exempt-guard | guard:AdminGuard (platform admin, not a business member route; RR-ERASE-BUSINESS-TWO-STEP) |
 
 ### AgentController (`ai/agent.controller.ts`)
 
@@ -1291,8 +1293,10 @@ ModuleScopeGuard at class level).
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
+| `ChangeOrderController.approve` | POST | `/change-orders/businesses/:businessId/:id/approve` | applied | `projects:write` (RR-CHANGE-ORDER-APPROVE-COMMAND, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module) |
 | `ChangeOrderController.create` | POST | `/change-orders/businesses/:businessId` | applied | `projects:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: projects write) |
 | `ChangeOrderController.delete` | DELETE | `/change-orders/businesses/:businessId/:id` | applied | `projects:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: projects write) |
+| `ChangeOrderController.reject` | POST | `/change-orders/businesses/:businessId/:id/reject` | applied | `projects:write` (RR-CHANGE-ORDER-APPROVE-COMMAND, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module) |
 | `ChangeOrderController.update` | PATCH | `/change-orders/businesses/:businessId/:id` | applied | `projects:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('projects', 'projects') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: projects write) |
 
 ### CommerceInsightsController (`commerce/commerce-insights.controller.ts`)
@@ -1956,11 +1960,11 @@ Every other route is applied (above).
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `MarketplaceController.activatePreorderRoute` | POST | `/marketplace/businesses/:businessId/fulfillment-routes/:routeId/activate-preorder` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
-| `MarketplaceController.advancePurchaseOrderStatus` | POST | `/marketplace/businesses/:businessId/purchase-orders/:poId/advance` | deferred | pkt/PR195-JOURNAL-SCOPE gates it (expenses write, D-146) |
+| `MarketplaceController.advancePurchaseOrderStatus` | POST | `/marketplace/businesses/:businessId/purchase-orders/:poId/advance` | applied | `expenses:write` (PR195-BOOKS-DOORS / FU-L-042, D-146; plus check:assertPurchaseOrderMember, D-46) |
 | `MarketplaceController.createCustomsDeclaration` | POST | `/marketplace/businesses/:businessId/customs` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
 | `MarketplaceController.createOrder` | POST | `/marketplace/businesses/:businessId/orders` | applied | `storefront:write` (SWP-CENSUS-MARKETPLACE, P88; an operator order created paid also goes through the paid door with revenue write, D-77) |
 | `MarketplaceController.createPreOrder` | POST | `/marketplace/businesses/:businessId/pre-orders` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
-| `MarketplaceController.createPurchaseOrder` | POST | `/marketplace/businesses/:businessId/purchase-orders` | deferred | purchase orders are pkt/PR195-JOURNAL-SCOPE's (its receipt doors need expenses write); create is not gated there yet: a follow-up names the module |
+| `MarketplaceController.createPurchaseOrder` | POST | `/marketplace/businesses/:businessId/purchase-orders` | applied | `expenses:write` (FU-L-042 / FU-PURCHASE-ORDER-SCOPE, D-146; plus check:assertPurchaseOrderMember, D-46) |
 | `MarketplaceController.createShipment` | POST | `/marketplace/businesses/:businessId/shipments` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
 | `MarketplaceController.fulfillOrder` | POST | `/marketplace/businesses/:businessId/orders/:orderId/fulfill` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
 | `MarketplaceController.processPostPurchaseJobs` | POST | `/marketplace/businesses/:businessId/post-purchase/process` | applied | `storefront:write` (SWP-CENSUS-MARKETPLACE, P88) |
@@ -1970,7 +1974,7 @@ Every other route is applied (above).
 | `MarketplaceController.updateFulfillmentRoute` | PATCH | `/marketplace/businesses/:businessId/fulfillment-routes/:routeId` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
 | `MarketplaceController.updateOrderStatus` | PATCH | `/marketplace/businesses/:businessId/orders/:orderId/status` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
 | `MarketplaceController.updatePreOrder` | PATCH | `/marketplace/businesses/:businessId/pre-orders/:preOrderId` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
-| `MarketplaceController.updatePurchaseOrder` | PATCH | `/marketplace/businesses/:businessId/purchase-orders/:poId` | deferred | pkt/PR195-JOURNAL-SCOPE gates it (expenses write, D-146) |
+| `MarketplaceController.updatePurchaseOrder` | PATCH | `/marketplace/businesses/:businessId/purchase-orders/:poId` | applied | `expenses:write` (PR195-BOOKS-DOORS / FU-L-042, D-146; plus check:assertPurchaseOrderMember, D-46) |
 | `MarketplaceController.updateShipment` | PATCH | `/marketplace/businesses/:businessId/shipments/:shipmentId` | exempt-ruled | order fulfilment stays open to every member (D-112: fulfilment status changes stay open; marking PAID and refunds have their own revenue doors, D-77, D-112) |
 
 ### MomentumController (`momentum/momentum.controller.ts`)

@@ -1,6 +1,5 @@
 import { Module, forwardRef } from '@nestjs/common';
 import { CatalogModule } from '../catalog/catalog.module';
-import { NotificationsModule } from '../notifications/notifications.module';
 import { ConversionController } from './conversion.controller';
 import { AbandonedCartRecoveryService } from './abandoned-cart-recovery.service';
 import { ReviewSolicitationService } from './review-solicitation.service';
@@ -11,7 +10,7 @@ import { LeadMagnetService } from './lead-magnet.service';
 import { MerchantSubscriptionService } from './merchant-subscription.service';
 
 @Module({
-  imports: [forwardRef(() => CatalogModule), forwardRef(() => NotificationsModule)],
+  imports: [forwardRef(() => CatalogModule)],
   controllers: [ConversionController],
   providers: [
     AbandonedCartRecoveryService,

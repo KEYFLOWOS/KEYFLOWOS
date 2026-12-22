@@ -413,7 +413,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
               value={productSearch}
               onChange={(e) => setProductSearch(e.target.value)}
               aria-label="Search products"
-              className="w-full pl-9 pr-8 py-2 text-sm bg-white/[0.03] border border-border/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-all"
+              className="w-full pl-9 pr-8 py-2 text-sm bg-white/[0.03] border border-border/40 rounded-xl focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-colors"
             />
             {productSearch && (
               <button
@@ -427,7 +427,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
           </div>
           {showAdd && <button
             onClick={onAdd}
-            className="p-2 rounded-xl bg-gradient-to-br from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-all flex-shrink-0"
+            className="p-2 rounded-xl bg-gradient-to-br from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-colors flex-shrink-0"
             aria-label="Add product"
             title="Add product"
           >
@@ -440,7 +440,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
             <div className="relative" ref={sortRef}>
               <button
                 onClick={() => setShowSortMenu(!showSortMenu)}
-                className={`p-2 rounded-xl transition-all flex-shrink-0 ${showSortMenu || sortBy !== "newest" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+                className={`p-2 rounded-xl transition-colors flex-shrink-0 ${showSortMenu || sortBy !== "newest" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
                 aria-label="Sort products"
                 aria-haspopup="listbox"
                 aria-expanded={showSortMenu}
@@ -484,7 +484,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
             </div>
             {!readOnly && <button
               onClick={() => { setBulkMode(!bulkMode); setSelectedIds(new Set()); }}
-              className={`p-2 rounded-xl transition-all flex-shrink-0 ${bulkMode ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`p-2 rounded-xl transition-colors flex-shrink-0 ${bulkMode ? "bg-[hsl(var(--kf-accent2))]/15 text-[hsl(var(--kf-accent2))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label={bulkMode ? "Exit bulk select" : "Bulk select"}
               title={bulkMode ? "Exit bulk select" : "Bulk select"}
             >
@@ -492,7 +492,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
             </button>}
             <button
               onClick={() => setShowInactive(!showInactive)}
-              className={`p-2 rounded-xl transition-all flex-shrink-0 ${showInactive ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`p-2 rounded-xl transition-colors flex-shrink-0 ${showInactive ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label={showInactive ? "Hide inactive" : "Show inactive"}
               title={showInactive ? "Hide inactive" : "Show inactive"}
             >
@@ -501,7 +501,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
             {setProducts && (
               <button
                 onClick={() => setShowImport(!showImport)}
-                className={`p-2 rounded-xl transition-all flex-shrink-0 ${showImport ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+                className={`p-2 rounded-xl transition-colors flex-shrink-0 ${showImport ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
                 aria-label="Import products"
                 title="Import products"
               >
@@ -511,7 +511,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
             {onAiHealthScan && (
               <button
                 onClick={onAiHealthScan}
-                className="p-2 rounded-xl transition-all flex-shrink-0 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 border border-purple-500/20"
+                className="p-2 rounded-xl transition-colors flex-shrink-0 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 border border-purple-500/20"
                 aria-label="AI Health Scan"
                 title="AI Health Scan — audit products for issues"
               >
@@ -522,7 +522,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
           <div className="flex items-center gap-0.5 border-l border-border/30 pl-2 flex-shrink-0">
             <button
               onClick={() => handleViewToggle("grid")}
-              className={`p-2 rounded-xl transition-all ${viewMode === "grid" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`p-2 rounded-xl transition-colors ${viewMode === "grid" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="Grid view"
               title="Grid view"
             >
@@ -530,7 +530,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
             </button>
             <button
               onClick={() => handleViewToggle("list")}
-              className={`p-2 rounded-xl transition-all ${viewMode === "list" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
+              className={`p-2 rounded-xl transition-colors ${viewMode === "list" ? "bg-[hsl(var(--kf-accent1))]/15 text-[hsl(var(--kf-accent1))]" : "text-muted-foreground/60 hover:bg-white/[0.04] hover:text-muted-foreground"}`}
               aria-label="List view"
               title="List view"
             >
@@ -547,7 +547,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
               <button
                 key={f.value}
                 onClick={() => setCategoryFilter(f.value)}
-                className={`px-2.5 py-1.5 text-[11px] rounded-lg transition-all inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1.5 text-[11px] rounded-lg transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
                   categoryFilter === f.value
                     ? "bg-white/[0.08] border border-border/60 text-foreground"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05] hover:text-muted-foreground"
@@ -585,21 +585,21 @@ export const ProductsPanel = React.memo(function ProductsPanel({
               <button
                 onClick={() => handleBulkAction("activate")}
                 disabled={bulkLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/30 transition-all disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/30 transition-colors disabled:opacity-50"
               >
                 <ToggleRight className="w-3.5 h-3.5" /> Activate
               </button>
               <button
                 onClick={() => handleBulkAction("deactivate")}
                 disabled={bulkLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-500/15 text-amber-400 hover:bg-amber-500/25 border border-amber-500/30 transition-all disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-500/15 text-amber-400 hover:bg-amber-500/25 border border-amber-500/30 transition-colors disabled:opacity-50"
               >
                 <ToggleLeft className="w-3.5 h-3.5" /> Deactivate
               </button>
               <button
                 onClick={() => { setBulkError(null); setBulkArchiveAsk(true); }}
                 disabled={bulkLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/25 border border-red-500/30 transition-all disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/25 border border-red-500/30 transition-colors disabled:opacity-50"
               >
                 <Archive className="w-3.5 h-3.5" /> Archive
               </button>
@@ -693,14 +693,14 @@ export const ProductsPanel = React.memo(function ProductsPanel({
               <div className="flex items-center gap-3 flex-wrap justify-center">
                 {showAdd && <button
                   onClick={onAdd}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-gradient-to-r from-[hsl(var(--kf-accent1))]/20 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/30 hover:to-[hsl(var(--kf-accent1))]/10 border border-[hsl(var(--kf-accent1))]/20 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-gradient-to-r from-[hsl(var(--kf-accent1))]/20 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/30 hover:to-[hsl(var(--kf-accent1))]/10 border border-[hsl(var(--kf-accent1))]/20 transition-colors"
                 >
                   <Plus className="w-4 h-4" /> Add Product
                 </button>}
                 {setProducts && (
                   <button
                     onClick={() => setShowImport(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:bg-white/10 hover:text-white transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:bg-white/10 hover:text-white transition-colors"
                   >
                     <Upload className="w-4 h-4" /> Import
                   </button>
@@ -744,7 +744,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
                     {bulkMode && (
                       <button
                         onClick={(e) => { e.stopPropagation(); toggleSelect(product.id); }}
-                        className="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-md flex items-center justify-center bg-background/80 backdrop-blur-sm border border-border/50 transition-all hover:border-[hsl(var(--kf-accent1))]/50"
+                        className="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-md flex items-center justify-center bg-background/80 backdrop-blur-sm border border-border/50 transition-colors hover:border-[hsl(var(--kf-accent1))]/50"
                         aria-label={selectedIds.has(product.id) ? "Deselect" : "Select"}
                       >
                         {selectedIds.has(product.id) ? (
@@ -785,7 +785,7 @@ export const ProductsPanel = React.memo(function ProductsPanel({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.15 }}
-                      className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-border/30 bg-white/[0.02] hover:bg-white/[0.05] hover:border-border/50 transition-all text-left group ${isInactive ? "opacity-50" : ""}`}
+                      className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-border/30 bg-white/[0.02] hover:bg-white/[0.05] hover:border-border/50 transition-colors text-left group ${isInactive ? "opacity-50" : ""}`}
                     >
                       {bulkMode && (
                         <button

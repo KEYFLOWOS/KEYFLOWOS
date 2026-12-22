@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { ModuleShell } from "@/components/ui/module-shell";
-import { BarChart3, Target, Activity, ShieldCheck } from "lucide-react";
+import { BarChart3, Target, Activity, ShieldCheck, Lock } from "lucide-react";
 import { apiGet } from "@/lib/api";
+import { isModuleScopeRefusal } from "@/lib/module-scope-refusal";
 import { useControlTowerData } from "@/app/app/control-tower/components/use-control-tower-data";
 
 const intelligenceTabs = [
@@ -47,6 +48,7 @@ export default function IntelligenceCompliancePage() {
 
   const [evidence, setEvidence] = useState<{ items: Evidence[]; total: number } | null>(null);
   const [decisions, setDecisions] = useState<{ total: number; blocked: number; recent: Verdict[] } | null>(null);
+  const [decisionsRefused, setDecisionsRefused] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -57,6 +59,7 @@ export default function IntelligenceCompliancePage() {
     (async () => {
       setLoading(true);
       setError(null);
+      setDecisionsRefused(false);
       const [ev, dec] = await Promise.all([
         apiGet<{ items: Evidence[]; total: number }>(`/businesses/${businessId}/evidence?limit=25`),
         apiGet<{ total: number; blocked: number; recent: Verdict[] }>(
@@ -65,15 +68,22 @@ export default function IntelligenceCompliancePage() {
       ]);
       if (cancelled) return;
 
+      // Only ModuleScopeGuard's refusal of settings says this member lacks access to
+      // KEY's decision audit trail (RND-O section 6, matching Settings > Security).
+      const decIsSettingsRefusal = isModuleScopeRefusal(dec, "settings");
+      setDecisionsRefused(decIsSettingsRefusal);
+
       // Reported separately from the data. A failed call must not render as an
       // empty list, because "no evidence on file" and "we could not ask" are
       // different answers and only one of them is a compliance finding.
-      if (ev.error && dec.error) setError("Could not load evidence or the decision audit trail.");
+      const decFailed = Boolean(dec.error) && !decIsSettingsRefusal;
+      if (ev.error && decFailed) setError("Could not load evidence or the decision audit trail.");
       else if (ev.error) setError("Could not load evidence.");
-      else if (dec.error) setError("Could not load the decision audit trail.");
+      else if (decFailed) setError("Could not load the decision audit trail.");
 
       if (ev.data) setEvidence(ev.data);
       if (dec.data) setDecisions(dec.data);
+      else if (decIsSettingsRefusal) setDecisions(null);
       setLoading(false);
     })();
 
@@ -99,7 +109,7 @@ export default function IntelligenceCompliancePage() {
           </div>
         )}
 
-        {loading && !evidence && !decisions && (
+        {loading && !evidence && !decisions && !decisionsRefused && (
           <div className="rounded-2xl border border-border/40 bg-slate-950/40 px-4 py-8 text-center text-xs text-muted-foreground">
             Loading compliance data…
           </div>
@@ -135,6 +145,18 @@ export default function IntelligenceCompliancePage() {
               />
             ))}
           </Panel>
+        )}
+
+        {decisionsRefused && (
+          <div role="alert" className="rounded-2xl border border-border/50 bg-slate-950/40 p-5 flex items-start gap-3">
+            <Lock className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <div className="text-xs font-semibold text-foreground">No access, ask the owner</div>
+              <p className="text-xs text-muted-foreground">
+                KEY&apos;s decision audit trail requires settings admin access. Ask the business owner for access.
+              </p>
+            </div>
+          </div>
         )}
 
         {decisions && (

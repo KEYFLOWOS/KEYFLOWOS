@@ -384,9 +384,16 @@ number is defined (`lib/control-room.mjs`; the local worker reads the same file)
   on any script that binds a control-room number itself.
 - A rollover appends the successor's number to the file; no reader or writer
   changes (`tests/control-room.spec.mjs` simulates `[80, 273, 4000]`).
-- The worker's machine lock stays keyed by the issue it serves (the active
-  one). During an upgrade, stop the old worker before starting the new one: an
-  old worker serving #80 and a new one serving #273 would hold different locks.
+- **Rollover worker stop and restart (`FU-WORKER-LOCK-ROLLOVER`).** The local
+  worker (`claude-worker.ps1`) reads `control-room.json` once at start and keys
+  its machine lock by repository and active issue (`worker-<repo>-issue-<n>.lock`,
+  pinned by `NC-WORKER-LOCK-KEYED-BY-ISSUE`). A running worker therefore never
+  sees a ledger rollover, and an old worker serving the previous issue and a
+  new worker serving the successor issue hold different machine locks and do
+  not exclude each other. Every control-room rollover **must** stop every
+  running `claude-worker.ps1` process before updating the pinned checkout and
+  restarting the worker against the new `control-room.json` (see
+  `docs/development/AGENT_AUTOPILOT_OPERATIONS.md`, section 3).
 
 A grant is a valid authority message on a control-room ledger issue of the target repository that:
 

@@ -20,6 +20,7 @@ import {
 import Link from "next/link";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { apiGet, apiPost, apiDelete } from "@/lib/api";
+import { answerFromThrown, showRefusal } from "@/lib/failure-kit";
 import { toast } from "sonner";
 import { InfoBadge } from "@/components/ui/info-badge";
 
@@ -72,9 +73,15 @@ export default function DevelopersSettingsPage() {
     try {
       const res = await apiGet<{ keys: ApiKey[] }>(`/api/businesses/${businessId}/api-keys`);
       if (res.data?.keys) setApiKeys(res.data.keys);
-      setLoadError(res.data ? null : res.error ?? null);
-    } catch {}
-    setLoading(false);
+      setLoadError(res.data ? null : res.error ?? "Failed to load API keys");
+    } catch (__nfErr) {
+      console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what: "load API keys" });
+      setLoadError(ans.error);
+    } finally {
+      setLoading(false);
+    }
   }, [businessId]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs external or derived state into local component state
@@ -97,10 +104,12 @@ export default function DevelopersSettingsPage() {
         // SWEEP-P0-SCOPES (BUG-013): creating a key is settings admin; say why it was refused.
         toast.error(res.error || "Failed to create API key");
       }
-    } catch {
-      toast.error("Failed to create API key");
+    } catch (__nfErr) {
+      console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      showRefusal(answerFromThrown(__nfErr), { what: "create API key" });
+    } finally {
+      setCreating(false);
     }
-    setCreating(false);
   };
 
   const handleDelete = async (id: string) => {
@@ -112,15 +121,16 @@ export default function DevelopersSettingsPage() {
       const res = await apiDelete(`/api/businesses/${businessId}/api-keys/${id}`);
       if (res.error) {
         toast.error(res.error);
-        setDeleting(null);
         return;
       }
       setApiKeys((prev) => prev.filter((k) => k.id !== id));
       toast.success("API key revoked");
-    } catch {
-      toast.error("Failed to revoke key");
+    } catch (__nfErr) {
+      console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      showRefusal(answerFromThrown(__nfErr), { what: "revoke API key" });
+    } finally {
+      setDeleting(null);
     }
-    setDeleting(null);
   };
 
   const toggleScope = (scope: string) => {

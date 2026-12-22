@@ -84,7 +84,7 @@ export function RevenueProjectionChart({
         setForecast(null);
         setDenied(true);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[revenue-projection-chart] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setLoadedBusinessId(bId);
       setManualLoading(false);
@@ -105,7 +105,7 @@ export function RevenueProjectionChart({
           setForecast(null);
           setDenied(true);
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[revenue-projection-chart] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       } finally {
         if (!cancelled) setLoadedBusinessId(effectiveBusinessId);
       }

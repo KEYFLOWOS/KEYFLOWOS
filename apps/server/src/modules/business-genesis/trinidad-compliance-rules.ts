@@ -1,4 +1,4 @@
-import type { ComplianceItem } from '../blueprint/blueprint.types';
+import type { ComplianceItem } from '../../core/blueprint/blueprint.types';
 
 export type { ComplianceItem };
 

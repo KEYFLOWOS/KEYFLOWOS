@@ -87,7 +87,7 @@ export function FounderFlightRecorder() {
     if (batch.length === 0) return;
     try {
       await ingestProductEventsBatch(businessId, batch);
-    } catch {
+    } catch (__nfErr) { console.warn(`[founder-flight-recorder] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // Never cascade telemetry errors into user-facing crashes
     }
   }, []);

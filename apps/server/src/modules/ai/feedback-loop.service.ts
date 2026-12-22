@@ -1,4 +1,4 @@
-import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { AiMemoryService } from './ai-memory.service';
@@ -52,8 +52,8 @@ export class FeedbackLoopService {
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
-    @Inject(forwardRef(() => PlannerService)) private readonly planner: PlannerService,
-    @Inject(forwardRef(() => AiOversightService)) private readonly governance: AiOversightService,
+    @Inject(PlannerService) private readonly planner: PlannerService,
+    @Inject(AiOversightService) private readonly governance: AiOversightService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}
 

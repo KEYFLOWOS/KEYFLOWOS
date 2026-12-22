@@ -79,7 +79,7 @@ export const CRM_WALKTHROUGH: WalkthroughStep[] = [
   {
     target: "[data-walkthrough='crm-ai']",
     title: "AI-Powered Intelligence",
-    description: "The AI copilot scores leads, detects churn risk, drafts follow-ups, and finds revenue opportunities — all automatically.",
+    description: "The AI Assistant helps score leads, spot churn risk, draft follow-ups, and surface revenue opportunities for your review.",
     icon: Brain,
   },
 ];

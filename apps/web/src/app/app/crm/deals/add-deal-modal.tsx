@@ -55,12 +55,16 @@ export function AddDealModal({ open, businessId, stageId, stageName, onCancel, o
     setBusy(true); setError(null);
     try {
       const numValue = value ? Number(value) : undefined;
-      await createDeal({
+      const res = await createDeal({
         title: title.trim(),
         contactId,
         value: Number.isFinite(numValue) ? numValue : undefined,
         stageId: stageId ?? undefined,
       }, businessId);
+      if (res.error) {
+        setError(res.error);
+        return;
+      }
       await onCreated();
     } catch (e) {
       setError((e as Error).message || "Failed to create deal");
@@ -76,7 +80,7 @@ export function AddDealModal({ open, businessId, stageId, stageName, onCancel, o
           <h2 className="text-sm font-semibold">
             New deal{stageName ? ` · ${stageName}` : ""}
           </h2>
-          <button onClick={onCancel} className="p-1 rounded hover:bg-muted text-muted-foreground"><X className="w-4 h-4" /></button>
+          <button aria-label="Close" onClick={onCancel} className="p-1 rounded hover:bg-muted text-muted-foreground"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-3 space-y-3">
           <div>

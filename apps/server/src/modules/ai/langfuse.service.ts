@@ -153,6 +153,14 @@ export interface LlmTraceInput {
   errorCode?: string | null;
   /** L4-P4 (LC-D56): sanitized short error description (never prompt/PII). */
   errorMessage?: string | null;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: shared 32-hex OTLP trace id across candidate attempts of one gateway call. */
+  traceId?: string | null;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: caller correlation id forwarded as key.correlation_id. */
+  correlationId?: string | null;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: zero-based candidate attempt index within one gateway call. */
+  attemptIndex?: number;
+  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: attempt outcome ('ok' | 'error' | 'contract_violation'). */
+  outcome?: 'ok' | 'error' | 'contract_violation';
 }
 
 // ---------------------------------------------------------------------------
@@ -234,18 +242,26 @@ export function buildTraceExport(input: LlmTraceInput, now = Date.now()): Export
   ];
   if (input.contractType) attributes.push(str('key.contract_type', input.contractType));
   if (input.sessionId) attributes.push(str('langfuse.session.id', input.sessionId));
+  if (input.correlationId) attributes.push(str('key.correlation_id', input.correlationId));
+  if (typeof input.attemptIndex === 'number') attributes.push(int('key.attempt_index', input.attemptIndex));
+  if (input.outcome) attributes.push(str('key.outcome', input.outcome));
 
-  const isError = Boolean(input.errorCode || input.errorMessage);
+  const isError = Boolean(input.errorCode || input.errorMessage || input.outcome === 'error' || input.outcome === 'contract_violation');
   if (isError) {
-    attributes.push(str('error.type', (input.errorCode ?? 'llm_error').slice(0, 80)));
+    attributes.push(str('error.type', (input.errorCode ?? (input.outcome === 'contract_violation' ? 'contract_violation' : 'llm_error')).slice(0, 80)));
   }
 
   const status: { code: number; message?: string } = isError
     ? {
         code: STATUS_CODE_ERROR,
-        message: (input.errorMessage ?? input.errorCode ?? 'llm_error').slice(0, 240),
+        message: (input.errorMessage ?? input.errorCode ?? input.outcome ?? 'llm_error').slice(0, 240),
       }
     : { code: STATUS_CODE_OK };
+
+  const traceId =
+    typeof input.traceId === 'string' && /^[0-9a-f]{32}$/i.test(input.traceId)
+      ? input.traceId.toLowerCase()
+      : randomBytes(16).toString('hex');
 
   return {
     resourceSpans: [
@@ -256,7 +272,7 @@ export function buildTraceExport(input: LlmTraceInput, now = Date.now()): Export
             scope: { name: 'keyflowos.model-gateway' },
             spans: [
               {
-                traceId: randomBytes(16).toString('hex'),
+                traceId,
                 spanId: randomBytes(8).toString('hex'),
                 name: `key.${input.taskCategory}`,
                 kind: SPAN_KIND_CLIENT,

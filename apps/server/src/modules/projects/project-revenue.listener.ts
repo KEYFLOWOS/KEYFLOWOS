@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -225,7 +227,7 @@ export class ProjectRevenueListener {
         toStatusOnInvoicePaid: cfg.toStatusOnInvoicePaid ?? DEFAULT_PROGRESSION.toStatusOnInvoicePaid,
         toStatusOnBookingCompleted: cfg.toStatusOnBookingCompleted ?? DEFAULT_PROGRESSION.toStatusOnBookingCompleted,
       };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[project-revenue.listener] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return DEFAULT_PROGRESSION;
     }
   }

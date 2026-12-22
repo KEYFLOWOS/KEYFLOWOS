@@ -102,7 +102,7 @@ function noServerTouched() {
 }
 
 function errorLines(): string[] {
-  return errorLog.mock.calls.map((c) => String(c[0]));
+  return errorLog.mock.calls.map((c: unknown[]) => String(c[0]));
 }
 
 beforeEach(() => {
@@ -378,7 +378,7 @@ describe('RR-MCP-TENANT-BOUND (D-261, D-262): the MCP bridge serves a business o
     setServers([{ ...SERVER, businessIds: [BIZ_A] }]);
     const mcp = new McpClientManagerService();
     await mcp.listBridgedTools(BIZ_A);
-    const lines = warnLog.mock.calls.map((c) => String(c[0])).join('\n');
+    const lines = warnLog.mock.calls.map((c: unknown[]) => String(c[0])).join('\n');
     expect(lines).toMatch(/listTools failed/);
     for (const secret of ['v91aUser', 'v91aPass', 'v91a-query-secret']) expect(lines).not.toContain(secret);
   });
@@ -413,7 +413,7 @@ describe('RR-MCP-TENANT-BOUND (D-261, D-262): the MCP bridge serves a business o
       setServers([{ ...SERVER, key: 'quoted', url: c.url, businessIds: [BIZ_A] }]);
       const mcp = new McpClientManagerService();
       await rejection(callAs(mcp, BIZ_A, 'mcp__quoted__x'));
-      const lines = warnLog.mock.calls.map((x) => String(x[0])).join('\n').toLowerCase();
+      const lines = warnLog.mock.calls.map((x: unknown[]) => String(x[0])).join('\n').toLowerCase();
       for (const secret of c.secrets) expect(lines, `${c.url} leaks ${secret}`).not.toContain(secret);
       expect(lines).toContain('mcp.v91a.invalid');
     }

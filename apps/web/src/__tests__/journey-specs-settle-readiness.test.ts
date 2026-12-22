@@ -22,6 +22,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 const WEB = path.resolve(__dirname, "../..");
@@ -100,6 +101,17 @@ function danglingExpects(src: string): string[] {
 function waitAt(src: string, subject: RegExp, matcher: string): number {
   const call = expectCalls(src).find((c) => c.awaited && subject.test(c.args.trim()) && c.matcher === matcher);
   return call ? call.at : -1;
+}
+
+/**
+ * Every position where `src` awaits `matcher` on `subject`, or `[]` if none match OR if ANY expect call matching
+ * `subject` is un-awaited or calls a different matcher (FU-E2E-SETTLE-STEP-RESCOPE, N19).
+ */
+function allWaitsAt(src: string, subject: RegExp, matcher: string): number[] {
+  const matching = expectCalls(src).filter((c) => subject.test(c.args.trim()));
+  if (matching.length === 0) return [];
+  if (!matching.every((c) => c.awaited && c.matcher === matcher)) return [];
+  return matching.map((c) => c.at);
 }
 
 /**
@@ -188,9 +200,10 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     expect(waitAt(body, /^main\.getByText\(\/\^Could not load what is due\/\)/, ".toHaveCount(0)"), "the Due error is rejected once Due has answered").toBeGreaterThan(checking);
     const refresh = waitAt(body, /^needsYou\.getByRole\("button",\s*\{\s*name:\s*"Refresh",\s*exact:\s*true,\s*disabled:\s*false\s*\}\)/, ".toBeVisible()");
     expect(refresh, "the queue's Refresh is disabled while its read is out").toBeGreaterThanOrEqual(0);
-    const queueError = waitAt(body, /^main\.getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
-    expect(queueError, "a queue error is named before the Refresh wait (on an error Refresh is replaced by Retry)").toBeGreaterThanOrEqual(0);
-    expect(queueError).toBeLessThan(refresh);
+    const queueErrors = allWaitsAt(body, /^main\.getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
+    expect(queueErrors, "every command-queue-unavailable wait is awaited with .toHaveCount(0) (N19)").toHaveLength(2);
+    expect(queueErrors[0], "a queue error is named before the Refresh wait (on an error Refresh is replaced by Retry)").toBeLessThan(refresh);
+    expect(queueErrors[1], "and checked again after the Refresh wait").toBeGreaterThan(refresh);
             expect(waitAt(body, /^main\.locator\('\[data-key-read="settled"\]'\)/, ".toBeAttached()")).toBeGreaterThanOrEqual(0);
   });
 
@@ -275,11 +288,11 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
     id: "C6 raw labels on each customer tab (absences)",
     file: "c-customer.spec.ts",
     read: "const text = await page.locator(\"body\").innerText();\n      for (const m of text.match(/\\b[A-Z][a-z]+\\.[A-Z][a-z]+\\b/g)",
-    wait: /await expect\(page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[^;]*toBeVisible\(\);\s*await expect\([^;,]*getByText\(\/\^Loading\\b[^;]*toHaveCount\(0\);\s*await expect\([^;,]*getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
+    wait: /await expect\(page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\)[^;]*toBeVisible\(\);\s*await expect\(page\.locator\("main"\)\.first\(\)\.getByText\(\/\^Loading\\b[^;]*toHaveCount\(0\);\s*await expect\(page\.locator\("main"\)\.first\(\)\.getByRole\("alert"\)[^;]*toHaveCount\(0\)/,
     waits: [
       [/^page\.getByRole\("heading", \{ level: 1, name: `Jade \$\{last\}` \}\),/, ".toBeVisible()"],
-      [/getByText\(\/\^Loading\\b\.\*\(\\\.\\\.\\\.\|…\)\$\/\)/, ".toHaveCount(0)"],
-      [/getByRole\("alert"\)/, ".toHaveCount(0)"],
+      [/^page\.locator\("main"\)\.first\(\)\.getByText\(\/\^Loading\\b\.\*\(\\\.\\\.\\\.\|…\)\$\/\)/, ".toHaveCount(0)"],
+      [/^page\.locator\("main"\)\.first\(\)\.getByRole\("alert"\)/, ".toHaveCount(0)"],
     ],
   },
   { id: "C7 trash's Contacts filter (branch)", file: "c-customer.spec.ts", read: "if (await contacts.count()) await contacts.first().click();", wait: /await expect\(contacts\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^contacts\.or\(row\)\.first\(\)/, ".toBeVisible()"]] },
@@ -288,7 +301,7 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
   { id: "F1 Your page shares /book/<slug> (branch, and an absence)", file: "f-bookings.spec.ts", read: "if (await share.count()) {", wait: /await expectYourPageLoaded\(page\)/ },
   { id: "G1 the store's cards (counted)", file: "g-sell-online.spec.ts", read: "const cards = await cardTexts(shop, product.name);", wait: /await expectStorePageLoaded\(shop\)/ },
   { id: "G10 no unearned badge (absence)", file: "g-sell-online.spec.ts", read: 'const unearned = ["Verified Business"', wait: /await expectStorePageLoaded\(shop\)/ },
-  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\([^;,]*getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
+  { id: "H3 Money in's text and tabs", file: "h-money.spec.ts", read: "let text = await mainText(page);", wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\(page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/^page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
   { id: "I openToday (I1 count, I5 and I6 absences)", file: "i-today.spec.ts", read: "const blockHeading = main.getByRole(\"heading\")", wait: /await expectTodayLoaded\(page\)/ },
   { id: "I4 Money > Overview's figures", file: "i-today.spec.ts", read: "const overviewText =", wait: /await expectMoneyOverviewLoaded\(page\)/ },
   { id: "J4 the Team screen's Members tab (branch)", file: "j-team.spec.ts", read: "if (await membersTab.count()) await membersTab.first().click();", wait: /await expect\(membersTab\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^membersTab\.or\(row\)\.first\(\)/, ".toBeVisible()"]] },
@@ -296,7 +309,7 @@ const STEPS: Array<{ id: string; file: string; read: string; wait: RegExp; waits
   { id: "K openToday (doors counted, absences)", file: "k-key.spec.ts", read: "async function todayDrawerClosed", wait: /await expectTodayLoaded\(page\)/ },
   { id: "K1 Today under KEY_DISABLED (absence)", file: "k-key.spec.ts", read: "const findings = await keyUiFindings(page);\n        const paste", wait: /if \(path === "\/app\/command-center"\) await expectTodayLoaded\(page\)/ },
   { id: "smoke: no KEY UI on Today (absence)", file: "smoke.spec.ts", read: "const findings = await keyUiFindings(page);", wait: /await expectTodayLoaded\(page\)/ },
-  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\([^;,]*getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
+  { id: "L5 Money in lists the sale", file: "l-quick-sale.spec.ts", read: '"the 22.00 cash payment in Money in"', wait: /await expectMoneyInLoaded\(page\);[\s\S]*?await expect\(page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)[^;]*\.toBeVisible\(\)/, waits: [[/^page\.locator\("main"\)\.first\(\)\.getByTestId\("recorded-payment-row"\)\.first\(\)/, ".toBeVisible()"]] },
   { id: "L pickItem's search box (branch)", file: "l-quick-sale.spec.ts", read: "if (await search.count()) await search.first().fill(item.name);", wait: /await expect\(search\.or\(row\)\.first\(\)[\s\S]*?\.toBeVisible\(\)/, waits: [[/^search\.or\(row\)\.first\(\)/, ".toBeVisible()"]] },
 ];
 
@@ -387,44 +400,254 @@ describe("each readiness marker is still drawn by the app (an app rename cannot 
 
 // ── a fallback door to the New Quote sheet is the page's own, never the app shell's (FU-QES-JOURNEY-D1-PHONE-RACE) ──
 
-/**
- * Every `getByRole("button", { ... })` in `src` whose name is exactly "New" (`name: "New"` with `exact: true`, or
- * `/^new$/i`), with the receiver it is called on. The app shell's New is the header button (never named exactly "New")
- * and, on the phone, the bottom bar's (exactly "New", outside main), so a page-wide exact "New" presses a different
- * control per project and per load phase: on the phone, while the page is loading, the bottom bar's, whose menu has no
- * New quote and whose click-catcher covers the page (RND-QES-JOURNEY-D1-PHONE-RACE).
- */
-function exactNewButtons(src: string): Array<{ receiver: string; call: string }> {
-  const found: Array<{ receiver: string; call: string }> = [];
-  for (const m of src.matchAll(/([\w$.()]*?)\.getByRole\(\s*["']button["']\s*,\s*\{([^}]*)\}/g)) {
-    const options = m[2];
-    const exactName = /\bname:\s*["']New["']/.test(options) && /\bexact:\s*true\b/.test(options);
-    if (exactName || /\bname:\s*\/\^new\$\/i/.test(options)) found.push({ receiver: m[1], call: m[0] });
+const CONTAINER_LOCATOR_METHODS = new Set([
+  "locator",
+  "getByRole",
+  "getByTestId",
+  "getByLabel",
+  "getByPlaceholder",
+  "getByText",
+  "getByTitle",
+  "getByAltText",
+  "frameLocator",
+]);
+
+const LOCATOR_CHAIN_METHODS = new Set(["first", "last", "nth", "filter", "and", "or"]);
+const WHOLE_DOCUMENT_SELECTORS = new Set(["html", "body", ":root", "*"]);
+
+function unwrapExpr(expr: ts.Expression): ts.Expression {
+  let cur = expr;
+  while (
+    ts.isParenthesizedExpression(cur) ||
+    ts.isAsExpression(cur) ||
+    ts.isSatisfiesExpression(cur) ||
+    ts.isNonNullExpression(cur) ||
+    ts.isAwaitExpression(cur)
+  ) {
+    cur = cur.expression;
   }
-  return found;
+  return cur;
 }
 
-/** A receiver that is the whole page, not a container locator: `page`, `shop`, `p`, `x.page()`, `this.page`. */
-const PAGE_RECEIVER = /(^|\.)(page|shop|p)$|\.page\(\)$/;
+function readStaticString(expr: ts.Expression | undefined): string | null {
+  if (!expr) return null;
+  const u = unwrapExpr(expr);
+  if (ts.isStringLiteral(u) || ts.isNoSubstitutionTemplateLiteral(u)) return u.text;
+  return null;
+}
+
+function readAccessName(callee: ts.Expression): { receiver: ts.Expression; method: string } | null {
+  const u = unwrapExpr(callee);
+  if (ts.isPropertyAccessExpression(u)) {
+    return { receiver: u.expression, method: u.name.text };
+  }
+  if (ts.isElementAccessExpression(u)) {
+    const method = readStaticString(u.argumentExpression);
+    if (method) return { receiver: u.expression, method };
+  }
+  return null;
+}
+
+function isExactNewRegex(pattern: string, flags: string): boolean {
+  const normalized = pattern.trim();
+  if (normalized === "^New$") return true;
+  if (normalized.toLowerCase() === "^new$" && flags.includes("i")) return true;
+  return false;
+}
+
+function isExactNewOptions(arg: ts.Expression | undefined): boolean {
+  if (!arg) return false;
+  const u = unwrapExpr(arg);
+  if (!ts.isObjectLiteralExpression(u)) return false;
+  let nameStr: string | null = null;
+  let exactTrue = false;
+  let exactRegex = false;
+  for (const prop of u.properties) {
+    if (!ts.isPropertyAssignment(prop)) continue;
+    const key = ts.isIdentifier(prop.name)
+      ? prop.name.text
+      : ts.isStringLiteral(prop.name)
+        ? prop.name.text
+        : null;
+    if (key === "name") {
+      const s = readStaticString(prop.initializer);
+      if (s !== null) {
+        nameStr = s;
+      } else {
+        const init = unwrapExpr(prop.initializer);
+        if (ts.isRegularExpressionLiteral(init)) {
+          const text = init.text;
+          const lastSlash = text.lastIndexOf("/");
+          if (lastSlash > 0 && isExactNewRegex(text.slice(1, lastSlash), text.slice(lastSlash + 1))) {
+            exactRegex = true;
+          }
+        } else if (
+          (ts.isNewExpression(init) || ts.isCallExpression(init)) &&
+          ts.isIdentifier(init.expression) &&
+          init.expression.text === "RegExp"
+        ) {
+          const pat = readStaticString(init.arguments?.[0]);
+          const flags = readStaticString(init.arguments?.[1]) ?? "";
+          if (pat !== null && isExactNewRegex(pat, flags)) exactRegex = true;
+        }
+      }
+    } else if (key === "exact") {
+      const init = unwrapExpr(prop.initializer);
+      if (init.kind === ts.SyntaxKind.TrueKeyword) exactTrue = true;
+    }
+  }
+  return exactRegex || (nameStr === "New" && exactTrue);
+}
+
+/**
+ * Resolves whether `expr` is proven to be a scoped container Locator (not a whole `Page` held under any name).
+ * Fail-closed (FU-QES-D1-GUARD-NAME-BLIND-SPOTS): an unknown identifier, a `Page` parameter, a `newPage()` / `.page()`
+ * expression, or a whole-document selector (`html`, `body`, `:root`) is rejected regardless of variable name.
+ */
+function isProvenScopedContainer(
+  expr: ts.Expression,
+  startNode: ts.Node,
+  seen: Set<ts.Node> = new Set(),
+): boolean {
+  const u = unwrapExpr(expr);
+  if (ts.isCallExpression(u)) {
+    const access = readAccessName(u.expression);
+    if (!access) return false;
+    if (CONTAINER_LOCATOR_METHODS.has(access.method)) {
+      if (access.method === "locator") {
+        const selector = readStaticString(u.arguments[0]);
+        if (selector !== null && WHOLE_DOCUMENT_SELECTORS.has(selector.trim().toLowerCase())) {
+          return false;
+        }
+      }
+      return true;
+    }
+    if (LOCATOR_CHAIN_METHODS.has(access.method)) {
+      return isProvenScopedContainer(access.receiver, startNode, seen);
+    }
+    return false;
+  }
+
+  if (ts.isIdentifier(u)) {
+    const targetName = u.text;
+    let scope: ts.Node | undefined = startNode;
+    while (scope) {
+      if (ts.isFunctionLike(scope)) {
+        for (const param of scope.parameters) {
+          if (ts.isIdentifier(param.name) && param.name.text === targetName) {
+            if (param.type && ts.isTypeReferenceNode(param.type) && ts.isIdentifier(param.type.typeName)) {
+              return param.type.typeName.text === "Locator";
+            }
+            return false;
+          }
+        }
+      }
+      if (ts.isBlock(scope) || ts.isSourceFile(scope) || ts.isModuleBlock(scope)) {
+        const statements = scope.statements;
+        for (const stmt of statements) {
+          if (!ts.isVariableStatement(stmt)) continue;
+          const isConst = (stmt.declarationList.flags & ts.NodeFlags.Const) !== 0;
+          for (const decl of stmt.declarationList.declarations) {
+            if (!ts.isIdentifier(decl.name) || decl.name.text !== targetName) continue;
+            if (!isConst || !decl.initializer || seen.has(decl)) return false;
+            seen.add(decl);
+            return isProvenScopedContainer(decl.initializer, decl, seen);
+          }
+        }
+      }
+      scope = scope.parent;
+    }
+    return false;
+  }
+
+  return false;
+}
+
+/**
+ * Every `getByRole("button", { ... })` in `src` whose name is exactly "New" (`name: "New"` with `exact: true`, or
+ * `/^new$/i` / `new RegExp("^new$", "i")`), with its receiver text and whether that receiver is proven to be a scoped
+ * container locator. The app shell's New is the header button (never named exactly "New") and, on the phone, the bottom
+ * bar's (exactly "New", outside main), so a page-wide exact "New" presses a different control per project and per load
+ * phase: on the phone, while the page is loading, the bottom bar's, whose menu has no New quote and whose click-catcher
+ * covers the page (RND-QES-JOURNEY-D1-PHONE-RACE).
+ */
+function exactNewButtons(src: string): Array<{ receiver: string; call: string; isScopedContainer: boolean }> {
+  const sf = ts.createSourceFile("journey.ts", src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const found: Array<{ receiver: string; call: string; isScopedContainer: boolean }> = [];
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node)) {
+      const access = readAccessName(node.expression);
+      if (access && access.method === "getByRole") {
+        const role = readStaticString(node.arguments[0]);
+        if (role === "button" && isExactNewOptions(node.arguments[1])) {
+          found.push({
+            receiver: access.receiver.getText(sf),
+            call: node.getText(sf),
+            isScopedContainer: isProvenScopedContainer(access.receiver, node),
+          });
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return found;
+}
 
 describe("a button named exactly New is looked up in a container, never page-wide", () => {
   const files = fs.readdirSync(JOURNEYS).filter((f) => f.endsWith(".ts"));
 
-  it("the rule sees the exact New calls (openNewQuoteSheet's Sales New, in main)", () => {
+  it("the rule sees exact New calls and fails closed on any receiver not proven to be a container locator (FU-QES-D1-GUARD-NAME-BLIND-SPOTS)", () => {
     const calls = exactNewButtons(code("journey-helpers.ts"));
-    expect(calls.map((c) => c.receiver)).toEqual(["main"]);
-    expect(exactNewButtons('page.getByRole("button", { name: "New", exact: true })').map((c) => c.receiver)).toEqual(["page"]);
-    expect(exactNewButtons("page.getByRole('button', { exact: true, name: 'New' })").map((c) => c.receiver)).toEqual(["page"]);
-    expect(exactNewButtons('scope.page().getByRole("button", { name: /^new$/i })').map((c) => c.receiver)).toEqual(["scope.page()"]);
+    expect(calls.map((c) => ({ receiver: c.receiver, isScopedContainer: c.isScopedContainer }))).toEqual([
+      { receiver: "main", isScopedContainer: true },
+    ]);
+
+    // Standard page-wide calls (original names)
+    expect(exactNewButtons('page.getByRole("button", { name: "New", exact: true })')).toMatchObject([
+      { receiver: "page", isScopedContainer: false },
+    ]);
+    expect(exactNewButtons("page.getByRole('button', { exact: true, name: 'New' })")).toMatchObject([
+      { receiver: "page", isScopedContainer: false },
+    ]);
+    expect(exactNewButtons('scope.page().getByRole("button", { name: /^new$/i })')).toMatchObject([
+      { receiver: "scope.page()", isScopedContainer: false },
+    ]);
     expect(exactNewButtons('page.getByRole("button", { name: /^new\\b/i })')).toEqual([]);
-    for (const receiver of ["page", "shop", "p", "scope.page()", "this.page"]) expect(PAGE_RECEIVER.test(receiver), receiver).toBe(true);
-    for (const receiver of ["main", "header", "sheet", "page.locator(\"main\").first()"]) expect(PAGE_RECEIVER.test(receiver), receiver).toBe(false);
+
+    // FU-QES-D1-GUARD-NAME-BLIND-SPOTS: renamed pages, inline newPage(), bracket/template/RegExp, and document roots
+    for (const bad of [
+      'const tab = await ctx.newPage(); tab.getByRole("button", { name: "New", exact: true });',
+      'function run(ownerView: Page) { ownerView.getByRole("button", { name: "New", exact: true }); }',
+      'async function run() { (await browser.newPage()).getByRole("button", { name: "New", exact: true }); }',
+      'memberTab["getByRole"](`button`, { name: `New`, exact: true });',
+      'memberTab?.getByRole("button", { name: new RegExp("^new$", "i") });',
+      'const doc = page.locator("body"); doc.getByRole("button", { name: "New", exact: true });',
+      'page.locator("html").getByRole("button", { name: "New", exact: true });',
+      'let x = page.locator("main"); x = otherPage; x.getByRole("button", { name: "New", exact: true });',
+    ]) {
+      const hits = exactNewButtons(bad);
+      expect(hits, `expected hit for: ${bad}`).toHaveLength(1);
+      expect(hits[0].isScopedContainer, `expected fail-closed rejection for: ${bad}`).toBe(false);
+    }
+
+    // Proven scoped containers are accepted regardless of variable name
+    for (const good of [
+      'const main = page.locator("main"); main.getByRole("button", { name: "New", exact: true });',
+      'const panel = page.locator("main").first(); panel.getByRole("button", { name: "New", exact: true });',
+      'page.getByRole("dialog").getByRole("button", { name: "New", exact: true });',
+      'function run(sheet: Locator) { sheet.getByRole("button", { name: "New", exact: true }); }',
+    ]) {
+      const hits = exactNewButtons(good);
+      expect(hits, `expected hit for: ${good}`).toHaveLength(1);
+      expect(hits[0].isScopedContainer, `expected scoped container allow for: ${good}`).toBe(true);
+    }
   });
 
   for (const file of files) {
     it(`${file}: no page-wide button named exactly New`, () => {
-      const pageWide = exactNewButtons(code(file)).filter((c) => !c.receiver || PAGE_RECEIVER.test(c.receiver));
-      expect(pageWide.map((c) => c.call), `${file}: look the page's own New up in its container (main, its header)`).toEqual([]);
+      const uncontained = exactNewButtons(code(file)).filter((c) => !c.isScopedContainer);
+      expect(uncontained.map((c) => c.call), `${file}: look the page's own New up in a proven container locator (main, its header, dialog)`).toEqual([]);
     });
   }
 
@@ -524,12 +747,64 @@ describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (
     expect(none, "and asserts revenue none").toBeGreaterThan(access);
     expect(none, "before any screen is opened").toBeLessThan(j6.indexOf("page.goto("));
     expect(j6).toMatch(/\["Sales", "\/app\/commerce", "commerce-kpi-strip"\]/);
-    expect(j6).toMatch(/if \(refusedBy\) await expect\(page\.locator\("main"\)\.first\(\)\.getByTestId\(refusedBy\), [^)]*\)\.toHaveAttribute\("data-state", "no-access"\);/);
+    expect(j6).toMatch(
+      /main\.locator\(`\[data-testid="\$\{refusedBy\}"\]\[data-state="no-access"\], \[role="status"\]\[data-state="no-access"\]`\)\.first\(\)[\s\S]*?\.toBeVisible\(\);/,
+    );
+    expect(j6).toMatch(
+      /main\.locator\(`\[data-testid="\$\{refusedBy\}"\]:not\(\[data-state="no-access"\]\)`\)[\s\S]*?\.toHaveCount\(0\);/,
+    );
     const zero = j6.match(/const COMPACT_ZERO = \/(.*)\/;/);
     expect(zero, "J6 has its compact-zero pattern, case-sensitive (a /i would match any word before 0)").not.toBeNull();
     const re = new RegExp(zero![1]);
     for (const shown of ["REVENUE TTD 0 OWED", "Revenue TTD 0", "TTD0", "Conversion 0%", "USD 0"]) expect(re.test(shown), shown).toBe(true);
     for (const fine of ["TTD 0.00", "TTD 05", "TTD 0k", "TTD 0,5", "10%", "100%", "has 0 items", "TTD 400"]) expect(re.test(fine), fine).toBe(false);
     expect(j6).toMatch(/expect\.soft\(text, `\$\{screen\} [^`]*`\)\.not\.toMatch\(COMPACT_ZERO\);/);
+  });
+});
+
+describe("FU-E2E-SETTLE-STEP-RESCOPE: N19 repeated-subject and N21 landmark-rescope negative controls", () => {
+  it("N19: swapping the second command-queue-unavailable wait's matcher (or dropping await) fails allWaitsAt", () => {
+    const body = helper("expectTodayLoaded");
+    const subject = /^main\.getByTestId\("command-queue-unavailable"\)/;
+    expect(allWaitsAt(body, subject, ".toHaveCount(0)")).toHaveLength(2);
+
+    // Mutate only the SECOND occurrence's matcher to .toBeTruthy()
+    const first = body.indexOf('command-queue-unavailable');
+    const second = body.indexOf('command-queue-unavailable', first + 1);
+    expect(second).toBeGreaterThan(first);
+    const secondEnd = body.indexOf(".toHaveCount(0)", second);
+    const mutatedMatcher = `${body.slice(0, secondEnd)}.toBeTruthy()${body.slice(secondEnd + ".toHaveCount(0)".length)}`;
+    expect(allWaitsAt(mutatedMatcher, subject, ".toHaveCount(0)")).toEqual([]);
+
+    // Drop await on the SECOND occurrence only
+    const secondAwait = body.lastIndexOf("await ", second);
+    const mutatedAwait = `${body.slice(0, secondAwait)}${body.slice(secondAwait + "await ".length)}`;
+    expect(allWaitsAt(mutatedAwait, subject, ".toHaveCount(0)")).toEqual([]);
+  });
+
+  it("N21: every step-level wait subject is start-anchored to its receiver, and re-scoping C6/H3/L5 to another landmark fails", () => {
+    for (const step of STEPS) {
+      for (const [subject] of step.waits ?? []) {
+        expect(subject.source.startsWith("^"), `${step.id}: subject ${subject} must be start-anchored to its receiver`).toBe(true);
+      }
+    }
+
+    const c6 = STEPS.find((s) => s.id.startsWith("C6 "))!;
+    const c6Real = beforeRead(c6.file, c6.read);
+    const c6RescopedLoading = c6Real.replace('page.locator("main").first().getByText(', 'page.getByRole("tabpanel").getByText(');
+    expect(waitAt(c6RescopedLoading, c6.waits![1][0], c6.waits![1][1])).toBe(-1);
+    expect(c6RescopedLoading).not.toMatch(c6.wait);
+
+    const c6RescopedAlert = c6Real.replace('page.locator("main").first().getByRole("alert")', 'page.locator("aside").getByRole("alert")');
+    expect(waitAt(c6RescopedAlert, c6.waits![2][0], c6.waits![2][1])).toBe(-1);
+    expect(c6RescopedAlert).not.toMatch(c6.wait);
+
+    for (const prefix of ["H3 ", "L5 "]) {
+      const step = STEPS.find((s) => s.id.startsWith(prefix))!;
+      const real = beforeRead(step.file, step.read);
+      const rescoped = real.replace('page.locator("main").first().getByTestId("recorded-payment-row")', 'page.locator("aside").getByTestId("recorded-payment-row")');
+      expect(waitAt(rescoped, step.waits![0][0], step.waits![0][1]), `${prefix} rescoped waitAt`).toBe(-1);
+      expect(rescoped, `${prefix} rescoped wait regex`).not.toMatch(step.wait);
+    }
   });
 });

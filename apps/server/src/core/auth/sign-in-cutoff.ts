@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { Prisma } from '@prisma/client';
 import type { PrismaService } from '../prisma/prisma.service';
 
@@ -124,7 +126,7 @@ export function sessionSignedInWithGoogleOrEmailLink(token: string): boolean {
   let payload: { amr?: unknown; app_metadata?: unknown } | null;
   try {
     payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as typeof payload;
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[sign-in-cutoff] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return false;
   }
   const amr = payload?.amr;

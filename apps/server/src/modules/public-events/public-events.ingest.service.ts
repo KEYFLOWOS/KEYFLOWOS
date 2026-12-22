@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { createHash, randomBytes } from 'node:crypto';
@@ -86,7 +87,7 @@ export class PublicEventsIngestService {
         if (firstKey) this.businessAllowCache.delete(firstKey);
       }
       return ok;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('public-events.ingest.service', __nfErr);
       return false;
     }
   }
@@ -135,7 +136,7 @@ export class PublicEventsIngestService {
     let path: string;
     try {
       path = new URL(referer).pathname;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('public-events.ingest.service', __nfErr);
       return null;
     }
     const seg = path.split('?')[0].split('#')[0];
@@ -368,7 +369,7 @@ export class PublicEventsIngestService {
         where: { businessId_visitorId: { businessId, visitorId } },
         data: { contactId },
       });
-    } catch {
+    } catch (__nfErr) { logNonFatalError('public-events.ingest.service', __nfErr);
       // visitor row may not exist yet — ignore.
     }
   }

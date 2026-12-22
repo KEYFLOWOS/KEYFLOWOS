@@ -361,6 +361,7 @@ beforeAll(async () => {
   const { WorkspaceRecommendationsService } = await import('../src/modules/ai/workspace-recommendations.service');
   const { AiApprovalsService } = await import('../src/modules/ai/ai-approvals.service');
   const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
+  const { AI_USAGE_PORT } = await import('../src/core/ports/ai-usage.port');
   const { KeyInboxService } = await import('../src/modules/key-inbox/key-inbox.service');
   const { KeyInboxActionExecutorService } = await import('../src/modules/key-inbox/key-inbox-action-executor.service');
   const { KeyInboxIntelligenceService } = await import('../src/modules/key-inbox/key-inbox-intelligence.service');
@@ -369,6 +370,7 @@ beforeAll(async () => {
   const { KeyInboxTemporalEmitterService } = await import('../src/modules/key-inbox/key-inbox-temporal-emitter.service');
   const { KeyInboxReplySenderService } = await import('../src/modules/key-inbox/key-inbox-reply-sender.service');
   const { BusinessEventService } = await import('../src/modules/business-events/business-event.service');
+  const { BUSINESS_EVENT_PORT } = await import('../src/core/ports/platform-ports');
   const { AutopilotService } = await import('../src/modules/autopilot/autopilot.service');
   const { AutopilotAiService } = await import('../src/modules/autopilot/autopilot-ai.service');
   const { DelegationLoopService } = await import('../src/modules/autopilot/delegation-loop.service');
@@ -479,7 +481,9 @@ beforeAll(async () => {
       { provide: KeyInboxTemporalEmitterService, useValue: {} },
       { provide: KeyInboxReplySenderService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useExisting: AiUsageService },
       { provide: BusinessEventService, useValue: { emit: async (e: any) => void businessEvents.push(e), getTimeline: async () => [] } },
+      { provide: BUSINESS_EVENT_PORT, useExisting: BusinessEventService },
       AutopilotService,
       { provide: CrmTimelineService, useValue: { logEvent: async (...args: any[]) => void timelineEvents.push(args) } },
       { provide: AutopilotAiService, useValue: {} },
@@ -1702,6 +1706,7 @@ describe('V1-31b KI: key-inbox executes a stored suggestion once, under its modu
     const eventsBefore = businessEvents.length;
     const res = await executeInbox(ID.owner, ID.threadA, 0, { confirmed: true, messageId: ID.msgA, payloadOverride: { title: 'v31b x', contactId: ID.contactB } });
     expect(res.status).toBe(400);
+    expect(res.body?.message).toMatch(/"contactId" cannot be changed/);
     expect((await contactTasks()).length).toBe(tasksBefore);
     expect(businessEvents.length).toBe(eventsBefore);
   });
@@ -1726,6 +1731,7 @@ describe('V1-31b KI: key-inbox executes a stored suggestion once, under its modu
     const eventsBefore = businessEvents.length;
     const res = await executeInbox(ID.owner, ID.threadA, 3, { confirmed: true, messageId: ID.msgA });
     expect(res.status).toBe(400);
+    expect(res.body?.message).toMatch(/is not executable/);
     expect(businessEvents.length).toBe(eventsBefore);
   });
 
@@ -1795,6 +1801,7 @@ describe('V1-31b AP: autopilot', () => {
     expect(readOnly.status).toBe(403);
     const auto = await http().patch(route(ID.taskD)).set('x-test-user', ID.owner).send({ status: 'AUTO_EXECUTED', executedBy: ID.owner });
     expect(auto.status).toBe(400);
+    expect(auto.body?.message).toBe('AUTO_EXECUTED is recorded only by the autopilot itself');
     expect(await db.autopilotTask.findUnique({ where: { id: ID.taskD } })).toMatchObject({ status: 'PENDING', executedBy: null, executedAt: null });
 
     const done = await http().patch(route(ID.taskC)).set('x-test-user', ID.owner).send({ status: 'COMPLETED', executedBy: `${P}someone_else` });
@@ -2285,15 +2292,14 @@ describe('V1-31c SB: client code is not executed (the cortex sandbox is not boun
     expect(sandboxCalls.slice(before)).toEqual([]);
   });
 
-  it('SB-03 (proof) the sandbox puts host intrinsics in scope: code that passes its audit reaches the host process, while the context\'s own realm has none', async () => {
+  it('SB-03 (proof) the sandbox refuses arbitrary JavaScript execution fail-closed so code can never reach the host process', async () => {
     const { KeyCortexSandboxService } = await import('../src/modules/key-cortex/key-cortex-sandbox.service');
     const prisma = { client: { sandboxExecutionLog: { create: async () => ({}) } } };
     const sandbox = new (KeyCortexSandboxService as any)({}, prisma, {});
     const host = await sandbox.executeCode({ code: "return Object['constr' + 'uctor']('return typeof process')();", language: 'javascript', context: { businessId: ID.cxBiz } });
-    expect(host).toMatchObject({ success: true, output: 'object' });
-    // Control: the same reach from an object the context itself created finds no process.
+    expect(host).toMatchObject({ success: false, errorType: 'security' });
     const own = await sandbox.executeCode({ code: "return ({})['constr' + 'uctor']['constr' + 'uctor']('return typeof process')();", language: 'javascript', context: { businessId: ID.cxBiz } });
-    expect(own).toMatchObject({ success: true, output: 'undefined' });
+    expect(own).toMatchObject({ success: false, errorType: 'security' });
   });
 
   it('SB-04 (proof) sandbox/apply substitutes a client parameter the template does not declare into code, outside any string literal', async () => {
@@ -2323,14 +2329,15 @@ describe('V1-31c SB: client code is not executed (the cortex sandbox is not boun
     expect(sandboxCalls.slice(before)).toEqual([]);
   });
 
-  it('SB-06 (proof) sandbox.auto runs the code it generates in the same unbounded sandbox: generated code reaches the host process', async () => {
+  it('SB-06 (proof) sandbox.auto refuses executing generated JavaScript fail-closed instead of reaching the host process', async () => {
     const { KeyCortexSandboxService } = await import('../src/modules/key-cortex/key-cortex-sandbox.service');
     const prisma = { client: { sandboxExecutionLog: { create: async () => ({}) } } };
     const sandbox: any = new (KeyCortexSandboxService as any)({}, prisma, {});
-    // The generation step (an LLM call) is not run: it answers what a member could steer it to write.
     sandbox.generate = async () => ({ code: "return Object['constr' + 'uctor']('return typeof process')();", language: 'javascript', explanation: 'v31c' });
     const out = await sandbox.auto('return typeof process', { businessId: ID.cxBiz });
-    expect(out).toMatchObject({ executed: true, output: 'object' });
+    expect(out).toMatchObject({ executed: true });
+    expect(out.output).not.toBe('object');
+    expect(String(out.error ?? out.output ?? '')).toMatch(/disabled|sandbox|isolated/i);
   });
 });
 

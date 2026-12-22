@@ -214,7 +214,7 @@ function LauncherHeader({
   return (
     <>
       {showHandle && (
-        <div className="flex justify-center pt-3 pb-1 shrink-0">
+        <div className="flex md:hidden justify-center pt-3 pb-1 shrink-0">
           <div
             className="w-10 h-1.5 rounded-full"
             style={{ background: "hsl(var(--kf-muted-foreground) / 0.25)" }}
@@ -240,9 +240,10 @@ function LauncherHeader({
           </div>
         </div>
         <button
+          type="button"
           onClick={onClose}
           autoFocus
-          className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+          className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
@@ -320,83 +321,43 @@ export function ModuleLauncherSheet({
   return (
     <AnimatePresence>
       {open && (
-        <div ref={layerRef} className="contents">
-          {/* Mobile bottom sheet */}
-          <div
-            className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-end md:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
+        <div
+          ref={layerRef}
+          className="fixed inset-0 z-[var(--kf-z-stacked)] flex items-end md:items-center md:justify-center md:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+        >
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="absolute inset-0 bg-black/60 md:bg-black/50 backdrop-blur-sm"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ type: "spring", damping: 30, stiffness: 310 }}
+            className="relative w-full md:max-w-2xl max-h-[85dvh] md:max-h-[80dvh] rounded-t-3xl md:rounded-2xl border-t md:border flex flex-col shadow-2xl overflow-hidden"
+            style={{
+              background: "hsl(var(--kf-card))",
+              borderColor: "hsl(var(--kf-border))",
+            }}
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={onClose}
-            />
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 32, stiffness: 300 }}
-              className="relative w-full rounded-t-3xl border-t flex flex-col shadow-2xl"
+            <div
+              className="absolute top-0 left-0 right-0 h-[2px] opacity-60"
               style={{
-                maxHeight: "85vh",
-                background: "hsl(var(--kf-card))",
-                borderColor: "hsl(var(--kf-border))",
+                background:
+                  "linear-gradient(90deg, transparent, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)), transparent)",
               }}
-            >
-              <div
-                className="absolute top-0 left-0 right-0 h-[2px] opacity-60"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)), transparent)",
-                }}
-              />
-              <LauncherHeader title={title} subtitle={subtitle} onClose={onClose} showHandle />
-              <LauncherContent sections={visibleSections} onClose={onClose} />
-            </motion.div>
-          </div>
-
-          {/* Desktop centered dialog */}
-          <div
-            className="fixed inset-0 z-[var(--kf-z-stacked)] hidden md:flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-              onClick={onClose}
             />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98, y: 8 }}
-              transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="relative w-full max-w-2xl max-h-[80vh] rounded-2xl border flex flex-col shadow-2xl overflow-hidden"
-              style={{
-                background: "hsl(var(--kf-card))",
-                borderColor: "hsl(var(--kf-border))",
-              }}
-            >
-              <div
-                className="absolute top-0 left-0 right-0 h-[2px] opacity-60"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent, hsl(var(--kf-accent1)), hsl(var(--kf-accent2)), transparent)",
-                }}
-              />
-              <LauncherHeader title={title} subtitle={subtitle} onClose={onClose} />
-              <LauncherContent sections={visibleSections} onClose={onClose} />
-            </motion.div>
-          </div>
+            <LauncherHeader title={title} subtitle={subtitle} onClose={onClose} showHandle />
+            <LauncherContent sections={visibleSections} onClose={onClose} />
+          </motion.div>
         </div>
       )}
     </AnimatePresence>

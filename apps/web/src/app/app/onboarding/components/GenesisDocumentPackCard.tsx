@@ -149,7 +149,7 @@ export function GenesisDocumentPackCard({ blueprint }: GenesisDocumentPackCardPr
                             {doc.documentTypeSlug.replace(/-/g, " ")} · {doc.status.toLowerCase()}
                           </p>
                         </div>
-                        <ExternalLink className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+                        <ExternalLink className="w-3.5 h-3.5 text-muted-foreground opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity flex-shrink-0" />
                       </Link>
                     </li>
                   ))}

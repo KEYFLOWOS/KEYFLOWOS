@@ -39,7 +39,7 @@ describe("/app/share-intake PWA Share Target & Bank-Slip Matcher", () => {
     expect(h.push).toHaveBeenCalledWith("/app/expenses");
 
     fireEvent.click(screen.getByTestId("intake-route-contact"));
-    expect(h.push).toHaveBeenCalledWith("/app/crm/contacts?new=1");
+    expect(h.push).toHaveBeenCalledWith("/app/crm/contacts?action=new");
   });
 
   it("re-parses live when the owner pastes a new transfer message manually", () => {

@@ -47,7 +47,7 @@ export function useBusinessPreview() {
             quoteTemplate: res.data.quoteTemplate || "classic",
           });
         }
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-business-preview] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // silent
       }
     };
@@ -66,7 +66,7 @@ export function useBusinessPreview() {
         toast.success("Branding updated");
         setBusinessData((prev) => prev ? { ...prev, ...overrides } : prev);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-business-preview] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save branding");
     }
     setSaving(false);

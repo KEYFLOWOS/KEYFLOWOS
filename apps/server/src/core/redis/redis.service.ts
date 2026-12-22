@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, OnModuleDestroy, Logger } from '@nestjs/common';
 import { Inject } from '@nestjs/common';
 import { REDIS_CLIENT } from './redis.constants';
@@ -91,7 +93,7 @@ export class RedisService implements OnModuleDestroy {
     if (!raw) return null;
     try {
       return JSON.parse(raw) as T;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[redis.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }

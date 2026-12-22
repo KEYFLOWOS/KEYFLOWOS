@@ -90,6 +90,7 @@ describe("P302 R1: each web caller's sanitised output", () => {
     const web = join(__dirname, "..", "..");
     for (const [file, uses] of [
       ["app/app/marketing/components/email-editor.tsx", ["sanitizeEmailPreview"]],
+      ["components/email/compose-modal.tsx", ["sanitizeEmailPreview"]],
       ["app/app/documents/[instanceId]/page.tsx", ["sanitizeDocumentHtml", "sanitizeImportedDocumentHtml", "sanitizeDocumentPrintHtml"]],
       ["app/site/_components/presence-renderer.tsx", ["sanitizeCustomHtml"]],
     ] as const) {

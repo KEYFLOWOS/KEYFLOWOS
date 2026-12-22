@@ -168,7 +168,7 @@ export default function CollectionsPanel({
     try {
       const res = await commerceAiInvoiceReminder(invoiceId, businessId, selectedTone);
       if (res.data) setReminderData(res.data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[collections-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to generate reminder");
     } finally {
       setReminderLoading(false);
@@ -181,7 +181,7 @@ export default function CollectionsPanel({
       setCopied(true);
       toast.success("Copied to clipboard");
       setTimeout(() => setCopied(false), 2000);
-    } catch {
+    } catch (__nfErr) { console.warn(`[collections-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to copy");
     }
   }, []);

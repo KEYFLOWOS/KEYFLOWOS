@@ -34,7 +34,7 @@ function FixtureContents() {
   if (initialParam) {
     try {
       initial = JSON.parse(initialParam) as EventDrawerInitial;
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       initial = null;
     }
   }

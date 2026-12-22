@@ -3,7 +3,7 @@ import { Prisma } from '@prisma/client';
 import { createHash } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
-import { AiOversightService } from '../ai/ai-oversight.service';
+import { AI_OVERSIGHT_PORT, type AiOversightPort } from '../../core/ports/ai-governance-and-messaging.port';
 import { DriveIntakeOrchestrator, DriveIntakePlan } from '../commerce/drive-intake-orchestrator.service';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { KeyInboxActionExecutorService, ActionExecutionResult } from '../key-inbox/key-inbox-action-executor.service';
@@ -28,7 +28,7 @@ export class IngestionOrchestrator {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
-    @Inject(AiOversightService) private readonly governance: AiOversightService,
+    @Inject(AI_OVERSIGHT_PORT) private readonly governance: AiOversightPort,
     @Inject(DriveIntakeOrchestrator) private readonly driveOrchestrator: DriveIntakeOrchestrator,
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
     @Inject(KeyInboxActionExecutorService) private readonly keyInboxActionExecutor: KeyInboxActionExecutorService,

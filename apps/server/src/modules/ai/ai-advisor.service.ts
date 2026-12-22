@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, Optional, forwardRef } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -472,7 +473,7 @@ Respond ONLY with valid JSON in this exact format (no markdown, no code fences):
         const parsed = JSON.parse(result.content);
         // W7-BRIEFINGS-REST (D-63): the cashFlow served is the figures this viewer reads, whatever the model wrote.
         return viewer ? { ...parsed, cashFlow: { revenue, expenses, net }, usage: result.usage } : { ...parsed, usage: result.usage };
-      } catch {
+      } catch (__nfErr) { logNonFatalError('ai-advisor.service', __nfErr);
         return {
           summary: result.content,
           highlights: [],
@@ -1184,7 +1185,7 @@ ALL financial figures in TTD. This plan must be of a quality suitable for presen
             .replace(/:\s*'([^']*)'/g, ': "$1"');
 
           parsed = JSON.parse(jsonCandidate);
-        } catch {
+        } catch (__nfErr) { logNonFatalError('ai-advisor.service', __nfErr);
           const braces = (jsonCandidate.match(/\{/g) || []).length;
           const closeBraces = (jsonCandidate.match(/\}/g) || []).length;
           if (braces > closeBraces) {

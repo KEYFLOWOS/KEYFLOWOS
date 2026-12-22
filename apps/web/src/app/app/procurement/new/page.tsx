@@ -29,7 +29,7 @@ export default function NewProcurementPage() {
       } else {
         toast.error(res.error || "Failed to create request");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create request");
     } finally {
       setSubmitting(false);

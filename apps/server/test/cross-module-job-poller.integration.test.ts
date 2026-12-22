@@ -234,6 +234,7 @@ beforeAll(async () => {
   const { CrmService } = await import('../src/modules/crm/crm.service');
   const { GmailService } = await import('../src/modules/commerce/gmail.service');
   const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
+  const { TRANSACTIONAL_EMAIL_PORT } = await import('../src/core/ports/platform-ports');
   AgentClass = (await import('../src/modules/flow/cross-module-agent.service')).CrossModuleAgentService;
   CartRecoveryClass = (await import('../src/modules/conversion/abandoned-cart-recovery.service')).AbandonedCartRecoveryService;
 
@@ -245,6 +246,7 @@ beforeAll(async () => {
       { provide: CrmService, useValue: crmStub },
       { provide: GmailService, useValue: gmailStub },
       { provide: TransactionalEmailService, useValue: emailStub },
+      { provide: TRANSACTIONAL_EMAIL_PORT, useExisting: TransactionalEmailService },
     ],
   }).compile();
 

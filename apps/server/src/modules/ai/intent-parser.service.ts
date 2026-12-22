@@ -6,67 +6,23 @@ import { BusinessGraphService } from './business-graph.service';
 import { AiMemoryService } from './ai-memory.service';
 import type { GatewayMessage } from './model-gateway.service';
 import { AiUsageService } from './ai-usage.service';
+import {
+  IntentParseSchema,
+  zodToToolParameters,
+  type IntentParseContract,
+} from './contracts/intent-parse.contract';
 
-export interface ParsedIntent {
-  objective: string;
-  urgency: 'low' | 'normal' | 'high' | 'critical';
-  scope: string[];
+export type ParsedIntent = Omit<IntentParseContract, 'modules'> & {
   modules: string[];
-  missingInfo: string[];
-  actionCandidates: Array<{
-    toolName: string;
-    description: string;
-    confidence: number;
-    riskTier: number;
-  }>;
-  clarificationNeeded: boolean;
-  clarificationQuestion?: string;
   rawInput: string;
-}
+};
 
-const PARSE_INTENT_FUNCTION = {
+export const PARSE_INTENT_FUNCTION = {
   type: 'function' as const,
   function: {
     name: 'parse_intent',
     description: 'Parse user input into a structured intent for the KeyFlowOS AI pipeline',
-    parameters: {
-      type: 'object',
-      properties: {
-        objective: { type: 'string', description: 'Clear, specific statement of what the user wants to accomplish' },
-        urgency: { type: 'string', enum: ['low', 'normal', 'high', 'critical'], description: 'How urgent this request is based on language and business context' },
-        scope: {
-          type: 'array',
-          items: { type: 'string' },
-          description: 'Business areas affected (e.g. "client relationships", "cash flow", "marketing reach")',
-        },
-        modules: {
-          type: 'array',
-          items: { type: 'string', enum: ['crm', 'commerce', 'bookings', 'marketing', 'social', 'content', 'projects', 'expenses', 'automations', 'storefront', 'seo', 'documents', 'community', 'marketplace', 'store', 'finance'] },
-          description: 'KeyFlowOS modules involved',
-        },
-        missingInfo: {
-          type: 'array',
-          items: { type: 'string' },
-          description: 'Information needed to fully execute this request that the user did not provide',
-        },
-        actionCandidates: {
-          type: 'array',
-          items: {
-            type: 'object',
-            properties: {
-              toolName: { type: 'string', description: 'The tool name from the available tool registry' },
-              description: { type: 'string', description: 'What this action would do in this context' },
-              confidence: { type: 'number', description: 'Confidence this action is needed (0-1)' },
-              riskTier: { type: 'number', description: 'Risk level 1-4' },
-            },
-            required: ['toolName', 'description', 'confidence', 'riskTier'],
-          },
-        },
-        clarificationNeeded: { type: 'boolean', description: 'Whether additional info is needed before planning' },
-        clarificationQuestion: { type: 'string', description: 'If clarification needed, the question to ask' },
-      },
-      required: ['objective', 'urgency', 'scope', 'modules', 'missingInfo', 'actionCandidates', 'clarificationNeeded'],
-    },
+    parameters: zodToToolParameters(IntentParseSchema),
   },
 };
 

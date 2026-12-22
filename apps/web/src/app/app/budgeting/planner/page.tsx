@@ -75,7 +75,7 @@ export default function BudgetPlannerPage() {
         };
       });
       setEdits(initialEdits);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load budgets");
     }
     setLoading(false);
@@ -106,7 +106,7 @@ export default function BudgetPlannerPage() {
           };
         });
         setEdits(initialEdits);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load budgets");
       } finally {
         if (!cancelled) setLoading(false);
@@ -180,7 +180,7 @@ export default function BudgetPlannerPage() {
       await Promise.all(promises);
       toast.success("Budget saved");
       void loadData();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save budget");
     }
     setSaving(false);

@@ -102,7 +102,7 @@ export function ReminderCadencePanel({ businessId: _businessId, invoiceId: _invo
           </div>
         </div>
         {onClose && (
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted/50 transition-colors">
+          <button aria-label="Close" onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted/50 transition-colors">
             <X className="w-4 h-4 text-muted-foreground" />
           </button>
         )}

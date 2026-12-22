@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { roundMoney, sumMoney } from '../commerce/money';
+import { roundMoney, sumMoney } from '../../core/commerce/money';
 import { normalizeCurrency } from './posting.service';
 
 /**

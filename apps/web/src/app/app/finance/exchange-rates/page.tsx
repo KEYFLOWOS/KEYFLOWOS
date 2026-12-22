@@ -28,6 +28,10 @@ export default function ExchangeRatesPage() {
     setError(null);
     try {
       const res = await fetchExchangeRates(businessId);
+      if (res.error) {
+        setError(res.error);
+        return;
+      }
       if (res.data) setRates(res.data.items ?? []);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load exchange rates");
@@ -42,9 +46,13 @@ export default function ExchangeRatesPage() {
     (async () => {
       try {
         const res = await fetchExchangeRates(businessId);
-        if (!cancelled && res.data) {
-          setRates(res.data.items ?? []);
-          setError(null);
+        if (!cancelled) {
+          if (res.error) {
+            setError(res.error);
+          } else if (res.data) {
+            setRates(res.data.items ?? []);
+            setError(null);
+          }
         }
       } catch (e) {
         if (!cancelled) {
@@ -70,12 +78,18 @@ export default function ExchangeRatesPage() {
         date,
         source,
       });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       if (res.data) {
         setRates((prev) => [res.data!, ...prev]);
         setShowAdd(false);
         setRate("");
         setDate("");
         toast.success("Exchange rate created");
+      } else {
+        toast.error("Failed to create rate");
       }
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Failed to create rate");
@@ -88,7 +102,11 @@ export default function ExchangeRatesPage() {
     if (!businessId) return;
     if (!window.confirm("Are you sure? This cannot be undone.")) return;
     try {
-      await deleteExchangeRate(businessId, id);
+      const res = await deleteExchangeRate(businessId, id);
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
       setRates((prev) => prev.filter((r) => r.id !== id));
       toast.success("Exchange rate deleted");
     } catch (e) {

@@ -16,7 +16,41 @@ const VERDICTS = new Set(['VERIFIED', 'PARTIAL', 'NOT_FOUND', 'MOOT']);
  * VERIFIED and MOOT keep it done and drop "uncertain"; PARTIAL and NOT_FOUND move it back to in-progress,
  * because the work its definition of done names is not all on main. Any other derivation is left alone.
  */
-/** Errors in a V1-VERIFICATION file: duplicate ids, ids not in the plan, unknown verdicts. */
+const SHA40_RE = /^[0-9a-f]{40}$/;
+
+/** Static shape errors on a check's `delivered_by` field (STATUS-RECORDED-DELIVERY part 2, D-412). */
+export function deliveredByShapeErrors(c) {
+  if (c.delivered_by === undefined) return [];
+  const errors = [];
+  if (c.verdict !== 'VERIFIED') {
+    errors.push(`delivered_by is allowed only with verdict VERIFIED, not ${c.verdict} (${c.id})`);
+  }
+  if (!Array.isArray(c.delivered_by) || c.delivered_by.length === 0) {
+    errors.push(`delivered_by for ${c.id} must be a non-empty array`);
+    return errors;
+  }
+  c.delivered_by.forEach((entry, idx) => {
+    const label = `delivered_by[${idx}] for ${c.id}`;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(`${label} must be an object`);
+      return;
+    }
+    if (entry.pr !== undefined && (!Number.isInteger(entry.pr) || entry.pr <= 0)) {
+      errors.push(`${label} has invalid pr (${JSON.stringify(entry.pr)})`);
+    }
+    if (typeof entry.merge !== 'string' || !SHA40_RE.test(entry.merge)) {
+      errors.push(`${label} has invalid 40-hex merge sha (${JSON.stringify(entry.merge)})`);
+    }
+    if (!Array.isArray(entry.commits) || entry.commits.length === 0) {
+      errors.push(`${label} must list a non-empty commits array`);
+    } else if (!entry.commits.every((s) => typeof s === 'string' && SHA40_RE.test(s))) {
+      errors.push(`${label} contains a non-40-hex commit sha`);
+    }
+  });
+  return errors;
+}
+
+/** Errors in a V1-VERIFICATION file: duplicate ids, ids not in the plan, unknown verdicts, bad delivered_by shapes. */
 export function verificationErrors(verification, planIds) {
   const errors = [];
   const seen = new Set();
@@ -25,6 +59,7 @@ export function verificationErrors(verification, planIds) {
     seen.add(c.id);
     if (!planIds.has(c.id)) errors.push(`check for ${c.id}, which is not a plan packet`);
     if (!VERDICTS.has(c.verdict)) errors.push(`unknown verdict "${c.verdict}" for ${c.id}`);
+    errors.push(...deliveredByShapeErrors(c));
   }
   return errors;
 }
@@ -237,7 +272,7 @@ export function applyVerification(derived, check, { rulings = null } = {}) {
   if (derived.status === 'todo' && check.verdict === 'PARTIAL') {
     return { ...derived, status: 'in-progress', derived_from: `${derived.derived_from}+partial`, uncertain: false };
   }
-  if (!['code-commit-subject', 'code-commit-one-side'].includes(derived.derived_from)) return derived;
+  if (!['code-commit-subject', 'code-commit-one-side', 'recorded-delivery'].includes(derived.derived_from)) return derived;
   if (!VERDICTS.has(check.verdict)) throw new Error(`V1-VERIFICATION: unknown verdict "${check.verdict}" for ${check.id}`);
   const tag = `${derived.derived_from}+${check.verdict.toLowerCase()}`;
   if (check.verdict === 'VERIFIED' || check.verdict === 'MOOT') {
@@ -271,12 +306,15 @@ export function mdCell(value) {
 // Public-repo guard (D-24): generated files must not carry an e-mail address or a server address (an IP address or
 // a URL to any host but github.com). Each pattern is anchored at a token start, so a scan stays linear in the line.
 const EMAIL_RE = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/;
-// Dotted quad not inside a longer dotted token ("v1.2.3.4" is a version, not an address); a sentence's full stop may follow.
+const MAILTO_RE = /(?<![A-Za-z0-9+.-])mailto:[^\s)]+/i;
+// Dotted quad not inside a longer dotted token ("v1.2.3.4" is a version, not an address); a sentence's full stop or :port may follow.
 const IPV4_RE = /(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\w|\.\d)/;
-// Colon-hex with "::", or a full eight-group form; a clock time ("05:53:00") is neither.
-const IPV6_RE = /(?<![\w:])(?=[\w:]*[0-9A-Fa-f])(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){7}|(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?)(?![\w:])/;
-// Any scheme://host; the host (after any user:pass@) must be github.com.
+// Colon-hex with "::" (including IPv4-mapped "::ffff:10.0.0.1" and bracketed "[::1]"), or a full eight-group form; a clock time ("05:53:00") is neither.
+const IPV6_RE = /(?<![\w:])(?=[\w:.]*[0-9A-Fa-f])(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){7}|(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?(?::?(?:\d{1,3}\.){3}\d{1,3})?)(?![\w:])/;
+// Any scheme://host; the host (after any user:pass@) must be bare github.com (no userinfo, port, or trailing dot).
 const URL_RE = /(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*:\/\/([^\s/?#]*)/g;
+// S-N1: protocol-relative host reference ("//staging.example.com/path"), not following a scheme colon or word char.
+const PROTO_REL_URL_RE = /(?:^|[\s(<"'])\/\/([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?::\d+)?)(?=[/\s)>?"']|$)/g;
 const ALLOWED_URL_HOSTS = new Set(['github.com']);
 
 /**
@@ -285,12 +323,19 @@ const ALLOWED_URL_HOSTS = new Set(['github.com']);
  */
 export function publicLeaks(text) {
   const out = [];
-  String(text).split('\n').forEach((l, i) => {
-    if (EMAIL_RE.test(l)) out.push({ line: i + 1, kind: 'e-mail' });
+  String(text).replace(/\r\n/g, '\n').split('\n').forEach((l, i) => {
+    if (EMAIL_RE.test(l) || MAILTO_RE.test(l)) out.push({ line: i + 1, kind: 'e-mail' });
     if (IPV4_RE.test(l) || IPV6_RE.test(l)) out.push({ line: i + 1, kind: 'IP address' });
+    let flaggedUrl = false;
     for (const m of l.matchAll(URL_RE)) {
       const authority = m[1];
-      if (authority.includes('@') || !ALLOWED_URL_HOSTS.has(authority.toLowerCase())) { out.push({ line: i + 1, kind: 'URL' }); break; }
+      if (authority.includes('@') || !ALLOWED_URL_HOSTS.has(authority.toLowerCase())) { out.push({ line: i + 1, kind: 'URL' }); flaggedUrl = true; break; }
+    }
+    if (!flaggedUrl) {
+      for (const m of l.matchAll(PROTO_REL_URL_RE)) {
+        const authority = m[1];
+        if (!ALLOWED_URL_HOSTS.has(authority.toLowerCase())) { out.push({ line: i + 1, kind: 'URL' }); break; }
+      }
     }
   });
   return out;
@@ -347,17 +392,18 @@ export function planAliases(ledger, planIds) {
 
 /**
  * True when `commit` touches a path of `packet`'s path-form write set that no sibling packet's write set holds:
- * a product file (or, for a tests-only packet, a test file). A prose-only write set holds no path, so it is never
- * touched this way.
+ * a product file (or, for a tests-only packet, a test file; or, when `allowDocs` is true for a docs-only packet, a
+ * doc file). A prose-only write set holds no path, so it is never touched this way.
  */
-export function touchesOwnWritePath(commit, packet, siblings = []) {
+export function touchesOwnWritePath(commit, packet, siblings = [], { allowDocs = false } = {}) {
   const concrete = (p) => rawWritablePlanEntries(p).map(normalizePlanPath).filter((d) => d && !isProsePlanPath(d));
   const own = concrete(packet);
   if (!own.length) return false;
   const theirs = siblings.flatMap(concrete);
   const testsOnly = isTestsOnlyPacket(packet);
+  const docsOnly = allowDocs && isDocsOnlyPacket(packet);
   return normalizedCommitFiles(commit)
-    .filter((f) => (testsOnly ? isTestFilePath(f) : !isTestFilePath(f) && !isDocOnlyPath(f)))
+    .filter((f) => (testsOnly ? isTestFilePath(f) : docsOnly ? isDocOnlyPath(f) : !isTestFilePath(f) && !isDocOnlyPath(f)))
     .some((f) => own.some((d) => planPathMatchesFile(d, f)) && !theirs.some((d) => planPathMatchesFile(d, f)));
 }
 
@@ -477,7 +523,12 @@ export function isTestFilePath(filePath) {
 export function isDocOnlyPath(filePath) {
   const p = strictNormalizeRelPath(filePath);
   if (!p) return false;
-  return /^docs\//.test(p) || /\.md$/i.test(p) || /^\.agent-control\//.test(p);
+  return (
+    /^docs\//.test(p) ||
+    /\.md$/i.test(p) ||
+    /^\.agent-control\//.test(p) ||
+    /^architecture\/(?:dependencies|inventory)\.json$/.test(p)
+  );
 }
 
 function rawWritablePlanEntries(packet) {
@@ -497,6 +548,20 @@ export function isTestsOnlyPacket(packet) {
   return rawWritable.every((entry) => {
     const p = normalizePlanPath(entry);
     return Boolean(p) && !isProsePlanPath(p) && isTestFilePath(p);
+  });
+}
+
+/**
+ * True ONLY when every writable entry in a non-empty `packet.files` is a valid concrete doc path
+ * (e.g. RR-OWNER-RULINGS-RECORD). Fails closed (`false`) when `packet.files` is empty, missing, or contains
+ * invalid/prose/product/test entries.
+ */
+export function isDocsOnlyPacket(packet) {
+  const rawWritable = rawWritablePlanEntries(packet);
+  if (rawWritable.length === 0) return false;
+  return rawWritable.every((entry) => {
+    const p = normalizePlanPath(entry);
+    return Boolean(p) && !isProsePlanPath(p) && isDocOnlyPath(p);
   });
 }
 
@@ -692,11 +757,109 @@ export function computeRevertedCommits(commits) {
   return revertedBy;
 }
 
+const RECORDED_CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf', 'ci', 'build']);
+
+/**
+ * STATUS-RECORDED-DELIVERY part 2 (D-412, OQ-ALIAS2-02; RND-STATUS-ID-ALIAS P2.5):
+ * Validate every `delivered_by` check in `verification` fail-closed and return Map<packetId, Commit[]>.
+ * Every mechanical failure throws:
+ *  - `delivered_by` on a non-VERIFIED verdict or malformed shape;
+ *  - `merge` not on the ref's first-parent history, or not 1 or 2 parents;
+ *  - for a 2-parent merge, any commit outside `merge^1..merge^2`;
+ *  - for a 1-parent (squash/compacted) merge, `commits` anything other than `[merge]`;
+ *  - any listed commit missing or reverted;
+ *  - disallowed commit type (`fix|feat|refactor|perf|ci|build`; `docs` only for docs-only packets; `test` only for tests-only packets);
+ *  - commit subject naming any other plan id (resolved via `planIdsNamedBy`, not `foreignIds`);
+ *  - commit touching no path of the packet's path-form write set unheld by any sibling named in the merge message.
+ */
+export function resolveRecordedDeliveries({ verification, commits, recordedMerges = null, recordedCommits = [], packetById, plansNamedBy, revertedBy }) {
+  const out = new Map();
+  const checks = verification?.checks ?? [];
+  const hasAny = checks.some((c) => c.delivered_by !== undefined);
+  if (!hasAny) return out;
+  const commitMap = new Map();
+  for (const c of [...(commits ?? []), ...(recordedCommits ?? [])]) {
+    const key = String(c?.sha ?? '').toLowerCase();
+    if (key && !commitMap.has(key)) commitMap.set(key, c);
+  }
+  const getMerge = (sha) => {
+    if (!recordedMerges) return null;
+    if (recordedMerges instanceof Map) return recordedMerges.get(sha) ?? null;
+    return recordedMerges[sha] ?? null;
+  };
+  for (const check of checks) {
+    if (check.delivered_by === undefined) continue;
+    const shapeErrs = deliveredByShapeErrors(check);
+    if (shapeErrs.length) throw new Error(`V1-VERIFICATION: ${shapeErrs.join('; ')}`);
+    const packet = packetById.get(check.id);
+    if (!packet) throw new Error(`V1-VERIFICATION: ${check.id}: not a plan packet`);
+    const docsOnly = isDocsOnlyPacket(packet);
+    const testsOnly = isTestsOnlyPacket(packet);
+    const collected = [];
+    const seenSha = new Set();
+    for (const entry of check.delivered_by) {
+      const mergeSha = entry.merge.toLowerCase();
+      const mergeInfo = getMerge(mergeSha);
+      if (!mergeInfo || mergeInfo.exists === false) {
+        throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by merge ${mergeSha} was not found at ref`);
+      }
+      if (!mergeInfo.onFirstParent) {
+        throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by merge ${mergeSha} is not on the ref's first-parent history`);
+      }
+      const listedCommits = entry.commits.map((s) => s.toLowerCase());
+      if (mergeInfo.parentCount === 1) {
+        if (listedCommits.length !== 1 || listedCommits[0] !== mergeSha) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: single-parent delivered_by merge ${mergeSha} must list commits: [${mergeSha}]`);
+        }
+      } else if (mergeInfo.parentCount === 2) {
+        const rangeSet = new Set((mergeInfo.rangeShas ?? []).map((s) => String(s).toLowerCase()));
+        for (const cSha of listedCommits) {
+          if (!rangeSet.has(cSha)) {
+            throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} is outside ${mergeSha}^1..${mergeSha}^2`);
+          }
+        }
+      } else {
+        throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by merge ${mergeSha} has ${mergeInfo.parentCount} parents (expected 1 or 2)`);
+      }
+      const mergeMsg = `${mergeInfo.subject ?? ''}\n${mergeInfo.body ?? ''}`;
+      const siblingIds = [...plansNamedBy(mergeMsg)].filter((x) => x !== packet.id).sort();
+      const siblingPackets = siblingIds.map((s) => packetById.get(s)).filter(Boolean);
+      for (const cSha of listedCommits) {
+        const commit = commitMap.get(cSha);
+        if (!commit) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} was not found in history`);
+        }
+        if (isRevertCommit(commit) || revertedBy.has(cSha)) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} is reverted`);
+        }
+        const type = subjectType(commit.subject);
+        const typeOk = RECORDED_CODE_TYPES.has(type) || (type === 'docs' && docsOnly) || (type === 'test' && testsOnly);
+        if (!typeOk) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} has disallowed type "${type}"`);
+        }
+        const otherPlanIds = [...plansNamedBy(commit.subject)].filter((x) => x !== packet.id);
+        if (otherPlanIds.length) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} subject names another plan id (${otherPlanIds.join(', ')})`);
+        }
+        if (!touchesOwnWritePath(commit, packet, siblingPackets, { allowDocs: docsOnly })) {
+          throw new Error(`V1-VERIFICATION: ${check.id}: delivered_by commit ${cSha} touches no own path-form write-set path (siblings: ${siblingIds.join(', ') || 'none'})`);
+        }
+        if (!seenSha.has(cSha)) {
+          seenSha.add(cSha);
+          collected.push(commit);
+        }
+      }
+    }
+    if (collected.length) out.set(packet.id, collected);
+  }
+  return out;
+}
+
 /**
  * Evidence for one packet in the commits that reached main after the prior status file.
  * commits: [{ sha, subject, body?, files }] (newest-first, git log order).
  */
-export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null) {
+export function commitEvidence(id, commits, packet = null, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null, recordedDeliveryCommits = []) {
   const revertedBy = precomputedReverted ?? computeRevertedCommits(commits);
   const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
   const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
@@ -739,9 +902,21 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   const activeCompacted = allCompacted.filter(
     (c) => !isReverted(c) && (!packet || commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: false })),
   );
-  const activeCode = allCode.filter(
+  const nonRecordedActiveCode = allCode.filter(
     (c) => !isReverted(c) && (!packet || commitMatchesPacketTree(c, packet, { requireDeclaredOverlap: true })),
   );
+  const activeCode = [...nonRecordedActiveCode];
+  const activeShas = new Set(activeCode.map((c) => String(c.sha ?? '').toLowerCase()));
+  for (const rc of recordedDeliveryCommits ?? []) {
+    const key = String(rc.sha ?? '').toLowerCase();
+    const existingVia = viaBySha.get(rc.sha) ?? [];
+    viaBySha.set(rc.sha, [...new Set([...existingVia, 'recorded:V1-VERIFICATION'])]);
+    if (!activeShas.has(key)) {
+      activeShas.add(key);
+      activeCode.push(rc);
+    }
+  }
+  const recordedOnly = activeCode.length > 0 && nonRecordedActiveCode.length === 0;
   const activeTestsOnly = allTestsOnly.filter((c) => {
     if (isReverted(c)) return false;
     if (!packet) return true;
@@ -760,7 +935,7 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   }
 
   const via = [...new Set(activeCode.flatMap((c) => viaBySha.get(c.sha) ?? []))].sort();
-  return { compacted: activeCompacted, code: activeCode, other, testsOnly: activeTestsOnly, reverted, via };
+  return { compacted: activeCompacted, code: activeCode, recordedOnly, other, testsOnly: activeTestsOnly, reverted, via };
 }
 
 /** The app sides ('web', 'server') a packet's declared files name but none of these commits touched. */
@@ -787,8 +962,8 @@ export function wave2bMerged(commits) {
  * Derive one packet's status.
  * Returns { status: 'done'|'in-progress'|'todo', derived_from, uncertain, evidence }.
  */
-export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null }) {
-  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases, waveRoutes, packetById, plansNamedBy);
+export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches, precomputedReverted = null, aliases = [], waveRoutes = [], packetById = null, plansNamedBy = null, recordedDeliveryCommits = [] }) {
+  const ev = commitEvidence(packet.id, commits, packet, precomputedReverted, aliases, waveRoutes, packetById, plansNamedBy, recordedDeliveryCommits);
   const shas = (list) => list.map((c) => c.sha.slice(0, 8));
   if (ev.compacted.length) {
     return { status: 'done', derived_from: 'compacted-commit', uncertain: false, evidence: shas(ev.compacted) };
@@ -809,6 +984,9 @@ export function deriveStatus(packet, { priorRow, commits, wave2bOnMain, branches
     const viaField = ev.via.length ? { via: ev.via } : {};
     if (missing.length) {
       return { status: 'in-progress', derived_from: 'code-commit-one-side', uncertain: true, evidence: shas(ev.code), missing_sides: missing, ...viaField };
+    }
+    if (ev.recordedOnly) {
+      return { status: 'done', derived_from: 'recorded-delivery', uncertain: true, evidence: shas(ev.code), ...viaField };
     }
     // A tree-backed code commit on main names the packet, but not in the "(compacted)" form: likely done, not certain.
     return { status: 'done', derived_from: 'code-commit-subject', uncertain: true, evidence: shas(ev.code), ...viaField };
@@ -1017,7 +1195,7 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
-export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null, buildMap = null }) {
+export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null, buildMap = null, recordedMerges = null, recordedCommits = [] }) {
   // STATUS-RECORDED-DELIVERY part 1: the ruled rows of the build map's section (g), for MOOT checks that cite one.
   const rulings = sectionGRulings(buildMap);
   // STATUS-ID-ALIAS: no ledger, no aliases; no wave records, no wave route. The status is then what it was before.
@@ -1029,11 +1207,22 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
   const priorById = new Map((prior?.packets ?? []).map((r) => [r.id, r]));
   const wave2bOnMain = wave2bMerged(commits);
   const revertedBy = computeRevertedCommits(commits);
+  // STATUS-RECORDED-DELIVERY part 2 (D-412, OQ-ALIAS2-02): mechanically verified `delivered_by` commits.
+  const recordedDeliveryById = resolveRecordedDeliveries({
+    verification,
+    commits,
+    recordedMerges,
+    recordedCommits,
+    packetById,
+    plansNamedBy,
+    revertedBy,
+  });
   const evidenceDateById = {};
   // JOURNEY-STEP-CENSUS (G1): steps the committed census records red, by owning packet.
   const journeyRedById = redStepsByPacket(census);
   const journeyUnprovenById = unprovenStepsByPacket(census);
   const rows = plan.packets.map((p) => {
+    const recordedForPacket = recordedDeliveryById.get(p.id) ?? [];
     const verified = applyVerification(
       deriveStatus(p, {
         priorRow: priorById.get(p.id),
@@ -1045,6 +1234,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         waveRoutes: waveRoutesById.get(p.id) ?? [],
         packetById,
         plansNamedBy,
+        recordedDeliveryCommits: recordedForPacket,
       }),
       checkById.get(p.id),
       { rulings },
@@ -1054,10 +1244,10 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       staleRun: census ? evidenceAfterRun(verified.evidence, commitsAfterRun) : false,
     });
     if (d.status === 'done') {
-      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? [], waveRoutesById.get(p.id) ?? [], packetById, plansNamedBy);
+      const ev = commitEvidence(p.id, commits, p, revertedBy, aliasesById.get(p.id) ?? [], waveRoutesById.get(p.id) ?? [], packetById, plansNamedBy, recordedForPacket);
       if (d.derived_from === 'compacted-commit') evidenceDateById[p.id] = newestCommitDate(ev.compacted);
       else if (d.derived_from === 'compacted-tests-only') evidenceDateById[p.id] = newestCommitDate(ev.testsOnly);
-      else if (d.derived_from.startsWith('code-commit-')) evidenceDateById[p.id] = newestCommitDate(ev.code);
+      else if (d.derived_from.startsWith('code-commit-') || d.derived_from.startsWith('recorded-delivery')) evidenceDateById[p.id] = newestCommitDate(ev.code);
       else evidenceDateById[p.id] = null;
     }
     return {
@@ -1134,10 +1324,13 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'code-commit-one-side': 'in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.',
         'code-commit-one-side+verified': 'done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.',
         'code-commit-one-side+partial': 'in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.',
+        'code-commit-one-side+moot': 'done: the one-side rule flagged it, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.',
+        'code-commit-one-side+not_found': 'in-progress: the one-side rule flagged it, and a recorded check found no evidence of its scope on main. Certain.',
         'reverted+partial': 'in-progress: the packet\'s commit was reverted and not re-landed, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
         'prior-status-file+partial': 'in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.',
         'no-evidence+partial': 'in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.',
         'code-commit-subject+verified': 'done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.',
+        'recorded-delivery+verified': 'done: a VERIFIED check in V1-VERIFICATION.json carries delivered_by (D-412, OQ-ALIAS2-02) naming first-parent merges and un-reverted commits whose type, sibling exclusion and path-form write-set overlap were mechanically verified on main (via: ["recorded:V1-VERIFICATION"]). Certain.',
         'no-evidence+moot': 'done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
         'prior-status-file+moot': 'done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
         'reverted+moot': 'done: the packet\'s commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row under "### Owner rulings" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form "<ids> is|are moot.". Certain.',
@@ -1155,7 +1348,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       limits: [
         'Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.',
         'The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin "+refs/heads/pkt/*:refs/remotes/origin/pkt/*" && node scripts/agent-memory/status.mjs --with-branches --stdout',
-        'via (STATUS-ID-ALIAS): "ledger:<row>" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). "wave:<record>" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects only.',
+        'via (STATUS-ID-ALIAS): "ledger:<row>" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). "wave:<record>" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. "recorded:V1-VERIFICATION" (D-412, OQ-ALIAS2-02) when a VERIFIED check carries mechanically verified `delivered_by` merges and commits on main. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects or recorded deliveries.',
         'Reverts are detected from standard `Revert "..."` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.',
         'The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later.',
       ],
@@ -1298,6 +1491,318 @@ export function resolveDecision(key, rulings) {
   return ruled.length ? ruled : rows.map((r) => ({ ...r, unresolved: true }));
 }
 
+// ---------------------------------------------------------------- ruling relations (RR-BUNDLE-RULING-CONFLICTS)
+
+const RELATION_ACTIVE_RE =
+  /\b(supersedes|refines|widens|replaces|reverses|narrows|resolves)\b([^.;:!?\n]{0,45}?)(D-\d+(?:\s*(?:,|and)\s*D-\d+)*)/gi;
+const RELATION_PASSIVE_SUBJECT_RE =
+  /(D-\d+(?:\s*(?:,|and)\s*D-\d+)*)\s+(?:(?:is|are)\s+(?:now\s+)?)?(superseded|refined|widened|replaced|reversed|narrowed|resolved)\b(?!\s+by\b)/gi;
+const RELATION_PASSIVE_BY_RE =
+  /\b(superseded|refined|widened|replaced|reversed|narrowed|resolved)\s+by\s+(D-\d+(?:\s*(?:,|and)\s*D-\d+)*)/gi;
+
+const PARTICIPLE_TO_RELATION = {
+  superseded: 'supersedes',
+  refined: 'refines',
+  widened: 'widens',
+  replaced: 'replaces',
+  reversed: 'reverses',
+  narrowed: 'narrows',
+  resolved: 'resolves',
+};
+
+const RELATION_PAST = {
+  supersedes: 'superseded',
+  refines: 'refined',
+  widens: 'widened',
+  replaces: 'replaced',
+  reverses: 'reversed',
+  narrows: 'narrowed',
+  resolves: 'resolved',
+};
+
+function rulingNum(id) {
+  const m = String(id).match(/^D-(\d+)$/);
+  return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
+}
+
+function extractDIds(listText) {
+  return [...String(listText).matchAll(/\bD-\d+\b/g)].map((m) => m[0]);
+}
+
+/**
+ * RR-BUNDLE-RULING-CONFLICTS: extract directional edges `{ from, to, relation, line }` from BUILD-MAP ruling rows
+ * using a closed verb list (`supersedes`, `refines`, `widens`/`is widened`, `replaces`, `reverses`, `narrows`, `resolves`).
+ * Plain mentions without a relation verb yield no edge. Deterministic ordering.
+ */
+export function rulingRelations(rulings) {
+  const edges = [];
+  const seen = new Set();
+  const add = (from, to, relation, line) => {
+    if (!from || !to || from === to) return;
+    const key = `${from}|${to}|${relation}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    edges.push({ from, to, relation, line });
+  };
+
+  for (const r of rulings ?? []) {
+    if (!r?.id || OPEN_QUESTIONS_HEADING.test(r.heading ?? '')) continue;
+    const chunks = [r.text ?? '', r.effect ?? ''].flatMap((t) => rulingSentences(t));
+    for (const sentence of chunks) {
+      RELATION_ACTIVE_RE.lastIndex = 0;
+      let m;
+      while ((m = RELATION_ACTIVE_RE.exec(sentence)) !== null) {
+        const verb = m[1].toLowerCase();
+        const gap = m[2] ?? '';
+        // Do not bridge across a second D-id in the gap (avoids unrelated clauses).
+        if (/\bD-\d+\b/.test(gap)) continue;
+        for (const target of extractDIds(m[3])) add(r.id, target, verb, r.line);
+      }
+
+      RELATION_PASSIVE_SUBJECT_RE.lastIndex = 0;
+      while ((m = RELATION_PASSIVE_SUBJECT_RE.exec(sentence)) !== null) {
+        const rel = PARTICIPLE_TO_RELATION[m[2].toLowerCase()];
+        if (!rel) continue;
+        for (const target of extractDIds(m[1])) add(r.id, target, rel, r.line);
+      }
+
+      RELATION_PASSIVE_BY_RE.lastIndex = 0;
+      while ((m = RELATION_PASSIVE_BY_RE.exec(sentence)) !== null) {
+        const rel = PARTICIPLE_TO_RELATION[m[1].toLowerCase()];
+        if (!rel) continue;
+        for (const actor of extractDIds(m[2])) add(actor, r.id, rel, r.line);
+      }
+    }
+  }
+
+  edges.sort((a, b) => {
+    const df = rulingNum(a.from) - rulingNum(b.from);
+    if (df !== 0) return df;
+    const dt = rulingNum(a.to) - rulingNum(b.to);
+    if (dt !== 0) return dt;
+    if (a.relation !== b.relation) return a.relation < b.relation ? -1 : 1;
+    return (a.line ?? 0) - (b.line ?? 0);
+  });
+  return edges;
+}
+
+// ---------------------------------------------------------------- proof profiles (RR-BUNDLE-PROOF-PROFILE)
+
+export const PROOF_PROFILES_PATH = 'docs/intelligence/research/contracts/PROOF-PROFILES.yaml';
+
+const TENANT_PROFILE_RULINGS = new Set(['D-100', 'D-128', 'D-226', 'D-227', 'D-233', 'D-234', 'D-238']);
+const EXTERNAL_EFFECT_PATH_PREFIXES = [
+  'apps/server/src/modules/communications/',
+  'apps/server/src/modules/notifications/',
+  'apps/server/src/modules/payments/',
+  'apps/server/src/modules/webhooks/',
+];
+
+/**
+ * Recorded deterministic rule table mapping packet metadata + cited rulings to research proof profiles.
+ * Every rule is named so bundles report `matched_by` explicitly.
+ */
+export const PROOF_PROFILE_RULES = [
+  {
+    name: 'tenant-ruling',
+    profile: 'TENANT_AUTHORITY_DATA_BOUNDARY',
+    matches: ({ decisionIds, citedRulingTexts }) =>
+      decisionIds.some((id) => TENANT_PROFILE_RULINGS.has(id)) ||
+      citedRulingTexts.some((t) => [...TENANT_PROFILE_RULINGS].some((id) => mentionsRuling(t, id))),
+  },
+  {
+    name: 'prisma-write-set',
+    profile: 'TENANT_AUTHORITY_DATA_BOUNDARY',
+    matches: ({ writePaths }) => writePaths.some((p) => p.startsWith('packages/db/prisma/')),
+  },
+  {
+    name: 'external-effect-ruling',
+    profile: 'EXTERNAL_EFFECT_CERTAINTY',
+    matches: ({ decisionIds, citedRulingTexts }) =>
+      decisionIds.includes('D-103') || citedRulingTexts.some((t) => mentionsRuling(t, 'D-103')),
+  },
+  {
+    name: 'external-effect-write-set',
+    profile: 'EXTERNAL_EFFECT_CERTAINTY',
+    matches: ({ writePaths }) =>
+      writePaths.some(
+        (p) =>
+          EXTERNAL_EFFECT_PATH_PREFIXES.some((prefix) => p.startsWith(prefix)) ||
+          p.includes('key-autonomy/safety-shell.service.ts'),
+      ),
+  },
+  {
+    name: 'gate-lane',
+    profile: 'CONTROL_AUTHORITY_STATE',
+    matches: ({ packet }) => packet?.lane === 'gate',
+  },
+  {
+    name: 'agent-control-write-set',
+    profile: 'CONTROL_AUTHORITY_STATE',
+    matches: ({ writePaths }) => writePaths.some((p) => p.startsWith('scripts/agent-control/')),
+  },
+];
+
+function dedupeStrings(items) {
+  const out = [];
+  const seen = new Set();
+  for (const item of items) {
+    if (typeof item !== 'string' || !item || seen.has(item)) continue;
+    seen.add(item);
+    out.push(item);
+  }
+  return out;
+}
+
+/**
+ * RR-BUNDLE-PROOF-PROFILE: evaluate recorded PROOF_PROFILE_RULES against a packet and parsed PROOF-PROFILES.yaml.
+ * Returns `{ matched: [{ id, authority_class, matched_by, reachability_checks, fastest_falsification, semantic_proofs, adversarial_proofs, final_admission }], matched_by }`.
+ */
+export function selectProofProfiles(packet, profilesDoc, { resolvedDecisionIds = [], citedRulingTexts = [] } = {}) {
+  const profilesMap = profilesDoc?.profiles;
+  if (!profilesMap || typeof profilesMap !== 'object' || Array.isArray(profilesMap)) {
+    return { matched: [], matched_by: [] };
+  }
+  const decisionIds = dedupeStrings([...(packet?.decisions ?? []), ...resolvedDecisionIds]);
+  const writePaths = dedupeStrings(
+    (packet?.files ?? []).flatMap((entry) => {
+      const extracted = extractWriteSetPatterns(entry);
+      const norm = normalizePlanPath(entry);
+      return norm ? [...extracted, norm] : extracted;
+    }),
+  );
+  const ctx = { packet, decisionIds, citedRulingTexts, writePaths };
+  const rulesByProfile = new Map();
+  const allRules = [];
+  for (const rule of PROOF_PROFILE_RULES) {
+    if (!rule.matches(ctx)) continue;
+    if (!profilesMap[rule.profile]) continue;
+    allRules.push(rule.name);
+    const list = rulesByProfile.get(rule.profile) ?? [];
+    list.push(rule.name);
+    rulesByProfile.set(rule.profile, list);
+  }
+  const authorityClass = typeof profilesDoc.authority === 'string' && profilesDoc.authority ? profilesDoc.authority : 'RESEARCH_ONLY';
+  const matched = [];
+  for (const [profileId, matchedBy] of rulesByProfile.entries()) {
+    const def = profilesMap[profileId];
+    if (!def || typeof def !== 'object') continue;
+    matched.push({
+      id: profileId,
+      authority_class: authorityClass,
+      matched_by: matchedBy,
+      reachability_checks: Array.isArray(def.reachability_checks) ? def.reachability_checks.slice() : [],
+      fastest_falsification: Array.isArray(def.fastest_falsification) ? def.fastest_falsification.slice() : [],
+      semantic_proofs: Array.isArray(def.semantic_proofs) ? def.semantic_proofs.slice() : [],
+      adversarial_proofs: Array.isArray(def.adversarial_proofs) ? def.adversarial_proofs.slice() : [],
+      final_admission: Array.isArray(def.final_admission) ? def.final_admission.slice() : [],
+    });
+  }
+  return { matched, matched_by: dedupeStrings(allRules) };
+}
+
+// ---------------------------------------------------------------- hotspots (RR-HOTSPOT-SCANNER)
+
+export const BULK_COMMIT_FILE_LIMIT = 200;
+
+/**
+ * Generated files excluded from hotspot rankings and co-change lists.
+ */
+export function isGeneratedHotspotPath(filePath) {
+  const p = strictNormalizeRelPath(filePath);
+  if (!p) return true;
+  return (
+    /^docs\/reconstruction\/handoff\/V1-STATUS\./.test(p) ||
+    /^architecture\/[^/]+\.json$/.test(p) ||
+    p === 'pnpm-lock.yaml'
+  );
+}
+
+/**
+ * RR-HOTSPOT-SCANNER: compute deterministic per-path churn, fix density, and co-change from non-merge numstat commits.
+ * Commits touching more than `bulkLimit` (default 200) files are excluded from co-change and counted in `excluded_bulk`.
+ * Generated paths are excluded. Never reads or emits author or session data.
+ */
+export function computeHotspots(commits, { bulkLimit = BULK_COMMIT_FILE_LIMIT, topCoChanged = 10 } = {}) {
+  const stats = new Map();
+  let commitsScanned = 0;
+  let excludedBulk = 0;
+
+  for (const commit of commits ?? []) {
+    commitsScanned += 1;
+    const isFix = subjectType(commit?.subject ?? '') === 'fix';
+    const rawFiles = Array.isArray(commit?.files) ? commit.files : [];
+    const rawUnique = new Set();
+    const perFile = new Map();
+    for (const f of rawFiles) {
+      const rawPath = typeof f === 'string' ? f : f?.path;
+      const norm = strictNormalizeRelPath(rawPath);
+      if (!norm) continue;
+      rawUnique.add(norm);
+      if (isGeneratedHotspotPath(norm)) continue;
+      const added = typeof f === 'object' && f !== null && Number.isFinite(Number(f.added)) ? Number(f.added) : 0;
+      const deleted = typeof f === 'object' && f !== null && Number.isFinite(Number(f.deleted)) ? Number(f.deleted) : 0;
+      const prev = perFile.get(norm) ?? { added: 0, deleted: 0 };
+      prev.added += added;
+      prev.deleted += deleted;
+      perFile.set(norm, prev);
+    }
+
+    for (const [path, delta] of perFile.entries()) {
+      let row = stats.get(path);
+      if (!row) {
+        row = { path, commits: 0, churn: 0, fix_commits: 0, co: new Map() };
+        stats.set(path, row);
+      }
+      row.commits += 1;
+      row.churn += delta.added + delta.deleted;
+      if (isFix) row.fix_commits += 1;
+    }
+
+    if (rawUnique.size > bulkLimit) {
+      excludedBulk += 1;
+      continue;
+    }
+
+    const paths = [...perFile.keys()];
+    for (let i = 0; i < paths.length; i += 1) {
+      const a = stats.get(paths[i]);
+      for (let j = i + 1; j < paths.length; j += 1) {
+        const pb = paths[j];
+        const b = stats.get(pb);
+        a.co.set(pb, (a.co.get(pb) ?? 0) + 1);
+        b.co.set(paths[i], (b.co.get(paths[i]) ?? 0) + 1);
+      }
+    }
+  }
+
+  const files = [...stats.values()]
+    .map((row) => {
+      const co_changed = [...row.co.entries()]
+        .sort((a, b) => (b[1] !== a[1] ? b[1] - a[1] : a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+        .slice(0, topCoChanged)
+        .map(([path, together]) => ({ path, together }));
+      return {
+        path: row.path,
+        commits: row.commits,
+        churn: row.churn,
+        fix_commits: row.fix_commits,
+        co_changed,
+      };
+    })
+    .sort((a, b) => {
+      if (b.commits !== a.commits) return b.commits - a.commits;
+      if (b.churn !== a.churn) return b.churn - a.churn;
+      return a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
+    });
+
+  return {
+    commits_scanned: commitsScanned,
+    excluded_bulk: excludedBulk,
+    files,
+  };
+}
+
 // ---------------------------------------------------------------- bundle
 
 export const BRIEF_POINTERS = {
@@ -1334,7 +1839,20 @@ const STOP_CONDITIONS = [
  * and the fields left empty are listed in `departures`.
  * fileExists: (path) => boolean, checked at the snapshot ref.
  */
-export function buildBundle({ plan, packetId, rulings, statusById, fileExists, mainSha, statusSource, ref = 'origin/main' }) {
+export function buildBundle({
+  plan,
+  packetId,
+  rulings,
+  statusById,
+  fileExists,
+  mainSha,
+  statusSource,
+  ref = 'origin/main',
+  proofProfiles = undefined,
+  proofProfilesError = null,
+  hotspotReport = null,
+  historyCommits = null,
+}) {
   const packet = plan.packets.find((p) => p.id === packetId);
   if (!packet) return null;
   const reasons = [];
@@ -1344,7 +1862,49 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     return { key, rows };
   });
   if (!rulings.some((r) => r.id === 'D-222')) reasons.push(`standing directive D-222 not found in ${BUILD_MAP_PATH} at ${mainSha.slice(0, 8)}`);
-  const write_set = (packet.files ?? []).map((path) => ({ path, exists: Boolean(fileExists(path)) }));
+
+  // RR-BUNDLE-RULING-CONFLICTS: report every supersedes/refines/widens/replaces/reverses/narrows/resolves edge touching a cited ruling.
+  const citedIds = new Set();
+  for (const c of cited) {
+    if (RULING_ID_RE.test(c.key)) citedIds.add(c.key);
+    for (const r of c.rows) citedIds.add(r.id);
+  }
+  const conflicts = [];
+  const contradictions = [];
+  for (const edge of rulingRelations(rulings)) {
+    if (!citedIds.has(edge.to)) continue;
+    const isCited = citedIds.has(edge.from);
+    const source = `${BUILD_MAP_PATH}:${edge.line}`;
+    conflicts.push({
+      ruling: edge.to,
+      by: edge.from,
+      relation: edge.relation,
+      source,
+      line: edge.line,
+      cited: isCited,
+    });
+    if (!isCited && edge.relation !== 'resolves') {
+      const verbPast = RELATION_PAST[edge.relation] ?? edge.relation;
+      reasons.push(`cited ruling ${edge.to} is ${verbPast} by ${edge.from} (${source}), which this packet does not cite`);
+      contradictions.push({
+        claim: `${edge.from} ${edge.relation} ${edge.to} (not cited by ${packetId})`,
+        ruling: edge.to,
+        by: edge.from,
+        relation: edge.relation,
+        source,
+        revision: mainSha,
+        authority_class: 'EXECUTION_AUTHORITY',
+        freshness: 'CURRENT',
+        confidence: null,
+      });
+    }
+  }
+
+  const write_set = (packet.files ?? []).map((path) => {
+    const norm = normalizePlanPath(path);
+    const exists = Boolean(fileExists(path)) || (Boolean(norm) && norm !== path && Boolean(fileExists(norm)));
+    return { path, exists };
+  });
   const dependencies = (packet.depends_on ?? []).map((id) => {
     const status = statusById[id] ?? 'unknown';
     if (status === 'unknown') reasons.push(`dependency ${id} is not a plan packet`);
@@ -1361,6 +1921,95 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     freshness: 'CURRENT',
     confidence: null,
   });
+
+  const generatedFrom = [
+    { source: PLAN_PATH, revision: mainSha },
+    { source: BUILD_MAP_PATH, revision: mainSha },
+    { source: statusSource, revision: mainSha },
+  ];
+  const unknowns = depsMet
+    ? []
+    : [{ claim: 'not every dependency is done on main', source: statusSource, revision: mainSha, authority_class: 'DERIVED_PROJECTION', freshness: 'CURRENT', confidence: null }];
+  const missingSources = cited.filter((c) => !c.rows.length).map((c) => c.key);
+
+  // RR-BUNDLE-PROOF-PROFILE: attach matching RESEARCH_ONLY proof profiles by recorded rules.
+  let matchedProfiles = [];
+  let matchedBy = [];
+  let reachabilityChecks = [];
+  let fastestFalsification = [];
+  let semanticProofs = [packet.definition_of_done];
+  let adversarialProofs = ['two independent reviews: security and tenancy; correctness and regression'];
+  let proofAuthorityClass = null;
+
+  if (proofProfilesError) {
+    reasons.push(proofProfilesError);
+    missingSources.push(PROOF_PROFILES_PATH);
+  } else if (proofProfiles !== undefined) {
+    if (!proofProfiles || typeof proofProfiles !== 'object' || Array.isArray(proofProfiles) || !proofProfiles.profiles || typeof proofProfiles.profiles !== 'object' || Array.isArray(proofProfiles.profiles)) {
+      reasons.push(`${PROOF_PROFILES_PATH} is malformed (missing profiles map)`);
+      missingSources.push(PROOF_PROFILES_PATH);
+    } else {
+      generatedFrom.push({ source: PROOF_PROFILES_PATH, revision: mainSha });
+      const resolvedDecisionIds = [...citedIds];
+      const citedRulingTexts = cited.flatMap((c) => c.rows.map((r) => `${r.text} ${r.effect ?? ''}`));
+      const sel = selectProofProfiles(packet, proofProfiles, { resolvedDecisionIds, citedRulingTexts });
+      matchedProfiles = sel.matched.map((m) => ({
+        id: m.id,
+        authority_class: m.authority_class,
+        matched_by: m.matched_by,
+      }));
+      matchedBy = sel.matched_by;
+      if (sel.matched.length > 0) {
+        proofAuthorityClass = sel.matched[0].authority_class;
+        reachabilityChecks = dedupeStrings(sel.matched.flatMap((m) => m.reachability_checks));
+        fastestFalsification = dedupeStrings(sel.matched.flatMap((m) => m.fastest_falsification));
+        semanticProofs = [packet.definition_of_done, ...dedupeStrings(sel.matched.flatMap((m) => m.semantic_proofs))];
+        adversarialProofs = [
+          'two independent reviews: security and tenancy; correctness and regression',
+          ...dedupeStrings(sel.matched.flatMap((m) => m.adversarial_proofs)),
+        ];
+      } else {
+        unknowns.push({
+          claim: 'no proof profile matched',
+          source: PROOF_PROFILES_PATH,
+          revision: mainSha,
+          authority_class: 'RESEARCH_ONLY',
+          freshness: 'CURRENT',
+          confidence: null,
+        });
+      }
+    }
+  }
+
+  // RR-HOTSPOT-SCANNER: populate semantic_context.hotspots for existing write-set files.
+  const effectiveHotspots = hotspotReport ?? (historyCommits ? computeHotspots(historyCommits) : null);
+  const hotspots = [];
+  if (effectiveHotspots && Array.isArray(effectiveHotspots.files)) {
+    const byPath = new Map(effectiveHotspots.files.map((row) => [row.path, row]));
+    const writeSetNormalized = new Set(
+      write_set.map((w) => normalizePlanPath(w.path)).filter(Boolean),
+    );
+    const seenHotspotPath = new Set();
+    for (const w of write_set) {
+      if (!w.exists) continue;
+      const norm = normalizePlanPath(w.path);
+      if (!norm || seenHotspotPath.has(norm)) continue;
+      const stat = byPath.get(norm);
+      if (!stat) continue;
+      seenHotspotPath.add(norm);
+      hotspots.push({
+        path: stat.path,
+        commits: stat.commits,
+        churn: stat.churn,
+        fix_commits: stat.fix_commits,
+        co_changed: stat.co_changed,
+        often_changes_with: stat.co_changed.filter((c) => !writeSetNormalized.has(c.path)),
+      });
+    }
+  }
+
+  const standingIds = rulings.some((r) => r.id === 'D-239') ? 'D-222, D-239, D-241' : 'D-222, D-241';
+
   return {
     schema_version: 1,
     generator: { name: 'scripts/agent-memory/bundle.mjs', version: '1', deterministic: true },
@@ -1370,11 +2019,7 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
       ref,
       task_head_sha: null,
       packet_id: packetId,
-      generated_from: [
-        { source: PLAN_PATH, revision: mainSha },
-        { source: BUILD_MAP_PATH, revision: mainSha },
-        { source: statusSource, revision: mainSha },
-      ],
+      generated_from: generatedFrom,
     },
     health: { status: reasons.length ? 'DEGRADED' : 'VALID', reasons },
     task: {
@@ -1386,12 +2031,12 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     },
     authority: {
       current: {
-        source: `${BUILD_MAP_PATH} (D-222, D-241)`,
+        source: `${BUILD_MAP_PATH} (${standingIds})`,
         identifier: 'OWNER-DIR-V1-STANDING-001',
         revision: mainSha,
         freshness: rulings.some((r) => r.id === 'D-222') ? 'CURRENT' : 'UNVERIFIABLE',
       },
-      conflicts: [],
+      conflicts,
     },
     semantic_context: {
       owners: [],
@@ -1399,20 +2044,23 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
       kernels: [],
       execution_paths: [],
       invariants: cited.flatMap((c) => c.rows.map(claim)),
-      hotspots: [],
+      hotspots,
       historical_failure_classes: [],
     },
     proof_context: {
-      reachability_checks: [],
-      fastest_falsification: [],
-      semantic_proofs: [packet.definition_of_done],
-      adversarial_proofs: ['two independent reviews: security and tenancy; correctness and regression'],
+      profiles: matchedProfiles,
+      authority_class: proofAuthorityClass,
+      matched_by: matchedBy,
+      reachability_checks: reachabilityChecks,
+      fastest_falsification: fastestFalsification,
+      semantic_proofs: semanticProofs,
+      adversarial_proofs: adversarialProofs,
       final_admission: [`see ${BRIEF_POINTERS.wave_runbook} (proof commands)`],
     },
     unresolved: {
-      contradictions: [],
-      unknowns: depsMet ? [] : [{ claim: 'not every dependency is done on main', source: statusSource, revision: mainSha, authority_class: 'DERIVED_PROJECTION', freshness: 'CURRENT', confidence: null }],
-      missing_required_sources: cited.filter((c) => !c.rows.length).map((c) => c.key),
+      contradictions,
+      unknowns,
+      missing_required_sources: missingSources,
     },
     provenance: { claims: [] },
     excluded: {
@@ -1434,8 +2082,8 @@ export function buildBundle({ plan, packetId, rulings, statusById, fileExists, m
     departures: [
       'snapshot.main_sha is the sha of the ref that was read (snapshot.ref, an added field): origin/main unless --ref was given.',
       'Added top-level keys the schema does not have: packet, rulings, r0_register, fixture_prefixes, write_set, dependencies, dependencies_met, pointers, departures.',
-      'Left empty (no deterministic source for them yet): semantic_context.owners, kernels, execution_paths, hotspots, historical_failure_classes; proof_context.reachability_checks, fastest_falsification; provenance.claims (each ruling carries its own source line under semantic_context.invariants instead).',
-      'authority.conflicts and unresolved.contradictions are always empty: the script does not detect conflicts between rulings, it only reports rulings it cannot find.',
+      'Left empty (no deterministic source for them yet): semantic_context.owners, kernels, execution_paths, historical_failure_classes; provenance.claims (each ruling carries its own source line under semantic_context.invariants instead).',
+      'authority.conflicts and unresolved.contradictions report explicit relation verbs (supersedes, refines, widens, replaces, reverses, narrows, resolves) from BUILD-MAP-001.md; they do not perform semantic contradiction inference and never resolve conflicts automatically.',
       'task.prohibited_scope and task.stop_conditions are the standing rules of the packet worker brief, not per-packet data.',
       'snapshot.task_head_sha is null: the bundle is compiled before the packet branch exists.',
     ],
@@ -1464,6 +2112,13 @@ export function renderBundleMd(b) {
   L.push('', b.dependencies_met ? 'All dependencies are done on main.' : 'NOT READY: a dependency is not done on main.', '');
   L.push('## Write set', '');
   for (const f of b.write_set) L.push(`- \`${f.path}\` (${f.exists ? 'exists' : 'new'})`);
+  if ((b.semantic_context?.hotspots ?? []).length) {
+    L.push('', '## Hotspots (behavioral history, scope hint only)', '');
+    for (const h of b.semantic_context.hotspots) {
+      const co = (h.often_changes_with ?? []).slice(0, 5).map((c) => `\`${c.path}\` (${c.together})`).join(', ');
+      L.push(`- \`${h.path}\`: ${h.commits} commits, ${h.fix_commits} fix commits, churn ${h.churn}${co ? `; often changes with: ${co}` : ''}`);
+    }
+  }
   L.push('', '## Rulings cited', '');
   if (!b.rulings.length) L.push('None cited.');
   for (const c of b.rulings) {
@@ -1475,6 +2130,28 @@ export function renderBundleMd(b) {
       L.push(`### ${r.id}${c.key !== r.id ? ` (\`${c.key}\`)` : ''}, ${BUILD_MAP_PATH}:${r.line}, under "${r.heading}"`, '', r.text, '');
       if (r.effect) L.push(`Effect: ${r.effect}`, '');
     }
+  }
+  if ((b.authority?.conflicts ?? []).length) {
+    L.push('## Ruling relations & conflicts', '');
+    for (const cf of b.authority.conflicts) {
+      L.push(`- ${cf.by} ${cf.relation} ${cf.ruling} (${cf.source}; ${cf.cited ? 'cited' : 'NOT CITED'})`);
+    }
+    L.push('');
+  }
+  if ((b.proof_context?.profiles ?? []).length) {
+    L.push('## Research proof profiles (RESEARCH_ONLY; packet definition of done stays proof of record)', '');
+    for (const prof of b.proof_context.profiles) {
+      L.push(`- ${prof.id} (${prof.authority_class}; matched by: ${prof.matched_by.join(', ')})`);
+    }
+    if (b.proof_context.fastest_falsification?.length) {
+      L.push('', '### Fastest falsification', '');
+      for (const item of b.proof_context.fastest_falsification) L.push(`- ${item}`);
+    }
+    if (b.proof_context.reachability_checks?.length) {
+      L.push('', '### Reachability checks', '');
+      for (const item of b.proof_context.reachability_checks) L.push(`- ${item}`);
+    }
+    L.push('');
   }
   L.push('## Release 0 register rows', '');
   if (!b.r0_register.length) L.push('None for this packet.');

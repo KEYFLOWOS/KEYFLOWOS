@@ -544,7 +544,7 @@ export class CrmStatsService {
         stats.topOpenDeal = {
           id: deal.id,
           title: deal.title,
-          value: deal.value,
+          value: deal.value !== null ? Number(deal.value) : null,
           currency: deal.currency,
           stage: deal.stage,
         };

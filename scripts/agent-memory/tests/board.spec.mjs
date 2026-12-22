@@ -256,3 +256,60 @@ test('BD-06 (review): party table separates who does the work from who must act;
   assert.equal(cellOf(md, 'A-READY', 'Waits on'), 'claude; after V-A');
   assert.match(md, /Newest first by the date the row entered the ledger/);
 });
+
+test('BD-07 (FU-DOCS-P49-REVIEW-NOTES): rows held by open owner questions are marked on the generated board', () => {
+  const l = ledger();
+  l.owner_queue[0].blocking = ['C-CR', 'FU-2', 'FU-1'];
+  l.owner_queue.push({ id: 'OQ-ANS', question: 'already answered', default: null, blocking: ['A-READY', 'FU-2'], source: 's', status: 'answered', answer: 'D-99' });
+  const md = render({ ledger: l });
+  // Open owner question marks both in-flight rows and open follow-ups; answered questions and done follow-ups are not marked held.
+  assert.equal(cellOf(md, 'C-CR', 'Waits on'), 'antigravity; after B-REVIEW; held by OQ-OPEN');
+  assert.equal(cellOf(md, 'A-READY', 'Waits on'), 'claude; after V-A');
+  assert.equal(cellOf(md, 'FU-2', 'Status'), 'todo (held by OQ-OPEN)');
+  assert.equal(cellOf(md, 'FU-1', 'Status'), 'done');
+
+  // Live tree control: derive expected hold annotations from current WORK-LEDGER.json so
+  // answering an owner question or closing a follow-up never creates a stale test failure.
+  const liveLedger = JSON.parse(fs.readFileSync(path.join(root, 'docs/reconstruction/WORK-LEDGER.json'), 'utf8'));
+  const liveFollowUp = (liveLedger.follow_ups ?? []).find((f) => f.id === 'FU-ATTACHED-ASSETS-DRIVE-REVIEW');
+  const openHolds = (liveLedger.owner_queue ?? [])
+    .filter((q) => q.status === 'open' && (q.blocking ?? []).includes('FU-ATTACHED-ASSETS-DRIVE-REVIEW'))
+    .map((q) => q.id)
+    .sort();
+  const r = spawnSync(NODE, [SCRIPT, '--stdout'], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  if (liveFollowUp && !['done', 'closed', 'dropped', 'wontfix'].includes(liveFollowUp.status)) {
+    const statusCell = cellOf(r.stdout, 'FU-ATTACHED-ASSETS-DRIVE-REVIEW', 'Status');
+    if (openHolds.length > 0) {
+      assert.equal(statusCell, `${liveFollowUp.status} (held by ${openHolds.join(', ')})`);
+    } else {
+      assert.equal(statusCell, liveFollowUp.status);
+    }
+  }
+});
+
+test('BD-08 (FU-BOARD-PROGRAMME-STATUS-SOURCE): CRLF checkout passes --check (C-N5) and publicLeaks catches S-N1/S-N2 shapes', () => {
+  const ok = scratchRepo();
+  try {
+    assert.equal(spawnSync(NODE, [SCRIPT], { cwd: ok, encoding: 'utf8' }).status, 0);
+    const outPath = path.join(ok, board.BOARD_OUT_MD);
+    const lf = fs.readFileSync(outPath, 'utf8');
+    fs.writeFileSync(outPath, lf.replace(/\n/g, '\r\n'));
+    const r = spawnSync(NODE, [SCRIPT, '--check'], { cwd: ok, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  } finally {
+    fs.rmSync(ok, { recursive: true, force: true });
+  }
+  for (const leak of [
+    'see //staging.example.com/path',
+    'contact mailto:ops@internal',
+    'host ::ffff:10.0.0.1',
+    'host [::1]:3000',
+    'server 10.0.0.5:8080',
+    'https://github.com:8443/KEYFLOWOS/KEYFLOWOS',
+    'https://user@github.com/KEYFLOWOS/KEYFLOWOS',
+  ]) {
+    assert.ok(lib.publicLeaks(leak).length > 0, `expected leak detection for: ${leak}`);
+  }
+  assert.deepEqual(lib.publicLeaks('PR //github.com/KEYFLOWOS/KEYFLOWOS/pull/453 and v1.2.3.4'), []);
+});

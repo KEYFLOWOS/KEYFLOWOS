@@ -35,7 +35,7 @@ function ReadinessDot({ ok, label }: { ok: boolean; label: string }) {
 
 function VariantPill({ variant }: { variant: ProductVariantDto }) {
   return (
-    <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
+    <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-muted/40 border border-border">
       {variant.name || variant.sku || "Variant"}
       {variant.price && <span className="text-muted-foreground">· ${variant.price}</span>}
     </span>
@@ -117,7 +117,7 @@ export function CommerceCatalogTab({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-white/20"
+            className="w-full bg-muted/40 border border-border rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-orange-500/50 transition-colors placeholder:text-muted-foreground"
             placeholder="Search products..."
           />
         </div>
@@ -126,7 +126,7 @@ export function CommerceCatalogTab({
           <select
             value={filterModel}
             onChange={(e) => setFilterModel(e.target.value)}
-            className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-500/50 appearance-none"
+            className="bg-muted/40 border border-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-500/50 appearance-none"
           >
             <option value="all">All Models</option>
             <option value="local_stock">Local Stock</option>
@@ -164,19 +164,19 @@ export function CommerceCatalogTab({
               key={product.id}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden"
+              className="bg-muted/40 border border-border rounded-2xl overflow-hidden"
             >
               <div className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3 min-w-0 flex-1">
-                    <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                      <Package className="w-4.5 h-4.5 text-white/40" style={{ width: "1.1rem", height: "1.1rem" }} />
+                    <div className="w-9 h-9 rounded-xl bg-muted/40 border border-border flex items-center justify-center shrink-0">
+                      <Package className="w-4.5 h-4.5 text-muted-foreground" style={{ width: "1.1rem", height: "1.1rem" }} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="text-sm font-semibold truncate">{product.name || "Untitled Product"}</p>
                         {product.sku && (
-                          <span className="text-[10px] text-muted-foreground/60 bg-white/5 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] text-muted-foreground/60 bg-muted/40 px-1.5 py-0.5 rounded">
                             {product.sku}
                           </span>
                         )}
@@ -207,13 +207,13 @@ export function CommerceCatalogTab({
                     <span className={`text-[10px] font-semibold ${readinessColor}`}>{readinessScore}/4</span>
                     <button
                       onClick={() => onEditProduct(product)}
-                      className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                      className="p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => setExpanded(isExpanded ? null : product.id)}
-                      className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+                      className="p-1.5 rounded-lg hover:bg-muted/60 text-muted-foreground hover:text-white transition-colors"
                     >
                       {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                     </button>
@@ -222,7 +222,7 @@ export function CommerceCatalogTab({
               </div>
 
               {isExpanded && (
-                <div className="border-t border-white/5 px-4 pb-4 pt-3 space-y-3">
+                <div className="border-t border-border px-4 pb-4 pt-3 space-y-3">
                   {hasVariants && (
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mb-2 flex items-center gap-1.5">
@@ -257,7 +257,7 @@ export function CommerceCatalogTab({
                         { label: "Sell Price", value: product.price },
                         { label: "Margin", value: product.price && product.costPrice ? `${(((parseFloat(String(product.price)) - parseFloat(String(product.costPrice))) / parseFloat(String(product.price))) * 100).toFixed(1)}%` : "—" },
                       ].map((item) => (
-                        <div key={item.label} className="bg-white/3 rounded-xl p-2.5 text-center" style={{ background: "rgba(255,255,255,0.03)" }}>
+                        <div key={item.label} className="bg-muted/40 rounded-xl p-2.5 text-center" style={{ background: "rgba(255,255,255,0.03)" }}>
                           <p className="text-[10px] text-muted-foreground">{item.label}</p>
                           <p className="text-sm font-semibold mt-0.5">
                             {item.value != null && item.value !== "" ? (item.label === "Margin" ? String(item.value) : `$${parseFloat(String(item.value)).toFixed(2)}`) : "—"}

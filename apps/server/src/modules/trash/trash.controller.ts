@@ -27,6 +27,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { CatalogService } from '../catalog/catalog.service';
 import { CrmCacheService } from '../crm/crm-cache.service';
 import { resolveCrmAccess, visibilityClause, type CrmAccess } from '../crm/crm-permissions.helper';
+import { CommerceStatsService } from '../commerce/commerce-stats.service';
 import { contactWhereBase } from '../crm/crm.helpers';
 import { contactIdentityViolation } from '../crm/crm.service';
 
@@ -328,6 +329,7 @@ export class TrashController {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(CatalogService) private readonly catalog: CatalogService,
     @Optional() @Inject(CrmCacheService) private readonly crmCache?: CrmCacheService,
+    @Optional() @Inject(CommerceStatsService) private readonly commerceStats?: CommerceStatsService,
   ) {}
 
   // W4-TRASH-D46 review repair SEC-TRASH-D46-1: a revenue model is listed only
@@ -765,6 +767,10 @@ export class TrashController {
       // after restoring contacts so Undo immediately reflects restored customers.
       void this.crmCache?.invalidate(businessId);
     }
+    if ((model === 'invoice' || model === 'quote' || model === 'product') && restored.length > 0) {
+      // FU-COMMERCE-STATS-CACHE-WRITERS: clear the 60s commerce stats cache when trashed invoices/quotes/products are restored.
+      this.commerceStats?.invalidateCache(businessId);
+    }
 
     return {
       model,
@@ -819,10 +825,14 @@ export class TrashController {
     // keeps Product/Service writes inside apps/server/src/modules/catalog).
     if (model === 'product') {
       restored = await this.catalog.restoreProduct(businessId, id);
+      this.commerceStats?.invalidateCache(businessId);
     } else if (model === 'service') {
       restored = await this.catalog.restoreService(businessId, id);
     } else {
       restored = await this.updateModel(model, id, { deletedAt: null } as any);
+      if (model === 'invoice' || model === 'quote') {
+        this.commerceStats?.invalidateCache(businessId);
+      }
     }
     return { restored: true, model, id, item: served(model, restored) };
   }

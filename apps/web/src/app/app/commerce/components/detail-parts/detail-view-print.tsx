@@ -23,7 +23,7 @@ export function DetailViewPrint({ onPreview, onPrint, accentColor, compact }: De
         <Eye className="w-4 h-4" style={{ color: accentColor }} />
         {label}
       </button>
-      <button
+      <button aria-label="Print / Save as PDF"
         onClick={onPrint}
         className="flex items-center justify-center gap-2 px-4 rounded-2xl border border-border/40 bg-white/[0.03] hover:bg-white/[0.06] transition-colors text-sm font-medium text-foreground/80 hover:text-foreground"
         style={{ paddingTop: py, paddingBottom: py }}

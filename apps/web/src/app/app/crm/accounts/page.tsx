@@ -12,6 +12,7 @@ import {
   type AccountListFilters,
 } from "@/lib/client";
 import { getStoredBusinessId, ensureWorkspace } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 function fmtMoney(value: number | null | undefined, currency: string = "TTD") {
   if (value == null) return "—";
@@ -140,7 +141,8 @@ export default function AccountsPage() {
     if (items.length === 0) return;
     setMergeBusy(true);
     try {
-      await applyAccountMerge(items, businessId);
+      const res = await applyAccountMerge(items, businessId);
+      if (showRefusal(res, { what: "merge these accounts" })) return;
       setMergeOpen(false);
       await reload();
     } finally {
@@ -267,6 +269,7 @@ export default function AccountsPage() {
               ) : proposals.length === 0 ? (
                 <p className="text-sm text-muted-foreground text-center py-8">Nothing left to merge — all contacts with a company name already have an account.</p>
               ) : (
+                <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="text-xs text-muted-foreground">
                     <tr>
@@ -299,6 +302,7 @@ export default function AccountsPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
             <div className="p-3 border-t border-border flex items-center justify-end gap-2">

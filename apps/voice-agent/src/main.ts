@@ -10,19 +10,32 @@
  *       pnpm build && pnpm start
  */
 import * as dotenv from 'dotenv';
+import * as http from 'node:http';
 import * as path from 'path';
 
-// Env: prefer the repo-root .env over any inherited shell/user env (a stale
-// Windows user-level DATABASE_URL points at the wrong database).
-dotenv.config({
-  path: [path.resolve(process.cwd(), '../../.env'), path.resolve(__dirname, '../../../.env'), '.env'],
-  override: true,
-});
+// Env: in local dev only, load repo-root .env so a stale user-level shell var
+// does not point at the wrong DB. Never clobber container env in production.
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config({
+    path: [path.resolve(process.cwd(), '../../.env'), path.resolve(__dirname, '../../../.env'), '.env'],
+    override: true,
+  });
+}
 
-// The valid OpenAI key lives in .env as AI_INTEGRATIONS_OPENAI_API_KEY; a stale
-// user-level OPENAI_API_KEY may exist in the shell env, so overwrite unconditionally.
+// The valid OpenAI key lives in env as AI_INTEGRATIONS_OPENAI_API_KEY; overwrite
+// OPENAI_API_KEY when AI_INTEGRATIONS_OPENAI_API_KEY is supplied.
 if (process.env.AI_INTEGRATIONS_OPENAI_API_KEY) {
   process.env.OPENAI_API_KEY = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+}
+
+if (process.env.NODE_ENV === 'production') {
+  const missing = ['LIVEKIT_API_KEY', 'LIVEKIT_API_SECRET', 'OPENAI_API_KEY', 'DATABASE_URL'].filter(
+    (k) => !process.env[k]?.trim(),
+  );
+  if (missing.length > 0) {
+    console.error(`[voice-agent] FATAL: missing required production env vars: ${missing.join(', ')}`);
+    process.exit(1);
+  }
 }
 
 // @keyflow/db reads DATABASE_URL at import time — require it only after env is set.
@@ -47,6 +60,41 @@ import {
 import { VoiceTranscriptRecorder, type VoicePersistenceDbClient } from './transcript-recorder';
 
 const AGENT_NAME = 'key-voice-agent';
+const DEFAULT_MAX_CALL_DURATION_MS = 30 * 60 * 1000;
+const HEALTH_PORT = Number(process.env.VOICE_AGENT_HEALTH_PORT ?? 8081);
+const BOOT_TIME_MS = Date.now();
+let activeSessions = 0;
+
+function startHealthServer(): void {
+  if (!Number.isFinite(HEALTH_PORT) || HEALTH_PORT <= 0) return;
+  const server = http.createServer((req, res) => {
+    if (req.url === '/healthz' || req.url === '/health') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          status: 'ok',
+          agent: AGENT_NAME,
+          activeSessions,
+          uptimeSeconds: Math.floor((Date.now() - BOOT_TIME_MS) / 1000),
+        }),
+      );
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    // LiveKit spawns child job processes that re-import this module; EADDRINUSE
+    // on child processes is expected when the supervisor already owns the probe port.
+    if (err.code !== 'EADDRINUSE') {
+      console.warn('[voice-agent] health server error:', err.message);
+    }
+  });
+  server.unref();
+  server.listen(HEALTH_PORT, '0.0.0.0');
+}
+
+startHealthServer();
 
 interface RoomMeta {
   businessId?: string;
@@ -54,29 +102,40 @@ interface RoomMeta {
   sessionId?: string | null;
 }
 
-async function buildInstructions(businessId: string | undefined): Promise<{ instructions: string; businessName: string }> {
+function sanitizePromptField(val: unknown, maxLen: number): string | null {
+  if (typeof val !== 'string') return null;
+  const cleaned = val.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return cleaned ? cleaned.slice(0, maxLen) : null;
+}
+
+async function buildInstructions(businessId: string): Promise<{ instructions: string; businessName: string }> {
   let businessName = 'your business';
   let context = '';
-  if (businessId) {
-    try {
-      const [business, blueprint] = await Promise.all([
-        db.business.findUnique({ where: { id: businessId }, select: { name: true } }),
-        db.businessBlueprint.findUnique({ where: { businessId } }),
-      ]);
-      const identity = (blueprint?.identity as Record<string, unknown>) ?? {};
-      const brand = (blueprint?.brand as Record<string, unknown>) ?? {};
-      const operating = (blueprint?.operatingModel as Record<string, unknown>) ?? {};
-      businessName = (identity.name as string) ?? business?.name ?? businessName;
-      const bits = [
-        identity.industry ? `Industry: ${identity.industry}` : null,
-        identity.missionStatement ? `Mission: ${identity.missionStatement}` : null,
-        operating.revenueModel ? `Revenue model: ${operating.revenueModel}` : null,
-        brand.voice || brand.tone ? `Brand voice/tone: ${[brand.voice, brand.tone].filter(Boolean).join(', ')}` : null,
-      ].filter(Boolean);
-      if (bits.length) context = `\nBusiness context:\n${bits.join('\n')}`;
-    } catch (err) {
-      console.warn('[voice-agent] blueprint load failed (continuing with defaults):', (err as Error).message);
-    }
+  try {
+    const [business, blueprint] = await Promise.all([
+      db.business.findUnique({ where: { id: businessId }, select: { name: true } }),
+      db.businessBlueprint.findUnique({ where: { businessId } }),
+    ]);
+    const identity = (blueprint?.identity as Record<string, unknown>) ?? {};
+    const brand = (blueprint?.brand as Record<string, unknown>) ?? {};
+    const operating = (blueprint?.operatingModel as Record<string, unknown>) ?? {};
+    businessName =
+      sanitizePromptField(identity.name, 80) ??
+      sanitizePromptField(business?.name, 80) ??
+      businessName;
+    const industry = sanitizePromptField(identity.industry, 80);
+    const mission = sanitizePromptField(identity.missionStatement, 240);
+    const revenueModel = sanitizePromptField(operating.revenueModel, 120);
+    const voiceTone = sanitizePromptField([brand.voice, brand.tone].filter(Boolean).join(', '), 80);
+    const bits = [
+      industry ? `Industry: ${industry}` : null,
+      mission ? `Mission: ${mission}` : null,
+      revenueModel ? `Revenue model: ${revenueModel}` : null,
+      voiceTone ? `Brand voice/tone: ${voiceTone}` : null,
+    ].filter(Boolean);
+    if (bits.length) context = `\nBusiness context:\n${bits.join('\n')}`;
+  } catch (err) {
+    console.warn('[voice-agent] blueprint load failed (continuing with defaults):', (err as Error).message);
   }
 
   const instructions = `You are KEY, the AI co-founder of ${businessName}. You are speaking with the owner or a team member over a live voice call.
@@ -151,31 +210,50 @@ export default defineAgent({
     await ctx.connect();
 
     let meta: RoomMeta = {};
-    try { meta = JSON.parse(ctx.room.metadata || '{}'); } catch { /* no metadata */ }
-    const { instructions, businessName } = await buildInstructions(meta.businessId);
+    try {
+      meta = JSON.parse(ctx.room.metadata || '{}');
+    } catch {
+      console.warn('[voice-agent] malformed room metadata — failing closed before OpenAI Realtime start');
+      ctx.shutdown('invalid_room_metadata');
+      return;
+    }
+
+    const businessId = typeof meta.businessId === 'string' ? meta.businessId.trim() : '';
+    if (!businessId) {
+      console.warn('[voice-agent] missing businessId in room metadata — refusing unbilled realtime session');
+      ctx.shutdown('missing_business_id');
+      return;
+    }
+
+    activeSessions += 1;
+    const { instructions, businessName } = await buildInstructions(businessId);
     const realtimeModelName = process.env.KEY_VOICE_REALTIME_MODEL ?? 'gpt-realtime';
 
     const toolCtx: VoiceToolContext = {
-      businessId: meta.businessId ?? null,
+      businessId,
       userId: meta.userId ?? null,
       sessionId: meta.sessionId ?? null,
     };
     const typedDb = db as unknown as VoiceToolDbClient & VoicePersistenceDbClient;
     const recorder = new VoiceTranscriptRecorder({
-      businessId: meta.businessId ?? '',
+      businessId,
       userId: meta.userId ?? null,
       sessionId: meta.sessionId ?? null,
       roomName: ctx.room.name ?? null,
       model: realtimeModelName,
     });
 
-    const persistQuietly = async (finalize: boolean) => {
-      if (!meta.businessId) return;
-      try {
-        await recorder.persist(typedDb, { finalize });
-      } catch (err) {
-        console.warn('[voice-agent] transcript persistence failed:', (err as Error).message);
-      }
+    // Serialize DB persistence calls so incremental flushes never race with finalize().
+    let persistChain: Promise<void> = Promise.resolve();
+    const enqueuePersist = (finalize: boolean): Promise<void> => {
+      persistChain = persistChain
+        .then(async () => {
+          await recorder.persist(typedDb, { finalize });
+        })
+        .catch((err) => {
+          console.warn('[voice-agent] transcript persistence failed:', (err as Error).message);
+        });
+      return persistChain;
     };
 
     const runTool = async (
@@ -185,7 +263,7 @@ export default defineAgent({
       try {
         const res = await fn();
         recorder.recordToolCall(name, res.ok, res.spokenSummary);
-        void persistQuietly(false);
+        void enqueuePersist(false);
         return JSON.stringify(res);
       } catch (err) {
         const msg = (err as Error).message || 'Tool execution failed';
@@ -258,32 +336,33 @@ export default defineAgent({
       }),
     });
 
-    session.on('user_input_transcribed' as never, ((ev: unknown) => {
-      const { text } = extractTextFromEvent(ev);
-      if (text) {
-        recorder.recordTurn('USER', text);
-        void persistQuietly(false);
-      }
-    }) as never);
-
     session.on('conversation_item_added' as never, ((ev: unknown) => {
       const { speaker, text } = extractTextFromEvent(ev);
       if (speaker && text) {
         recorder.recordTurn(speaker, text);
-        void persistQuietly(false);
+        void enqueuePersist(false);
       }
     }) as never);
 
-    session.on('agent_speech_committed' as never, ((ev: unknown) => {
-      const { text } = extractTextFromEvent(ev);
-      if (text) {
-        recorder.recordTurn('KEY', text);
-        void persistQuietly(false);
-      }
-    }) as never);
+    const maxDurationMs = Math.max(
+      60_000,
+      Number(process.env.VOICE_MAX_CALL_DURATION_MS ?? DEFAULT_MAX_CALL_DURATION_MS) || DEFAULT_MAX_CALL_DURATION_MS,
+    );
+    const maxCallTimer = setTimeout(() => {
+      console.warn(`[voice-agent] max call duration (${maxDurationMs}ms) reached for room ${ctx.room.name ?? 'unknown'}`);
+      ctx.shutdown('max_call_duration_reached');
+    }, maxDurationMs);
+    maxCallTimer.unref();
 
     ctx.addShutdownCallback(async () => {
-      await persistQuietly(true);
+      clearTimeout(maxCallTimer);
+      activeSessions = Math.max(0, activeSessions - 1);
+      try {
+        await (session as unknown as { close?: () => Promise<void> }).close?.();
+      } catch (err) {
+        console.warn('[voice-agent] session close failed:', (err as Error).message);
+      }
+      await enqueuePersist(true);
     });
 
     await session.start({

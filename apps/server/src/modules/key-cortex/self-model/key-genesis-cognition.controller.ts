@@ -14,11 +14,16 @@ import {
 } from '@nestjs/common';
 import { IsBoolean, IsOptional, IsString } from 'class-validator';
 import type { Request } from 'express';
-import type { IndependentReviewReceipt, SelfModelStateKind } from '@keyflow/shared';
+import type {
+  IndependentReviewReceipt,
+  LivingMemorySourceClass,
+  SelfModelStateKind,
+} from '@keyflow/shared';
 import { AuthGuard } from '../../../core/auth/auth.guard';
 import { AdminGuard, isAdminSignIn, type AdminRequestLike } from '../../../core/auth/admin.guard';
 import { KeySelfModelService } from './key-self-model.service';
 import { KeyGenesisSustainedLoopService } from './key-genesis-sustained-loop.service';
+import { LivingMemoryRuntimeService } from './living-memory-runtime.service';
 
 export class DiscoverSelfModelDto {
   @IsOptional()
@@ -73,6 +78,9 @@ export class KeyGenesisCognitionController {
     @Optional()
     @Inject(KeyGenesisSustainedLoopService)
     private readonly sustainedLoop?: KeyGenesisSustainedLoopService,
+    @Optional()
+    @Inject(LivingMemoryRuntimeService)
+    private readonly livingMemory?: LivingMemoryRuntimeService,
   ) {}
 
   private assertSuperAdmin(req: Request): string {
@@ -91,7 +99,44 @@ export class KeyGenesisCognitionController {
       status: snapshot ? 'AVAILABLE' : 'UNINITIALIZED',
       snapshot,
       sustainedHeartbeat: this.sustainedLoop ? this.sustainedLoop.getHeartbeatStatus() : null,
+      livingMemory: this.livingMemory ? this.livingMemory.getStatus() : null,
     };
+  }
+
+  @Get('living-memory')
+  getLivingMemory(@Req() req: Request) {
+    this.assertSuperAdmin(req);
+    if (!this.livingMemory) {
+      return {
+        available: false,
+        graphHash: null,
+        generatedAtUtc: null,
+        scannedRuntimeSourceFiles: 0,
+        verification: null,
+        bySourceClass: null,
+        byGrade: null,
+        paperGreenViolationIds: [],
+        error: 'LIVING_MEMORY_SERVICE_UNAVAILABLE',
+      };
+    }
+    return this.livingMemory.getStatus();
+  }
+
+  @Get('living-memory/obligations')
+  getLivingMemoryObligations(
+    @Req() req: Request,
+    @Query('sourceClass') sourceClass?: LivingMemorySourceClass,
+    @Query('limit') limitRaw?: string,
+  ) {
+    this.assertSuperAdmin(req);
+    if (!this.livingMemory) {
+      return { available: false, totalOpen: 0, items: [] };
+    }
+    const parsedLimit = limitRaw ? Number.parseInt(limitRaw, 10) : 50;
+    return this.livingMemory.listOpenObligations({
+      sourceClass,
+      limit: Number.isFinite(parsedLimit) ? parsedLimit : 50,
+    });
   }
 
   @Get('self-model/history')

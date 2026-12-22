@@ -9,7 +9,7 @@ interface RevenueRecordDrawerProps {
   quotes: Quote[];
   currency: string;
   onClose: () => void;
-  onOpenFullEditor: (entity: RecordDetailEntity) => void;
+  onOpenFullEditor: (entity: RecordDetailEntity, id?: string) => void;
 }
 
 export function RevenueRecordDrawer({
@@ -72,7 +72,7 @@ export function RevenueRecordDrawer({
         ]}
         actions={
           <button
-            onClick={() => onOpenFullEditor("invoice")}
+            onClick={() => onOpenFullEditor("invoice", inv.id)}
             className="text-xs font-medium px-3 py-1.5 rounded-lg"
             style={{ background: "hsl(var(--kf-accent1))", color: "hsl(var(--kf-accent1-foreground))" }}
           >
@@ -116,7 +116,7 @@ export function RevenueRecordDrawer({
         ]}
         actions={
           <button
-            onClick={() => onOpenFullEditor("quote")}
+            onClick={() => onOpenFullEditor("quote", q.id)}
             className="text-xs font-medium px-3 py-1.5 rounded-lg"
             style={{ background: "hsl(var(--kf-accent1))", color: "hsl(var(--kf-accent1-foreground))" }}
           >
@@ -136,7 +136,7 @@ export function RevenueRecordDrawer({
       emptyMessage="Detail view will load with the matching record."
       actions={
         <button
-          onClick={() => onOpenFullEditor(entity)}
+          onClick={() => onOpenFullEditor(entity, id)}
           className="text-xs font-medium px-3 py-1.5 rounded-lg"
           style={{ background: "hsl(var(--kf-accent1))", color: "hsl(var(--kf-accent1-foreground))" }}
         >

@@ -36,8 +36,8 @@
  *                       server will record (QuickSaleService: computeDocumentAmounts over the business's
  *                       defaultTaxRate, D-13 cents), before the press; the receipt shows the server's three figures
  *   QSW-12  RED-BEFORE  B1: a rate of none is no tax (the server reads it as 0): the total is the subtotal
- *   QSW-13  RED-BEFORE  B1: a rate the member cannot read (the field withheld, or the read failed): the figure is
- *                       "Subtotal before tax", with a line saying the business's tax is added when the sale is recorded
+ *   QSW-13  RED-BEFORE  B1: a rate that is absent or unreadable (missing from the response, or the read failed): the
+ *                       figure is "Subtotal before tax", with a line saying the business's tax is added when the sale is recorded
  *   QSW-14  RED-BEFORE  N1: a business switch while the screen is open: the items and the write follow the business
  *                       selected now, never the one the screen opened with
  *   QSW-15  RED-BEFORE  N3: a write lost in transit says to check the connection (not the transport's own words)
@@ -126,8 +126,12 @@ interface Call { method: string; path: string; body: unknown }
 interface ServeOptions {
   /** GET /identity/businesses/:b (the business read): its answer; none answers 404. */
   business?: { status: number; body: unknown };
+  /** Optional products list for BIZ (defaults to PRODUCTS). */
+  products?: typeof PRODUCTS;
   /** The quick-sale POST fails in transit (fetch rejects). */
   postFails?: boolean;
+  /** Hold the quick-sale POST until releasePost() is called. */
+  holdPost?: boolean;
 }
 
 /**
@@ -137,6 +141,7 @@ interface ServeOptions {
 function serve(legacy: Legacy, saleAnswers: Array<{ status: number; body: unknown }> = [{ status: 201, body: SALE }], options: ServeOptions = {}) {
   const calls: Call[] = [];
   let release: () => void = () => {};
+  let releasePost: () => void = () => {};
   let sales = 0;
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
@@ -156,10 +161,13 @@ function serve(legacy: Legacy, saleAnswers: Array<{ status: number; body: unknow
     }
     const products = pathname.match(/\/commerce\/businesses\/([^/]+)\/products$/);
     if (products) {
-      const list = products[1] === BIZ_Y ? PRODUCTS_Y : PRODUCTS;
+      const list = products[1] === BIZ_Y ? PRODUCTS_Y : (options.products ?? PRODUCTS);
       return jsonResponse(200, { data: list, total: list.length, page: 1, pageSize: 100, totalPages: 1 });
     }
     if (method === "POST" && /\/marketplace\/businesses\/[^/]+\/quick-sales$/.test(pathname)) {
+      if (options.holdPost) {
+        await new Promise<void>((resolve) => { releasePost = resolve; });
+      }
       if (options.postFails) throw new TypeError("Failed to fetch");
       const answer = saleAnswers[Math.min(sales, saleAnswers.length - 1)];
       sales += 1;
@@ -167,7 +175,7 @@ function serve(legacy: Legacy, saleAnswers: Array<{ status: number; body: unknow
     }
     return jsonResponse(404, { message: "not in this test" });
   }));
-  return { calls, release: () => release() };
+  return { calls, release: () => release(), releasePost: () => releasePost() };
 }
 
 const STORE = { status: 200, body: ["store"] };
@@ -406,13 +414,19 @@ describe("QUICK-SALE-WEB review round 1: the figures shown are the sale's", () =
     expect(receipt).toMatch(/total\s*TTD 47\.25/i);
   });
 
-  it("QSW-11b control: tax is rounded to cents as the server rounds it (half away from zero)", async () => {
-    serve(STORE, [{ status: 201, body: SALE }], { business: taxed(12.5) });
+  it("QSW-11b control (FU-QSW-11B-COMMENT): tax is rounded to cents as the server rounds it (half away from zero)", async () => {
+    serve(STORE, [{ status: 201, body: SALE }], {
+      business: taxed(15),
+      products: [
+        { id: "p_half", name: "Pepper sauce", price: 4.1, currency: "TTD", category: "PRODUCT", isActive: true },
+      ],
+    });
     await mountPage();
     await settle(30);
-    fireEvent.change(qty("Doubles"), { target: { value: "1" } }); // 6.00 x 12.5% = 0.75
-    fireEvent.change(qty("Sorrel juice"), { target: { value: "1" } }); // 18.00 x 12.5% = 2.25
-    expect(summary()).toMatch(/total\s*TTD 20\.25/i);
+    // 4.10 x 15% = 0.615 -> rounds half away from zero to 0.62 (not 0.61); total 4.72.
+    fireEvent.change(qty("Pepper sauce"), { target: { value: "1" } });
+    expect(summary()).toMatch(/tax\s*\(15%\)\s*TTD 0\.62/i);
+    expect(summary()).toMatch(/total\s*TTD 4\.72/i);
   });
 
   it("QSW-12 RED-BEFORE: a business with no rate (none set) pays no tax: the total is the subtotal", async () => {
@@ -425,10 +439,10 @@ describe("QUICK-SALE-WEB review round 1: the figures shown are the sale's", () =
   });
 
   for (const [what, business] of [
-    ["the rate withheld (a member without revenue read)", { status: 200, body: { id: BIZ, name: "Counter Co" } }],
-    ["the business read failed", { status: 403, body: { message: "Forbidden" } }],
+    ["the rate is absent from the business response", { status: 200, body: { id: BIZ, name: "Counter Co" } }],
+    ["the business read is unreadable (failed)", { status: 403, body: { message: "Forbidden" } }],
   ] as const) {
-    it(`QSW-13 RED-BEFORE: ${what}: the figure is the subtotal before tax, and the tax is said to be added`, async () => {
+    it(`QSW-13 RED-BEFORE (FU-QSW-TAX-COMMENT): ${what}: the figure is the subtotal before tax, and the tax is said to be added`, async () => {
       serve(STORE, [{ status: 201, body: SALE }], { business });
       await mountPage();
       await settle(30);
@@ -507,5 +521,69 @@ describe("QUICK-SALE-WEB review round 1: the figures shown are the sale's", () =
     fireEvent.click(confirm());
     await settle(30);
     expect(saleWrites(api.calls)).toHaveLength(0);
+  });
+
+  it("QSW-18 RED-BEFORE (FU-QSW-HIDDEN-QTY-REASON): a refused quantity hidden by search explains why Complete sale is disabled and lets the cashier clear search", async () => {
+    serve(STORE, [{ status: 201, body: SALE }], { business: taxed(null) });
+    await mountPage();
+    await settle(30);
+    fireEvent.change(qty("Doubles"), { target: { value: "1.5" } });
+    fireEvent.change(qty("Sorrel juice"), { target: { value: "1" } });
+    // Filter out Doubles so its inline row error is no longer visible
+    fireEvent.change(screen.getByRole("searchbox", { name: /find an item/i }), { target: { value: "Sorrel" } });
+    expect(screen.queryByRole("spinbutton", { name: /quantity of doubles/i })).toBeNull();
+    expect(confirm().disabled).toBe(true);
+
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toMatch(/Doubles/i);
+    expect(alert.textContent).toMatch(/invalid quantity|hidden by your search/i);
+
+    fireEvent.click(screen.getByRole("button", { name: /clear search/i }));
+    expect(qty("Doubles")).toBeInTheDocument();
+  });
+
+  it("QSW-19 RED-BEFORE (FU-QSW-RATE-STALE): receipt notes when the recorded total differs from the pre-sale estimate (e.g. tax rate changed)", async () => {
+    // Screen mounted seeing 0% tax (estimate TTD 42.00), server recorded 12.5% tax (TTD 47.25)
+    serve(STORE, [{ status: 201, body: SALE_TAXED }], { business: taxed(0) });
+    await mountPage();
+    await settle(30);
+    pick();
+    expect(summary()).toMatch(/total\s*TTD 42\.00/i);
+    fireEvent.click(confirm());
+    await settle(30);
+    const status = screen.getByRole("status").textContent ?? "";
+    expect(status).toMatch(/TTD 47\.25/i);
+    expect(status).toMatch(/changed|estimated.*TTD 42\.00/i);
+  });
+
+  it("QSW-20 RED-BEFORE (FU-QSW-SWITCH-MIDSEND + N3): business switch mid-send keeps the receipt visible and uses the sale business name, never a stale cached business", async () => {
+    window.localStorage.setItem("kf_business_cache", JSON.stringify({ id: "biz_stale_other", name: "Stale Other Co" }));
+    const api = serve(STORE, [{ status: 201, body: SALE }], { business: taxed(null), holdPost: true });
+    const { selectBusiness } = await import("@/lib/workspace");
+    await mountPage();
+    await settle(30);
+    pick();
+    fireEvent.click(confirm());
+    await settle(10);
+
+    // Switch business while the POST /quick-sales is still in flight
+    await act(async () => {
+      selectBusiness(BIZ_Y);
+    });
+    await settle(10);
+
+    // Now the in-flight sale resolves
+    await act(async () => {
+      api.releasePost();
+    });
+    await settle(30);
+
+    // Receipt MUST still be shown instead of silently unmounting the form mid-send
+    expect(screen.getByText(/sale complete/i)).toBeInTheDocument();
+    expect(screen.getByText(/QS-ABC-123/)).toBeInTheDocument();
+    // WhatsApp receipt link must name Counter Co (from GET /identity/businesses/:b), never Stale Other Co
+    const waHref = screen.getByRole("link", { name: /share receipt on whatsapp/i }).getAttribute("href") ?? "";
+    expect(decodeURIComponent(waHref)).toContain("Counter Co");
+    expect(decodeURIComponent(waHref)).not.toContain("Stale Other Co");
   });
 });

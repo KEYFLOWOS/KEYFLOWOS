@@ -87,16 +87,16 @@ function SidebarSection({
     <div className="border-b border-white/[0.06]">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-white/90 hover:bg-white/[0.04] transition-colors"
+        className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-foreground hover:bg-white/[0.04] transition-colors"
       >
         <span className="flex items-center gap-2">
-          <Icon className="w-4 h-4 text-white/50" />
+          <Icon className="w-4 h-4 text-muted-foreground" />
           {title}
         </span>
         {open ? (
-          <ChevronUp className="w-3.5 h-3.5 text-white/40" />
+          <ChevronUp className="w-3.5 h-3.5 text-muted-foreground" />
         ) : (
-          <ChevronDown className="w-3.5 h-3.5 text-white/40" />
+          <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
         )}
       </button>
       <AnimatePresence>
@@ -131,15 +131,15 @@ function BrandInput({
 }) {
   return (
     <div>
-      <label className="text-[11px] text-white/50 mb-1 block">{label}</label>
+      <label className="text-[11px] text-muted-foreground mb-1 block">{label}</label>
       <div className="relative">
-        <Icon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+        <Icon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full bg-white/[0.06] border border-white/[0.08] rounded-lg pl-8 pr-3 py-2 text-sm text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-white/20 transition-colors"
+          className="w-full bg-white/[0.06] border border-white/[0.08] rounded-lg pl-8 pr-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40 transition-colors"
         />
       </div>
     </div>
@@ -168,7 +168,7 @@ function SidebarContent({
               <button
                 key={id}
                 onClick={() => onSelectTemplate(id)}
-                className="w-full flex items-center gap-3 p-2.5 rounded-lg transition-all text-left"
+                className="w-full flex items-center gap-3 p-2.5 rounded-lg transition-colors text-left"
                 style={{
                   backgroundColor: isSelected ? `${branding.primaryColor}15` : "transparent",
                   border: isSelected
@@ -185,7 +185,7 @@ function SidebarContent({
                   <MiniThumb id={id} primaryColor={branding.primaryColor} secondaryColor={branding.secondaryColor} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-white/90 flex items-center gap-1.5">
+                  <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                     {meta.name}
                     {isSelected && (
                       <span
@@ -196,7 +196,7 @@ function SidebarContent({
                       </span>
                     )}
                   </p>
-                  <p className="text-[10px] text-white/40 leading-tight mt-0.5 line-clamp-2">{meta.description}</p>
+                  <p className="text-[10px] text-muted-foreground leading-tight mt-0.5 line-clamp-2">{meta.description}</p>
                 </div>
               </button>
             );
@@ -206,7 +206,7 @@ function SidebarContent({
 
       <SidebarSection title="Brand Colors" icon={Palette} defaultOpen>
         <div>
-          <label className="text-[11px] text-white/50 mb-2 block">Color Presets</label>
+          <label className="text-[11px] text-muted-foreground mb-2 block">Color Presets</label>
           <div className="flex flex-wrap gap-2">
             {PRESET_COLORS.map((preset) => (
               <button
@@ -216,7 +216,7 @@ function SidebarContent({
                   setBrandField("secondaryColor", preset.secondary);
                 }}
                 title={preset.label}
-                className="flex items-center gap-0.5 p-1 rounded-md border transition-all hover:scale-105"
+                className="flex items-center gap-0.5 p-1 rounded-md border transition-colors hover:scale-105"
                 style={{
                   borderColor:
                     branding.primaryColor === preset.primary
@@ -236,36 +236,36 @@ function SidebarContent({
         </div>
         <div className="grid grid-cols-2 gap-3 mt-1">
           <div>
-            <label className="text-[11px] text-white/50 mb-1.5 block">Primary</label>
+            <label className="text-[11px] text-muted-foreground mb-1.5 block">Primary</label>
             <div className="flex items-center gap-2">
               <input
                 type="color"
                 value={branding.primaryColor}
                 onChange={(e) => setBrandField("primaryColor", e.target.value)}
-                className="w-8 h-8 rounded-lg border border-white/10 cursor-pointer bg-transparent"
+                className="w-8 h-8 rounded-lg border border-border cursor-pointer bg-transparent"
               />
               <input
                 type="text"
                 value={branding.primaryColor}
                 onChange={(e) => setBrandField("primaryColor", e.target.value)}
-                className="flex-1 bg-white/[0.06] border border-white/[0.08] rounded-md px-2 py-1.5 text-[11px] text-white/80 font-mono focus:outline-none focus:ring-1 focus:ring-white/20"
+                className="flex-1 bg-white/[0.06] border border-white/[0.08] rounded-md px-2 py-1.5 text-[11px] text-foreground font-mono focus:outline-none focus:ring-1 focus:ring-primary/40"
               />
             </div>
           </div>
           <div>
-            <label className="text-[11px] text-white/50 mb-1.5 block">Secondary</label>
+            <label className="text-[11px] text-muted-foreground mb-1.5 block">Secondary</label>
             <div className="flex items-center gap-2">
               <input
                 type="color"
                 value={branding.secondaryColor}
                 onChange={(e) => setBrandField("secondaryColor", e.target.value)}
-                className="w-8 h-8 rounded-lg border border-white/10 cursor-pointer bg-transparent"
+                className="w-8 h-8 rounded-lg border border-border cursor-pointer bg-transparent"
               />
               <input
                 type="text"
                 value={branding.secondaryColor}
                 onChange={(e) => setBrandField("secondaryColor", e.target.value)}
-                className="flex-1 bg-white/[0.06] border border-white/[0.08] rounded-md px-2 py-1.5 text-[11px] text-white/80 font-mono focus:outline-none focus:ring-1 focus:ring-white/20"
+                className="flex-1 bg-white/[0.06] border border-white/[0.08] rounded-md px-2 py-1.5 text-[11px] text-foreground font-mono focus:outline-none focus:ring-1 focus:ring-primary/40"
               />
             </div>
           </div>
@@ -455,7 +455,7 @@ export function TemplateCustomizer({
                 </div>
                 <div>
                   <h2 className="text-sm font-bold text-white">Template Studio</h2>
-                  <p className="text-[11px] text-white/40">Customize & preview</p>
+                  <p className="text-[11px] text-muted-foreground">Customize & preview</p>
                 </div>
               </div>
             </div>
@@ -474,7 +474,7 @@ export function TemplateCustomizer({
                 <div className="flex gap-2">
                   <button
                     onClick={resetBranding}
-                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-white/70 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] transition-colors"
+                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-muted-foreground bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" /> Reset
                   </button>
@@ -516,7 +516,7 @@ export function TemplateCustomizer({
                     <button
                       key={id}
                       onClick={() => setViewMode(id)}
-                      className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-all"
+                      className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors"
                       title={`${label} (${desc})`}
                       style={{
                         backgroundColor: viewMode === id ? `${branding.primaryColor}20` : "transparent",
@@ -530,7 +530,7 @@ export function TemplateCustomizer({
                   ))}
                 </div>
 
-                <div className="hidden md:flex items-center gap-2 text-xs text-white/40">
+                <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground">
                   <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">
                     {TEMPLATE_META[selectedTemplate].name}
                   </span>
@@ -546,7 +546,7 @@ export function TemplateCustomizer({
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={() => setMobileDrawerOpen(true)}
-                  className="lg:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-white/70 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.06] transition-colors"
+                  className="lg:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted-foreground bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.06] transition-colors"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Customize</span>
@@ -560,9 +560,9 @@ export function TemplateCustomizer({
                   <Printer className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Print</span>
                 </button>
-                <button
+                <button aria-label="Close"
                   onClick={onClose}
-                  className="p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors"
+                  className="p-2 rounded-lg text-muted-foreground hover:text-white hover:bg-white/[0.06] transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -581,22 +581,22 @@ export function TemplateCustomizer({
                 >
                   {viewMode === "mobile" && (
                     <div className="flex items-center justify-center gap-2 mb-4">
-                      <Smartphone className="w-3.5 h-3.5 text-white/30" />
-                      <span className="text-xs text-white/30">Mobile Preview (375px)</span>
+                      <Smartphone className="w-3.5 h-3.5 text-muted-foreground" />
+                      <span className="text-xs text-muted-foreground">Mobile Preview (375px)</span>
                     </div>
                   )}
                   {viewMode === "print" && (
                     <div className="flex items-center justify-center gap-2 mb-4">
-                      <Printer className="w-3.5 h-3.5 text-white/30" />
-                      <span className="text-xs text-white/30">Print Preview (A4)</span>
+                      <Printer className="w-3.5 h-3.5 text-muted-foreground" />
+                      <span className="text-xs text-muted-foreground">Print Preview (A4)</span>
                     </div>
                   )}
 
                   {viewMode === "mobile" && (
                     <div className="relative mx-auto" style={{ maxWidth: "420px" }}>
                       <div className="absolute -inset-4 rounded-[2.5rem] border-2 border-white/[0.08] bg-black/30 pointer-events-none z-0 hidden sm:block">
-                        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-1.5 rounded-full bg-white/10" />
-                        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-white/10" />
+                        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-1.5 rounded-full bg-muted/60" />
+                        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-muted/60" />
                       </div>
                       <div className="relative z-10 rounded-2xl sm:rounded-none overflow-hidden">
                         <PreviewFrame
@@ -647,7 +647,7 @@ export function TemplateCustomizer({
                     <button
                       key={id}
                       onClick={() => handleSelectTemplate(id)}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all shrink-0"
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors shrink-0"
                       style={{
                         backgroundColor: isSelected ? `${branding.primaryColor}20` : "rgba(255,255,255,0.04)",
                         color: isSelected ? branding.primaryColor : "rgba(255,255,255,0.6)",
@@ -664,7 +664,7 @@ export function TemplateCustomizer({
                   <button
                     onClick={handleSave}
                     disabled={savingBranding}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-white transition-all shrink-0"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-white transition-colors shrink-0"
                     style={{ backgroundColor: branding.primaryColor }}
                   >
                     {savingBranding ? (
@@ -702,12 +702,12 @@ export function TemplateCustomizer({
                 >
                   <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <SlidersHorizontal className="w-4 h-4 text-white/50" />
+                      <SlidersHorizontal className="w-4 h-4 text-muted-foreground" />
                       <span className="text-sm font-semibold text-white">Customize</span>
                     </div>
                     <button
                       onClick={() => setMobileDrawerOpen(false)}
-                      className="p-1.5 rounded-lg text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors"
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-white hover:bg-white/[0.06] transition-colors"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -729,7 +729,7 @@ export function TemplateCustomizer({
                       <div className="flex gap-2">
                         <button
                           onClick={resetBranding}
-                          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-medium text-white/70 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] transition-colors"
+                          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-medium text-muted-foreground bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] transition-colors"
                         >
                           <RotateCcw className="w-3.5 h-3.5" /> Reset
                         </button>
@@ -810,7 +810,7 @@ function MiniThumb({
   return (
     <div className="w-full h-full p-1.5">
       <div className="flex justify-between mb-1">
-        <div className="h-0.5 w-4 bg-gray-800 rounded-full" />
+        <div className="h-0.5 w-4 bg-muted rounded-full" />
         <div className="h-0.5 w-3 bg-gray-200 rounded-full" />
       </div>
       <div className="w-2 h-px mb-1" style={{ backgroundColor: primaryColor }} />

@@ -98,15 +98,26 @@ export function classifyConstitutionEntries(entries, prodSources, rootDir = ROOT
     totalClauses: entries.length,
     enforcedInCodeTotal: 0,
     wiredRuntimeAppOrPkg: 0,
+    schemaOrSqlEnforced: 0,
     ciOrScriptEnforced: 0,
+    jsonOnlyPaperGreen: [],
     unwiredRuntimeFiles: [],
     testOrFixtureOnlyProductionFiles: [],
     missingProductionFiles: [],
+    proofDepthCounts: {},
+    enforceabilityClassCounts: {},
   };
 
   const callerCache = new Map();
 
   for (const entry of entries) {
+    if (entry.proofDepth) {
+      result.proofDepthCounts[entry.proofDepth] = (result.proofDepthCounts[entry.proofDepth] ?? 0) + 1;
+    }
+    if (entry.enforceabilityClass) {
+      result.enforceabilityClassCounts[entry.enforceabilityClass] =
+        (result.enforceabilityClassCounts[entry.enforceabilityClass] ?? 0) + 1;
+    }
     if (entry.status !== 'ENFORCED_IN_CODE') continue;
     result.enforcedInCodeTotal += 1;
     const pf = Array.isArray(entry.productionFiles) ? entry.productionFiles : [];
@@ -118,15 +129,14 @@ export function classifyConstitutionEntries(entries, prodSources, rootDir = ROOT
     const runtimePfs = pf.filter(
       (p) => (p.startsWith('apps/') || p.startsWith('packages/')) && !TEST_PATH_RE.test(p),
     );
+    const codeRuntimePfs = runtimePfs.filter((p) => /\.(ts|tsx|js|mjs)$/.test(p));
+    const schemaRuntimePfs = runtimePfs.filter((p) => /\.(prisma|sql)$/.test(p));
+    const jsonOnlyRuntimePfs = runtimePfs.filter((p) => /\.(json|yaml|yml)$/.test(p));
     const ciPfs = pf.filter((p) => p.startsWith('scripts/') || p.startsWith('.github/'));
 
-    if (runtimePfs.length > 0) {
+    if (codeRuntimePfs.length > 0) {
       let hasLive = false;
-      for (const p of runtimePfs) {
-        if (/\.(prisma|sql|json|yaml|yml)$/.test(p)) {
-          hasLive = true;
-          continue;
-        }
+      for (const p of codeRuntimePfs) {
         if (!callerCache.has(p)) {
           callerCache.set(p, countRuntimeCallers(p, prodSources));
         }
@@ -137,10 +147,15 @@ export function classifyConstitutionEntries(entries, prodSources, rootDir = ROOT
       if (hasLive) {
         result.wiredRuntimeAppOrPkg += 1;
       } else {
-        result.unwiredRuntimeFiles.push({ ruleId: entry.ruleId, productionFiles: runtimePfs });
+        result.unwiredRuntimeFiles.push({ ruleId: entry.ruleId, productionFiles: codeRuntimePfs });
       }
+    } else if (schemaRuntimePfs.length > 0) {
+      result.schemaOrSqlEnforced += 1;
     } else if (ciPfs.length > 0) {
       result.ciOrScriptEnforced += 1;
+    } else if (jsonOnlyRuntimePfs.length > 0) {
+      // Anti-False-Green (Wave B): declarative JSON/YAML alone never proves live runtime enforcement
+      result.jsonOnlyPaperGreen.push({ ruleId: entry.ruleId, productionFiles: jsonOnlyRuntimePfs });
     } else {
       result.testOrFixtureOnlyProductionFiles.push({ ruleId: entry.ruleId, productionFiles: pf });
     }
@@ -243,7 +258,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log('=== KEYFLOWOS Enforcement Truth & Live-Caller Audit ===');
     console.log(`Scanned runtime non-test source files: ${report.scannedRuntimeFiles}`);
     console.log(
-      `Living Constitution (529): ${ca.wiredRuntimeAppOrPkg} wired runtime | ${ca.ciOrScriptEnforced} CI-gated | ${ca.unwiredRuntimeFiles.length} registry-only (0 callers) | ${ca.testOrFixtureOnlyProductionFiles.length} test/fixture-only`,
+      `Living Constitution (${ca.totalClauses}): ${ca.wiredRuntimeAppOrPkg} wired runtime | ${ca.schemaOrSqlEnforced} schema/SQL | ${ca.ciOrScriptEnforced} CI-gated | ${ca.jsonOnlyPaperGreen.length} json-only paper-green | ${ca.unwiredRuntimeFiles.length} registry-only (0 callers) | ${ca.testOrFixtureOnlyProductionFiles.length} test/fixture-only`,
     );
     console.log('Ratchet Debt:', JSON.stringify(report.ratchetDebt));
     console.log(

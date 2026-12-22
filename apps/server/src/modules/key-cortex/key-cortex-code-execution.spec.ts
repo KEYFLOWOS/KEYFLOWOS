@@ -107,9 +107,9 @@ describe('repository-wide', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('the sandbox syntax check compiles without invoking', () => {
+  it('the sandbox syntax check validates statically without dynamic Function compilation', () => {
     const src = code(read('key-cortex-sandbox.service.ts'));
-    expect(src).toMatch(/new Function\(code\);/); // present
-    expect(src).not.toMatch(/=\s*new Function\(code\)/); // but never captured
+    expect(src).toMatch(/private validateSyntax\(/);
+    expect(src).not.toMatch(/new Function\s*\(/);
   });
 });

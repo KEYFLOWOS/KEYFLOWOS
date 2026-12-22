@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { exactRoundMoney, exactSubtractMoney, exactSumMoney } from '../../core/finance/exact-money';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LedgerBalanceService, type AccountBalance } from '../finance/ledger-balance.service';
 import { normalizeCurrency } from '../finance/posting.service';
@@ -474,22 +475,26 @@ export class LedgerReportingService {
 
     const toLines = (m: Bucket): PnlAccountLine[] =>
       Array.from(m.entries())
-        .map(([id, v]) => ({ accountId: id, name: v.name, systemKey: v.systemKey, amount: +v.amount.toFixed(2) }))
+        .map(([id, v]) => ({ accountId: id, name: v.name, systemKey: v.systemKey, amount: exactRoundMoney(v.amount) }))
         .filter((r) => Math.abs(r.amount) >= 0.005);
 
     const operatingCashByAccount = Array.from(opCash.entries())
-      .map(([id, v]) => ({
-        accountId: id,
-        name: v.name,
-        systemKey: v.systemKey,
-        inflow: +v.inflow.toFixed(2),
-        outflow: +v.outflow.toFixed(2),
-        net: +(v.inflow - v.outflow).toFixed(2),
-      }))
+      .map(([id, v]) => {
+        const inflow = exactRoundMoney(v.inflow);
+        const outflow = exactRoundMoney(v.outflow);
+        return {
+          accountId: id,
+          name: v.name,
+          systemKey: v.systemKey,
+          inflow,
+          outflow,
+          net: exactSubtractMoney(inflow, outflow),
+        };
+      })
       // Absolute: a reversed refund alone in a period reads as a negative outflow (V1-81).
       .filter((r) => Math.abs(r.inflow) >= 0.005 || Math.abs(r.outflow) >= 0.005);
-    const operatingCashIn = +operatingCashByAccount.reduce((s, r) => s + r.inflow, 0).toFixed(2);
-    const operatingCashOut = +operatingCashByAccount.reduce((s, r) => s + r.outflow, 0).toFixed(2);
+    const operatingCashIn = exactSumMoney(operatingCashByAccount.map((r) => r.inflow));
+    const operatingCashOut = exactSumMoney(operatingCashByAccount.map((r) => r.outflow));
 
     return {
       income: toLines(income),

@@ -23,6 +23,7 @@ import {
   verifyEvidence,
 } from "@/lib/client";
 import { getStoredBusinessId, getCachedUser } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 12 },
@@ -104,11 +105,12 @@ function EvidencePage() {
     }
     setVerifyingId(showVerify);
     try {
-      await verifyEvidence(showVerify, { verifierId: user.id });
+      const res = await verifyEvidence(showVerify, { verifierId: user.id });
+      if (showRefusal(res, { what: "verify this evidence" })) return;
       toast.success("Evidence verified");
       setShowVerify(null);
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Verification failed");
     } finally {
       setVerifyingId(null);

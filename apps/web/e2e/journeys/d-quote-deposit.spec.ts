@@ -7,9 +7,11 @@ import {
   expectMoneyOverviewLoaded,
   expectSalesFiguresLoaded,
   expectTodayLoaded,
+  memberOf,
   openNewQuoteSheet,
   press,
   settle,
+  signedInContext,
   type Tenant,
 } from "./journey-helpers";
 import { amountAfter } from "./journey-text";
@@ -24,7 +26,10 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
  *   D1  KEY on (@ai-on): pasting a customer's WhatsApp message into New quote
  *       drafts the lines from the real catalog. KEY off: the manual form does the
  *       same job (and under KEY_DISABLED no paste box renders).
- *   D2  Edit a draft quote.
+ *   D2  Edit a draft quote (extended by FU-QES-JOURNEY-D2-EXTENSION: detail Edit
+ *       door, quantity + notes, 0.00 line preserved, clearing notes & expiry,
+ *       archived catalog item marker + clear/save, trashed customer, double-tap
+ *       single request, and revenue-read refusal).
  *   D3  'WhatsApp' opens a chat with the customer's own number and the tokenized
  *       /quote/<token> link; 'Copy link' works; no Gmail is needed
  *       (whatsapp ruling D-153: wa.me only).
@@ -76,7 +81,7 @@ const auth = (t: Tenant) => ({ Authorization: `Bearer ${t.token}` });
 async function api<T = Record<string, unknown>>(
   request: APIRequestContext,
   owner: Tenant,
-  method: "GET" | "POST" | "PATCH",
+  method: "GET" | "POST" | "PATCH" | "DELETE",
   path: string,
   data?: unknown,
   expected?: number,
@@ -103,6 +108,7 @@ interface Quote {
   discountAmount: number;
   total: number;
   notes: string | null;
+  expiryDate?: string | null;
   invoiceId: string | null;
   viewToken: string | null;
   items: Array<{ description: string; quantity: number; unitPrice: number; productId?: string | null }>;
@@ -351,23 +357,159 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     });
   });
 
-  test("D2 edit a draft quote", async ({ page, request, owner }) => {
-    test.setTimeout(4 * 60_000);
+  test("D2 edit a draft quote", async ({ page, request, owner, browser }) => {
+    test.setTimeout(6 * 60_000);
     const customer = await seedCustomer(request, owner);
-    const quote = await seedQuote(request, owner, customer.id, "DRAFT");
-    await openQuotes(page);
-    const row = await rowOf(page, quote.quoteNumber);
-    const edit = await findRowAction(page, row, /^edit/i);
-    expect(edit, `the draft ${quote.quoteNumber} offers Edit (offers: ${JSON.stringify(await rowActionNames(page, row))})`).not.toBeNull();
-    await edit!.click();
-    const sheet = page.getByRole("dialog", { name: /edit quote/i });
-    await expect(sheet).toBeVisible();
-    await sheet.getByPlaceholder(/notes/i).fill("Deposit 40% to confirm");
-    const saved = page.waitForResponse((r) => r.request().method() === "PATCH" && new URL(r.url()).pathname.endsWith(`/quotes/${quote.id}`));
-    await sheet.getByRole("button", { name: /^(update|save)/i }).click();
-    expect((await saved).status()).toBe(200);
-    const read = await api<Quote>(request, owner, "GET", `/commerce/businesses/${owner.businessId}/quotes/${quote.id}`);
-    expect(read.notes).toBe("Deposit 40% to confirm");
+    const archivedItem = await api<{ id: string; name: string }>(request, owner, "POST", `/commerce/businesses/${owner.businessId}/products`, {
+      name: `Sponge ${stamp()}`,
+      price: 45,
+      currency: owner.currency,
+      category: "PRODUCT",
+    });
+
+    const patchQuote = (id: string) => (r: { request(): { method(): string }; url(): string }) =>
+      r.request().method() === "PATCH" && new URL(r.url()).pathname.endsWith(`/quotes/${id}`);
+
+    const readQuote = (id: string) =>
+      api<Quote>(request, owner, "GET", `/commerce/businesses/${owner.businessId}/quotes/${id}`);
+
+    const openEditorFromDetail = async (p: Page, quoteNumber: string): Promise<Locator> => {
+      await openQuotes(p);
+      const row = await rowOf(p, quoteNumber);
+      await row.getByText(quoteNumber, { exact: true }).first().click();
+      const editFromDetail = p.getByRole("button", { name: /^edit quote$/i }).filter({ visible: true }).first();
+      await expect(editFromDetail, `draft ${quoteNumber} detail offers "Edit quote"`).toBeVisible();
+      await editFromDetail.click();
+      const sheet = p.getByRole("dialog", { name: /edit quote/i });
+      await expect(sheet, `the Edit quote sheet opens for ${quoteNumber}`).toBeVisible();
+      return sheet;
+    };
+
+    const quote = await api<Quote>(request, owner, "POST", `/commerce/businesses/${owner.businessId}/quotes`, {
+      contactId: customer.id,
+      currency: owner.currency,
+      expiryDate: "2099-06-30",
+      items: [
+        { description: archivedItem.name, quantity: 1, unitPrice: 45, productId: archivedItem.id },
+        { description: "Free delivery", quantity: 1, unitPrice: 0 },
+      ],
+      notes: "Initial draft note",
+    });
+
+    await test.step("open from detail 'Edit quote', change quantity & notes, preserve 0.00 line, and double-tap Update sends one PATCH", async () => {
+      const sheet = await openEditorFromDetail(page, quote.quoteNumber);
+      const qtyInput = sheet.locator('input[type="number"]').first();
+      await qtyInput.fill("3");
+      await sheet.getByPlaceholder(/notes/i).fill("Deposit 40% to confirm");
+
+      let patchCount = 0;
+      const countPatch = (req: { method(): string; url(): string }) => {
+        if (req.method() === "PATCH" && new URL(req.url()).pathname.endsWith(`/quotes/${quote.id}`)) {
+          patchCount += 1;
+        }
+      };
+      page.on("request", countPatch);
+      try {
+        const saved = page.waitForResponse(patchQuote(quote.id));
+        const updateBtn = sheet.getByRole("button", { name: /^(update|save)/i });
+        await Promise.all([updateBtn.click(), updateBtn.click({ force: true }).catch(() => {})]);
+        expect((await saved).status()).toBe(200);
+        await expect(sheet).toBeHidden();
+      } finally {
+        page.off("request", countPatch);
+      }
+
+      expect(patchCount, "tapping Update twice sends a single PATCH").toBe(1);
+      const read = await readQuote(quote.id);
+      expect(read.notes).toBe("Deposit 40% to confirm");
+      expect(Number(read.total)).toBe(135);
+      expect(read.items.map((i) => ({ description: i.description, quantity: Number(i.quantity), unitPrice: Number(i.unitPrice) }))).toEqual([
+        { description: archivedItem.name, quantity: 3, unitPrice: 45 },
+        { description: "Free delivery", quantity: 1, unitPrice: 0 },
+      ]);
+      const updatedRow = await rowOf(page, quote.quoteNumber);
+      await expect(updatedRow, "the row total reflects the new quantity").toContainText("135");
+    });
+
+    await test.step("clear notes and expiry; both stay empty after reload", async () => {
+      const sheet = await openEditorFromDetail(page, quote.quoteNumber);
+      await sheet.getByPlaceholder(/notes/i).fill("");
+      const expiryInput = sheet.locator('input[type="date"]').first();
+      await expiryInput.fill("");
+      const saved = page.waitForResponse(patchQuote(quote.id));
+      await sheet.getByRole("button", { name: /^(update|save)/i }).click();
+      expect((await saved).status()).toBe(200);
+      await expect(sheet).toBeHidden();
+
+      await page.reload();
+      const reloaded = await readQuote(quote.id);
+      expect(reloaded.notes ?? "").toBe("");
+      expect(reloaded.expiryDate ?? null).toBeNull();
+    });
+
+    await test.step("archived catalog item shows '(no longer in the catalog)', saves linked, and 'Select product...' clears productId", async () => {
+      await api(request, owner, "DELETE", `/commerce/businesses/${owner.businessId}/products/${archivedItem.id}`);
+
+      const sheet = await openEditorFromDetail(page, quote.quoteNumber);
+      const linePicker = sheet.locator("select").filter({ has: page.locator(`option[value="${archivedItem.id}"]`) }).first();
+      await expect(linePicker, "the line picker keeps the archived item option").toBeVisible();
+      const selectedLabel = await linePicker.evaluate((el) => (el as HTMLSelectElement).selectedOptions[0]?.textContent ?? "");
+      expect(selectedLabel).toContain("(no longer in the catalog)");
+
+      await sheet.getByPlaceholder(/notes/i).fill("Still linked to archived item");
+      const savedLinked = page.waitForResponse(patchQuote(quote.id));
+      await sheet.getByRole("button", { name: /^(update|save)/i }).click();
+      expect((await savedLinked).status()).toBe(200);
+      await expect(sheet).toBeHidden();
+      const afterLinked = await readQuote(quote.id);
+      expect(afterLinked.items[0]?.productId).toBe(archivedItem.id);
+
+      const sheet2 = await openEditorFromDetail(page, quote.quoteNumber);
+      const linePicker2 = sheet2.locator("select").filter({ has: page.locator(`option[value="${archivedItem.id}"]`) }).first();
+      await linePicker2.selectOption("");
+      const savedCleared = page.waitForResponse(patchQuote(quote.id));
+      await sheet2.getByRole("button", { name: /^(update|save)/i }).click();
+      expect((await savedCleared).status()).toBe(200);
+      await expect(sheet2).toBeHidden();
+      const afterCleared = await readQuote(quote.id);
+      expect(afterCleared.items[0]?.productId ?? null).toBeNull();
+      expect(afterCleared.items[0]?.description).toBe(archivedItem.name);
+    });
+
+    await test.step("trashed customer: the draft still edits and saves", async () => {
+      await api(request, owner, "DELETE", `/crm/businesses/${owner.businessId}/contacts/${customer.id}`);
+
+      const sheet = await openEditorFromDetail(page, quote.quoteNumber);
+      await sheet.getByPlaceholder(/notes/i).fill("Edited after customer trashed");
+      const saved = page.waitForResponse(patchQuote(quote.id));
+      await sheet.getByRole("button", { name: /^(update|save)/i }).click();
+      expect((await saved).status()).toBe(200);
+      await expect(sheet).toBeHidden();
+      const read = await readQuote(quote.id);
+      expect(read.notes).toBe("Edited after customer trashed");
+    });
+
+    await test.step("revenue-read member: Update returns 403, keeps the sheet open, and states the permission reason", async () => {
+      const reader = await memberOf(request, owner, "sales reader", { role: "STAFF", scopes: { revenue: "read", crm: "read" } });
+      const context = await signedInContext(browser, reader);
+      try {
+        const readerPage = await context.newPage();
+        const sheet = await openEditorFromDetail(readerPage, quote.quoteNumber);
+        await sheet.getByPlaceholder(/notes/i).fill("Unauthorized edit attempt");
+        const refused = readerPage.waitForResponse(patchQuote(quote.id));
+        await sheet.getByRole("button", { name: /^(update|save)/i }).click();
+        expect((await refused).status(), "revenue-read member PATCH is refused 403").toBe(403);
+        await expect(sheet, "the Edit quote sheet stays open on 403 refusal").toBeVisible();
+        const reason = sheet
+          .getByRole("alert")
+          .or(readerPage.locator("[data-sonner-toast], [role=alert]").filter({ hasText: /permission|no access|not allowed|write access|ask the owner/i }))
+          .filter({ visible: true })
+          .first();
+        await expect(reason, "the refusal shows the permission reason").toBeVisible();
+      } finally {
+        await context.close();
+      }
+    });
   });
 
   test("D3 'WhatsApp' opens the customer's own number with the /quote/<token> link; 'Copy link' works; no Gmail needed", async ({ page, request, owner }) => {
@@ -516,7 +658,7 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     const IN = /money in|revenue|received|collected/i;
     const CASH = /\bcash(?: balance| on hand)?\b/i;
     // The Pulse says "This month's profit", Money > Overview "Net Profit (MTD)": payments received less expenses.
-    const PROFIT = /this month's profit|net profit/i;
+    const PROFIT = /this month['\u2019]s profit|net profit/i;
     // FU-L-066 (C15): Money is read on Money > Overview, not the /app/money index NAV-A2 made of it; Today is read on
     // its Pulse. Neither carries a revenue figure (the Pulse ruling: cash, owed to you, you owe, this month's profit,
     // safe to spend; the Overview equals it), so there the 400 deposit is read as the cash it brought in and as this

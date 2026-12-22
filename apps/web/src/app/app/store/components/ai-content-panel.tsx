@@ -241,7 +241,7 @@ export function AiContentPanel({
                 type="button"
                 onClick={() => generate(a.id)}
                 disabled={loading}
-                className="flex items-start gap-2 px-3 py-2.5 rounded-xl text-left transition-all min-h-[52px]"
+                className="flex items-start gap-2 px-3 py-2.5 rounded-xl text-left transition-colors min-h-[52px]"
                 style={{
                   background: isActive ? `${a.color}12` : "hsl(var(--kf-muted)/0.08)",
                   border: isActive ? `1px solid ${a.color}30` : "1px solid hsl(var(--kf-border)/0.3)",
@@ -304,7 +304,7 @@ export function AiContentPanel({
                 <button
                   type="button"
                   onClick={() => { onApplyFaq(faqResult.faqs); setAppliedFaq(true); setFaqAdded(true); setTimeout(() => setAppliedFaq(false), 3000); }}
-                  className="w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 min-h-[40px] transition-all"
+                  className="w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 min-h-[40px] transition-colors"
                   style={{ background: appliedFaq ? "hsl(var(--kf-success)/0.12)" : "hsl(var(--kf-accent2))", color: appliedFaq ? "hsl(var(--kf-success))" : "white" }}
                 >
                   {appliedFaq ? <><Check className="w-4 h-4" /> Applied!</> : <><Sparkles className="w-4 h-4" /> Add All to FAQ</>}
@@ -321,7 +321,7 @@ export function AiContentPanel({
                 <div className="space-y-1">
                   {seoResult.metaTitleOptions.map((t, i) => (
                     <button key={i} type="button" onClick={() => setSelectedSeoTitle(t)}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs transition-all"
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs transition-colors"
                       style={{ background: selectedSeoTitle === t ? "hsl(var(--kf-accent1)/0.1)" : "hsl(var(--kf-muted)/0.08)", border: `1px solid ${selectedSeoTitle === t ? "hsl(var(--kf-accent1)/0.3)" : "hsl(var(--kf-border)/0.3)"}`, color: selectedSeoTitle === t ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-foreground)/0.8)" }}
                     >
                       <span className="flex-1">{t}</span>
@@ -335,7 +335,7 @@ export function AiContentPanel({
                 <div className="space-y-1">
                   {seoResult.metaDescOptions.map((d, i) => (
                     <button key={i} type="button" onClick={() => setSelectedSeoDesc(d)}
-                      className="w-full flex items-start gap-2 px-3 py-2 rounded-xl text-left text-xs transition-all"
+                      className="w-full flex items-start gap-2 px-3 py-2 rounded-xl text-left text-xs transition-colors"
                       style={{ background: selectedSeoDesc === d ? "hsl(var(--kf-accent1)/0.1)" : "hsl(var(--kf-muted)/0.08)", border: `1px solid ${selectedSeoDesc === d ? "hsl(var(--kf-accent1)/0.3)" : "hsl(var(--kf-border)/0.3)"}`, color: selectedSeoDesc === d ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-foreground)/0.8)" }}
                     >
                       <span className="flex-1 text-left">{d}</span>
@@ -348,7 +348,7 @@ export function AiContentPanel({
                 <button
                   type="button"
                   onClick={() => { onApplySeo({ metaTitle: selectedSeoTitle, metaDescription: selectedSeoDesc }); setAppliedSeo(true); setTimeout(() => setAppliedSeo(false), 3000); }}
-                  className="w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 min-h-[40px] transition-all"
+                  className="w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 min-h-[40px] transition-colors"
                   style={{ background: appliedSeo ? "hsl(var(--kf-success)/0.12)" : "hsl(var(--kf-accent1))", color: appliedSeo ? "hsl(var(--kf-success))" : "white" }}
                 >
                   {appliedSeo ? <><Check className="w-4 h-4" /> Applied!</> : <><Search className="w-4 h-4" /> Apply SEO Settings</>}

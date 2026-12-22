@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 // ============================================================================
 // KEY CORTEX EXECUTOR SERVICE
 // Real Action Execution with Approval Gates, Audit Logging & Rollback
@@ -84,7 +85,7 @@ function auditJson(value: unknown): Prisma.InputJsonValue | null {
       return { _truncated: true, _size: text.length, _preview: text.slice(0, 500) };
     }
     return JSON.parse(text) as Prisma.InputJsonValue;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('key-cortex-executor.service', __nfErr);
     return { _error: 'Could not serialize payload' };
   }
 }
@@ -855,7 +856,7 @@ export class KeyCortexExecutorService {
     let policy: ApprovalPolicy;
     try {
       policy = await this.fetchApprovalPolicy(businessId, userId);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-executor.service', __nfErr);
       // Default to supervised if we can't determine
       policy = {
         autonomyLevel: 'supervised',
@@ -1480,7 +1481,7 @@ export class KeyCortexExecutorService {
       }
 
       return null;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-executor.service', __nfErr);
       return null;
     }
   }
@@ -1576,7 +1577,7 @@ export class KeyCortexExecutorService {
       try {
         const parsed = JSON.parse(value);
         return Array.isArray(parsed) ? parsed : [];
-      } catch {
+      } catch (__nfErr) { logNonFatalError('key-cortex-executor.service', __nfErr);
         return value.split(',').map((s) => s.trim());
       }
     }
@@ -1590,7 +1591,7 @@ export class KeyCortexExecutorService {
     if (typeof value === 'string') {
       try {
         return JSON.parse(value) as Record<string, number>;
-      } catch {
+      } catch (__nfErr) { logNonFatalError('key-cortex-executor.service', __nfErr);
         return {};
       }
     }

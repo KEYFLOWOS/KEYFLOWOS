@@ -97,7 +97,7 @@ export function useChannelHealth(businessId: string | null): ChannelHealthData {
       if (summRes.data) setSummary(summRes.data);
       if (socialRes.data) setSocialConnections(Array.isArray(socialRes.data) ? socialRes.data : []);
       if (oauthRes.data && typeof oauthRes.data === "object") setOauthAvailability(oauthRes.data as Record<string, boolean>);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-channel-health] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // silently handle
     }
     setLoading(false);
