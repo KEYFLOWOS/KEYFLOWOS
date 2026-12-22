@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T21:05:32Z",
+  "repoMainCommit": "69c624b4f",
+  "notes": "Absorbed 8 updated origin/main markdown files from PR #998 (2e07801d5, merged 2026-12-22T20:13:12Z, docs/d414-owner-rulings-17-oqs; 15 files, checks 32 SUCCESS / 8 SKIPPED): docs/reconstruction/BUILD-MAP-001.md (DELTA-00165 -> C02.3/C02.12 C02-r9, verbatim D-414 resolving 17 OQ items; WORK-LEDGER.json open 48->31, answered 123->140) and 7 handoff docs under docs/reconstruction/handoff/ (DELTA-00166..DELTA-00172 -> C06.29 C06-r178). Also synthesized PR #801 (69c624b4f, merged 2026-12-22T20:51:16Z, refactor/dm08e-crm-commerce-ledger-monoliths, 9 .ts files +3,295/-2,738, checks 31 SUCCESS / 8 SKIPPED) into C06-r178. Diff 658da481b..69c624b4f has 0 new forwardRef, 0 new bare catch {}, catch( +24/-24 net 0, .catch( +6/-6 net 0. privacyClean=true for all 8 files ('sk-' regex hit verified benign substring in 'triage-risk-floor.spec.ts').",
+  "verifiedCount": 8,
+  "entries": [
+    {
+      "deltaId": "DELTA-00165",
+      "path": "docs/reconstruction/BUILD-MAP-001.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "427d12f3f7e0bb2988cef81831e5d6dd031c3e31bf84bbd3be70a9d373ea3676",
+      "bytes": 350234,
+      "supersedes": "DELTA-00120",
+      "sections": [
+        "C02.3",
+        "C02.12"
+      ],
+      "chapterFile": "constitution/chapters/C02-governance-and-decisions.md",
+      "chapterRevision": "C02-r9",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Appends verbatim owner ruling D-414 (OWNER-DIR-OQ-BATCH-2026-12-21, #273#issuecomment-7917606700) resolving 17 open OQ items across spend/AI metering, dispatch E3, authority matrix E4, healthcare/pilot boundaries, Today queue permissions, and attached_assets Drive archival."
+    },
+    {
+      "deltaId": "DELTA-00166",
+      "path": "docs/reconstruction/handoff/BOARD.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "bf37b37e9a88c8bfd7a9121a1b2ae7858acef3c0a77243b591fb6af95ff4c506",
+      "bytes": 172236,
+      "supersedes": "DELTA-00137",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r178",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Regenerated BOARD.md reflecting PR #998 D-414 rulings and main@b27f53f6."
+    },
+    {
+      "deltaId": "DELTA-00167",
+      "path": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "60ff548d80bf53c76a433fc54befc4654d594298ca1b02948df7810abd2204c3",
+      "bytes": 434074,
+      "supersedes": "DELTA-00138",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r178",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Regenerated MASTER-TIMELINE.md reflecting PR #998 D-414 rulings."
+    },
+    {
+      "deltaId": "DELTA-00168",
+      "path": "docs/reconstruction/handoff/NEXT.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "75472a36c649f162932bfe3fabe816f7aa33177c44fc015325d142c7289d356d",
+      "bytes": 13360,
+      "supersedes": "DELTA-00139",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r178",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Regenerated NEXT.md reflecting PR #998 D-414 unblocked queue."
+    },
+    {
+      "deltaId": "DELTA-00169",
+      "path": "docs/reconstruction/handoff/PACKET-MAP.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "f61a86692d9f34f689eeb63c28550588160dab2d05b888689d6fb0c9f1a4350b",
+      "bytes": 413580,
+      "supersedes": "DELTA-00140",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r178",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Regenerated PACKET-MAP.md reflecting PR #998 D-414 rulings."
+    },
+    {
+      "deltaId": "DELTA-00170",
+      "path": "docs/reconstruction/handoff/PROGRAMME-STATUS.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "8c65e676a54684b9283176895152ff8ca042cb267195e3cb94862719c5680fce",
+      "bytes": 2051,
+      "supersedes": "DELTA-00141",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r178",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Regenerated PROGRAMME-STATUS.md: whole programme 566/1,277 packets (39.7% claimed, 39.3% proven by points); v1 360/396 done (91.9% pts), 3 in-progress, 33 todo."
+    },
+    {
+      "deltaId": "DELTA-00171",
+      "path": "docs/reconstruction/handoff/ROADMAP.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "3998f40e60fc261fd1392034130e8a6041cb22c1b59672d3d1848594de5c7a7f",
+      "bytes": 11932,
+      "supersedes": "DELTA-00142",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r178",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Regenerated ROADMAP.md reflecting PR #998 D-414 rulings."
+    },
+    {
+      "deltaId": "DELTA-00172",
+      "path": "docs/reconstruction/handoff/V1-STATUS.md",
+      "prNumber": 998,
+      "mergeCommit": "2e07801d5",
+      "format": "md",
+      "sha256": "8d2a4c8b35a8837dc5050937a67c9228a8fc328e3d635731f4d09986e1774b28",
+      "bytes": 5388,
+      "supersedes": "DELTA-00143",
+      "sections": [
+        "C06.29"
+      ],
+      "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+      "chapterRevision": "C06-r178",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Regenerated V1-STATUS.md: done 351->360/396 (514.5->524.5 pts, 90.2%->91.9%), in-progress 3 (5 pts, 0.9%), todo 42->33 (51->41 pts, 8.9%->7.2%)."
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "Shallow/divergent base caused lc_sync.py scan to report origin/main .md drift added=0, modified=0; direct git diff 658da481b..69c624b4f -- '*.md' detected all 8 updated files from PR #998 and ingested them via tools/lc_sync.py ingest as DELTA-00165..DELTA-00172.",
+    "Supersedes pointers computed by lc_sync.py ingest correctly point BOARD..V1-STATUS to DELTA-00137..DELTA-00143 (PR #1005) and BUILD-MAP-001.md to DELTA-00120 (PR #762).",
+    "ATLAS-STATE.json updated to sha256 b6b13ea45408ecbb7f866a2c17e277f4ef03b69d50844d576f7c92227b3f3b60 (ledgersReplayed: 642; Claude commits 7a99472f5 and 6cbd15ebf recorded LC-D66b C25-C49 as CL-LEAN-20261222-A592..A616-r1.json, 0 net lean delta)."
+  ],
+  "confirmed": true
+}
