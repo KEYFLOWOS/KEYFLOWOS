@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-22T07:05:30Z",
+ "repoMainCommit": "8eab5ff887a73e069a2551906fa879c086c01efb",
+ "notes": "Absorbed 1 updated origin/main .md file from PR #973 (8eab5ff88, merged 2026-12-22T06:56:59Z): docs/development/agent-memory/CHECKLISTS.md into C10.15 [C10-r11], updating LIB-00524 (C10.5/C10.7). Detected via git diff 47c79a186..8eab5ff88 -- '*.md' because tools/lc_sync.py::scan_repo_main_md_drift silently skips shallow-clone Invalid revision range 7e14a152..origin/main. Also synced C06-r164 for PRs #969/#970/#964/#967/#963/#973 (81 open PRs; +2 new #1020/#1021; lean=901, ledgers=592).",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00135",
+   "path": "docs/development/agent-memory/CHECKLISTS.md",
+   "prNumber": 973,
+   "mergeCommit": "8eab5ff887a73e069a2551906fa879c086c01efb",
+   "format": "md",
+   "sha256": "be48f93fe3d1f71bb330347e37317750cb6d832e4937dfdbef76781c2ed954f7",
+   "bytes": 9219,
+   "supersedesLibId": "LIB-00524",
+   "sections": [
+    "C10.15"
+   ],
+   "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+   "chapterRevision": "C10-r11",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [],
+   "summaryDelta": "Appends the append-only ledger evidence rule to Return checklist step B.8: a correction to ledger evidence is made by appending an entry that says what it corrects, never by rewriting an earlier one."
+  }
+ ]
+}
