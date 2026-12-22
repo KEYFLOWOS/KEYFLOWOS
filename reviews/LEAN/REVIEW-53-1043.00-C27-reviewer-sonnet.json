@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C27",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-53-1043.00-L096c4.json",
+  "sha256": "d07252448a94af234f80eb5452985870de2e945fe944eef8e57bfe565eed0704"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-1043.00-L096c3.json",
+  "sha256": "a3f1fb6f2dbbfd750d4456f8b37b779d68ae00be1aacadc319acd24091b8f49c"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Pre-existing and unchanged: the cite apps/web/src/lib/nav-config.ts:82 at 23851495b2 lands on a blank comment line; the NAV-B-HIDE sentence it supports is on the next line (83).",
+  "Pre-existing and unchanged: the row text ends 'inspecting and testing are physical' with no closing punctuation."
+ ],
+ "checked": "Original sha256 matches chunk_C27 (a3f1fb6f) and revision.of/ofSha256. Own leaf walk: exactly two changed leaves (productGaps[7].status and .product), both listed with exact old and new; replay gives the new file; prior equals the certified c3 revision; batch and authorSession kept; reason names C05 only. Judged 8599 (inspect or test materials, stock, vehicles, equipment or facilities) missing: the duty is the inspecting act and names no record; Asset Registry entry, calendar event, checklist and adjustment are context. Recount: 15 rows, 10 partial, 5 missing, 0 covered; the payload has no productGapsNote and no sentence states another count. Read the other rows that mention 8599 (8585, toolsNote, approvals, records, roleAccess, dutiesOutOfProductScope): none restates its old rating; no other ALL_CHANGING_ROWS id is cited. Cites of row 8599 read with git show at 3c68a234503f and 23851495b2. No new unchecked absolute or law claim. lean_check LEAN_OK; lane_check LANE_OK."
+}

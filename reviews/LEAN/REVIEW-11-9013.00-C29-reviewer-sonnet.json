@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C29",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-9013.00-L070c4.json",
+  "sha256": "bbef8f7d3c0e0b08281506b3515e27416567c2eaf5e3c0316a968dd7b1526c9c"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9013.00-L070c3.json",
+  "sha256": "2bfc3b261fa715bef1891a72073a39c65593ad8df335d29bba2ded4635d4d1fa"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "records[6].basis",
+   "text": "Unchanged text says 'product: none' for task 21379, while the row names bills, expenses and a calendar event as context. It is about the maintenance log record and states no rating.",
+   "fix": "none needed for this correction"
+  }
+ ],
+ "checked": "revision.of/ofSha256 match the chunk file and the certified file on disk (sha256 recomputed). Own leaf walk (review/scripts/chk.py): exactly 5 differences outside revision (status and product of productGaps[5] and [10], productGapsNote), each listed with exact old and new; replay equals the new file; prior equals the certified revision; batch L070 and authorSession unchanged; reason names C05 and C08a, as the chunk does. Row 21379 (inspect for disrepair and perform maintenance; no record named) and row 21386 (information to customers on plant care; spoken or shown advice, not the business's own offer) both partial->missing: judged correct; no other status changed. Cites in the two rewritten rows read at pin 9f09892fa7: bills and expenses controllers, calendar.controller.ts:447-450, FixedAsset schema.prisma:10295-10321, v1-modules.ts:305-313 and 356-372, Product description schema.prisma:3473, quotes-panel.tsx composer, compose-modal.tsx, commerce.controller.ts:1588-1590, contact-detail-header.tsx tel and wa.me links, crm.controller.ts:1042-1045. No new unchecked absolute or law claim. Count 0 covered/14 partial/2 missing reproduces from productGaps. Sweep (review/scripts/sweep.py): strings outside revision searched for ids in ALL_CHANGING_ROWS.json and rating wording; records, journey and roleAccess mentions of 21379/21386 state work or workaround, not a rating. lean_check LEAN_OK, lane_check LANE_OK."
+}

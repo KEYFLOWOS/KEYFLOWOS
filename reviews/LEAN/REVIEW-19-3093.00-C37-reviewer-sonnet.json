@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C37",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-19-3093.00-L406c1.json",
+  "sha256": "c5fda4f1bb87e4f2b5590cacc4500cd69a590b8b92bac0b8474ae85f4f8c0988"
+ },
+ "originalPayload": {
+  "file": "LEAN-19-3093.00-L406.json",
+  "sha256": "8db50573c1ed15cc47f51582416ac3c8deedc3c831f641229585fd4510d5a154"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "roleAccess",
+   "text": "Row 3735 now rests on the historian (owner) holding bookings write, but roleAccess lists no bookings entry for that role (only the research assistant). The owner preset gives it (roleAccessNote; plan F7 passes 3735 by name). Add the entry in a later revision."
+  },
+  {
+   "path": "records; ownedEventsNote; journey",
+   "text": "The historian's records listed here do not include the booked cataloguing or filing job that row 3735 now rests on."
+  },
+  {
+   "path": "productGaps[16].product",
+   "text": "'Not held: a shift or station rota' (plan wording): v1 does keep weekly bookable hours per staff member (model Availability, schema.prisma:3834 at b7fa1bc74d), which is not a dated rota."
+  }
+ ],
+ "checked": "sha256 of the certified L406 payload against the chunk and revision.ofSha256; own leaf diff: 5 changed leaves, all listed with exact old/new, replay gives the new file, prior/batch/authorSession kept, reason names C21 only; one status change (3735 missing to partial), counts 0/4/17 of 21 and partial ids 3724, 3729, 3733, 3735 match productGapsNote; 'coordinating workers' removed from the note's list of missing acts. Rating judged against task 'Coordinate activities of workers engaged in cataloging and filing materials': the historian (owner) performs it (author judgement) and the owner preset holds bookings write (team/page.tsx:113, 123); partial on the booking naming the staff member, coordinating and supervising stay missing in the row; no interview answers, participant data or child data is relied on. Cites at pin 6b50cc4fe6 and b7fa1bc74d: bookings write route, schema.prisma 3871/3875, booking-form.tsx:245. Sibling 7634 confirmed missing and unchanged by this pass. Sweep found no stale rating (numbers matching changing ids are software_skills line numbers). lean_check LEAN_OK, lane_check LANE_OK."
+}

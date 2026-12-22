@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C35",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-29-1051.00-L058c2.json",
+  "sha256": "0417fc81210a58021c4c2e9165dd056318396b34d58aa61839c4359e0fd041f6"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1051.00-L058c1.json",
+  "sha256": "685667b2b58f885bf196c6570cf3d06d7f345b8fd14e113f5fa019205a22e317"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "revision",
+    "reason"
+   ],
+   "text": "The reason names plan scope/CL-CORRECTION-D66B-r1.json, whose C35 batch entry omits C08a for this dossier; the entry is in plan r6, not yet committed. Commit r6 before this revision is recorded, or lane_check refuses it."
+  },
+  {
+   "path": [
+    "productGaps",
+    14,
+    "product"
+   ],
+   "text": "The reason sentence speaks of the device-training example; the duty is offering health promotion or prevention activities generally. The rating is unaffected."
+  },
+  {
+   "path": [
+    "productGaps",
+    14,
+    "product"
+   ],
+   "text": "Pre-existing: the cites resolve at the dossier pin 9f09892; several line numbers have drifted at main b7fa1bc74d."
+  }
+ ],
+ "checked": "Pharmacists. Certified c1 sha256 matches the chunk file and revision.ofSha256. Own leaf walk (review/scripts/diff.py): the changed leaves are row 20404 status and product plus productGapsNote; all listed with exact old/new; replay reproduces the new file; prior equals the c1 revision; batch and authorSession unchanged. Judged 20404 against task_statements.csv (offer health promotion or prevention activities, such as training people to use blood-pressure devices or diabetes monitors): the training is spoken and shown instruction (F6, item C08a); the booked service, public booking and invoice line surround it, and no own-offer half is named, so missing is right. Counted 0 covered, 8 partial, 8 missing over 16 rows, matching the note; six ruled rows + 1825 + 20404 = 8. Row cites read with git show at the dossier pin 9f09892 (bookings.controller.ts:462-465, book page 449-450, commerce.controller.ts:915-921, bookings.service.ts:1371-1373 context, v1-modules.ts:221-233); line positions also viewed at b7fa1bc74d. Swept every string for ids in ALL_CHANGING_ROWS.json and for rating wording (sweep.py): records, journey step and roleAccess name device training, and scopeStatement names the clinic sessions, without stating a rating. lean_check LEAN_OK. lane_check LANE_OK in the scratch copy with plan r6 (sha256 6485dc19...) as CL-CORRECTION-D66B-r2.json; the atlas copy without r6 reports LC_D66B_ITEM_NOT_PLANNED_FOR, as expected."
+}

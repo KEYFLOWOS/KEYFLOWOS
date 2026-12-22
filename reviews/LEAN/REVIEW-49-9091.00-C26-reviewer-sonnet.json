@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C26",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-9091.00-L084c3.json",
+  "sha256": "010028dc23a866ffdc489132eb863aa6814ad85e647cfbebd21d5b3a39be932a"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9091.00-L084c2.json",
+  "sha256": "ccfab8ac60c2e28a907a0844dc7e7226f18a8342d103a8404e1a17f72320e821"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "productGaps 13846 (replace malfunctioning parts) stays partial though the act is physical; it is not in this chunk and the plan lists it as deferred (observedOutOfScope).",
+  "The two new sentences speak of 'the LC-D66b rule for inspecting and testing physical things'; family F4 is the plan's rule under the LC-D66b ruling."
+ ],
+ "checked": "Original sha256 ccfab8ac... matches the chunk and revision.ofSha256; prior equals its revision; batch and authorSession unchanged; reason names C05 only. Own leaf walk (review/scripts/rv.py): 5 differing leaves, all 5 listed, replay reproduces the file. Rows 13839 and 13840 went partial to missing; no other status moved. Judged from the duty text: inspecting and fixing minor jams (13839) and testing function (13840) are physical inspecting acts that name no record; visit notes, event description and Mark done keep a note about them and do not do them. Cites in the two rows read with git show at 961cb0909 (booking create and notes routes, Booking.notes and contactId, booking form staff requirement, create-event dialog, event drawer Mark done): each points at what it says. productGapsNote 0/8/2 reproduces; scopeStatement 'No row is covered' holds. Rows that mention 13839 (13843 'no meter reading exists', benchDutiesOutOfProductScope[2].note 'a reading of 13839') state no rating of it. Searched strings for rating words and all pass-wide changing row ids: none restates an old rating. LEAN_OK and LANE_OK."
+}

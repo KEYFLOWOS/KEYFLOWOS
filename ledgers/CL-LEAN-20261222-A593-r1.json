@@ -1,0 +1,148 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261222-A593-r1",
+  "ledgerSequence": "A593",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D66b-C26",
+  "timestampUtc": "2026-12-22T20:04:20Z",
+  "authority": "LC-D52a; LC-D66b (decisions/CL-OWNER-DECISION-20261222-D66-r1.json); plan scope/CL-CORRECTION-D66B-r2.json (review reviews/LEAN/REVIEW-CL-CORRECTION-D66B-r2.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "C26",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-9071.00",
+    "49-9091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-9071.00",
+      "title": "Maintenance and Repair Workers, General",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D66b-C26",
+      "authorBatch": "C26",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-49-9071.00-L059c3.json",
+        "sha256": "20645154d1b11d4cb612eae24b4f2fcced82d1cca3a16d7ac944a94c7ad58587",
+        "bytes": 56708,
+        "driveFileId": "1xcF08G8DoLCatohgUI_BEC6JtL7YrZTO",
+        "receiptFile": "LEAN-49-9071.00-L059c3-receipt.json",
+        "receiptSha256": "2a2ff04164f2f6db7941dac0e917a3efb98fea4218169973627a3198e3f41a21",
+        "receiptDriveFileId": "1SZ9aBHrBpvr2vEFVSrUXtfjMVj9eFLwR"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C26",
+        "model": "claude-sonnet-5-6",
+        "result": "PASS",
+        "file": "REVIEW-49-9071.00-C26-reviewer-sonnet.json",
+        "sha256": "9e52dfae26a149c67a3a5c4ba89ea485723597b4a7eef4f1a8323715cd1e18a0",
+        "branchPath": "reviews/LEAN/REVIEW-49-9071.00-C26-reviewer-sonnet.json",
+        "driveFileId": "1Cah-tXqOQR7A7lIVscKtBXdBFQYQax_o",
+        "receiptSha256": "3c5d816a8025dda654ada210289d4cc3e2c7b243b9805bab961baa26fcb358de",
+        "receiptDriveFileId": "1IK2ThYvqRmkb6Q7XReHiljO_y9Hm4d7W",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261217-A309-r1.json",
+        "payloadSha256": "f918b17bbd487c94950fdf8356c1f2fa3736bf5d169b0ad192974c1059a807d9",
+        "reason": "LC-D66b item (C05) correction (owner LC-D66b, live 2026-12-22); plan scope/CL-CORRECTION-D66B-r1.json"
+      },
+      "notes": {
+        "summary": "LC-D66b correction chunk C26. Superseding correction of the certified LEAN-49-9071.00-L059c2.json (sha256 f918b17bbd487c94950fdf8356c1f2fa3736bf5d169b0ad192974c1059a807d9, certified by CL-LEAN-20261217-A309-r1.json). Rows changed status, under LC-D66b item(s) C05: row 20671 partial to missing (F4-inspect-and-test-physical-things); row 3024 partial to missing (F4-inspect-and-test-physical-things); row 3023 partial to missing (F4-inspect-and-test-physical-things). No other row changed status. The payload's revision r 'c3' lists 7 changes. Counts after: covered 0, partial 7, missing 3 (10 rows). Relevance tier A, as the payload declares. The payload keeps its original authorSession and batch. session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C26 (claude-sonnet-5-6) passed this exact sha256; lean_check LEAN_OK and lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+        "minorFindings": [
+          "productGaps 20672 (repair machines, equipment or structures) stays partial though the act is physical; it is not in this chunk and the plan lists it as deferred (observedOutOfScope), so it was rightly left alone.",
+          "The three new sentences speak of 'the LC-D66b rule for inspecting and testing physical things'; LC-D66b is the owner ruling and family F4 is the plan's rule under it, which the parenthesis does name."
+        ]
+      }
+    },
+    {
+      "id": "49-9091.00",
+      "title": "Coin, Vending, and Amusement Machine Servicers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D66b-C26",
+      "authorBatch": "C26",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-49-9091.00-L084c3.json",
+        "sha256": "010028dc23a866ffdc489132eb863aa6814ad85e647cfbebd21d5b3a39be932a",
+        "bytes": 67435,
+        "driveFileId": "14ncbfRrN5Zm1jjyqheaUEgZl10eSBFKy",
+        "receiptFile": "LEAN-49-9091.00-L084c3-receipt.json",
+        "receiptSha256": "ebaeb7d88a9b2bec29d0c5346501f8866e863b87e459dc36a0cb6338b589fc5d",
+        "receiptDriveFileId": "130IKwXRnnGggXhJRJu8NfOC1SdPckm_7"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C26",
+        "model": "claude-sonnet-5-6",
+        "result": "PASS",
+        "file": "REVIEW-49-9091.00-C26-reviewer-sonnet.json",
+        "sha256": "9fef0ffb425ada2fe180fb4aee3c920172401da725029e8f8ae50ddc0e10ae99",
+        "branchPath": "reviews/LEAN/REVIEW-49-9091.00-C26-reviewer-sonnet.json",
+        "driveFileId": "1jLPgYGsvS8BGGZadS7nDtfyiWcaGQNGd",
+        "receiptSha256": "4f5165a6b9b2ce6644aba02de601e9aa8b678a7b6541bf42de09a3d9dcf7f87d",
+        "receiptDriveFileId": "1WMW3j3BG70CrNUQqBN0U1oaLve3tNFNo",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261217-A306-r1.json",
+        "payloadSha256": "ccfab8ac60c2e28a907a0844dc7e7226f18a8342d103a8404e1a17f72320e821",
+        "reason": "LC-D66b item (C05) correction (owner LC-D66b, live 2026-12-22); plan scope/CL-CORRECTION-D66B-r1.json"
+      },
+      "notes": {
+        "summary": "LC-D66b correction chunk C26. Superseding correction of the certified LEAN-49-9091.00-L084c2.json (sha256 ccfab8ac60c2e28a907a0844dc7e7226f18a8342d103a8404e1a17f72320e821, certified by CL-LEAN-20261217-A306-r1.json). Rows changed status, under LC-D66b item(s) C05: row 13839 partial to missing (F4-inspect-and-test-physical-things); row 13840 partial to missing (F4-inspect-and-test-physical-things). No other row changed status. The payload's revision r 'c3' lists 5 changes. Counts after: covered 0, partial 8, missing 2 (10 rows). Relevance tier A, as the payload declares. The payload keeps its original authorSession and batch. session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C26 (claude-sonnet-5-6) passed this exact sha256; lean_check LEAN_OK and lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+        "minorFindings": [
+          "productGaps 13846 (replace malfunctioning parts) stays partial though the act is physical; it is not in this chunk and the plan lists it as deferred (observedOutOfScope).",
+          "The two new sentences speak of 'the LC-D66b rule for inspecting and testing physical things'; family F4 is the plan's rule under the LC-D66b ruling."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": null,
+    "status": "no follow-up file: the chunk lists no companion follow-up file",
+    "notes": [
+      "No follow-up row or amendment is written by C26."
+    ]
+  },
+  "batchNotes": [
+    "SUPERSEDING ledger: LC-D66b correction chunk C26 (2 occupations). Each entry supersedes the ledger that currently lean-certifies the occupation in state/ATLAS-STATE.json ledgersReplayed order; that ledger and payload sha256 equal the chunk list's and the payload's revision.ofSha256 (checked by script). The certified lean total stays 901.",
+    "Inputs: chunk list /home/user/work/d66b/chunks/chunk_C26.json (sha256 a5d1a04fc8c5ab0bd2df008d50179efbb71617f0438769bb9e9f9046522f7ce6), which names plan r1 (r5); the plan of record is scope/CL-CORRECTION-D66B-r2.json (r6, sha256 6485dc1989eedd7027c5ea2d2b48bb858a673bbc78e248d7c975977df9e5c97f), whose batches differ from r1 only in C35.",
+    "Chunks C25-C37 are recorded in one session, one ledger each.",
+    "Recorder checks: every input sha256; tools/lean_check.py --onet LEAN_OK and tools/lane_check.py LANE_OK on each final payload; status changes compared with the superseded payload; Drive upload to Claude/ of every final payload and review file with byte-equal readback, receipts via tools/make_receipt.py (stage LEAN_CERTIFIED), each receipt uploaded and read back byte-equal. Recorder model: claude-sonnet-5-6."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 901,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261222-A592-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 901
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

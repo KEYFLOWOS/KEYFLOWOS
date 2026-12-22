@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C32",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-27-1023.00-L051c5.json",
+  "sha256": "49c1eabc89e4402d0f62c6cd7578789099e016d28342700e739db1a30b796c4f"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-1023.00-L051c4.json",
+  "sha256": "58779e1f0dc02b86b5bad72b259e384f12067784b45be6485117be190c33904d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of and ofSha256 match the chunk entry and the certified file on disk (58779e1f...). Own scripts (review/scripts/diff.py, sweep.py): 4 changed leaves (productGaps[9] status and product, productGapsNote, scopeStatement), all listed with exact old/new; replay over L051c4 gives the new file; structure and key order unchanged; revision.prior equals L051c4's revision; batch L051 and authorSession unchanged; reason names item C08a only. Chunk row 1727 is partial to missing and no other status moved. Rating judged from the duty text (inform customers about care, maintenance and handling of flowers, foliage, plants) and the whole row: the act is advice to customers, the service/product description, contact note, Gmail window and FAQ document are generic surfaces around it, no care card or invoice care text exists; missing agrees with rule F6. Counts 0/9/3 (ids 1719, 1727, 1729) reproduce from productGaps in both sentences. Cites in the changed row read with git show at 6a29120308 (book page 650-655 service description, schema 3473 description, commerce.controller 1588-1600 Gmail send, taxonomy 221 FAQ, documents.controller 21 operations write gate) and they hold; git grep at b7fa1bc74d over apps and packages for 'care card', 'care instruction', 'careInstruction' printed no hit. Added sentence introduces no unchecked absolute and no law claim. Sweep: the only changing-row id cited is 1727, and no sentence states its old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

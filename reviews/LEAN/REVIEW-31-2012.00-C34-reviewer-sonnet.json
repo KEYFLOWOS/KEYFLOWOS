@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C34",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-31-2012.00-L105c3.json",
+  "sha256": "07a0430d32f6727c649d993ba2ebceaec8fbc1c1ca3274e317b888c78c10ef37"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-2012.00-L105c2.json",
+  "sha256": "45e2a550d17e856d0f0dc65ad8980ea6cd25b5f104ccc1f35073668e992e43a1"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[5].product",
+   "text": "The new lead lists the WhatsApp chat among things 'the product keeps'; the same row says the chat is outside KEYFLOW once opened. Fix: 'the records the product keeps around it, and the WhatsApp chat it opens'."
+  },
+  {
+   "path": "productGaps[5].product",
+   "text": "The carried-over workaround keeps what was taught in a contact or booking note. For an occupational therapy patient that can read as health detail (D-395/D-396, OQ-A2-03). The text predates this revision; it is not newly introduced. Fix: limit it to the service given."
+  },
+  {
+   "path": "productGapsNote",
+   "text": "9404 joins the missing list with no explaining clause (9398 and 9402 have one). The note stays true."
+  },
+  {
+   "path": "productGaps (9408, 9409, 9405)",
+   "text": "Outside this pass: hands-on acts rated partial on the schedule and materials. Not listed in the chunk or ALL_CHANGING_ROWS, so correctly left unchanged."
+  }
+ ],
+ "checked": "31-2012.00 only: L105c2 sha256 matches the chunk and revision.of/ofSha256; own script walked both JSONs (3 differing leaves: productGaps[5].status, productGaps[5].product, productGapsNote), all listed with exact old and new; replay equals the new file; prior equals L105c2's revision; batch and authorSession unchanged; reason names C08a only. 9404 task text read at O*NET: instructing patients and families is spoken or shown, so missing under F6 is right. Counts by script: 0 covered, 10 partial, 3 missing (9398, 9402, 9404), matching the note; scopeStatement, journey, records, roleAccess and other rows scanned for the old rating or ALL_CHANGING_ROWS ids, none found. Row 9404 cites read at its pin 0e48dcfa7; network-tab-panel has no importer. No health datum newly added (see minor). lean_check LEAN_OK; lane_check LANE_OK."
+}

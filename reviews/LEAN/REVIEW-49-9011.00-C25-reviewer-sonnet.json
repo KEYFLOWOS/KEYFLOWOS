@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C25",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-9011.00-L088c3.json",
+  "sha256": "c9b5c1aa9c039954a208f2fd356b22dda19467623e103b0af06dd13e2d4c0f9b"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9011.00-L088c2.json",
+  "sha256": "968625378f15b11388e01b4e6096645c75aa70305e26f543f92c8d8b9cc67738"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "derivedFrom names L071 (49-2098.00), which has rows changing in this pass, as the source of the row pattern; it is provenance and states no rating."
+ ],
+ "checked": "Original sha256 equals the chunk file's 96862537 and revision.of/ofSha256. Own leaf walk (review/scripts/rv.py): differences outside revision are exactly productGaps[5].status, productGaps[5].product and productGapsNote, each listed with exact old/new; replay over the certified payload reproduces the new object; prior equals the certified revision; batch and authorSession unchanged; reason names only C05. Only status change: 8389 partial->missing, as the chunk row says. Own judgement of 8389 (inspect job sites, assess headroom and side room to decide whether a door suits): an inspecting act naming no record; the booking, notes and quote lines sit around it, so missing is right. Count 0/7/1 recomputed from productGaps and matches productGapsNote. Product-text delta is two inserted passages; the row's retained booking, notes, QuoteItem, Booking and booking-form cites read with git show at a34a5d716d. Every string outside revision scanned for rating words and ids in ALL_CHANGING_ROWS.json; scopeStatement, records, journey, roleAccess, approvals and notes read: nothing restates 8389 as partial. lean_check LEAN_OK; lane_check LANE_OK."
+}

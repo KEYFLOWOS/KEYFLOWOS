@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C37",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-17-2171.00-L475c1.json",
+  "sha256": "094980ad7c621921d0c04010b92dc1393d2f5c1af615073c1dc09de5db49123a"
+ },
+ "originalPayload": {
+  "file": "LEAN-17-2171.00-L475.json",
+  "sha256": "204beef232c35aa66d1582a98a0039c991b6bd1a0bd45234f9029888bfd7de25"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "scopeStatement",
+   "text": "The unchanged list of missing acts still includes 'coordinating', right after 3598 (coordinating workers) is named partial. It stays true for row 3593 (field equipment) and for the coordinating act inside 3598, but reads ambiguously."
+  },
+  {
+   "path": "timing.finalCheckUtc.note",
+   "text": "The dated note of the original final check still quotes the old 3598 wording ('it says the task names no visit or shift'). Read as history of the certified revision, not as a current claim."
+  },
+  {
+   "path": "productGaps[10].product",
+   "text": "'were rated, on fixing who does which visit or shift' gives the basis of rows 932 and 4065; this task names no visit or shift, and the row's own basis is LC-D66b F7, stated first."
+  },
+  {
+   "path": "productGaps[10].product",
+   "text": "'Not held: a shift or station rota' (plan wording): v1 does keep weekly bookable hours per staff member (model Availability, packages/db/prisma/schema.prisma:3834 at b7fa1bc74d), which is not a dated rota."
+  }
+ ],
+ "checked": "sha256 of the certified L475 payload against the chunk and revision.ofSha256; own leaf diff (review/scripts/diff.py): 6 changed leaves, all listed with exact old/new, replay gives the new file, prior/batch/authorSession kept, reason names C21 only; one status change (3598 missing to partial), counts 0/4/19 of 23 and partial ids 3586, 3588, 3590, 3598 match productGapsNote and scopeStatement. Rating judged: the task names coordinating staff work; the owner-engineer (who performs it, author judgement) and the engineer hold bookings write; F7/LC-D64(1) gives partial on the booking, coordinating stays missing in the row; rests on no unruled question, participant data or child data. Cites at pin 3eb484c33f and at b7fa1bc74d: team/page.tsx preset lines 113/123, bookings write route, schema.prisma 3871/3875/3888, booking-form.tsx:245 staff required. Cited siblings 15429 and 1405 (missing), 932 and 4065 (partial) confirmed in their payloads, none changed by this pass. Sweep over changing row ids found no stale rating. lean_check LEAN_OK, lane_check LANE_OK."
+}

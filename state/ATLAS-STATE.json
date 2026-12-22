@@ -618,7 +618,20 @@
   "CL-LEAN-20261222-A588-r1.json",
   "CL-LEAN-20261222-A589-r1.json",
   "CL-LEAN-20261222-A590-r1.json",
-  "CL-LEAN-20261222-A591-r1.json"
+  "CL-LEAN-20261222-A591-r1.json",
+  "CL-LEAN-20261222-A592-r1.json",
+  "CL-LEAN-20261222-A593-r1.json",
+  "CL-LEAN-20261222-A594-r1.json",
+  "CL-LEAN-20261222-A595-r1.json",
+  "CL-LEAN-20261222-A596-r1.json",
+  "CL-LEAN-20261222-A597-r1.json",
+  "CL-LEAN-20261222-A598-r1.json",
+  "CL-LEAN-20261222-A599-r1.json",
+  "CL-LEAN-20261222-A600-r1.json",
+  "CL-LEAN-20261222-A601-r1.json",
+  "CL-LEAN-20261222-A602-r1.json",
+  "CL-LEAN-20261222-A603-r1.json",
+  "CL-LEAN-20261222-A604-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -5753,6 +5766,110 @@
   },
   {
    "file": "CL-LEAN-20261222-A591-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A592-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A593-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A594-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A595-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A596-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A597-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A598-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A599-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A600-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A601-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A602-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A603-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A604-r1.json",
    "before": 705,
    "after": 705,
    "admitted": 0,

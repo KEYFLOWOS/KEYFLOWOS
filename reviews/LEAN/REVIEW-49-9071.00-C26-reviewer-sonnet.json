@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C26",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-9071.00-L059c3.json",
+  "sha256": "20645154d1b11d4cb612eae24b4f2fcced82d1cca3a16d7ac944a94c7ad58587"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9071.00-L059c2.json",
+  "sha256": "f918b17bbd487c94950fdf8356c1f2fa3736bf5d169b0ad192974c1059a807d9"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "productGaps 20672 (repair machines, equipment or structures) stays partial though the act is physical; it is not in this chunk and the plan lists it as deferred (observedOutOfScope), so it was rightly left alone.",
+  "The three new sentences speak of 'the LC-D66b rule for inspecting and testing physical things'; LC-D66b is the owner ruling and family F4 is the plan's rule under it, which the parenthesis does name."
+ ],
+ "checked": "Original sha256 f918b17b... matches the chunk and revision.ofSha256; prior equals its revision; batch and authorSession unchanged; reason names C05 only. Own leaf walk (review/scripts/rv.py): 7 differing leaves, all 7 listed, replay reproduces the file. Rows 20671, 3024, 3023 went partial to missing as the chunk asks; no other status moved. Judged from the duty text and whole row: routine maintenance with inspection (20671), testing to diagnose (3024) and diagnosing with manuals (3023) name no record and the kept calendar events, notes, register entries and schedule document do not do the act, so missing is right. Cites in those three rows read with git show at 9f09892fa (asset registry panel and service, calendar controller and event drawer, schema CalendarEvent, Product, BusinessAsset status, booking notes, recurring invoice controller, Maintenance Schedule type, document and asset write gates, the upload inputs): each points at what it says. gapSummary 0/7/3 reproduces from productGaps. Searched strings outside revision for rating words and every id in ALL_CHANGING_ROWS.json: no sentence restates an old rating. LEAN_OK and LANE_OK."
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C25",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-9064.00-L057c3.json",
+  "sha256": "43e3f3b0b94172023f1d7491897b75e67f4ed748e70c2de1e98123874e376ac3"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9064.00-L057c2.json",
+  "sha256": "26de290563754eb210686eb82911d867970a1ce83ae134f1bb84f9d5c477a00f"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "14987 product text says the physical act is 'at the bench', while the context that follows (and journey step 1) puts a battery change at the counter while the customer waits.",
+  "Retained sentence 'a battery tested and found good has no record of its own beyond a note on the contact' leaves out booking notes, which other rows name; it predates this revision.",
+  "derivedFrom names L054r2 (49-3021.00), which has rows changing in this pass, as the source of the check-row pattern; it is provenance and states no rating."
+ ],
+ "checked": "Original sha256 equals the chunk file's 26de2905 and revision.of/ofSha256. Own leaf walk (review/scripts/rv.py): differences outside revision are exactly productGaps[7].status, productGaps[7].product and gapSummary, each listed with exact old/new; replay reproduces the new object; prior equals the certified revision; batch and authorSession unchanged; reason names only C05. Only status change: 14987 partial->missing, as the chunk row says. Own judgement of 14987 (test and replace batteries and electronic components): testing and replacing are inspecting and physical acts, no record is named, and the counter invoice, payment and contact note do no part of them, so missing is right. Count 0/7/2 recomputed and matches gapSummary. Row cites read with git show at 9f09892fa: commerce.controller.ts 914-921 and 2026-2028, schema.prisma 3633 and 3470-3480, commerce.service.ts 888-897, v1-modules.ts 356-372, crm.controller.ts 1042-1046. Scope statement, selection note, journey, records, all gap rows, roleAccess, approvals and ttNote read and scanned for changing-row ids and old-rating wording: none restates 14987 as partial. lean_check LEAN_OK; lane_check LANE_OK."
+}

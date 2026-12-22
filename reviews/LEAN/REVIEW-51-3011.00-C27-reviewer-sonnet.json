@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C27",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-3011.00-L317c1.json",
+  "sha256": "ed0665f6bd84243a6bfb1e540a2ea6a99bfa5589f623ad3eba277963b606761e"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-3011.00-L317r2.json",
+  "sha256": "f93baf9e1b9f88662c48049a3d88e99b5db9496bff3f88332fb189b9fa1cce84"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Row 11931 (not listed, stays partial): after its precedent 2241 (create drink recipes) goes missing under C10a as a creative act, 11931 rests on the generated SOP text and the L061c4 row 11137 menu precedent, whose basis is menu items and reports, not recipe text; the task names no document (L415 lesson). Its departure from 2241 is no longer named, although notes.precedentMethod says departures are named on their rows. Re-judge 11931 in a later pass.",
+  "Sweep changes on rows 11916, 11915, 11917, 11919 and 11931 are tagged LC-D66b item (C10a) (sweep) while revision.reason names only C05.",
+  "productGapsNote now says the Damaged/Expired adjustment counts on no row; row 11927 (inventory records) still describes stock adjustments, with that reason in the list, as part of the record it keeps. The sentence is best read as about the damaged-goods write-off, as before."
+ ],
+ "checked": "Original sha256 matches chunk_C27 (f93baf9e) and revision.of/ofSha256. Own leaf walk (C27/review/scripts/check.py): no unlisted or extra path, every old value exact, replay of the 9 changes gives the new file, prior equals the certified revision, batch and authorSession kept, reason names C05 only. Only status change is 20819 partial->missing; judged correct from the task text (checking quality and identifying damaged or expired goods is inspecting; no record named; the write-off is context). Recount by script: 18 rows, 4 partial, 14 missing, 0 covered, as productGapsNote says. Searched every string for ids in ALL_CHANGING_ROWS and for partial/covered/missing: sweep rewrites on 11916, 11924, 11915, 11917, 11919, 11921, 11931 replace statements that the pass makes false and add no new cross-reference. Precedents read in certified payloads on disk: 11128, 18723, 5066, 4137 and 2241 certified partial, 8799 missing, 18724 and 11137 partial and not changing. Cites of row 20819 read with git show at 114b7eeaf0 (reason codes, adjust and movements routes, StockMovement, InventoryStock, Product, nav, plan limits, FEFO tab, plan id). lean_check LEAN_OK; lane_check LANE_OK."
+}

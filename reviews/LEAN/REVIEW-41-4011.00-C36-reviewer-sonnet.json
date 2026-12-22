@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C36",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-41-4011.00-L018c1.json",
+  "sha256": "b0eccbf43f43ba717fafabcfca672128df4b39a60a4ef837931ea4f6a82fcba5"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-4011.00-L018.json",
+  "sha256": "544870740fe152701ccb97ee8d8feae04085206b69c8e989e5c65497874e5ec8"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Certified payload sha256 equals the chunk's 544870740f... and revision.of/ofSha256 name it; prior is null as in the original; batch and authorSession unchanged; reason names only C08a. Own script (review/scripts/check.py): leaf walk finds 3 changed leaves (timing.correctionUtc, row 11248 status and product), all listed with exact old and new; replaying revision.changes gives the new file. Only 11248 changes, partial->missing as the chunk says. Rating judged against the duty 'Provide customers with ongoing technical support' and the whole row: the support itself is spoken or shown help on the equipment sold; a contact note or assigned task only records that contact, so missing is right (F6). Cites read with git show at 8d25008eaefc: crm.controller.ts:1042-1046 (notes, crm write) and 1279-1283 (tasks), v1-modules.ts:186-200 (helpdesk deferred, HIDE), serial-warranty.controller.ts:130-140 (claims route). The claim that the claims route has no web page and that nothing ties a case to the unit is carried unchanged from the certified row and was not re-searched. The payload has no productGapsNote or other covered/partial/missing count; productGaps now tallies 2 covered, 16 partial, 1 missing. Read every other mention of 11248 (coreDuties, records, journey, physicalDutiesOutOfProductScope) and searched all strings for the pass's changing row ids: none states an old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

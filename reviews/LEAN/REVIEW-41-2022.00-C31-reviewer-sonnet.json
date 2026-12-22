@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C31",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-41-2022.00-L031c2.json",
+  "sha256": "d3d04f7687806e95fb0151a9c446e0c82d48849b5423aec6f2546d88b1f3cfbc"
+ },
+ "originalPayload": {
+  "file": "LEAN-41-2022.00-L031c1.json",
+  "sha256": "a9ddec3ecf6f49013cefac929b8772b4b2e59b75f4f21dcbf5275504f66142e0"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[11].product",
+   "finding": "The free-text description and invoice line are named twice (as records around the act, then as the workaround). Redundant but true."
+  }
+ ],
+ "checked": "Original sha256 matches the chunk, revision.ofSha256 and ledger CL-LEAN-20261217-A302-r1. Own leaf walk: only productGaps[11].status and .product differ outside revision; both listed with exact old/new; replay reproduces the new file; prior equals the certified revision (c1); batch and authorSession unchanged; reason names C08a only. Row 2432 (advise on substitution or modification of parts) read with its task text, records entry and follow-up: missing is right under F6, since no page a user can reach gives the advice; the product description and invoice line only surround it. Product.description at schema.prisma:3473 confirmed at pin aa96dcd04. No new unchecked absolute or law claim. No covered/partial/missing count in the payload; productGaps is 12 partial, 1 missing. Searched every string for the ids in ALL_CHANGING_ROWS and for rating words: the only other hits are line numbers, the duty id and the records basis, none stating an old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C36",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-17-2011.00-L447c1.json",
+  "sha256": "c41466a19b8230e3b3dca7427274d1ea920678548a52877e46064abd9c8bd67d"
+ },
+ "originalPayload": {
+  "file": "LEAN-17-2011.00-L447.json",
+  "sha256": "73ebacf290b2deb79d6bc01d11ccb8c5667a31b44036390f6577a36ef20fd398"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "productGaps[2].product cites L423 row 1509 (which also names coordinate) for the directing half without saying why its coordinating did not make it partial (the L423 roleAccess has no bookings entry), while productGapsNote says a differently rated near row is named with the reason.",
+  "records 'Test or site day' basis and the roleAccess bookings 'why' list tasks 1337 and 20727 but not 1335, now partial on a booking; incomplete, not false.",
+  "The sentence on row 3735 holds only if the L406 correction (C37) is certified with 3735 partial."
+ ],
+ "checked": "Certified payload sha256 equals the chunk's 73ebacf290... and revision.of/ofSha256 name it; prior is null as in the original; batch and authorSession unchanged; reason names exactly C08c and C21. Own script: leaf walk finds timing.correctionUtc, row 1335 status and product, and productGapsNote, all listed; replaying revision.changes gives the new file. Only 1335 changes, missing->partial. Rating: the duty names coordinating engineering personnel; at pin 75bb624226 a booking (bookings.controller.ts:204-208, bookings write; Booking.contactId, staffId, status, notes, location at schema.prisma:3871, 3875, 3867, 3888-3889; booking-form.tsx:245 requires staff) keeps the assignment; team/page.tsx:126 gives Staff bookings write, and the owner of this consultancy, who performs the coordinating, holds bookings write in roleAccess. The partial rests on F7/LC-D64(1), not on an unruled owner question (the scope drafts are referenced and no row rests on them); directing stays missing within the row. Count recomputed by script: 0 covered, 4 partial (1335, 1340, 1346, 1344), 10 missing, matching productGapsNote. Sweep: row 3735 is partial in ALL_CHANGING_ROWS.json and in C37/LEAN-19-3093.00-L406c1.json (sha256 c5fda4f1...); the rewritten sentence says it was certified missing and this pass rates it partial, and no other string in the payload states an old rating of a changing row. 1509 read in its certified L423 payload (missing; no bookings roleAccess). lean_check LEAN_OK; lane_check LANE_OK."
+}

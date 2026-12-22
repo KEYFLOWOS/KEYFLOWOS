@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C33",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-29-9091.00-L112c5.json",
+  "sha256": "099c33e747809dacfc9e1019b4908f7c0adbe5d78c75fb4ee17b7feda797f493"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-9091.00-L112c4.json",
+  "sha256": "bbfcd747e0225125f6b50724045b89d30c06dd9a57ea2f9f64440ce65754b14e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "reason": "The enumerated missing rows (eleven, plus 4236) do not name 4227, so 12 ids are listed against a stated 13 missing; the count is right and no statement is false. scopeStatement's summary of which rows are missing omits it likewise."
+  },
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "reason": "'Rows that share a workaround agree' now sits beside 4227 (missing) and 4231/4229/4233 (partial), which all name a Gmail email; the text after the colon limits the claim to what Gmail is named for, so it is not held. The wording could be tightened."
+  }
+ ],
+ "checked": "Original sha256 bbfcd747 matches the chunk; revision.of/ofSha256 match; r c5; reason names exactly C08a; prior equals the certified revision; batch and authorSession unchanged. Own script review/scripts/diff.py: leaf walk outside revision finds 4 changes (row 4227 status and product, scopeStatement, productGapsNote), identical in path, old and new to revision.changes; replay over the certified payload gives the new file. Only status changed is 4227 partial to missing; O*NET 4227 text 'Advise athletes on the proper use of equipment' read in task_statements.csv; advice on use of equipment is spoken or shown (F6), no record is the duty, so missing is right. Product rewrite only prefixes a rating sentence and 'Around it, not counted'; the old text is otherwise unchanged; inserted words carry no new absolute, law or health datum (the email is general, not about one athlete). Cited lines for Gmail scope, product create, compose modal, send DTO, stock screens, marketplace service, plans.ts (no diff d37089a71f..b7fa1bc74d) and bookings read with git show at b7fa1bc74d. Counts recomputed from productGaps: 0 covered, 9 partial, 13 missing of 22, matching scopeStatement and productGapsNote. Swept all strings for row ids in ALL_CHANGING_ROWS.json: only the importance comparison naming 4227 in scopeStatement, which states no rating; rows naming Gmail or equipment (4231, 4229, 4233, 4238, 4236) do not restate 4227's old rating. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK (22 of 23 tasks, as the payload states)."
+}

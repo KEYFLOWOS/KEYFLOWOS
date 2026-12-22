@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C32",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-9031.00-L108c3.json",
+  "sha256": "b484f26f620f02c155c2a8cc85c671ce1ffa90e9978a366a83d264671fe59a88"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-9031.00-L108c2.json",
+  "sha256": "6514902f98bc569ed14aba7a5a9a5e549495c05061c6abd1a58c2e25ccb731eb"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "productGapsNote still says 'the r2 tally is 8 partial and 16 missing' beside the current 7/17; it is expressly the r2 history and true for r2, so not held, though a reader could take it as current.",
+  "13802 is in the Missing list and in scopeStatement's counts 'Under the physical-act rule', but its ground is the advice rule (F6), which the note does not mention; the row text itself says 'the rating rule'."
+ ],
+ "checked": "revision.of and ofSha256 match the chunk entry and the certified file on disk (6514902f...). Own scripts (review/scripts/diff.py, sweep.py): 4 changed leaves (productGaps[14] status and product, productGapsNote, scopeStatement), all listed with exact old/new; replay over L108c2 gives the new file; structure and key order unchanged; revision.prior equals L108c2's revision; batch L108r2 and authorSession unchanged; reason names item C08a only. Chunk row 13802 is partial to missing and no other status moved. Rating judged from the duty text (instruct customers on operation and care of appliances; give information such as emergency service numbers): instruction is spoken or shown, booking notes, contact note, Gmail and a generator-drafted care sheet sit around it, and the task names no record for the numbers; missing agrees with rule F6. Counts 0 covered, 7 partial, 17 missing and both id lists reproduce from productGaps (24 rows); 'advising' was removed from the partial reasons and the seven remaining reasons fit 13789, 13793, 13796, 13810, 13795, 13812, 13797. Cites in the changed row read with git show at 3603e636e (bookings.controller 171-178, crm.controller 1043-1045, commerce.controller 1588-1600, contact-detail-info 118, email-editor 146-148, compose-modal 399-406, taxonomy 224 SOP, documents.controller 21, nav-config 276-279) and they hold. No new unchecked absolute or law claim in the added sentence. Sweep: journey branch, roleAccess and followUp mentions of 13802 state no rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C29",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-3013.01-L087c3.json",
+  "sha256": "fa612ab5a3b2bff5eec9608b0e1b101d511d540213a1911401dec5463c5f5e52"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3013.01-L087c2.json",
+  "sha256": "1ceb2a8c2406c30a6f86b4c5b0dd141504e5bdbf01f3422d342b14de7185cfc7"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the chunk file and the certified file on disk (sha256 recomputed). Own leaf walk (review/scripts/chk.py): exactly 3 differences outside revision (productGaps[11] status and product, productGapsNote), each listed with exact old and new; replay over the certified payload equals the new file; prior equals its revision; batch L087r2 and authorSession unchanged; reason names C05 only, as the chunk does. Row 21287 partial->missing, the only status change: judged from the O*NET task (physical examinations of property; no record or report named), so the calendar event and booking notes are around an inspecting act; missing is right. Rewritten text: calendar.controller.ts:448-451, create-event-dialog.tsx:165-174, event-drawer.tsx:302-306, schema.prisma CalendarEvent at 3029 and bookings.controller.ts:170-179 read at pin a34a5d716d; no new unchecked absolute or law claim. Count 0 covered/12 partial/2 missing reproduces from productGaps. Sweep (review/scripts/sweep.py): every string outside revision searched for ids in ALL_CHANGING_ROWS.json and rating wording; journey step, records basis, roleAccess bookings reason and the 21286 note mention 21287 or inspections as work or workaround, not as a rating. lean_check LEAN_OK, lane_check LANE_OK."
+}

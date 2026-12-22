@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C33",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-29-1041.00-L074c3.json",
+  "sha256": "93f69d12d6d8a18b20c1c3c78a86448b2692038f9dc060260275613f8b37b231"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-1041.00-L074c2.json",
+  "sha256": "472e7fd5d34ea5e51227eadb11df42a3bdff5b7f1f630491e6c89d3502821036"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 472e7fd5 matches the chunk; revision.of/ofSha256 match; r c3; reason names exactly C08a; prior equals the certified revision; batch and authorSession unchanged. Own script review/scripts/diff.py: the only differences outside revision are row 341 status and product, both listed with exact old and new; replay reproduces the file. O*NET 341 'Educate and counsel patients on contact lens care, visual hygiene, lighting arrangements, and safety factors' read; plan F6 decides a mixed care-and-health row by the care instruction, the duty is spoken or shown and a record is not the duty, so missing is right; no other status moved (339, 346, 344, 342 stay partial). The rewrite only prefixes the rating sentence; old facts kept; no new absolute or law; no health datum is stored or newly implied (general written care advice and a booked session, both context). Cites in the row (commerce.controller 1588-1590, contact composer, email editor, compose modal, bookings.controller 204-209, H1-E2-AFTERCARE-TRIGGERS in PROGRAMME-PLAN-001.json, status todo, consent condition) read with git show at b7fa1bc74d. Status recount: 4 partial, 6 missing of 10; the payload states no count. Swept all strings for ALL_CHANGING_ROWS ids: roleAccess 'patient leaflets are emailed (row 341)' is still true and states no rating; journey and coreDuties mention 341 without a rating. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK."
+}

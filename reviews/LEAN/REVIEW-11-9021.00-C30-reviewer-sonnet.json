@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C30",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-9021.00-L061c6.json",
+  "sha256": "ab3270bd710c063b87b513829085e84ad8e1ded9b01749c8280a8f4d04c262a3"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9021.00-L061c5.json",
+  "sha256": "3a8bfcb0e4418745db2e625f85ba23edc7a7200a950cfdb52fa2dc683faaf228"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    3,
+    "product"
+   ],
+   "text": "3326 is in the row list of the plan's open question N1. The new clause rests on LC-D63b (an internal-costing estimate), as plan item C23a prescribes, and the status stays partial on the named reports. Re-read the budget-estimate clause if N1 is ruled partial (Budget Template, document-taxonomy.ts:201)."
+  },
+  {
+   "path": [
+    "productGaps",
+    3,
+    "product"
+   ],
+   "text": "The row says it is partial on the progress and cost tracking reports but names no page that drafts a progress report; it names cost records and emailing by Gmail. The status is not changed by this revision."
+  },
+  {
+   "path": [
+    "roleAccess",
+    0,
+    "why"
+   ],
+   "text": "revenue write still lists task 3326 beside quotes, invoices and deposits, and the record 'Estimate and progress valuation' names Quote for 3326. Neither states a rating; row 3326 no longer names a quote."
+  }
+ ],
+ "checked": "Revision.of and ofSha256 match the certified L061c5 (sha256 3a8bfcb0...). Own leaf walk: the differing leaves equal revision.changes exactly; replaying the changes over L061c5 gives the new file; prior, batch and authorSession kept; reason names C05 and C23a. Read duty text and whole rows for 3318 and 19522: each is inspecting or reviewing projects for compliance, names no record, report, log or order, so missing under F4; calendar event, mark done and generated documents are context only. 3326: status unchanged (partial); the quote-as-budget-estimate clause is replaced as C23a says, resting on LC-D63b read in CL-OWNER-DECISION-20261217-D63-r1. Recount by script: 22 rows, 15 partial, 7 missing, matching scopeStatement; no productGapsNote in this payload. Searched the payload outside revision for 3318, 19522, inspection, budget estimate, quote and rating words: no sentence still states an old rating. Spot-read at the payload's product pin 9f09892fa7 and at b7fa1bc74d: document-taxonomy.ts 201, 281, 302, 310, 311; calendar.controller.ts 448-451; event-drawer and commerce and expenses controllers. lean_check LEAN_OK, lane_check LANE_OK."
+}

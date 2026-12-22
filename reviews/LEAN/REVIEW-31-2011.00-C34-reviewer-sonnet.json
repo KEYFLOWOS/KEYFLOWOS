@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C34",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-31-2011.00-L080c2.json",
+  "sha256": "32166bc779004c159aff2a24e9506b868541502647031c0fa7943d968b14e7ef"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-2011.00-L080c1.json",
+  "sha256": "684cd112206ee8e83b60674bb88e3a282aa3758c8f585348e8c240eeb99cebef"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": "productGaps[0].product",
+   "text": "'spoken or shown in person' is narrower than the task, which does not say in person. The rating does not depend on it."
+  }
+ ],
+ "checked": "31-2011.00 only: L080c1 sha256 matches the chunk and revision.of/ofSha256; own script walked both JSONs (3 differing leaves: productGaps[0].status, productGaps[0].product, productGapsNote), all listed with exact old and new; replay equals the new file; prior equals L080c1's revision; batch and authorSession unchanged; reason names C08a only. 4258 ('Instruct, or assist in instructing...') is instruction, so missing under F6 is right. Counts by script: 0 covered, 7 partial, 8 missing, matching the note. The added 'eighth (4258)' clause is true under the new rating and needed so the note's enumeration (six clinical rows, then the seventh) covers all 8 missing; it is part of the count fix, not a cross-reference sweep addition. The note's 'caregivers, party roles' for partial rows still holds through 18699. journey, records, roleAccess and scopeStatement show no old rating of any changing row. Row cites read at its pin 961cb0909; caregivers and consents routes have no web caller. The row adds no stored health datum. lean_check LEAN_OK; lane_check LANE_OK."
+}

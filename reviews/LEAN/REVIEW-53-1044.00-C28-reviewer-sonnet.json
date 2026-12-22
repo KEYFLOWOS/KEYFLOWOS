@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C28",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-53-1044.00-L029c3.json",
+  "sha256": "4d72daa9cb37734e265eefac6537fd3bc66144846bbc39ab1404ff0e787d52a4"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-1044.00-L029c2.json",
+  "sha256": "f33a7298749fb07fa6a04aa983440404ca54aa0b6df3b2d94566cafaeb9d8176"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "text": "The list of workarounds that 'each partial row names' still includes items such as a booking with notes, a contact note or task, the Employee Handbook and an expense or bill, some of which are chiefly on rows now missing. This wording predates this revision."
+  }
+ ],
+ "checked": "Original sha256 matches the chunk file and revision.ofSha256. Own leaf walk: 3 differences (productGaps[2].status, productGaps[2].product, productGapsNote), all listed with exact old/new; replay reproduces the file; prior equals the certified revision; batch and authorSession unchanged; reason names C05 only. Row 23704 partial to missing: the task is inspecting materials, stock, vehicles, equipment or facilities and names no record, report, order or request, so missing is right under F4. The added sentence claims nothing new about the product and introduces no absolute. The row's cites (nav-config 220, schema 5844-5856, marketplace.controller 532-540, v1-modules 305-313, calendar.controller 448-450, keyflow-command.controller 61-64) were read with git show at pin 77e04ae52d. Count by script: 9 partial, 9 missing, 0 covered, matching the note and its nine listed ids. Sweep over ALL_CHANGING_ROWS: the only mention is the updated note; scopeStatement, journey, records and roleAccess state no old rating. LEAN_OK and LANE_OK."
+}

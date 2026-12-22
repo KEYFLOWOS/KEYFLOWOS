@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C28",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-53-2031.00-L072c4.json",
+  "sha256": "bcd603e7cffc24c4fb900ea5bbfe1cea400aedb2422ccca95dfbafc894b4aa58"
+ },
+ "originalPayload": {
+  "file": "LEAN-53-2031.00-L072c3.json",
+  "sha256": "a9217dd2a2d0e2e0c06bc5aa214e344914ae100cd62d3bd93f6e6de735555595"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    5,
+    "product"
+   ],
+   "text": "The added sentence restates task 9644 without 'reading material'. The meaning and rating are unaffected."
+  }
+ ],
+ "checked": "Original sha256 matches the chunk file and revision.ofSha256. Own leaf walk: 7 differences (status and product of productGaps 0, 5 and 7, and scopeStatement), all listed with exact old/new; replay reproduces the file; prior equals the certified revision; batch and authorSession unchanged; reason names C05 only. Rows 9639 (verify emergency equipment works), 9644 (check supplies are aboard) and 9650 (inspect and clean cabins) are physical checking or cleaning acts naming no record, so missing is right for each; the stock page, calendar event and drafted checklist do none of the act. No other row status changed. Cites in the three rows (nav-config, InventoryStock, warehouse and stock routes, v1-modules, calendar controller and event drawer, notes drawer, reason codes) were read at pin 9f09892fa7; document-taxonomy 302/310, the generate form and the Free plan warehouse limit were read at b7fa1bc74d. The added sentences introduce no absolute or law claim. Count by script: 7 partial, 4 missing, 0 covered, matching scopeStatement; there is no productGapsNote. Sweep over ALL_CHANGING_ROWS: the only rating mention is the updated scope sentence. LEAN_OK and LANE_OK."
+}

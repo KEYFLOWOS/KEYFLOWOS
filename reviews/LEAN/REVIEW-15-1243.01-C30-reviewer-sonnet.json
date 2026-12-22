@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C30",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-15-1243.01-L333c1.json",
+  "sha256": "dae6517d947c63c1a3dc8b0440e07bae6b6c90557aa9b892501fd3a60989d155"
+ },
+ "originalPayload": {
+  "file": "LEAN-15-1243.01-L333.json",
+  "sha256": "00b7a64c72312c9fe7210293bae45debac5bc727319e9d1749ee76b43bd3f153"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    5,
+    "product"
+   ],
+   "text": "The sweep that drops the L230r5 14649 precedent is tagged LC-D66b item (C03) while revision.reason names C06. The edit itself is right: 14649 becomes missing in this pass."
+  }
+ ],
+ "checked": "Revision.of and ofSha256 match the certified L333 (sha256 00b7a64c...). Own leaf walk: the differing leaves equal revision.changes exactly; replay gives the new file; prior is null (the certified payload has no revision); batch and authorSession kept; reason names C06. 16130 (create plans, test files and scripts for warehouse testing): partial on the written test plan under F5; test design, files and scripts stay missing within the row. Precedents 14726 (L261r2, partial, ledger A289) and 16197 (L475r2, partial, ledger A522) read in payload copies whose sha256 match the ledgers, with matching duty text. Generator cites read at pin 114b7eeaf0: documents.controller.ts 21 and 71, documents-tab.tsx generate handler. Row 16127 sweep removes only the 14649 precedent and adds nothing. Recount by script: 18 rows, 5 partial (16127, 16118, 16129, 16130, 16119), 13 missing, matching the ids and counts in productGapsNote and scopeStatement. Checked followUp, records, journey, roleAccess, mechanismNote and coreDutiesSelectionNote: no sentence outside revision still rates 16130 or 14638 the old way. lean_check LEAN_OK, lane_check LANE_OK."
+}

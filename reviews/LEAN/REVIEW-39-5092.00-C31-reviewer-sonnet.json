@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C31",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-5092.00-L036c1.json",
+  "sha256": "55ab26a2f0aec88297f30e3989edb7aab0685e607bf719546c84fd1c4552bf62"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-5092.00-L036.json",
+  "sha256": "9d02aee1b45a5c7c93a4e08629f1f3a47c73ec0147916fa500a5617bd81c25bb"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 matches the chunk, revision.ofSha256 and ledger CL-LEAN-20261212-A051-r1. Own leaf walk: four leaves differ outside revision (row 8754 status and product, scopeStatement, productGapsNote); all listed with exact old/new; replay reproduces the new file; prior is null as in the original; batch and authorSession unchanged; reason names C08a only. Row 8754 (advise clients on nail care and use of products and colours) read with its task text, journey step, records, roleAccess and row 8761: missing is right under F6; selling a product is 8761's duty, not the advice. Cites re-read at pin 16695fb780: booking-notes write at bookings.controller.ts:170-179 and notes shown at the contact bookings page.tsx:104. Counts in scopeStatement and productGapsNote (0 covered, 7 partial, 1 missing) match productGaps by script; the note's list of workarounds still holds for the partial rows. No new unchecked absolute or law claim. No other sentence states 8754 or any other changing row at its old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

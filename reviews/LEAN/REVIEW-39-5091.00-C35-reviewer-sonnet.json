@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C35",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-39-5091.00-L050c3.json",
+  "sha256": "068c1eed2943880bda8e9913738f6c333f2c689627060552cfd22b930e253432"
+ },
+ "originalPayload": {
+  "file": "LEAN-39-5091.00-L050c2.json",
+  "sha256": "ecf6668d94ab0cf078ec4f4d0648e5817b15f4c93e3f03046234f68df4082189"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "text": "The list of workarounds named by 'each partial row' still includes invoice lines; the row that spelled out invoice product lines (14817) is now missing. 14800 and 14806 still mention invoicing, so the list is not clearly false."
+  },
+  {
+   "path": [
+    "productGaps",
+    11,
+    "product"
+   ],
+   "text": "Pre-existing: the cites resolve at the dossier pin 6a29120; schema.prisma:3681, commerce.service.ts:888-897 have drifted at main b7fa1bc74d."
+  }
+ ],
+ "checked": "Makeup Artists, Theatrical and Performance. Certified c2 sha256 matches the chunk file and revision.ofSha256. Own leaf walk (review/scripts/diff.py): the changed leaves are row 14817 status and product, productGapsNote and scopeStatement; all listed with exact old/new; replay reproduces the new file; prior equals the c2 revision; batch and authorSession unchanged. Judged 14817 against task_statements.csv (demonstrate products to clients, and provide instruction in makeup application): both halves are shown or spoken advice on use of goods (F6, item C08a); the lesson booked as a Service and invoice product lines do neither, so missing is right. Counted 0 covered, 10 partial, 2 missing (14797, 14817) over 12 rows, matching both sentences. Row cites read with git show at the dossier pin 6a29120 (bookings.controller.ts:204-208, schema.prisma:3681, commerce.controller.ts:914-921, commerce.service.ts:888-897, v1-modules.ts:357-373); also viewed at b7fa1bc74d. Swept every string for ids in ALL_CHANGING_ROWS.json and rating wording, including the derivedFrom mention of 39-5094.00 (no rating stated). lean_check LEAN_OK; lane_check LANE_OK (scratch copy with plan r6, and the atlas copy)."
+}
