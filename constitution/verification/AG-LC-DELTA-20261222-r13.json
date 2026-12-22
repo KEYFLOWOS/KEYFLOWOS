@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T23:04:58Z",
+  "repoMainCommit": "69c624b4f",
+  "notes": "Intercepted and absorbed 1 new Drive markdown file dropped into Antigravity/ at 2026-12-22T22:44:53Z: Antigravity/key_sovereign_master_rd_and_dogfooding_blueprint_2026_12_22.md (Drive 1COu3aLjHsanWHXELCoQb2aFI2-jOqU7I, 22,647 B, sha256 e1537c0f8fb6e11e3590bb09be89a97a7cb4cd51c5f64a3fbb0ce87d78e2f368) as DELTA-00173 -> C04.12 (C04-r5). Spot-checked core claims directly against origin/main@69c624b4f: KEYFLOW_NATIVE_AI_FIRST (0 matches), listBridgedTools (comment only at flow-orchestrator.service.ts:2172, 0 runtime callers), maxModelCallsPerTurn=2 (key-run-budget.ts:20), responseFormat (type decl only at model-gateway.service.ts:130), role-engine.service.ts:365-385 (deliberate exclusion of mcp__* and maxRiskTier: 1 on general role as a security boundary), mcp-client-manager.service.ts:255 (riskTier: readOnly ? 2 : 3), flow-tool-registry.ts:8242 (isReadOnlyTool('mcp__*') === false), schema.prisma:8296 (vector(1536)), realtime-bridge.service.ts:16 (hardcoded wss://api.openai.com/v1/realtime), and llm-cost.service.ts (UNPRICED_FALLBACK_MODEL = 'gpt-4o'). Private Tailscale hostname and local Windows path omitted from chapter synthesis.",
+  "verifiedCount": 1,
+  "entries": [
+    {
+      "deltaId": "DELTA-00173",
+      "path": "Antigravity/key_sovereign_master_rd_and_dogfooding_blueprint_2026_12_22.md",
+      "driveId": "1COu3aLjHsanWHXELCoQb2aFI2-jOqU7I",
+      "format": "md",
+      "sha256": "e1537c0f8fb6e11e3590bb09be89a97a7cb4cd51c5f64a3fbb0ce87d78e2f368",
+      "bytes": 22647,
+      "sections": [
+        "C04.12"
+      ],
+      "chapterFile": "constitution/chapters/C04-key-cognition-and-genome.md",
+      "chapterRevision": "C04-r5",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [
+        "Omitted private Tailscale hostname from C04.12 synthesis.",
+        "Omitted local workstation absolute path from C04.12 synthesis."
+      ],
+      "summaryDelta": "Synthesized external R&D & local-AI dogfooding blueprint (10-facet KEY scorecard, 8 local-AI runtime defects, 6 dogfooding blockers, cross-corpus convergence map, 5-wave plan K1-K5) with explicit C01.6 truth tags and code-verified security-boundary caveat on role-engine.service.ts."
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "Blueprint evaluated origin/main@658da481b; origin/main is now 69c624b4f (+PR #998, #801). Core cited defects remain confirmed on 69c624b4f.",
+    "role-engine.service.ts:365-385 exclusion of mcp__* and maxRiskTier: 1 on `general` is a deliberate security boundary on main (not an accidental merge bug), so Wave K3 MCP admission remains [TARGET]/[OPEN] requiring an explicit reviewed PR while keeping D-352 production MCP_REMOTE_SERVERS empty.",
+    "Local Hub v2.4.0 runtime state, hardware specs, and workstation setup claims are unverified externally from this VM and are tagged [EXTERNAL]/[TARGET] rather than [PROVEN]."
+  ],
+  "confirmed": true
+}
