@@ -769,7 +769,11 @@ export function buildIosShortcutRecipe(params: {
   readonly apiBaseUrl: string;
   readonly businessId: string;
 }): IosShortcutRecipe {
-  const base = params.apiBaseUrl.replace(/\/+$/, '');
+  let end = params.apiBaseUrl.length;
+  while (end > 0 && params.apiBaseUrl[end - 1] === '/') {
+    end -= 1;
+  }
+  const base = params.apiBaseUrl.slice(0, end);
   const encodedBiz = encodeURIComponent(params.businessId.trim());
   const endpointUrl = `${base}/data-inbox/businesses/${encodedBiz}/mobile-share`;
 
