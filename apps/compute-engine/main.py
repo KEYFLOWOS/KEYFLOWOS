@@ -18,11 +18,16 @@ from pydantic import BaseModel, Field, model_validator
 from solvers import (
     HAS_ORTOOLS,
     HAS_SIMPY,
+    CashflowEntry,
     DeliveryStop,
+    EventCashflowInput,
+    EventComponent,
     QueueSimInput,
     RosterShift,
     RosterWorker,
+    VendorQuote,
     simulate_operations_queue,
+    solve_event_cashflow_plan,
     solve_staff_roster,
     solve_vrptw,
 )
@@ -129,6 +134,46 @@ class QueueSimRequest(BaseModel):
     seed: int = Field(default=202612, ge=0, le=2_147_483_647)
 
 
+class CashflowEntryDto(BaseModel):
+    day: int = Field(ge=0, le=120)
+    amount_cents: int = Field(ge=0, le=100_000_000_000)
+    label: str = Field(default="", max_length=128)
+
+
+class VendorQuoteDto(BaseModel):
+    vendor_id: str = Field(min_length=1, max_length=128)
+    vendor_name: str = Field(min_length=1, max_length=128)
+    quote_cents: int = Field(ge=0, le=100_000_000_000)
+    deposit_bps: int = Field(default=5000, ge=0, le=10_000)
+    deposit_day: int = Field(default=1, ge=0, le=120)
+    balance_day: int = Field(default=15, ge=0, le=120)
+    vat_applicable: bool = True
+    reliability_score: int = Field(default=80, ge=0, le=100)
+    contact_phone: str = Field(default="", max_length=64)
+
+
+class EventComponentDto(BaseModel):
+    id: str = Field(min_length=1, max_length=128)
+    name: str = Field(min_length=1, max_length=128)
+    required: bool = True
+    duration_days: int = Field(ge=0, le=120)
+    quotes: List[VendorQuoteDto] = Field(max_length=10)
+    depends_on: List[str] = Field(default_factory=list, max_length=25)
+    value_score: int = Field(default=100, ge=0, le=10_000)
+
+
+class EventCashflowRequest(BaseModel):
+    horizon_days: int = Field(default=30, ge=1, le=120)
+    opening_cash_cents: int = Field(ge=-100_000_000_000, le=100_000_000_000)
+    safety_reserve_cents: int = Field(default=0, ge=0, le=100_000_000_000)
+    scheduled_inflows: List[CashflowEntryDto] = Field(default_factory=list, max_length=200)
+    scheduled_outflows: List[CashflowEntryDto] = Field(default_factory=list, max_length=200)
+    components: List[EventComponentDto] = Field(min_length=1, max_length=25)
+    vat_rate_bps: int = Field(default=1250, ge=0, le=5000)
+    contingency_bps: int = Field(default=1000, ge=0, le=5000)
+    explicit_budget_cap_cents: Optional[int] = Field(default=None, ge=0, le=100_000_000_000)
+
+
 @app.get("/health")
 def health():
     return {
@@ -136,6 +181,7 @@ def health():
         "engines": {
             "E04_roster": "ortools_cpsat" if HAS_ORTOOLS else "exact_cpsat_fallback",
             "E04_vrptw": "exact_vrptw_bnb",
+            "E04_event_cashflow": "exact_cpm_cashflow_optimizer",
             "E06_discrete_event": "simpy" if HAS_SIMPY else "exact_heapq_des",
         },
     }
@@ -216,3 +262,56 @@ def simulate_queue(req: QueueSimRequest):
     except Exception:
         logger.exception("Queue simulation failed")
         raise HTTPException(status_code=500, detail="Queue simulation failed")
+
+
+@app.post("/v1/plan/event-cashflow", dependencies=[Depends(verify_internal_secret)])
+def plan_event_cashflow(req: EventCashflowRequest):
+    try:
+        plan_input = EventCashflowInput(
+            horizon_days=req.horizon_days,
+            opening_cash_cents=req.opening_cash_cents,
+            safety_reserve_cents=req.safety_reserve_cents,
+            scheduled_inflows=tuple(
+                CashflowEntry(day=e.day, amount_cents=e.amount_cents, label=e.label)
+                for e in req.scheduled_inflows
+            ),
+            scheduled_outflows=tuple(
+                CashflowEntry(day=e.day, amount_cents=e.amount_cents, label=e.label)
+                for e in req.scheduled_outflows
+            ),
+            components=tuple(
+                EventComponent(
+                    id=c.id,
+                    name=c.name,
+                    required=c.required,
+                    duration_days=c.duration_days,
+                    depends_on=tuple(c.depends_on),
+                    value_score=c.value_score,
+                    quotes=tuple(
+                        VendorQuote(
+                            vendor_id=q.vendor_id,
+                            vendor_name=q.vendor_name,
+                            quote_cents=q.quote_cents,
+                            deposit_bps=q.deposit_bps,
+                            deposit_day=q.deposit_day,
+                            balance_day=q.balance_day,
+                            vat_applicable=q.vat_applicable,
+                            reliability_score=q.reliability_score,
+                            contact_phone=q.contact_phone,
+                        )
+                        for q in c.quotes
+                    ),
+                )
+                for c in req.components
+            ),
+            vat_rate_bps=req.vat_rate_bps,
+            contingency_bps=req.contingency_bps,
+            explicit_budget_cap_cents=req.explicit_budget_cap_cents,
+        )
+        return asdict(solve_event_cashflow_plan(plan_input))
+    except ValueError as exc:
+        logger.warning("Event-cashflow validation failed: %s", exc)
+        raise HTTPException(status_code=400, detail="Invalid event-cashflow parameters") from exc
+    except Exception:
+        logger.exception("Event-cashflow solver failed")
+        raise HTTPException(status_code=500, detail="Event-cashflow planning failed")
