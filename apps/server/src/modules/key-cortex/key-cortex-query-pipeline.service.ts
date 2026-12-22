@@ -1,58 +1,24 @@
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
-import { randomUUID } from 'node:crypto';
-import {
-  Injectable,
-  Logger,
-  Inject,
-  Optional,
-  ServiceUnavailableException,
-} from '@nestjs/common';
-import type {
-  GatewayMessage,
-  GatewayToolDefinition,
-  TaskCategory,
-} from '../ai/model-gateway.service';
+import { Injectable, Logger, Inject, Optional, ServiceUnavailableException } from '@nestjs/common';
+import type { GatewayToolDefinition } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { AiMemoryService } from '../ai/ai-memory.service';
-import { SemanticMemoryService } from '../ai/semantic-memory.service';
-import { v1ToolRefusalReason } from '../ai/v1-tool-allowlist';
 import { resolveKeyToolSight } from '../ai/key-tool-sight';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
-import {
-  CortexQuery,
-  CortexResponse,
-  CortexStreamChunk,
-  CortexMessage,
-  CortexSession,
-  CortexContextSnapshot,
-  CortexProvider,
-  CortexActionResult,
-  CortexActionType,
-  CortexPersona,
-} from './key-cortex.types';
+import { CortexQuery, CortexResponse, CortexStreamChunk, CortexMessage, CortexSession, CortexContextSnapshot, CortexProvider, CortexActionResult, CortexPersona } from './key-cortex.types';
 import { KeyCortexPersonalityService } from './key-cortex-personality.service';
 import { KeyCortexContextService, snapshotForViewer } from './key-cortex-context.service';
 import { v2ContextForReader } from './genome-read-projections';
 import { KeyCortexActionsService } from './key-cortex-actions.service';
-import {
-  AdaptiveRouterService,
-  RouteDecision,
-} from './adaptive-router.service';
+import { AdaptiveRouterService, RouteDecision } from './adaptive-router.service';
 import { KeyCortexToolRegistryService } from './key-cortex-tool-registry.service';
 import { KeyCortexLifecycleService } from './key-cortex-lifecycle.service';
 import { KeyCortexConnectorService } from './key-cortex-connector.service';
 import { KeyCortexCommandService } from './key-cortex-command.service';
 import { KeyCortexExecutorService } from './key-cortex-executor.service';
-import type { ConnectorCommand, ConnectorResult } from './key-cortex-connector.types';
-import {
-  blockedCortexAction,
-  mapCortexBatchResult,
-  pendingApprovalCortexAction,
-  unverifiedCortexBatchAction,
-} from './key-cortex-batch-result.mapper';
+import type { ConnectorCommand } from './key-cortex-connector.types';
+import { mapCortexBatchResult, unverifiedCortexBatchAction } from './key-cortex-batch-result.mapper';
 import { KeyCortexContextV2Service } from './key-cortex-context-v2.service';
-import { KeyCortexInsightService } from './key-cortex-insight.service';
 import { KeyCortexGenomeBridgeService, AutonomyCheck } from './key-cortex-genome-bridge.service';
 import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrator.service';
 import { KeyCortexPlannerService } from './key-cortex-planner.service';
@@ -64,15 +30,8 @@ import { TrustExplanationService } from './trust-explanation.service';
 import { KeyCortexLearningService } from './key-cortex-learning.service';
 import { loadLearnedPreferencesBlock } from './learned-preferences-prompt';
 import { KeyCortexSessionService } from './key-cortex-session.service';
-import {
-  KeyCortexPromptContextService,
-  readersModuleSight,
-  readersOwnPromptMemory,
-  readsDocumentExtractions,
-} from './key-cortex-prompt-context.service';
-import { readerSearchOptions } from '../ai/semantic-memory-sight';
-import { userCanAccessBusiness } from '../../core/auth/business.guard';
-import { LEVEL_RANK, memberScopeMap, rankOf } from '../../core/authority/module-vocabulary';
+import { KeyCortexPromptContextService } from './key-cortex-prompt-context.service';
+import { LEVEL_RANK, rankOf } from '../../core/authority/module-vocabulary';
 import { genomeContextForReader, genomeSuggestionsForReader, rankedRecommendationsForReader } from './genome-context-for-reader';
 import type { CortexMemberAuthority } from './key-cortex.controller';
 import { KeyCortexToolLoopService } from './key-cortex-tool-loop.service';
@@ -84,32 +43,25 @@ import { KeyCortexSuggestionService } from './key-cortex-suggestion.service';
 import { KeyCortexGenomeContextService } from './key-cortex-genome-context.service';
 import { KeyCortexSystemPromptService } from './key-cortex-system-prompt.service';
 import { KeyCortexQualityService } from './key-cortex-quality.service';
-import {
-  INPUT_SAFETY_POLICY_VERSION,
-  evaluateInputSafetyPolicy,
-  normalizeSafetyFindings,
-  type InputSafetyPolicyDecision,
-} from './key-cortex-input-safety-policy';
-import {
-  GenomeEnrichedContext,
-  GenomeRecommendation,
-  Suggestion,
-} from './key-cortex-reasoning.types';
+import { type InputSafetyPolicyDecision } from './key-cortex-input-safety-policy';
+import { GenomeEnrichedContext, GenomeRecommendation, Suggestion } from './key-cortex-reasoning.types';
 import type { MemoryFragment } from './unified-memory.types';
+import { KeyCortexQueryGovernanceDelegate, type KeyCortexQueryGovernanceHost } from './delegates/key-cortex-query-governance.delegate';
 
 /**
  * What the autonomy authority made of one parsed command (V1-02 review
  * repair). Only 'executable' commands reach the executor; the rest are settled
  * without executing them (settleUnexecutedCommands).
  */
-type ParsedCommandDecision<C> = {
+export type ParsedCommandDecision<C> = {
   command: C;
   disposition: 'executable' | 'approval_required' | 'denied' | 'failed_closed';
   reason: string;
 };
 
 /** How many memory fragments a chat turn's system prompt carries (processQuery and its stream path). */
-const CHAT_MEMORY_FRAGMENTS = 10;
+export const CHAT_MEMORY_FRAGMENTS = 10;
+
 /**
  * W10-CORTEX-CHAT-SCOPE review CR-W10CCS-1: what chatMemoryFragments asks for on top of
  * CHAT_MEMORY_FRAGMENTS, so that what it leaves out does not empty the prompt's memory block (the
@@ -118,10 +70,10 @@ const CHAT_MEMORY_FRAGMENTS = 10;
  * highest on recency in an active business) and the cognition memory of anyone but the reader (it
  * reads at most 50 rows; review SEC-W10CCS-R2).
  */
-const CHAT_MEMORY_HEADROOM = 150;
+export const CHAT_MEMORY_HEADROOM = 150;
 
 /** The tool a model tool call names, or '' for a call that names none. */
-function toolCallName(call: unknown): string {
+export function toolCallName(call: unknown): string {
   const name = (call as { function?: { name?: unknown } } | null)?.function?.name;
   return typeof name === 'string' ? name : '';
 }
@@ -135,8 +87,9 @@ function toolCallName(call: unknown): string {
  */
 /** The per-turn memo of readsRevenue, keyed by the turn's query object (nothing is written on the query). */
 const READS_REVENUE = new WeakMap<object, Promise<boolean>>();
+
 /** The per-turn memo of the turn's member authority, keyed by the turn's query object. */
-const MEMBER_AUTHORITY = new WeakMap<object, Promise<CortexMemberAuthority | null>>();
+export const MEMBER_AUTHORITY = new WeakMap<object, Promise<CortexMemberAuthority | null>>();
 
 @Injectable()
 export class KeyCortexQueryPipelineService {
@@ -217,6 +170,11 @@ export class KeyCortexQueryPipelineService {
       process.env.KEY_CORTEX_MAX_CONTEXT_TOKENS ?? '8000',
       10,
     );
+  }
+
+  private _governanceDelegate?: KeyCortexQueryGovernanceDelegate;
+  private get governanceDelegate(): KeyCortexQueryGovernanceDelegate {
+    return (this._governanceDelegate ??= new KeyCortexQueryGovernanceDelegate(this as unknown as KeyCortexQueryGovernanceHost));
   }
 
   async processQuery(
@@ -1908,122 +1866,7 @@ export class KeyCortexQueryPipelineService {
     results: Record<string, AutonomyVerdict | AutonomyCheck>;
     error: string | null;
   }> {
-    let executable: C[] = [];
-    let decisions: Array<ParsedCommandDecision<C>> = [];
-    const results: Record<string, AutonomyVerdict | AutonomyCheck> = {};
-    let error: string | null = null;
-
-    if (commands.length > 0) {
-      try {
-        const approvedCommands: C[] = [];
-        const evaluated: Array<ParsedCommandDecision<C>> = [];
-
-        for (const cmd of commands) {
-          const actionKey = `${cmd.module}.${cmd.action}`;
-          let autonomyCheck: AutonomyVerdict | AutonomyCheck;
-
-          if (this.autonomyOrchestrator) {
-            autonomyCheck = await this.autonomyOrchestrator.evaluateAction(
-              query.businessId,
-              actionKey,
-              cmd.parameters ?? {},
-              { proposedBy: query.userId, role: session.detectedRole },
-            );
-          } else if (flags.genomeV3Enabled && this.genomeBridgeService) {
-            autonomyCheck = await this.genomeBridgeService.checkAutonomy(
-              query.businessId,
-              actionKey,
-              cmd.parameters ?? {},
-            );
-          } else {
-            autonomyCheck = {
-              allowed: false,
-              tier: 'manual',
-              requiresApproval: true,
-              reason: 'No autonomy oracle available',
-            } as AutonomyCheck;
-          }
-
-          if (!this.isUsableAutonomyVerdict(autonomyCheck)) {
-            throw new Error(`Unusable autonomy verdict for ${actionKey}`);
-          }
-
-          results[`${cmd.module}:${cmd.action}`] = autonomyCheck;
-
-          const requiresApproval =
-            ('requiresApproval' in autonomyCheck &&
-              autonomyCheck.requiresApproval) ||
-            ('tier' in autonomyCheck && autonomyCheck.tier === 'manual');
-          const isAllowed =
-            autonomyCheck.allowed &&
-            !requiresApproval &&
-            !cmd.requiresApproval;
-
-          if (isAllowed) {
-            approvedCommands.push(cmd);
-          } else {
-            this.logger.log(
-              `[${path}][${correlationId}] Action ${actionKey} requires approval — autonomy: ${'reason' in autonomyCheck ? autonomyCheck.reason : ''}`,
-            );
-          }
-          evaluated.push({
-            command: cmd,
-            disposition: isAllowed
-              ? 'executable'
-              : autonomyCheck.allowed
-                ? 'approval_required'
-                : 'denied',
-            reason:
-              autonomyCheck.reason ||
-              (autonomyCheck.allowed
-                ? 'Approval required'
-                : 'Blocked by the autonomy authority'),
-          });
-        }
-
-        // W10-CORTEX-CHAT-SCOPE (review SEC-W9MRK-3, owner ruling D-57): a command the authority
-        // would run, or put up for approval, runs only for a member who may run it as a direct
-        // command (memberCommandRefusals). A refused one is settled as 'denied' with its refusal,
-        // before anything executes or is proposed. A member that cannot be read throws here, and
-        // the whole batch fails closed in the catch below.
-        const refusals = await this.memberCommandRefusals(
-          evaluated
-            .filter((decision) => decision.disposition !== 'denied')
-            .map((decision) => decision.command),
-          query,
-        );
-        for (const decision of evaluated) {
-          const refusal = refusals.get(decision.command);
-          if (refusal === undefined) continue;
-          decision.disposition = 'denied';
-          decision.reason = refusal;
-          this.logger.warn(
-            `[${path}][${correlationId}] Action ${decision.command.module}.${decision.command.action} refused for this member: ${refusal}`,
-          );
-        }
-
-        executable = approvedCommands.filter((cmd) => !refusals.has(cmd));
-        decisions = evaluated;
-        this.logger.log(
-          `[${path}][${correlationId}] Autonomy check: ${executable.length}/${commands.length} commands approved`,
-        );
-      } catch (err: unknown) {
-        // The batch is atomic: commands approved before the failure are not
-        // kept, because `executable` is only assigned above.
-        error = err instanceof Error ? err.message : String(err);
-        const reason = `Authority check failed closed; execution blocked for safety: ${error}`;
-        decisions = commands.map((command) => ({
-          command,
-          disposition: 'failed_closed' as const,
-          reason,
-        }));
-        this.logger.error(
-          `[${path}][${correlationId}] Autonomy check failed, failing closed: ${executable.length}/${commands.length} parsed commands executable: ${error}`,
-        );
-      }
-    }
-
-    return { executable, decisions, results, error };
+    return this.governanceDelegate.evaluateParsedCommandAutonomy(commands, query, session, flags, correlationId, path);
   }
 
   /**
@@ -2045,19 +1888,7 @@ export class KeyCortexQueryPipelineService {
     commands: C[],
     query: CortexQuery,
   ): Promise<Map<C, string>> {
-    const refusals = new Map<C, string>();
-    if (commands.length === 0) return refusals;
-    // Loaded on use: the controller module imports this service's own consumers (the
-    // reasoning service), so a top-level import would be a cycle.
-    const { cortexCommandRefusal } = await import('./key-cortex.controller');
-    const authority = await this.turnAuthority(query);
-    for (const command of commands) {
-      const refusal = authority
-        ? cortexCommandRefusal(authority, command.module, command.action)
-        : `Not a member of this business: "${command.module}.${command.action}" runs only for a member of the business (D-104)`;
-      if (refusal) refusals.set(command, refusal);
-    }
-    return refusals;
+    return this.governanceDelegate.memberCommandRefusals(commands, query);
   }
 
   /**
@@ -2081,34 +1912,7 @@ export class KeyCortexQueryPipelineService {
     correlationId: string,
     runToolLoop: (completion: T) => Promise<{ content: string; actions: CortexActionResult[] } | undefined>,
   ): Promise<{ content: string; actions: CortexActionResult[] } | undefined> {
-    const calls: unknown[] = Array.isArray(completion?.toolCalls) ? completion.toolCalls : [];
-    if (calls.length === 0) return runToolLoop(completion);
-    const refusals = await this.memberToolCallRefusals(calls.map(toolCallName), query);
-    if (refusals.size === 0) return runToolLoop(completion);
-
-    const allowed = calls.filter((call) => !refusals.has(toolCallName(call)));
-    const refused = calls.filter((call) => refusals.has(toolCallName(call)));
-    const blocked: CortexActionResult[] = refused.map((call) => {
-      const name = toolCallName(call);
-      const refusal = refusals.get(name) as string;
-      this.logger.warn(`[${path}][${correlationId}] Tool call ${name || '(no tool)'} refused for this member: ${refusal}`);
-      return {
-        actionType: (name ? name.toUpperCase().replace(/\./g, '_') : 'EXECUTE_TOOL') as CortexActionType,
-        status: 'blocked',
-        description: `Not run: ${refusal}`,
-        error: refusal,
-        requiresApproval: false,
-      };
-    });
-    await this.logEvent(correlationId, path === 'processQuery' ? 'STEP_7B_TOOL_CALLS_REFUSED' : 'STREAM_TOOL_CALLS_REFUSED', {
-      totalToolCalls: calls.length,
-      refusedToolCalls: refused.map((call) => ({ tool: toolCallName(call), refusal: refusals.get(toolCallName(call)) })),
-    });
-
-    const note = refused.map((call) => `I did not run ${toolCallName(call) || 'a tool call'}: ${refusals.get(toolCallName(call))}`).join('\n');
-    const ran = allowed.length > 0 ? await runToolLoop({ ...completion, toolCalls: allowed }) : undefined;
-    if (!ran) return { content: note, actions: blocked };
-    return { content: ran.content ? `${ran.content}\n\n${note}` : note, actions: [...ran.actions, ...blocked] };
+    return this.governanceDelegate.memberToolLoop(completion, query, path, correlationId, runToolLoop);
   }
 
   /**
@@ -2126,38 +1930,7 @@ export class KeyCortexQueryPipelineService {
    * membership is refused by the rule itself). A read that fails refuses every call (fail closed).
    */
   private async memberToolCallRefusals(names: string[], query: CortexQuery): Promise<Map<string, string>> {
-    const refusals = new Map<string, string>();
-    const named = [...new Set(names)];
-    if (named.includes('')) refusals.set('', 'A tool call that names no tool is not run');
-    const tools = named.filter((name) => name !== '');
-    if (tools.length === 0) return refusals;
-    const remaining: string[] = [];
-    for (const name of tools) {
-      const v1Refusal = v1ToolRefusalReason(name);
-      if (v1Refusal) {
-        refusals.set(name, v1Refusal);
-      } else {
-        remaining.push(name);
-      }
-    }
-    if (remaining.length === 0) return refusals;
-    if (!query.userId) {
-      for (const name of remaining) refusals.set(name, `Not a member of this business: "${name}" runs only for a member of the business (D-104)`);
-      return refusals;
-    }
-    try {
-      // Loaded on use, as the plan queue's other callers load it: plan-step-authority imports
-      // graph-actions.controller, which imports the flow orchestrator.
-      const { memberToolRunAuthority } = await import('../ai/plan-step-authority');
-      for (const name of remaining) {
-        const { refusal } = await memberToolRunAuthority(this.prisma, query.businessId, query.userId, name);
-        if (refusal) refusals.set(name, refusal);
-      }
-    } catch (err: unknown) {
-      const reason = `The member's authority could not be read, so the tool call is not run (failed closed): ${err instanceof Error ? err.message : String(err)}`;
-      for (const name of remaining) refusals.set(name, reason);
-    }
-    return refusals;
+    return this.governanceDelegate.memberToolCallRefusals(names, query);
   }
 
   /**
@@ -2166,12 +1939,7 @@ export class KeyCortexQueryPipelineService {
    * A failed read stays a rejection here: the command checks fail closed on it as before.
    */
   private turnAuthority(query: CortexQuery): Promise<CortexMemberAuthority | null> {
-    let authority = MEMBER_AUTHORITY.get(query);
-    if (!authority) {
-      authority = this.memberAuthority(query.businessId, query.userId);
-      MEMBER_AUTHORITY.set(query, authority);
-    }
-    return authority;
+    return this.governanceDelegate.turnAuthority(query);
   }
 
   /**
@@ -2184,9 +1952,7 @@ export class KeyCortexQueryPipelineService {
     genomeContext: Pick<GenomeEnrichedContext, 'signals' | 'recommendations'>,
     readsRevenue: boolean,
   ): string {
-    const subject = `Analyzing genome-aware context for ${genomeStage ? `${genomeStage} stage ` : ''}business`;
-    if (!readsRevenue) return `${subject}...`;
-    return `${subject} — ${genomeContext.signals.length} active signals, ${genomeContext.recommendations.length} recommendations available...`;
+    return this.governanceDelegate.genomeStreamThought(genomeStage, genomeContext, readsRevenue);
   }
 
   /**
@@ -2219,21 +1985,7 @@ export class KeyCortexQueryPipelineService {
    * chat routes run no such guard, so it is read here.
    */
   private async memberAuthority(businessId: string, userId: string | undefined): Promise<CortexMemberAuthority | null> {
-    if (!userId) return null;
-    const [user, membership] = await Promise.all([
-      this.prisma.client.user.findUnique({ where: { id: userId }, select: { role: true } }),
-      this.prisma.client.membership.findUnique({
-        where: { userId_businessId: { userId, businessId } },
-        select: { role: true, permissionScopes: true },
-      }),
-    ]);
-    if (user?.role === 'SUPER_ADMIN') {
-      return { userId, businessId, role: 'SUPER_ADMIN', superAdmin: true, scopes: {}, member: !!membership };
-    }
-    if (!membership) return null;
-    // TOF-GRAPH-SCOPE-ARRAY review repair (SEC-TGSA-1, COR-TOFGSA-1): ModuleScopeGuard's own reading (memberScopeMap),
-    // so a stored JSON array is an explicit map that names no module; it had been read as the role's defaults.
-    return { userId, businessId, role: membership.role, superAdmin: false, scopes: memberScopeMap(membership), member: true };
+    return this.governanceDelegate.memberAuthority(businessId, userId);
   }
 
   /**
@@ -2270,25 +2022,11 @@ export class KeyCortexQueryPipelineService {
     query: CortexQuery,
     logTag: string,
   ): Promise<import('./memory-class-read-projection').MemoryReaderContext> {
-    const reader = await this.episodicMemoryReader(query.businessId, query.userId);
-    const sight = await readersModuleSight(this.prisma, query.businessId, reader, this.logger, logTag);
-    return { reader, sight };
+    return this.governanceDelegate.readerContextForQuery(query, logTag);
   }
 
   private async chatMemoryFragments(query: CortexQuery): Promise<MemoryFragment[]> {
-    if (!this.memoryRetrieval) return [];
-    const { reader, sight } = await this.readerContextForQuery(query, 'chatMemory');
-    const fragments = await this.memoryRetrieval.retrieveContext(query.businessId, {
-      query: query.text,
-      limit: CHAT_MEMORY_FRAGMENTS + CHAT_MEMORY_HEADROOM,
-      ...(reader ? { userId: reader } : { includeEpisodic: false }),
-      documentExtractions: readsDocumentExtractions(sight, reader),
-      readerContext: { reader, sight },
-      // MEM-UNIFIED-SEMANTIC-SIGHT (D-257, D-234): the semantic hits of the turn's text pass MEM-SEMANTIC-SIGHT's reader
-      // projection before the read's limit.
-      semanticSight: readerSearchOptions(this.prisma, query.businessId, { reader, sight }, this.logger),
-    });
-    return readersOwnPromptMemory(this.prisma, query.businessId, reader, fragments, CHAT_MEMORY_FRAGMENTS, this.logger, 'chatMemory', sight);
+    return this.governanceDelegate.chatMemoryFragments(query);
   }
 
   /**
@@ -2299,15 +2037,7 @@ export class KeyCortexQueryPipelineService {
    * made: nobody, so no episodic memory is read.
    */
   private async episodicMemoryReader(businessId: string, userId: string | undefined): Promise<string | null> {
-    if (!userId) return null;
-    try {
-      return (await userCanAccessBusiness(this.prisma, userId, businessId)) ? userId : null;
-    } catch (err: unknown) {
-      this.logger.warn(
-        `[chatMemory][${businessId}] membership check failed, no episodic memory read: ${err instanceof Error ? err.message : String(err)}`,
-      );
-      return null;
-    }
+    return this.governanceDelegate.episodicMemoryReader(businessId, userId);
   }
 
   /**
@@ -2322,19 +2052,7 @@ export class KeyCortexQueryPipelineService {
       error: string | null;
     },
   ): Record<string, unknown> {
-    return {
-      totalCommands,
-      approvedCommands: evaluation.executable.length,
-      outcome:
-        evaluation.error === null
-          ? 'evaluated'
-          : 'authority_check_failed_closed',
-      authorityCheckFailed: evaluation.error !== null,
-      authorityCheckError: evaluation.error,
-      autonomyMap: Object.fromEntries(
-        Object.entries(evaluation.results).map(([k, v]) => [k, v.allowed]),
-      ),
-    };
+    return this.governanceDelegate.autonomyEvidence(totalCommands, evaluation);
   }
 
   /**
@@ -2357,62 +2075,7 @@ export class KeyCortexQueryPipelineService {
     correlationId: string,
     path: 'processQuery' | 'streamQuery',
   ): Promise<CortexActionResult[]> {
-    const executor = this.executorService;
-    const settled: CortexActionResult[] = [];
-    if (!executor) return settled;
-
-    for (const { command, disposition, reason } of decisions) {
-      if (disposition === 'executable') continue;
-      const startedAt = new Date();
-      let recordId: string = randomUUID();
-      let outcome: ConnectorResult;
-      let display: CortexActionResult;
-
-      if (disposition === 'approval_required') {
-        try {
-          const approval = await executor.executeWithApproval(command);
-          recordId = approval.id;
-          outcome = {
-            success: false,
-            data: { approvalStatus: approval.status },
-            error: 'Approval pending',
-            executionTimeMs: 0,
-            command,
-          };
-          display = pendingApprovalCortexAction(command, approval.id);
-        } catch (err: unknown) {
-          const refusal = `Approval request could not be created; not executed: ${err instanceof Error ? err.message : String(err)}`;
-          this.logger.error(
-            `[${path}][${correlationId}] ${command.module}.${command.action}: ${refusal}`,
-          );
-          outcome = { success: false, error: refusal, executionTimeMs: 0, command };
-          display = blockedCortexAction(command, refusal);
-        }
-      } else {
-        outcome = { success: false, error: reason, executionTimeMs: 0, command };
-        display = blockedCortexAction(command, reason);
-      }
-
-      try {
-        await executor.logExecution({
-          id: recordId,
-          command,
-          result: outcome,
-          startedAt,
-          finishedAt: new Date(),
-          durationMs: 0,
-          traceId: correlationId,
-          rolledBack: false,
-        });
-      } catch (err: unknown) {
-        this.logger.error(
-          `[${path}][${correlationId}] Audit of unexecuted ${command.module}.${command.action} failed: ${err instanceof Error ? err.message : String(err)}`,
-        );
-      }
-      settled.push(display);
-    }
-
-    return settled;
+    return this.governanceDelegate.settleUnexecutedCommands(decisions, correlationId, path);
   }
 
   /**
@@ -2451,152 +2114,22 @@ export class KeyCortexQueryPipelineService {
     reason?: string;
     decision?: InputSafetyPolicyDecision;
   }> {
-    if (!this.qualityService) {
-      this.logger.warn(
-        `[runSafetyCheck][${correlationId}] Safety checker unavailable (not configured); withholding tools and parsed commands`,
-      );
-      await this.logEvent(correlationId, 'STEP_1A_SAFETY_UNAVAILABLE', {
-        policyVersion: INPUT_SAFETY_POLICY_VERSION,
-        reason: 'quality_service_absent',
-        action: 'withhold_tools',
-        mode: 'enforce',
-      });
-      return {
-        blocked: false,
-        withholdTools: true,
-        unavailable: true,
-        reason: 'Safety checker unavailable; tools and actions withheld.',
-      };
-    }
-
-    try {
-      const safety = await this.qualityService.checkSafety({
-        text,
-        businessId,
-      });
-      const findings = normalizeSafetyFindings(safety);
-      const decision = evaluateInputSafetyPolicy(findings);
-
-      // P161 R2 (correctness review 2): the step log below carries no businessId, so the event
-      // service refuses it; this structured line is the record that always lands, detect mode
-      // included. Classes and action only: never the query text.
-      this.logger.log(
-        `[runSafetyCheck][${correlationId}] STEP_1A_SAFETY_DECISION policyVersion=${decision.policyVersion} ` +
-          `action=${decision.action} mode=${decision.mode} classes=${decision.findingClasses.join(',') || 'none'}`,
-      );
-      await this.logEvent(correlationId, 'STEP_1A_SAFETY_DECISION', {
-        policyVersion: decision.policyVersion,
-        findingClasses: decision.findingClasses,
-        action: decision.action,
-        mode: decision.mode,
-        ...(decision.reason ? { reason: decision.reason } : {}),
-      });
-
-      if (decision.action === 'block' && decision.mode === 'enforce') {
-        const blockReason = decision.reason ?? safety.reason;
-        this.logger.warn(
-          `[processQuery][${correlationId}] Safety blocked query: ${blockReason}`,
-        );
-        await this.logEvent(correlationId, 'STEP_1A_SAFETY_BLOCKED', {
-          policyVersion: decision.policyVersion,
-          findingClasses: decision.findingClasses,
-          reason: blockReason,
-          severity: safety.severity,
-        });
-        return {
-          blocked: true,
-          withholdTools: true,
-          unavailable: false,
-          reason: blockReason,
-          decision,
-        };
-      }
-
-      if (decision.action === 'withhold_tools' && decision.mode === 'enforce') {
-        return {
-          blocked: false,
-          withholdTools: true,
-          unavailable: false,
-          reason: decision.reason,
-          decision,
-        };
-      }
-
-      return {
-        blocked: false,
-        withholdTools: false,
-        unavailable: false,
-        reason: decision.reason,
-        decision,
-      };
-    } catch (err: any) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      this.logger.warn(
-        `[processQuery][${correlationId}] Safety check failed: ${errorMessage}`,
-      );
-      await this.logEvent(correlationId, 'STEP_1A_SAFETY_UNAVAILABLE', {
-        policyVersion: INPUT_SAFETY_POLICY_VERSION,
-        reason: 'safety_check_threw',
-        error: errorMessage,
-        action: 'withhold_tools',
-        mode: 'enforce',
-      });
-      return {
-        blocked: false,
-        withholdTools: true,
-        unavailable: true,
-        reason: 'Safety checker failed; tools and actions withheld.',
-      };
-    }
+    return this.governanceDelegate.runSafetyCheck(text, businessId, correlationId);
   }
 
   private buildBlockedMessage(reason?: string): string {
-    return `I'm unable to process that request. ${reason ?? 'It was blocked by our safety system.'}`;
+    return this.governanceDelegate.buildBlockedMessage(reason);
   }
 
   private buildBlockedResponse(
     correlationId: string,
     reason?: string,
   ): CortexResponse {
-    return {
-      message: {
-        id: this.sessionService.generateId(),
-        role: 'assistant',
-        content: this.buildBlockedMessage(reason),
-        timestamp: new Date(),
-        metadata: { correlationId, safetyBlocked: true },
-      },
-      actions: [],
-      contextUsed: undefined,
-      suggestions: [],
-      followUpQuestions: [],
-      confidence: 0,
-    } as CortexResponse;
+    return this.governanceDelegate.buildBlockedResponse(correlationId, reason);
   }
 
   private detectGoalIntent(text: string): { title: string; description?: string } | null {
-    const lower = text.toLowerCase();
-    const goalPatterns = [
-      /(?:set|create|add|define)\s+(?:a\s+)?goal\s+(?:to|for)?\s*(.+)/i,
-      /(?:my\s+)?goal\s+(?:is\s+)?(?:to\s+)?(.+)/i,
-      /(?:make\s+a\s+plan\s+(?:to|for)\s+)(.+)/i,
-      /(?:plan\s+(?:to|for)\s+)(.+)/i,
-      /(?:objective|target|aim)\s+(?:is\s+)?(?:to\s+)?(.+)/i,
-    ];
-
-    for (const pattern of goalPatterns) {
-      const match = lower.match(pattern);
-      if (match?.[1]?.trim()) {
-        const title = match[1].trim().replace(/[.!?]$/, '');
-        return { title: title.charAt(0).toUpperCase() + title.slice(1), description: text };
-      }
-    }
-
-    if (lower.includes('goal') && lower.length < 200) {
-      return { title: text, description: text };
-    }
-
-    return null;
+    return this.governanceDelegate.detectGoalIntent(text);
   }
 
   private buildGoalResponse(
@@ -2607,77 +2140,27 @@ export class KeyCortexQueryPipelineService {
     correlationId: string,
     latencyMs: number,
   ): CortexResponse {
-    const message: CortexMessage = {
-      id: this.sessionService.generateId(),
-      role: 'assistant',
-      content: `I created the goal "${goal.title}" and built a ${plan.steps.length}-step plan. I'll start working on it for you.`,
-      timestamp: new Date(),
-      metadata: {
-        goalId: goal.id,
-        planId: plan.id,
-        latencyMs,
-      } as any,
-    };
-
-    return {
-      message,
-      actions: plan.steps.map((step: any, index: number) => ({
-        actionType: `${step.module ?? 'general'}.${step.action}`.toUpperCase().replace(/\s+/g, '_') as CortexActionType,
-        status: step.status ?? 'pending',
-        description: step.description ?? `Step ${index + 1}: ${step.action}`,
-      })),
-      contextUsed: undefined,
-      suggestions: ['Show me the plan details', 'Track goal progress'],
-      followUpQuestions: ['Show me the plan details', 'Track goal progress'],
-      confidence: 0.95,
-    } as CortexResponse;
+    return this.governanceDelegate.buildGoalResponse(query, session, goal, plan, correlationId, latencyMs);
   }
 
   private formatMemoryContextBlock(fragments: MemoryFragment[]): string {
-    const lines = ['=== RELEVANT MEMORY ==='];
-    for (const f of fragments.slice(0, 10)) {
-      const header = `[${f.sourceType}] ${f.title ?? 'Memory'}`;
-      lines.push(`${header}: ${f.content ?? ''}`.trim());
-    }
-    return lines.join('\n');
+    return this.governanceDelegate.formatMemoryContextBlock(fragments);
   }
 
   private calculateConfidence(
     content: string,
     context: CortexContextSnapshot,
   ): number {
-    let score = 0.7;
-
-    if (content.includes('$') || content.includes('%')) score += 0.1;
-    if (context.genomeStage && content.toLowerCase().includes(context.genomeStage.toLowerCase()))
-      score += 0.05;
-    if (content.length > 200) score += 0.05;
-
-    if (content.length < 50) score -= 0.2;
-    if (/I don't have|I cannot|I'm not sure/i.test(content)) score -= 0.15;
-
-    return Math.round(Math.min(Math.max(score, 0), 1) * 100) / 100;
+    return this.governanceDelegate.calculateConfidence(content, context);
   }
 
   private getCalmModeDetailLevel(
     session: { preferredDetail?: string; persona?: string },
   ): string {
-    const preference = session.preferredDetail ?? 'auto';
-
-    if (preference === 'simple' || preference === 'beginner') return 'simple';
-    if (preference === 'detailed' || preference === 'intermediate')
-      return 'detailed';
-    if (preference === 'expert' || preference === 'advanced') return 'expert';
-
-    const persona = session.persona ?? 'jarvis';
-    if (persona === 'jarvis') return 'detailed';
-    if (persona === 'executive') return 'simple';
-    if (persona === 'analyst') return 'expert';
-
-    return 'detailed';
+    return this.governanceDelegate.getCalmModeDetailLevel(session);
   }
 
   private generateCorrelationId(): string {
-    return `corr_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    return this.governanceDelegate.generateCorrelationId();
   }
 }
