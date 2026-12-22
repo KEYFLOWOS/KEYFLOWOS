@@ -23,9 +23,12 @@ export class KeyCortexProviderSelectionService {
       const modelMap: Record<CortexProvider, string> = {
         openai: 'gpt-4o',
         anthropic: 'claude-3-5-sonnet-20241022',
+        google: 'gemini-2.0-flash',
         xai: 'grok-2',
         kimi: 'moonshot-v1-8k',
         native: 'native-llm',
+        ollama: 'llama-3.1-70b',
+        openrouter: 'llama-3.1-70b',
         opensource: 'llama-3.1-70b',
       };
       return { provider: query.provider, model: modelMap[query.provider] };

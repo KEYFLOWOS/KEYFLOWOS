@@ -246,6 +246,13 @@ describe('the choice is offered, and its state is honest', () => {
     for (const provider of SELECTABLE_PROVIDERS) {
       expect(reported, `${provider} is selectable but absent from health`).toContain(provider);
     }
+    // RR-OPENSOURCE-PROVIDER-SPLIT: ollama and openrouter are distinct non-selectable
+    // dispatch targets, each with its own health row, metrics, and circuit breaker.
+    expect(reported).toContain('ollama');
+    expect(reported).toContain('openrouter');
+    expect(reported).not.toContain('opensource');
+    expect(SELECTABLE_PROVIDERS).not.toContain('ollama');
+    expect(SELECTABLE_PROVIDERS).not.toContain('openrouter');
   });
 
   it('reports health for a provider that has never been called', () => {
