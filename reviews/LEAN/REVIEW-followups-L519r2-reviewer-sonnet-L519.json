@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L519",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "0d79761e9be815636cffac1e50b3d4b00120fd61f542e8b0d7c3d4435d73dbc9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "lean_check and lane_check are dossier checkers and report problems on a follow-up file (lane_check CODE_NOT_CLAUDE_LANE None), the same on followups.json r1; this is not a defect of the file.",
+   "fix": "None required."
+  }
+ ],
+ "checked": "followups-r2.json (0d79761e) diffed against followups.json: changes are batch, revision, checkedAgainst (22306 is the one partial row), rowsNote (22307 missing) and notes.dossiers (names the r2 dossier). Rows and amendsDrafts stay empty; searches and counts are textually unchanged and rest on the r1 review, not re-run. dutyscan DUTYSCAN_OK; truncation and bracket scan 0 flags."
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L519",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-19-4044.00-L519r2.json",
+  "sha256": "cf6c7c628e906c792644ec27add2deae81897aa4e11507a23c93386afaffd899"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The timing note still describes the r1 window (it ends at the last edit of the generator or rows file); those files were edited again for r2, whose window is given in revision.r2Utc.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "The precedent set and ledger count (547) are those of atlas 44f8d4a, as the payload says; the atlas has moved on since (HEAD 22d119b).",
+   "fix": "None required."
+  }
+ ],
+ "checked": "Delta review of 19-4044.00 r2 against r1 (8471e737) after my HOLD. Full leaf-by-leaf diff: only productGaps 22307 changed status (partial to missing); other changes are batch, revision, scope, mechanism, tools, records[5], journey note, productGapsNote, roleAccess, roleAccessNote, ownedEventsNote and notes. Both major findings and the client-contact minor finding are fixed. Counts recounted by script: 0 covered, 1 partial (22306), 15 missing. L469 21175, L431 23961, L400 20226, L490 10906, L372 16245, L248c2 24022 and L439 5504: payload sha256 matched to the certifying ledger, row status and product text read, quoted task wording matched to task_statements.csv; the first five ledgers checked present at 44f8d4a; the two reverse checks name no publication, so the stated distinction holds. software_skills.csv:17863 and 17871 match. Gmail and generator are tied to no rated row but 22306 (the mentions on 22293, 22301, 22305 are context only; 22307 says the generator is not counted). rowsNamed agrees with the rows named in the text. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK; truncation and bracket scan: two pattern hits, both file-extension lists, not truncation. KEYFLOWOS 5b31d2e11d read by git show only. Unchanged text rests on the r1 review and was not re-checked.",
+ "followupsVerdict": "PASS"
+}

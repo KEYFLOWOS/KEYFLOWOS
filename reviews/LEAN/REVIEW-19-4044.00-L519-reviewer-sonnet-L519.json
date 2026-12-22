@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L519",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-19-4044.00-L519.json",
+  "sha256": "8471e737f9e506acfd6b07290d04f138f01e7a6440a071fe34da1c440c1e33af"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Row 22307 (partial): wrong gap status, and no stated distinction supports it. The task is 'Write materials for research publications, such as maps, tables, and reports, to disseminate findings': the reports are examples of materials for research publications, and the dossier's client report is row 22306. The row cites only reports with no publication object (L248c2 24022, L439 5504, L429 16983, L298 15621). It names none of the certified missing rows for writing for outside publication (L431 23961, L469 21175, L490 10906, L372 16245, L400 20226, the last naming 'reports to share research findings') and does not say why it differs. The one distinction it gives (maps and tables drawn outside KEYFLOW) splits the row internally and does not separate a publication's report from a business's own report. Certified partials that mention publication (for example 15-2021.00 20191, 17-2031.00 21856, 19-3094.00 5516, 15-2099.01 17717) name a report as an alternative beside the publication; here the report is inside the publication. This side is reviewer judgement; 24022 and 5504 are the nearest rows the other way.",
+   "fix": "Rate 22307 missing, as writing for outside publication (cite 21175, 23961, 20226, 10906; say how it differs from 24022, 5504 and 21856/5516). Set counts to 0 covered, 1 partial, 15 missing and update every place that says two partial rows or names 22307 with the generator or Gmail: scopeStatement, mechanismNote, toolsNote, records[5].basis, productGapsNote, roleAccess, roleAccessNote, ownedEventsNote, notes.followUps, and followups.json checkedAgainst and rowsNote."
+  },
+  {
+   "severity": "major",
+   "text": "False statements about row 22307's own basis: productGapsNote says 22306 and 22307 are each 'sent as Gmail text and kept as a contact note' and 'rest on the same pages'; toolsNote says the Gmail send is used on rows 22306 and 22307; records[5].basis gives the email for both. Row 22307's product text has the generator and the contact note only, with no Gmail send.",
+   "fix": "Fixed by rating 22307 missing. If the row stays partial, either drop 22307 from the three Gmail statements and 'rest on the same pages', or add the send to the row with a reason."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22307 keeps the research text 'on the client's contact'; the task names no client.",
+   "fix": "Goes away if the row is rated missing."
+  },
+  {
+   "severity": "minor",
+   "text": "The 789 follow-up entries count reproduces only with entries whose 'id' begins FU-; one further L122 amendsDrafts entry carries 'amends' and no id.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Atlas read at 3fc4b10 (after the named 44f8d4a).",
+   "fix": "None required."
+  }
+ ],
+ "checked": "19-4044.00 only. Payload and followups.json sha256 match the brief. lean_check LEAN_OK, lane_check LANE_OK, dutyscan DUTYSCAN_OK on the payload path. O*NET by script: 16 tasks (rows 5235-5250, blank Task Type) text and row match; 0 task_ratings and emerging rows; 21 tool rows, Hot 10, In Demand 1; description row 263; 20 related rows 4922-4941 and the certified batch file of each; relevance.csv:263; lane scope line 670; the certified 19-4 list. Pin 5b31d2e11d589fc6ab221e3caf754ee2529b7d4c read by git show/archive, no checkout: 10 files changed since 08126e4b7b, none cited; 97 cited line ranges are in range and every cited code file is identical on both commits; key cites read for document generator, statuses, Gmail DTO and composer, contact notes, bookings, calendar, uploads, team presets, approvals, policy engine, equipment register, v1 gate, nav, onboarding, T&T checklist. 38 'row N (quote; code, status, ledger)' mentions and every precedent sha256/ledger in notes match the certified payloads. Own regex: 3,432 files; term hits 0 (flood 2); WORK-LEDGER 106/361/171, 0 hits; emit 0 and booking 14; follow-up index 572 files, 789 id entries, every per-term hit list matches; onboarding replay matches. Follow-up holder points (L183, L186, L139, L174, L425, L408, L036, L048, L051, L011, L247, L055, L003, L033, L248) read in their files. Journey steps checked against v1 pages; absolute-word sentences scanned (more than 15 checked); bracket, ': .' and cut-text scan clean. L033 named, not relied on; no legal, licensing or regulated claim stated as fact; no clinical datum. Row 22306 partial agrees with 19-4 siblings; publication-writing rows in local certified payloads compared for 22307.",
+ "followupsVerdict": "PASS: no new rows and no amendments; holder claims check out. Wording about 22307 needs updating with the row."
+}
