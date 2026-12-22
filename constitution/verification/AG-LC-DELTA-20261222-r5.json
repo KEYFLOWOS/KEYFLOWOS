@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-22T08:03:50Z",
+ "repoMainCommit": "8049603501415a53e4f599cd63116f0f8f80f2a3",
+ "notes": "Absorbed 1 updated origin/main .md file from PR #971 (02dd18437, merged 2026-12-22T07:05:13Z): apps/web/e2e/journeys/README.md into C05.19 [C05-r81], updating LIB-00277 (C05.7). Cleared erroneous basename-collision supersedes=DELTA-00087 (architecture/rd-atlas/README.md) emitted by lc_sync.py ingest. Detected via git diff 8eab5ff88..804960350 -- '*.md' because tools/lc_sync.py::scan_repo_main_md_drift silently skips shallow-clone Invalid revision range 7e14a152..origin/main. Also synced C06-r165 for PRs #971/#975/#974/#977 (77 open PRs; lean=901, ledgers=592).",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00136",
+   "path": "apps/web/e2e/journeys/README.md",
+   "prNumber": 971,
+   "mergeCommit": "02dd184375d0fecc2a43d11c994c34d36f538ce5",
+   "format": "md",
+   "sha256": "4df0768a52c8089d2cad46e5f12387523152ad4057e7c206661b05e6c3697b74",
+   "bytes": 14568,
+   "supersedesLibId": "LIB-00277",
+   "sections": [
+    "C05.19"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r81",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [],
+   "summaryDelta": "Documents automatic push-to-main and 06:00 UTC nightly e2e-live.yml triggers, required status (zero continue-on-error, P287) across all three Playwright steps with journeys-report-<variant>, and --workers=1 serialization on release0-live.spec.ts (FU-L-065 / RND-D G2) in both CI and the split local command example."
+  }
+ ]
+}
