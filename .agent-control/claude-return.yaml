@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E5-LOTS
-source_main: 7682de23214e15df83f1c80fdc8c5fd1dabbeef5
-source_head: a01bbaebc6209cb494a5a2bb82886bbe0b36d2d2
+source_main: 2e07801d521a99e6bb6477082714bf1957b05c4b
+source_head: d6a1fcf476f30462df73acdaa778ffa5e8b9dd03
 implementation_branch: impl/atlas-e5-lots
 pr_number: 708
 state: RETURNED
