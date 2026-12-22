@@ -1,4 +1,4 @@
-import { Injectable, Inject, Logger, OnModuleInit, Optional } from '@nestjs/common';
+import { Injectable, Inject, Logger, OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -52,7 +52,7 @@ export class OmnichannelProcessorService implements OnModuleInit {
     @Inject(ResponseDraftService) private readonly drafts: ResponseDraftService,
     @Inject(TriggerDefinitionService) private readonly triggers: TriggerDefinitionService,
     @Inject(CommandService) private readonly commands: CommandService,
-    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
   onModuleInit() {

@@ -57,7 +57,7 @@ import { CodeExecutorService } from './code-executor.service';
 import type { JobRoleEnvelope } from '../structure/job-role-policy.service';
 import { CANONICAL_MODULE_TOOLS, HOLDER_ONLY_TOOLS, JobRolePolicyService, NO_JOB_ROLE } from '../structure/job-role-policy.service';
 import { LEVEL_RANK, defaultScopesForRole, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
-import { MEMBERLESS_CONTACT_ANSWER, memberlessKeyToolRefusal } from './memberless-key-tools'; import { contactRouteText, memberlessHandoffOffered, readBusinessContactRoute, withoutFollowUpPromises, type BusinessContactRoute } from './memberless-handoff';
+import { MEMBERLESS_CONTACT_ANSWER, memberlessKeyToolRefusal } from './memberless-key-tools'; import { memberlessHandoffOffered, memberlessHandoffPromptRule, readBusinessContactRoute, withoutFollowUpPromises, type BusinessContactRoute } from './memberless-handoff';
 import { PayrollService, canReadPayrollMoney } from '../payroll/payroll.service';
 import { StaffPerformanceService } from '../staff-performance/staff-performance.service';
 import { CrmSequenceService } from '../crm/crm-sequence.service';
@@ -2855,7 +2855,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; } if (!memberlessHandoff) systemPrompt += this.memberlessHandoffPromptRule(memberlessContactRoute);
+    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; } if (!memberlessHandoff) systemPrompt += memberlessHandoffPromptRule(memberlessContactRoute);
 
     const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -3384,7 +3384,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } } if (!memberlessHandoff) systemPrompt += this.memberlessHandoffPromptRule(memberlessContactRoute);
+    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } } if (!memberlessHandoff) systemPrompt += memberlessHandoffPromptRule(memberlessContactRoute);
 
     const turnCanary = makePromptCanary(); const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -9758,29 +9758,9 @@ ${triage.standingContext}`;
     return this.resolveToolSight(businessId);
   }
 
-  /**
-   * FU-KTDH-CENSUS (KEY-TOOL-DOMAIN-HIDE, D-399, OQ-RND-I-01): memberless chat()/streamChat() turns
-   * (no member principal and no staff-bridge position envelope) check whether this business's tool sight
-   * admits the memberless hand-off, and read the business's contact route when it does not.
-   */
-  private async resolveMemberlessHandoff(
-    businessId: string,
-    userId: string | undefined,
-    envelope: JobRoleEnvelope | undefined,
-    toolSight: KeyToolSight,
-  ): Promise<{ handoff: boolean; contactRoute: BusinessContactRoute | null }> {
-    if (userId || envelope) return { handoff: true, contactRoute: null };
-    if (memberlessHandoffOffered(toolSight)) return { handoff: true, contactRoute: null };
-    const contactRoute = await readBusinessContactRoute(this.prisma, businessId);
-    return { handoff: false, contactRoute };
-  }
-
-  private memberlessHandoffPromptRule(contactRoute: BusinessContactRoute | null): string {
-    const route = contactRouteText(contactRoute);
-    const forAPerson = route
-      ? `tell them to ${route}`
-      : "tell them you can't pass the conversation on from here and suggest another of the business's channels";
-    return `\n\nCUSTOMER HAND-OFF RULE:\nNo one on the team is notified from this conversation. Never say that the team, a person or anyone will get back to, call, contact or follow up with the customer. When the customer needs a person, ${forAPerson}.`;
+  private async resolveMemberlessHandoff(businessId: string, userId: string | undefined, envelope: JobRoleEnvelope | undefined, toolSight: KeyToolSight): Promise<{ handoff: boolean; contactRoute: BusinessContactRoute | null }> {
+    if (userId || envelope || memberlessHandoffOffered(toolSight)) return { handoff: true, contactRoute: null };
+    return { handoff: false, contactRoute: await readBusinessContactRoute(this.prisma, businessId) };
   }
 
   private toolSightOptions() {
