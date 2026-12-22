@@ -3479,7 +3479,8 @@ ${triage.standingContext}`;
           yield { type: 'thinking', thinking: phase };
         }
 
-        const honestDeliberation = honest(deliberation.text); yield { type: 'content_delta', content: honestDeliberation };
+        deliberation.text = honest(deliberation.text);
+        yield { type: 'content_delta', content: deliberation.text };
 
         // (businessId, sessionId, messages) — NOT the other way round. Both are
         // strings, so getting this backwards typechecks cleanly and silently
@@ -3491,11 +3492,11 @@ ${triage.standingContext}`;
           [
             ...conversationHistory,
             { role: 'user', content: message },
-            { role: 'assistant', content: honestDeliberation },
+            { role: 'assistant', content: deliberation.text },
           ],
           userId,
         ).catch(() => undefined);
-        void this.enforceDoNotSay(businessId, honestDeliberation);
+        void this.enforceDoNotSay(businessId, deliberation.text);
 
         yield { type: 'done', sessionId: effectiveSessionId, ...(activeVariantKey ? { variantKey: activeVariantKey } : {}) };
         return;
