@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "619d61edc66554dfcbf4991be76a29ed71a575ac",
-  "main_commit_date": "2026-12-12T01:45:36Z",
+  "main_sha": "b27f53f63a52a9e6c0eeb84aed5b7ddc7cfc85d1",
+  "main_commit_date": "2026-12-22T14:42:26Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -25,10 +25,13 @@
    "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
    "code-commit-one-side+verified": "done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.",
    "code-commit-one-side+partial": "in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.",
+   "code-commit-one-side+moot": "done: the one-side rule flagged it, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
+   "code-commit-one-side+not_found": "in-progress: the one-side rule flagged it, and a recorded check found no evidence of its scope on main. Certain.",
    "reverted+partial": "in-progress: the packet's commit was reverted and not re-landed, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
    "prior-status-file+partial": "in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
    "no-evidence+partial": "in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.",
    "code-commit-subject+verified": "done: as code-commit-subject, and a recorded phase 1 check (V1-VERIFICATION.json) found the scope and its named tests on main. Certain.",
+   "recorded-delivery+verified": "done: a VERIFIED check in V1-VERIFICATION.json carries delivered_by (D-412, OQ-ALIAS2-02) naming first-parent merges and un-reverted commits whose type, sibling exclusion and path-form write-set overlap were mechanically verified on main (via: [\"recorded:V1-VERIFICATION\"]). Certain.",
    "no-evidence+moot": "done: nothing on main delivers the packet, and a recorded MOOT check (V1-VERIFICATION.json) cites an owner ruling (see ruling) whose row under \"### Owner rulings\" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form \"<ids> is|are moot.\". Certain.",
    "prior-status-file+moot": "done: the prior status file recorded todo and nothing later delivers it, and a recorded MOOT check cites an owner ruling (see ruling) whose row under \"### Owner rulings\" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form \"<ids> is|are moot.\". Certain.",
    "reverted+moot": "done: the packet's commit was reverted and not re-landed, and a recorded MOOT check cites an owner ruling (see ruling) whose row under \"### Owner rulings\" in BUILD-MAP-001.md section (g) rules the packet moot in the exact form \"<ids> is|are moot.\". Certain.",
@@ -46,7 +49,7 @@
   "limits": [
    "Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.",
    "The committed file is a function of main alone, so it shows no in-progress work that is only on a branch. For a branch view run: git fetch origin \"+refs/heads/pkt/*:refs/remotes/origin/pkt/*\" && node scripts/agent-memory/status.mjs --with-branches --stdout",
-   "via (STATUS-ID-ALIAS): \"ledger:<row>\" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). \"wave:<record>\" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects only.",
+   "via (STATUS-ID-ALIAS): \"ledger:<row>\" when a code commit counted only because its subject names a WORK-LEDGER.json in-flight row whose id or aliases contain the packet id (the row id and its non-plan aliases; sibling plan ids never count for each other, and on a row naming two plan ids the shared tokens count only through a write-set path no sibling holds). \"wave:<record>\" (option D, D-404) when a fix or feat commit naming no id is one of the reviewed commits (merge^1..reviewed_head) of the admitted merge of a wave whose .agent-control/waves record lists the packet or an alias of it, and touches a product path of its path-form write set. \"recorded:V1-VERIFICATION\" (D-412, OQ-ALIAS2-02) when a VERIFIED check carries mechanically verified `delivered_by` merges and commits on main. A docs wave (kind: docs) counts for nothing; merges before per-file wave records (M212) are reached by subjects or recorded deliveries.",
    "Reverts are detected from standard `Revert \"...\"` / `This reverts commit <sha>.` commits; a manual hand-undo without revert metadata is not distinguished from a normal fix.",
    "The plan critical path was computed at the re-cut (validation.critical_path) and does not include packets added later."
   ]
@@ -56,74 +59,74 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 303,
-    "points": 451,
-    "pct_by_points": 79.1
+    "packets": 360,
+    "points": 524.5,
+    "pct_by_points": 91.9
    },
    "in-progress": {
-    "packets": 16,
-    "points": 23,
-    "pct_by_points": 4
+    "packets": 3,
+    "points": 5,
+    "pct_by_points": 0.9
    },
    "todo": {
-    "packets": 77,
-    "points": 96.5,
-    "pct_by_points": 16.9
+    "packets": 33,
+    "points": 41,
+    "pct_by_points": 7.2
    }
   },
   "by_step": {
    "0": {
-    "done": 2,
+    "done": 3,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 3
    },
    "1": {
-    "done": 12,
+    "done": 13,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 13
    },
    "2": {
-    "done": 6,
+    "done": 7,
     "in-progress": 0,
-    "todo": 1,
+    "todo": 0,
     "total": 7
    },
    "3": {
-    "done": 116,
-    "in-progress": 1,
-    "todo": 32,
+    "done": 134,
+    "in-progress": 0,
+    "todo": 15,
     "total": 149
    },
    "4": {
-    "done": 46,
-    "in-progress": 2,
-    "todo": 5,
+    "done": 51,
+    "in-progress": 0,
+    "todo": 2,
     "total": 53
    },
    "5": {
-    "done": 73,
-    "in-progress": 7,
-    "todo": 12,
+    "done": 86,
+    "in-progress": 1,
+    "todo": 5,
     "total": 92
    },
    "6": {
-    "done": 32,
-    "in-progress": 5,
-    "todo": 3,
+    "done": 37,
+    "in-progress": 2,
+    "todo": 1,
     "total": 40
    },
    "7": {
-    "done": 16,
-    "in-progress": 1,
-    "todo": 17,
+    "done": 28,
+    "in-progress": 0,
+    "todo": 6,
     "total": 34
    },
    "8": {
-    "done": 0,
+    "done": 1,
     "in-progress": 0,
-    "todo": 5,
+    "todo": 4,
     "total": 5
    }
   },
@@ -135,68 +138,50 @@
     "total": 87
    },
    "launch": {
-    "done": 210,
-    "in-progress": 14,
-    "todo": 31,
+    "done": 241,
+    "in-progress": 2,
+    "todo": 12,
     "total": 255
    },
    "follow-on": {
-    "done": 6,
-    "in-progress": 2,
-    "todo": 46,
+    "done": 32,
+    "in-progress": 1,
+    "todo": 21,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 44,
-   "prior-status-file+moot": 1,
-   "code-commit-subject+verified": 130,
+   "prior-status-file": 31,
+   "prior-status-file+moot": 2,
+   "code-commit-subject+verified": 189,
+   "recorded-delivery+verified": 10,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
-   "code-commit-subject": 19,
    "code-commit-one-side+verified": 1,
-   "code-commit-subject+not_found": 1,
-   "prior-status-file+partial": 1,
-   "code-commit-subject+partial": 9,
-   "code-commit-one-side+partial": 5,
-   "no-evidence": 52,
+   "code-commit-subject+partial": 1,
+   "code-commit-subject+verified+journey-red(stale-run)": 1,
+   "code-commit-subject+verified+journey-red": 1,
+   "no-evidence": 21,
+   "code-commit-subject": 6,
    "compacted-tests-only": 2
   },
   "uncertain": [
-   "TOF-KNOWLEDGE-UPLOAD",
-   "DECIMALS-WEB",
-   "SWP-STORE-OPS-WEB",
-   "KEY-PASTE-BOX",
-   "W11-WEB-INVENTORY-REFUSALS",
-   "W11-WEB-ACTION-DETAIL-WRAP",
-   "SWP-STORE-PUBLIC-POLISH",
-   "SWP-PUBLIC-SITE-MINOR",
-   "TOF-TIER-PRICING-WEB",
-   "KEY-TOOL-DOMAIN-HIDE",
-   "FU-GENOME-SURFACES-REVENUE",
-   "FU-CORTEX-INSIGHT-CASH-TRUTH",
-   "FU-BOOKING-PAGE-PAYMENT-METHOD",
-   "FU-HEALTH-MONEY-SCOPE",
-   "FU-COA-SEEDER-AND-INPUT",
-   "RR-KEY-SAFETY-POLICY",
-   "RR-JOB-TENANT-CONTEXT",
-   "FU-KEY-SEND-INVOICE-PAID-REFUSE",
-   "FU-CONTACTS-OPEN-DOORS"
+   "VAT-BASICS",
+   "RR-PROMPT-CACHE-PREFIX",
+   "RR-ACTION-UNDERSTANDING-WEB",
+   "RR-CHANGE-ORDER-APPROVE-COMMAND",
+   "RR-BUNDLE-RULING-CONFLICTS",
+   "RR-BUNDLE-PROOF-PROFILE",
+   "RR-HOTSPOT-SCANNER"
   ],
-  "todo_with_dependencies_met": 47,
-  "todo_with_dependencies_met_launch": 12,
-  "stalled_ready": 34,
-  "stalled_ready_launch": 6
+  "todo_with_dependencies_met": 22,
+  "todo_with_dependencies_met_launch": 3,
+  "stalled_ready": 16,
+  "stalled_ready_launch": 1
  },
  "critical_path": {
   "plan_recorded_remaining": [
-   "CLAIM-LOOP",
    "DEMO-PREVIEW",
-   "HARNESS-REMOVAL",
-   "NAV-B-HIDE",
-   "NAV-B-HIDE-2",
-   "NAV-B-LINKS",
-   "NAV-B-LINKS-KEY",
    "SWEEP-RERUN-S7",
    "GATE-JOURNEY-RUN",
    "GATE-STAGING-RUN",
@@ -204,13 +189,12 @@
   ],
   "plan_recorded_total": 34,
   "longest_remaining_depends_on_chain": {
-   "weight": 20,
+   "weight": 10,
    "chain": [
-    "HARNESS-REMOVAL",
-    "NAV-B-HIDE",
-    "NAV-B-HIDE-2",
-    "NAV-B-LINKS",
-    "NAV-B-LINKS-KEY",
+    "SWEEP-RERUN-S3",
+    "SWEEP-RERUN-S4",
+    "SWEEP-RERUN-S5",
+    "SWEEP-RERUN-S6",
     "SWEEP-RERUN-S7",
     "GATE-JOURNEY-RUN",
     "GATE-STAGING-RUN",
@@ -220,123 +204,51 @@
  },
  "ready": [
   {
-   "id": "SWEEP-RERUN-S2",
-   "step": 2,
+   "id": "SWEEP-RERUN-S3",
+   "step": 3,
    "priority": "P1",
    "size": "S",
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 10,
+   "unblocks": 8,
    "ready_since": null,
    "stalled": false
   },
   {
-   "id": "SWP-SHELL-MINOR",
-   "step": 5,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": "2026-12-06T05:35:04Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-OWNER-RULINGS-RECORD",
+   "id": "RR-MIGRATION-CASH-TARGET",
    "step": 3,
-   "priority": "P2",
+   "priority": "P3",
    "size": "XS",
-   "lane": "docs",
-   "track": "launch",
+   "lane": "server",
+   "track": "follow-on",
    "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "S0-DEPENDABOT-FREEZE",
-   "step": 0,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-16T21:50:00Z",
+   "unblocks": 1,
+   "ready_since": "2026-12-02T18:48:59Z",
    "stalled": true
   },
   {
-   "id": "TOF-CI-PYTHON-HARVESTER",
-   "step": 1,
-   "priority": "P3",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-28T05:45:15Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-VITEST-DECORATOR-METADATA",
+   "id": "RR-MIGRATION-UNDO-TABLE",
    "step": 3,
-   "priority": "P1",
-   "size": "M",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 2,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-ACTION-UNDERSTANDING-SERVER",
-   "step": 4,
-   "priority": "P2",
+   "priority": "P3",
    "size": "S",
    "lane": "server",
    "track": "follow-on",
    "on_critical_path": false,
-   "unblocks": 2,
-   "ready_since": "2026-11-26T22:21:32Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-ARCH-MAP-REFRESH",
-   "step": 3,
-   "priority": "P2",
-   "size": "S",
-   "lane": "docs",
-   "track": "launch",
-   "on_critical_path": false,
    "unblocks": 1,
-   "ready_since": "2026-11-16T21:50:00Z",
+   "ready_since": "2026-12-02T18:48:59Z",
    "stalled": true
   },
   {
-   "id": "FU-PRESENCE-REVENUE-SCOPE",
-   "step": 5,
+   "id": "RR-DB-CRYPTO-PROD-GUARD",
+   "step": 3,
    "priority": "P1",
-   "size": "S",
+   "size": "XS",
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-NMS-SERVER-METADATA",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T01:10:05Z",
+   "ready_since": "2026-12-02T18:48:59Z",
    "stalled": true
   },
   {
@@ -350,30 +262,6 @@
    "unblocks": 0,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "FU-UNIT-GUARD-CI",
-   "step": 3,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "FU-UNIT-MOCK-ISOLATION-2",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   },
   {
    "id": "MEM-CONSOLIDATION-CHECKPOINT",
@@ -412,39 +300,15 @@
    "stalled": false
   },
   {
-   "id": "RR-CHANGE-ORDER-APPROVE-COMMAND",
+   "id": "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
    "step": 4,
-   "priority": "P2",
-   "size": "S",
-   "lane": "both",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-28T01:49:32Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-HEALTH-TIGHTENS-CONTROL",
-   "step": 3,
    "priority": "P2",
    "size": "M",
    "lane": "server",
    "track": "follow-on",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
-   "step": 7,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-12-02T23:06:49Z",
+   "ready_since": "2026-12-20T04:45:21Z",
    "stalled": false
   },
   {
@@ -460,18 +324,6 @@
    "stalled": false
   },
   {
-   "id": "RR-KEY-RUN-BUDGET",
-   "step": 3,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-26T21:05:17Z",
-   "stalled": true
-  },
-  {
    "id": "RR-LLM-ADMISSION-CONTROL",
    "step": 3,
    "priority": "P2",
@@ -482,18 +334,6 @@
    "unblocks": 0,
    "ready_since": "2026-11-23T06:55:46Z",
    "stalled": true
-  },
-  {
-   "id": "RR-OAUTH-PKCE-GOOGLE-MICROSOFT",
-   "step": 4,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": null,
-   "stalled": false
   },
   {
    "id": "RR-RESPONSE-FORMAT-HONEST",
@@ -520,30 +360,6 @@
    "stalled": false
   },
   {
-   "id": "FU-FOCUS-QUEUE-PENDING-DELETE",
-   "step": 6,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-25T01:31:55Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-AI-CONTRACT-ZOD-FIRST",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
    "id": "RR-AI-TRACE-ATTEMPTS-CORRELATION",
    "step": 3,
    "priority": "P3",
@@ -553,102 +369,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-24T11:25:55Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-BUNDLE-PROOF-PROFILE",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "docs",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-BUNDLE-RULING-CONFLICTS",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "docs",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-CORTEX-BUS-BACKPRESSURE",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-28T19:12:33Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-DEAD-EVENT-CENSUS",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-ERROR-CAPSULE",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-FORWARDREF-RATCHET",
-   "step": 3,
-   "priority": "P3",
-   "size": "XS",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-HOTSPOT-SCANNER",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "docs",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-INDEX-COVERAGE-REPORT",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
    "stalled": true
   },
   {
@@ -668,18 +388,6 @@
    "step": 3,
    "priority": "P3",
    "size": "XS",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-KEY-PROMPT-CANARY",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
    "lane": "server",
    "track": "follow-on",
    "on_critical_path": false,
@@ -724,18 +432,6 @@
    "stalled": true
   },
   {
-   "id": "RR-PROMPT-CACHE-PREFIX",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-27T16:00:18Z",
-   "stalled": true
-  },
-  {
    "id": "RR-STATUS-REVIEW-CYCLES",
    "step": 3,
    "priority": "P3",
@@ -745,18 +441,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-TRIAGE-RISK-FLOOR",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-24T11:26:28Z",
    "stalled": true
   },
   {
@@ -786,111 +470,27 @@
  ],
  "ready_launch": [
   {
-   "id": "SWEEP-RERUN-S2",
-   "step": 2,
+   "id": "SWEEP-RERUN-S3",
+   "step": 3,
    "priority": "P1",
    "size": "S",
    "lane": "gate",
    "track": "launch",
    "on_critical_path": false,
-   "unblocks": 10,
+   "unblocks": 8,
    "ready_since": null,
    "stalled": false
   },
   {
-   "id": "SWP-SHELL-MINOR",
-   "step": 5,
-   "priority": "P3",
-   "size": "S",
-   "lane": "web",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 9,
-   "ready_since": "2026-12-06T05:35:04Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-OWNER-RULINGS-RECORD",
+   "id": "RR-DB-CRYPTO-PROD-GUARD",
    "step": 3,
-   "priority": "P2",
+   "priority": "P1",
    "size": "XS",
-   "lane": "docs",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 7,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "S0-DEPENDABOT-FREEZE",
-   "step": 0,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "TOF-CI-PYTHON-HARVESTER",
-   "step": 1,
-   "priority": "P3",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 5,
-   "ready_since": "2026-11-28T05:45:15Z",
-   "stalled": false
-  },
-  {
-   "id": "FU-VITEST-DECORATOR-METADATA",
-   "step": 3,
-   "priority": "P1",
-   "size": "M",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 2,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-ARCH-MAP-REFRESH",
-   "step": 3,
-   "priority": "P2",
-   "size": "S",
-   "lane": "docs",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 1,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-PRESENCE-REVENUE-SCOPE",
-   "step": 5,
-   "priority": "P1",
-   "size": "S",
    "lane": "server",
    "track": "launch",
    "on_critical_path": false,
    "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "FU-NMS-SERVER-METADATA",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "gate",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T01:10:05Z",
+   "ready_since": "2026-12-02T18:48:59Z",
    "stalled": true
   },
   {
@@ -904,30 +504,6 @@
    "unblocks": 0,
    "ready_since": null,
    "stalled": false
-  },
-  {
-   "id": "RR-INTENT-PARSER-ONE-TOOL-LIST",
-   "step": 7,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-12-02T23:06:49Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-INDEX-COVERAGE-REPORT",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "launch",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
   }
  ],
  "packets": [
@@ -969,13 +545,14 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "prior-status-file+moot",
    "uncertain": false,
    "evidence": [],
+   "ruling": "D-413",
    "depends_on": [],
    "title": "Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "S1-RULINGS-RECORD",
@@ -1076,15 +653,21 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "74570915",
+    "c19e1086"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "TOF-WORKER-CURSOR-PROOF"
    ],
    "title": "CI runs the scripts/intelligence harvester tests with Python (PRS-M54)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "W11-KEY-CHAT-SESSION-BIND",
@@ -1264,10 +847,16 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "86008ee4",
+    "e0cde49d"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "GATE-HARNESS",
     "GATE-JOURNEYS-A-F",
@@ -1275,7 +864,7 @@
     "SWP-CENSUS-HIDDEN"
    ],
    "title": "Browser sweep checkpoint after step 2",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "TOF-GRAPH-SCOPE-ARRAY",
@@ -1456,8 +1045,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "5d155a0c",
     "3da1f88f"
@@ -1982,7 +1571,7 @@
     "SWEEP-RERUN-S2"
    ],
    "title": "Browser sweep checkpoint after step 3",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "MOUNT-QUOTES",
@@ -2189,8 +1778,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "320cf8b6"
    ],
@@ -2344,8 +1933,8 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+not_found",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "66672fb1"
@@ -2356,7 +1945,7 @@
     "NAV-A3"
    ],
    "title": "Embeddable widgets and the in-app store preview can be framed (X-Frame-Options/CSP per route)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-STORE-OPS-WEB",
@@ -2366,8 +1955,8 @@
    "lane": "web",
    "track": "follow-on",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "83f6321b"
    ],
@@ -2471,10 +2060,16 @@
    "size": "M",
    "lane": "server",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "prior-status-file+partial",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "cd34756a",
+    "fe547cd8"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "MIGRATION-SET-A",
     "SWP-INV-PUBLIC-LINK",
@@ -2482,7 +2077,7 @@
     "SWP-STORE-LISTING-SERVER"
    ],
    "title": "Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-BOOKING-PAYMENT-GATE",
@@ -2885,8 +2480,8 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "0bf75d2e",
@@ -2901,7 +2496,7 @@
     "SWP-INV-REFUND-UI"
    ],
    "title": "Bank-transfer claim loop: 'I've paid by bank transfer' becomes a Needs-you item; Confirm records the payment in one tap; the pay page tells the truth",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "READY-TO-SEND",
@@ -2992,8 +2587,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "c0b06857",
     "4cec713f"
@@ -3117,8 +2712,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "1dadaa6d"
    ],
@@ -3160,8 +2755,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "92653317"
    ],
@@ -3178,15 +2773,17 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "e209e42f"
+   ],
    "depends_on": [
     "W11-WEB-ACTION-DETAIL-WRAP"
    ],
    "title": "The offline banner is silent while online",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "BIZ-SWITCHER",
@@ -3195,10 +2792,12 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ef091faa"
+   ],
    "depends_on": [
     "SWP-SHELL-MINOR",
     "SWP-REMOVED-MEMBER-NOTICE",
@@ -3206,7 +2805,7 @@
     "SWP-KEY-SHELL-SMOKE"
    ],
    "title": "A small business switcher in the account menu for owners and accountants with more than one business (D-10)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "SWEEP-RERUN-S5",
@@ -3275,13 +2874,14 @@
    "lane": "both",
    "track": "launch",
    "status": "in-progress",
-   "derived_from": "code-commit-one-side+partial",
-   "uncertain": false,
+   "derived_from": "code-commit-subject+verified+journey-red(stale-run)",
+   "uncertain": true,
    "evidence": [
+    "0765d058",
     "8345e5d2"
    ],
-   "missing_sides": [
-    "web"
+   "journey_red": [
+    "E4"
    ],
    "depends_on": [
     "MIGRATION-SET-A",
@@ -3291,7 +2891,7 @@
     "BIZ-SETTINGS-WEB"
    ],
    "title": "VAT basics: a VAT registration number on the business, printed on invoices, receipts, PDFs and customer pages whenever tax is charged; tax off by default with a 12.5% preset",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "CUSTOMER-PAGE-HONESTY",
@@ -3343,8 +2943,8 @@
    "lane": "web",
    "track": "follow-on",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "796d9e58",
     "66bd85f2"
@@ -3362,20 +2962,18 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-one-side+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "2a5f8370",
     "f60d7d74"
-   ],
-   "missing_sides": [
-    "web"
    ],
    "depends_on": [
     "TODAY-4BLOCK"
    ],
    "title": "Remove the developer harness and fake-data pages customers and crawlers can reach, and the KF Store drawer",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "W11-INV-SET-MOVEMENT",
@@ -3542,12 +3140,15 @@
    "lane": "web",
    "track": "follow-on",
    "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "derived_from": "code-commit-subject+verified+journey-red",
    "uncertain": false,
    "evidence": [
     "7e0ee547",
     "9fd96749",
     "078d7272"
+   ],
+   "journey_red": [
+    "L3"
    ],
    "depends_on": [
     "QUICK-SALE-SERVER",
@@ -3592,8 +3193,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "14ee34ec"
    ],
@@ -3670,8 +3271,8 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "c897d35f"
@@ -3680,7 +3281,7 @@
     "W11-CALLS-LIST-PAGING"
    ],
    "title": "Query DTOs coerce numeric query values (assets, data-inbox) and a census keeps every @Query() DTO passing the production pipe",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "SWP-QUERY-CORS-HEADERS",
@@ -3689,8 +3290,8 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "fb9744d4"
@@ -3699,7 +3300,7 @@
     "W11-QUERY-DTO-COERCION"
    ],
    "title": "Public visitor/cart/checkout events pass CORS (X-Visitor-Id, X-Session-Id allowed)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "W11-ORDER-METADATA-WRITERS",
@@ -3708,15 +3309,20 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "8917ab9a"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "SWP-QUERY-CORS-HEADERS"
    ],
    "title": "Abandoned-checkout flag and Shopify order sync write order metadata in one statement (F-27)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "SWP-READ-SCOPE-CENSUS",
@@ -3831,8 +3437,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "c8f4ecca"
    ],
@@ -3915,10 +3521,14 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
+    "0b5b847e",
     "8941c65d"
+   ],
+   "via": [
+    "ledger:V1-KEY-TOOL-DOMAIN-HIDE"
    ],
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
@@ -3934,10 +3544,12 @@
    "size": "L",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "8339b94a"
+   ],
    "depends_on": [
     "NAV-B-LEGACY-SERVER",
     "USAGE-COUNT-SCRIPT",
@@ -3947,7 +3559,7 @@
     "HARNESS-REMOVAL"
    ],
    "title": "Hide census, part 1: the per-business read-only mechanism and the hidden routes around Customers, Sales, Schedule, Money and Settings",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "NAV-B-HIDE-2",
@@ -3956,15 +3568,17 @@
    "size": "L",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "a6fa9bd7"
+   ],
    "depends_on": [
     "NAV-B-HIDE"
    ],
    "title": "Hide census, part 2: the marketing, projects, contracts, procurement, automation, flow and KEY-extras route families",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "HIDE-DEV-WEBHOOKS",
@@ -3973,17 +3587,19 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "6507ca87"
+   ],
    "depends_on": [
     "NAV-B-HIDE",
     "NAV-B-HIDE-2",
     "NAV-A2"
    ],
    "title": "Hide Settings > Developers (API keys) and Settings > Webhooks until V1.5; the scope fixes stay",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "NAV-B-LINKS",
@@ -3992,10 +3608,12 @@
    "size": "L",
    "lane": "both",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ebc42361"
+   ],
    "depends_on": [
     "NAV-B-HIDE-2",
     "TODAY-AGGREGATE",
@@ -4004,7 +3622,7 @@
     "DEMO-PREVIEW"
    ],
    "title": "Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "NAV-B-LINKS-KEY",
@@ -4013,16 +3631,18 @@
    "size": "L",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ebc42361"
+   ],
    "depends_on": [
     "NAV-B-LINKS",
     "KEY-TOOL-DOMAIN-HIDE"
    ],
    "title": "Server link census and remap, part 2: the KEY emitters (capability map, tool registry, role engine, KEY services)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "W11-TRANSIENT-CONFLICT",
@@ -4227,15 +3847,17 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "6b6372ff"
+   ],
    "depends_on": [
     "GATE-JOURNEY-RUN"
    ],
    "title": "Gate part 2: a scheduler-enabled run with a controlled clock (overdue, booking reminders, recurring invoice, recurring expense) and the KEY cron flags on",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "GATE-STAGING-RUN",
@@ -4669,15 +4291,17 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "b2b5b37e"
+   ],
    "depends_on": [
     "FU-UNIT-MOCK-ISOLATION"
    ],
    "title": "CI unit runs refuse non-loopback network calls; the remaining shared-process mock misses are fixed",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-OVERLAY-LAYER-TABLE",
@@ -4888,10 +4512,11 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "ba397126",
     "d21fd9e1",
     "f04fb95e",
     "6ea235c0"
@@ -4900,7 +4525,7 @@
     "FU-KEY-GENOME-READS-RESIDUAL"
    ],
    "title": "The owner's read-only engineering console in the platform admin area",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-GENOME-SURFACES-REVENUE",
@@ -4910,8 +4535,8 @@
    "lane": "both",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "4cad8222",
     "0ee9b7c1",
@@ -4955,8 +4580,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "07c5b979"
    ],
@@ -4974,13 +4599,18 @@
    "size": "S",
    "lane": "docs",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "e86e91a3"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [],
    "title": "Regenerate the architecture dependency and inventory maps from the deterministic scanners",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-PROPOSAL-MONEY-TAG",
@@ -5009,8 +4639,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "a3462691"
    ],
@@ -5143,21 +4773,19 @@
    "size": "M",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-one-side+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "66b5ecda",
     "086193a0",
     "b49cd36f"
-   ],
-   "missing_sides": [
-    "web"
    ],
    "depends_on": [
     "SWP-INV-MONEY-TOTALS"
    ],
    "title": "Invoice list rows serve a credit-aware remaining amount, so web owed figures can count PARTIALLY_CREDITED",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-CASH-LABEL-SANITISER",
@@ -5205,8 +4833,8 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "2fc46d57",
@@ -5217,7 +4845,7 @@
    ],
    "depends_on": [],
    "title": "contacts-audit-actor ST-R3/CR-1 waits for every async team-activity write before counting",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "MEM-CENSUS",
@@ -5485,8 +5113,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "54f77b5d"
    ],
@@ -5613,13 +5241,19 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "473ab276",
+    "8ac1e7f8"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [],
    "title": "Presence overview revenue and leads contact details are scoped",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-CASE-STUDY-REVENUE",
@@ -5708,8 +5342,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "48c95b03",
     "72cb6d15"
@@ -5730,15 +5364,20 @@
    "size": "XS",
    "lane": "docs",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "5e1404f2"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "S1-RULINGS-RECORD"
    ],
    "title": "Record the owner's answers to the research-recommendation owner questions that hold packets (OQ-5, OQ-13, OQ-19, OQ-30) and the two RR migration approvals",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-KEY-SAFETY-POLICY",
@@ -5748,8 +5387,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "4ce9fe83",
     "ae8d5f64",
@@ -5823,13 +5462,17 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "1d600b0e",
+    "45178e6a",
+    "23ad82ec"
+   ],
    "depends_on": [],
    "title": "A per-turn canary marker in KEY's system prompt: a tool call whose arguments carry it is refused, and a reply that echoes it is recorded",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-MODEL-LIFECYCLE-GUARD",
@@ -5889,15 +5532,17 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "fa5ecfb9"
+   ],
    "depends_on": [
     "MEM-CENSUS"
    ],
    "title": "KEY cortex event bus bounds its in-flight ledger writes and reports saturation instead of starting unbounded concurrent writes",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-UNKNOWN-COST-NOT-ZERO",
@@ -5991,16 +5636,20 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "3be3c281",
+    "079a5b22",
+    "7e392074"
+   ],
    "depends_on": [
     "RR-UNKNOWN-COST-NOT-ZERO",
     "RR-ANTHROPIC-TOOL-PARITY"
    ],
    "title": "Provider prompt caching: Anthropic system prefix marked cacheable, cached input tokens read from usage and priced",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-RESPONSE-FORMAT-HONEST",
@@ -6024,13 +5673,15 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "f69615bc"
+   ],
    "depends_on": [],
    "title": "First executable AI contract: intent_parse becomes one Zod schema deriving its type, its validator and the parse_intent tool schema",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-CORTEX-TYPED-RESULT",
@@ -6114,15 +5765,20 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "3afcdf28"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "RR-TOOL-WRITES-SEQUENTIAL"
    ],
    "title": "A typed per-turn run budget for KEY: a cap on tool calls executed per model response, and pinned worst-case model attempts per turn",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-TOOL-EFFECT-CLASS",
@@ -6262,16 +5918,18 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "3b370f61"
+   ],
    "depends_on": [
     "RR-CONNECTOR-STACK-CENSUS",
     "RR-OWNER-RULINGS-RECORD"
    ],
    "title": "Connector conformance harness: a platform env key or a stored row is not 'connected'; failed smoke tests write no status; unimplemented sync is never success",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "RR-WEBHOOK-INGRESS-CENSUS",
@@ -6297,16 +5955,18 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "e209e42f"
+   ],
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
     "KEY-TOOL-DOMAIN-HIDE"
    ],
    "title": "IntentParser offers the model the same per-business v1 tool set as chat, derived from FLOW_TOOLS, not a hand-written list",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-LEGACY-TOOLS-CLASSIFY",
@@ -6371,13 +6031,15 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "114ddf7a"
+   ],
    "depends_on": [],
    "title": "Pure health-to-control step: degraded or unreadable health only tightens a KEY action's control requirement, adopted at the action boundary",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-KEY-SAFE-MODE",
@@ -6404,16 +6066,21 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "188cd41f"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "W11-PROPOSAL-RESULT-READER-SCOPE",
     "FU-PROPOSAL-MONEY-TAG"
    ],
    "title": "Server ActionUnderstanding projection on every KEY proposal: phase, authority, outcome verified only from outcome evidence, reversibility",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-ACTION-UNDERSTANDING-WEB",
@@ -6422,16 +6089,18 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "f9a15a92"
+   ],
    "depends_on": [
     "RR-ACTION-UNDERSTANDING-SERVER",
     "TODAY-4BLOCK"
    ],
    "title": "Web renders KEY proposals from the server's ActionUnderstanding: real block reason, 'done' vs 'verified', confirm vs approve",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
@@ -6448,7 +6117,7 @@
     "RR-ACTION-UNDERSTANDING-SERVER"
    ],
    "title": "Adopt a second capability (commerce_send_invoice) into the action boundary so it leaves a fingerprint-bound outcome-evidence receipt",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "RR-MIGRATION-UNDO-TABLE",
@@ -6465,7 +6134,7 @@
     "RR-OWNER-RULINGS-RECORD"
    ],
    "title": "Isolated migration: the key_undoable_actions table for durable KEY undo records, proven on a fresh database",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "RR-UNDO-DURABLE",
@@ -6508,16 +6177,18 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ccb01fb2"
+   ],
    "depends_on": [
     "RR-ACTION-INTENT-ONE-CLASSIFIER",
     "MEM-SALIENCE-SIGHT"
    ],
    "title": "Cognitive triage takes an optional risk context that can only raise the effort tier; a money or destructive request gets the deliberate budget on the tool path and never grants authority",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-SELFTUNE-CANDIDATE-ONLY",
@@ -6562,15 +6233,15 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "f5249ccb"
    ],
    "depends_on": [],
    "title": "KEY's eval harness cannot pass vacuously: a suite proves it fails on its target defect, NOT_RUN and INDETERMINATE are distinct from PASS, and an empty suite or empty run is not green",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-EVAL-RUN-LINEAGE",
@@ -6579,15 +6250,17 @@
    "size": "XS",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ef9a06e8"
+   ],
    "depends_on": [
     "RR-EVAL-HARNESS-NO-VACUOUS"
    ],
    "title": "Every eval run records the suite version, a definition hash and the commit it ran on, and a suite whose assertions change without a version bump fails a ratchet",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
@@ -6675,7 +6348,7 @@
     "RR-OWNER-RULINGS-RECORD"
    ],
    "title": "Isolated migration: Business.cashRunwayTargetMonths (nullable Float), proven on a fresh database",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "RR-CASH-TARGET",
@@ -6754,13 +6427,16 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ab017be9",
+    "da49c23d"
+   ],
    "depends_on": [],
    "title": "Every recorded server failure carries a small reproduction capsule: release sha, replica, last correlation id and failure class",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-SECURITY-SIGNAL-COUNTERS",
@@ -6819,8 +6495,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "4ca81517"
    ],
@@ -6855,15 +6531,17 @@
    "size": "S",
    "lane": "both",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "2c2f5cb6"
+   ],
    "depends_on": [
     "RR-STATUS-PATCH-CENSUS"
    ],
    "title": "Change orders are approved and rejected through commands that record the real approver; PATCH can no longer set a decision status or a client-chosen approvedBy",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-DEAD-EVENT-CENSUS",
@@ -6872,13 +6550,15 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "9dfee877"
+   ],
    "depends_on": [],
    "title": "The event-wiring ratchet covers the other direction: no new event may be emitted with nothing listening, bridged or registered as intentionally publish-only",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-AUTHORITY-SHADOW-PARITY",
@@ -6906,13 +6586,15 @@
    "size": "XS",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "306275df"
+   ],
    "depends_on": [],
    "title": "forwardRef ratchet: the count of forwardRef module/provider cycles in server source may fall, never rise, and no new file may introduce one",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-WEB-CLIENT-RATCHET",
@@ -6968,15 +6650,17 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "c1cbfd69"
+   ],
    "depends_on": [
     "FU-ARCH-MAP-REFRESH"
    ],
    "title": "CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an owner ruling)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "RR-BANK-TOKEN-ENCRYPT",
@@ -7028,7 +6712,7 @@
     "RR-OWNER-RULINGS-RECORD"
    ],
    "title": "packages/db token encryption refuses the in-repo fallback key in production (lands only on the owner's evidence)",
-   "deps_met": false
+   "deps_met": true
   },
   {
    "id": "RR-BUSINESS-EVENT-REDACT",
@@ -7236,15 +6920,17 @@
    "size": "S",
    "lane": "docs",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "d4a44e67"
+   ],
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
    "title": "The context bundle reports rulings that supersede, refine or widen the rulings a packet cites",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-BUNDLE-PROOF-PROFILE",
@@ -7253,15 +6939,17 @@
    "size": "S",
    "lane": "docs",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "d4a44e67"
+   ],
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
    "title": "The context bundle attaches the matching research proof profile (fastest falsification, adversarial cases) by recorded rules, or says none matched",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-HOTSPOT-SCANNER",
@@ -7270,15 +6958,17 @@
    "size": "S",
    "lane": "docs",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "d4a44e67"
+   ],
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
    "title": "Offline git-history hotspots (churn, fix density, co-change) computed per packet write set and shown in the bundle",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-STATUS-REVIEW-CYCLES",
@@ -7325,13 +7015,18 @@
    "size": "S",
    "lane": "server",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "f17e324f"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [],
    "title": "Census: every tenant model has an index led by businessId, or is acknowledged in a shrink-only list (first slice of the access-path audit)",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-ERASE-BUSINESS-TWO-STEP",
@@ -7340,15 +7035,17 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "8d875a45"
+   ],
    "depends_on": [
     "RR-OWNER-RULINGS-RECORD"
    ],
    "title": "Whole-business GDPR erasure needs a second, deliberate act and leaves a durable record (form set by the owner's answer)",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "RR-STATUS-STALL-REPORT",
@@ -7378,15 +7075,20 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "990bcec5"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "W11-PROVIDER-OUTAGE-CONNECT"
    ],
    "title": "Google Suite and Microsoft OAuth use PKCE (S256), with the verifier derived from the signed state so no new store is needed",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-PRIVACY-DELETED-CONTACT-GATES",
@@ -7433,13 +7135,18 @@
    "size": "M",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "e3741f5e"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [],
    "title": "Server tests run with decorator metadata, so DTO validation is exercised the way production runs it",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-TIMELINE-CALLERS-SCOPE",
@@ -7510,21 +7217,19 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-one-side+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "f1da3deb",
     "14432bb6",
     "1866e087"
-   ],
-   "missing_sides": [
-    "web"
    ],
    "depends_on": [
     "RR-UNTRUSTED-CONTENT-FENCE"
    ],
    "title": "Chat attachments are saved apart from the member's own text and replayed as their own fenced message",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "MEM-PATTERNS-SIGHT",
@@ -7649,15 +7354,20 @@
    "size": "S",
    "lane": "gate",
    "track": "launch",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "recorded-delivery+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "a7638407"
+   ],
+   "via": [
+    "recorded:V1-VERIFICATION"
+   ],
    "depends_on": [
     "NAV-A1"
    ],
    "title": "A server spec reads the compiled controllers' module scopes for every NAV-A1 cited route",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-TEST-FLAKES-2026-11-23",
@@ -7704,21 +7414,19 @@
    "size": "S",
    "lane": "both",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-one-side+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "ba397126",
     "434cc93e",
     "09256d6b"
-   ],
-   "missing_sides": [
-    "web"
    ],
    "depends_on": [
     "FU-VITEST-DECORATOR-METADATA"
    ],
    "title": "KEY execute accepts the structured module+action call its handler documents",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "FU-UNIT-MOCK-ISOLATION-2",
@@ -7727,13 +7435,15 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "7c8ac75d"
+   ],
    "depends_on": [],
    "title": "Seeded order-dependent unit failures under vitest.unit.config.ts are isolated",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-BARE-400-AUDIT",
@@ -7742,15 +7452,18 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "afeaf4da",
+    "8c6f5b3c"
+   ],
    "depends_on": [
     "FU-VITEST-DECORATOR-METADATA"
    ],
    "title": "HTTP negative tests that assert a bare 400 still prove the check they target",
-   "deps_met": false
+   "deps_met": null
   },
   {
    "id": "FU-SETTINGS-MANUAL-STEP-FENCE",
@@ -7798,8 +7511,8 @@
    "lane": "server",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "f50467b3"
    ],
@@ -7973,8 +7686,8 @@
    "size": "S",
    "lane": "web",
    "track": "launch",
-   "status": "in-progress",
-   "derived_from": "code-commit-subject+partial",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
     "d00ddb63"
@@ -7986,7 +7699,7 @@
     "SWP-CONTACT-DETAIL"
    ],
    "title": "The list side panel stops loading what it no longer shows",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-C4-FOCUS-OPEN",
@@ -8070,8 +7783,8 @@
    "lane": "web",
    "track": "launch",
    "status": "done",
-   "derived_from": "code-commit-subject",
-   "uncertain": true,
+   "derived_from": "code-commit-subject+verified",
+   "uncertain": false,
    "evidence": [
     "3b8dcd00"
    ],
@@ -8146,10 +7859,12 @@
    "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
-    "b7a2ba8e"
+    "b7a2ba8e",
+    "a217a9ca"
    ],
    "via": [
-    "ledger:P38"
+    "ledger:P38",
+    "recorded:V1-VERIFICATION"
    ],
    "depends_on": [],
    "title": "The required workflows run on merge_group, for GitHub's merge queue",
@@ -8295,16 +8010,18 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "5f781c3e"
+   ],
    "depends_on": [
     "FU-CONTACT-DELETE-LEAVE",
     "FU-C4-FOCUS-OPEN"
    ],
    "title": "The focus queue does not offer a customer whose delete is pending",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-REQUIRE-AUTH-REMOUNT",

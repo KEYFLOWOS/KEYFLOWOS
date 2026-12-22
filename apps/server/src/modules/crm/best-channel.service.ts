@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -367,7 +369,7 @@ export class BestChannelService {
       const dayMap: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       const hour = Math.max(0, Math.min(23, parseInt(hourRaw, 10) % 24));
       return { dayOfWeek: dayMap[wkRaw] ?? 0, hour };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[best-channel.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return { dayOfWeek: date.getUTCDay(), hour: date.getUTCHours() };
     }
   }

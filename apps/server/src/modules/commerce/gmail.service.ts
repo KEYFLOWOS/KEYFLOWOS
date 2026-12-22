@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   BadRequestException,
   ConflictException,
@@ -279,7 +281,7 @@ export class GmailService {
       this.acceptedStateNonces.set(state.nonce, state.exp);
 
       return state;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[gmail.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       this.logger.warn('Failed to verify OAuth state');
       return null;
     }

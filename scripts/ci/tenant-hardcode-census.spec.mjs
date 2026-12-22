@@ -1030,3 +1030,60 @@ describe('(round 4, FIX guards) controls for the round-4 changes', () => {
     assert.deepEqual(r.scannedFiles, ['apps/server/src/a.ts']);
   });
 });
+
+describe('(round 5, FU-L-081 / TENANT-CENSUS-R5) doubled-backslash strings and @keyflow package exports maps', () => {
+  it("(GNT-R4-1) a string joined by a doubled backslash ('med\\\\domain') is found", () => {
+    const { findings } = hitsOf("const p = 'med\\\\domain';");
+    assert.deepEqual(
+      findings.map((f) => `${f.line}:${f.kind}:${f.hit}`),
+      ['1:string:med domain'],
+    );
+  });
+
+  it('(GNT-R4-1) a template string with a doubled backslash preserves the line number of a later hit', () => {
+    const { findings } = hitsOf('const t = `a\\\\b\nc\nmed\\\\domain`;');
+    assert.deepEqual(findings.map((f) => `${f.line}:${f.hit}`), ['3:med domain']);
+  });
+
+  it('(GNT-R4-2) a @keyflow/api import follows package.json exports (dist mapped back to src)', () => {
+    const tree = {
+      'apps/server/src/a.ts': "import { appRouter } from '@keyflow/api';\nexport const A = appRouter;\n",
+      'packages/api/package.json': JSON.stringify({
+        name: '@keyflow/api',
+        exports: {
+          '.': {
+            types: './dist/src/__fixtures__/root.d.ts',
+            default: './dist/src/__fixtures__/root.js',
+          },
+        },
+      }),
+      'packages/api/src/__fixtures__/root.ts': "export const appRouter = 'med-domain';\n",
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.deepEqual(
+      r.violations.map((f) => `${f.file}:${f.hit}`),
+      ['packages/api/src/__fixtures__/root.ts:med-domain'],
+    );
+  });
+
+  it('(GNT-R4-2) a @keyflow/<pkg>/<subpath> import follows package.json subpath exports', () => {
+    const tree = {
+      'apps/web/src/a.tsx': "import { Button } from '@keyflow/ui/button';\nexport const A = Button;\n",
+      'packages/ui/package.json': JSON.stringify({
+        name: '@keyflow/ui',
+        exports: {
+          './button': {
+            types: './src/__fixtures__/button.tsx',
+            default: './src/__fixtures__/button.tsx',
+          },
+        },
+      }),
+      'packages/ui/src/__fixtures__/button.tsx': "export const Button = 'med-domain';\n",
+    };
+    const r = runCensus(Object.keys(tree), (p) => tree[p], TOKENS, []);
+    assert.deepEqual(
+      r.violations.map((f) => `${f.file}:${f.hit}`),
+      ['packages/ui/src/__fixtures__/button.tsx:med-domain'],
+    );
+  });
+});

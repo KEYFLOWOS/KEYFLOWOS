@@ -144,7 +144,7 @@ describe("SWP-STORE-PUBLIC-POLISH: the public store tells the truth", () => {
     expect(screen.queryByText(/temporarily unavailable/i)).toBeNull();
   });
 
-  it("SPP-03 the cart drawer's + stops at the stock: 3 in stock, + pressed 6 times from 1 holds 3 (BUG-103, G3)", async () => {
+  it("SPP-03 the cart drawer's + stops at the stock: 3 in stock (available), + pressed 6 times from 1 holds 3 and says 'No more in stock' (BUG-103, G3, D-409)", async () => {
     const dialog = await openCartWithStocked();
     for (let i = 0; i < 6; i++) {
       const plus = plusIn(dialog);
@@ -153,7 +153,20 @@ describe("SWP-STORE-PUBLIC-POLISH: the public store tells the truth", () => {
     }
     await waitFor(() => expect(storedCart()[0]?.quantity).toBe(3));
     expect(plusIn(dialog).disabled, "+ is disabled at the stock").toBe(true);
-    expect(within(dialog).getByText(/only 3 in stock|3 in stock/i)).toBeTruthy();
+    expect(within(dialog).getByText("No more in stock")).toBeTruthy();
+    expect(within(dialog).queryByText(/only 3 in stock/i)).toBeNull();
+  });
+
+  it("SPP-03b FU-STORE-STOCK-COUNT-LOW-ONLY (D-409): a low-stock line at its cap shows the exact count ('Only 2 in stock')", async () => {
+    const low = { ...STOCKED, id: "prod_sspp_low_cap", name: "Pepper sauce", availableQuantity: 2, stockStatus: "low" };
+    products = [low];
+    window.localStorage.setItem(CART_KEY, JSON.stringify([{ ...low, itemType: "product", requiresBooking: false, duration: null, quantity: 2 }]));
+    render(<PublicBookingPage />);
+    await screen.findAllByText(low.name, { exact: true });
+    fireEvent.click(screen.getAllByRole("button").find((b) => /view cart|cart/i.test(b.getAttribute("aria-label") || b.textContent || ""))!);
+    const dialog = await screen.findByRole("dialog");
+    expect(plusIn(dialog).disabled, "+ is disabled at low-stock cap").toBe(true);
+    expect(within(dialog).getByText("Only 2 in stock")).toBeTruthy();
   });
 
   it("SPP-04 adding the same product again from its card also stops at the stock", async () => {

@@ -20,12 +20,14 @@ if (IS_LOCALHOST) {
 } else {
   /* ========== PRODUCTION SERVICE WORKER ========== */
 
-  const SHELL_CACHE = 'kf-shell-v3';
-  const STATIC_CACHE = 'kf-static-v3';
-  // Bumped v3 -> v4 so the activate handler below deletes the previous cache,
-  // which may already hold authenticated responses stored before the
-  // credentialed-request check above existed.
-  const API_CACHE = 'kf-api-v4';
+  // FU-L-024: stamped from GIT_COMMIT at Docker image build time by scripts/stamp-sw-cache.mjs
+  // so every release gets fresh cache names and activate() evicts prior releases automatically.
+  // Retaining the v4 prefix ensures any legacy pre-fix kf-api-v3 / kf-api-v4 caches are purged.
+  const SW_BUILD_ID = '__KF_SW_BUILD_ID__';
+  const CACHE_VERSION = SW_BUILD_ID === '__KF_SW_' + 'BUILD_ID__' ? 'dev' : SW_BUILD_ID;
+  const SHELL_CACHE = `kf-shell-v4-${CACHE_VERSION}`;
+  const STATIC_CACHE = `kf-static-v4-${CACHE_VERSION}`;
+  const API_CACHE = `kf-api-v4-${CACHE_VERSION}`;
 
 const DB_NAME = 'kf-sync-queue';
 const DB_STORE = 'requests';

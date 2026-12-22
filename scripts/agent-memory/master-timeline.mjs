@@ -207,16 +207,16 @@ export function sortItems(items) {
     || cmp(a.id, b.id));
 }
 
-function listRecordFiles() {
+function listRecordFiles(repoRoot = ROOT) {
   const files = [];
   for (const dir of RECORD_DIRS) {
-    const abs = R(dir);
+    const abs = path.join(repoRoot, dir);
     if (!fs.existsSync(abs)) continue;
     const walk = (d) => {
       for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((x, y) => cmp(x.name, y.name))) {
         const p = path.join(d, e.name);
         if (e.isDirectory()) walk(p);
-        else if (/\.(md|json)$/.test(e.name)) files.push({ file: path.relative(ROOT, p).split(path.sep).join('/'), text: fs.readFileSync(p, 'utf8') });
+        else if (/\.(md|json)$/.test(e.name)) files.push({ file: path.relative(repoRoot, p).split(path.sep).join('/'), text: fs.readFileSync(p, 'utf8') });
       }
     };
     walk(abs);
@@ -421,32 +421,118 @@ export function renderPacketMap(t, unlocksByMilestone = {}) {
   return `${out.join('\n')}\n`;
 }
 
+export const TIMELINE_OUTPUTS = {
+  json: 'docs/reconstruction/handoff/MASTER-TIMELINE.json',
+  md: 'docs/reconstruction/handoff/MASTER-TIMELINE.md',
+  map: 'docs/reconstruction/handoff/PACKET-MAP.md',
+};
+
+function readRepoJson(repoRoot, rel) {
+  return JSON.parse(fs.readFileSync(path.join(repoRoot, rel), 'utf8'));
+}
+
+function renderAllFromInputs({ v1Plan, v1Status, ledger, plan, roadmap, records, unlocksDoc }) {
+  const t = build({ v1Plan, v1Status, ledger, plan, roadmap, records });
+  const json = `${JSON.stringify(t, null, 1)}\n`;
+  const md = renderMd(t);
+  const map = renderPacketMap(t, Object.fromEntries((unlocksDoc.milestones ?? []).map((m) => [m.id, m.unlocks ?? []])));
+  return { t, json, md, map };
+}
+
+function diffOutputs(repoRoot, expected) {
+  const staleFiles = [];
+  for (const [key, rel] of Object.entries(TIMELINE_OUTPUTS)) {
+    const abs = path.join(repoRoot, rel);
+    if (!fs.existsSync(abs) || fs.readFileSync(abs, 'utf8') !== expected[key]) staleFiles.push(rel);
+  }
+  return staleFiles;
+}
+
+/**
+ * FU-TIMELINE-CHECK-IN-CI: verifies MASTER-TIMELINE.json, MASTER-TIMELINE.md and PACKET-MAP.md
+ * match the generator outputs for the committed inputs.
+ *
+ * With `allowV1StatusAhead: true` (used by CI specs), an open wave that regenerated V1-STATUS.json
+ * alone onto a newer `main_sha` does not fail CI; any drift in V1-PLAN-RECUT, WORK-LEDGER,
+ * PROGRAMME-PLAN-001, ROADMAP, ROADMAP-UNLOCKS, record files, or the generated outputs themselves
+ * still fails closed.
+ */
+export function checkMasterTimelineFiles(repoRoot = ROOT, { allowV1StatusAhead = false } = {}) {
+  const v1Plan = readRepoJson(repoRoot, 'docs/reconstruction/V1-PLAN-RECUT.json');
+  const v1Status = readRepoJson(repoRoot, 'docs/reconstruction/handoff/V1-STATUS.json');
+  const ledger = readRepoJson(repoRoot, 'docs/reconstruction/WORK-LEDGER.json');
+  const plan = readRepoJson(repoRoot, 'docs/reconstruction/PROGRAMME-PLAN-001.json');
+  const roadmap = readRepoJson(repoRoot, 'docs/reconstruction/handoff/ROADMAP.json');
+  const unlocksDoc = readRepoJson(repoRoot, 'docs/reconstruction/ROADMAP-UNLOCKS.json');
+  const records = listRecordFiles(repoRoot);
+
+  const strictExpected = renderAllFromInputs({ v1Plan, v1Status, ledger, plan, roadmap, records, unlocksDoc });
+  const strictStale = diffOutputs(repoRoot, strictExpected);
+  if (strictStale.length === 0) {
+    return { ok: true, mode: 'strict', staleFiles: [] };
+  }
+
+  if (allowV1StatusAhead) {
+    const jp = path.join(repoRoot, TIMELINE_OUTPUTS.json);
+    if (fs.existsSync(jp)) {
+      let onDisk = null;
+      try {
+        onDisk = JSON.parse(fs.readFileSync(jp, 'utf8'));
+      } catch {
+        onDisk = null;
+      }
+      const liveMainSha = v1Status._generated?.main_sha ?? v1Status._generated?.sha ?? null;
+      if (onDisk && typeof onDisk === 'object' && onDisk.main_sha && liveMainSha && onDisk.main_sha !== liveMainSha) {
+        const baselineV1Status = {
+          _generated: { main_sha: onDisk.main_sha },
+          packets: (onDisk.packets ?? [])
+            .filter((p) => p.source === 'V1-PLAN-RECUT')
+            .map((p) => ({
+              id: p.id,
+              status: p.status,
+              track: p.milestone === 'M2' ? 'follow-on' : 'launch',
+            })),
+        };
+        const baseExpected = renderAllFromInputs({
+          v1Plan,
+          v1Status: baselineV1Status,
+          ledger,
+          plan,
+          roadmap,
+          records,
+          unlocksDoc,
+        });
+        const baseStale = diffOutputs(repoRoot, baseExpected);
+        if (baseStale.length === 0) {
+          return { ok: true, mode: 'v1-status-ahead', staleFiles: [] };
+        }
+        return { ok: false, mode: 'v1-status-ahead', staleFiles: baseStale };
+      }
+    }
+  }
+
+  return { ok: false, mode: 'strict', staleFiles: strictStale };
+}
+
 function main() {
-  const records = listRecordFiles();
-  const t = build({
+  if (process.argv.includes('--check')) {
+    const res = checkMasterTimelineFiles(ROOT, { allowV1StatusAhead: false });
+    console.log(res.ok ? 'MASTER-TIMELINE is current.' : `MASTER-TIMELINE is stale (${res.staleFiles.join(', ')}): run node scripts/agent-memory/master-timeline.mjs`);
+    process.exit(res.ok ? 0 : 1);
+  }
+  const rendered = renderAllFromInputs({
     v1Plan: readJson('docs/reconstruction/V1-PLAN-RECUT.json'),
     v1Status: readJson('docs/reconstruction/handoff/V1-STATUS.json'),
     ledger: readJson('docs/reconstruction/WORK-LEDGER.json'),
     plan: readJson('docs/reconstruction/PROGRAMME-PLAN-001.json'),
     roadmap: readJson('docs/reconstruction/handoff/ROADMAP.json'),
-    records,
+    records: listRecordFiles(ROOT),
+    unlocksDoc: readJson('docs/reconstruction/ROADMAP-UNLOCKS.json'),
   });
-  const json = `${JSON.stringify(t, null, 1)}\n`;
-  const md = renderMd(t);
-  const unl = readJson('docs/reconstruction/ROADMAP-UNLOCKS.json');
-  const map = renderPacketMap(t, Object.fromEntries((unl.milestones ?? []).map((m) => [m.id, m.unlocks ?? []])));
-  const pp = R('docs/reconstruction/handoff/PACKET-MAP.md');
-  const jp = R('docs/reconstruction/handoff/MASTER-TIMELINE.json');
-  const mp = R('docs/reconstruction/handoff/MASTER-TIMELINE.md');
-  if (process.argv.includes('--check')) {
-    const ok = fs.existsSync(jp) && fs.readFileSync(jp, 'utf8') === json && fs.existsSync(mp) && fs.readFileSync(mp, 'utf8') === md && fs.existsSync(pp) && fs.readFileSync(pp, 'utf8') === map;
-    console.log(ok ? 'MASTER-TIMELINE is current.' : 'MASTER-TIMELINE is stale: run node scripts/agent-memory/master-timeline.mjs');
-    process.exit(ok ? 0 : 1);
-  }
-  fs.writeFileSync(jp, json);
-  fs.writeFileSync(mp, md);
-  fs.writeFileSync(pp, map);
-  console.log(`master-timeline: ${t.totals.packets} packets, ${t.totals.left} left, ${t.totals.ready} ready to code now`);
+  fs.writeFileSync(R(TIMELINE_OUTPUTS.json), rendered.json);
+  fs.writeFileSync(R(TIMELINE_OUTPUTS.md), rendered.md);
+  fs.writeFileSync(R(TIMELINE_OUTPUTS.map), rendered.map);
+  console.log(`master-timeline: ${rendered.t.totals.packets} packets, ${rendered.t.totals.left} left, ${rendered.t.totals.ready} ready to code now`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

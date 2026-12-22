@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { ModuleLevelActor } from '../../core/auth/member-module-level';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { boundMemberOpensContacts } from './crm-deals.service';
+import { boundMemberOpensContacts, boundMemberReadsRevenue } from './crm-deals.service';
 
 const MS_PER_DAY = 86_400_000;
 
@@ -28,7 +29,7 @@ export interface VelocityReport {
     daysInStage: number;
     avgDaysInStage: number;
     multiple: number;
-    value: number | null;
+    value?: number | null;
     currency: string;
     contact: { id: string; displayName: string | null } | null;
   }>;
@@ -44,7 +45,8 @@ export class DealVelocityService {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
   /** Average days a closed deal spent in each stage (proxy: createdAt → lastStageChangedAt for OPEN; → wonAt/lostAt for closed). */
-  async getReport(businessId: string): Promise<VelocityReport> {
+  async getReport(businessId: string, actor?: ModuleLevelActor): Promise<VelocityReport> {
+    const readsRevenue = await boundMemberReadsRevenue(this.prisma, businessId, actor);
     const stages = await this.prisma.client.dealStage.findMany({
       where: { businessId, archivedAt: null },
       orderBy: [{ position: 'asc' }],
@@ -138,7 +140,7 @@ export class DealVelocityService {
           daysInStage: days,
           avgDaysInStage: sv.avgDaysInStage,
           multiple: Number((days / Math.max(1, sv.avgDaysInStage)).toFixed(2)),
-          value: d.value,
+          ...(readsRevenue ? { value: d.value !== null ? Number(d.value) : null } : {}),
           currency: d.currency,
           contact: d.contact
             ? { id: d.contact.id, displayName: d.contact.displayName ?? (`${d.contact.firstName ?? ''} ${d.contact.lastName ?? ''}`.trim() || null) }

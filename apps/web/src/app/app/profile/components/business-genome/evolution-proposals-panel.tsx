@@ -120,7 +120,7 @@ export function EvolutionProposalsPanel({ onGenomeUpdate }: EvolutionProposalsPa
     let patch: Record<string, unknown>;
     try {
       patch = JSON.parse(editPatchJson) as Record<string, unknown>;
-    } catch {
+    } catch (__nfErr) { console.warn(`[evolution-proposals-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Proposed patch must be valid JSON");
       return;
     }

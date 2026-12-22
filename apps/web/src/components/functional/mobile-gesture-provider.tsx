@@ -46,26 +46,28 @@ export function MobileGestureProvider({ children }: { children: React.ReactNode 
 
     const handleTouchEnd = (e: TouchEvent) => {
       if (!touchStart.current) return;
+      const startX = touchStart.current.x;
+      const startY = touchStart.current.y;
       const endX = e.changedTouches[0].clientX;
       const endY = e.changedTouches[0].clientY;
-      const startY = touchStart.current.y;
-      const swipe = detectSwipe(touchStart.current.x, startY, endX, endY);
+      const swipe = detectSwipe(startX, startY, endX, endY);
       touchStart.current = null;
 
       if (!swipe) return;
 
-      // Edge swipe from left = open mobile drawer
-      if (swipe.direction === "right" && endX < 100) {
+      // Edge swipe starting from left bezel (< 28px) swiping right = open mobile drawer
+      if (swipe.direction === "right" && startX < 28) {
         window.dispatchEvent(new CustomEvent("kf:mobile-drawer-open"));
       }
 
-      // Edge swipe from right = close mobile drawer or panels
-      if (swipe.direction === "left" && window.innerWidth - endX < 100) {
+      // Edge swipe starting from right bezel swiping left = close mobile drawer or panels
+      if (swipe.direction === "left" && window.innerWidth - startX < 28) {
         window.dispatchEvent(new CustomEvent("kf:escape"));
       }
 
-      // Bottom-edge swipe up = open module launcher
-      if (swipe.direction === "up" && window.innerHeight - startY < 40) {
+      // Bottom-zone swipe up above iOS Home Indicator (44px..96px from bottom) = open module launcher
+      const distFromBottom = window.innerHeight - startY;
+      if (swipe.direction === "up" && distFromBottom >= 44 && distFromBottom <= 96) {
         window.dispatchEvent(new CustomEvent("kf:open-module-launcher"));
       }
     };

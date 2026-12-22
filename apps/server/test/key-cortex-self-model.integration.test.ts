@@ -3,16 +3,21 @@
  * read projection on GET /api/v1/cortex/context (REAL Postgres).
  *
  * Proves:
- *   1. D-129: OWNER, co-owner (OWNER membership, not Business.ownerId), and
- *      platform SUPER_ADMIN calling GET /api/v1/cortex/context receive
- *      `selfModel` composed from real Postgres rows and canonical capability
- *      contracts:
+ *   1. D-129 / D-189 (FU-L-034, TOF-SELF-MODEL-OWNER-ONLY): OWNER, co-owner
+ *      (OWNER membership, not Business.ownerId), and a platform SUPER_ADMIN
+ *      who also holds an OWNER membership calling GET /api/v1/cortex/context
+ *      receive `selfModel` composed from real Postgres rows and canonical
+ *      capability contracts:
  *        - AiGoal rows with uppercase status in ['ACTIVE', 'PLANNED', 'IN_PROGRESS']
  *          (excluding COMPLETED, ARCHIVED, and lowercase 'active');
  *        - KeyActionProposal rows with status 'PENDING', exposing `riskLevel`
  *          (never `riskTier`) and a `byRiskLevel` count breakdown (excluding
  *          APPROVED / REJECTED proposals);
  *        - Metacognition metrics and explicit operational limitations.
+ *      A platform SUPER_ADMIN with no OWNER membership still receives 200 with
+ *      `context` and `formatted` (D-129), but MUST NOT receive `selfModel` and
+ *      MUST NOT invoke KeyCortexOperationalSelfModelService.build() (D-189,
+ *      D-46, D-384 (1)).
  *   2. Tenant isolation: another business's seeded goals and proposals never
  *      appear in the caller's selfModel.
  *   3. D-129 refusal: ADMIN, STAFF, recorded Business.ownerId holding only
@@ -51,6 +56,7 @@ const ID = {
   recordedAdmin: `${P}recorded_admin`,
   ownerElsewhere: `${P}owner_elsewhere`,
   superAdmin: `${P}super`,
+  superAdminOwner: `${P}super_owner`,
   nonMember: `${P}nonmember`,
   bizA: `${P}bizA`,
   bizB: `${P}bizB`,
@@ -273,6 +279,7 @@ beforeAll(async () => {
     [ID.recordedAdmin, 'USER'],
     [ID.ownerElsewhere, 'USER'],
     [ID.superAdmin, 'SUPER_ADMIN'],
+    [ID.superAdminOwner, 'SUPER_ADMIN'],
     [ID.nonMember, 'USER'],
   ] as const) {
     await db.user.create({
@@ -287,6 +294,7 @@ beforeAll(async () => {
   const memberships: Array<{ userId: string; businessId: string; role: string }> = [
     { userId: ID.owner, businessId: ID.bizA, role: 'OWNER' },
     { userId: ID.coOwner, businessId: ID.bizA, role: 'OWNER' },
+    { userId: ID.superAdminOwner, businessId: ID.bizA, role: 'OWNER' },
     { userId: ID.admin, businessId: ID.bizA, role: 'ADMIN' },
     { userId: ID.staff, businessId: ID.bizA, role: 'STAFF' },
     { userId: ID.recordedAdmin, businessId: ID.bizB, role: 'ADMIN' },
@@ -511,12 +519,25 @@ describe('V1-63 TOF-KEY-SELF-MODEL D-129/D-141: GET /api/v1/cortex/context carri
     expect(res.body.selfModel.byRiskLevel).toEqual({ HIGH: 2, MEDIUM: 1, LOW: 1 });
   });
 
-  it('platform SUPER_ADMIN (no membership) receives selfModel for bizA', async () => {
+  // FU-L-034 (TOF-SELF-MODEL-OWNER-ONLY, authority D-189, D-46, D-384 (1)):
+  // D-129 admits a non-member platform SUPER_ADMIN to GET cortex/context,
+  // while D-189 rules KEY's self-model is owner-only (an OWNER membership).
+  it('platform SUPER_ADMIN with no membership receives 200 context without selfModel (D-129 / D-189)', async () => {
+    buildSpy?.mockClear();
     const res = await getContext(ID.superAdmin, ID.bizA);
     expect(res.status, JSON.stringify(res.body)).toBe(200);
+    expect(res.body.context).toEqual({ businessId: ID.bizA, marker: CONTEXT_MARKER });
+    expect(res.body.formatted).toBe(FORMATTED_MARKER);
+    expect(res.body.selfModel).toBeUndefined();
+    expect(buildSpy).not.toHaveBeenCalled();
+  });
+
+  it('platform SUPER_ADMIN who holds an OWNER membership receives selfModel for bizA (D-189)', async () => {
+    const res = await getContext(ID.superAdminOwner, ID.bizA);
+    expect(res.status, JSON.stringify(res.body)).toBe(200);
     expect(res.body.selfModel).toBeDefined();
-    expect(res.body.selfModel.scope).toEqual({ businessId: ID.bizA, userId: ID.superAdmin });
-    expect(res.body.selfModel.goals.map((g: any) => g.id)).toEqual([
+    expect(res.body.selfModel.scope).toEqual({ businessId: ID.bizA, userId: ID.superAdminOwner });
+    expect(res.body.selfModel.goals.map((g: { id: string }) => g.id)).toEqual([
       ID.goalActive,
       ID.goalInProgress,
       ID.goalPlanned,

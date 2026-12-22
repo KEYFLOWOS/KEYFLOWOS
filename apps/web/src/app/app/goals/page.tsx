@@ -69,7 +69,7 @@ export default function GoalsPage() {
     try {
       const res = await apiGet<AiGoal[]>(`/api/v1/cortex/goals?businessId=${businessId}`);
       setGoals(Array.isArray(res.data) ? res.data : []);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load goals");
     } finally {
       setLoading(false);
@@ -83,7 +83,7 @@ export default function GoalsPage() {
       try {
         const res = await apiGet<AiGoal[]>(`/api/v1/cortex/goals?businessId=${businessId}`);
         if (!cancelled) setGoals(Array.isArray(res.data) ? res.data : []);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load goals");
       } finally {
         if (!cancelled) setLoading(false);
@@ -111,7 +111,7 @@ export default function GoalsPage() {
       } else {
         toast.error("Failed to create goal");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create goal");
     }
   };
@@ -126,7 +126,7 @@ export default function GoalsPage() {
       } else {
         toast.error("Failed to delete goal");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete goal");
     }
   };
@@ -147,7 +147,7 @@ export default function GoalsPage() {
       } else {
         toast.error("Failed to generate plan");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to generate plan");
     } finally {
       setGeneratingGoalId(null);
@@ -165,7 +165,7 @@ export default function GoalsPage() {
       } else {
         toast.error("Failed to execute plan");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to execute plan");
     } finally {
       setExecutingPlanId(null);
@@ -179,7 +179,7 @@ export default function GoalsPage() {
       if (res.data) {
         setGoals((prev) => prev.map((g) => (g.id === goalId ? res.data! : g)));
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load goal details");
     }
   };

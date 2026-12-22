@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { fetchContactInsightSnapshot, fetchContactMomentum, fetchContactHealthMetrics } from "@/lib/client";
 import { Card, Badge } from "@keyflow/ui";
 import { Sparkles, TrendingUp, TrendingDown, Minus, Target, MessageSquare, Calendar, DollarSign, AlertTriangle, Zap, Heart } from "lucide-react";
+import { TabLoadErrorBanner, tabReadError, type TabLoadError } from "../tab-load-error";
 
 interface MomentumScore {
   score: number;
@@ -64,22 +65,42 @@ export default function ContactAiInsightsPage() {
   const [momentum, setMomentum] = useState<MomentumScore | null>(null);
   const [health, setHealth] = useState<HealthMetrics | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<TabLoadError | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
     const load = async () => {
       setLoading(true);
-      const [insRes, momRes, healthRes] = await Promise.all([
-        fetchContactInsightSnapshot(contactId as string),
-        fetchContactMomentum(contactId as string),
-        fetchContactHealthMetrics(contactId as string),
-      ]);
-      setInsight(insRes.data ?? null);
-      setMomentum(momRes.data ?? null);
-      setHealth(healthRes.data ?? null);
-      setLoading(false);
+      setLoadError(null);
+      try {
+        const [insRes, momRes, healthRes] = await Promise.all([
+          fetchContactInsightSnapshot(contactId as string),
+          fetchContactMomentum(contactId as string),
+          fetchContactHealthMetrics(contactId as string),
+        ]);
+        if (cancelled) return;
+        const insErr = tabReadError(insRes, "AI insights");
+        const momErr = tabReadError(momRes, "momentum");
+        const healthErr = tabReadError(healthRes, "health metrics");
+        setInsight(insErr ? null : (insRes.data ?? null));
+        setMomentum(momErr ? null : (momRes.data ?? null));
+        setHealth(healthErr ? null : (healthRes.data ?? null));
+        setLoadError(insErr ?? momErr ?? healthErr);
+      } catch {
+        if (!cancelled) {
+          setInsight(null);
+          setMomentum(null);
+          setHealth(null);
+          setLoadError({ message: "Couldn't load AI insights.", retry: true });
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     };
     load();
-  }, [contactId]);
+    return () => { cancelled = true; };
+  }, [contactId, attempt]);
 
   if (loading) return <div className="p-4">Loading AI insights...</div>;
 
@@ -92,6 +113,8 @@ export default function ContactAiInsightsPage() {
         <Sparkles className="h-5 w-5 text-primary" />
         <h3 className="text-lg font-semibold">AI Insights</h3>
       </div>
+
+      {loadError && <TabLoadErrorBanner error={loadError} onRetry={() => setAttempt((n) => n + 1)} />}
 
       {insight?.payload?.relationshipSummary && (
         <Card className="border-primary/20 bg-primary/5">

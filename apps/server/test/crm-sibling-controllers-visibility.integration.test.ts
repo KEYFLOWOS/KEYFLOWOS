@@ -479,7 +479,8 @@ beforeAll(async () => {
       { provide: CrmJourneyService, useValue: recorded('journey', new CrmJourneyService(prisma)) },
       { provide: ContactInsightService, useValue: recorded('contactInsight', contactInsight) },
       { provide: CrmDealsService, useValue: recorded('deals', dealsService) },
-      { provide: DealForecastService, useValue: recorded('forecast', {}) },
+      // FU-L-055: the real forecast service (withholds value aggregates below revenue:read).
+      { provide: DealForecastService, useValue: recorded('forecast', new DealForecastService(prisma)) },
       // W9-CRM-RESIDUALS: the real report (its outliers name each deal's contact).
       { provide: DealVelocityService, useValue: recorded('velocity', new DealVelocityService(prisma)) },
       { provide: WonLostReasonService, useValue: recorded('reasons', reasons) },
@@ -1725,5 +1726,245 @@ describe('ST-4 privacy-settings require CRM admin scope', () => {
     }
     const saved = await send('patch', 'privacy-settings', ID.owner, '', { forgetGraceDays: before });
     expect({ status: saved.status, grace: saved.body?.forgetGraceDays }).toEqual({ status: 200, grace: before });
+  });
+});
+
+describe('FU-L-055 (FU-SALES-MONEY-WITHHELD, D-234): deal values and sums withheld below revenue read', () => {
+  it('withholds deal value, forecast/pivot/account sums, and value-range filtering from a crm:write revenue:none member while revenue readers keep full values', async () => {
+    const stageOpen = `${P}f055_stage_open`;
+    const stageWon = `${P}f055_stage_won`;
+    const acctHigh = `${P}f055_acct_high`;
+    const acctMany = `${P}f055_acct_many`;
+    const openDealId = `${P}f055_deal_open`;
+    const wonDealId = `${P}f055_deal_won`;
+    const manyDealA = `${P}f055_deal_many_a`;
+    const manyDealB = `${P}f055_deal_many_b`;
+    const now = Date.now();
+
+    await db.dealStage.createMany({
+      data: [
+        { id: stageOpen, businessId: ID.bizA, name: 'V84C F055 Open', slug: `${P}f055_open`, position: 21, category: 'OPEN' },
+        { id: stageWon, businessId: ID.bizA, name: 'V84C F055 Won', slug: `${P}f055_won`, position: 22, category: 'WON' },
+      ],
+    });
+    await db.account.createMany({
+      data: [
+        { id: acctHigh, businessId: ID.bizA, name: 'V84C High Value Acct' },
+        { id: acctMany, businessId: ID.bizA, name: 'V84C Many Deals Acct' },
+      ],
+    });
+    await db.deal.createMany({
+      data: [
+        // Outlier (100d old) + high value on acctHigh
+        {
+          id: openDealId,
+          businessId: ID.bizA,
+          contactId: ID.cTeam,
+          accountId: acctHigh,
+          title: 'V84C F055 High Open',
+          stageId: stageOpen,
+          status: 'OPEN',
+          value: 48250,
+          currency: 'TTD',
+          expectedCloseAt: new Date(now + 10 * 86_400_000),
+          lastStageChangedAt: new Date(now - 100 * 86_400_000),
+        },
+        {
+          id: wonDealId,
+          businessId: ID.bizA,
+          contactId: ID.cTeam,
+          accountId: acctHigh,
+          title: 'V84C F055 Big Win',
+          stageId: stageWon,
+          status: 'WON',
+          value: 95000,
+          currency: 'TTD',
+          wonAt: new Date(now - 2 * 86_400_000),
+          lastStageChangedAt: new Date(now - 2 * 86_400_000),
+        },
+        // Two fresh small deals on acctMany so openDealId stays a velocity outlier AND acctMany has count 2 vs acctHigh count 2
+        {
+          id: manyDealA,
+          businessId: ID.bizA,
+          contactId: ID.cTeam,
+          accountId: acctMany,
+          title: 'V84C F055 Small A',
+          stageId: stageOpen,
+          status: 'OPEN',
+          value: 100,
+          currency: 'TTD',
+          lastStageChangedAt: new Date(now),
+        },
+        {
+          id: manyDealB,
+          businessId: ID.bizA,
+          contactId: ID.cTeam,
+          accountId: acctMany,
+          title: 'V84C F055 Small B',
+          stageId: stageOpen,
+          status: 'OPEN',
+          value: 150,
+          currency: 'TTD',
+          lastStageChangedAt: new Date(now),
+        },
+      ],
+    });
+    const evId = `${P}f055_ev_won`;
+    await db.contactEvent.create({
+      data: {
+        id: evId,
+        businessId: ID.bizA,
+        contactId: ID.cTeam,
+        type: 'DEAL_WON',
+        data: { dealId: wonDealId, title: 'V84C F055 Big Win', value: 95000, currency: 'TTD' },
+        source: 'crm',
+      },
+    });
+    await db.contact.update({ where: { id: ID.cTeam }, data: { accountId: acctHigh } });
+
+    try {
+      // 1. STAFF_WRITE holds { crm: 'write' } (explicit map -> revenue: 'none').
+      const staff = ID.staffWrite;
+
+      const listRes = await send('get', 'deals?status=ALL&take=200', staff, '');
+      expect(listRes.status).toBe(200);
+      const staffOpenDeal = listRes.body.deals.find((d: { id: string }) => d.id === openDealId);
+      expect(staffOpenDeal).toBeDefined();
+      expect('value' in staffOpenDeal).toBe(false);
+      expect(listRes.text).not.toContain('48250');
+      expect(listRes.text).not.toContain('95000');
+
+      // minValue/maxValue range oracle fails closed (returns empty for revenue:none).
+      const oracleRes = await send('get', 'deals?status=ALL&minValue=1', staff, '');
+      expect(oracleRes.status).toBe(200);
+      expect(oracleRes.body.deals).toEqual([]);
+      expect(oracleRes.body.total).toBe(0);
+
+      const oneRes = await send('get', `deals/${openDealId}`, staff, '');
+      expect(oneRes.status).toBe(200);
+      expect('value' in oneRes.body).toBe(false);
+      expect(oneRes.text).not.toContain('48250');
+
+      const contactDealsRes = await send('get', `contacts/${ID.cTeam}/deals?status=ALL`, staff, '');
+      expect(contactDealsRes.status).toBe(200);
+      const staffContactOpen = contactDealsRes.body.find((d: { id: string }) => d.id === openDealId);
+      expect(staffContactOpen).toBeDefined();
+      expect('value' in staffContactOpen).toBe(false);
+      expect(contactDealsRes.text).not.toContain('48250');
+
+      const forecastRes = await send('get', 'deals/intelligence/forecast?windowDays=30', staff, '');
+      expect(forecastRes.status).toBe(200);
+      expect(forecastRes.body.moneyWithheld).toBe(true);
+      for (const k of [
+        'totalOpenValue',
+        'totalWeightedValue',
+        'totalWonValue',
+        'totalLostValue',
+        'expectedCloseValue',
+        'expectedCloseWeightedValue',
+      ]) {
+        expect(k in forecastRes.body, `forecast must omit ${k}`).toBe(false);
+      }
+      const staffStage = forecastRes.body.byStage.find((s: { stageId: string }) => s.stageId === stageOpen);
+      expect(staffStage).toBeDefined();
+      expect(staffStage.openDeals).toBe(3);
+      expect('totalValue' in staffStage).toBe(false);
+      expect('weightedValue' in staffStage).toBe(false);
+      expect(forecastRes.text).not.toContain('48250');
+      expect(forecastRes.text).not.toContain('95000');
+
+      const velRes = await send('get', 'deals/intelligence/velocity', staff, '');
+      expect(velRes.status).toBe(200);
+      const staffOutlier = velRes.body.outliers.find((o: { dealId: string }) => o.dealId === openDealId);
+      expect(staffOutlier).toBeDefined();
+      expect('value' in staffOutlier).toBe(false);
+      expect(velRes.text).not.toContain('48250');
+
+      const pivotRes = await send('get', 'deals/pivot/by-account', staff, '');
+      expect(pivotRes.status).toBe(200);
+      expect(pivotRes.body.moneyWithheld).toBe(true);
+      const staffPivotHigh = pivotRes.body.buckets.find((b: { accountId: string | null }) => b.accountId === acctHigh);
+      expect(staffPivotHigh).toBeDefined();
+      expect(staffPivotHigh.count).toBe(2);
+      expect('openValue' in staffPivotHigh).toBe(false);
+      expect('wonValue' in staffPivotHigh).toBe(false);
+      expect(pivotRes.text).not.toContain('48250');
+      expect(pivotRes.text).not.toContain('95000');
+
+      const acctsRes = await send('get', 'accounts?take=200', staff, '');
+      expect(acctsRes.status).toBe(200);
+      const staffAcct = acctsRes.body.accounts.find((a: { id: string }) => a.id === acctHigh);
+      expect(staffAcct).toBeDefined();
+      expect('openDealValue' in staffAcct).toBe(false);
+      expect('lifetimeRevenue' in staffAcct).toBe(false);
+
+      const acctsOracleRes = await send('get', 'accounts?minDealValue=1', staff, '');
+      expect(acctsOracleRes.status).toBe(200);
+      expect(acctsOracleRes.body.accounts).toEqual([]);
+
+      const acctDetailRes = await send('get', `accounts/${acctHigh}`, staff, '');
+      expect(acctDetailRes.status).toBe(200);
+      expect('openDealValue' in acctDetailRes.body.rollup).toBe(false);
+      expect('lifetimeRevenue' in acctDetailRes.body.rollup).toBe(false);
+      for (const d of acctDetailRes.body.deals as Array<Record<string, unknown>>) {
+        expect('value' in d).toBe(false);
+      }
+      expect(acctDetailRes.text).not.toContain('48250');
+      expect(acctDetailRes.text).not.toContain('95000');
+
+      const acctInsightRes = await send('get', `accounts/${acctHigh}/insight`, staff, '');
+      expect(acctInsightRes.status).toBe(200);
+      expect('openDealValue' in acctInsightRes.body).toBe(false);
+      expect('lifetimeRevenue' in acctInsightRes.body).toBe(false);
+      expect(acctInsightRes.body.tags).not.toContain('high-value');
+      expect(acctInsightRes.body.summary).not.toContain('95000');
+      expect(acctInsightRes.body.summary).not.toContain('48250');
+
+      // Writer response also omits value while preserving stored DB value.
+      const patchRes = await send('patch', `deals/${openDealId}`, staff, '', { notes: 'updated by crm-only staff' });
+      expect(patchRes.status).toBe(200);
+      expect('value' in patchRes.body).toBe(false);
+      const storedAfterPatch = await db.deal.findUnique({ where: { id: openDealId }, select: { value: true } });
+      expect(Number(storedAfterPatch?.value)).toBe(48250);
+
+      // 2. Controls: OWNER and ADMIN (both hold revenue:read) keep full deal values and sums.
+      for (const actor of [ID.owner, ID.admin]) {
+        const ctlOne = await send('get', `deals/${openDealId}`, actor, '');
+        expect(ctlOne.status, actor).toBe(200);
+        expect(Number(ctlOne.body.value), actor).toBe(48250);
+
+        const ctlForecast = await send('get', 'deals/intelligence/forecast?windowDays=30', actor, '');
+        expect(ctlForecast.status, actor).toBe(200);
+        expect(ctlForecast.body.moneyWithheld, actor).toBeUndefined();
+        expect(ctlForecast.body.totalOpenValue, actor).toBeGreaterThanOrEqual(48500);
+        expect(ctlForecast.body.totalWonValue, actor).toBeGreaterThanOrEqual(95000);
+        const ctlStage = ctlForecast.body.byStage.find((s: { stageId: string }) => s.stageId === stageOpen);
+        expect(ctlStage.totalValue, actor).toBe(48500);
+
+        const ctlVel = await send('get', 'deals/intelligence/velocity', actor, '');
+        expect(ctlVel.status, actor).toBe(200);
+        const ctlOutlier = ctlVel.body.outliers.find((o: { dealId: string }) => o.dealId === openDealId);
+        expect(ctlOutlier.value, actor).toBe(48250);
+
+        const ctlPivot = await send('get', 'deals/pivot/by-account', actor, '');
+        expect(ctlPivot.status, actor).toBe(200);
+        expect(ctlPivot.body.moneyWithheld, actor).toBeUndefined();
+        const ctlPivotHigh = ctlPivot.body.buckets.find((b: { accountId: string | null }) => b.accountId === acctHigh);
+        expect(ctlPivotHigh.openValue, actor).toBe(48250);
+        expect(ctlPivotHigh.wonValue, actor).toBe(95000);
+
+        const ctlInsight = await send('get', `accounts/${acctHigh}/insight`, actor, '');
+        expect(ctlInsight.status, actor).toBe(200);
+        expect(ctlInsight.body.lifetimeRevenue, actor).toBe(95000);
+        expect(ctlInsight.body.openDealValue, actor).toBe(48250);
+        expect(ctlInsight.body.tags, actor).toContain('high-value');
+      }
+    } finally {
+      await db.contact.update({ where: { id: ID.cTeam }, data: { accountId: null } });
+      await db.$executeRawUnsafe(`DELETE FROM contact_events WHERE id = '${evId}'`);
+      await db.$executeRawUnsafe(`DELETE FROM deals WHERE id IN ('${openDealId}', '${wonDealId}', '${manyDealA}', '${manyDealB}')`);
+      await db.$executeRawUnsafe(`DELETE FROM accounts WHERE id IN ('${acctHigh}', '${acctMany}')`);
+      await db.$executeRawUnsafe(`DELETE FROM deal_stages WHERE id IN ('${stageOpen}', '${stageWon}')`);
+    }
   });
 });

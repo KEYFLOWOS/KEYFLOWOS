@@ -383,3 +383,210 @@ describe('P289 (FG-MAIN-FLAKES): red main push opens blocking issue & Node 22 ke
     }
   });
 });
+
+describe('RND-F Packet 1 — PIPELINE-WATCHDOG (FU-L-089 / PIPE-NEW-1) & main-red auto-close', () => {
+  const WATCH_REL = 'scripts/ci/pipeline-watch.mjs';
+  const WATCH_WF_REL = '.github/workflows/pipeline-watchdog.yml';
+
+  it('[FU-L-089-01] closeMainRedIssueOnGreen comments and closes open main-red issue on green main push', async () => {
+    const mod = await import(`file://${path.join(ROOT, SCRIPT_REL)}`);
+    assert.equal(typeof mod.closeMainRedIssueOnGreen, 'function');
+
+    const requests = [];
+    const closeFetch = async (url, init = {}) => {
+      requests.push({ url: String(url), method: init.method ?? 'GET', body: init.body ? JSON.parse(init.body) : null });
+      if (String(url).includes('/issues?') && (init.method ?? 'GET') === 'GET') {
+        return { ok: true, status: 200, json: async () => [{ number: 330, title: '[main-red] stale', state: 'open' }] };
+      }
+      if (String(url).endsWith('/issues/330/comments') && init.method === 'POST') {
+        return { ok: true, status: 201, json: async () => ({ id: 501 }) };
+      }
+      if (String(url).endsWith('/issues/330') && init.method === 'PATCH') {
+        return { ok: true, status: 200, json: async () => ({ number: 330, state: 'closed' }) };
+      }
+      throw new Error(`unexpected fetch: ${init.method ?? 'GET'} ${url}`);
+    };
+
+    const res = await mod.closeMainRedIssueOnGreen(
+      {
+        token: 'tok',
+        repository: 'KEYFLOWOS/KEYFLOWOS',
+        eventName: 'push',
+        headBranch: 'main',
+        headSha: 'abcdef1234567890',
+        runId: '50123456789',
+        runUrl: 'https://github.com/KEYFLOWOS/KEYFLOWOS/actions/runs/50123456789',
+        conclusion: 'success',
+      },
+      closeFetch,
+    );
+    assert.equal(res.action, 'closed');
+    assert.equal(res.issueNumber, 330);
+    const patch = requests.find((r) => r.method === 'PATCH' && r.url.endsWith('/issues/330'));
+    assert.equal(patch?.body?.state, 'closed');
+
+    // Non-success conclusion skips
+    const skipped = await mod.closeMainRedIssueOnGreen(
+      {
+        token: 'tok',
+        repository: 'KEYFLOWOS/KEYFLOWOS',
+        eventName: 'push',
+        headBranch: 'main',
+        headSha: 'abcdef1234567890',
+        runId: '50123456789',
+        runUrl: 'https://github.com/KEYFLOWOS/KEYFLOWOS/actions/runs/50123456789',
+        conclusion: 'failure',
+      },
+      closeFetch,
+    );
+    assert.equal(skipped.action, 'skipped');
+  });
+
+  it('[FU-L-089-02] W1 detects late (15m), missing (45m), self-clear, merge-conflict, skip-ci, awaiting-approval, queued, wrong-app, draft, and ignores old commit dates', async () => {
+    const watch = await import(`file://${path.join(ROOT, WATCH_REL)}`);
+    const rules = { requiredContexts: ['CI verdict (gating jobs)'] };
+    const sha408 = 'ea34f6b234567890abcdef1234567890abcdef12';
+
+    // #408 fixture: first seen 19:00:13, no Actions run at 19:16 -> late; at 19:46 -> missing
+    const pr408 = { number: 408, baseRef: 'main', headSha: sha408, draft: false, createdAt: '2026-12-02T19:00:13Z' };
+    const at16 = watch.findings({
+      now: '2026-12-02T19:16:00Z',
+      prs: [pr408],
+      checkRuns: { [sha408]: [{ name: 'CI verdict (gating jobs)', app: { id: 99999 }, status: 'completed', conclusion: 'success' }] },
+      rules,
+      seen: { [sha408]: '2026-12-02T19:00:13Z' },
+    });
+    assert.equal(at16.findings.length, 1);
+    assert.equal(at16.findings[0].kind, 'late');
+
+    const at46 = watch.findings({
+      now: '2026-12-02T19:46:00Z',
+      prs: [pr408],
+      checkRuns: { [sha408]: [] },
+      rules,
+      seen: { [sha408]: '2026-12-02T19:00:13Z' },
+    });
+    assert.equal(at46.findings.length, 1);
+    assert.equal(at46.findings[0].kind, 'missing');
+
+    // Runs arrive at 19:16:54 -> self-clears to resolved
+    const cleared = watch.findings({
+      now: '2026-12-02T19:16:54Z',
+      prs: [pr408],
+      checkRuns: {
+        [sha408]: [{ name: 'CI verdict (gating jobs)', app: { id: 15368 }, status: 'in_progress', conclusion: null }],
+      },
+      rules,
+      seen: { [sha408]: '2026-12-02T19:00:13Z' },
+    });
+    assert.equal(cleared.findings.length, 0);
+    assert.equal(cleared.resolved.length, 1);
+    assert.match(cleared.resolved[0].message, /resolved: runs arrived after 17 min/);
+
+    // Distinct classifications: merge-conflict, skip-ci, awaiting-approval, queued->late, draft watched, old commit date first seen now does not fire
+    const mixed = watch.findings({
+      now: '2026-12-02T20:00:00Z',
+      prs: [
+        { number: 1, baseRef: 'main', headSha: '1111111111111111', mergeableState: 'dirty' },
+        { number: 2, baseRef: 'main', headSha: '2222222222222222', headCommitMessage: 'docs: tweak [skip ci]' },
+        { number: 3, baseRef: 'main', headSha: '3333333333333333' },
+        { number: 4, baseRef: 'main', headSha: '4444444444444444' },
+        { number: 5, baseRef: 'main', headSha: '5555555555555555', draft: true },
+        { number: 6, baseRef: 'main', headSha: '6666666666666666', commitDate: '2026-11-01T00:00:00Z' },
+      ],
+      checkRuns: {
+        '3333333333333333': [{ name: 'CI verdict (gating jobs)', app: { id: 15368 }, status: 'completed', conclusion: 'action_required' }],
+        '4444444444444444': [{ name: 'CI verdict (gating jobs)', app: { id: 15368 }, status: 'queued', conclusion: null }],
+      },
+      rules,
+      seen: {
+        '4444444444444444': '2026-12-02T19:30:00Z',
+        '5555555555555555': '2026-12-02T19:00:00Z',
+      },
+    });
+    const byPr = Object.fromEntries(mixed.findings.map((f) => [f.prNumber, f.kind]));
+    assert.deepEqual(byPr, {
+      1: 'merge-conflict',
+      2: 'skip-ci',
+      3: 'awaiting-approval',
+      4: 'late',
+      5: 'missing',
+    });
+    assert.equal(byPr[6], undefined, 'head first seen now must not fire even with an old commitDate');
+  });
+
+  it('[FU-L-089-03] W2 stale-main-red, W3 orphan/filtered workflow/code_scanning, W4 advisory-on-main, and clean fixture self-test', async () => {
+    const watch = await import(`file://${path.join(ROOT, WATCH_REL)}`);
+
+    const res = watch.findings({
+      now: '2026-12-02T20:00:00Z',
+      mainRuns: [{ id: 9001, event: 'push', headBranch: 'main', status: 'completed', conclusion: 'success', createdAt: '2026-12-02T19:55:00Z' }],
+      issues: [{ number: 330, state: 'open', labels: [{ name: 'main-red' }] }],
+      rules: {
+        requiredContexts: ['CI verdict (gating jobs)', 'Renamed Ghost Check'],
+        codeScanningRequired: true,
+        codeScanningRulePresent: false,
+        workflows: [
+          {
+            path: '.github/workflows/ci-cd.yml',
+            source: [
+              'on:',
+              '  pull_request:',
+              '    paths:',
+              '      - "apps/**"',
+              'jobs:',
+              '  ci-verdict:',
+              '    name: CI verdict (gating jobs)',
+            ].join('\n'),
+          },
+        ],
+      },
+      audit: [
+        { id: 'GHSA-1111', source: 'pnpm audit', severity: 'high', lockfile: 'pnpm-lock.yaml' },
+        { id: 'GHSA-1111', source: 'dependabot', severity: 'high', lockfile: 'pnpm-lock.yaml' },
+        { id: 'GHSA-2222', source: 'dependabot', severity: 'moderate', lockfile: 'pnpm-lock.yaml' },
+      ],
+    });
+
+    const kinds = res.findings.map((f) => `${f.rule}:${f.kind}`);
+    assert.ok(kinds.includes('W2:stale-main-red'));
+    assert.ok(kinds.includes('W3:filtered-required-workflow'));
+    assert.ok(kinds.includes('W3:orphan-required-context'));
+    assert.ok(res.findings.some((f) => f.rule === 'W3' && f.context === 'code_scanning'));
+    assert.equal(res.findings.filter((f) => f.rule === 'W4').length, 1, 'deduplicates by advisory id and ignores moderate');
+
+    // Scanner self-test: clean fixture produces 0 findings
+    const clean = watch.findings({
+      now: '2026-12-02T20:00:00Z',
+      prs: [{ number: 10, baseRef: 'main', headSha: 'aaaaaaaaaaaaaaaa', createdAt: '2026-12-02T19:00:00Z' }],
+      checkRuns: {
+        aaaaaaaaaaaaaaaa: [{ name: 'CI verdict (gating jobs)', app: { id: 15368 }, status: 'completed', conclusion: 'success' }],
+      },
+      mainRuns: [{ id: 9001, event: 'push', headBranch: 'main', status: 'completed', conclusion: 'success', createdAt: '2026-12-02T19:55:00Z' }],
+      issues: [],
+      rules: {
+        requiredContexts: ['CI verdict (gating jobs)'],
+        codeScanningRequired: true,
+        codeScanningRulePresent: true,
+        workflows: [
+          {
+            path: '.github/workflows/ci-cd.yml',
+            source: 'on:\n  pull_request:\njobs:\n  ci-verdict:\n    name: CI verdict (gating jobs)\n',
+          },
+        ],
+      },
+      audit: [],
+    });
+    assert.deepEqual(clean.findings, []);
+
+    // Workflow security contract for pipeline-watchdog.yml
+    const wfSrc = fs.readFileSync(path.join(ROOT, WATCH_WF_REL), 'utf8');
+    assert.match(wfSrc, /cron:\s*["']\*\/15 \* \* \* \*["']/);
+    assert.match(wfSrc, /issues:\s*write/);
+    assert.doesNotMatch(wfSrc, /contents:\s*write/);
+    assert.doesNotMatch(wfSrc, /pull-requests:\s*write/);
+    const runLines = [...wfSrc.matchAll(/^\s*run:\s*(.+)$/gm)].map((m) => m[1]);
+    assert.ok(runLines.length >= 1);
+    for (const r of runLines) assert.doesNotMatch(r, /\$\{\{/);
+  });
+});

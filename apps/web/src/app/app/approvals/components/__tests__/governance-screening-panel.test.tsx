@@ -11,13 +11,17 @@ vi.mock("sonner", () => ({
   toast: { success: vi.fn(), error: vi.fn() },
 }));
 
+import { toast } from "sonner";
 import { GovernanceScreeningPanel } from "../governance-screening-panel";
 
 describe("D02: GovernanceScreeningPanel inside Approvals UI (Contract Risk + Memory Rules + Custom Orders)", () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.localStorage.setItem("kf_business_id", "biz_d02_ui");
-    createApprovalRequestMock.mockClear();
+    createApprovalRequestMock.mockReset();
+    createApprovalRequestMock.mockResolvedValue({ data: { id: "apr_new_1" }, error: null });
+    vi.mocked(toast.success).mockClear();
+    vi.mocked(toast.error).mockClear();
   });
 
   it("screens HIGH-risk contract clauses deterministically and submits a legal escalation approval", async () => {
@@ -84,5 +88,37 @@ describe("D02: GovernanceScreeningPanel inside Approvals UI (Contract Risk + Mem
     const resultText = screen.getByTestId("custom-order-result").textContent ?? "";
     expect(resultText).toContain("BLOCKED");
     expect(resultText).toContain("Non-PHI Violations");
+  });
+
+  it("RND-B T1: shows refusal and skips success toast when contract escalation is refused", async () => {
+    createApprovalRequestMock.mockResolvedValue({ data: null, error: "Forbidden", status: 403 });
+    const onCreated = vi.fn();
+    render(<GovernanceScreeningPanel onApprovalCreated={onCreated} />);
+
+    fireEvent.change(screen.getByTestId("contract-clauses-input"), {
+      target: { value: "Liability\nVendor shall carry unlimited liability." },
+    });
+    fireEvent.click(screen.getByTestId("escalate-contract-btn"));
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(onCreated).not.toHaveBeenCalled();
+  });
+
+  it("RND-B T1: shows refusal and skips success toast when business rule proposal is refused", async () => {
+    createApprovalRequestMock.mockResolvedValue({ data: null, error: "Forbidden", status: 403 });
+    const onCreated = vi.fn();
+    render(<GovernanceScreeningPanel onApprovalCreated={onCreated} />);
+
+    fireEvent.change(screen.getByTestId("memory-transcript-input"), {
+      target: {
+        value: "Owner: Going forward, always require dual approval on supplier orders above 1000.",
+      },
+    });
+    fireEvent.click(screen.getByTestId("submit-rule-rule_prop_approvals_digest_1"));
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(onCreated).not.toHaveBeenCalled();
   });
 });

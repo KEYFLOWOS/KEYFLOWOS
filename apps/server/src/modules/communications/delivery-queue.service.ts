@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { decryptNestedRecord } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import type { ModuleLevelActor } from '../../core/auth/member-module-level';
-import { channelRecipients, channelSendRefusal, RECEIVER_MAY_NOT_OPEN } from './channel-audience';
+import { channelRecipients, channelSendRefusal, RECEIVER_MAY_NOT_OPEN } from '../../core/communications/channel-audience';
 import { AdapterRegistryService } from './adapters/adapter-registry.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { ChannelAdapter, PublishPayload, PublishResponse } from './adapters/channel-adapter.interface';

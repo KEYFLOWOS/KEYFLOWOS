@@ -146,7 +146,7 @@ async function nonFinancialProposal(id: string, title: string) {
   await db.keyActionProposal.upsert({
     where: { id },
     update: {},
-    create: { id, businessId: ID.biz, sourceType: 'KEY_CORTEX', actionType: 'CREATE_TASK', module: 'crm', title, status: 'PENDING', riskLevel: 'LOW' },
+    create: { id, businessId: ID.biz, sourceType: 'KEY_CORTEX', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', title, status: 'PENDING', riskLevel: 'LOW' },
   });
 }
 
@@ -967,7 +967,7 @@ describe('W1F-PERCEPTION-MODULE-SCOPE (SEC-W11FPS-3, D-71/D-146, D-57): percepti
       'propose',
       'key_action_proposal',
       `${P}proposal_1`,
-      { businessId: ID.biz, actorType: 'ai', actorId: 'key_ai', source: 'ai', proposalId: `${P}proposal_1`, metadata: { actionType: 'CREATE_TASK', module: 'crm', title: 'V70C-PROPOSAL' } },
+      { businessId: ID.biz, actorType: 'ai', actorId: 'key_ai', source: 'ai', proposalId: `${P}proposal_1`, metadata: { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', title: 'V70C-PROPOSAL' } },
       undefined,
       { status: 'PENDING', riskLevel: 'MEDIUM' },
     );

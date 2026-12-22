@@ -250,7 +250,8 @@ describe('FU-PROPOSAL-MONEY-TAG structural classifier & read-time backstop', () 
       }),
     ).toBe(true);
 
-    // Untagged legacy row (null) fails closed via text heuristic
+    // FU-L-041 (FU-PROPOSAL-LEGACY-FAIL-CLOSED, D-234): untagged legacy rows (carriesMoney null / undefined)
+    // fail closed unconditionally — no wording heuristic decides alone.
     expect(
       isFinancialProposal({
         carriesMoney: null,
@@ -266,7 +267,14 @@ describe('FU-PROPOSAL-MONEY-TAG structural classifier & read-time backstop', () 
         module: 'crm',
         title: 'Call Kerry back',
       }),
-    ).toBe(false);
+    ).toBe(true);
+    expect(
+      isFinancialProposal({
+        actionType: 'CREATE_TASK',
+        module: 'crm',
+        title: 'Call Kerry back',
+      }),
+    ).toBe(true);
 
     // computeProposalCarriesMoney never downgrades caller's carriesMoney: true
     expect(

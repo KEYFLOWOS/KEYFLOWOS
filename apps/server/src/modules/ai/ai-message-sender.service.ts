@@ -43,7 +43,7 @@ export class AiMessageSenderService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(forwardRef(() => GmailService)) private readonly gmail: GmailService,
+    @Inject(GmailService) private readonly gmail: GmailService,
     @Inject(forwardRef(() => WhatsAppService)) private readonly whatsapp: WhatsAppService,
     @Inject(TimelineService) private readonly timeline: TimelineService,
   ) {}

@@ -1,8 +1,8 @@
 {
   "schema": "keyflowos.rd-atlas.multi-lens-corpus.v1",
   "version": "1.0.0",
-  "auditAnchor": "origin/main@bb3e476bd",
-  "updatedUtc": "2026-12-16T14:05:00Z",
+  "auditAnchor": "origin/main@662c09546",
+  "updatedUtc": "2026-12-19T21:12:00Z",
   "purpose": "Canonical repository record of the Multi-Lens R&D Corpus (Biology/Medicine, Physics & 20-SWE Architectural Genome, ICM arXiv:2603.16021 & Cognitive Psychology, Economics/Governance) previously stranded in chat-local artifacts. Every item is graded honestly on the 9-tier evidence ladder (T0-T8) with no fake-green promotion.",
   "evidenceLadder": {
     "T0": "Concept / theoretically possible (doc or chat idea only)",
@@ -48,7 +48,7 @@
         "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
         "scripts/ci/constitution-371-enforcement.spec.mjs"
       ],
-      "remainingGap": "Reconcile 3 registry-only and 7 test/fixture-only productionFiles entries in CONSTITUTION-EVIDENCE-REGISTRY.json."
+      "remainingGap": "Zero unwired or test-only Constitution 529 entries verified live on origin/main@662c09546; maintain 0 drift."
     },
     {
       "id": "ML-02",
@@ -61,7 +61,7 @@
         "apps/server/src/modules/ai/model-gateway.service.ts",
         "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
       ],
-      "remainingGap": "Merge PR #655 (U05-R1, independently audited CODE_REMEDIATIONS_VERIFIED_GREEN) and complete live-backend 18-journey Playwright run (LIM-02) to eliminate remaining 6 direct ModelGateway callers."
+      "remainingGap": "PR #655 (U05-R1) merged; complete live-backend 18-journey Playwright run (LIM-02) for T6/T7 closure."
     },
     {
       "id": "ML-03",
@@ -73,7 +73,7 @@
         "scripts/ci/gate-ledger-monotonic.mjs",
         "scripts/ci/constitution-ratchets.spec.mjs"
       ],
-      "remainingGap": "Land E09 rolling-window circuit breaker fix inside PR #655."
+      "remainingGap": "E09 rolling-window circuit breaker merged via #655; expand multi-engine frozen evaluators in W7."
     },
     {
       "id": "ML-04",
@@ -85,7 +85,7 @@
         "apps/server/src/modules/ai/semantic-memory.service.ts",
         "apps/server/src/modules/ai/ai-memory.service.ts"
       ],
-      "remainingGap": "Merge PR #661 (non-tautological memory tenant barrier & fail-closed saga claim) and wire decision-rule extractor via PR #674."
+      "remainingGap": "PR #661 & #674 merged on main; unify Living Memory Graph (0 paper-green violations) in W3."
     },
     {
       "id": "ML-05",
@@ -109,7 +109,7 @@
         "scripts/ci/module-dag-baseline.json",
         "scripts/ci/module-dag-ratchet.spec.mjs"
       ],
-      "remainingGap": "High structural debt frozen by ratchet: maxSccSize=58, bidirectionalPairs=48, forwardRefCount=219. Requires multi-wave module decomposition (PR #676 starts trimming god services)."
+      "remainingGap": "Reduced on main to maxSccSize=50, bidirectionalPairs=40, forwardRefCount=166; Wave 11B (#791) + W5 shatter toward <= 15 SCC."
     },
     {
       "id": "ML-07",
@@ -209,7 +209,7 @@
         "packages/shared/src/capabilities/adaptive-workspace.ts",
         "apps/web/src/components/workspace/adaptive-needs-workspace.tsx"
       ],
-      "remainingGap": "Merge PR #673 (D01) to bind dormant-capacity hiding across the global desktop sidebar, mobile drawer, and bottom nav + add Live Operational Pulse cards."
+      "remainingGap": "PR #673 (D01) merged on main; UI Waves 1-8 complete WCAG 2.2 AA & mobile ergonomics closure."
     },
     {
       "id": "ML-15",
@@ -285,7 +285,7 @@
       "codePaths": [
         "scripts/ci/deploy-production-workflow.spec.mjs"
       ],
-      "remainingGap": "Merge PR #675 (D05) to land hardened backup.sh, verify-backup-restore.sh, vps-hygiene.sh, and human-executed runbook for 37.27.27.0."
+      "remainingGap": "PR #675 (D05) merged on main; awaiting human-only VPS backup/restore drill on 37.27.27.0 (D-239/D-240)."
     }
   ]
 }

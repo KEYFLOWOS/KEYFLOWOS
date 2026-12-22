@@ -664,35 +664,58 @@ describe('proof manifest runner: review repairs (R0-16-PROOF-BINDING)', () => {
   it('[K12-P41] NEGATIVE CONTROL: a bound suite that passes its assertions but leaks an unhandled rejection fails the run, and its untracked file is NOT-EXACT-HEAD', () => {
     const nonce = `${process.pid}-${Date.now()}`;
     const probeName = `zz-k12-p41-unhandled-${nonce}.spec.ts`;
-    const probe = join(REPO, 'apps', 'server', 'test', probeName);
-    const dir = mkdtempSync(join(tmpdir(), 'kf-proof-p41-'));
-    writeJson(join(dir, 'probe.json'), {
-      manifestVersion: 1,
-      packageId: 'KF-R0-16-P41-PROBE',
-      requireReportSuccess: true,
-      allowAdditionalCases: false,
-      suites: [`test/${probeName}`],
-      requiredCases: ['k12 p41 probe passes its only assertion'],
-    });
-    // The rejection is raised only under this run's nonce, so another vitest
-    // run that happens to collect the file while it exists sees one passing test.
-    writeFileSync(
-      probe,
-      [
-        "import { expect, it } from 'vitest';",
-        "it('k12 p41 probe passes its only assertion', async () => {",
-        '  expect(1).toBe(1);',
-        `  if (process.env.KF_K12_P41_PROBE === '${nonce}') {`,
-        "    setTimeout(() => void Promise.reject(new Error('K12-P41 leaked rejection')), 0);",
-        '  }',
-        '  await new Promise((done) => setTimeout(done, 100));',
-        '});',
-        '',
-      ].join('\n'),
-    );
+    // V1-FU-K12-P41-CLONE (D-400): write the untracked probe into a temporary
+    // shared clone of HEAD so concurrent server test workers never see a
+    // transient file appear or vanish inside the real apps/server/test tree.
+    const scratch = mkdtempSync(join(tmpdir(), 'kf-proof-p41-'));
+    const cloneDir = join(scratch, 'repo');
+    const dir = join(scratch, 'manifests');
+    mkdirSync(dir, { recursive: true });
     try {
-      const child = spawnSync(process.execPath, [RUNNER, '--manifests-dir', dir], {
-        cwd: REPO,
+      const headSha = execFileSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], {
+        encoding: 'utf8',
+      }).trim();
+      execFileSync('git', ['clone', '--shared', '--no-checkout', '-q', REPO, cloneDir], {
+        encoding: 'utf8',
+      });
+      execFileSync('git', ['-C', cloneDir, 'checkout', '-q', '--detach', headSha], {
+        encoding: 'utf8',
+      });
+      const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+      for (const rel of ['node_modules', join('apps', 'server', 'node_modules')]) {
+        const src = join(REPO, rel);
+        if (existsSync(src)) symlinkSync(src, join(cloneDir, rel), linkType);
+      }
+
+      const probe = join(cloneDir, 'apps', 'server', 'test', probeName);
+      writeJson(join(dir, 'probe.json'), {
+        manifestVersion: 1,
+        packageId: 'KF-R0-16-P41-PROBE',
+        requireReportSuccess: true,
+        allowAdditionalCases: false,
+        suites: [`test/${probeName}`],
+        requiredCases: ['k12 p41 probe passes its only assertion'],
+      });
+      // The rejection is raised only under this run's nonce, so another vitest
+      // run that happens to collect the file while it exists sees one passing test.
+      writeFileSync(
+        probe,
+        [
+          "import { expect, it } from 'vitest';",
+          "it('k12 p41 probe passes its only assertion', async () => {",
+          '  expect(1).toBe(1);',
+          `  if (process.env.KF_K12_P41_PROBE === '${nonce}') {`,
+          "    setTimeout(() => void Promise.reject(new Error('K12-P41 leaked rejection')), 0);",
+          '  }',
+          '  await new Promise((done) => setTimeout(done, 100));',
+          '});',
+          '',
+        ].join('\n'),
+      );
+
+      const cloneRunner = join(cloneDir, 'scripts', 'proof-admission', 'run-manifests.mjs');
+      const child = spawnSync(process.execPath, [cloneRunner, '--manifests-dir', dir], {
+        cwd: cloneDir,
         encoding: 'utf8',
         env: envWithoutVitest({ KF_K12_P41_PROBE: nonce }),
         timeout: 150_000,
@@ -703,7 +726,10 @@ describe('proof manifest runner: review repairs (R0-16-PROOF-BINDING)', () => {
       expect(child.stdout).toMatch(/REJECTED: vitest exited 1 although every manifest is satisfied/);
       expect(child.stdout).toMatch(/untracked source file/);
     } finally {
-      rmSync(probe, { force: true });
+      for (const rel of [join('apps', 'server', 'node_modules'), 'node_modules']) {
+        rmSync(join(cloneDir, rel), { force: true });
+      }
+      rmSync(scratch, { recursive: true, force: true });
     }
   }, 180_000);
 

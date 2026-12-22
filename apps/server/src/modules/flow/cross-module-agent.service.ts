@@ -4,7 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { ActivityService } from './activity.service';
 import { CrmService } from '../crm/crm.service';
 import { GmailService } from '../commerce/gmail.service';
-import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailDispatchPort } from '../../core/ports/transactional-email-dispatch.port';
 import {
   QuoteSentPayload,
   QuoteConvertedPayload,
@@ -19,6 +19,7 @@ import {
 import { schedulersDisabled } from '../../core/config/env';
 import { isConvertedQuote } from '../commerce/quote-workflow';
 import { runForTenant } from '../../core/tenant/tenant-context';
+import { escapeHtml } from '../../core/security/html-escape';
 
 /** The stored statuses of a quote still open to the customer (sent, not decided, not expired). */
 const FOLLOW_UP_OPEN_QUOTE_STATUSES: ReadonlySet<string> = new Set(['SENT', 'VIEWED']);
@@ -229,7 +230,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     @Inject(ActivityService) private readonly activity: ActivityService,
     @Inject(CrmService) private readonly crm: CrmService,
     @Optional() @Inject(GmailService) private readonly gmail: GmailService | null,
-    @Inject(TransactionalEmailService) private readonly emailService: TransactionalEmailService,
+    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private readonly emailService: TransactionalEmailDispatchPort | undefined,
   ) {
     this.logger.log('CrossModuleAgentService initialized');
     this.startJobPoller();
@@ -342,7 +343,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     if (p.customerEmail) {
       const productNames = p.productNames ?? [];
 
-      await this.emailService.send({
+      await this.emailService?.send({
         businessId,
         type: 'review_request',
         recipientEmail: p.customerEmail,
@@ -396,7 +397,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
         daysSincePurchase = Math.round((Date.now() - delivered.getTime()) / (1000 * 60 * 60 * 24));
       }
 
-      await this.emailService.send({
+      await this.emailService?.send({
         businessId,
         type: 'reorder_prompt',
         recipientEmail: p.customerEmail,
@@ -472,7 +473,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
           businessId,
           to: p.contactEmail,
           subject: `Following up on your quote ${p.quoteRef}`,
-          htmlBody: `<p>Hi ${p.contactName},</p><p>Just following up on the quote we sent you (${p.quoteRef}). Please let us know if you have any questions or would like to proceed.</p><p>Best regards</p>`,
+          htmlBody: `<p>Hi ${escapeHtml(p.contactName)},</p><p>Just following up on the quote we sent you (${escapeHtml(p.quoteRef)}). Please let us know if you have any questions or would like to proceed.</p><p>Best regards</p>`,
         });
         this.logger.log(`[CrossModule] Sent follow-up email for quote ${p.quoteRef} to ${p.contactEmail}`);
       } catch (e) {

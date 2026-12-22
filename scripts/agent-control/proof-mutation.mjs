@@ -82,6 +82,8 @@ const samePath = (a, b) => {
 const SUPERVISOR = fileURLToPath(new URL('./proof-supervisor.mjs', import.meta.url));
 /** How long past its own timeout a proof's supervisor may take to end the tree before the runner stops it too. */
 const SUPERVISOR_BACKSTOP_MS = 120_000;
+/** Largest timeout_ms whose backstop still fits Node's 32-bit signed timer limit without overflowing. */
+export const MAX_TIMEOUT_MS = 2_147_483_647 - SUPERVISOR_BACKSTOP_MS;
 
 /**
  * A proof, run in its worktree under proof-supervisor.mjs, which owns its process tree: when the proof is stopped,
@@ -89,11 +91,12 @@ const SUPERVISOR_BACKSTOP_MS = 120_000;
  * inherits no git location variable: git in the proof finds the worktree. Returns { status, stdout, stderr, stopped },
  * `stopped` null for a proof that ran to its end, else { reason: 'timeout' | 'signal' | 'error' | 'supervisor', ... }.
  */
-export function runProof(command, cwd, timeout) {
+export function runProof(command, cwd, timeout, options = {}) {
   const limit = timeout || 900_000;
   const nonce = `KF-PROOF-SUPERVISOR-${randomBytes(16).toString('hex')}`;
+  const supervisor = options.supervisor || SUPERVISOR;
   // The job goes over stdin, never the environment the proof inherits.
-  const run = spawnSync(process.execPath, [SUPERVISOR], {
+  const run = spawnSync(process.execPath, [supervisor], {
     cwd,
     env: gitEnv(),
     input: JSON.stringify({ command, timeout: limit, nonce }),
@@ -104,20 +107,40 @@ export function runProof(command, cwd, timeout) {
   });
   let stderr = run.stderr || '';
   let stopped = null;
-  const marker = `${nonce} STOPPED `;
-  const at = stderr.lastIndexOf(`\n${marker}`);
+  let proofExited = false;
+  const stoppedMarker = `${nonce} STOPPED `;
+  const stoppedAt = stderr.lastIndexOf(`\n${stoppedMarker}`);
   // The supervisor exits 1 whenever it writes the marker; with any other status the line is not its own.
-  if (at >= 0 && run.status === 1) {
-    const end = stderr.indexOf('\n', at + 1);
-    const line = stderr.slice(at + 1, end < 0 ? undefined : end);
+  if (stoppedAt >= 0 && run.status === 1) {
+    const end = stderr.indexOf('\n', stoppedAt + 1);
+    const line = stderr.slice(stoppedAt + 1, end < 0 ? undefined : end);
     try {
-      stopped = JSON.parse(line.slice(marker.length));
+      stopped = JSON.parse(line.slice(stoppedMarker.length));
     } catch {
       stopped = { reason: 'signal', signal: 'unknown' };
     }
-    stderr = stderr.slice(0, at) + (end < 0 ? '' : stderr.slice(end + 1));
+    stderr = stderr.slice(0, stoppedAt) + (end < 0 ? '' : stderr.slice(end + 1));
+  } else if (typeof run.status === 'number' && !run.error && !run.signal) {
+    // A proof that ran to its end is confirmed by the supervisor's EXITED <status> line; without it, the supervisor
+    // itself failed (e.g. exit 2 on invalid stdin, uncaught exception, or missing script) — never a proof verdict.
+    const exitedLine = `\n${nonce} EXITED ${run.status}`;
+    const exitedAt = stderr.lastIndexOf(exitedLine);
+    if (exitedAt >= 0) {
+      const afterMarker = exitedAt + exitedLine.length;
+      if (afterMarker === stderr.length || stderr[afterMarker] === '\n') {
+        proofExited = true;
+        stderr = stderr.slice(0, exitedAt) + (afterMarker < stderr.length ? stderr.slice(afterMarker + 1) : '');
+      }
+    }
   }
-  if (!stopped && (run.error || run.signal)) stopped = { reason: 'supervisor', code: run.error?.code || null, signal: run.signal || null };
+  if (!stopped && (!proofExited || run.error || run.signal)) {
+    stopped = {
+      reason: 'supervisor',
+      code: run.error?.code || null,
+      signal: run.signal || null,
+      status: run.status ?? null,
+    };
+  }
   return { status: run.status, stdout: run.stdout || '', stderr, stopped };
 }
 
@@ -126,7 +149,8 @@ function describeStop(stopped) {
   if (stopped.reason === 'timeout') return `timed out after ${stopped.timeout_ms} ms (its process tree was ended)`;
   if (stopped.reason === 'signal') return `was ended by ${stopped.signal}`;
   if (stopped.reason === 'error') return `could not be started (${stopped.code || stopped.message})`;
-  return `did not finish: its supervisor was stopped (${stopped.code || stopped.signal || 'unknown'})`;
+  const detail = stopped.code || stopped.signal || (stopped.status !== null && stopped.status !== undefined ? `exit ${stopped.status}` : 'unknown');
+  return `did not finish: its supervisor was stopped (${detail})`;
 }
 
 /** Errors a delete can meet while another process still holds the path (Windows) and that are worth a retry. */
@@ -555,23 +579,29 @@ export function runManifest(manifest, options = {}) {
         continue;
       }
 
-      // 0. The timeout must be a positive integer (absent: the default). Anything else is the manifest's error, not a
-      // verdict, and the proof is not run.
-      if (entry.timeout_ms !== undefined && entry.timeout_ms !== null && !(Number.isInteger(entry.timeout_ms) && entry.timeout_ms > 0)) {
+      // 0. The timeout must be a positive integer within Node's 32-bit timer limit (absent: the default). Anything
+      // else is the manifest's error, not a verdict, and the proof is not run.
+      if (
+        entry.timeout_ms !== undefined
+        && entry.timeout_ms !== null
+        && !(Number.isInteger(entry.timeout_ms) && entry.timeout_ms > 0 && entry.timeout_ms <= MAX_TIMEOUT_MS)
+      ) {
         results.push({
           id: entry.id,
           claim: entry.claim || null,
           ok: false,
           verdict: 'HARNESS',
           stage: 'manifest',
-          detail: `HARNESS: timeout_ms must be a positive integer (milliseconds), got ${JSON.stringify(entry.timeout_ms)}; the proof was not run`,
+          detail: `HARNESS: timeout_ms must be a positive integer <= ${MAX_TIMEOUT_MS} (milliseconds), got ${JSON.stringify(entry.timeout_ms)}; the proof was not run`,
         });
         continue;
       }
 
+      const proofOptions = options.supervisor ? { supervisor: options.supervisor } : undefined;
+
       // 1. Baseline: the proof must pass before the defect is restored. A proof that was stopped here says nothing
       // about the control: a harness event, not live, and the mutated run is not started.
-      const baseline = runProof(entry.proof_command, worktree.dir, entry.timeout_ms);
+      const baseline = runProof(entry.proof_command, worktree.dir, entry.timeout_ms, proofOptions);
       killWarning(entry, baseline);
       if (baseline.stopped) {
         stale = `the last proof was stopped (${baseline.stopped.reason})`;
@@ -595,12 +625,25 @@ export function runManifest(manifest, options = {}) {
         continue;
       }
 
-      // 3. The proof must now fail. If it still passes, it never tested the claim. (A proof stopped here counts as
-      // failing, as it always has: RND-L section 7.)
-      const after = runProof(entry.proof_command, worktree.dir, entry.timeout_ms);
+      // 3. The proof must now fail. If it still passes, it never tested the claim. (A proof stopped by timeout/signal
+      // here counts as failing, as it always has: RND-L section 7; a supervisor or spawn failure means the proof
+      // never ran, so that is HARNESS, never LIVE.)
+      const after = runProof(entry.proof_command, worktree.dir, entry.timeout_ms, proofOptions);
       killWarning(entry, after);
-      const failedAsRequired = after.status !== 0;
       if (after.stopped) stale = `the last proof was stopped (${after.stopped.reason})`;
+      if (after.stopped && (after.stopped.reason === 'supervisor' || after.stopped.reason === 'error')) {
+        results.push({
+          id: entry.id,
+          claim: entry.claim || null,
+          ok: false,
+          verdict: 'HARNESS',
+          stage: 'mutated-stopped',
+          baseline_passed: baselinePassed,
+          detail: `HARNESS: the proof ${describeStop(after.stopped)} on the mutated tree, so this control has no verdict`,
+        });
+        continue;
+      }
+      const failedAsRequired = after.status !== 0;
 
       const ok = baselinePassed && failedAsRequired;
       results.push({

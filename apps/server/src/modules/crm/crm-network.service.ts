@@ -10,7 +10,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { contactWhereWithId } from './crm.helpers';
 import { CrmTimelineService } from './crm-timeline.service';
-import { ReputationService } from '../community/reputation.service';
+import { REPUTATION_PORT, type ReputationPort } from '../../core/ports/domain-ports';
 import type { Prisma } from '@prisma/client';
 import type { InvoicePaidPayload, InvoiceStatusPayload } from '../../core/event-bus/events.types';
 
@@ -35,7 +35,7 @@ export class CrmNetworkService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(CrmTimelineService) private readonly timeline: CrmTimelineService,
-    @Inject(ReputationService) private readonly reputation: ReputationService,
+    @Inject(REPUTATION_PORT) private readonly reputation: ReputationPort,
   ) {}
 
   private get db() {

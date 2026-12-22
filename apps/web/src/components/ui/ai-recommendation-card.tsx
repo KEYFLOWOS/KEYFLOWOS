@@ -134,7 +134,7 @@ export function AiRecommendationCard({
               {onDismiss && (
                 <button
                   onClick={onDismiss}
-                  className="p-0.5 kf-radius-sm opacity-0 group-hover:opacity-100 transition-all flex-shrink-0"
+                  className="p-0.5 kf-radius-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-all flex-shrink-0"
                   style={{ color: "hsl(var(--kf-muted-foreground) / 0.5)" }}
                   aria-label="Dismiss recommendation"
                 >

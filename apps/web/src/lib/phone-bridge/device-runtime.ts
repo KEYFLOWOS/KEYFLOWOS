@@ -85,7 +85,7 @@ export function triggerHaptic(pattern: "light" | "medium" | "warning" = "light")
     if (pattern === "light") navigator.vibrate(12);
     else if (pattern === "medium") navigator.vibrate(25);
     else navigator.vibrate([30, 40, 30]);
-  } catch {
+  } catch (__nfErr) { console.warn(`[device-runtime] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Ignore blocked vibration calls
   }
 }
@@ -126,7 +126,7 @@ export function playPosTone(kind: "scan" | "paid" | "error"): void {
     osc.onended = () => {
       void ctx.close();
     };
-  } catch {
+  } catch (__nfErr) { console.warn(`[device-runtime] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     // Audio playback blocked before user gesture
   }
 }
@@ -148,12 +148,12 @@ export async function requestScreenWakeLock(): Promise<WakeLockHandle | null> {
       release: async () => {
         try {
           await sentinel.release();
-        } catch {
+        } catch (__nfErr) { console.warn(`[device-runtime] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
           // Already released
         }
       },
     };
-  } catch {
+  } catch (__nfErr) { console.warn(`[device-runtime] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }

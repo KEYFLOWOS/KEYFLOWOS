@@ -197,7 +197,7 @@ export function PresenceAnalyticsWidget({ businessId, className }: Props) {
               onClick={() => setDays(d)}
               className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors ${
                 days === d
-                  ? "bg-slate-900 text-white"
+                  ? "bg-card text-white"
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -337,7 +337,7 @@ export function PresenceAnalyticsWidget({ businessId, className }: Props) {
                 onClick={() => setDrillTab(t)}
                 className={`flex-1 rounded-md px-2 py-1 text-xs font-medium capitalize transition-colors ${
                   drillTab === t
-                    ? "bg-slate-900 text-white"
+                    ? "bg-card text-white"
                     : "text-slate-600 hover:bg-slate-100"
                 }`}
               >

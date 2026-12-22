@@ -77,7 +77,7 @@ export function ReferralModal({ isOpen, onClose, toBusinessName, onSubmit }: Ref
                     <p className="text-[10px] text-muted-foreground">Refer {toBusinessName} to someone</p>
                   </div>
                 </div>
-                <button onClick={onClose} className="p-1.5 rounded-full hover:bg-muted/50 transition-colors">
+                <button aria-label="Close" onClick={onClose} className="p-1.5 rounded-full hover:bg-muted/50 transition-colors">
                   <X className="w-4 h-4 text-muted-foreground" />
                 </button>
               </div>

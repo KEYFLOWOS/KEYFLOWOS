@@ -294,7 +294,7 @@ export class FlowRouterService {
   }
 
   private resolveOwnerRoleHint(type: string): string | undefined {
-    for (const rule of ROLE_HINTS) {
+    for (const rule of ROLE_HINTS_BY_SPECIFICITY) {
       if (type.startsWith(rule.prefix)) {
         return rule.roleKey;
       }
@@ -302,3 +302,13 @@ export class FlowRouterService {
     return undefined;
   }
 }
+
+/**
+ * FU-FLOW-ROUTER-PREFIX-ORDER: match the longest (most specific) prefix first
+ * so specific routes (lead.qualified, project.risk, milestone.due,
+ * contract.review) are never shadowed by broad prefixes (lead., project.,
+ * milestone., contract.).
+ */
+const ROLE_HINTS_BY_SPECIFICITY = [...ROLE_HINTS].sort(
+  (a, b) => b.prefix.length - a.prefix.length,
+);

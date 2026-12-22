@@ -197,9 +197,10 @@ describe('creativity and GET cortex/awareness (D-235 inventory row 9)', () => {
   it('RED-BEFORE: GET cortex/awareness serves a reader without revenue read no item that states money, and its counts are of what is served', async () => {
     const svc = Object.create(KeyCortexAwarenessService.prototype) as any;
     svc.logger = { warn: vi.fn() };
+    // FU-SERVER-TEST-AWARENESS-DATE-TIE: explicit distinct timestamps so newest-first sort deterministically orders [i1, i2].
     svc.prisma = { client: { keyCortexMemory: { findMany: vi.fn(async ({ where }: any) => (where.type === 'creative_idea' ? [
-      { key: 'i1', value: JSON.stringify({ title: 'Bundle the retainer at $900', description: 'raise revenue' }), confidence: 0.8, createdAt: new Date() },
-      { key: 'i2', value: JSON.stringify({ title: 'Run a Friday team huddle', description: 'cut delays' }), confidence: 0.8, createdAt: new Date() },
+      { key: 'i1', value: JSON.stringify({ title: 'Bundle the retainer at $900', description: 'raise revenue' }), confidence: 0.8, createdAt: new Date('2026-12-01T12:00:01.000Z') },
+      { key: 'i2', value: JSON.stringify({ title: 'Run a Friday team huddle', description: 'cut delays' }), confidence: 0.8, createdAt: new Date('2026-12-01T12:00:00.000Z') },
     ] : [])) } } };
     // Round 2 (security MAJOR-1): ideas are made from the unprojected business context, so the kind is withheld whole.
     const out = await svc.getAwareness('biz_A', { kinds: ['idea'], readsRevenue: false });

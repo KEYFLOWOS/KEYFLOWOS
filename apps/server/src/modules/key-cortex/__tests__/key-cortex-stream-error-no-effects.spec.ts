@@ -270,7 +270,8 @@ describe('streamQuery: a stream that ended in an error has no effects (RR-STREAM
       savedEnv = { ...process.env };
     });
     afterEach(() => {
-      process.env = savedEnv;
+      for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+      for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
       vi.unstubAllGlobals();
     });
 

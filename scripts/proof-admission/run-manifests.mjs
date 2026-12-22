@@ -87,11 +87,13 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   MAX_REPORT_AGE_SECONDS_LIMIT,
+  evaluateProof,
   manifestSuites,
   parseMaxReportAgeSeconds,
   sourceHead,
   sourceTreeState,
 } from './evaluate.mjs';
+import { buildManifestsWitness, computeManifestsDigest, currentTreeSha } from './witness.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(SCRIPT_DIR, '..', '..');
@@ -113,6 +115,7 @@ function parseArgs(argv) {
     '--out',
     '--vitest-arg',
     '--keep-report',
+    '--write-witness',
     '--max-report-age-seconds',
   ]);
   for (let i = 0; i < argv.length; i += 1) {
@@ -469,36 +472,71 @@ function runAndJudge({ args, dir, entries, runnable, union, needsDist, head, wor
   if (args['keep-report']) copyFileSync(reportPath, resolve(args['keep-report']));
 
   const tree = sourceTreeState();
+  const evalHead = sourceHead();
+  const sourceSha =
+    process.env.GITHUB_SHA && /^[0-9a-f]{40}$/i.test(process.env.GITHUB_SHA)
+      ? process.env.GITHUB_SHA
+      : evalHead;
   const binding = headBinding({ reportGiven: Boolean(args.report), manifestsDir: dir, tree });
   const bindingText = binding.exact
     ? 'exact-head receipt: tree clean, suites run by this run, committed manifests'
     : `NOT an exact-head receipt: ${binding.reasons.join('; ')}`;
   console.log(`run-manifests: judging ${entries.length} manifests from ${basename(dir)}/ against one report at ${head} (${bindingText})`);
-  const derivedDir = join(work, 'derived');
-  mkdirSync(derivedDir, { recursive: true });
+
+  let parsedReport = null;
+  let reportError = null;
+  try {
+    parsedReport = JSON.parse(readFileSync(reportPath, 'utf8'));
+  } catch (error) {
+    reportError = error;
+  }
+
   const results = [];
   let failures = 0;
   for (const entry of entries) {
     let receipt = null;
     if (entry.type !== 'resource' && !entry.problem) {
-      let manifestPath = entry.path;
-      if (entry.type === 'negative-controls') {
-        manifestPath = join(derivedDir, entry.file);
-        writeFileSync(manifestPath, JSON.stringify(entry.evaluated));
-      }
-      const evalArgs = [EVALUATOR, '--manifest', manifestPath, '--report', reportPath, '--expect-head', head];
-      if (maxReportAgeSeconds !== undefined) {
-        evalArgs.push('--max-report-age-seconds', String(maxReportAgeSeconds));
-      }
-      const child = spawnSync(
-        process.execPath,
-        evalArgs,
-        { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: process.env },
-      );
-      try {
-        receipt = JSON.parse(child.stdout.trim());
-      } catch {
-        receipt = { status: 'REJECTED', reasons: ['KF_PROOF_EVALUATOR_FAILED'], message: child.stderr?.slice(0, 500) };
+      if (reportError) {
+        const missing = reportError && reportError.code === 'ENOENT';
+        receipt = {
+          status: missing ? 'INCOMPLETE' : 'REJECTED',
+          reasons: [missing ? 'KF_PROOF_REPORT_MISSING' : 'KF_PROOF_REPORT_MALFORMED'],
+          message: reportError.message,
+        };
+      } else {
+        let manifestObj = null;
+        let manifestErr = null;
+        if (entry.type === 'negative-controls') {
+          manifestObj = entry.evaluated;
+        } else {
+          try {
+            manifestObj = JSON.parse(readFileSync(entry.path, 'utf8'));
+          } catch (error) {
+            manifestErr = error;
+          }
+        }
+        if (manifestErr) {
+          receipt = {
+            status: 'REJECTED',
+            reasons: ['KF_PROOF_MANIFEST_UNTRUSTED'],
+            message: manifestErr.message,
+          };
+        } else {
+          const evalResult = evaluateProof(manifestObj, parsedReport, {
+            expectHead: head,
+            sourceHead: evalHead,
+            ...(maxReportAgeSeconds !== undefined ? { maxReportAgeSeconds } : {}),
+          });
+          receipt = {
+            ...evalResult,
+            sourceHead: evalHead,
+            sourceTreeClean: tree.clean,
+            expectedHead: head ?? null,
+            sourceSha,
+            runId: process.env.GITHUB_RUN_ID ?? null,
+            reportStartTime: Number.isFinite(parsedReport?.startTime) ? parsedReport.startTime : null,
+          };
+        }
       }
     }
     const satisfied = entry.type === 'resource' || receipt?.status === 'SATISFIED_AT_DECLARED_SCOPE';
@@ -545,6 +583,22 @@ function runAndJudge({ args, dir, entries, runnable, union, needsDist, head, wor
         2,
       ),
     );
+  }
+  if (args['write-witness'] && code === EXIT.SATISFIED && binding.exact && vitestExit === 0 && parsedReport) {
+    const witnessOut = resolve(args['write-witness']);
+    mkdirSync(dirname(witnessOut), { recursive: true });
+    const satisfiedManifests = results
+      .filter((r) => r.type !== 'resource' && r.status === 'SATISFIED')
+      .map((r) => r.file);
+    const witness = buildManifestsWitness({
+      gitHead: evalHead,
+      gitTree: currentTreeSha(REPO_ROOT),
+      manifestsDigest: computeManifestsDigest(SCRIPT_DIR),
+      satisfiedManifests,
+      vitestExit,
+      vitestReport: parsedReport,
+    });
+    writeFileSync(witnessOut, JSON.stringify(witness));
   }
   return code;
 }

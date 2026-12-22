@@ -67,7 +67,7 @@ function nowIn(timeZone?: string | null): { dayKey: string; mins: number } {
       const hour = Number(get("hour")) % 24;
       const minute = Number(get("minute"));
       if (DAY_KEYS.includes(dayKey) && Number.isFinite(hour) && Number.isFinite(minute)) return { dayKey, mins: hour * 60 + minute };
-    } catch {
+    } catch (__nfErr) { console.warn(`[store-hours] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // An unknown zone: fall back to the visitor's clock.
     }
   }

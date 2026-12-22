@@ -1,6 +1,6 @@
 import {
   Controller, Get, Post, Patch, Delete,
-  Body, Param, UseGuards, Inject,
+  Body, Param, Req, UseGuards, Inject,
 } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -9,6 +9,10 @@ import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { ChangeOrderService } from './change-order.service';
 import { IsNumber, IsOptional, IsString } from 'class-validator';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+
+interface AuthenticatedRequest {
+  user?: { id?: string };
+}
 
 /*
  * Required for these bodies to survive the global ValidationPipe
@@ -19,7 +23,7 @@ import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorat
  * the caller's business before writing.
  */
 
-class CreateChangeOrderDto {
+export class CreateChangeOrderDto {
   @IsString()
   projectId!: string;
 
@@ -47,7 +51,7 @@ class CreateChangeOrderDto {
   additionalHours?: number;
 }
 
-class UpdateChangeOrderDto {
+export class UpdateChangeOrderDto {
   @IsOptional()
   @IsString()
   title?: string;
@@ -87,6 +91,12 @@ class UpdateChangeOrderDto {
   @IsOptional()
   @IsString()
   invoiceId?: string;
+}
+
+export class RejectChangeOrderDto {
+  @IsOptional()
+  @IsString()
+  reason?: string;
 }
 
 @HiddenModuleWrites('projects', 'projects')
@@ -132,6 +142,27 @@ export class ChangeOrderController {
     return this.service.findById(id, businessId);
   }
 
+  @Post('businesses/:businessId/:id/approve')
+  @RateLimit(20, 60_000)
+  async approve(
+    @Param('id') id: string,
+    @Param('businessId') businessId: string,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    return this.service.approve(id, businessId, req.user?.id);
+  }
+
+  @Post('businesses/:businessId/:id/reject')
+  @RateLimit(20, 60_000)
+  async reject(
+    @Param('id') id: string,
+    @Param('businessId') businessId: string,
+    @Req() req: AuthenticatedRequest,
+    @Body() body?: RejectChangeOrderDto,
+  ) {
+    return this.service.reject(id, businessId, req.user?.id, body?.reason);
+  }
+
   @Patch('businesses/:businessId/:id')
   @RateLimit(20, 60_000)
   async update(
@@ -139,10 +170,7 @@ export class ChangeOrderController {
     @Param('businessId') businessId: string,
     @Body() body: UpdateChangeOrderDto,
   ) {
-    return this.service.update(id, {
-      ...body,
-      approvedAt: body.approvedAt ? new Date(body.approvedAt) : undefined,
-    }, businessId);
+    return this.service.update(id, body, businessId);
   }
 
   @Delete('businesses/:businessId/:id')

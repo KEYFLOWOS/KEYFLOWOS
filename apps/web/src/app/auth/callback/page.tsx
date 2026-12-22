@@ -276,14 +276,14 @@ function AuthCallbackInner() {
                   }
                   router.push("/auth/login");
                 }}
-                className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110"
+                className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-colors hover:brightness-110"
                 style={{ background: "linear-gradient(135deg, hsl(24 95% 53%), hsl(24 95% 45%))" }}
               >
                 Sign in with email & password
               </button>
               <a
                 href="mailto:support@keyflow.app?subject=Help%20signing%20in%20with%20Google"
-                className="w-full py-3 rounded-xl font-semibold text-sm transition-all hover:brightness-110"
+                className="w-full py-3 rounded-xl font-semibold text-sm transition-colors hover:brightness-110"
                 style={{ color: "hsl(30 20% 98%)", background: "hsl(20 10% 12%)", border: "1px solid hsl(20 10% 18%)", display: "inline-block" }}
               >
                 Contact support
@@ -310,7 +310,7 @@ function AuthCallbackInner() {
               <p className="text-sm" style={{ color: "hsl(30 10% 75%)" }}>{error}</p>
               <button
                 onClick={() => router.push("/auth/login")}
-                className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110"
+                className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-colors hover:brightness-110"
                 style={{ background: "linear-gradient(135deg, hsl(24 95% 53%), hsl(24 95% 45%))" }}
               >
                 Back to Sign In
@@ -318,7 +318,7 @@ function AuthCallbackInner() {
               {/* The same address and style as the account_email_conflict view's link. */}
               <a
                 href="mailto:support@keyflow.app?subject=Restore%20my%20workspace%20access"
-                className="w-full py-3 rounded-xl font-semibold text-sm transition-all hover:brightness-110"
+                className="w-full py-3 rounded-xl font-semibold text-sm transition-colors hover:brightness-110"
                 style={{ color: "hsl(30 20% 98%)", background: "hsl(20 10% 12%)", border: "1px solid hsl(20 10% 18%)", display: "inline-block" }}
               >
                 Contact support
@@ -344,7 +344,7 @@ function AuthCallbackInner() {
             <p className="text-sm" style={{ color: "hsl(0 84% 70%)" }}>{error}</p>
             <button
               onClick={() => router.push("/auth/login")}
-              className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-all hover:brightness-110"
+              className="w-full py-3 rounded-xl font-semibold text-sm text-white transition-colors hover:brightness-110"
               style={{ background: "linear-gradient(135deg, hsl(24 95% 53%), hsl(24 95% 45%))" }}
             >
               Back to Sign In

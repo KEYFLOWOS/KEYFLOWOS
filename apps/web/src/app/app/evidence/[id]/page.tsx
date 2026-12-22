@@ -21,6 +21,7 @@ import {
   verifyEvidence,
 } from "@/lib/client";
 import { getStoredBusinessId, getCachedUser } from "@/lib/workspace";
+import { showRefusal } from "@/lib/failure-kit";
 
 export default function EvidenceDetailPage() {
   const router = useRouter();
@@ -75,10 +76,11 @@ export default function EvidenceDetailPage() {
     }
     setVerifying(true);
     try {
-      await verifyEvidence(item.id, { verifierId: user.id });
+      const res = await verifyEvidence(item.id, { verifierId: user.id });
+      if (showRefusal(res, { what: "verify this evidence" })) return;
       toast.success("Evidence verified");
       load();
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Verification failed");
     } finally {
       setVerifying(false);

@@ -205,7 +205,7 @@ export default function ExpenseDetailPage() {
         const budState = readState(budRes, { what: "this category's budget" });
         setBudRead(budState);
         setBudgets(budState.kind === "ok" ? budRes.data ?? [] : []);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         // R23-6: the start check's test, which reads the stored id safely (blocked storage refuses, never throws).
         if (active && canStartFor(businessId, isCurrentBusiness)) {
           if (loadedExpense) {
@@ -240,7 +240,7 @@ export default function ExpenseDetailPage() {
       const st = readState(res, { what: "the category" });
       setCatRead(st);
       setCategories(st.kind === "ok" ? res.data ?? [] : []);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (!mountedRef.current || leftRef.current || gen !== readGen.current) return;
       if (canStartFor(businessId, isCurrentBusiness)) setCatRead({ kind: "failed", message: "Couldn't load the category." });
     }
@@ -258,7 +258,7 @@ export default function ExpenseDetailPage() {
       const st = readState(res, { what: "this category's budget" });
       setBudRead(st);
       setBudgets(st.kind === "ok" ? res.data ?? [] : []);
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (!mountedRef.current || leftRef.current || gen !== readGen.current) return;
       if (canStartFor(businessId, isCurrentBusiness)) setBudRead({ kind: "failed", message: "Couldn't load this category's budget." });
     }
@@ -297,7 +297,7 @@ export default function ExpenseDetailPage() {
         toast.success(success);
         if (res.data) setExpense({ ...expense, ...res.data });
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (gen !== readGen.current) return;
       if (live(businessId)) toast.error(action === "void" ? "Couldn't void this expense." : "Failed to reject");
     }
@@ -335,7 +335,7 @@ export default function ExpenseDetailPage() {
         toast.success("Expense deleted");
         router.push("/app/expenses");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (gen !== readGen.current) return;
       if (live(businessId)) toast.error("Couldn't delete this expense.");
     }
@@ -688,7 +688,7 @@ export default function ExpenseDetailPage() {
                 return;
               }
               setExpense(res.data);
-            } catch {
+            } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
               if (live(businessId) && opened === readGen.current) toast.error("Saved, but couldn't refresh this expense. Reload to see it.");
             }
           }}

@@ -1,0 +1,41 @@
+name: ORCH-01 PR Overlap & WIP Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: orch-01-overlap-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
+
+jobs:
+  overlap-and-wip-guard:
+    name: ORCH-01 Overlap, Lease & WIP Guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Run ORCH-01 unit & adversarial negative-control proofs
+        run: node --test scripts/agent-memory/tests/orch-01-pr-overlap-lease.spec.mjs
+
+      - name: Inspect live PR file overlap, capability duplicates & WIP pressure
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          WIP_CAP: "15"
+        run: |
+          node scripts/orchestration/pr-overlap-lease.mjs --pr "$PR_NUMBER" --wip-cap "$WIP_CAP" >> "$GITHUB_STEP_SUMMARY"

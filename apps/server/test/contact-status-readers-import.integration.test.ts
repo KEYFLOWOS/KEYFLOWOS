@@ -791,6 +791,9 @@ describe('ST-38c-2 (V1-38c review): import/link fetches only a public address, a
     fetchSpy.mockClear();
     const res = await linkImport(ID.owner, url, ID.bizB);
     expect(res.status).toBe(400);
+    expect(res.body?.message).toMatch(
+      /^(Invalid URL|URL must use http or https|Private addresses are not allowed|Private IP ranges are not allowed)$/,
+    );
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(await importsOf(url)).toEqual([]);
   });
@@ -802,6 +805,7 @@ describe('ST-38c-2 (V1-38c review): import/link fetches only a public address, a
     fetchSpy.mockClear();
     const res = await linkImport(ID.owner, url, ID.bizB);
     expect(res.status).toBe(400);
+    expect(res.body?.message).toBe('Private IP ranges are not allowed');
     expect(fetchedUrls()).toEqual([url]);
     expect(await importsOf(url)).toEqual([{ status: 'FAILED', records: 0 }]);
   });
@@ -822,6 +826,7 @@ describe('ST-38c-2 (V1-38c review): import/link fetches only a public address, a
     fetchSpy.mockClear();
     const res = await linkImport(ID.owner, LOOP, ID.bizB);
     expect(res.status).toBe(400);
+    expect(res.body?.message).toBe('Too many redirects');
     expect(fetchSpy.mock.calls.length).toBeGreaterThan(1);
     expect(fetchSpy.mock.calls.length).toBeLessThanOrEqual(6);
     expect(await importsOf(LOOP)).toEqual([{ status: 'FAILED', records: 0 }]);
@@ -907,6 +912,7 @@ describe('ST-38c-2 (W4-IMPORT-SSRF-PIN): import/link resolves a link host once, 
     clearSpies();
     const res = await linkImport(ID.owner, url, ID.bizB);
     expect(res.status).toBe(400);
+    expect(res.body?.message).toBe('Private IP ranges are not allowed');
     expect(lookedUpNames()).toEqual([new URL(url).hostname]);
     expect(lookupSpy).toHaveBeenCalledWith(new URL(url).hostname, expect.objectContaining({ all: true }));
     expect(fetchSpy).not.toHaveBeenCalled();
@@ -918,6 +924,7 @@ describe('ST-38c-2 (W4-IMPORT-SSRF-PIN): import/link resolves a link host once, 
     clearSpies();
     const res = await linkImport(ID.owner, NXDOMAIN, ID.bizB);
     expect(res.status).toBe(400);
+    expect(res.body?.message).toBe('The link host could not be resolved');
     expect(lookedUpNames()).toEqual(['v86e-nxdomain.example.test']);
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(await importsOf(NXDOMAIN)).toEqual([]);
@@ -972,6 +979,7 @@ describe('ST-38c-2 (W4-IMPORT-SSRF-PIN): import/link resolves a link host once, 
     clearSpies();
     const res = await linkImport(ID.owner, TO_PRIVATE_NAME, ID.bizB);
     expect(res.status).toBe(400);
+    expect(res.body?.message).toBe('Private IP ranges are not allowed');
     expect(fetchedUrls()).toEqual([TO_PRIVATE_NAME]);
     expect(lookedUpNames()).toEqual(['v86e-public.example.test', 'v86e-metadata.example.test']);
     expect(await importsOf(TO_PRIVATE_NAME)).toEqual([{ status: 'FAILED', records: 0 }]);

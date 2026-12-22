@@ -340,6 +340,7 @@ function internalAdapter(cortexConnector: unknown) {
 
 describe('W11-KEY-ORGAN-OUTPUT-REDACT review SEC-W11OR-1: key_connector.execute_internal never answers stored credentials from the module actions behind it', () => {
   it('social.get_connected_accounts through execute_internal answers each SocialConnection without its token or refreshToken value, in its answer or in its audit text; the account fields stay', async () => {
+    const { keyToolSightOf } = await import('../../ai/key-tool-sight');
     const connections = {
       listConnections: vi.fn(async () => [socialConnectionRow()]),
       getConnection: vi.fn(async () => socialConnectionRow()),
@@ -351,7 +352,13 @@ describe('W11-KEY-ORGAN-OUTPUT-REDACT review SEC-W11OR-1: key_connector.execute_
       { module: 'social', action: 'get_connected_accounts' },
       { module: 'social', action: 'get_connected_accounts', params: { platform: 'facebook' } },
     ]) {
-      const out = await adapter.executeTool('key_connector.execute_internal', { businessId: BIZ, userId: ACTOR }, input);
+      // FU-KEY-CORTEX-TOOL-SIGHT: this spec tests output redaction of a hidden-module
+      // handler (not the sight gate), so it provides a sight that sees the module.
+      const out = await adapter.executeTool(
+        'key_connector.execute_internal',
+        { businessId: BIZ, userId: ACTOR, toolSight: keyToolSightOf(BIZ, () => 'full') } as never,
+        input,
+      );
       expect(out.success).toBe(true);
       const text = serialised(out);
       expect(text.includes(SOCIAL_TOKEN), 'execute_internal answered a social page token').toBe(false);
@@ -369,6 +376,7 @@ describe('W11-KEY-ORGAN-OUTPUT-REDACT review SEC-W11OR-1: key_connector.execute_
   });
 
   it('settings.configure_integration through execute_internal answers the IntegrationConnection without its authData or authDataRef, in its answer or in its audit text; the connection fields stay', async () => {
+    const { keyToolSightOf } = await import('../../ai/key-tool-sight');
     const integrations = { createConnection: vi.fn(async () => integrationConnectionRow()) };
     const prisma = {
       client: {
@@ -381,7 +389,12 @@ describe('W11-KEY-ORGAN-OUTPUT-REDACT review SEC-W11OR-1: key_connector.execute_
     const adapter = internalAdapter(realCortexConnector({ settings }));
     const input = { module: 'settings', action: 'configure_integration', params: { integration: 'stripe', enabled: true } };
 
-    const out = await adapter.executeTool('key_connector.execute_internal', { businessId: BIZ, userId: ACTOR }, input);
+    // FU-KEY-CORTEX-TOOL-SIGHT: redaction spec provides a sight that sees connectors.
+    const out = await adapter.executeTool(
+      'key_connector.execute_internal',
+      { businessId: BIZ, userId: ACTOR, toolSight: keyToolSightOf(BIZ, () => 'full') } as never,
+      input,
+    );
     expect(out.success).toBe(true);
     expect(integrations.createConnection).toHaveBeenCalledWith(BIZ, 'stripe', { settings: {}, scopes: [] });
     const text = serialised(out);

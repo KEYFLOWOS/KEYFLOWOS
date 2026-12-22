@@ -29,15 +29,15 @@ describe('P0 Real Enforcement Hardening — Live RLS, LC-D40a & Metered AI Gatew
         { sql: "SELECT set_config('app.current_business_id', $1, true)", args: ['biz_rls_live_01'] },
       ]);
 
-      // Ambient AsyncLocalStorage TenantContext resolution
+      // Ambient AsyncLocalStorage TenantContext resolution (uses strict fail-closed RLS)
       const ambientOut = await runWithTenant('biz_ambient_99', 'user_1', () =>
         prisma.withCurrentTenantRls(async () => 'ambient_ok'),
       );
       expect(ambientOut).toBe('ambient_ok');
-      expect(executed[1]).toEqual({
-        sql: "SELECT set_config('app.current_business_id', $1, true)",
-        args: ['biz_ambient_99'],
-      });
+      expect(executed.slice(1)).toEqual([
+        { sql: "SELECT set_config('app.rls_strict', 'on', true)", args: [] },
+        { sql: "SELECT set_config('app.current_business_id', $1, true)", args: ['biz_ambient_99'] },
+      ]);
 
       // Negative control 1: no active TenantContext MUST fail closed
       await expect(prisma.withCurrentTenantRls(async () => 'bad')).rejects.toThrow(

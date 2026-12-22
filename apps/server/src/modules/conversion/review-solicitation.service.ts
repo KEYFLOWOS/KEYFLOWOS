@@ -1,7 +1,7 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailDispatchPort } from '../../core/ports/transactional-email-dispatch.port';
 import { BookingCompletedPayload, InvoicePaidPayload, InvoiceStatusPayload } from '../../core/event-bus/events.types';
 import { schedulersDisabled } from '../../core/config/env';
 import { runForTenant } from '../../core/tenant/tenant-context';
@@ -13,7 +13,7 @@ export class ReviewSolicitationService implements OnModuleInit, OnModuleDestroy 
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(TransactionalEmailService) private readonly transactionalEmail: TransactionalEmailService,
+    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private readonly transactionalEmail: TransactionalEmailDispatchPort | undefined,
   ) {}
 
   onModuleInit() {
@@ -214,7 +214,7 @@ export class ReviewSolicitationService implements OnModuleInit, OnModuleDestroy 
         try {
           const p = job.payload as Record<string, any>;
           const dedupeKey = await this.reviewDedupeKey(job.businessId, job.entityId, p.entityType);
-          await this.transactionalEmail.send({
+          await this.transactionalEmail?.send({
             businessId: job.businessId,
             type: 'review_request',
             recipientEmail: p.contactEmail,

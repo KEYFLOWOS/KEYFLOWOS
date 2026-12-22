@@ -739,4 +739,48 @@ test.describe("journey H: know my money", () => {
     }
     expect(seen, "figures and text the server did not send").toEqual([]);
   });
+
+  test("H11 Books screens load cleanly: reconciliation, journal, and accounting periods", async ({ page, request, owner }) => {
+    // FU-ATLAS-FINANCE-JOURNEY (D-410): prove that the /app/finance Books screens
+    // (reconciliation, general journal, and accounting periods) open and settle cleanly
+    // on a real business with posted ledger activity, with web-first loaded-state waits.
+    test.setTimeout(5 * 60_000);
+    await seedMonth(request, owner);
+    const main = page.locator("main").first();
+
+    await test.step("open /app/finance/reconciliation and wait for its loaded state", async () => {
+      await page.goto("/app/finance/reconciliation");
+      await expect(
+        main.getByText(/Reconciliation sessions|No bank accounts yet/i).filter({ visible: true }).first(),
+        "/app/finance/reconciliation finished loading",
+      ).toBeVisible({ timeout: 20_000 });
+      await expect(main.locator("[role=alert]").filter({ visible: true }), "no refusal alert on reconciliation").toHaveCount(0);
+    });
+
+    await test.step("open /app/finance/journal and wait for the General Journal tab to settle", async () => {
+      await page.goto("/app/finance/journal");
+      await expect(
+        main.getByRole("heading", { name: /General Journal/i }).filter({ visible: true }).first(),
+        "/app/finance/journal heading is visible",
+      ).toBeVisible({ timeout: 20_000 });
+      await expect(
+        main.getByRole("button", { name: /Post Entry/i }).or(main.getByText(/No journal entries yet/i)).filter({ visible: true }).first(),
+        "/app/finance/journal tab finished loading",
+      ).toBeVisible({ timeout: 20_000 });
+      await expect(main.locator("[role=alert]").filter({ visible: true }), "no refusal alert on journal").toHaveCount(0);
+    });
+
+    await test.step("open /app/finance/accounting-periods and wait for Accounting Periods to settle", async () => {
+      await page.goto("/app/finance/accounting-periods");
+      await expect(
+        main.getByRole("heading", { name: /Accounting Periods/i }).filter({ visible: true }).first(),
+        "/app/finance/accounting-periods heading is visible",
+      ).toBeVisible({ timeout: 20_000 });
+      await expect(
+        main.getByRole("button", { name: /Add Period/i }).filter({ visible: true }).first(),
+        "/app/finance/accounting-periods Add Period action is visible",
+      ).toBeVisible({ timeout: 20_000 });
+      await expect(main.locator("[role=alert]").filter({ visible: true }), "no refusal alert on accounting periods").toHaveCount(0);
+    });
+  });
 });

@@ -185,11 +185,11 @@ describe('behaviour: nothing is executed when the arguments cannot be read', () 
 
   it('still maps a booking with real arguments once the gate admits it', async () => {
     // executeVoiceTool is what dispatchVoiceTool hands an admitted call to. Its
-    // booking mapping still ships and still carries the model's arguments.
+    // booking mapping still ships and still carries the model's verified arguments.
     await (svc as unknown as { executeVoiceTool: ToolEntry }).executeVoiceTool(
       'biz_1',
       'bookings_create_booking',
-      { contactName: 'Ada', start: '2026-03-01T10:00:00Z' },
+      { contactName: 'Ada', contactPhone: '+18685550199', callerVerified: true, start: '2026-03-01T10:00:00Z' },
       { callSid: 'CA_test' },
     );
     const [, name, mapped] = executeToolByName.mock.calls[0] as unknown as [
@@ -199,6 +199,7 @@ describe('behaviour: nothing is executed when the arguments cannot be read', () 
     ];
     expect(name).toBe('bookings_create_booking');
     expect(mapped.contactName).toBe('Ada');
+    expect(mapped.contactPhone).toBe('+18685550199');
     expect(mapped.startTime).toBe('2026-03-01T10:00:00Z');
   });
 

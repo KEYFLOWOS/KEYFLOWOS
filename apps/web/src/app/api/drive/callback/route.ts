@@ -24,7 +24,10 @@ export async function GET(request: NextRequest) {
   const appUrl = getAppUrl(request);
 
   if (error) {
-    return NextResponse.redirect(new URL("/app/key-connect?drive=error&reason=" + error, appUrl));
+    const errUrl = new URL("/app/key-connect", appUrl);
+    errUrl.searchParams.set("drive", "error");
+    errUrl.searchParams.set("reason", error);
+    return NextResponse.redirect(errUrl);
   }
 
   if (!state || !code) {

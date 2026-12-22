@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeColorsProvider } from "@/lib/theme-context";
@@ -17,31 +18,33 @@ export function Providers({ children }: { children: ReactNode }) {
   useSuppressTurbopackHmrFactoryError();
 
   return (
-    <ThemeProvider>
-      <ThemeColorsProvider>
-        <PWAInstallPrompt />
-        <Toaster
-          theme="dark"
-          position="top-right"
-          // The toast layer of app/globals.css's table (SWP-LAYERS): over every
-          // sheet, drawer, dialog and KEY's drawer, so feedback is always seen.
-          style={{ zIndex: "var(--kf-z-toast)" }}
-          toastOptions={{
-            style: {
-              background: "rgba(15, 23, 42, 0.95)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(255,255,255,0.1)",
-              color: "#e2e8f0",
-            },
-          }}
-          closeButton
-          richColors
-        />
-        <ComposeProvider>
-          {children}
-        </ComposeProvider>
-      </ThemeColorsProvider>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <ThemeColorsProvider>
+          <PWAInstallPrompt />
+          <Toaster
+            theme="system"
+            position="top-right"
+            // The toast layer of app/globals.css's table (SWP-LAYERS): over every
+            // sheet, drawer, dialog and KEY's drawer, so feedback is always seen.
+            style={{ zIndex: "var(--kf-z-toast)" }}
+            toastOptions={{
+              style: {
+                background: "hsl(var(--kf-popover) / 0.96)",
+                backdropFilter: "blur(12px)",
+                border: "1px solid hsl(var(--kf-border))",
+                color: "hsl(var(--kf-popover-foreground))",
+              },
+            }}
+            closeButton
+            richColors
+          />
+          <ComposeProvider>
+            {children}
+          </ComposeProvider>
+        </ThemeColorsProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
 

@@ -45,7 +45,7 @@ const contactHref = (id: string) => `/app/crm/contacts/${encodeURIComponent(id)}
 function dayIn(at: Date, timeZone: string): string {
   try {
     return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
-  } catch {
+  } catch (__nfErr) { console.warn(`[today-blocks] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return at.toISOString().slice(0, 10);
   }
 }
@@ -53,7 +53,7 @@ function dayIn(at: Date, timeZone: string): string {
 function timeIn(iso: string, timeZone: string): string {
   try {
     return new Intl.DateTimeFormat("en-TT", { timeZone, hour: "numeric", minute: "2-digit" }).format(new Date(iso));
-  } catch {
+  } catch (__nfErr) { console.warn(`[today-blocks] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return iso.slice(11, 16);
   }
 }
@@ -90,7 +90,7 @@ function SubHeading({ children }: { children: ReactNode }) {
 }
 
 const buttonClass =
-  "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-ring disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium transition-colors focus-ring disabled:opacity-50";
 const primaryButton = `${buttonClass} bg-primary text-primary-foreground hover:bg-primary/90`;
 const quietButton = `${buttonClass} border border-border/60 bg-background hover:bg-muted`;
 
@@ -125,6 +125,23 @@ function NeedsYouRow({ item, businessId, onDone }: { item: TodayNeedsYouItem; bu
   const [busy, setBusy] = useState<string | null>(null);
   const [refused, setRefused] = useState<string | null>(null);
   const { acts, links } = actionsOf(item, businessId);
+  const understanding = item.understanding ?? null;
+  const phaseLabel =
+    understanding?.phase === "AWAITING_CONFIRMATION"
+      ? "Needs confirmation"
+      : understanding?.phase === "AWAITING_APPROVAL"
+        ? "Needs approval"
+        : understanding?.phase === "BLOCKED"
+          ? "Blocked"
+          : understanding?.phase === "EXECUTED_UNVERIFIED"
+            ? "Done, not yet verified"
+            : understanding?.phase === "VERIFIED"
+              ? "Done and confirmed"
+              : understanding?.phase === "CLEARED"
+                ? "Ready to run"
+                : understanding?.phase === "DENIED"
+                  ? "Denied"
+                  : null;
 
   const run = async (act: Act) => {
     if (busy) return;
@@ -142,9 +159,16 @@ function NeedsYouRow({ item, businessId, onDone }: { item: TodayNeedsYouItem; bu
   return (
     <li className="rounded-xl border border-border/50 bg-background/60 p-3 space-y-2">
       <div className="min-w-0">
-        <Link href={item.href} className="text-sm font-medium text-foreground hover:underline focus-ring rounded break-words">
-          {item.title}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href={item.href} className="text-sm font-medium text-foreground hover:underline focus-ring rounded break-words">
+            {item.title}
+          </Link>
+          {phaseLabel && (
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-foreground">
+              {phaseLabel}
+            </span>
+          )}
+        </div>
         <p className="text-xs text-muted-foreground break-words">
           {item.summary}
           {item.customerName && item.contactId && (
@@ -154,6 +178,9 @@ function NeedsYouRow({ item, businessId, onDone }: { item: TodayNeedsYouItem; bu
             </>
           )}
         </p>
+        {understanding?.phase === "BLOCKED" && understanding.blockedReason && (
+          <p className="text-xs text-destructive break-words pt-0.5">{understanding.blockedReason}</p>
+        )}
       </div>
       {(acts.length > 0 || links.length > 0) && (
         <div className="flex flex-wrap gap-2">

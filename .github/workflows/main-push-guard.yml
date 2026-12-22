@@ -1,0 +1,37 @@
+name: Main Push Guard
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: main-push-guard-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify-merge-group-receipt:
+    name: Verify merge_group CI verdict receipt
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Verify cryptographic merge_group Tree-SHA receipt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.sha }}
+          DISPATCH_FALLBACK_ON_MISS: 'true'
+        run: node scripts/ci/verify-main-push-receipt.mjs

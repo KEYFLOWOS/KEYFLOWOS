@@ -43,7 +43,7 @@ export const UNIVERSAL_CAPTURE_ACTIONS: readonly CaptureAction[] = [
     id: "add-contact",
     label: "Quick Contact",
     description: "Save a name, WhatsApp & email in 3 fields",
-    href: "/app/crm/contacts?new=1",
+    href: "/app/crm/contacts?action=new",
     icon: "contact",
   },
   {
@@ -58,13 +58,13 @@ export const UNIVERSAL_CAPTURE_ACTIONS: readonly CaptureAction[] = [
 function ActionIcon({ icon }: { icon: CaptureAction["icon"] }) {
   switch (icon) {
     case "sale":
-      return <ShoppingBag className="w-4 h-4 text-primary" />;
+      return <ShoppingBag className="w-4 h-4 text-primary" aria-hidden="true" />;
     case "booking":
-      return <CalendarPlus className="w-4 h-4 text-primary" />;
+      return <CalendarPlus className="w-4 h-4 text-primary" aria-hidden="true" />;
     case "contact":
-      return <UserPlus className="w-4 h-4 text-primary" />;
+      return <UserPlus className="w-4 h-4 text-primary" aria-hidden="true" />;
     case "invoice":
-      return <FileText className="w-4 h-4 text-primary" />;
+      return <FileText className="w-4 h-4 text-primary" aria-hidden="true" />;
   }
 }
 
@@ -78,7 +78,7 @@ export interface UniversalCaptureBarProps {
 /**
  * Universal 1-Thumb Capture Bar for Today (/app/command-center).
  * Keeps the highest-frequency business capture loops (+ Quick Action, Scan Expense, Voice / KEY)
- * one tap away on phones and compact screens without cluttering the Today blocks.
+ * one tap away on phones and compact screens without colliding with MobileBottomNavV2.
  */
 export function UniversalCaptureBar({
   keyDisabled = false,
@@ -95,7 +95,7 @@ export function UniversalCaptureBar({
   return (
     <div
       data-testid="universal-capture-bar"
-      className="sticky bottom-20 md:bottom-4 z-20 mt-4 flex flex-col items-center pointer-events-none"
+      className="sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 mt-4 flex flex-col items-center pointer-events-none"
     >
       {menuOpen && (
         <div
@@ -119,7 +119,7 @@ export function UniversalCaptureBar({
                 <span className="block text-xs font-semibold text-foreground leading-tight">
                   {action.label}
                 </span>
-                <span className="block text-[11px] text-muted-foreground leading-snug line-clamp-1">
+                <span className="block text-xs text-muted-foreground leading-snug line-clamp-1">
                   {action.description}
                 </span>
               </span>
@@ -134,9 +134,9 @@ export function UniversalCaptureBar({
           data-testid="capture-bar-quick-toggle"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3.5 min-h-[40px] text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition-all"
+          className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3.5 min-h-[44px] text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition-transform"
         >
-          {menuOpen ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+          {menuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Plus className="w-4 h-4" aria-hidden="true" />}
           <span>{menuOpen ? "Close" : quickLabel}</span>
         </button>
 
@@ -145,9 +145,9 @@ export function UniversalCaptureBar({
           data-href="/app/expenses"
           onClick={() => navigate("/app/expenses")}
           data-testid="capture-bar-scan-receipt"
-          className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 hover:bg-muted px-3 min-h-[40px] text-xs font-medium text-foreground transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 hover:bg-muted px-3 min-h-[44px] text-xs font-medium text-foreground transition-colors"
         >
-          <Camera className="w-3.5 h-3.5 text-muted-foreground" />
+          <Camera className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
           <span>Expense</span>
         </button>
 
@@ -157,9 +157,9 @@ export function UniversalCaptureBar({
             data-href="/app/key/chat"
             onClick={() => navigate("/app/key/chat")}
             data-testid="capture-bar-voice-key"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 hover:bg-muted px-3 min-h-[40px] text-xs font-medium text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 hover:bg-muted px-3 min-h-[44px] text-xs font-medium text-foreground transition-colors"
           >
-            <Mic className="w-3.5 h-3.5 text-primary" />
+            <Mic className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
             <span>Voice</span>
           </button>
         )}

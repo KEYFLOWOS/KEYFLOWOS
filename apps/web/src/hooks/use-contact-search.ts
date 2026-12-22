@@ -54,7 +54,7 @@ export function useContactSearch({
         });
         if (reqSeqRef.current !== seq) return;
         setRemoteResults((res.data?.contacts as Contact[]) ?? []);
-      } catch {
+      } catch (__nfErr) { console.warn(`[use-contact-search] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         /* silent */
       } finally {
         if (reqSeqRef.current === seq) {

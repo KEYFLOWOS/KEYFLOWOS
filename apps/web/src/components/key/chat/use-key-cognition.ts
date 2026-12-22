@@ -129,7 +129,7 @@ export function useKeyCognition() {
             let event: StreamEvent;
             try {
               event = JSON.parse(payload) as StreamEvent;
-            } catch {
+            } catch (__nfErr) { console.warn(`[use-key-cognition] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
               continue; // ignore malformed frames rather than killing the stream
             }
 

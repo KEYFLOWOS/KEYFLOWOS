@@ -37,11 +37,18 @@ interface Fixture {
  */
 function page<T extends { id: string }>(rows: T[], args: any): T[] {
   const sorted = [...rows].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  const from = args?.cursor?.id
-    ? sorted.findIndex((r) => r.id === args.cursor.id) + (args.skip ?? 0)
-    : 0;
-  const take = args?.take ?? sorted.length;
-  return sorted.slice(from, from + take);
+  const afterId: string | undefined = args?.where?.id?.gt;
+  let sliced: T[];
+  if (afterId) {
+    sliced = sorted.filter((r) => r.id > afterId);
+  } else if (args?.cursor?.id) {
+    const from = sorted.findIndex((r) => r.id === args.cursor.id) + (args.skip ?? 0);
+    sliced = sorted.slice(from);
+  } else {
+    sliced = sorted;
+  }
+  const take = args?.take ?? sliced.length;
+  return sliced.slice(0, take);
 }
 
 function fakePrisma(f: Fixture): PrismaService {

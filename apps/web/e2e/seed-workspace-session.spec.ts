@@ -1,8 +1,8 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
-import { e2eBaseURL, mockBaseLayout, mockCatchAll, seedWorkspace } from "./helpers/workspace";
+import { e2eBaseURL, mockBaseLayout, mockCatchAll, mockLegacyStoreWorkspace, seedWorkspace } from "./helpers/workspace";
 
 /**
- * FU-E2E-MOCKED-SESSION-TOKEN (owner ruling D-283).
+ * FU-E2E-MOCKED-SESSION-TOKEN (owner ruling D-283) & FU-SOT-MOCKED-E2E-LEGACY-FIXTURE.
  *
  * seedWorkspace stored kf_token = "test-token-e2e". apps/web/src/middleware.ts (isTokenExpiredOrInvalid) lets /app/*
  * through only with a JWT-shaped kf_token cookie (three parts, not expired), so every mocked spec that relied on
@@ -15,6 +15,9 @@ import { e2eBaseURL, mockBaseLayout, mockCatchAll, seedWorkspace } from "./helpe
  *   SWS-03 guard, green at base and head: the middleware is not loosened. Over a seeded workspace, a kf_token cookie
  *          that is malformed, or JWT-shaped but expired, is still sent to /auth/login by the middleware itself: a 307
  *          from /app/crm/contacts, with ?from= and the cookie cleared.
+ *   SWS-04 FU-SOT-MOCKED-E2E-LEGACY-FIXTURE: mockLegacyStoreWorkspace answers /legacy-modules with ["store"] so a
+ *          mocked browser spec can open Sales > Orders (/app/commerce?tab=orders) and render its store orders.
+ *   SWS-04b control: default mockBaseLayout answers /legacy-modules with [] and refuses Sales > Orders (no Orders tab).
  *
  * Mocked: every API call is answered by page.route on api.test.local; skipped under E2E_LIVE.
  *   pnpm run build (NEXT_PUBLIC_API_BASE_URL=http://api.test.local), then
@@ -96,3 +99,62 @@ for (const [name, token] of [
     expect(await seededCookie(page.context()), "the middleware cleared the kf_token cookie").toBeUndefined();
   });
 }
+
+test("SWS-04 FU-SOT-MOCKED-E2E-LEGACY-FIXTURE: legacy store fixture opens Sales > Orders and renders orders", async ({ page }) => {
+  await seedWorkspace(page.context());
+  await mockCatchAll(page);
+  await mockLegacyStoreWorkspace(page, {
+    orders: [
+      {
+        id: "ord_e2e_101",
+        orderNumber: "ORD-E2E-101",
+        status: "CONFIRMED",
+        customerName: "Sasha Maharaj",
+        customerEmail: "sasha@example.test",
+        total: 250,
+        currency: "TTD",
+        paymentMethod: "CASH",
+        paymentStatus: "PAID",
+        type: "ONLINE",
+        createdAt: "2026-12-01T14:00:00.000Z",
+        updatedAt: "2026-12-01T14:00:00.000Z",
+        items: [{ id: "oi_1", name: "Ceramic Mug", quantity: 2, unitPrice: 125, total: 250 }],
+      },
+    ],
+  });
+
+  const legacyRead = page.waitForResponse((r) => new URL(r.url()).pathname.endsWith("/legacy-modules"));
+  await page.goto("/app/commerce?tab=orders");
+  const legacyPayload = (await (await legacyRead).json()) as unknown;
+  expect(legacyPayload, "legacy-modules fixture names store").toEqual(["store"]);
+
+  await expect(page.getByRole("tab", { name: /^orders$/i }).or(page.getByRole("button", { name: /^orders$/i })).first(), "Sales offers the Orders tab").toBeVisible();
+  await expect(page.getByText("ORD-E2E-101"), "the seeded store order renders in Sales > Orders").toBeVisible();
+  await expect(page).toHaveURL(/\/app\/commerce\?tab=orders/);
+});
+
+test("SWS-04b control: default mocked layout answers [] for legacy-modules and hides Sales > Orders", async ({ page }) => {
+  await signIn(page);
+  await page.route("**/commerce/businesses/*/stats**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        totalRevenue: 0,
+        outstandingAmount: 0,
+        overdueAmount: 0,
+        quoteConversionRate: 0,
+        monthlyPaid: 0,
+        currency: "TTD",
+        invoiceStatusBreakdown: {},
+      }),
+    }),
+  );
+  const legacyRead = page.waitForResponse((r) => new URL(r.url()).pathname.endsWith("/legacy-modules"));
+  await page.goto("/app/commerce?tab=orders");
+  const legacyPayload = (await (await legacyRead).json()) as unknown;
+  expect(legacyPayload, "default legacy-modules answer is empty").toEqual([]);
+
+  await expect(page).toHaveURL((u) => u.pathname === "/app/commerce" && u.searchParams.get("tab") !== "orders");
+  await expect(page.getByRole("tab", { name: /^orders$/i })).toHaveCount(0);
+});

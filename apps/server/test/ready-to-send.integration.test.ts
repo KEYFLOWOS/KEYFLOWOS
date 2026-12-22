@@ -120,6 +120,7 @@ beforeAll(async () => {
   const { BookingsService } = await import('../src/modules/bookings/bookings.service');
   const { FlowListener } = await import('../src/modules/flow/flow.listener');
   const { TransactionalEmailService } = await import('../src/modules/notifications/transactional-email.service');
+  const { TRANSACTIONAL_EMAIL_PORT } = await import('../src/core/ports/platform-ports');
   const { CrmService } = await import('../src/modules/crm/crm.service');
   const { PublicEventsService } = await import('../src/modules/public-events/public-events.service');
   const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
@@ -142,6 +143,7 @@ beforeAll(async () => {
       { provide: CommerceService, useValue: { automatedInvoiceUrl: async () => null } },
       { provide: FinancialCopilotService, useValue: {} },
       { provide: TransactionalEmailService, useValue: { send: sendEmailSpy } },
+      { provide: TRANSACTIONAL_EMAIL_PORT, useExisting: TransactionalEmailService },
       { provide: CrmService, useValue: { logContactEvent: async () => null } },
       { provide: PublicEventsService, useValue: { logStorefrontEvent: async () => null } },
       { provide: SubscriptionsService, useValue: {} },

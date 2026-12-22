@@ -1,13 +1,13 @@
 # KEYFLOWOS Production VPS Hygiene & Off-Box Backup Runbook (D05)
 
-> **Human-Only Execution (`D-239` / `D-240`):** AI agents never SSH into production (`37.27.27.0`) or mutate live infrastructure. Every command below is run directly by the human operator over SSH.
+> **Human-Only Execution (`D-239` / `D-240`):** AI agents never SSH into production or mutate live infrastructure. Every command below is run directly by the human operator over SSH.
 
-## 1. Disk Hygiene (`37.27.27.0`)
+## 1. Disk Hygiene (Production VPS)
 
 Always inspect with `--dry-run` first, then run `--apply`:
 
 ```bash
-ssh root@37.27.27.0
+ssh "root@${KEYFLOW_PROD_HOST:?set KEYFLOW_PROD_HOST to the production VPS address}"
 cd /opt/keyflowos
 chmod +x scripts/deploy/vps-hygiene.sh scripts/deploy/backup.sh scripts/deploy/verify-backup-restore.sh
 

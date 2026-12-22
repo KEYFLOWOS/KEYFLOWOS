@@ -1,3 +1,4 @@
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 /**
  * V1-27-BK-SLOT-WRITERS — the three booking writers that bypassed the slot
  * guard, against a REAL database.
@@ -212,6 +213,13 @@ const slotKey = (staffId: string) => `booking-slot:${ID.biz}:${staffId}`;
  * at commit. A writer that takes the same lock waits for the commit and then
  * sees the row; one that does not, sees nothing and writes.
  */
+/**
+ * Explicit Vitest timeout for advisory-lock wait & multi-writer race cases (FU-SLOT-LOCK-WAIT-TIMEOUT):
+ * occupyUnderHeldLock holds the slot lock in a 15 s Postgres transaction, so Vitest's 5 s default
+ * leaves no timing margin under parallel CI shard DB load.
+ */
+const LOCK_WAIT_TEST_TIMEOUT_MS = 20_000;
+
 async function occupyUnderHeldLock(staffId: string, start: Date, holdMs = 700) {
   let held!: () => void;
   const lockHeld = new Promise<void>((resolve) => { held = resolve; });
@@ -376,6 +384,7 @@ beforeAll(async () => {
       { provide: CalendarSyncService, useValue: {} },
       { provide: ModelGatewayService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useValue: {} },
       BookingWaitlistService,
       BookingWaitlistListener,
       BookingsService,
@@ -495,7 +504,7 @@ describe('tRPC bookings.createBooking (packages/api/src/routers/bookings.ts)', (
     expect(res.status, JSON.stringify(res.body)).toBe(400);
     expect(res.body.error.message).toBe(MSG.taken);
     expect(await liveOn(ID.staff1, T10, T11)).toHaveLength(1);
-  });
+  }, LOCK_WAIT_TEST_TIMEOUT_MS);
 
   it('CONTROL: writes a free slot, and another staff member in an occupied slot', async () => {
     await occupy({ staffId: ID.staff1, start: T10 });
@@ -549,7 +558,7 @@ describe('waitlist offerSlot placeholder (booking-waitlist.service.ts)', () => {
     const after = await db.bookingWaitlistEntry.findUniqueOrThrow({ where: { id: entry.id } });
     expect(after.status).toBe('WAITING');
     expect(await liveOn(ID.staff1, T10, T11)).toHaveLength(1);
-  });
+  }, LOCK_WAIT_TEST_TIMEOUT_MS);
 
   it('CONTROL: a freed slot that is really free is offered as an UNCONFIRMED placeholder', async () => {
     const cancelled = await occupy({ staffId: ID.staff1, start: T10, status: 'CANCELLED' });
@@ -605,7 +614,7 @@ describe('waitlist convertWaitlistEntry (booking-waitlist.service.ts, CR-2)', ()
     const [result] = await Promise.allSettled([waitlist.convertWaitlistEntry(ID.biz, entry.id), holder]);
     expect(refusal(result)).toBe(MSG.taken);
     await expectConvertRefusedAndNothingWritten(entry.id, placeholder.id);
-  });
+  }, LOCK_WAIT_TEST_TIMEOUT_MS);
 
   it('CONTROL: a cancelled placeholder whose slot is still free is reinstated and the entry CONVERTED', async () => {
     const { entry, placeholder } = await offeredThenPlaceholderCancelled();
@@ -664,7 +673,7 @@ describe('calendar PATCH write-back (calendar-projection.service.ts applyPatchTo
     const after = await db.booking.findUniqueOrThrow({ where: { id: booking.id } });
     expect(after.startTime).toEqual(T13);
     expect(await liveOn(ID.staff1, T10, T11)).toHaveLength(1);
-  });
+  }, LOCK_WAIT_TEST_TIMEOUT_MS);
 
   it('CONTROL: moves a booking into a free slot, and within its own window', async () => {
     await occupy({ staffId: ID.staff2, start: T16 }); // another staff member's booking does not block
@@ -797,5 +806,5 @@ describe('RACE: every writer against the in-app create', () => {
     expect(await liveOn(ID.staff1, T10, T11), JSON.stringify(messages)).toHaveLength(1);
     expect(refused, JSON.stringify(messages)).toHaveLength(3);
     expect(new Set(refused)).toEqual(new Set([MSG.taken]));
-  });
+  }, LOCK_WAIT_TEST_TIMEOUT_MS);
 });

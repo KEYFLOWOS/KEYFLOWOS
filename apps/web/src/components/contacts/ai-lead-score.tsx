@@ -48,7 +48,7 @@ export function AiLeadScorePanel({ contactId, currentScore }: AiLeadScoreProps) 
       } else {
         toast.error(result.error ?? "Failed to score contact");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-lead-score] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to generate AI score");
     } finally {
       setLoading(false);

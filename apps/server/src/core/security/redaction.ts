@@ -234,7 +234,8 @@ export const SENSITIVE_VALUE_PATTERNS: readonly Readonly<SensitiveValuePattern>[
   freeze({
     // Provider keys, in any letter case and also after an underscore (`x_ghp_...`). Two shapes:
     //   - a prefix that is never a product slug (sk-ant- Anthropic; sk-proj-, sk-svcacct- and sk-admin- OpenAI
-    //     project, service-account and admin keys; xoxb- Slack; ghp_ and github_pat_ GitHub) followed by 20 or
+    //     project, service-account and admin keys; sk_live_ Stripe live secret; xoxb- and xoxp- Slack;
+    //     ghp_ and github_pat_ GitHub; AIza Google API key — D-394 OQ-STATE-25 / FU-L-057) followed by 20 or
     //     more key characters, dashes included: real key bodies are base64url-like and may start with or
     //     contain a dash;
     //   - bare sk- (legacy OpenAI), whose body must have, past at most four short dashed segments (an empty
@@ -246,7 +247,7 @@ export const SENSITIVE_VALUE_PATTERNS: readonly Readonly<SensitiveValuePattern>[
     name: 'provider-key-prefix',
     marker: SECRET_MARKER,
     pattern: new RegExp(
-      String.raw`(?<![A-Za-z0-9])(?:(?:sk-ant-|sk-proj-|sk-svcacct-|sk-admin-|xoxb-|ghp_|github_pat_)${KEY_CHARS}{20,}|sk-(?:[A-Za-z0-9_]{0,32}-){0,4}[A-Za-z0-9_]{20,}${KEY_CHARS}*)`,
+      String.raw`(?<![A-Za-z0-9])(?:(?:sk-ant-|sk-proj-|sk-svcacct-|sk-admin-|sk_live_|xoxb-|xoxp-|ghp_|github_pat_|AIza)${KEY_CHARS}{20,}|sk-(?:[A-Za-z0-9_]{0,32}-){0,4}[A-Za-z0-9_]{20,}${KEY_CHARS}*)`,
       'gi',
     ),
   }),

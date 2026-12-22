@@ -46,6 +46,7 @@
  * that cannot answer now (EAI_AGAIN, a timeout, a server failure; review
  * COR-WEB-1) or the deadline: 'error' (not stamped, so the next tap retries).
  */
+import { logNonFatalError } from '../../../core/observability/non-fatal-error';
 import { Injectable, Logger } from '@nestjs/common';
 import { isIP } from 'node:net';
 import {
@@ -145,7 +146,7 @@ export function websiteFor(query: Pick<EnrichmentQuery, 'email' | 'domain'>): UR
   let url: URL;
   try {
     url = new URL(`https://${typed}/`);
-  } catch {
+  } catch (__nfErr) { logNonFatalError('public-data-enrichment.provider', __nfErr);
     return null;
   }
   const host = url.hostname.replace(/\.$/, '');
@@ -249,7 +250,7 @@ export class PublicDataEnrichmentProvider implements EnrichmentProvider {
           if (!location || hops >= WEBSITE_MAX_REDIRECTS) return { kind: 'miss' };
           try {
             url = new URL(location, url);
-          } catch {
+          } catch (__nfErr) { logNonFatalError('public-data-enrichment.provider', __nfErr);
             return { kind: 'miss' };
           }
           // Review SEC-WEB-1: only within the site the contact's email names;
@@ -411,7 +412,7 @@ function encodingFor(label: string | undefined): string | null {
   if (!trimmed) return null;
   try {
     return new TextDecoder(trimmed).encoding;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('public-data-enrichment.provider', __nfErr);
     return null;
   }
 }
@@ -721,7 +722,7 @@ export function readWebsiteFacts(html: string): WebsiteFacts {
     if ((read.attributes.get('type') ?? '').trim().toLowerCase() === 'application/ld+json') {
       try {
         collectOrganizations(JSON.parse(html.slice(i, end)), organizations, budget);
-      } catch {
+      } catch (__nfErr) { logNonFatalError('public-data-enrichment.provider', __nfErr);
         // Not JSON: skipped.
       }
     }

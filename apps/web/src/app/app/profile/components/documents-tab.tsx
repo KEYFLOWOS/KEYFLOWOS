@@ -321,7 +321,7 @@ export default function DocumentsTab({ businessId }: DocumentsTabProps) {
       } else {
         setEmailError(res.data?.reason || "Could not send email");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[documents-tab] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setEmailError("Failed to send email");
     }
     setSendingEmail(false);

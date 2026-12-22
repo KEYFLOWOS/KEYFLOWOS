@@ -80,4 +80,16 @@ describe('D05: Production VPS Hygiene, Off-Box Encrypted Backup & Restore-Drill 
     assert.match(runbookSrc, /vps-hygiene\.sh/);
     assert.match(runbookSrc, /BACKUP_ENCRYPTION_KEY_FILE/);
   });
+
+  it('D05-06 (Audit Finding 8): docker-compose.production.yml pins all images (zero :latest) and backup.sh enforces encryption/off-box guardrails', () => {
+    const composeSrc = fs.readFileSync(path.join(ROOT, 'docker-compose.production.yml'), 'utf8');
+    const latestImages = [...composeSrc.matchAll(/^\s*image:\s*(\S+:latest)\b/gm)].map((m) => m[1]);
+    assert.deepEqual(
+      latestImages,
+      [],
+      `Floating :latest images are forbidden in docker-compose.production.yml: ${latestImages.join(', ')}`,
+    );
+    assert.match(backupSrc, /BACKUP_REQUIRE_ENCRYPTION/);
+    assert.match(backupSrc, /BACKUP_REQUIRE_OFFBOX/);
+  });
 });

@@ -113,7 +113,8 @@ describe('RR-STRUCTURED-PARSE-INVALID-STATE: contract violations are typed and c
   });
 
   afterEach(() => {
-    process.env = savedEnv;
+    for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
   });
 
   it('DoD (a): a violation records the paid call as invalid, the valid fallback is valid_after_fallback, and no circuit moves', async () => {

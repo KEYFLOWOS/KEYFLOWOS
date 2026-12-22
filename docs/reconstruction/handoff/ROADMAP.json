@@ -1,21 +1,35 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
-  "today": "2026-12-17",
-  "v1_main_sha": "619d61edc66554dfcbf4991be76a29ed71a575ac",
+  "today": "2026-12-22",
+  "v1_main_sha": "b27f53f63a52a9e6c0eeb84aed5b7ddc7cfc85d1",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
   "low": 0,
   "high": 0,
-  "weeks_used": [],
+  "weeks_used": [
+   "2026-W49 (0)",
+   "2026-W50 (0)",
+   "2026-W51 (0)",
+   "2026-W52 (0)"
+  ],
   "unit": "points per week, v1 compacted packets on main",
-  "weeks": []
+  "weeks": [
+   {
+    "week": "2026-W47",
+    "points": 24
+   },
+   {
+    "week": "2026-W48",
+    "points": 128
+   }
+  ]
  },
  "total": {
-  "points_remaining": 1226.5,
-  "points_done": 463.5,
-  "pct_done": 27.4
+  "points_remaining": 1054.5,
+  "points_done": 537,
+  "pct_done": 33.7
  },
  "milestones": [
   {
@@ -48,8 +62,8 @@
     "Production runs main, deployed by owner approval on GitHub"
    ],
    "in_flight": 22,
-   "uncertain_done": 19,
-   "owner_questions_open": 49
+   "uncertain_done": 7,
+   "owner_questions_open": 31
   },
   {
    "id": "M1",
@@ -59,15 +73,15 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 45,
-   "packets_done": 297,
-   "points_remaining": 64,
+   "packets_remaining": 14,
+   "packets_done": 328,
+   "points_remaining": 19.5,
    "points_remaining_range": [
-    64,
-    64
+    19.5,
+    19.5
    ],
-   "points_done": 444,
-   "pct_done": 87.4,
+   "points_done": 488.5,
+   "pct_done": 96.2,
    "build_weeks": null,
    "beta_weeks": [
     0,
@@ -91,15 +105,15 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 336,
-   "packets_done": 6,
-   "points_remaining": 295.5,
+   "packets_remaining": 196,
+   "packets_done": 32,
+   "points_remaining": 168,
    "points_remaining_range": [
-    295.5,
-    295.5
+    168,
+    168
    ],
-   "points_done": 7,
-   "pct_done": 2.3,
+   "points_done": 36,
+   "pct_done": 17.6,
    "build_weeks": null,
    "beta_weeks": [
     0,

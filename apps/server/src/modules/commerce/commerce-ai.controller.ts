@@ -2,13 +2,13 @@ import { BadRequestException, Body, Controller, Get, Inject, Param, Post, Req, U
 import { CommerceAiService } from './commerce-ai.service';
 import { CommerceStatsService } from './commerce-stats.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
+import { AdminGuard } from '../../core/auth/admin.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
-import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
 import { CommerceAiActionDto, CommerceAiCommandDto, CommerceAiContactDto, CommerceAiConversationDto, CommerceAiSearchDto } from './dto/commerce-ai.dto';
-import { Public } from '../../core/auth/public.decorator';
 
 /**
  * V1-37b (V1-37 review ST-V37-2): every business-scoped route here reads
@@ -16,7 +16,8 @@ import { Public } from '../../core/auth/public.decorator';
  * requires revenue:read through ModuleScopeGuard, and ai-execute, which writes,
  * revenue:write. A member whose revenue scope is none is refused with 403
  * before CommerceAiService or CommerceStatsService is reached. The health
- * route reads no tenant data.
+ * route exposes process-wide DB/cache metrics and requires AuthGuard +
+ * AdminGuard (FU-COMMERCE-HEALTH-ROUTE-AUTH), matching CrmController.healthCheck.
  */
 @Controller('commerce')
 @UseGuards(CrmRateLimitGuard)
@@ -46,7 +47,7 @@ export class CommerceAiController {
     return this.stats.getCommerceStats(businessId);
   }
 
-  @Public('Commerce AI module liveness probe')
+  @UseGuards(AuthGuard, AdminGuard)
   @Get('health')
   async healthCheck() {
     const start = Date.now();

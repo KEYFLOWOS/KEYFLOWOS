@@ -205,7 +205,7 @@ export function useStoreData() {
           switchTo(fresh);
           return;
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[use-store-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       if (cancelled) return;
       if (!stored) {
         try {
@@ -217,7 +217,7 @@ export function useStoreData() {
             switchTo(retry);
             return;
           }
-        } catch {}
+        } catch (__nfErr) { console.warn(`[use-store-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
         if (cancelled) return;
         const fallback = getStoredBusinessId();
         if (fallback) {
@@ -732,7 +732,7 @@ export function useStoreData() {
     try {
       const res = await updateStorefrontConfig(forBusiness, config);
       return !res.error;
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-store-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return false;
     }
   }
@@ -751,7 +751,7 @@ export function useStoreData() {
       const res = await getBusinessById(forBusiness);
       const biz = res.data as { storeEnabled?: boolean } | null;
       return biz ? (biz.storeEnabled ?? true) : null;
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-store-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return null;
     }
   }
@@ -759,7 +759,7 @@ export function useStoreData() {
   async function readConfig(forBusiness: string): Promise<StorefrontConfig | null> {
     try {
       return (await fetchStorefrontConfig(forBusiness)).data ?? null;
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-store-data] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return null;
     }
   }

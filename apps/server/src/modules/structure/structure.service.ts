@@ -12,8 +12,8 @@ import { CreateAssignmentDto } from './dto/create-assignment.dto';
 import { UpdateAssignmentDto } from './dto/update-assignment.dto';
 import { CreateDelegationRuleDto } from './dto/create-delegation-rule.dto';
 import { UpdateDelegationRuleDto } from './dto/update-delegation-rule.dto';
-import { normalizePhone } from '../crm/crm-duplicate.util';
-import { HOLDER_ACCOUNT, holderMembershipHere, membersByPhone } from './position-holders';
+import { holderMembershipHere, membersByPhone } from './position-holders';
+import { StructureAssignmentsDelegate, type StructureAssignmentsHost } from './delegates/structure-assignments.delegate';
 
 /**
  * V1-21-AUTH-JOBROLE-CEILING (CF-27; CR-1 in identity-boundary.integration.test.ts).
@@ -53,20 +53,25 @@ import { HOLDER_ACCOUNT, holderMembershipHere, membersByPhone } from './position
  */
 
 /** The three inputs that make up a membership's authority. */
-type AuthorityEnvelope = { role: string; permissionScopes: unknown; maxApprovalTier: number | null };
+export type AuthorityEnvelope = { role: string; permissionScopes: unknown; maxApprovalTier: number | null };
 
 /** What an assignment writes onto a Membership: a JobRole's map (null: role defaults) and tier. */
-type MembershipCopy = { permissionScopes: Prisma.InputJsonObject | null; maxApprovalTier: number };
+export type MembershipCopy = { permissionScopes: Prisma.InputJsonObject | null; maxApprovalTier: number };
 
 /** Membership roles, weakest first; an unrecognised role ranks with STAFF (IdentityService ROLE_RANK). */
 const ROLE_RANK: Readonly<Record<string, number>> = { STAFF: 0, ADMIN: 1, OWNER: 2 };
+
 /** CRM ownership scopes, weakest first; anything unrecognised ranks lowest. */
 const CRM_SCOPE_RANK: Readonly<Record<string, number>> = { none: 0, owned: 1, any: 2 };
 
 const REFUSED_GRANT = 'You cannot grant more authority than your own';
+
 const REFUSED_MEMBER = 'You cannot change a member whose authority exceeds your own';
+
 const REFUSED_JOB_ROLE = 'You cannot change a job role whose authority exceeds your own';
+
 const REFUSED_POSITION = 'You cannot change a position whose authority exceeds your own';
+
 /** IdentityService.assertTeamAdmin's refusal for a role or permissions change, verbatim. */
 const REFUSED_TEAM_ADMIN = 'Changing a role or permissions requires team admin access';
 
@@ -78,10 +83,10 @@ const REFUSED_TEAM_ADMIN = 'Changing a role or permissions requires team admin a
 const REACH_FIELDS = ['contactPhone', 'contactEmail', 'preferredChannel', 'autoApprovalViaReply'] as const;
 
 /** A JobRole as it confers authority on a position. */
-type JobRoleGrant = { permissions: unknown; defaultApprovalTier: number };
+export type JobRoleGrant = { permissions: unknown; defaultApprovalTier: number };
 
 /** createAssignment / updateAssignment: a contact-only position on a member's phone (V1-21b review 7 INP4-3). */
-const REFUSED_MEMBER_PHONE =
+export const REFUSED_MEMBER_PHONE =
   'A member of this business uses this phone number; give the position to their membership instead of a contact-only position';
 
 function isPlainMap(value: unknown): value is Prisma.InputJsonObject {
@@ -138,7 +143,7 @@ function jobRoleEnvelope(permissions: unknown, tier: number): AuthorityEnvelope 
 }
 
 /** What assigning `role` writes onto a membership. A role without a map leaves the role defaults. */
-function copyOf(role: { permissions: unknown; defaultApprovalTier: number }): MembershipCopy {
+export function copyOf(role: { permissions: unknown; defaultApprovalTier: number }): MembershipCopy {
   return { permissionScopes: isPlainMap(role.permissions) ? role.permissions : null, maxApprovalTier: role.defaultApprovalTier };
 }
 
@@ -146,7 +151,7 @@ function copyOf(role: { permissions: unknown; defaultApprovalTier: number }): Me
 const ROLE_DEFAULTS_COPY: MembershipCopy = { permissionScopes: null, maxApprovalTier: 0 };
 
 /** Whether `current` already holds exactly `copy`: the same explicit map (or none) and tier. */
-function holdsCopy(current: { permissionScopes: unknown; maxApprovalTier: number | null }, copy: MembershipCopy): boolean {
+export function holdsCopy(current: { permissionScopes: unknown; maxApprovalTier: number | null }, copy: MembershipCopy): boolean {
   if ((current.maxApprovalTier ?? 0) !== copy.maxApprovalTier) return false;
   const cur = current.permissionScopes;
   const next = copy.permissionScopes;
@@ -157,7 +162,7 @@ function holdsCopy(current: { permissionScopes: unknown; maxApprovalTier: number
 }
 
 /** Whether a PATCH changes who exercises the position's authority, the authority itself, or its end. */
-function touchesAuthority(dto: UpdateAssignmentDto): boolean {
+export function touchesAuthority(dto: UpdateAssignmentDto): boolean {
   return dto.jobRoleId !== undefined || !!dto.endedAt || REACH_FIELDS.some((f) => dto[f] !== undefined);
 }
 
@@ -166,6 +171,11 @@ export class StructureService {
   private readonly logger = new Logger(StructureService.name);
 
   constructor(private readonly prisma: PrismaService) {}
+
+  private _assignmentsDelegate?: StructureAssignmentsDelegate;
+  private get assignmentsDelegate(): StructureAssignmentsDelegate {
+    return (this._assignmentsDelegate ??= new StructureAssignmentsDelegate(this as unknown as StructureAssignmentsHost));
+  }
 
   /**
    * The people directory: everyone who works here, in one shape.
@@ -201,109 +211,7 @@ export class StructureService {
     // which is a hidden module's rows; the KEY people_list tool passes the business's sight of that module.
     opts: { search?: string; limit?: number; includeStructure?: boolean } = {},
   ) {
-    const limit = Math.min(Math.max(opts.limit ?? 50, 1), 200);
-    const includeStructure = opts.includeStructure !== false;
-
-    const [memberships, staff] = await Promise.all([
-      this.prisma.client.membership.findMany({
-        where: { businessId },
-        select: {
-          id: true,
-          role: true,
-          maxApprovalTier: true,
-          dailyCapacityHours: true,
-          skills: { select: { name: true } },
-          user: { select: { id: true, name: true, firstName: true, lastName: true, email: true } },
-          orgAssignments: {
-            // businessId as well as the membership scope. Assignments created
-            // before assertAssignmentRefs existed could name a membership in
-            // another business, so nesting under a scoped membership is not on
-            // its own proof that the assignment belongs here.
-            where: { businessId, endedAt: null },
-            orderBy: { isPrimary: 'desc' },
-            // No assignment is read at all when the structure is left out, so every field below is null and the
-            // search cannot match on it.
-            take: includeStructure ? 1 : 0,
-            select: {
-              orgUnit: { select: { name: true, type: true } },
-              jobRole: { select: { name: true, level: true } },
-              reportsTo: {
-                select: {
-                  membership: { select: { user: { select: { name: true, email: true } } } },
-                },
-              },
-            },
-          },
-        },
-        take: 200,
-      }),
-      this.prisma.client.staffMember.findMany({
-        where: { businessId, deletedAt: null },
-        select: {
-          id: true,
-          name: true,
-          maxHoursPerWeek: true,
-          skills: { select: { name: true } },
-        },
-        take: 200,
-      }),
-    ]);
-
-    const people = [
-      ...memberships.map((m) => {
-        const assignment = m.orgAssignments[0];
-        const reportsToUser = assignment?.reportsTo?.membership?.user;
-        return {
-          id: m.user.id,
-          kind: 'account' as const,
-          name:
-            m.user.name ||
-            [m.user.firstName, m.user.lastName].filter(Boolean).join(' ') ||
-            m.user.email ||
-            m.user.id,
-          email: m.user.email ?? null,
-          accessLevel: m.role,
-          approvalTier: m.maxApprovalTier,
-          jobRole: assignment?.jobRole?.name ?? null,
-          jobRoleLevel: assignment?.jobRole?.level ?? null,
-          orgUnit: assignment?.orgUnit?.name ?? null,
-          orgUnitType: assignment?.orgUnit?.type ?? null,
-          reportsTo: reportsToUser?.name ?? reportsToUser?.email ?? null,
-          weeklyCapacityHours: m.dailyCapacityHours != null ? m.dailyCapacityHours * 5 : null,
-          skills: m.skills.map((s) => s.name),
-        };
-      }),
-      ...staff.map((s) => ({
-        id: s.id,
-        kind: 'staff' as const,
-        name: s.name,
-        email: null,
-        accessLevel: null,
-        approvalTier: null,
-        jobRole: null,
-        jobRoleLevel: null,
-        orgUnit: null,
-        orgUnitType: null,
-        reportsTo: null,
-        weeklyCapacityHours: s.maxHoursPerWeek ?? null,
-        skills: s.skills.map((sk) => sk.name),
-      })),
-    ];
-
-    const needle = opts.search?.trim().toLowerCase();
-    const filtered = needle
-      ? people.filter((p) =>
-          [p.name, p.email, p.jobRole, p.orgUnit, ...p.skills]
-            .filter(Boolean)
-            .some((field) => String(field).toLowerCase().includes(needle)),
-        )
-      : people;
-
-    return {
-      people: filtered.slice(0, limit),
-      total: filtered.length,
-      truncated: filtered.length > limit,
-    };
+    return this.assignmentsDelegate.listPeople(businessId, opts);
   }
 
   // ─── Org Units ───
@@ -686,16 +594,7 @@ export class StructureService {
 
   // ─── Assignments ───
   async listAssignments(businessId: string) {
-    return this.prisma.client.orgAssignment.findMany({
-      where: { businessId, endedAt: null },
-      include: {
-        orgUnit: true,
-        jobRole: true,
-        reportsTo: true,
-        membership: { include: { user: { select: { id: true, email: true, name: true, firstName: true, lastName: true, avatarUrl: true } } } },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+    return this.assignmentsDelegate.listAssignments(businessId);
   }
 
   /**
@@ -733,60 +632,7 @@ export class StructureService {
       reportsToId?: string | null;
     },
   ): Promise<void> {
-    const checks: Array<Promise<void>> = [];
-
-    if (refs.membershipId) {
-      checks.push(
-        (async () => {
-          const membership = await this.prisma.client.membership.findFirst({
-            where: { id: refs.membershipId, businessId },
-            select: { userId: true },
-          });
-          if (!membership) throw new NotFoundException('Membership not found');
-          if (refs.userId && refs.userId !== membership.userId) {
-            throw new BadRequestException('userId does not belong to that membership');
-          }
-        })(),
-      );
-    }
-
-    if (refs.orgUnitId) {
-      checks.push(
-        (async () => {
-          const unit = await this.prisma.client.orgUnit.findFirst({
-            where: { id: refs.orgUnitId, businessId },
-            select: { id: true },
-          });
-          if (!unit) throw new NotFoundException('Org unit not found');
-        })(),
-      );
-    }
-
-    if (refs.jobRoleId) {
-      checks.push(
-        (async () => {
-          const role = await this.prisma.client.jobRole.findFirst({
-            where: { id: refs.jobRoleId as string, businessId },
-            select: { id: true },
-          });
-          if (!role) throw new NotFoundException('Job role not found');
-        })(),
-      );
-    }
-
-    if (refs.reportsToId) {
-      checks.push(
-        (async () => {
-          const manager = await this.prisma.client.orgAssignment.findFirst({
-            where: { id: refs.reportsToId as string, businessId },
-            select: { id: true },
-          });
-          if (!manager) throw new NotFoundException('Reporting line not found');
-        })(),
-      );
-    }
-
-    await Promise.all(checks);
+    return this.assignmentsDelegate.assertAssignmentRefs(businessId, refs);
   }
 
   /**
@@ -803,87 +649,7 @@ export class StructureService {
    * `requesterId` is required; without one the call is refused (CR-V21-02).
    */
   async createAssignment(businessId: string, dto: CreateAssignmentDto, requesterId: string) {
-    this.requireRequester(requesterId);
-    // UNION, not a choice. Two branches inserted at the same point doing
-    // different jobs: the contact-only branch decides whether membershipId is
-    // even set, and assertAssignmentRefs scopes every id arriving from the body
-    // to businessId. Shape first, then ownership — assertAssignmentRefs treats
-    // every ref as optional, so it composes with membershipId: null.
-    //
-    // Picking a side here is the trap. assertAssignmentRefs is DEFINED above via
-    // a clean auto-merge, so taking integration's side alone leaves a fully
-    // written security method that nothing calls, and silently reopens the
-    // cross-tenant privilege escalation it exists to close.
-    const isContactOnly = dto.isContactOnly ?? !dto.membershipId;
-    if (isContactOnly) {
-      if (!dto.contactName || !dto.contactPhone) {
-        throw new BadRequestException('Contact-only positions require contactName and contactPhone');
-      }
-    } else if (!dto.membershipId) {
-      throw new BadRequestException('Provide membershipId, or set isContactOnly with contactName + contactPhone');
-    }
-
-    const normalizedPhone = normalizePhone(dto.contactPhone);
-    if (normalizedPhone) {
-      const existing = await this.prisma.client.orgAssignment.findFirst({
-        where: { businessId, contactPhone: normalizedPhone, endedAt: null },
-      });
-      if (existing) {
-        throw new BadRequestException('Another active position already uses this phone number');
-      }
-    }
-    // V1-21b review 7 INP4-3: KEY knows a staff sender only by the phone, and a contact-only
-    // position has no membership to bound it. On a member's own phone it would outlive any
-    // narrowing of that member over HTTP; their position belongs on their membership.
-    if (isContactOnly && normalizedPhone && (await this.membersByPhone(businessId, normalizedPhone)).length) {
-      throw new BadRequestException(REFUSED_MEMBER_PHONE);
-    }
-
-    await this.assertAssignmentRefs(businessId, dto);
-
-    const bound = await this.grantBound(businessId, requesterId);
-    const role = dto.jobRoleId ? await this.jobRoleOf(businessId, dto.jobRoleId) : null;
-    // 400 before 403: a map outside the vocabulary is never copied onto a membership.
-    const copy = !isContactOnly && role ? this.vocabularyCopy(role) : null;
-    if (role) await this.assertMayGrantJobRole(bound, role);
-    const target = isContactOnly ? null : await this.targetOf(businessId, dto.membershipId!);
-    if (!isContactOnly && (normalizedPhone || dto.contactEmail || dto.autoApprovalViaReply)) {
-      await this.assertMayChangePosition(bound, { holder: target, jobRole: null });
-    }
-    const checked = copy ? await this.assertMayCopy(bound, target, copy) : null;
-
-    const assignment = await this.prisma.client.orgAssignment.create({
-      data: {
-        businessId,
-        membershipId: isContactOnly ? null : dto.membershipId,
-        userId: isContactOnly ? null : dto.userId,
-        isContactOnly,
-        contactName: dto.contactName,
-        contactEmail: dto.contactEmail,
-        contactPhone: normalizedPhone,
-        preferredChannel: dto.preferredChannel ?? 'whatsapp',
-        autoApprovalViaReply: dto.autoApprovalViaReply ?? false,
-        orgUnitId: dto.orgUnitId,
-        jobRoleId: dto.jobRoleId,
-        reportsToId: dto.reportsToId,
-        isPrimary: dto.isPrimary ?? true,
-      },
-      include: { jobRole: true },
-    });
-
-    // Sync JobRole permissions to Membership (membership-backed positions only —
-    // contact-only staff have no Membership row to sync onto; their tool/approval
-    // scope is enforced via the JobRole lookup directly wherever they're delegated to,
-    // which is why the role itself was bounded above)
-    if (checked) {
-      await this.writeCopy(businessId, requesterId, dto.membershipId!, checked, {
-        reason: 'assigned',
-        assignmentId: assignment.id,
-        jobRoleId: dto.jobRoleId,
-      });
-    }
-
-    return assignment;
+    return this.assignmentsDelegate.createAssignment(businessId, dto, requesterId);
   }
 
   /**
@@ -905,22 +671,7 @@ export class StructureService {
    * sender only by the phone, so the envelope is bounded by each of them too.
    */
   async resolveStaffByPhone(businessId: string, phone: string) {
-    const normalized = normalizePhone(phone);
-    if (!normalized) return null;
-    const assignment = await this.prisma.client.orgAssignment.findFirst({
-      where: { businessId, contactPhone: normalized, endedAt: null },
-      include: {
-        jobRole: true,
-        orgUnit: true,
-        membership: { include: { user: { select: HOLDER_ACCOUNT } } },
-      },
-    });
-    if (!assignment) return null;
-    const [membership, phoneMembers] = await Promise.all([
-      this.holderMembershipHere(businessId, assignment),
-      this.membersByPhone(businessId, normalized),
-    ]);
-    return { ...assignment, membership, phoneMembers };
+    return this.assignmentsDelegate.resolveStaffByPhone(businessId, phone);
   }
 
   /**
@@ -929,7 +680,7 @@ export class StructureService {
    * too, so a reply approval is capped by the same row as the envelope (review 9 WB-1).
    */
   private holderMembershipHere(businessId: string, assignment: Parameters<typeof holderMembershipHere>[2]) {
-    return holderMembershipHere(this.prisma, businessId, assignment);
+    return this.assignmentsDelegate.holderMembershipHere(businessId, assignment);
   }
 
   /**
@@ -938,29 +689,16 @@ export class StructureService {
    * member with a phone is read: a cap on the number of rows could leave the matching one out.
    */
   private membersByPhone(businessId: string, phone: string) {
-    return membersByPhone(this.prisma, businessId, phone);
+    return this.assignmentsDelegate.membersByPhone(businessId, phone);
   }
 
   /** Persist the KEY chat session id for a position's WhatsApp/SMS conversation. */
   async setActiveFlowSession(assignmentId: string, sessionId: string | null) {
-    await this.prisma.client.orgAssignment.update({
-      where: { id: assignmentId },
-      data: { activeFlowSessionId: sessionId },
-    });
+    return this.assignmentsDelegate.setActiveFlowSession(assignmentId, sessionId);
   }
 
   async getAssignment(businessId: string, id: string) {
-    const a = await this.prisma.client.orgAssignment.findFirst({
-      where: { id, businessId },
-      include: {
-        orgUnit: true,
-        jobRole: true,
-        reportsTo: true,
-        membership: { include: { user: { select: { id: true, email: true, name: true, firstName: true, lastName: true, avatarUrl: true } } } },
-      },
-    });
-    if (!a) throw new NotFoundException('Assignment not found');
-    return a;
+    return this.assignmentsDelegate.getAssignment(businessId, id);
   }
 
   /**
@@ -975,75 +713,7 @@ export class StructureService {
    * role is a grant to its holder, contact-only included (F1). Other fields are cosmetic.
    */
   async updateAssignment(businessId: string, id: string, dto: UpdateAssignmentDto, requesterId: string) {
-    this.requireRequester(requesterId);
-    const existing = await this.getAssignment(businessId, id);
-    // UNION — same reasoning as createAssignment above.
-    let normalizedPhone: string | null | undefined;
-    if (dto.contactPhone !== undefined) {
-      normalizedPhone = normalizePhone(dto.contactPhone);
-      if (normalizedPhone) {
-        const clash = await this.prisma.client.orgAssignment.findFirst({
-          where: { businessId, contactPhone: normalizedPhone, endedAt: null, id: { not: id } },
-        });
-        if (clash) throw new BadRequestException('Another active position already uses this phone number');
-        // V1-21b review 7 INP4-3, as on create.
-        if (existing.isContactOnly && (await this.membersByPhone(businessId, normalizedPhone)).length) {
-          throw new BadRequestException(REFUSED_MEMBER_PHONE);
-        }
-      }
-    }
-
-    // membershipId comes from `existing`, which getAssignment already scoped —
-    // but jobRoleId, orgUnitId and reportsToId all arrive from the body and
-    // reach the same permission-syncing write.
-    await this.assertAssignmentRefs(businessId, dto);
-
-    const bound = await this.grantBound(businessId, requesterId);
-    const membershipId = !existing.isContactOnly ? existing.membershipId : null;
-    if (touchesAuthority(dto)) {
-      await this.assertMayChangePosition(bound, { holder: membershipId ? existing.membership : null, jobRole: existing.jobRole });
-    }
-    const target = membershipId ? await this.targetOf(businessId, membershipId) : null;
-    const role = dto.jobRoleId ? await this.jobRoleOf(businessId, dto.jobRoleId) : null;
-    const active = existing.endedAt === null;
-    const recomputes = !!target && active && !!dto.endedAt && !!existing.jobRole && holdsCopy(target, copyOf(existing.jobRole));
-    const syncs = !!target && active && !dto.endedAt && !!role;
-    const copy = recomputes
-      ? await this.recomputedCopy(businessId, membershipId!, { assignmentId: id })
-      : syncs
-        ? this.vocabularyCopy(role!)
-        : null;
-    if (role) await this.assertMayGrantJobRole(bound, role);
-    const checked = copy ? await this.assertMayCopy(bound, target, copy) : null;
-
-    const updated = await this.prisma.client.orgAssignment.update({
-      where: { id },
-      data: {
-        orgUnitId: dto.orgUnitId,
-        jobRoleId: dto.jobRoleId,
-        reportsToId: dto.reportsToId,
-        isPrimary: dto.isPrimary,
-        endedAt: dto.endedAt ? new Date(dto.endedAt) : undefined,
-        contactName: dto.contactName,
-        contactEmail: dto.contactEmail,
-        contactPhone: normalizedPhone,
-        preferredChannel: dto.preferredChannel,
-        autoApprovalViaReply: dto.autoApprovalViaReply,
-      },
-      include: { jobRole: true },
-    });
-
-    // Sync the member's copy (membership-backed only): recomputed when the position ends,
-    // the new JobRole's when the role changes on an active position — the copy checked above.
-    if (membershipId && checked) {
-      await this.writeCopy(businessId, requesterId, membershipId, checked, {
-        reason: recomputes ? 'position_ended' : 'assigned',
-        assignmentId: id,
-        jobRoleId: recomputes ? existing.jobRoleId : dto.jobRoleId,
-      });
-    }
-
-    return updated;
+    return this.assignmentsDelegate.updateAssignment(businessId, id, dto, requesterId);
   }
 
   /**
@@ -1052,26 +722,7 @@ export class StructureService {
    * bounded as ending it is.
    */
   async deleteAssignment(businessId: string, id: string, requesterId: string) {
-    this.requireRequester(requesterId);
-    const existing = await this.getAssignment(businessId, id);
-    const bound = await this.grantBound(businessId, requesterId);
-    const membershipId = !existing.isContactOnly ? existing.membershipId : null;
-    await this.assertMayChangePosition(bound, { holder: membershipId ? existing.membership : null, jobRole: existing.jobRole });
-    const target = membershipId ? await this.targetOf(businessId, membershipId) : null;
-    const recomputes =
-      !!target && existing.endedAt === null && !!existing.jobRole && holdsCopy(target, copyOf(existing.jobRole));
-    const checked = recomputes
-      ? await this.assertMayCopy(bound, target, await this.recomputedCopy(businessId, membershipId!, { assignmentId: id }))
-      : null;
-    const deleted = await this.prisma.client.orgAssignment.delete({ where: { id } });
-    if (membershipId && checked) {
-      await this.writeCopy(businessId, requesterId, membershipId, checked, {
-        reason: 'position_deleted',
-        assignmentId: id,
-        jobRoleId: existing.jobRoleId,
-      });
-    }
-    return deleted;
+    return this.assignmentsDelegate.deleteAssignment(businessId, id, requesterId);
   }
 
   /**
@@ -1079,42 +730,12 @@ export class StructureService {
    * powers KEY's "who's the bookkeeper?" / "who does Maria report to?" queries.
    */
   async findPeople(businessId: string, filters: { jobRoleName?: string; orgUnitName?: string; personName?: string }) {
-    if (!filters.jobRoleName && !filters.orgUnitName && !filters.personName) {
-      throw new BadRequestException('Provide at least one of jobRoleName, orgUnitName, or personName');
-    }
-    return this.prisma.client.orgAssignment.findMany({
-      where: {
-        businessId,
-        endedAt: null,
-        ...(filters.jobRoleName ? { jobRole: { name: { contains: filters.jobRoleName, mode: 'insensitive' } } } : {}),
-        ...(filters.orgUnitName ? { orgUnit: { name: { contains: filters.orgUnitName, mode: 'insensitive' } } } : {}),
-        ...(filters.personName ? {
-          OR: [
-            { contactName: { contains: filters.personName, mode: 'insensitive' } },
-            { membership: { user: { OR: [
-              { name: { contains: filters.personName, mode: 'insensitive' } },
-              { firstName: { contains: filters.personName, mode: 'insensitive' } },
-              { lastName: { contains: filters.personName, mode: 'insensitive' } },
-            ] } } },
-          ],
-        } : {}),
-      },
-      include: {
-        orgUnit: true,
-        jobRole: true,
-        reportsTo: { include: { jobRole: true, membership: { include: { user: { select: { id: true, name: true, email: true } } } } } },
-        directReports: { include: { jobRole: true } },
-        membership: { include: { user: { select: { id: true, email: true, name: true, firstName: true, lastName: true, avatarUrl: true } } } },
-      },
-    });
+    return this.assignmentsDelegate.findPeople(businessId, filters);
   }
 
   // ─── Delegation Rules ───
   async listDelegationRules(businessId: string) {
-    return this.prisma.client.delegationRule.findMany({
-      where: { businessId },
-      orderBy: { createdAt: 'desc' },
-    });
+    return this.assignmentsDelegate.listDelegationRules(businessId);
   }
 
   /**
@@ -1125,89 +746,32 @@ export class StructureService {
    * validate both ids resolve to active assignments in this business first.
    */
   private async assertActiveAssignment(businessId: string, id: string, label: string): Promise<void> {
-    const found = await this.prisma.client.orgAssignment.findFirst({
-      where: { id, businessId, endedAt: null },
-      select: { id: true },
-    });
-    if (!found) throw new BadRequestException(`${label} "${id}" is not an active position in this business`);
+    return this.assignmentsDelegate.assertActiveAssignment(businessId, id, label);
   }
 
   async createDelegationRule(businessId: string, dto: CreateDelegationRuleDto) {
-    await Promise.all([
-      this.assertActiveAssignment(businessId, dto.delegatorId, 'delegatorId'),
-      this.assertActiveAssignment(businessId, dto.delegateId, 'delegateId'),
-    ]);
-    return this.prisma.client.delegationRule.create({
-      data: {
-        businessId,
-        delegatorId: dto.delegatorId,
-        delegateId: dto.delegateId,
-        scope: dto.scope,
-        maxTier: dto.maxTier,
-        activeUntil: dto.activeUntil ? new Date(dto.activeUntil) : undefined,
-        reason: dto.reason,
-      },
-    });
+    return this.assignmentsDelegate.createDelegationRule(businessId, dto);
   }
 
   async getDelegationRule(businessId: string, id: string) {
-    const r = await this.prisma.client.delegationRule.findFirst({
-      where: { id, businessId },
-    });
-    if (!r) throw new NotFoundException('Delegation rule not found');
-    return r;
+    return this.assignmentsDelegate.getDelegationRule(businessId, id);
   }
 
   async updateDelegationRule(businessId: string, id: string, dto: UpdateDelegationRuleDto) {
-    await this.getDelegationRule(businessId, id);
-    await Promise.all([
-      dto.delegatorId ? this.assertActiveAssignment(businessId, dto.delegatorId, 'delegatorId') : Promise.resolve(),
-      dto.delegateId ? this.assertActiveAssignment(businessId, dto.delegateId, 'delegateId') : Promise.resolve(),
-    ]);
-    return this.prisma.client.delegationRule.update({
-      where: { id },
-      data: {
-        delegatorId: dto.delegatorId,
-        delegateId: dto.delegateId,
-        scope: dto.scope,
-        maxTier: dto.maxTier,
-        activeUntil: dto.activeUntil ? new Date(dto.activeUntil) : undefined,
-        reason: dto.reason,
-        isActive: dto.isActive,
-      },
-    });
+    return this.assignmentsDelegate.updateDelegationRule(businessId, id, dto);
   }
 
   async deleteDelegationRule(businessId: string, id: string) {
-    await this.getDelegationRule(businessId, id);
-    return this.prisma.client.delegationRule.delete({ where: { id } });
+    return this.assignmentsDelegate.deleteDelegationRule(businessId, id);
   }
 
   // ─── Org Chart / Tree ───
   async getOrgTree(businessId: string) {
-    const units = await this.prisma.client.orgUnit.findMany({
-      where: { businessId },
-      include: {
-        children: true,
-        assignments: {
-          where: { endedAt: null },
-          include: { jobRole: true },
-        },
-      },
-      orderBy: { name: 'asc' },
-    });
-    const rootUnits = units.filter((u) => !u.parentId);
-    return { units, rootUnits };
+    return this.assignmentsDelegate.getOrgTree(businessId);
   }
 
   // ─── Stats ───
   async getStats(businessId: string) {
-    const [unitCount, roleCount, assignmentCount, delegationCount] = await Promise.all([
-      this.prisma.client.orgUnit.count({ where: { businessId } }),
-      this.prisma.client.jobRole.count({ where: { businessId } }),
-      this.prisma.client.orgAssignment.count({ where: { businessId, endedAt: null } }),
-      this.prisma.client.delegationRule.count({ where: { businessId, isActive: true } }),
-    ]);
-    return { unitCount, roleCount, assignmentCount, delegationCount };
+    return this.assignmentsDelegate.getStats(businessId);
   }
 }

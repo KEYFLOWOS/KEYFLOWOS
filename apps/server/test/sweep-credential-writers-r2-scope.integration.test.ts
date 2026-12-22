@@ -353,6 +353,21 @@ describe('CW-4: Connect (POST authenticate/:type) and a passed WhatsApp smoke te
     expect((await whatsappRow()).record?.state).toBe('connected');
   });
 
+  // FU-L-043 (FU-CONNECTOR-AUTH-RECONCILE, RND-A packet 13): pin that starting a non-Google OAuth connector
+  // that is not yet connected (e.g. outlook_contacts) refuses every member below settings admin with 403
+  // per D-181 (A1) before reaching any provider or recording any status.
+  it('[CW2-CON-04] pin (FU-L-043): starting a disconnected non-Google OAuth connector refuses every member below settings admin with 403 (D-181 A1)', async () => {
+    for (const actor of BELOW_SETTINGS_ADMIN) {
+      const res = await send('post', `${conn}/authenticate/outlook_contacts`, actor);
+      expect(res.status, `${actor} authenticate/outlook_contacts`).toBe(403);
+      expect(String(res.body?.message ?? ''), actor).toMatch(/settings requires admin access/);
+    }
+    const row = await db.connectorStatus.findUnique({
+      where: { businessId_connectorType: { businessId: ID.bizA, connectorType: 'outlook_contacts' } },
+    });
+    expect(row).toBeNull();
+  });
+
   it('[CW2-NET] no case reached a provider over the network', () => {
     expect(outbound).toEqual([]);
   });

@@ -8,6 +8,7 @@ import { KeyCortexIncentiveService } from './key-cortex-incentive.service';
 import { KeyCortexSalienceService } from './key-cortex-salience.service';
 import { KeyCortexInteroceptionService } from './key-cortex-interoception.service';
 import { NO_MODULE_SIGHT, type ModuleSight } from './key-cortex-prompt-context.service';
+import { classifyActionIntent } from './action-intent';
 
 /**
  * The thalamus: how much cognition does this message deserve?
@@ -95,6 +96,42 @@ export interface CognitiveRiskContext {
   contradictoryEvidence?: boolean;
 }
 
+/**
+ * RR-TRIAGE-RISK-FLOOR (D-208, D-261): Explicit risk context for per-turn
+ * effort flooring. Floors only raise — never lower a tier, never change
+ * `taskCategory` ('tool-calling'), never add or remove tools, and grant no
+ * authority.
+ */
+export type TriageEffectRisk = 'NONE' | 'MATERIAL' | 'DESTRUCTIVE';
+export type TriagePendingControl = 'NONE' | 'CONFIRMATION' | 'APPROVAL';
+
+export interface TriageRiskContext extends CognitiveRiskContext {
+  effect?: TriageEffectRisk;
+  pendingControl?: TriagePendingControl;
+}
+
+const DESTRUCTIVE_ACTION_VERBS = new Set(['delete', 'remove', 'cancel']);
+const MATERIAL_ACTION_VERBS = new Set(['pay', 'refund']);
+
+/**
+ * Derive triage risk solely from RR-ACTION-INTENT-ONE-CLASSIFIER's verbs
+ * (money and destructive verbs: pay, refund, delete, remove, cancel) and any
+ * explicit pending control; nothing else is inferred.
+ */
+export function deriveTriageRiskContext(
+  message: string,
+  pendingControl: TriagePendingControl = 'NONE',
+): TriageRiskContext {
+  const { verbs } = classifyActionIntent(message);
+  let effect: TriageEffectRisk = 'NONE';
+  if (verbs.some((v) => DESTRUCTIVE_ACTION_VERBS.has(v))) {
+    effect = 'DESTRUCTIVE';
+  } else if (verbs.some((v) => MATERIAL_ACTION_VERBS.has(v))) {
+    effect = 'MATERIAL';
+  }
+  return { effect, pendingControl };
+}
+
 @Injectable()
 export class CognitiveTriageService {
   private readonly logger = new Logger(CognitiveTriageService.name);
@@ -128,7 +165,7 @@ export class CognitiveTriageService {
     text: string,
     hasAttachments = false,
     sight: ModuleSight = NO_MODULE_SIGHT,
-    riskContext?: CognitiveRiskContext,
+    riskContext?: TriageRiskContext,
   ): TriageVerdict {
     try {
       return this.grade(businessId, text, hasAttachments, sight, riskContext);
@@ -136,7 +173,7 @@ export class CognitiveTriageService {
       this.logger.warn(
         `[triage] fell back to standard: ${err instanceof Error ? err.message : String(err)}`,
       );
-      return this.fallback();
+      return this.fallback(riskContext);
     }
   }
 
@@ -145,9 +182,9 @@ export class CognitiveTriageService {
     text: string,
     hasAttachments: boolean,
     sight: ModuleSight,
-    riskContext?: CognitiveRiskContext,
+    riskContext?: TriageRiskContext,
   ): TriageVerdict {
-    if (!this.router) return this.fallback();
+    if (!this.router) return this.fallback(riskContext);
 
     const dimensions = this.router.classifyDimensions(text.toLowerCase());
 
@@ -177,10 +214,15 @@ export class CognitiveTriageService {
     // trivial reason, so it floors the message out of reflex.
     if (hasAttachments) score += 1;
 
-    // BG-2 risk floor: pending confirmations, destructive effects, or
-    // contradictory evidence always recruit at least System 2 (`standard`).
+    // BG-2 + RR-TRIAGE-RISK-FLOOR: pending controls, destructive effects,
+    // material effects, or contradictory evidence never reflex; MATERIAL or
+    // DESTRUCTIVE effect floors to at least `deliberate` (floors only raise).
+    const requiresDeliberateFloor =
+      riskContext?.effect === 'MATERIAL' || riskContext?.effect === 'DESTRUCTIVE';
     const hasRiskFloor = Boolean(
-      riskContext?.hasPendingConfirmation ||
+      requiresDeliberateFloor ||
+        (riskContext?.pendingControl !== undefined && riskContext.pendingControl !== 'NONE') ||
+        riskContext?.hasPendingConfirmation ||
         riskContext?.destructiveEffect ||
         riskContext?.contradictoryEvidence,
     );
@@ -191,7 +233,8 @@ export class CognitiveTriageService {
     const arousal = this.arousalFor(businessId, sight, now);
     score = score * arousal;
 
-    const tier = this.tierFor(score, dimensions, hasAttachments, text, hasRiskFloor);
+    const baseTier = this.tierFor(score, dimensions, hasAttachments, text, hasRiskFloor);
+    const tier: EffortTier = requiresDeliberateFloor ? 'deliberate' : baseTier;
 
     return {
       tier,
@@ -200,7 +243,7 @@ export class CognitiveTriageService {
       ...TIER_PARAMS[tier],
       standingContext: this.standingContext(businessId, sight, now),
       arousal: Math.round(arousal * 100) / 100,
-      reason: this.reasonFor(tier, dimensions, arousal),
+      reason: this.reasonFor(tier, dimensions, arousal, riskContext),
       dimensions,
     };
   }
@@ -264,7 +307,7 @@ export class CognitiveTriageService {
     if (!this.endocrine) return 1;
     try {
       return this.endocrine.effortMultiplier(businessId, now, sight);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       return 1;
     }
   }
@@ -371,21 +414,21 @@ export class CognitiveTriageService {
     let body = null;
     try {
       body = this.interoception?.peekBody(businessId) ?? null;
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* body state is framing, never required */
     }
 
     try {
       const hormones = this.endocrine?.describeForPrompt(businessId, now, sight);
       if (hormones) parts.push(hormones);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* disposition is framing, never required */
     }
 
     try {
       const described = body ? this.interoception?.describeForPrompt(body) : null;
       if (described) parts.push(described);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* body state is framing, never required */
     }
 
@@ -396,7 +439,7 @@ export class CognitiveTriageService {
       // so at 3am the detection was simply discarded.
       const threats = this.immune?.describeForPrompt(businessId) ?? null;
       if (threats) parts.push(threats);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* immune state is framing, never required */
     }
 
@@ -407,7 +450,7 @@ export class CognitiveTriageService {
       // that a tone preference does not.
       const concerns = this.salience?.describeForPrompt(businessId, now, sight) ?? null;
       if (concerns) parts.push(concerns);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* counted facts are framing too — never required */
     }
 
@@ -418,7 +461,7 @@ export class CognitiveTriageService {
       // anything further to say.
       const style = this.epigenetics?.describeForPrompt(businessId) ?? null;
       if (style) parts.push(style);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* expression is framing, never required */
     }
 
@@ -427,7 +470,7 @@ export class CognitiveTriageService {
       // every hormone above this line is addressed to KEY itself.
       const team = this.incentive?.describeForPrompt(businessId) ?? null;
       if (team) parts.push(team);
-    } catch {
+    } catch (err) { this.logger.warn(`[cognitive-triage.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
       /* team contribution is framing, never required */
     }
 
@@ -470,23 +513,42 @@ export class CognitiveTriageService {
   }
 
 
-  private reasonFor(tier: EffortTier, d: QueryDimensions, arousal: number): string {
+  private reasonFor(
+    tier: EffortTier,
+    d: QueryDimensions,
+    arousal: number,
+    riskContext?: TriageRiskContext,
+  ): string {
     const base = `${d.complexity}/${d.dataRequirement}/${d.timeHorizon} in ${d.domain}`;
     const stress = arousal > 1.05 ? `, arousal ${arousal.toFixed(2)}` : '';
-    return `${tier}: ${base}${stress}`;
+    const riskParts: string[] = [];
+    if (riskContext?.effect && riskContext.effect !== 'NONE') riskParts.push(`effect=${riskContext.effect}`);
+    if (riskContext?.pendingControl && riskContext.pendingControl !== 'NONE') {
+      riskParts.push(`pending=${riskContext.pendingControl}`);
+    }
+    const risk = riskParts.length > 0 ? `, risk(${riskParts.join(',')})` : '';
+    return `${tier}: ${base}${stress}${risk}`;
   }
 
-  /** Today's behaviour, exactly. */
-  private fallback(): TriageVerdict {
+  /** Today's behaviour, raised to the deliberate floor when riskContext requires it. */
+  private fallback(riskContext?: TriageRiskContext): TriageVerdict {
+    const requiresDeliberateFloor =
+      riskContext?.effect === 'MATERIAL' || riskContext?.effect === 'DESTRUCTIVE';
+    const tier: EffortTier = requiresDeliberateFloor ? 'deliberate' : 'standard';
+    const riskParts: string[] = [];
+    if (riskContext?.effect && riskContext.effect !== 'NONE') riskParts.push(`effect=${riskContext.effect}`);
+    if (riskContext?.pendingControl && riskContext.pendingControl !== 'NONE') {
+      riskParts.push(`pending=${riskContext.pendingControl}`);
+    }
+    const riskSuffix = riskParts.length > 0 ? `, risk(${riskParts.join(',')})` : '';
     return {
-      tier: 'standard',
+      tier,
       score: 0,
       taskCategory: 'tool-calling',
-      temperature: STANDARD_TEMPERATURE,
-      maxTokens: STANDARD_MAX_TOKENS,
+      ...TIER_PARAMS[tier],
       standingContext: null,
       arousal: 1,
-      reason: 'standard: triage unavailable',
+      reason: `${tier}: triage unavailable${riskSuffix}`,
       dimensions: {
         complexity: 'moderate',
         domain: 'general',

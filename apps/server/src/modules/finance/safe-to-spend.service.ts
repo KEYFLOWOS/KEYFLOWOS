@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { fromCents, toCents } from '../commerce/money';
+import { fromCents, toCents } from '../../core/commerce/money';
 import {
   CashPositionService,
   UNCODED_CURRENCY_LABEL,

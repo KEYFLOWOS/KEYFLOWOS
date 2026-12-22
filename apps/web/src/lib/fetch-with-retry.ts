@@ -114,7 +114,7 @@ async function isProviderUnavailable503(res: Response, budgetMs: number, onGiveU
   try {
     const text = await readSmallBody(res, budgetMs, onGiveUp);
     return text !== null && providerUnavailableCode(JSON.parse(text)) !== null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[fetch-with-retry] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return false;
   }
 }

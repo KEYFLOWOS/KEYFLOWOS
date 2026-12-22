@@ -23,10 +23,13 @@ const QUALIFIER_RE =
   /^\s*(?:\(\s*(?:-?[0-9][0-9.,]*\s*%|(?:last\s+)?[0-9]+(?:(?:\s*-\s*|\s+)(?:hrs?|hours?|mins?|minutes?|days?|wks?|weeks?|mos?|months?|yrs?|years?)|\s*[dhwmy]\b)|[^\s()0-9][^()0-9]{0,39})\s*\)|-?[0-9][0-9.,]*\s*%|(?:last\s+)?[0-9]+(?:(?:\s*-\s*|\s+)(?:hrs?|hours?|mins?|minutes?|days?|wks?|weeks?|mos?|months?|yrs?|years?)|[dhwmy])\b)/i;
 
 const AMOUNT_WITH_CURRENCY_RE =
-  /^[^0-9-]{0,40}?(?<s1>-)?\s*(?:(?<![A-Za-z])[A-Z]{3}\s*|[$€£]\s*)(?<s2>-)?\s*(?<amount>[0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\s*%)/;
+  /^[^0-9-—–]{0,40}?(?<s1>-)?\s*(?:(?<![A-Za-z])[A-Z]{3}\s*|[$€£]\s*)(?<s2>-)?\s*(?<amount>[0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\s*%)/;
 
 const AMOUNT_BARE_RE =
-  /^[^0-9-]{0,40}?(?<s1>-)?\s*(?<amount>[0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\s*%|\s*[DdHhWwMmYy]\b|(?:\s*-\s*|\s*)(?:[Hh](?:[Rr][Ss]?|[Oo][Uu][Rr][Ss]?)|[Mm](?:[Ii][Nn][Ss]?|[Ii][Nn][Uu][Tt][Ee][Ss]?|[Oo][Ss]?|[Oo][Nn][Tt][Hh][Ss]?)|[Dd][Aa][Yy][Ss]?|[Ww](?:[Kk][Ss]?|[Ee][Ee][Kk][Ss]?)|[Yy](?:[Rr][Ss]?|[Ee][Aa][Rr][Ss]?))\b)/;
+  /^[^0-9-—–]{0,40}?(?<s1>-)?\s*(?<amount>[0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![0-9]|[.,][0-9]|\s*%|\s*[DdHhWwMmYy]\b|(?:\s*-\s*|\s*)(?:[Hh](?:[Rr][Ss]?|[Oo][Uu][Rr][Ss]?)|[Mm](?:[Ii][Nn][Ss]?|[Ii][Nn][Uu][Tt][Ee][Ss]?|[Oo][Ss]?|[Oo][Nn][Tt][Hh][Ss]?)|[Dd][Aa][Yy][Ss]?|[Ww](?:[Kk][Ss]?|[Ee][Ee][Kk][Ss]?)|[Yy](?:[Rr][Ss]?|[Ee][Aa][Rr][Ss]?))\b)/;
+
+/** A tile showing an explicit unavailable placeholder ("— Not available") has no figure. */
+const UNAVAILABLE_TILE_RE = /^\s*:?\s*[—–]\s*Not available\b/i;
 
 export function amountAfter(text: string, label: RegExp): number | null {
   const baseFlags = label.flags.replace(/[gy]/g, "");
@@ -40,6 +43,7 @@ export function amountAfter(text: string, label: RegExp): number | null {
       if (!qm) break;
       rest = rest.slice(qm[0].length);
     }
+    if (UNAVAILABLE_TILE_RE.test(rest)) return null;
     const am = rest.match(AMOUNT_WITH_CURRENCY_RE) ?? rest.match(AMOUNT_BARE_RE);
     if (!am?.groups?.amount) continue;
     const value = Number(am.groups.amount.replace(/,/g, ""));
@@ -432,3 +436,41 @@ export function framingRefused(headers: Record<string, string | undefined>, fram
   if (xfo === "SAMEORIGIN") return framerUrl.origin !== pageOrigin;
   return false;
 }
+
+// ── untilStill animation classification (FU-E2E-UNTILSTILL-INFINITE-ANIMATION) ──
+
+/** Infinite animations on a descendant that are benign loading indicators, not layout motion. */
+export const SPINNER_ANIMATION_RE = /^(?:kf-)?(?:spin|pulse|ping|bounce|shimmer|skeleton)/i;
+
+export interface ObservedAnimation {
+  name: string;
+  playState: string;
+  pending: boolean;
+  infinite: boolean;
+  isSheetTarget: boolean;
+}
+
+/**
+ * Animations that still block interaction with a sheet/drawer:
+ *  - finished/idle animations are ignored;
+ *  - finite animations must finish;
+ *  - infinite animations are ignored ONLY when they are a known spinner/pulse on a descendant
+ *    (never when the sheet itself animates infinitely or a non-spinner loops without end).
+ */
+export function blockingAnimationLabels(animations: ObservedAnimation[]): string[] {
+  return animations
+    .filter((a) => {
+      if (a.playState === "finished" || a.playState === "idle") return false;
+      if (a.infinite) {
+        return a.isSheetTarget || !SPINNER_ANIMATION_RE.test(a.name);
+      }
+      return true;
+    })
+    .map((a) => {
+      const qualifiers = [a.playState];
+      if (a.pending) qualifiers.push("pending");
+      if (a.infinite) qualifiers.push("infinite");
+      return `${a.name || "animation"} (${qualifiers.join(", ")})`;
+    });
+}
+

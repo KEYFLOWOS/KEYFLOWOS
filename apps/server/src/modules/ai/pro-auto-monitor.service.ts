@@ -1,4 +1,4 @@
-import { Injectable, Logger, Inject, OnModuleInit, OnModuleDestroy, forwardRef, Optional } from '@nestjs/common';
+import { Injectable, Logger, Inject, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BusinessGraphService, BusinessGraphSnapshot } from './business-graph.service';
 import { AiOversightService, type AutonomySettings } from './ai-oversight.service';
@@ -76,7 +76,7 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
     @Inject(BusinessGraphService) private readonly businessGraph: BusinessGraphService,
     @Inject(AiOversightService) private readonly governance: AiOversightService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
-    @Inject(forwardRef(() => FlowOrchestratorService)) private readonly orchestrator: FlowOrchestratorService,
+    @Inject(FlowOrchestratorService) private readonly orchestrator: FlowOrchestratorService,
     @Optional()
     @Inject(KeyCortexApprovalOrchestratorService)
     private readonly approvalOrchestrator?: KeyCortexApprovalOrchestratorService,

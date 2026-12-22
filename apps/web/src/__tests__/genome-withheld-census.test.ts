@@ -81,22 +81,29 @@ const WITHHELD_FIELDS = [
   "executiveReadinessScore",
   "genomeStage",
   "sourceGenomeIntegrity",
+  "sourceExecutiveReadiness",
   "sourceGenomeStage",
   "currentGenomeIntegrity",
   "currentExecutiveReadiness",
   "currentGenomeStage",
+  "constitutionGenomeIntegrity",
+  "constitutionExecutiveReadiness",
+  "constitutionGenomeStage",
   "keyGenomeOverall",
   "keyGenomeReadiness",
   "keyGenomeConfidence",
   "channelDiversificationScore",
   "overallRisk",
   "blendedCac",
+  "leadVolumeEstimate",
+  "funnelConversionEstimate",
+  "sharePercent",
 ];
 const FIELD_RE = new RegExp(`\\b(${WITHHELD_FIELDS.join("|")})\\b`);
 
 /** Reviewed: files that name a withheld field without rendering it from a reader-projected response. */
 const ALLOWLIST: Record<string, string> = {
-  "lib/api/business-genome.ts": "response type declarations (GWC-01 checks them)",
+  "lib/api/business-genome/core-types.ts": "response type declarations (GWC-01 checks them)",
   "lib/api/intelligence.ts": "response type declarations (GWC-01 checks them)",
   "lib/api/business-command-center.ts": "response type declarations (GWC-01 checks them)",
   "lib/api/onboarding-concierge.ts":
@@ -121,11 +128,11 @@ function interfaceBody(source: string, name: string): string {
 describe("V1-GENOME-SURFACES-REVENUE: the withheld-genome census", () => {
   it("GWC-01 the web response types declare each withheld composite with | null", () => {
     const expectations: Array<[string, string, string[]]> = [
-      ["lib/api/business-genome.ts", "GenomeIntegrityResult", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
-      ["lib/api/business-genome.ts", "GenomeIntegritySummary", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
-      ["lib/api/business-genome.ts", "ConstitutionStaleness", ["currentGenomeIntegrity", "currentExecutiveReadiness", "currentGenomeStage"]],
-      ["lib/api/business-genome.ts", "GenomeMarketingGrowthSnapshot", ["channelDiversificationScore", "overallRisk", "blendedCac", "leadVolumeEstimate", "funnelConversionEstimate"]],
-      ["lib/api/business-genome.ts", "GenomeMarketingGrowthChannelMixItem", ["sharePercent"]],
+      ["lib/api/business-genome/core-types.ts", "GenomeIntegrityResult", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
+      ["lib/api/business-genome/core-types.ts", "GenomeIntegritySummary", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
+      ["lib/api/business-genome/core-types.ts", "ConstitutionStaleness", ["currentGenomeIntegrity", "currentExecutiveReadiness", "currentGenomeStage"]],
+      ["lib/api/business-genome/core-types.ts", "GenomeMarketingGrowthSnapshot", ["channelDiversificationScore", "overallRisk", "blendedCac", "leadVolumeEstimate", "funnelConversionEstimate"]],
+      ["lib/api/business-genome/core-types.ts", "GenomeMarketingGrowthChannelMixItem", ["sharePercent"]],
       ["lib/api/intelligence.ts", "BusinessExecutiveBrief", ["genomeIntegrity", "executiveReadinessScore", "genomeStage"]],
       ["lib/api/business-command-center.ts", "CommandCenterHealth", ["genomeIntegrity", "executiveReadinessScore", "genomeStage", "keyGenomeOverall", "keyGenomeReadiness", "keyGenomeConfidence"]],
       ["lib/api/business-command-center.ts", "CommandCenterGenome", ["integrity", "readiness", "stage"]],
@@ -176,5 +183,12 @@ describe("V1-GENOME-SURFACES-REVENUE: the withheld-genome census", () => {
       });
     }
     expect(offenders).toEqual([]);
+  });
+
+  it("GWC-04 (FU-GENOME-WEB-MINORS): profile page keeps blueprint completeness null as null instead of coercing to 0", () => {
+    const profilePage = files.find((f) => f.file === "app/app/profile/page.tsx");
+    expect(profilePage).toBeDefined();
+    expect(profilePage!.source).not.toMatch(/setBlueprintCompleteness\s*\([^)]*\|\|\s*0/);
+    expect(profilePage!.source).toMatch(/useState<number\s*\|\s*null>\(\s*null\s*\)/);
   });
 });

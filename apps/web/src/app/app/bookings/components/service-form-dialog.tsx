@@ -176,7 +176,7 @@ export function ServiceFormDialog({
       toast.success(editing ? "Service saved" : "Service created");
       onSaved(saved, !editing);
       onClose();
-    } catch {
+    } catch (__nfErr) { console.warn(`[service-form-dialog] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       const text = "Could not save the service. Please try again.";
       setRefusal(text);
       toast.error(text);

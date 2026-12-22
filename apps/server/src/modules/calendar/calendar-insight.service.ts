@@ -1,10 +1,12 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import {
   DailyPlanContract,
   WeeklyCapacityContract,
-} from '../ai/ai-output-contracts';
+} from '../../core/ai/ai-output-contracts';
 import {
   CalendarQueryService,
   ReturnedEvent,
@@ -32,7 +34,7 @@ export class CalendarInsightService {
     @Inject(CalendarQueryService) private readonly query: CalendarQueryService,
     @Inject(CalendarConflictService)
     private readonly conflicts: CalendarConflictService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   // ----- Cache helpers ------------------------------------------------
@@ -397,7 +399,7 @@ Use the byDay totals provided as ground truth. Add 1-3 recommendations to balanc
       const fence = cleaned.match(/^```(?:json)?\s*\n?([\s\S]*?)\n?\s*```$/);
       if (fence) cleaned = fence[1].trim();
       return JSON.parse(cleaned);
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[calendar-insight.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }

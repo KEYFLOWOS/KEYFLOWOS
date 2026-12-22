@@ -178,6 +178,7 @@ describe('Commerce public quote e2e', () => {
     prisma.quotes = [];
     crm.logContactEvent.mockClear();
     emitSpy = vi.spyOn(events, 'emit');
+    emitSpy.mockClear();
   });
 
   function seedQuote(overrides: Partial<QuoteRow> = {}): QuoteRow {
@@ -300,6 +301,7 @@ describe('Commerce public quote e2e', () => {
       .post('/commerce/public/quotes/tok_active/reject')
       .send({ reason: 'late' });
     expect(reject.status).toBe(400);
+    expect(reject.body?.message).toMatch(/expired/i);
 
     expect(emitSpy.mock.calls.some((c) => c[0] === 'quote.accepted')).toBe(false);
     expect(emitSpy.mock.calls.some((c) => c[0] === 'quote.rejected')).toBe(false);

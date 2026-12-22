@@ -133,7 +133,7 @@ function SecretField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-all"
+          className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-colors"
         />
         {showToggle && (
           <button
@@ -216,7 +216,7 @@ function WriteOnlySecretField({
             value={state.draft}
             onChange={(e) => onDraft(e.target.value)}
             placeholder={state.configured ? "Enter a new value to replace the saved one" : placeholder}
-            className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-all"
+            className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-colors"
           />
           <button
             type="button"
@@ -276,7 +276,7 @@ function TextField({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           rows={3}
-          className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-all resize-none"
+          className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-colors resize-none"
         />
       ) : (
         <input
@@ -284,7 +284,7 @@ function TextField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-all"
+          className="w-full rounded-xl border border-[hsl(var(--kf-border))]/60 bg-[hsl(var(--kf-surface))]/50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/60 transition-colors"
         />
       )}
     </div>

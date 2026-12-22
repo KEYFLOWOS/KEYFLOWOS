@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "version": "1.0.0",
+  "ownerDecisions": ["LC-D40a", "LC-D42", "D-331", "D-403"],
+  "description": "Canonical 10-rule machine-enforced contract for every KEYFLOWOS R&D dossier. Enforced fail-closed by scripts/rd/validate-rd-dossier.mjs and scripts/agent-memory/tests/rd-process-enforcement.spec.mjs.",
+  "enums": {
+    "evidenceTier": ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"],
+    "reviewDepth": [
+      "ABSTRACT_INSPECTED",
+      "BIBLIOGRAPHIC_ONLY",
+      "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "NORMATIVE_SPEC_INSPECTED",
+      "CODE_OR_SPEC_VERIFIED",
+      "EMPIRICAL_REPLICATION",
+      "FULL_PAPER_AND_CODE_VERIFIED"
+    ],
+    "promotionQualifiedReviewDepths": [
+      "NORMATIVE_SPEC_INSPECTED",
+      "CODE_OR_SPEC_VERIFIED",
+      "EMPIRICAL_REPLICATION",
+      "FULL_PAPER_AND_CODE_VERIFIED"
+    ],
+    "reproducibilityStatus": [
+      "NOT_RUN",
+      "CONCEPTUAL_ONLY",
+      "REPRODUCED_LOCALLY",
+      "REPRODUCED_IN_CI"
+    ],
+    "replicabilityStatus": [
+      "NOT_RUN",
+      "HOLDOUT_VERIFIED",
+      "PRODUCTION_REPLICATED"
+    ],
+    "convergenceClassification": [
+      "SAME",
+      "SPECIALIZATION",
+      "RELATED_DISTINCT",
+      "IMPLEMENTATION_ALIAS",
+      "HISTORICAL",
+      "GENUINELY_NEW",
+      "CONTRADICTORY",
+      "LOW_VALUE",
+      "UNSAFE_OR_INCOMPATIBLE"
+    ],
+    "disposition": [
+      "REFERENCE",
+      "INSPIRATION",
+      "ADAPT",
+      "ADOPT",
+      "REJECT",
+      "UNRESOLVED"
+    ],
+    "verdict": [
+      "REJECT",
+      "DEFER",
+      "RESEARCH",
+      "PROTOTYPE",
+      "TARGET-CANDIDATE",
+      "ACCEPTED-DIRECTION"
+    ],
+    "innovationQualityGates": [
+      "distinctValue",
+      "invariantPreserving",
+      "explainable",
+      "bounded",
+      "recoverable",
+      "measurable",
+      "composable",
+      "reversible"
+    ],
+    "layeredAssessmentKeys": ["L0", "L1", "L2", "L3", "L4", "L5", "L6"]
+  },
+  "rules": [
+    {
+      "id": "RD-R01",
+      "name": "Exact Commit Anchor & L0 Codebase Reality",
+      "requirement": "Valid 7-40 hex origin/main SHA + non-empty l0Reality.summary + >= 1 existing checkedPaths."
+    },
+    {
+      "id": "RD-R02",
+      "name": "Anti-Duplication Seam Scan",
+      "requirement": "Explicit scan over CCA engines (E01-E10), ONTOLOGY.json concepts, and existing repo seams with reuseDecision."
+    },
+    {
+      "id": "RD-R03",
+      "name": "Primary Source Provenance & Review-Depth Lock",
+      "requirement": ">= 2 primary sources with valid identifiers (DOI/arXiv/RFC/ISO/W3C/ISBN/REPO/URL), evidenceTier 1..7, license, reviewDepth, reproducibilityStatus, replicabilityStatus; dossiers at >= T4 MUST include >= 1 promotion-qualified reviewDepth source (blocks Abstract-only promotion)."
+    },
+    {
+      "id": "RD-R04",
+      "name": "Three-Horizon Anti-Normalization (H1/H2/H3) & L0-L6 Layers",
+      "requirement": "All 3 horizons (including non-empty h1Floor.whyInsufficient) and all 7 layeredAssessment entries (L0..L6) required."
+    },
+    {
+      "id": "RD-R05",
+      "name": "Convergence Classification, Disposition & Rejected-Path Memory",
+      "requirement": "Canonical 9-class convergenceClassification, 6-class disposition, 6-class verdict, plus >= 1 rejectedPaths entry with option and technical reason."
+    },
+    {
+      "id": "RD-R06",
+      "name": "All 8 Innovation Quality Gates",
+      "requirement": "All 8 gates declare boolean passed + non-empty rationale; any failed gate blocks verdict=ACCEPTED-DIRECTION."
+    },
+    {
+      "id": "RD-R07",
+      "name": "Deterministic-First (LC-D40a), Formal Invariants & Failure Modes",
+      "requirement": "Explicit zeroLlmPath, llmEscalationCondition, >= 1 formal invariant, and >= 1 concrete failure mode."
+    },
+    {
+      "id": "RD-R08",
+      "name": "Pre-Coding Negative & Bypass Controls",
+      "requirement": ">= 2 explicit negative/bypass controls with id, attackOrMutation, and expectedFailure."
+    },
+    {
+      "id": "RD-R09",
+      "name": "Honest T0-T8 Evidence Ladder Cross-Checked Against Live Repo & CI",
+      "requirement": ">= T3 requires existing codePaths; >= T4 requires >= 1 live non-test caller or gating CI execution; >= T5 requires ciGatePaths wired in .github/workflows/; >= T6 requires independentAuditRef + existing negativeControlTestPaths; >= T7 requires humanSignedProdReceipt (no agent self-certification)."
+    },
+    {
+      "id": "RD-R10",
+      "name": "Evaluator Separation & Digest Integrity",
+      "requirement": "selfModificationForbidden === true, >= 1 existing evaluatorPaths, and live SHA-256 verification whenever evaluatorSha256 is declared."
+    }
+  ]
+}

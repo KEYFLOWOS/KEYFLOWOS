@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { KeyInboxService } from './key-inbox.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import type { AiUsagePort } from '../../core/ports/ai-usage.port';
 import { KeyInboxActionService } from './key-inbox-action.service';
 import { KeyInboxAnalysisService } from './key-inbox-analysis.service';
 import { KeyInboxTemporalEmitterService } from './key-inbox-temporal-emitter.service';
@@ -50,7 +50,7 @@ describe('KeyInboxService genome signal pipeline', () => {
       analysisService as unknown as KeyInboxAnalysisService,
       actionService as unknown as KeyInboxActionService,
       temporalEmitter as unknown as KeyInboxTemporalEmitterService,
-      {} as AiUsageService,
+      {} as AiUsagePort,
       {} as KeyInboxReplySenderService,
       genomeSignal as unknown as GenomeSignalService,
     );

@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { lineAmount } from './money';
 
 export type TimeCostRefType = 'INVOICE' | 'QUOTE' | 'BOOKING' | 'PROJECT' | 'ORDER';
 
@@ -54,7 +55,7 @@ export class TimeCostService {
 
   private toCostAmount(minutes: number, costRate: number | null | undefined): number | null {
     if (costRate === null || costRate === undefined || !Number.isFinite(costRate)) return null;
-    return Math.round((minutes / 60) * costRate * 100) / 100;
+    return lineAmount(minutes / 60, costRate);
   }
 
   private async assertRef(businessId: string, refType: TimeCostRefType, refId: string): Promise<void> {

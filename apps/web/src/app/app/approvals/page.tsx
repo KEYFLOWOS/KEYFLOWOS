@@ -130,7 +130,11 @@ export default function ApprovalsPage() {
     if (!businessId) return;
     if (!confirm("Delete this approval request?")) return;
     try {
-      await deleteApprovalRequest(businessId, id);
+      const res = await deleteApprovalRequest(businessId, id);
+      if (res?.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Approval request deleted");
       load();
     } catch {
@@ -145,7 +149,7 @@ export default function ApprovalsPage() {
     const fd = new FormData(form);
     setCreating(true);
     try {
-      await createApprovalRequest(businessId, {
+      const res = await createApprovalRequest(businessId, {
         requestType: (fd.get("type") as string) || "general",
         title: fd.get("title") as string,
         description: (fd.get("description") as string) || undefined,
@@ -155,6 +159,10 @@ export default function ApprovalsPage() {
           .filter(Boolean)
           .map((approverId, index) => ({ stepOrder: index, approverId })),
       });
+      if (res?.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Approval request created");
       setShowCreate(false);
       load();
@@ -310,7 +318,7 @@ export default function ApprovalsPage() {
             <h3 className="text-lg font-medium">No approval requests</h3>
           </div>
         ) : (
-          <div className="border rounded-xl overflow-hidden">
+          <div className="border rounded-xl overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-muted/50">
                 <tr>

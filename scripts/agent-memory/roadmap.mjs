@@ -4,9 +4,10 @@
 // speed measured from main's history. Writes docs/reconstruction/handoff/ROADMAP.md and ROADMAP.json.
 //
 //   node scripts/agent-memory/roadmap.mjs            write both files (run status.mjs first)
+//   node scripts/agent-memory/roadmap.mjs --check    exit 1 when the files on disk are stale (writes nothing)
 //   node scripts/agent-memory/roadmap.mjs --stdout   print the Markdown, write nothing
 //   --today YYYY-MM-DD                               project from this date (default: main's commit date)
-import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -241,9 +242,17 @@ function main() {
   const ti = args.indexOf('--today');
   const today = ti >= 0 ? args[ti + 1] : execFileSync('git', ['log', '-1', '--format=%cs', 'origin/main'], { cwd: root, encoding: 'utf8' }).trim();
   const r = buildRoadmap({ v1Status, plan, ledger, unlocks, weeks: weeklyPoints(log, sizeById), today });
+  const json = `${JSON.stringify(r, null, 1)}\n`;
   const md = renderRoadmapMd(r);
+  if (args.includes('--check')) {
+    const jp = join(root, OUT_JSON);
+    const mp = join(root, OUT_MD);
+    const ok = existsSync(jp) && readFileSync(jp, 'utf8') === json && existsSync(mp) && readFileSync(mp, 'utf8') === md;
+    console.log(ok ? 'ROADMAP is current.' : 'ROADMAP is stale: run node scripts/agent-memory/roadmap.mjs');
+    process.exit(ok ? 0 : 1);
+  }
   if (args.includes('--stdout')) { process.stdout.write(md); return; }
-  writeFileSync(join(root, OUT_JSON), `${JSON.stringify(r, null, 1)}\n`);
+  writeFileSync(join(root, OUT_JSON), json);
   writeFileSync(join(root, OUT_MD), md);
   console.log(`roadmap: ${r.total.points_remaining} points to go; speed ${r.speed.low}-${r.speed.high}/week; last window ${r.milestones.at(-1).window?.latest ?? '-'}`);
 }

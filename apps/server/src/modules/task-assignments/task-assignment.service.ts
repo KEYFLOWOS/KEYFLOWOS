@@ -1,7 +1,9 @@
+import { Logger as __KfNfLogger , Optional } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { BusinessEventService } from '../business-events/business-event.service';
+import { BUSINESS_EVENT_PORT, type BusinessEventPort } from '../../core/ports/platform-ports';
 
 export const TASK_TYPES = ['ContactTask', 'ProjectTask', 'AutopilotTask'] as const;
 export const ASSIGNABLE_TYPES = ['User', 'StaffMember', 'Contractor', 'KeyflowStaff', 'KEY'] as const;
@@ -89,7 +91,7 @@ export class TaskAssignmentService {
   private static readonly MAX_WORKLOAD_SCAN = 2000;
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(BusinessEventService) private readonly events: BusinessEventService,
+    @Optional() @Inject(BUSINESS_EVENT_PORT) private readonly events: BusinessEventPort | undefined,
     @Inject(EventEmitter2) private readonly emitter: EventEmitter2,
   ) {}
 
@@ -436,7 +438,7 @@ export class TaskAssignmentService {
         return (await this.prisma.client.autopilotTask.findMany({ where, select })).map((t) => t.id);
       }
       return [];
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[task-assignment.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }
@@ -671,7 +673,7 @@ export class TaskAssignmentService {
         return task?.businessId ?? null;
       }
       return null;
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[task-assignment.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return null;
     }
   }
@@ -682,7 +684,7 @@ export class TaskAssignmentService {
     subjectId: string,
   ) {
     try {
-      await this.events.emit({
+      await this.events?.emit({
         businessId: '', // Will be filled by interceptor or caller
         eventType,
         subjectType: 'task_assignment',

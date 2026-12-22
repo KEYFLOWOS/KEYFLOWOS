@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { apiGet, apiPatch, apiPost } from "@/lib/api";
+import { answerFromThrown, readState, refusalMessage, showRefusal } from "@/lib/failure-kit";
 
 interface DelegationLoop {
   id: string;
@@ -103,10 +104,17 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
     try {
       setError(null);
       const res = await apiGet<DelegationLoop[]>(`/autopilot/businesses/${businessId}/loops`);
-      if (res.data) setLoops(res.data);
-      if (res.error) setError(res.error);
-    } catch {
-      setError("Failed to load delegation loops");
+      const state = readState(res, { what: "delegation loops" });
+      if (state.kind === "ok") {
+        setLoops(res.data ?? []);
+      } else {
+        setError(state.message);
+      }
+    } catch (__nfErr) {
+      console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what: "load delegation loops" });
+      setError(refusalMessage(ans, { what: "load delegation loops" }));
     } finally {
       setLoading(false);
     }
@@ -119,11 +127,21 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
       try {
         const res = await apiGet<DelegationLoop[]>(`/autopilot/businesses/${businessId}/loops`);
         if (!cancelled) {
-          if (res.data) setLoops(res.data);
-          setError(res.error ?? null);
+          const state = readState(res, { what: "delegation loops" });
+          if (state.kind === "ok") {
+            setLoops(res.data ?? []);
+            setError(null);
+          } else {
+            setError(state.message);
+          }
         }
-      } catch {
-        if (!cancelled) setError("Failed to load delegation loops");
+      } catch (__nfErr) {
+        console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+        if (!cancelled) {
+          const ans = answerFromThrown(__nfErr);
+          showRefusal(ans, { what: "load delegation loops" });
+          setError(refusalMessage(ans, { what: "load delegation loops" }));
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -136,13 +154,22 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
   const toggleLoop = async (loopId: string, enabled: boolean) => {
     if (!businessId) return;
     setTogglingLoops((prev) => new Set(prev).add(loopId));
+    setError(null);
+    const what = enabled ? "enable delegation loop" : "disable delegation loop";
     try {
       const res = await apiPatch<DelegationLoop>(`/autopilot/businesses/${businessId}/loops/${loopId}`, { enabled });
+      if (showRefusal(res, { what })) {
+        setError(refusalMessage(res, { what }));
+        return;
+      }
       if (res.data) {
         setLoops((prev) => prev.map((l) => (l.id === loopId ? { ...l, ...res.data! } : l)));
       }
-    } catch {
-      setError("Failed to toggle loop");
+    } catch (__nfErr) {
+      console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what });
+      setError(refusalMessage(ans, { what }));
     } finally {
       setTogglingLoops((prev) => {
         const next = new Set(prev);
@@ -155,14 +182,22 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
   const runNow = async (loopId: string) => {
     if (!businessId) return;
     setRunningLoops((prev) => new Set(prev).add(loopId));
+    setError(null);
     try {
-      await apiPost<{ runId: string; status: string; itemsMatched: number; actionsCreated: number }>({
+      const res = await apiPost<{ runId: string; status: string; itemsMatched: number; actionsCreated: number }>({
         path: `/autopilot/businesses/${businessId}/loops/${loopId}/run`,
         body: {},
       });
+      if (showRefusal(res, { what: "run delegation loop" })) {
+        setError(refusalMessage(res, { what: "run delegation loop" }));
+        return;
+      }
       await fetchLoops();
-    } catch {
-      setError("Failed to run loop");
+    } catch (__nfErr) {
+      console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what: "run delegation loop" });
+      setError(refusalMessage(ans, { what: "run delegation loop" }));
     } finally {
       setRunningLoops((prev) => {
         const next = new Set(prev);
@@ -181,11 +216,18 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
     setExpandedLoop(loopId);
     try {
       const res = await apiGet<LoopRun[]>(`/autopilot/businesses/${businessId}/loops/${loopId}/runs?limit=10`);
-      if (res.data) {
+      const state = readState(res, { what: "loop run history" });
+      if (state.kind === "ok" && res.data) {
         setRunHistory((prev) => ({ ...prev, [loopId]: res.data! }));
+      } else if (state.kind !== "ok") {
+        showRefusal(res, { what: "load loop run history" });
+        setError(state.message);
       }
-    } catch {
-      setError("Failed to load run history");
+    } catch (__nfErr) {
+      console.warn(`[autopilot-loops] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      const ans = answerFromThrown(__nfErr);
+      showRefusal(ans, { what: "load loop run history" });
+      setError(refusalMessage(ans, { what: "load loop run history" }));
     }
   };
 
@@ -197,7 +239,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
     );
   }
 
-  if (loops.length === 0) {
+  if (loops.length === 0 && !error) {
     return (
       <div className="text-center py-16 text-muted-foreground">
         No delegation loops available.
@@ -208,7 +250,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
   return (
     <div className="space-y-3">
       {error && (
-        <div className="flex items-center gap-2 px-3 py-2 rounded-md border border-red-500/30 bg-red-500/10 text-red-400 text-xs">
+        <div role="alert" className="flex items-center gap-2 px-3 py-2 rounded-md border border-red-500/30 bg-red-500/10 text-red-400 text-xs">
           <XCircle className="h-3.5 w-3.5 flex-shrink-0" />
           <span>{error}</span>
           <button onClick={() => setError(null)} className="ml-auto text-red-400/70 hover:text-red-400">×</button>
@@ -289,6 +331,7 @@ export function AutopilotLoops({ businessId }: { businessId: string | null }) {
                   <button
                     onClick={() => toggleLoop(loop.id, !loop.enabled)}
                     disabled={isToggling}
+                    aria-label={loop.enabled ? "Disable loop" : "Enable loop"}
                     className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
                       loop.enabled ? "bg-primary" : "bg-muted"
                     }`}

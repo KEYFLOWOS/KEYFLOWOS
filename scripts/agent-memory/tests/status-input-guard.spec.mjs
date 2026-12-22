@@ -139,9 +139,41 @@ test('SIG-05: every derivation the status can emit has a legend entry', () => {
     const d = lib.applyVerification({ id: 'X', status: 'todo', derived_from: base, uncertain: false }, { id: 'X', verdict: 'PARTIAL' });
     assert.ok(legend[d.derived_from], `legend entry for ${d.derived_from}`);
   }
+  // FU-STATUS-LEGEND-ONE-SIDE: code-commit-one-side and code-commit-subject can combine with all four verdicts.
+  for (const base of ['code-commit-one-side', 'code-commit-subject']) {
+    for (const verdict of ['VERIFIED', 'PARTIAL', 'MOOT', 'NOT_FOUND']) {
+      const d = lib.applyVerification(
+        { id: 'X', status: base === 'code-commit-one-side' ? 'in-progress' : 'done', derived_from: base, uncertain: true },
+        { id: 'X', verdict },
+      );
+      assert.ok(legend[d.derived_from], `legend entry for ${d.derived_from}`);
+    }
+  }
   for (const p of status.packets) {
     const base = p.derived_from.replace(JOURNEY_SUFFIX, '');
     assert.ok(legend[base], `${p.id}: legend entry for ${base}`);
+  }
+});
+
+test('SIG-08: every direct git invocation that decides packet status passes --no-replace-objects (FU-SRD-NO-REPLACE-OBJECTS)', () => {
+  const checkedFiles = [
+    'scripts/agent-memory/git.mjs',
+    'scripts/agent-memory/status.mjs',
+    'scripts/agent-memory/journey-census.mjs',
+  ];
+  const directGitCall = /(?:execFileSync|spawnSync)\(\s*'git'\s*,\s*\[([^\]]+)\]/g;
+  for (const rel of checkedFiles) {
+    const src = fs.readFileSync(path.join(root, rel), 'utf8');
+    let match;
+    let count = 0;
+    while ((match = directGitCall.exec(src)) !== null) {
+      count += 1;
+      assert.ok(
+        match[1].includes('--no-replace-objects'),
+        `${rel}: direct git invocation missing --no-replace-objects: [${match[1].trim()}]`,
+      );
+    }
+    assert.ok(count > 0, `${rel}: expected at least one direct git invocation`);
   }
 });
 

@@ -67,5 +67,9 @@ installConsoleErrorRecorder();
 let lastFile: string | undefined;
 const testFile = () => (lastFile = expectState.getState().testPath ?? lastFile);
 beforeEach(() => startTest(testFile()));
+// TEST-FAKE-TIMERS-RESET (FU-L-007): restore real timers after every test so a failing assertion never leaks fake timers.
+afterEach(() => {
+  if (vi.isFakeTimers()) vi.useRealTimers();
+});
 afterEach(() => endTestCheck(testFile()));
 afterAll(() => endFileCheck(testFile()));

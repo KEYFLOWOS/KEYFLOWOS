@@ -295,6 +295,7 @@ export default function SequenceAnalyticsPage() {
                 No attributed deals in this period.
               </p>
             ) : (
+              <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead className="text-muted-foreground">
                   <tr className="text-left">
@@ -322,6 +323,7 @@ export default function SequenceAnalyticsPage() {
                   })}
                 </tbody>
               </table>
+              </div>
             )}
           </Card>
         </div>

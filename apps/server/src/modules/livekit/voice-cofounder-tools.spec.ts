@@ -232,4 +232,55 @@ describe('UK-01: Voice KEY Co-Founder tools & fail-closed controls', () => {
     expect(price.output).toBeGreaterThan(0);
     expect(AI_CREDIT_COSTS.voice_realtime_session).toBe(3);
   });
+
+  it('Wave 2A: unmatched roomName never overwrites a prior VoiceSession row, deduplicates rapid turns, and retries billing after transient DB failure', async () => {
+    const db = makeDb();
+    db.voiceSession.findMany = vi.fn().mockResolvedValue([
+      { id: 'vs_older_call', commandItems: [{ roomName: 'key-voice-other-room' }] },
+    ]);
+    db.voiceSession.updateMany = vi.fn().mockResolvedValue({ count: 1 });
+
+    const orphanRecorder = new VoiceTranscriptRecorder({
+      businessId: 'biz_a',
+      sessionId: null,
+      roomName: 'key-voice-unmatched',
+      model: 'gpt-realtime',
+    });
+    const t0 = new Date('2026-12-17T10:00:00Z');
+    orphanRecorder.recordTurn('USER', 'Hello KEY', t0);
+    orphanRecorder.recordTurn('USER', 'Hello KEY', new Date(t0.getTime() + 500));
+    expect(orphanRecorder.getTurns()).toHaveLength(1);
+
+    const orphanRes = await orphanRecorder.persist(db, { finalize: false });
+    expect(orphanRes.persistedSessionId).toBeNull();
+    expect(db.voiceSession.update).not.toHaveBeenCalled();
+    expect(db.voiceSession.updateMany).not.toHaveBeenCalled();
+
+    // Transient aiUsageLog error must NOT permanently drop billing metering
+    const billingDb = makeDb();
+    billingDb.voiceSession.updateMany = vi.fn().mockResolvedValue({ count: 1 });
+    (billingDb.aiUsageLog!.create as ReturnType<typeof vi.fn>)
+      .mockRejectedValueOnce(new Error('transient connection reset'))
+      .mockResolvedValueOnce({ id: 'usage_retry_ok' });
+
+    const billingRecorder = new VoiceTranscriptRecorder({
+      businessId: 'biz_a',
+      sessionId: 'vs_123',
+      model: 'gpt-realtime',
+    });
+    await expect(billingRecorder.persist(billingDb, { finalize: true })).rejects.toThrow('transient connection reset');
+    const retry = await billingRecorder.persist(billingDb, { finalize: true });
+    expect(retry.usageLogged).toBe(true);
+    expect(billingDb.voiceSession.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: 'vs_123', businessId: 'biz_a' } }),
+    );
+  });
+
+  it('Wave 2A: recallBusinessMemory excludes RESTRICTED/SECRET_BEARING at the Prisma query layer', async () => {
+    const db = makeDb();
+    await recallBusinessMemory(db, { businessId: 'biz_a', env: {} }, 'deposit');
+    const whereArg = (db.aiMemory!.findMany as ReturnType<typeof vi.fn>).mock.calls[0][0].where;
+    expect(whereArg.businessId).toBe('biz_a');
+    expect(whereArg.dataClass?.notIn).toEqual(expect.arrayContaining(['SECRET_BEARING', 'RESTRICTED']));
+  });
 });

@@ -95,7 +95,10 @@ function makeAiUsage(gateway: ModelGatewayService) {
   } as never;
   const templates = { resolveTemplate: vi.fn().mockResolvedValue(null) } as never;
   const svc = new AiUsageService(prisma, subs, templates, gateway);
-  vi.spyOn(svc as never, 'assertCreditsFor').mockImplementation(async () => {
+  vi.spyOn(
+    svc as unknown as Record<string, (...args: unknown[]) => Promise<void>>,
+    'assertCreditsFor',
+  ).mockImplementation(async () => {
     await checkCredits('biz_1', 1);
   });
   return { svc, checkCredits };
@@ -787,7 +790,10 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     const gateway = makeGateway();
     const msgs = [{ role: 'user' as const, content: 'draft email' }];
 
-    const openaiSpy = vi.spyOn(gateway as never, 'callOpenAi').mockImplementation(async () => {
+    const openaiSpy = vi.spyOn(
+      gateway as unknown as Record<string, (...args: unknown[]) => Promise<unknown>>,
+      'callOpenAi',
+    ).mockImplementation(async () => {
       throw new ModelAuthorizationDeniedException('DETERMINISTIC_MECHANISM_REQUIRED', 'Mid-flight policy denial');
     });
     const anthropicSpy = vi.spyOn(gateway as never, 'callAnthropic');
@@ -812,7 +818,10 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     const gateway = makeGateway();
     const msgs = [{ role: 'user' as const, content: 'stream chat' }];
 
-    const openaiStreamSpy = vi.spyOn(gateway as never, 'streamOpenAi').mockImplementation(() => ({
+    const openaiStreamSpy = vi.spyOn(
+      gateway as unknown as Record<string, (...args: unknown[]) => unknown>,
+      'streamOpenAi',
+    ).mockImplementation(() => ({
       [Symbol.asyncIterator]() {
         return {
           async next() {

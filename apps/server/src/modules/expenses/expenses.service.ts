@@ -6,7 +6,8 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { ExpenseCreatedPayload } from '../../core/event-bus/events.types';
 import { ExpensePostingService } from '../finance/expense-posting.service';
 import { PostingService, normalizeCurrency } from '../finance/posting.service';
-import { moneyEquals, roundMoney, toCents } from '../commerce/money';
+import { beginOfZonedDay, endOfZonedDay, isDateOnly } from '../finance/ledger-balance.service';
+import { moneyEquals, roundMoney, toCents } from '../../core/commerce/money';
 import { TimelineService } from '../timeline/timeline.service';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { isSystemActor } from '../../core/auth/system-actor';
@@ -122,10 +123,24 @@ function addCalendarYears(ymd: ExpenseYmd, years: number): ExpenseYmd {
   };
 }
 
+function formatExpenseYmd(ymd: ExpenseYmd): string {
+  return `${String(ymd.year).padStart(4, '0')}-${String(ymd.month).padStart(2, '0')}-${String(ymd.day).padStart(2, '0')}`;
+}
+
+function resolveZonedRangeBound(raw: string, bound: 'start' | 'end', timeZone: string): Date {
+  const trimmed = raw.trim();
+  if (isDateOnly(trimmed)) {
+    if (bound === 'start') return beginOfZonedDay(trimmed, timeZone);
+    if (trimmed === '9999-12-31') return new Date(Date.UTC(9999, 11, 31, 23, 59, 59, 999));
+    return new Date(endOfZonedDay(trimmed, timeZone).getTime() - 1);
+  }
+  return new Date(trimmed);
+}
+
 function parseStrictDateInput(
   raw: unknown,
   fieldName: string,
-): { date: Date; calendarYmd?: ExpenseYmd } {
+): { date: Date; calendarYmd?: ExpenseYmd; calendarDay?: string } {
   if (raw instanceof Date) {
     if (!Number.isFinite(raw.getTime())) {
       throw new BadRequestException(`${fieldName} must be a valid date`);
@@ -152,6 +167,7 @@ function parseStrictDateInput(
     return {
       date: utcDate,
       calendarYmd: { year, month, day },
+      calendarDay: trimmed,
     };
   }
   const isoMatch = ISO_DATETIME_RE.exec(trimmed);
@@ -356,7 +372,7 @@ export class ExpensesService {
     const where: any = { businessId, deletedAt: null };
 
     if (filters?.startDate || filters?.endDate || filters?.period) {
-      const range = this.getDateRange(filters?.period, filters?.startDate, filters?.endDate);
+      const range = await this.resolveDateRange(businessId, filters?.period, filters?.startDate, filters?.endDate);
       where.date = { gte: range.start, lte: range.end };
     }
     if (filters?.categoryId) {
@@ -1131,6 +1147,16 @@ export class ExpensesService {
     };
   }
 
+  private async getBusinessTimeZone(businessId: string): Promise<string> {
+    const business = this.prisma.client.business?.findUnique
+      ? await this.prisma.client.business.findUnique({
+          where: { id: businessId },
+          select: { timezone: true },
+        })
+      : null;
+    return resolveExpenseTimeZone(business?.timezone);
+  }
+
   private async validateExpenseDate(
     businessId: string,
     raw: unknown,
@@ -1138,11 +1164,7 @@ export class ExpensesService {
     maxFutureYears = 1,
   ): Promise<Date> {
     const parsed = parseStrictDateInput(raw, fieldName);
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { timezone: true },
-    });
-    const tz = resolveExpenseTimeZone(business?.timezone);
+    const tz = await this.getBusinessTimeZone(businessId);
     const targetYmd = parsed.calendarYmd ?? ymdInExpenseZone(parsed.date, tz);
     if (compareExpenseYmd(targetYmd, EXPENSE_DATE_FLOOR) < 0) {
       throw new BadRequestException(`${fieldName} cannot be earlier than 1900-01-01`);
@@ -1152,6 +1174,14 @@ export class ExpensesService {
     if (compareExpenseYmd(targetYmd, ceilingYmd) > 0) {
       const unit = maxFutureYears === 1 ? '1 year' : `${maxFutureYears} years`;
       throw new BadRequestException(`${fieldName} cannot be more than ${unit} in the future`);
+    }
+    // FU-EXPENSE-DATE-UTC-MIDNIGHT: a date-only string ("YYYY-MM-DD") names a
+    // calendar day in the business's IANA timezone, not 00:00 UTC. Storing the
+    // start of that zoned day ensures negative-offset zones (e.g.
+    // America/Port_of_Spain, UTC-4) do not read as the previous day in zoned
+    // reports and ledger queries, while preserving explicit ISO timestamps.
+    if (parsed.calendarDay) {
+      return beginOfZonedDay(parsed.calendarDay, tz);
     }
     return parsed.date;
   }
@@ -1362,19 +1392,25 @@ export class ExpensesService {
   }
 
   async deleteCategory(businessId: string, categoryId: string) {
-    await this.prisma.client.expense.updateMany({
-      where: { businessId, categoryId },
-      data: { categoryId: null },
-    });
-    return this.prisma.client.expenseCategory.delete({
-      where: { id: categoryId, businessId },
+    return this.prisma.client.$transaction(async (tx) => {
+      await tx.expense.updateMany({
+        where: { businessId, categoryId },
+        data: { categoryId: null },
+      });
+      return tx.expenseCategory.delete({
+        where: { id: categoryId, businessId },
+      });
     });
   }
 
-  private getDateRange(period?: string, startDate?: string, endDate?: string) {
+  private async resolveDateRange(businessId: string, period?: string, startDate?: string, endDate?: string) {
     const now = new Date();
     if (startDate && endDate) {
-      return { start: new Date(startDate), end: new Date(endDate) };
+      const tz = await this.getBusinessTimeZone(businessId);
+      return {
+        start: resolveZonedRangeBound(startDate, 'start', tz),
+        end: resolveZonedRangeBound(endDate, 'end', tz),
+      };
     }
     switch (period) {
       case '7d':
@@ -1392,7 +1428,7 @@ export class ExpensesService {
   }
 
   async getExpenseSummary(businessId: string, period?: string, customStart?: string, customEnd?: string) {
-    const { start: startDate, end: endDate } = this.getDateRange(period, customStart, customEnd);
+    const { start: startDate, end: endDate } = await this.resolveDateRange(businessId, period, customStart, customEnd);
 
     const prevDuration = endDate.getTime() - startDate.getTime();
     const prevStart = new Date(startDate.getTime() - prevDuration);
@@ -1561,7 +1597,7 @@ export class ExpensesService {
   }
 
   async getVendorAnalytics(businessId: string, period?: string, customStart?: string, customEnd?: string) {
-    const { start: startDate, end: endDate } = this.getDateRange(period, customStart, customEnd);
+    const { start: startDate, end: endDate } = await this.resolveDateRange(businessId, period, customStart, customEnd);
     const where = { businessId, deletedAt: null as Date | null, date: { gte: startDate, lte: endDate }, vendor: { not: null } };
 
     const expenses = await this.prisma.client.expense.findMany({
@@ -1595,7 +1631,7 @@ export class ExpensesService {
   }
 
   async getMarginAnalysis(businessId: string, period?: string, customStart?: string, customEnd?: string) {
-    const { start: startDate, end: endDate } = this.getDateRange(period, customStart, customEnd);
+    const { start: startDate, end: endDate } = await this.resolveDateRange(businessId, period, customStart, customEnd);
 
     const [expenses, invoices] = await Promise.all([
       this.prisma.client.expense.findMany({
@@ -1770,11 +1806,12 @@ export class ExpensesService {
   }
 
   async exportExpensesCSV(businessId: string, filters?: { startDate?: string; endDate?: string; categoryId?: string }) {
+    const tz = await this.getBusinessTimeZone(businessId);
     const where: any = { businessId, deletedAt: null };
     if (filters?.startDate || filters?.endDate) {
       where.date = {};
-      if (filters.startDate) where.date.gte = new Date(filters.startDate);
-      if (filters.endDate) where.date.lte = new Date(filters.endDate);
+      if (filters.startDate) where.date.gte = resolveZonedRangeBound(filters.startDate, 'start', tz);
+      if (filters.endDate) where.date.lte = resolveZonedRangeBound(filters.endDate, 'end', tz);
     }
     if (filters?.categoryId) where.categoryId = filters.categoryId;
 
@@ -1791,7 +1828,7 @@ export class ExpensesService {
         return `"${s.replace(/"/g, '""')}"`;
       };
       return [
-        e.date.toISOString().split('T')[0],
+        formatExpenseYmd(ymdInExpenseZone(e.date, tz)),
         esc(e.description),
         Number(e.amount).toFixed(2),
         e.currency,
@@ -1808,17 +1845,20 @@ export class ExpensesService {
   }
 
   async listBudgets(businessId: string, month?: number, year?: number) {
-    const now = new Date();
-    const m = month ?? now.getMonth() + 1;
-    const y = year ?? now.getFullYear();
+    const tz = await this.getBusinessTimeZone(businessId);
+    const today = ymdInExpenseZone(new Date(), tz);
+    const m = month ?? today.month;
+    const y = year ?? today.year;
 
     const budgets = await this.prisma.client.expenseBudget.findMany({
       where: { businessId, month: m, year: y },
       include: { category: true },
     });
 
-    const startOfMonth = new Date(y, m - 1, 1);
-    const endOfMonth = new Date(y, m, 0, 23, 59, 59);
+    const firstDay = formatExpenseYmd({ year: y, month: m, day: 1 });
+    const lastDay = formatExpenseYmd({ year: y, month: m, day: daysInCalendarMonth(y, m) });
+    const startOfMonth = beginOfZonedDay(firstDay, tz);
+    const endOfMonth = new Date(endOfZonedDay(lastDay, tz).getTime() - 1);
 
     const expenses = await this.prisma.client.expense.findMany({
       where: { businessId, deletedAt: null, date: { gte: startOfMonth, lte: endOfMonth } },

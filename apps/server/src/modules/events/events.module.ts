@@ -1,4 +1,4 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { EventsController } from './events.controller';
 import { EventsService } from './events.service';
 import { TicketTypeService } from './ticket-type.service';
@@ -9,7 +9,7 @@ import { CrmModule } from '../crm/crm.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
 @Module({
-  imports: [forwardRef(() => CommerceModule), forwardRef(() => CrmModule), SubscriptionsModule],
+  imports: [CommerceModule, CrmModule, SubscriptionsModule],
   controllers: [EventsController],
   providers: [EventsService, TicketTypeService, AttendeeService, CheckInService],
   exports: [EventsService, TicketTypeService, AttendeeService, CheckInService],

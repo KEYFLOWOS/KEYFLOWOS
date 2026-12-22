@@ -26,7 +26,7 @@ function readStored(): StoredNotice | null {
           userId: typeof parsed.userId === "string" ? parsed.userId : null,
         }
       : null;
-  } catch {
+  } catch (__nfErr) { console.warn(`[removed-business-notice] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }

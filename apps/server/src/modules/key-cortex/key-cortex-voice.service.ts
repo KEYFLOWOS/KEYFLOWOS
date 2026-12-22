@@ -734,12 +734,21 @@ export class KeyCortexVoiceService {
     audioBuffer: Buffer,
     format: string,
   ): Promise<string> {
-    // TODO: Implement S3/CloudFront upload for production
-    // For now, return a placeholder indicating the audio is available
-    // In the controller layer, the buffer is served directly or via base64
-    this.logger.debug(
-      `Audio storage placeholder: ${audioBuffer.length} bytes (${format})`,
-    );
-    return `/api/v1/cortex/voice/audio/preview.${format}`;
+    const MAX_INLINE_AUDIO_BYTES = 8 * 1024 * 1024;
+    if (audioBuffer.length > MAX_INLINE_AUDIO_BYTES) {
+      throw new ServiceUnavailableException(
+        `Synthesized audio (${audioBuffer.length} bytes) exceeds inline delivery limit (${MAX_INLINE_AUDIO_BYTES} bytes) and object storage is not configured`,
+      );
+    }
+    const mimeByFormat: Record<string, string> = {
+      mp3: 'audio/mpeg',
+      opus: 'audio/opus',
+      aac: 'audio/aac',
+      flac: 'audio/flac',
+      wav: 'audio/wav',
+      pcm: 'audio/pcm',
+    };
+    const mime = mimeByFormat[format.toLowerCase()] ?? 'audio/mpeg';
+    return `data:${mime};base64,${audioBuffer.toString('base64')}`;
   }
 }

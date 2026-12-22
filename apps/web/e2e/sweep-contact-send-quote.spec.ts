@@ -51,6 +51,19 @@ async function seedCustomer(request: APIRequestContext, owner: Tenant): Promise<
   return { id: (JSON.parse(text) as { id: string }).id, first, last };
 }
 
+/**
+ * CONTACTS-LIST-FIRST (D-289 / FU-S2-01): the Action Center sits inside the collapsible
+ * "Insights and filters" panel on /app/crm/contacts, which starts closed until toggled open.
+ */
+async function openInsightsPanel(page: Page): Promise<void> {
+  const toggle = page.getByRole("button", { name: /^insights and filters/i });
+  await expect(toggle).toBeVisible({ timeout: 30_000 });
+  if ((await toggle.getAttribute("aria-expanded")) !== "true") {
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  }
+}
+
 /** CSQB-01 and CSQB-02, after a door was pressed. */
 async function expectNewQuoteFor(page: Page, c: { first: string; last: string }): Promise<void> {
   await test.step("CSQB-01 Sales > Quotes, and the one-shot contactId has left the URL", async () => {
@@ -120,6 +133,7 @@ for (const width of [375, 768, 1024, 1440]) {
           : route.continue(),
       );
       await memberPage.goto("/app/crm/contacts");
+      await openInsightsPanel(memberPage);
       await expect(memberPage.getByTitle(`Follow Up — ${name}`).filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
       await expect(memberPage.getByTitle(`Send Quote — ${name}`)).toHaveCount(0, { timeout: 15_000 });
     });
@@ -150,6 +164,7 @@ for (const width of [375, 768, 1024, 1440]) {
       );
 
       await page.goto("/app/crm/contacts");
+      await openInsightsPanel(page);
       const door = page.getByTitle(`Send Quote — ${name}`).filter({ visible: true }).first();
       await expect(door).toBeVisible({ timeout: 30_000 });
       await door.click();

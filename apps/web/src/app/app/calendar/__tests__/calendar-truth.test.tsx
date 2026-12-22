@@ -216,4 +216,47 @@ describe("SWP-CALENDAR-TRUTH: the calendar tells the truth", () => {
     expect(h.bookingReads).toBe(0);
     expect(within(dialog).getByRole("button", { name: /mark done/i })).toBeInTheDocument();
   });
+
+  it("CT-07 (FU-CAL-CANCEL-QUESTION): closing and reopening the same booking clears the cancel question and earlier choice", async () => {
+    h.bookings = [booking("CONFIRMED")];
+    const ev = event();
+    const { rerender } = render(<CalendarEventDrawer open businessId={BIZ} event={ev} onClose={vi.fn()} onChanged={vi.fn()} />);
+    await settle();
+    await settle();
+
+    let dialog = screen.getByRole("dialog");
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^cancel$/i })); });
+    await act(async () => { fireEvent.click(within(dialog).getByRole("radio", { name: /the customer cancelled/i })); });
+    expect((within(dialog).getByRole("radio", { name: /the customer cancelled/i }) as HTMLInputElement).checked).toBe(true);
+
+    // Close and reopen the exact same booking (same sourceId).
+    rerender(<CalendarEventDrawer open={false} businessId={BIZ} event={ev} onClose={vi.fn()} onChanged={vi.fn()} />);
+    await settle();
+    rerender(<CalendarEventDrawer open businessId={BIZ} event={ev} onClose={vi.fn()} onChanged={vi.fn()} />);
+    await settle();
+    await settle();
+
+    dialog = screen.getByRole("dialog");
+    expect(within(dialog).queryByRole("radiogroup", { name: /who cancelled/i })).toBeNull();
+    await act(async () => { fireEvent.click(within(dialog).getByRole("button", { name: /^cancel$/i })); });
+    const radios = within(dialog).getAllByRole("radio") as HTMLInputElement[];
+    expect(radios.every((r) => !r.checked), "reopened booking must start with neither initiator selected").toBe(true);
+    expect(within(dialog).getByRole("button", { name: /^confirm cancel$/i })).toBeDisabled();
+  });
+
+  it("CT-08 (FU-CAL-CANCEL-QUESTION): the cancel question renders inside the footer alongside the Cancel button, not inside the scrolling body", async () => {
+    h.bookings = [booking("CONFIRMED")];
+    const dialog = await openDrawer(event());
+    const cancelBtn = within(dialog).getByRole("button", { name: /^cancel$/i });
+    await act(async () => { fireEvent.click(cancelBtn); });
+    await settle();
+
+    const group = within(dialog).getByRole("radiogroup", { name: /who cancelled/i });
+    const scrollBody = dialog.querySelector(".overflow-y-auto");
+    expect(scrollBody, "SideSheet renders a scrolling body").toBeTruthy();
+    expect(scrollBody!.contains(group), "cancel question must not sit inside the scrolling body").toBe(false);
+    const footerEl = cancelBtn.closest(".border-t");
+    expect(footerEl, "Cancel button sits inside the SideSheet footer").toBeTruthy();
+    expect(footerEl!.contains(group), "cancel question must sit inside the same footer as Cancel").toBe(true);
+  });
 });

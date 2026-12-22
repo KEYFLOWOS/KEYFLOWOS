@@ -195,7 +195,13 @@ for commit in "${FIRST_PARENTS[@]}"; do
     flush_linear
     for ((idx = 2; idx < ${#parents[@]}; idx += 1)); do
       pr_head="${parents[$idx]}"
-      check_pair "merge:${commit:0:12}:parent${idx}:${pr_head:0:12}" "$BASE_RESOLVED" "$pr_head"
+      # Measure the queued PR's own divergence from its merge-base with BASE_RESOLVED
+      # so a healthy PR that waited in a large merge queue while >MAX_COMMITS unrelated
+      # PRs landed on main is not falsely penalized for commits unique to main.
+      # Evil/conflict-resolution drift against the latest main tree is still gated
+      # immediately below by check_merge_tree_diff.
+      pr_base="$(git merge-base "$BASE_RESOLVED" "$pr_head" 2>/dev/null || echo "$BASE_RESOLVED")"
+      check_pair "merge:${commit:0:12}:parent${idx}:${pr_head:0:12}" "$pr_base" "$pr_head"
     done
     check_merge_tree_diff "merge:${commit:0:12}:tree" "$prev_first_parent" "$commit"
   else

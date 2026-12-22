@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Inject, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PaymentReceiptService, type CreateReceiptInput, type UpdateReceiptInput } from './payment-receipt.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
@@ -10,6 +11,8 @@ import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorat
 export class ReceiptController {
   constructor(@Inject(PaymentReceiptService) private readonly svc: PaymentReceiptService) {}
 
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get()
   async list(@Param('businessId') businessId: string) {
     const items = await this.svc.list(businessId);
@@ -21,6 +24,8 @@ export class ReceiptController {
     return this.svc.create(businessId, body);
   }
 
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
   @Get(':id')
   get(@Param('businessId') businessId: string, @Param('id') id: string) {
     return this.svc.get(businessId, id);

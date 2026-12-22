@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import type { BusinessRisk } from '@prisma/client';
 import { BlueprintService } from '../blueprint/blueprint.service';
-import type { BlueprintData, BlueprintRiskItem, BlueprintRiskProfile } from '../blueprint/blueprint.types';
+import type { BlueprintData, BlueprintRiskItem, BlueprintRiskProfile } from '../../core/blueprint/blueprint.types';
 import { GovernanceService } from '../governance/governance.service';
 
 const RISK_CATEGORIES: {

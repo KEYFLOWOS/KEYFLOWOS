@@ -1210,11 +1210,12 @@ describe('V1-18 storefront paid-event integrity (real database, real event bus)'
     const before = await counts();
     seen = [];
     const again = await storeOrders.refundOrder(order.id, ID.biz, ID.owner).then(
-      () => ({ status: 200 }),
-      (e: any) => ({ status: e?.status ?? e?.getStatus?.() }),
+      () => ({ status: 200, message: '' }),
+      (e: any) => ({ status: e?.status ?? e?.getStatus?.(), message: String(e?.message ?? '') }),
     );
     await settle();
     expect(again.status, 'already refunded').toBe(400);
+    expect(again.message, 'already refunded reason').toMatch(/refund/i);
     expect(await counts()).toEqual(before);
     expect(storeEvents()).toEqual([]);
     expect(expenses).toEqual([]);

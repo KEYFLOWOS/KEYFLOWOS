@@ -94,37 +94,79 @@ export function CommandQueueV2({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            <Filter className="w-3.5 h-3.5 flex-shrink-0 text-muted-foreground" />
+        {/* Compact mobile filter selects (prevents 17 micro-pill sprawl on phones) */}
+        <div className="flex w-full items-center gap-2 sm:hidden">
+          <label className="sr-only" htmlFor="command-queue-category-select">
+            Filter by category
+          </label>
+          <select
+            id="command-queue-category-select"
+            aria-label="Filter by category"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className="min-h-[44px] flex-1 rounded-xl border border-border bg-card px-3 py-2 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          >
+            {CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat === "ALL" ? `All categories (${total})` : cat.charAt(0) + cat.slice(1).toLowerCase()}
+              </option>
+            ))}
+          </select>
+
+          <label className="sr-only" htmlFor="command-queue-status-select">
+            Filter by status
+          </label>
+          <select
+            id="command-queue-status-select"
+            aria-label="Filter by status"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="min-h-[44px] flex-1 rounded-xl border border-border bg-card px-3 py-2 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          >
+            {STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {status === "ALL" ? "Any status" : status.toLowerCase().replace(/_/g, " ")}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Desktop pill filters */}
+        <div className="hidden sm:block space-y-2 min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <Filter className="w-3.5 h-3.5 flex-shrink-0 text-muted-foreground" aria-hidden="true" />
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={filter === cat}
                 onClick={() => setFilter(cat)}
                 className={cn(
-                  "px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wide transition-colors whitespace-nowrap",
+                  "px-2.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   filter === cat
                     ? "bg-foreground text-background"
-                    : "bg-surface-muted text-muted-foreground hover:bg-muted",
+                    : "bg-surface-muted text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                {cat === "ALL" ? `All (${total})` : cat}
+                {cat === "ALL" ? `All (${total})` : cat.charAt(0) + cat.slice(1).toLowerCase()}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
             {STATUSES.map((status) => (
               <button
                 key={status}
+                type="button"
+                aria-pressed={statusFilter === status}
                 onClick={() => setStatusFilter(status)}
                 className={cn(
-                  "px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wide transition-colors whitespace-nowrap",
+                  "px-2.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   statusFilter === status
-                    ? "bg-mint/15 text-mint"
-                    : "bg-surface-muted text-muted-foreground hover:bg-muted",
+                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                    : "bg-surface-muted text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                {status === "ALL" ? "Any status" : status.toLowerCase().replace("_", " ")}
+                {status === "ALL" ? "Any status" : status.toLowerCase().replace(/_/g, " ")}
               </button>
             ))}
           </div>
@@ -135,8 +177,8 @@ export function CommandQueueV2({
             isLoading={loading}
             disabled={loading}
             variant="ghost"
-            className="h-8 px-2 text-xs text-primary"
-            leftIcon={loading ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
+            className="min-h-[44px] sm:min-h-0 sm:h-9 px-3 text-xs text-primary"
+            leftIcon={loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
           >
             Refresh
           </Button>

@@ -109,19 +109,19 @@ export function ProductEditorModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative bg-[#0a0a0f]/97 border border-white/10 rounded-2xl backdrop-blur-xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
+          className="relative bg-[#0a0a0f]/97 border border-border rounded-2xl backdrop-blur-xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col"
         >
-          <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
             <div className="flex items-center gap-2">
               <Package className="w-4 h-4 text-orange-400" />
               <h2 className="text-sm font-semibold">{product.id ? "Edit Product" : "New Product"}</h2>
             </div>
-            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+            <button aria-label="Close" onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted/60 transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="flex items-center gap-1 px-4 py-2.5 border-b border-white/5 overflow-x-auto scrollbar-hide shrink-0">
+          <div className="flex items-center gap-1 px-4 py-2.5 border-b border-border overflow-x-auto scrollbar-hide shrink-0">
             {EDITOR_TABS.map((t) => {
               const Icon = t.icon;
               const isActive = activeTab === t.key;
@@ -132,7 +132,7 @@ export function ProductEditorModal({
                   className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? "bg-orange-500/15 text-orange-400"
-                      : "text-muted-foreground hover:text-white hover:bg-white/5"
+                      : "text-muted-foreground hover:text-white hover:bg-muted/60"
                   }`}
                 >
                   <Icon className="w-3 h-3" />
@@ -226,7 +226,7 @@ export function ProductEditorModal({
                     {variants.map((variant, idx) => (
                       <div
                         key={idx}
-                        className="grid grid-cols-4 gap-2 items-end p-3 bg-white/3 rounded-xl border border-white/8"
+                        className="grid grid-cols-4 gap-2 items-end p-3 bg-muted/40 rounded-xl border border-white/8"
                         style={{ background: "rgba(255,255,255,0.03)", borderColor: "rgba(255,255,255,0.08)" }}
                       >
                         <FormField label="Name">
@@ -372,7 +372,7 @@ export function ProductEditorModal({
                         </span>
                       </div>
                     ))}
-                    <div className="border-t border-white/10 pt-2 flex items-center justify-between">
+                    <div className="border-t border-border pt-2 flex items-center justify-between">
                       <span className="text-xs font-semibold">Margin</span>
                       <span className={`text-sm font-bold ${marginColor}`}>
                         {sellPrice > 0 ? `${margin.toFixed(1)}%` : "—"}
@@ -385,10 +385,10 @@ export function ProductEditorModal({
 
             {activeTab === "listing" && (
               <div className="space-y-3">
-                <div className="p-4 rounded-2xl border border-white/10 bg-white/3 space-y-3" style={{ background: "rgba(255,255,255,0.03)" }}>
+                <div className="p-4 rounded-2xl border border-border bg-muted/40 space-y-3" style={{ background: "rgba(255,255,255,0.03)" }}>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                      <Package className="w-6 h-6 text-white/30" />
+                    <div className="w-12 h-12 rounded-xl bg-muted/40 border border-border flex items-center justify-center">
+                      <Package className="w-6 h-6 text-muted-foreground" />
                     </div>
                     <div>
                       <p className="text-sm font-semibold">{String(product.name ?? "Product Name")}</p>
@@ -404,7 +404,7 @@ export function ProductEditorModal({
                       { label: "Fulfillment", value: String(product.fulfillmentModel ?? "—") },
                       { label: "Variants", value: variants.length > 0 ? String(variants.length) : "None" },
                     ].map((item) => (
-                      <div key={item.label} className="p-2 rounded-xl bg-white/3" style={{ background: "rgba(255,255,255,0.03)" }}>
+                      <div key={item.label} className="p-2 rounded-xl bg-muted/40" style={{ background: "rgba(255,255,255,0.03)" }}>
                         <p className="text-[10px] text-muted-foreground">{item.label}</p>
                         <p className="text-xs font-semibold mt-0.5">{item.value}</p>
                       </div>
@@ -422,7 +422,7 @@ export function ProductEditorModal({
                         className={`text-[10px] px-2 py-0.5 rounded-full border ${
                           ind.ok
                             ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                            : "bg-white/5 text-muted-foreground/50 border-white/10"
+                            : "bg-muted/40 text-muted-foreground/50 border-border"
                         }`}
                       >
                         {ind.label}
@@ -437,10 +437,10 @@ export function ProductEditorModal({
             )}
           </div>
 
-          <div className="flex justify-end gap-2 px-5 py-4 border-t border-white/10 shrink-0">
+          <div className="flex justify-end gap-2 px-5 py-4 border-t border-border shrink-0">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-sm rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+              className="px-4 py-2 text-sm rounded-xl bg-muted/40 border border-border hover:bg-muted/60 transition-colors"
             >
               Cancel
             </button>

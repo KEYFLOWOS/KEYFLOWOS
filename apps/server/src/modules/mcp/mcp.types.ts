@@ -12,6 +12,8 @@
  *   non-empty list of non-empty strings is dropped with an error log, so a
  *   server that is set but unbound serves no business (fail closed).
  */
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 export interface McpServerConfig {
   /** Short key used in tool names: mcp__{key}__{toolName} */
   key: string;
@@ -42,7 +44,7 @@ function isHttpUrl(url: string): boolean {
   try {
     const { protocol } = new URL(url);
     return protocol === 'https:' || protocol === 'http:';
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[mcp.types] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return false;
   }
 }
@@ -67,7 +69,7 @@ export function loadMcpServerConfigs(log: ConfigLog = () => undefined): McpServe
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
-  } catch {
+  } catch (__nfErr) { __kfNfLogger.warn(`[mcp.types] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     log('MCP_REMOTE_SERVERS is not valid JSON; no MCP server is configured');
     return [];
   }

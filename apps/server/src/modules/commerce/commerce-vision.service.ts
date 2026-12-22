@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, HttpException, HttpStatus } from '@nestjs/common';
 import { AiUsageService } from '../ai/ai-usage.service';
 
@@ -92,13 +94,13 @@ Only return the JSON array, no markdown or explanation.`,
       let parsed: any;
       try {
         parsed = JSON.parse(cleanJson);
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[commerce-vision.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         this.logger.warn('AI returned invalid JSON, attempting recovery', { content: cleanJson.substring(0, 200) });
         const arrayMatch = cleanJson.match(/\[[\s\S]*\]/);
         const objectMatch = cleanJson.match(/\{[\s\S]*\]/);
         try {
           parsed = arrayMatch ? JSON.parse(arrayMatch[0]) : objectMatch ? JSON.parse(objectMatch[0]) : null;
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[commerce-vision.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           this.logger.error('Could not recover JSON from AI response');
           return [];
         }

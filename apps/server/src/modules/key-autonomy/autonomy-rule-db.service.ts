@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
@@ -37,7 +39,7 @@ export class AutonomyRuleDbService {
         reason: r.reason,
         priority: r.priority,
       }));
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[autonomy-rule-db.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return [];
     }
   }

@@ -2,7 +2,7 @@
 
 > ## ⚠️ This is not how production is deployed
 >
-> **Production is a Hetzner VPS at `37.27.27.0` running Docker Compose** from
+> **Production is a Hetzner VPS (host kept in operator inventory / `KEYFLOW_PROD_HOST`) running Docker Compose** from
 > `/opt/keyflowos`, behind Caddy. Deploy with `./scripts/deploy.sh <git-ref>` on
 > the box (if the box's deploy.sh has no `DEPLOY_REEXEC` step, update the
 > checkout by hand first and run it with no ref: `docs/DEPLOY_RUNBOOK.md`,

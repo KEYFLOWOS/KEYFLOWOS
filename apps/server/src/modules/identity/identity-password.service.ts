@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import {
   BadRequestException,
   Inject,
@@ -150,7 +151,7 @@ function readResetSession(token: string): ResetSession {
   let payload: { iat?: unknown; amr?: unknown; session_id?: unknown } | null;
   try {
     payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as typeof payload;
-  } catch {
+  } catch (__nfErr) { logNonFatalError('identity-password.service', __nfErr);
     return none;
   }
   const sessionId = payload?.session_id;
@@ -619,7 +620,7 @@ export class IdentityPasswordService {
     // mistake the reset flow guards against.
     try {
       await args.verifyCurrent(args.email, args.currentPassword);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('identity-password.service', __nfErr);
       // Deliberately not the upstream error. Distinguishing "wrong password"
       // from "account locked" or "unverified" here tells an attacker holding a
       // session token something about the account they do not already know.
@@ -663,7 +664,7 @@ export class IdentityPasswordService {
     let url: URL;
     try {
       url = new URL(redirectTo);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('identity-password.service', __nfErr);
       throw new BadRequestException('Invalid redirect target');
     }
     // An open redirect here is not cosmetic: the recovery link carries a

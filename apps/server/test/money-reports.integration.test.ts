@@ -1,3 +1,4 @@
+import { AI_USAGE_PORT } from '../src/core/ports/ai-usage.port';
 /**
  * V1-81 (FOLLOW3-A7-MONEY-REPORTS) — the money reports read a partial refund,
  * and only a member who may read revenue reads them (REAL database, REAL ledger
@@ -347,6 +348,7 @@ beforeAll(async () => {
       { provide: ReportsService, useValue: recording('reports', reportsSvc, ['generateReport']) },
       { provide: RevenueReportingService, useValue: recording('revenueReporting', revenueReportingSvc, ['generate']) },
       { provide: AiUsageService, useValue: {} },
+      { provide: AI_USAGE_PORT, useValue: {} },
     ],
   }).compile();
   app = reportsRef.createNestApplication();

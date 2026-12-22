@@ -74,7 +74,7 @@ function renderFlow(cart: CartItem[], heldReuseKey: string | null, staff: Staff[
   return Object.assign(onSubmit, { rerenderWith: (next: CartItem[]) => view.rerender(flowElement(next, heldReuseKey, staff, onSubmit)) });
 }
 
-function flowElement(cart: CartItem[], heldReuseKey: string | null, staff: Staff[], onSubmit: ReturnType<typeof vi.fn>) {
+function flowElement(cart: CartItem[], heldReuseKey: string | null, staff: Staff[], onSubmit: Parameters<typeof CheckoutFlow>[0]["onSubmit"]) {
   return (
     <CheckoutFlow
       business={business}
