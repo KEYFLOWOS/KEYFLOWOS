@@ -58,6 +58,14 @@
       "why": "RR-EVAL-HARNESS-NO-VACUOUS: eval-harness-no-vacuous.spec.mjs executes its built-in suites and negative-controls.yaml mutates it"
     },
     {
+      "pattern": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+      "why": "RR-KEY-FAKE-MODEL-TRAJECTORY: key-flow-trajectory-nc.spec.mjs verifies the chat quick-confirmation gate and negative-controls.yaml mutates it"
+    },
+    {
+      "pattern": "apps/server/test/helpers/scripted-model.js",
+      "why": "RR-KEY-FAKE-MODEL-TRAJECTORY: key-flow-trajectory-nc.spec.mjs imports scripted-model.js directly"
+    },
+    {
       "pattern": "**/package.json",
       "why": "D-279: the package manifests (a manifest can set the module type or imports node resolves)"
     },
