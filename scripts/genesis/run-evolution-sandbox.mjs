@@ -161,9 +161,29 @@ export function verifyIndependentReview(receipt, expectedHeadSha) {
   return { valid: reasons.length === 0, reasons };
 }
 
+export function resolveShellCommand(cmdSpec, platform = process.platform) {
+  if (Array.isArray(cmdSpec)) {
+    return cmdSpec;
+  }
+  const raw = String(cmdSpec);
+  if (platform === 'win32') {
+    const gitBashCandidates = [
+      'C:\\Program Files\\Git\\bin\\bash.exe',
+      'C:\\Program Files\\Git\\usr\\bin\\bash.exe',
+    ];
+    for (const candidate of gitBashCandidates) {
+      if (fs.existsSync(candidate)) {
+        return [candidate, '-lc', raw];
+      }
+    }
+    return ['cmd.exe', '/d', '/s', '/c', raw];
+  }
+  return ['bash', '-lc', raw];
+}
+
 function runCommand(cmdSpec, cwd, env) {
   const start = Date.now();
-  const [bin, ...args] = Array.isArray(cmdSpec) ? cmdSpec : ['bash', '-lc', String(cmdSpec)];
+  const [bin, ...args] = resolveShellCommand(cmdSpec);
   const res = spawnSync(bin, args, {
     cwd,
     env,
@@ -197,6 +217,7 @@ export async function runIsolatedEvolutionCycle({
     llmEscalated: false,
   },
   extraEnv = {},
+  worktreeBaseDir = process.env.KEYFLOW_GENESIS_WORKTREE_DIR || os.tmpdir(),
 }) {
   if (!repoRoot || !fs.existsSync(repoRoot)) {
     throw new Error(`Invalid repoRoot: ${repoRoot}`);
@@ -213,7 +234,8 @@ export async function runIsolatedEvolutionCycle({
     encoding: 'utf8',
   }).trim();
 
-  const worktreeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'keyflow-genesis-wt-'));
+  fs.mkdirSync(worktreeBaseDir, { recursive: true });
+  const worktreeDir = fs.mkdtempSync(path.join(worktreeBaseDir, 'keyflow-genesis-wt-'));
   // git worktree add requires a non-existing or empty target; remove empty dir and let git create it
   fs.rmSync(worktreeDir, { recursive: true, force: true });
 
