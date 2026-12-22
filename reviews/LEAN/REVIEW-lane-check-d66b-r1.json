@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.code-review.v1",
+ "subject": "uncommitted LC-D66b branch in tools/lane_check.py, tests/test_lc_d66b.py, prepush.sh and atlas-check.yml (keyflowos, atlas-coordination)",
+ "reviewerModel": "claude-sonnet-5-6",
+ "preparedUtc": "2026-12-22",
+ "verdict": "PASS",
+ "findings": [
+  {"id": "L1", "severity": "LOW", "title": "Only exact 'LC-D66b item (Cnn)' tokens are checked", "detail": "With one planned item cited, an unplanned one written as 'and item (C01)' or with a double space ('LC-D66b item  (C01)') passes. '(C05, C01)' alone fails closed. Same regex behaviour as D63/D55c. The check never compares row changes with the items, so review still has to do that."},
+  {"id": "L2", "severity": "LOW", "title": "Mixed reasons follow first-match order", "detail": "'LC-D55c item (a)' (Antigravity item) plus a planned LC-D66b item changes from ITEM_NOT_CLAUDE_LANE to LANE_OK; the D55c part is not checked. A reason also naming LC-D61/D62/D63, in those scopes, is accepted by that earlier branch without any D66b check (same outcome as before the change)."},
+  {"id": "L3", "severity": "LOW", "title": "Newest plan revision is trusted without a pin", "detail": "A later CL-CORRECTION-D66B-r<n>.json is used without any check that it was reviewed. test_scope_is_reviewed_plan does not compare the sha256 with the review's planSha256 (checked by hand: it matches, 8d948ad2...)."},
+  {"id": "I1", "severity": "INFO", "title": "Diff also bumps constitution/INGESTION-STATE.json updatedUtc", "detail": "Timestamp only; unrelated to this change."}
+ ],
+ "ran": [
+  "copy to /tmp/rvd66b; git status/diff; sha256 of the plan equals the review's planSha256; all batched items are defined and VERIFIED; 120 planned occupations, all certified",
+  "old (HEAD) vs new check_payload over all 900 current certified payloads (/tmp/corrplan/corpus.tsv paths, sha256 matching the latest ledger pins): 0 differences",
+  "same over 1849 other LEAN-*.json files under /home/user/work: 0 differences",
+  "adversarial reasons: mixed D55c/D61/D63+D66b, lower-case ids and prefix, other occupation's item, unplanned occupation, extra whitespace, multiple items",
+  "tests/test_lc_d66b.py: 6 pass; disabling each of the 4 checks or the branch makes it fail",
+  "tools/prepush.sh in the copy: PREPUSH_OK"
+ ]
+}

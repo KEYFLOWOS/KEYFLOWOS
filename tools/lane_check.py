@@ -113,6 +113,12 @@ D63_REVS = sorted(glob.glob(os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSI
                   key=lambda f: int(re.search(r"-r(\d+)\.json$", f).group(1)))
 D63 = D63_REVS[-1] if D63_REVS else os.path.join(ROOT, "scope", "CL-CORRECTION-D63-CONSISTENCY-r1.json")  # newest revision
 D63_RE = re.compile(r"LC-D63 item \(([0-9a-z]+)\)")
+# LC-D66b (owner 2026-12-22 live): correction pass; a correction whose reason names 'LC-D66b item (Cnn)' must be for an
+# occupation the reviewed plan (scope/CL-CORRECTION-D66B-r<n>.json, newest) batches, under an item planned for it.
+D66B_REVS = sorted(glob.glob(os.path.join(ROOT, "scope", "CL-CORRECTION-D66B-r*.json")),
+                   key=lambda f: int(re.search(r"-r(\d+)\.json$", f).group(1)))
+D66B = D66B_REVS[-1] if D66B_REVS else os.path.join(ROOT, "scope", "CL-CORRECTION-D66B-r1.json")
+D66B_RE = re.compile(r"LC-D66b item \(([A-Z0-9a-z]+)\)")
 D62_ENGINES = os.path.join(ROOT, "scope", "CL-RECHECK-D62-ENGINES-r1.json")
 # LC-D62c (owner 2026-12-15 live): a deferred module is under More only when its dormant flag is on or the business
 # already used it (use-app-layout.ts:218-226); never write that it is reachable under More unconditionally.
@@ -204,6 +210,29 @@ def check_payload(a, path, certified=None):
             return [f"LC_D63_UNKNOWN_ITEM {bad}"]
         if occ not in scope_ids(D63):
             return [f"LC_D63_NOT_IN_SCOPE {occ}"]
+        return []
+    if rev and d.get("occupationId") in certified and "LC-D66b" in reason:
+        occ = d.get("occupationId")
+        if not os.path.exists(D66B):
+            return ["LC_D66B_NO_SCOPE: no scope/CL-CORRECTION-D66B-r<n>.json"]
+        sc = json.load(open(D66B))
+        items = {str(i.get("id")) for i in sc.get("items", [])}
+        found = D66B_RE.findall(reason)
+        if not found:
+            return ["LC_D66B_NAMES_NO_ITEM: revision.reason must name 'LC-D66b item (Cnn)'"]
+        if len(re.findall(r"item \(", reason)) != len(found):
+            return ["LC_D66B_OTHER_ITEM: every 'item (x)' in an LC-D66b reason must be written 'LC-D66b item (Cnn)'"]
+        bad = [x for x in found if x not in items]
+        if bad:
+            return [f"LC_D66B_UNKNOWN_ITEM {bad}"]
+        planned = {}
+        for b in sc.get("batches", []):
+            for x in b.get("dossiers", []):
+                planned.setdefault(x.get("occupationId"), set()).update(x.get("items", []))
+        if occ not in planned:
+            return [f"LC_D66B_NOT_IN_SCOPE {occ}"]
+        if not set(found) <= planned[occ]:
+            return [f"LC_D66B_ITEM_NOT_PLANNED_FOR {occ} {sorted(set(found) - planned[occ])}"]
         return []
     # A revision of an already-certified dossier is an LC-D55c correction. A review r2/r3 of a dossier that is not
     # certified yet also carries "revision", but it is still a new dossier and falls to the code rule below.

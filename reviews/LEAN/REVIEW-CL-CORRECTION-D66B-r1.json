@@ -1,0 +1,327 @@
+{
+ "schema": "peopleworks.atlas.correction-plan-review.v1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "preparedUtc": "2026-12-22",
+ "planSha256": "8d948ad2b14743c2f59e67425b67abaf52a2673d4140dbd0090149e740df3c4f",
+ "planMdSha256": "84409fafe86cfad2265936b0e7f27daa4f54d2001fe59b76457f758f694e23d1",
+ "priorReviews": [
+  {
+   "file": "REVIEW-CORRECTION-PLAN-20261222-r1.json",
+   "sha256": "8e783fd6429ec67fb2db19b0e0f3e37e3607445630dd113eb997d7f6da28677a"
+  },
+  {
+   "file": "REVIEW-CORRECTION-PLAN-20261222-r2.json",
+   "sha256": "7483794cf1deb96ade65f3acb521d1878d704ff1ea0cb9370ee4d08f86e04fcc"
+  },
+  {
+   "file": "REVIEW-CORRECTION-PLAN-20261222-r3.json",
+   "sha256": "4f726a56b4b58bb307d7402166551ccc939b6ac95473b2a0b5fdb27f28ac13d2"
+  },
+  {
+   "file": "REVIEW-CORRECTION-PLAN-20261222-r4.json",
+   "sha256": "a988d06dfe5afe8bdf0ebddfecdcbd62f07faafe0546f427e94ecc741ccbed9a"
+  }
+ ],
+ "verdict": "PASS",
+ "perRule": {
+  "F1": "PASS (no status change since r4)",
+  "F2": "PASS (no change)",
+  "F3": "PASS (no change)",
+  "F4": "PASS: 12 new changes supported; 0 misdecisions in 100 sampled out rows",
+  "F5": "PASS (no change)",
+  "F6": "PASS (no change)",
+  "F7": "PASS (no change)",
+  "F8": "PASS (no change)",
+  "F9": "PASS (11130 now changes under F4)",
+  "F10": "PASS (no status change)",
+  "E01": "PASS (unchanged; not re-verified)",
+  "batches": "PASS"
+ },
+ "findings": [
+  {
+   "id": "L1",
+   "severity": "LOW",
+   "rule": "records / LC-D64",
+   "title": "17278 is in the training-or-supervising group but is neither",
+   "detail": "17278 (coordinate sports care activities with other experts) is peer coordination. It belongs in 'not training' (or with the assigning/coordinating rows), so 28, not 29, rows conflict with LC-D64(1), and 'not training' is 22. The slip comes from the r4 review's own split, where the word filter matched 'athletic trainers'. Correct it when the next pass is opened. No rating depends on it.",
+   "rows": [
+    {
+     "row": "17278",
+     "occupationId": "29-1229.06",
+     "file": "LEAN-29-1229.06-L238c1.json",
+     "ledger": "CL-LEAN-20261217-A299-r1.json",
+     "status": "partial",
+     "task": "Coordinate sports care activities with other experts, including specialty physicians and surgeons, athletic trainers, physical therapists, or coaches."
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "severity": "LOW",
+   "rule": "F4 records",
+   "title": "readByEye does not show that a row was read",
+   "detail": "final5.py sets readByEye from the F4 verb regex. Of the 398 F4-verb rows, 68 are on the manual change list and 69 on the manual out list; the other 261 out rows carry the two generic regex reasons. Their decisions held in the rows checked here. Do not cite the flag as evidence of reading."
+  },
+  {
+   "id": "L3",
+   "severity": "LOW",
+   "rule": "records",
+   "title": "Small out-of-scope and reason slips",
+   "detail": "The physical repair, installation and maintenance list is built from leading verbs, so it omits other physical partials in 37 and 49 such as 7985, 7976, 13835, 18793. 2426 is out as naming a record, report, log, order or request, matched on 'customer requests', which is an input and not a record the business keeps; the row is a determination from parts inspections and customer descriptions, and should be read with the next pass.",
+   "rows": [
+    {
+     "row": "7985",
+     "occupationId": "37-2021.00",
+     "file": "LEAN-37-2021.00-L045c3.json",
+     "ledger": "CL-LEAN-20261218-A312-r1.json",
+     "status": "partial",
+     "task": "Set mechanical traps, or place poisonous paste or bait in sewers, burrows, or ditches."
+    },
+    {
+     "row": "7976",
+     "occupationId": "37-2021.00",
+     "file": "LEAN-37-2021.00-L045c3.json",
+     "ledger": "CL-LEAN-20261218-A312-r1.json",
+     "status": "partial",
+     "task": "Spray or dust chemical solutions, powders, or gases into rooms, onto clothing, furnishings, or wood, or over marshlands, ditches, or catch basins."
+    },
+    {
+     "row": "13835",
+     "occupationId": "49-9091.00",
+     "file": "LEAN-49-9091.00-L084c2.json",
+     "ledger": "CL-LEAN-20261217-A306-r1.json",
+     "status": "partial",
+     "task": "Fill machines with products, ingredients, money, and other supplies."
+    },
+    {
+     "row": "18793",
+     "occupationId": "49-9094.00",
+     "file": "LEAN-49-9094.00-L038r2.json",
+     "ledger": "CL-LEAN-20261212-A053-r1.json",
+     "status": "partial",
+     "task": "Unlock cars and other vehicles."
+    },
+    {
+     "row": "2426",
+     "occupationId": "41-2022.00",
+     "file": "LEAN-41-2022.00-L031c1.json",
+     "ledger": "CL-LEAN-20261217-A302-r1.json",
+     "status": "partial",
+     "task": "Determine replacement parts required, according to inspections of old parts, customer requests, or customers' descriptions of malfunctions."
+    }
+   ]
+  }
+ ],
+ "r4FindingStatus": {
+  "H1": "Fixed: the 11 rows change and are supported; 8397 is out as physical installation.",
+  "H2": "Fixed: 20130 and 22916 both go to missing; the 22916 revision drops 20130 and 4137 as partial precedents.",
+  "H3": "Fixed: four groups of 17, 10, 29 and 21 (77, no duplicates; the r4 78 less 11143); deferral stated in the JSON and PLAN.md. One row is misgrouped (L1).",
+  "M1": "Fixed: 11130 changes.",
+  "L1": "Fixed: no out-of-scope list names a changed row."
+ },
+ "newStatusChangesRead": [
+  {
+   "row": "20130",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "9639",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "9650",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "21287",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "21379",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "3318",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "19522",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "15263",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "11636",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "3003",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "8354",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  },
+  {
+   "row": "11130",
+   "rule": "F4",
+   "assessment": "SUPPORTED"
+  }
+ ],
+ "keptOutRead": [
+  {
+   "row": "4934",
+   "assessment": "SUPPORTED: names documenting the results"
+  },
+  {
+   "row": "11911",
+   "assessment": "SUPPORTED: names recording results"
+  },
+  {
+   "row": "10018",
+   "assessment": "SUPPORTED: names recording results"
+  },
+  {
+   "row": "2721",
+   "assessment": "SUPPORTED: names reporting malfunctions"
+  },
+  {
+   "row": "18616",
+   "assessment": "ACCEPTED: checks compliance with law and notifies law enforcement, a report to an authority"
+  },
+  {
+   "row": "8397",
+   "assessment": "SUPPORTED: physical installation; reason corrected and row listed as physical"
+  }
+ ],
+ "sampling": {
+  "method": "random.seed(5), partial F4 out rows not in the r4 sample: 70 with an F4 verb and 30 without; task text and stated reason. A further 135 F4-verb out rows with regex reasons (excluding grading, cash and patient wording) were scanned by task text.",
+  "rows": 100,
+  "rowIds": [
+   "6382",
+   "11162",
+   "14290",
+   "21427",
+   "2808",
+   "6316",
+   "7325",
+   "16625",
+   "18133",
+   "5097",
+   "2815",
+   "6292",
+   "14808",
+   "20302",
+   "7393",
+   "13178",
+   "1123",
+   "5871",
+   "23239",
+   "22493",
+   "16977",
+   "2426",
+   "177",
+   "21669",
+   "20743",
+   "9736",
+   "16547",
+   "21962",
+   "8872",
+   "21342",
+   "5802",
+   "20394",
+   "3749",
+   "18377",
+   "4132",
+   "5664",
+   "12477",
+   "5739",
+   "9239",
+   "671",
+   "7788",
+   "15785",
+   "11216",
+   "2500",
+   "1486",
+   "6678",
+   "5322",
+   "17437",
+   "7811",
+   "15423",
+   "4311",
+   "17401",
+   "2279",
+   "17267",
+   "11567",
+   "4134",
+   "16979",
+   "23323",
+   "7612",
+   "5302",
+   "6407",
+   "2478",
+   "18031",
+   "8544",
+   "4671",
+   "8007",
+   "5128",
+   "5226",
+   "4726",
+   "21514",
+   "11625",
+   "11633",
+   "7985",
+   "11691",
+   "11822",
+   "9986",
+   "14985",
+   "23934",
+   "3025",
+   "11741",
+   "18793",
+   "7976",
+   "5186",
+   "11773",
+   "11199",
+   "23574",
+   "9564",
+   "11640",
+   "18584",
+   "18791",
+   "13782",
+   "2918",
+   "13835",
+   "11761",
+   "13837",
+   "23527",
+   "13759",
+   "23526",
+   "11623",
+   "9545"
+  ],
+  "misdecisions": 0,
+  "rate": "0/100 = 0.0%",
+  "wrongReasonOnly": [
+   "2426"
+  ]
+ },
+ "checks": {
+  "counts": "169 status changes (154 partial to missing, 15 missing to partial), no duplicate rows, none removed from r4; 12 new, all C05; from-status, sha256 and ledger equal rows.json. residualReview F4 571 (68 change), F6 1705 (5), F9 146 (4 change, 7 changed under F4). 398 F4-verb rows, all with a decision, a reason and readByEye true.",
+  "dossiers": "120 = 98 status + 18 factual + 4 wording",
+  "batches": "60, at most 2 dossiers, 120 distinct; all status files covered; statusChangeRows equal the 169 rows; all 120 payload sha256 values match a file on disk.",
+  "notDone": "Factual, wording, process, product, E01-E05 and N1 items not re-verified. Grounds of the new changes were read only at their start (first 500 to 650 characters); grounds of sampled rows were not read. Whether a role holds bookings write was not checked for the 17 assigning rows, as the plan states."
+ }
+}
