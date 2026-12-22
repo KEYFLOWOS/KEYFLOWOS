@@ -1,0 +1,175 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T20:05:00Z",
+  "repoMainCommit": "658da481b5db3600a8a90194437ddd1849744b82",
+  "notes": "Absorbed 9 PR #786 Executable Living Constitution (Waves A-C, merge ca7cd87cd, 2026-12-22T19:20:32Z) files from origin/main cd65f4a47..658da481b (3 first-parent merges: #786 ca7cd87cd, #1026 cc76761ee, #790 658da481b; 13 commits, 42 files changed, +10364/-2932, 3 .md + 7 .json + 2 .yml diffs, 0 new forwardRef, 0 new bare catch {}, catch( +11/-8 net +3, .catch( +3/-3 net 0): DELTA-00156..DELTA-00164 into C05.21 [C05-r83]. Companion non-delta workflow/script/hook governance controls from #786 (.github/workflows/constitutional-governance-gate.yml, scripts/ci/verify-governance-integrity.mjs, scripts/constitution/compile-constitution.mjs, scripts/agent-harness/pre-tool-guard.mjs, scripts/governance/apply-ruleset-hardening.sh, .githooks/pre-commit, .githooks/pre-push, .claude/settings.json, CODEOWNERS) and PR #1026 strict transaction-local PostgreSQL FORCE RLS Prisma adapter (packages/db/src/rls-adapter.ts, Audit Finding #1 / EG-011) are recorded in C09.19 [C09-r12]. C06-r177 records all 3 merged PRs, 43 open PRs (-3 merged, +0 new), ATLAS-STATE 8682b00ad41d (617 ledgers, CL-LEAN A572..A591 superseding C5-C24 = 40 dossiers, CL-CORRECTION-D66B-r2.json plan r6 erratum PASS), and 164/164 deltas closed.",
+  "verifiedCount": 9,
+  "entries": [
+    {
+      "deltaId": "DELTA-00156",
+      "path": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "json",
+      "sha256": "4af7cdb2ecfc7fbd1395f7c59bf57072b7fc7fe9a63adfd652411c302c6236e0",
+      "bytes": 641563,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Upgrades CONSTITUTION-EVIDENCE-REGISTRY.json to schemaVersion 2.0.0 with 563 total clauses (348 ENFORCED_IN_CODE, 57 ENFORCED_ON_ORCHESTRATION_PLANE, 107 DEFINITION_OR_PROCESS_DIRECTIVE, 20 HUMAN_OR_POLICY_ONLY, 17 DEFERRED_POST_V1, 14 SUPERSEDED_OR_WITHDRAWN)."
+    },
+    {
+      "deltaId": "DELTA-00157",
+      "path": "packages/shared/constitution/POLICY-PACK.json",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "json",
+      "sha256": "be22541ac4bc611b497b62b02f2c488e2dc1512216cd3b340dd5bbc1e7b50850",
+      "bytes": 7018,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Upgrades POLICY-PACK.json to schemaVersion 2.0.0 adding 9 executablePolicies (LC-NO-FALSE-GREEN, LC-NO-GOVERNANCE-TAMPER, LC-D40A-DETERMINISTIC-FIRST, LC-EG011-STRICT-TENANT-RLS, LC-D239-HUMAN-ONLY-DEPLOY, LC-BAN004-NO-SELF-PROMOTION, LC-D388-GLOBAL-PLATFORM, LC-D403-ZERO-UNAPPROVED-DEPS, LC-LIFECYCLE-12-STEP) over 563 clauses (511/90.8% zero-AI deterministic)."
+    },
+    {
+      "deltaId": "DELTA-00158",
+      "path": "packages/shared/constitution/generated/antigravity-instructions.md",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "md",
+      "sha256": "b7dd63a61575ceef325d11272562a1b4760c49f082f4f192b3893122725b9936",
+      "bytes": 5851,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Generated Antigravity & Codex markdown projection compiled by scripts/constitution/compile-constitution.mjs (9 blocking policies, BAN-001..BAN-008, 12-step ladder, 12-step lifecycle, 6 prohibited synonyms)."
+    },
+    {
+      "deltaId": "DELTA-00159",
+      "path": "packages/shared/constitution/generated/chatgpt-instructions.md",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "md",
+      "sha256": "3936aa04fa0eccffaebd818cbc8435987daf3eeab46ce40a432bcb4d33e2bc39",
+      "bytes": 5853,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Generated ChatGPT markdown projection compiled from canonical v2.0.0 constitution sources."
+    },
+    {
+      "deltaId": "DELTA-00160",
+      "path": "packages/shared/constitution/generated/claude-instructions.md",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "md",
+      "sha256": "ef4017e8f9795f6d3064cf52f00a5abd9706544392fc306f28d787ae9f6d949c",
+      "bytes": 5837,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Generated Claude Code markdown projection compiled from canonical v2.0.0 constitution sources."
+    },
+    {
+      "deltaId": "DELTA-00161",
+      "path": "packages/shared/constitution/generated/key-native-constitution.json",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "json",
+      "sha256": "aecfb1219cbc63e185c690c437544038448f9d4bebfcc8bab6897e4395ead4ba",
+      "bytes": 10104,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Generated KEY-native runtime JSON contract (8 hardBans BAN-001..BAN-008, 12-step deterministicFirstLadder, 6 prohibitedSynonyms, 158 humanJudgmentRequiredRuleIds, 27 probabilisticEvalRuleIds)."
+    },
+    {
+      "deltaId": "DELTA-00162",
+      "path": "packages/shared/constitution/generated/platform-projections.json",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "json",
+      "sha256": "05b20222e3c3477e84d481d1837c4a34f60d7955f73d02e7dd2e726e2627e58a",
+      "bytes": 5296,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Generated multi-platform projections JSON covering 6 platforms (chatgpt, codex, claude-web, claude-code, antigravity, key-native) with enforceabilityPartition (348 deterministic, 27 probabilistic eval, 158 human judgment required, 57 orchestration plane)."
+    },
+    {
+      "deltaId": "DELTA-00163",
+      "path": "packages/shared/constitution/generated/manifest.sha256.json",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "json",
+      "sha256": "dd4ed05ca6915cdf4ea9abd0bb0d6900fb7aa09317923d27eb1437a724c78a31",
+      "bytes": 1028,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "SHA-256 compiler manifest v2 locking sourceHashes (registry, policyPack, ontology) and outputHashes for all 5 generated projections (manifestSha256 f82245245dc09bcda3aae912d15f726cddcfbaaf306fd0d20e34920e2dccb872)."
+    },
+    {
+      "deltaId": "DELTA-00164",
+      "path": "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
+      "prNumber": 786,
+      "mergeCommit": "ca7cd87cd",
+      "format": "json",
+      "sha256": "a265b823112477c17505810a282fa98338955e6ae3ae261c9ec0e14fced2ee4d",
+      "bytes": 4386,
+      "sections": [
+        "C05.21"
+      ],
+      "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+      "chapterRevision": "C05-r83",
+      "chapterCited": true,
+      "privacyClean": false,
+      "redactionsApplied": [
+        "source VPS IPv4 literal omitted from chapter prose and verification receipt"
+      ],
+      "summaryDelta": "Updates ENFORCEMENT-AND-RD-LEDGER.json constitution529Truth to schemaVersion 2.0.0 (563 clauses, 348 enforced in code: 310 wiredRuntimeAppOrPkg, 1 schemaOrSqlEnforced, 37 ciOrScriptEnforced, 0 jsonOnlyPaperGreen, 0 unwiredRegistryOnlyRuntimeFiles, 0 testOrFixtureOnlyProductionFiles; VPS IPv4 literal omitted per owner redaction policy)."
+    }
+  ]
+}
