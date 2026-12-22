@@ -1,19 +1,16 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "8273808dfee463fc786e52f90a84401c33e2c9a8",
+ "main_sha": "b27f53f63a52a9e6c0eeb84aed5b7ddc7cfc85d1",
  "totals": {
   "packets": 1277,
-  "left": 720,
-  "ready": 127
+  "left": 711,
+  "ready": 119
  },
  "milestones": [
   {
    "id": "M1",
    "name": "v1 launch: a business runs its day on KEYFLOWOS by hand",
-   "window": {
-    "earliest": "2026-12-21",
-    "latest": "2026-12-24"
-   },
+   "window": null,
    "packets": 342,
    "left": 14,
    "points_left": 19.5,
@@ -32,41 +29,35 @@
   {
    "id": "M2",
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
-   "window": {
-    "earliest": "2026-12-31",
-    "latest": "2027-02-01"
-   },
+   "window": null,
    "packets": 415,
-   "left": 206,
-   "points_left": 178.5,
+   "left": 197,
+   "points_left": 168.5,
    "readiness": {
-    "done": 209,
+    "done": 218,
     "in flight": 4,
-    "waits on an owner answer": 2,
-    "design or decision first (provisional)": 122,
+    "waits on an owner answer": 0,
+    "design or decision first (provisional)": 123,
     "waits on earlier packets": 2,
-    "ready to code": 76
+    "ready to code": 68
    },
    "left_without_deterministic_dod": 122,
-   "left_without_record": 132,
+   "left_without_record": 131,
    "max_depth": 8
   },
   {
    "id": "M3",
    "name": "Phase 6: the three-business beta on the core engines",
-   "window": {
-    "earliest": "2027-02-13",
-    "latest": "2027-05-29"
-   },
+   "window": null,
    "packets": 186,
    "left": 177,
    "points_left": 279.5,
    "readiness": {
     "done": 9,
     "in flight": 4,
-    "waits on an owner answer": 5,
-    "design or decision first (provisional)": 27,
-    "waits on earlier packets": 118,
+    "waits on an owner answer": 0,
+    "design or decision first (provisional)": 29,
+    "waits on earlier packets": 121,
     "ready to code": 23
    },
    "left_without_deterministic_dod": 6,
@@ -76,10 +67,7 @@
   {
    "id": "M4",
    "name": "Phase 7: governance and AI; KEY switched on for the beta",
-   "window": {
-    "earliest": "2027-03-31",
-    "latest": "2027-10-06"
-   },
+   "window": null,
    "packets": 192,
    "left": 186,
    "points_left": 334.5,
@@ -98,10 +86,7 @@
   {
    "id": "M5",
    "name": "Phase 8: one KEY on seven kernels; Personal KEY; governed self-improvement",
-   "window": {
-    "earliest": "2027-04-12",
-    "latest": "2027-12-27"
-   },
+   "window": null,
    "packets": 142,
    "left": 137,
    "points_left": 253,
@@ -171,7 +156,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 105
+   "unlocks_all": 104
   },
   {
    "milestone": "M1",
@@ -916,7 +901,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -956,7 +941,7 @@
     "SWEEP-RERUN-S3",
     "VAT-BASICS"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -1058,7 +1043,7 @@
     "SWEEP-RERUN-S5",
     "VAT-BASICS"
    ],
-   "unlocks_all": 127
+   "unlocks_all": 126
   },
   {
    "milestone": "M1",
@@ -1093,7 +1078,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -1317,7 +1302,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 10
+   "unlocks_all": 9
   },
   {
    "milestone": "M1",
@@ -1399,7 +1384,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 10
+   "unlocks_all": 9
   },
   {
    "milestone": "M1",
@@ -1553,7 +1538,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 10
+   "unlocks_all": 9
   },
   {
    "milestone": "M1",
@@ -1669,7 +1654,7 @@
     "L"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 133
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -1716,7 +1701,7 @@
     "F"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 133
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -1927,10 +1912,8 @@
    "journeys": [
     "K"
    ],
-   "unlocks_direct": [
-    "RR-TRIAGE-RISK-FLOOR"
-   ],
-   "unlocks_all": 9
+   "unlocks_direct": [],
+   "unlocks_all": 8
   },
   {
    "milestone": "M1",
@@ -2127,7 +2110,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -2171,7 +2154,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 129
+   "unlocks_all": 128
   },
   {
    "milestone": "M1",
@@ -2226,7 +2209,7 @@
     "QUICK-SALE-WEB",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -2309,7 +2292,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 121
+   "unlocks_all": 120
   },
   {
    "milestone": "M1",
@@ -2349,7 +2332,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 125
+   "unlocks_all": 124
   },
   {
    "milestone": "M1",
@@ -2390,7 +2373,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 151
+   "unlocks_all": 150
   },
   {
    "milestone": "M1",
@@ -2496,7 +2479,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 137
+   "unlocks_all": 136
   },
   {
    "milestone": "M1",
@@ -2789,7 +2772,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -2828,7 +2811,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -2870,7 +2853,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -2906,7 +2889,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -2943,7 +2926,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 110
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -2990,7 +2973,7 @@
     "FU-OVERLAY-LAYER-TABLE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -3027,7 +3010,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3153,10 +3136,9 @@
     "I"
    ],
    "unlocks_direct": [
-    "RR-ACTION-UNDERSTANDING-WEB",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 105
+   "unlocks_all": 104
   },
   {
    "milestone": "M1",
@@ -3205,7 +3187,7 @@
     "DEMO-PREVIEW",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 106
+   "unlocks_all": 105
   },
   {
    "milestone": "M1",
@@ -3240,7 +3222,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 129
+   "unlocks_all": 128
   },
   {
    "milestone": "M1",
@@ -3278,7 +3260,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -3316,7 +3298,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -3351,7 +3333,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 140
+   "unlocks_all": 139
   },
   {
    "milestone": "M1",
@@ -3386,7 +3368,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 135
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -3426,7 +3408,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 129
+   "unlocks_all": 128
   },
   {
    "milestone": "M1",
@@ -3674,7 +3656,7 @@
     "MIGRATION-SET-B",
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -3872,7 +3854,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 130
+   "unlocks_all": 129
   },
   {
    "milestone": "M1",
@@ -4938,7 +4920,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 2
+   "unlocks_all": 1
   },
   {
    "milestone": "M1",
@@ -5273,10 +5255,9 @@
    ],
    "journeys": [],
    "unlocks_direct": [
-    "FU-UNIT-GUARD-CI",
     "RR-KEY-FAKE-MODEL-TRAJECTORY"
    ],
-   "unlocks_all": 41
+   "unlocks_all": 40
   },
   {
    "milestone": "M1",
@@ -5643,7 +5624,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -5730,7 +5711,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -5990,7 +5971,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 124
+   "unlocks_all": 123
   },
   {
    "milestone": "M1",
@@ -6310,7 +6291,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 105
+   "unlocks_all": 104
   },
   {
    "milestone": "M1",
@@ -6997,7 +6978,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 129
+   "unlocks_all": 128
   },
   {
    "milestone": "M1",
@@ -7300,7 +7281,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -7338,7 +7319,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 106
+   "unlocks_all": 105
   },
   {
    "milestone": "M1",
@@ -7418,7 +7399,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 106
+   "unlocks_all": 105
   },
   {
    "milestone": "M1",
@@ -7496,7 +7477,7 @@
     "SWEEP-RERUN-S4",
     "VAT-BASICS"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -7540,7 +7521,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 110
+   "unlocks_all": 109
   },
   {
    "milestone": "M1",
@@ -7654,7 +7635,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 129
+   "unlocks_all": 128
   },
   {
    "milestone": "M1",
@@ -7725,7 +7706,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 135
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -7836,7 +7817,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -7875,7 +7856,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -7914,7 +7895,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 106
+   "unlocks_all": 105
   },
   {
    "milestone": "M1",
@@ -7949,7 +7930,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 108
+   "unlocks_all": 107
   },
   {
    "milestone": "M1",
@@ -8021,7 +8002,7 @@
     "G"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 129
+   "unlocks_all": 128
   },
   {
    "milestone": "M1",
@@ -8062,7 +8043,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -8102,7 +8083,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 108
+   "unlocks_all": 107
   },
   {
    "milestone": "M1",
@@ -8181,7 +8162,7 @@
     "RR-CASH-TARGET",
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 108
+   "unlocks_all": 107
   },
   {
    "milestone": "M1",
@@ -8637,7 +8618,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 127
+   "unlocks_all": 126
   },
   {
    "milestone": "M1",
@@ -8683,7 +8664,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -9835,10 +9816,8 @@
    "journeys": [
     "K"
    ],
-   "unlocks_direct": [
-    "RR-TRIAGE-RISK-FLOOR"
-   ],
-   "unlocks_all": 1
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -10586,12 +10565,9 @@
    ],
    "journeys": [],
    "unlocks_direct": [
-    "RR-BUNDLE-PROOF-PROFILE",
-    "RR-BUNDLE-RULING-CONFLICTS",
-    "RR-HOTSPOT-SCANNER",
     "RR-STATUS-REVIEW-CYCLES"
    ],
-   "unlocks_all": 4
+   "unlocks_all": 1
   },
   {
    "milestone": "M1",
@@ -10742,10 +10718,9 @@
     "K"
    ],
    "unlocks_direct": [
-    "RR-OPENSOURCE-PROVIDER-SPLIT",
-    "RR-PROMPT-CACHE-PREFIX"
+    "RR-OPENSOURCE-PROVIDER-SPLIT"
    ],
-   "unlocks_all": 2
+   "unlocks_all": 1
   },
   {
    "milestone": "M1",
@@ -10929,7 +10904,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -10963,7 +10938,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -11001,7 +10976,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -11035,7 +11010,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -11106,7 +11081,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -11139,7 +11114,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -11179,7 +11154,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -11219,7 +11194,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -11260,7 +11235,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -11294,7 +11269,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 106
+   "unlocks_all": 105
   },
   {
    "milestone": "M1",
@@ -11508,7 +11483,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 139
+   "unlocks_all": 138
   },
   {
    "milestone": "M1",
@@ -11548,7 +11523,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -11583,7 +11558,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 107
+   "unlocks_all": 106
   },
   {
    "milestone": "M1",
@@ -11619,7 +11594,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -11693,7 +11668,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 135
+   "unlocks_all": 134
   },
   {
    "milestone": "M1",
@@ -11737,7 +11712,7 @@
     "DEMO-PREVIEW",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -11815,7 +11790,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -11884,7 +11859,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S5"
    ],
-   "unlocks_all": 106
+   "unlocks_all": 105
   },
   {
    "milestone": "M1",
@@ -11956,7 +11931,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S4"
    ],
-   "unlocks_all": 128
+   "unlocks_all": 127
   },
   {
    "milestone": "M1",
@@ -12154,10 +12129,8 @@
    "journeys": [
     "K"
    ],
-   "unlocks_direct": [
-    "RR-PROMPT-CACHE-PREFIX"
-   ],
-   "unlocks_all": 1
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -12840,10 +12813,8 @@
     "lane: server"
    ],
    "journeys": [],
-   "unlocks_direct": [
-    "RR-CHANGE-ORDER-APPROVE-COMMAND"
-   ],
-   "unlocks_all": 1
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -13624,14 +13595,12 @@
    "priority": "P1",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "ready to code",
    "confidence": "firm",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-ATTACHED-ASSETS-DRIVE"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [],
    "areas": [
@@ -16021,73 +15990,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "FU-UNIT-GUARD-CI",
-   "title": "CI unit runs refuse non-loopback network calls; the remaining shared-process mock misses are fixed",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "M",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "FU-UNIT-MOCK-ISOLATION"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-221"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-A-genai.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-D-github.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "FU-UNIT-MOCK-ISOLATION-2",
-   "title": "Seeded order-dependent unit failures under vitest.unit.config.ts are isolated",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261"
-   ],
-   "records": [],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "FU-WEB-TODAY-QUEUE-SECTION-SCOPE",
    "title": "Today still shows the Command Queue section's 'No operations access' note to a member without operations read (as ruled in D-40 and D-96): should journey I6 want it hidden too?",
    "source": "WORK-LEDGER follow_ups",
@@ -16096,14 +15998,12 @@
    "priority": "P2",
    "kind": "follow-up",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": false,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-TODAY-QUEUE-SECTION-SCOPE"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [],
    "areas": [
@@ -16362,91 +16262,6 @@
    "journeys": [
     "K"
    ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "RR-ACTION-UNDERSTANDING-WEB",
-   "title": "Web renders KEY proposals from the server's ActionUnderstanding: real block reason, 'done' vs 'verified', confirm vs approve",
-   "source": "V1-PLAN-RECUT",
-   "lane": "web",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-ACTION-UNDERSTANDING-SERVER",
-    "TODAY-4BLOCK"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-17",
-    "D-70",
-    "D-72",
-    "D-238"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
-   ],
-   "areas": [
-    "web: /app/key-autonomy",
-    "web: shared"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "RR-CHANGE-ORDER-APPROVE-COMMAND",
-   "title": "Change orders are approved and rejected through commands that record the real approver; PATCH can no longer set a decision status or a client-chosen approvedBy",
-   "source": "V1-PLAN-RECUT",
-   "lane": "both",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-STATUS-PATCH-CENSUS"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-152"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json"
-   ],
-   "areas": [
-    "server: change-orders",
-    "server: core",
-    "web: /app/change-orders",
-    "web: shared"
-   ],
-   "journeys": [],
    "unlocks_direct": [],
    "unlocks_all": 0
   },
@@ -18654,125 +18469,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "RR-BUNDLE-PROOF-PROFILE",
-   "title": "The context bundle attaches the matching research proof profile (fastest falsification, adversarial cases) by recorded rules, or says none matched",
-   "source": "V1-PLAN-RECUT",
-   "lane": "docs",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-SCRIPT-SPECS-IN-CI"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-253",
-    "D-100",
-    "D-128",
-    "D-234",
-    "D-103"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
-   ],
-   "areas": [
-    "CI and scripts"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "RR-BUNDLE-RULING-CONFLICTS",
-   "title": "The context bundle reports rulings that supersede, refine or widen the rulings a packet cites",
-   "source": "V1-PLAN-RECUT",
-   "lane": "docs",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-SCRIPT-SPECS-IN-CI"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-253",
-    "D-141",
-    "D-222",
-    "D-239"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
-   ],
-   "areas": [
-    "CI and scripts"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "RR-HOTSPOT-SCANNER",
-   "title": "Offline git-history hotspots (churn, fix density, co-change) computed per packet write set and shown in the bundle",
-   "source": "V1-PLAN-RECUT",
-   "lane": "docs",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-SCRIPT-SPECS-IN-CI"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-253",
-    "D-141"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
-   ],
-   "areas": [
-    "CI and scripts"
-   ],
-   "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "RR-INTEGRITY-WATCH",
    "title": "Read-only integrity check for impossible cross-business states between a row and its parent, served on demand to the platform super-admin",
    "source": "V1-PLAN-RECUT",
@@ -19071,45 +18767,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "RR-PROMPT-CACHE-PREFIX",
-   "title": "Provider prompt caching: Anthropic system prefix marked cacheable, cached input tokens read from usage and priced",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-UNKNOWN-COST-NOT-ZERO",
-    "RR-ANTHROPIC-TOOL-PARITY"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
-   ],
-   "areas": [
-    "server: ai"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "RR-STATUS-REVIEW-CYCLES",
    "title": "V1-STATUS counts the review-repair and post-merge fix commits each packet needed, as far as main shows them",
    "source": "V1-PLAN-RECUT",
@@ -19142,47 +18799,6 @@
     "docs"
    ],
    "journeys": [],
-   "unlocks_direct": [],
-   "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "RR-TRIAGE-RISK-FLOOR",
-   "title": "Cognitive triage takes an optional risk context that can only raise the effort tier; a money or destructive request gets the deliberate budget on the tool path and never grants authority",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-ACTION-INTENT-ONE-CLASSIFIER",
-    "MEM-SALIENCE-SIGHT"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-17",
-    "D-208"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
-   ],
-   "areas": [
-    "server: key-cortex"
-   ],
-   "journeys": [
-    "K"
-   ],
    "unlocks_direct": [],
    "unlocks_all": 0
   },
@@ -20294,10 +19910,7 @@
    "deterministic_dod": true,
    "depends_on": [],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-RND-P-01",
-    "OQ-RND-P-02"
-   ],
+   "owner_questions": [],
    "decisions": [],
    "records": [
     "docs/reconstruction/rnd/RND-P-KEY-DIRECT-GATEWAY-METERING.md"
@@ -23499,6 +23112,73 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "FU-UNIT-GUARD-CI",
+   "title": "CI unit runs refuse non-loopback network calls; the remaining shared-process mock misses are fixed",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "FU-UNIT-MOCK-ISOLATION"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-221"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-A-genai.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-D-github.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "FU-UNIT-MOCK-ISOLATION-2",
+   "title": "Seeded order-dependent unit failures under vitest.unit.config.ts are isolated",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261"
+   ],
+   "records": [],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "FU-WEB-CONTACT-TAB-SILENT-ERRORS",
    "title": "The contact tabs other than the header and the timeline swallow a failed read and draw an empty tab, so journey C6 reads a failed tab as loaded",
    "source": "WORK-LEDGER follow_ups",
@@ -23594,10 +23274,94 @@
     "K"
    ],
    "unlocks_direct": [
-    "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
-    "RR-ACTION-UNDERSTANDING-WEB"
+    "RR-ACTION-BOUNDARY-NEXT-CAPABILITY"
    ],
-   "unlocks_all": 2
+   "unlocks_all": 1
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "RR-ACTION-UNDERSTANDING-WEB",
+   "title": "Web renders KEY proposals from the server's ActionUnderstanding: real block reason, 'done' vs 'verified', confirm vs approve",
+   "source": "V1-PLAN-RECUT",
+   "lane": "web",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-ACTION-UNDERSTANDING-SERVER",
+    "TODAY-4BLOCK"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-17",
+    "D-70",
+    "D-72",
+    "D-238"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
+   ],
+   "areas": [
+    "web: /app/key-autonomy",
+    "web: shared"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "RR-CHANGE-ORDER-APPROVE-COMMAND",
+   "title": "Change orders are approved and rejected through commands that record the real approver; PATCH can no longer set a decision status or a client-chosen approvedBy",
+   "source": "V1-PLAN-RECUT",
+   "lane": "both",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-STATUS-PATCH-CENSUS"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-152"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json"
+   ],
+   "areas": [
+    "server: change-orders",
+    "server: core",
+    "web: /app/change-orders",
+    "web: shared"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M2",
@@ -25104,6 +24868,87 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "RR-BUNDLE-PROOF-PROFILE",
+   "title": "The context bundle attaches the matching research proof profile (fastest falsification, adversarial cases) by recorded rules, or says none matched",
+   "source": "V1-PLAN-RECUT",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-SCRIPT-SPECS-IN-CI"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-253",
+    "D-100",
+    "D-128",
+    "D-234",
+    "D-103"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
+   ],
+   "areas": [
+    "CI and scripts"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "RR-BUNDLE-RULING-CONFLICTS",
+   "title": "The context bundle reports rulings that supersede, refine or widen the rulings a packet cites",
+   "source": "V1-PLAN-RECUT",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-SCRIPT-SPECS-IN-CI"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-253",
+    "D-141",
+    "D-222",
+    "D-239"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
+   ],
+   "areas": [
+    "CI and scripts"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "RR-CORTEX-BUS-BACKPRESSURE",
    "title": "KEY cortex event bus bounds its in-flight ledger writes and reports saturation instead of starting unbounded concurrent writes",
    "source": "V1-PLAN-RECUT",
@@ -25292,6 +25137,44 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "RR-HOTSPOT-SCANNER",
+   "title": "Offline git-history hotspots (churn, fix density, co-change) computed per packet write set and shown in the bundle",
+   "source": "V1-PLAN-RECUT",
+   "lane": "docs",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-SCRIPT-SPECS-IN-CI"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-253",
+    "D-141"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
+   ],
+   "areas": [
+    "CI and scripts"
+   ],
+   "journeys": [],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "RR-KEY-PROMPT-CANARY",
    "title": "A per-turn canary marker in KEY's system prompt: a tool call whose arguments carry it is refused, and a reply that echoes it is recorded",
    "source": "V1-PLAN-RECUT",
@@ -25320,6 +25203,86 @@
    ],
    "areas": [
     "lane: server"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "RR-PROMPT-CACHE-PREFIX",
+   "title": "Provider prompt caching: Anthropic system prefix marked cacheable, cached input tokens read from usage and priced",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-UNKNOWN-COST-NOT-ZERO",
+    "RR-ANTHROPIC-TOOL-PARITY"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
+   ],
+   "areas": [
+    "server: ai"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "RR-TRIAGE-RISK-FLOOR",
+   "title": "Cognitive triage takes an optional risk context that can only raise the effort tier; a money or destructive request gets the deliberate budget on the tool path and never grants authority",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-ACTION-INTENT-ONE-CLASSIFIER",
+    "MEM-SALIENCE-SIGHT"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-17",
+    "D-208"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md"
+   ],
+   "areas": [
+    "server: key-cortex"
    ],
    "journeys": [
     "K"
@@ -25565,7 +25528,7 @@
    "priority": "P0",
    "kind": "migration",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": true,
    "depends_on": [
@@ -25573,11 +25536,7 @@
     "S2-E3-DISPATCH-QR-MOBILE"
    ],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-E3-01",
-    "OQ-E3-02",
-    "OQ-E3-03"
-   ],
+   "owner_questions": [],
    "decisions": [
     "D-345"
    ],
@@ -25620,9 +25579,7 @@
     "S2-E4-AUTHORITY-MATRIX-ANTISPLIT"
    ],
    "unmet_deps": [],
-   "owner_questions": [
-    "OQ-E4-01"
-   ],
+   "owner_questions": [],
    "decisions": [
     "D-345",
     "D-383"
@@ -26747,7 +26704,7 @@
    "priority": "P0",
    "kind": "build",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "waits on earlier packets",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
@@ -26756,9 +26713,7 @@
    "unmet_deps": [
     "H1-E4-POLICY-SCHEMA"
    ],
-   "owner_questions": [
-    "OQ-E4-02"
-   ],
+   "owner_questions": [],
    "decisions": [
     "D-345",
     "D-388"
@@ -28624,7 +28579,7 @@
    "priority": "P1",
    "kind": "build",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "waits on earlier packets",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
@@ -28635,9 +28590,7 @@
     "H1-E4-POLICY-CHANGE-QUORUM",
     "H1-E4-HOLD-RELEASE-CORE"
    ],
-   "owner_questions": [
-    "OQ-E4-04"
-   ],
+   "owner_questions": [],
    "decisions": [
     "D-345",
     "D-388"
@@ -29881,7 +29834,7 @@
    "priority": "P1",
    "kind": "build",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "waits on earlier packets",
    "confidence": "firm",
    "deterministic_dod": true,
    "depends_on": [
@@ -29890,9 +29843,7 @@
    "unmet_deps": [
     "H1-E4-ENFORCE-EXPENSES"
    ],
-   "owner_questions": [
-    "OQ-E4-03"
-   ],
+   "owner_questions": [],
    "decisions": [
     "D-345"
    ],
@@ -30883,7 +30834,7 @@
    "priority": "P1",
    "kind": "build",
    "status": "todo",
-   "readiness": "waits on an owner answer",
+   "readiness": "design or decision first (provisional)",
    "confidence": "provisional",
    "deterministic_dod": true,
    "depends_on": [
@@ -30894,9 +30845,7 @@
     "H1-E3-DISPATCH-SCHEMA",
     "KP2-PORTAL-SECTIONS-SERVER"
    ],
-   "owner_questions": [
-    "OQ-E3-01"
-   ],
+   "owner_questions": [],
    "decisions": [
     "D-381",
     "D-376"

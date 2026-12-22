@@ -4412,7 +4412,7 @@
     "state": "needed"
    },
    "id": "FU-MONEY-TILES-REFUSED-ZERO",
-   "title": "Money > Overview: Cash Balance, Overdue and Net Profit still show \"TTD 0\" on a refused or failed read (older than M221); show \"\u2014\" as the new tiles do; the journeys reader would then take a later label's figure (m2)",
+   "title": "Money > Overview: Cash Balance, Overdue and Net Profit still show \"TTD 0\" on a refused or failed read (older than M221); show \"—\" as the new tiles do; the journeys reader would then take a later label's figure (m2)",
    "lane": "web",
    "priority": "P2",
    "source": "PR #431 correctness review m1, m2; security review low"
@@ -7156,7 +7156,7 @@
    "status": "done",
    "note": "diagnosed in its packet, no R&D record of its own",
    "evidence": [
-    "branch pkt/FU-WEB-MONEY-OVERVIEW-RECS-CRASH: RED 0fe11c1cf (new test fails 3/3 on the old page), fix 035d468a8: types mirror the server forecast DTO; each recommendation shows its title, impact (only when above 0) and description; each scenario figure is its closing cash, '\u2014' for an empty series; the danger date is a local calendar day. Correctness and security CONFIRMED at 035d468a8; RETURN #273 7447681807",
+    "branch pkt/FU-WEB-MONEY-OVERVIEW-RECS-CRASH: RED 0fe11c1cf (new test fails 3/3 on the old page), fix 035d468a8: types mirror the server forecast DTO; each recommendation shows its title, impact (only when above 0) and description; each scenario figure is its closing cash, '—' for an empty series; the danger date is a local calendar day. Correctness and security CONFIRMED at 035d468a8; RETURN #273 7447681807",
     "merged in wave v1-fu-web-money-overview-recs-crash, PR #507, merge d02603123 (2026-12-06T00:36Z). Review notes: FU-SERVER-CASHFLOW-FORECAST-CURRENCY, FU-WEB-FORECAST-TEST-TZ, FU-WEB-INTEL-PANEL-DAY-SHIFT, FU-WEB-FORECAST-IMPACT-LABEL"
    ]
   },
@@ -7998,7 +7998,8 @@
     "V1-E4-POLICY-STATES"
    ],
    "source": "walkthrough batch 4, D-383 A, D-388; asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: unblock generic V1-E4-POLICY-STATES engine (DRAFT -> CONFIRMED -> ACTIVE, business's own currency, zero hardcoded tenant numbers per D-388); private pilot starter configs held in owner's Drive per D-390 (unenforced until confirmed in-app per D-383 A)"
   },
   {
    "id": "OQ-RENAME-CONTINENTAL-OPS",
@@ -8177,8 +8178,9 @@
    "default": null,
    "blocking": [],
    "source": "ORCHESTRATOR-STATE section 4 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open",
-   "note": "2026-12-05 (#273 7436361548, noted with D-409, not an answer): the owner does not know the two production facts. The Claude lane recommends treating RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT as P0 until shown otherwise; the decision stays open"
+   "status": "answered",
+   "note": "2026-12-05 (#273 7436361548, noted with D-409, not an answer): the owner does not know the two production facts. The Claude lane recommends treating RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT as P0 until shown otherwise; the decision stays open",
+   "answer": "D-414: code priority question closed (RR-MCP-TENANT-BOUND and RR-BANK-TOKEN-ENCRYPT are already merged on main and deployed in fe0e6a609); keep PROD-FACTS-CHECK mandatory in owner PC ops session to verify live prod MCP_REMOTE_SERVERS env and zero legacy plaintext BankConnection.access_token rows"
   },
   {
    "id": "OQ-STATE-20",
@@ -8376,7 +8378,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: draft reusable 2-page HEALTHCARE_STRICT non-clinical Data-Class Register (D-395) now to unblock build; single external counsel and business advisers sign off pre-launch (private details in owner's Drive per D-390)"
   },
   {
    "id": "OQ-HB-04",
@@ -8466,8 +8469,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open",
-   "answer": "partly answered in the fielding form (D-396); remaining facts there"
+   "status": "answered",
+   "answer": "D-414: generic reusable serialized-device clinic engine (1 unique serial per individual unit + optional pairGroupId, dual warranty layers, pluggable payment methods, Day-1 self-pay with insurer billing Phase 2; private pilot baseline in owner's Drive per D-390)"
   },
   {
    "id": "OQ-HB-11",
@@ -8478,8 +8481,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open",
-   "answer": "partly answered in the fielding form (D-396); remaining facts there"
+   "status": "answered",
+   "answer": "D-414: generic reusable healthcare-enterprise engine per D-388 (dual-signer reserved matters, credentialed clinician classes with expiry dispatch block, distinct party roles where paying grants zero record access, Day-1 self-pay/corporate billing, dry-run first; private pilot baseline in owner's Drive per D-390)"
   },
   {
    "id": "OQ-HB-12",
@@ -8490,7 +8493,8 @@
    ],
    "blocking": [],
    "source": "HEALTH-BETA-V1 (2026-12-02); asked in the owner's private fielding form (link held privately, D-390)",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: reusable 4-template CSV/XLSX onboarding importer with dry-run validation and rollback (active non-clinical customers, open deposits/orders, active serialized warranties, catalog/stock; historical >2-yr records archived in Drive)"
   },
   {
    "id": "OQ-HB-13",
@@ -8992,7 +8996,8 @@
     "FU-KEY-DIRECT-GATEWAY-METERING"
    ],
    "source": "RND-P section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: yes — 1 credit per user action, marketing_strategy and opportunities = weight 1, extra sub-calls as bounded non-billable system rows under bounds (a) and (b), with mandatory full token+USD cost tracking across every call including non-billable sub-calls"
   },
   {
    "id": "OQ-RND-P-02",
@@ -9002,7 +9007,8 @@
     "FU-KEY-DIRECT-GATEWAY-METERING"
    ],
    "source": "RND-P section 8",
-   "status": "open"
+   "status": "answered",
+   "answer": "D-414: keep background AI running past plan credit limit under bound (c) rate ceiling, hard-stop all AI at the business's own spend cap (D-400), and explicitly track post-credit-limit background token+USD cost"
   },
   {
    "status": "answered",
@@ -9049,7 +9055,7 @@
    "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): as recommended in the private brief"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E3-01",
    "question": "Is a location a branch OrgUnit (with added fields) or a new BusinessLocation table?",
    "default": "Branch OrgUnit: it already exists, bookings already point at it and filter by it.",
@@ -9057,27 +9063,30 @@
     "H1-E3-DISPATCH-SCHEMA",
     "KP2-PORTAL-LOCATIONS-SERVER"
    ],
-   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+   "answer": "D-414: hybrid — keep OrgUnit (type = BRANCH) as the single canonical branch identity and add a 1:1 LocationProfile (orgUnitId @unique) extension table for physical/operational/portal fields"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E3-02",
    "question": "May a staff member be linked to one sign-in (membership) so a technician sees \"my jobs\"?",
    "default": "Yes, optional, at most one staff member per membership per business.",
    "blocking": [
     "H1-E3-DISPATCH-SCHEMA"
    ],
-   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+   "answer": "D-414: optional unique StaffMember.membershipId per business + requiresAuthenticatedCompletion flag blocking/nullifying unauthenticated or non-assignee job completion (audited OWNER/ADMIN override only) + persistent device-bound rotating refresh session with instant global revocation on member removal/suspension via Redis logoutCutoff"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E3-03",
    "question": "During the copy, a crew name that matches no staff member: create a staff member (uses a plan seat) or list it for the owner?",
    "default": "List it; create nothing. The owner links or adds staff by hand.",
    "blocking": [
     "H1-E3-DISPATCH-SCHEMA"
    ],
-   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
+   "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+   "answer": "D-414: report unmatched/ambiguous legacy crew names without auto-creating paid seats, with frictionless 1-click linking and non-seat contractor/resource profiles (CI-safe, costless expansion)"
   },
   {
    "status": "open",
@@ -9096,44 +9105,48 @@
    "source": "H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-01",
    "question": "Product defaults when a business turns approvals on (section 4.3), including the currency coming from the business, not fixed in code.",
    "default": "Accept 4.3.",
    "blocking": [
     "H1-E4-POLICY-SCHEMA"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: accept E4 section 4.3 product defaults (policy off until confirmed, business's own currency, 7-day anti-splitting on with no cap until set, self-approval blocked, recusal on; fail-closed on AI/self-approval in every policy state)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-02",
    "question": "Hold or refuse: when a payment needs more approvals, is it saved and held (recommended) or refused outright?",
    "default": "Hold.",
    "blocking": [
     "H1-E4-HOLD-RELEASE-CORE"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: save over-limit payments as HELD with a linked ApprovalRequest and transactional release on approval (refuse outright only where holding makes no sense, e.g. self-approval)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-03",
    "question": "Refunds: do refunds count toward the same window cap as expenses for one counterparty?",
    "default": "No: refunds have their own tiers and no window in the beta.",
    "blocking": [
     "H1-E4-ENFORCE-REFUNDS"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: no — refunds use their own approval tiers and do not share the expense vendor anti-splitting window in beta"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-E4-04",
    "question": "Is raising a member's approval tier a reserved matter by default, or only when a business configures it?",
    "default": "Only when configured; listed in both starter tables.",
    "blocking": [
     "H1-E4-ENFORCE-AUTHORITY-GRANTS"
    ],
-   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04"
+   "source": "H1-E4-ENFORCEMENT-DESIGN (docs/reconstruction/programme-designs/E4-ENFORCEMENT-DESIGN.md), 2026-12-04",
+   "answer": "D-414: hybrid — for businesses with >= 2 Owners/Admins confirming an Authority Matrix policy, authority.grant defaults ON as a reserved matter while remaining configurable for exact named signers and never deadlocking solo owners (lowering remains immediate)"
   },
   {
    "status": "open",
@@ -9372,7 +9385,7 @@
     "S0-DEPENDABOT-FREEZE"
    ],
    "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04",
-   "answer": "D-413: yes \u2014 S0-DEPENDABOT-FREEZE is superseded by D-332 (2) (triage and close, done under P305) and is moot"
+   "answer": "D-413: yes — S0-DEPENDABOT-FREEZE is superseded by D-332 (2) (triage and close, done under P305) and is moot"
   },
   {
    "status": "answered",
@@ -9381,7 +9394,7 @@
    "default": "yes; until ruled only part 2 of V1-STATUS-RECORDED-DELIVERY (the delivered_by route) waits; part 1 is not blocked",
    "blocking": [],
    "source": "RND-STATUS-ID-ALIAS section P2.7, 2026-12-04",
-   "answer": "D-412: yes \u2014 a VERIFIED check naming mechanically verified delivered_by commits may mark a delivered packet done"
+   "answer": "D-412: yes — a VERIFIED check naming mechanically verified delivered_by commits may mark a delivered packet done"
   },
   {
    "status": "open",
@@ -9606,14 +9619,15 @@
    "answer": "D-409 (owner, 2026-12-05, owner's Claude session; #273 7436361548): yes, a proper field of the customer form (follow-up FU-CONTACT-BIRTHDAY-FIELD)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-TODAY-QUEUE-SECTION-SCOPE",
    "question": "A staff member without operations access sees Today's Command Queue section with its 'No operations access' note (D-40, D-96). Should it be hidden for such a member, as Due this week now is?",
    "default": "unchanged until ruled: the note stays as D-40 and D-96 rule; recommended answer: hide the section for a member without operations read, as Due this week now is (FU-WEB-TODAY-DUE-PERMISSION)",
    "blocking": [
     "FU-WEB-TODAY-QUEUE-SECTION-SCOPE"
    ],
-   "source": "FU-WEB-TODAY-DUE-PERMISSION reviews, RETURN #273 7448079269, 2026-12-05"
+   "source": "FU-WEB-TODAY-DUE-PERMISSION reviews, RETURN #273 7448079269, 2026-12-05",
+   "answer": "D-414: hide Today's Command Queue section when the member lacks operations read (matching Due this week, FU-WEB-TODAY-DUE-PERMISSION)"
   },
   {
    "status": "answered",
@@ -9624,7 +9638,7 @@
     "FU-ARCH-MAP-REFRESH"
    ],
    "source": "FU-ARCH-MAP-REFRESH correctness review at b7fdb69b1 (OQ-STATE-27, D-394), 2026-12-06",
-   "answer": "D-412: yes \u2014 waive D-394's 'after 3k lands' condition for FU-ARCH-MAP-REFRESH"
+   "answer": "D-412: yes — waive D-394's 'after 3k lands' condition for FU-ARCH-MAP-REFRESH"
   },
   {
    "status": "answered",
@@ -9649,14 +9663,15 @@
    "answer": "D-412: keep both (WhatsApp Remind and email Send reminder) and select exact name in sweep-invoices-list.spec.ts (FU-S2-02)"
   },
   {
-   "status": "open",
+   "status": "answered",
    "id": "OQ-ATTACHED-ASSETS-DRIVE",
    "question": "Which files in the tracked attachments folder (attached_assets/) should move to your Drive and stop being tracked in the public repository (D-390, D-410), and which stay?",
    "default": "no change until ruled: nothing in attached_assets/ is moved, untracked or deleted; no recommended answer (the owner's material)",
    "blocking": [
     "FU-ATTACHED-ASSETS-DRIVE-REVIEW"
    ],
-   "source": "docs wave P48 repository check and its security review N2, 2026-12-06"
+   "source": "docs wave P48 repository check and its security review N2, 2026-12-06",
+   "answer": "D-414: archive all 132 files in attached_assets/ to owner's private Drive (verified SHA-256 backup completed 2026-12-21), remove from repo HEAD via disjoint cleanup PRs under the 50-file ceiling, add attached_assets/ to .gitignore, keep public repo (no destructive history rewrite)"
   }
  ]
 }
