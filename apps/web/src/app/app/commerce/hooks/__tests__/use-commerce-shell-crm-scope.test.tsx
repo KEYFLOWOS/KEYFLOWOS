@@ -19,7 +19,7 @@ vi.mock("@/lib/image-store", () => ({
 
 import { useCommerceShell } from "../use-commerce-shell";
 
-const SAMPLE_QUOTE = {
+const FIXTURE_QUOTE = {
   id: "qt_1",
   quoteNumber: "Q-001",
   status: "DRAFT",
@@ -35,7 +35,7 @@ const SAMPLE_QUOTE = {
   items: [],
 };
 
-const SAMPLE_INVOICE = {
+const FIXTURE_INVOICE = {
   id: "inv_1",
   invoiceNumber: "INV-001",
   status: "SENT",
@@ -63,7 +63,7 @@ function stubServer(opts: {
     message: "Insufficient permissions: crm requires read access (you have none)",
   };
   const quotesStatus = opts.quotesStatus ?? 200;
-  const quotesBody = opts.quotesBody ?? { data: [SAMPLE_QUOTE], total: 1, page: 1, pageSize: 50, totalPages: 1 };
+  const quotesBody = opts.quotesBody ?? { data: [FIXTURE_QUOTE], total: 1, page: 1, pageSize: 50, totalPages: 1 };
 
   vi.stubGlobal(
     "fetch",
@@ -83,7 +83,7 @@ function stubServer(opts: {
       }
       if (url.pathname.endsWith("/invoices")) {
         return new Response(
-          JSON.stringify({ data: [SAMPLE_INVOICE], total: 1, page: 1, pageSize: 50, totalPages: 1 }),
+          JSON.stringify({ data: [FIXTURE_INVOICE], total: 1, page: 1, pageSize: 50, totalPages: 1 }),
           { status: 200, headers: { "content-type": "application/json" } },
         );
       }
