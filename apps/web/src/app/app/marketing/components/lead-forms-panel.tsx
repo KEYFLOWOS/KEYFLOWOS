@@ -36,6 +36,7 @@ import {
 import { FormsEmptyState } from "./marketing-empty-states";
 import { MarketingBulkBar } from "./marketing-bulk-bar";
 import { toast } from "sonner";
+import { showRefusal } from "@/lib/failure-kit";
 import { moduleEvents } from "@/lib/module-events";
 import { CONTACT_AGE_GROUPS, CONTACT_AGE_GROUP_LABELS, getContactAgeGroupLabel } from "@/lib/crm-constants";
 
@@ -187,7 +188,7 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
         }
       }
       setShowFormModal(false);
-    } catch {
+    } catch (__nfErr) { console.warn(`[lead-forms-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save form");
     } finally {
       setSaving(false);
@@ -199,11 +200,12 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
     setTogglingId(form.id);
     try {
       const res = await updateLeadForm(businessId, form.id, { isActive: !form.isActive });
+      if (showRefusal(res, { what: "update this form" })) return;
       if (res.data) {
         setForms(prev => prev.map(f => f.id === form.id ? res.data! : f));
         toast.success(res.data.isActive ? "Form activated" : "Form deactivated");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[lead-forms-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to toggle form status");
     } finally {
       setTogglingId(null);
@@ -214,11 +216,12 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
     if (!businessId) return;
     setDeletingId(id);
     try {
-      await deleteLeadForm(businessId, id);
+      const res = await deleteLeadForm(businessId, id);
+      if (showRefusal(res, { what: "delete this form" })) return;
       setForms(prev => prev.filter(f => f.id !== id));
       moduleEvents.emit("marketing:form_deleted", "marketing", { formId: id });
       toast.success("Form deleted");
-    } catch {
+    } catch (__nfErr) { console.warn(`[lead-forms-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete form");
     } finally {
       setDeletingId(null);
@@ -233,7 +236,7 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
       try {
         const res = await fetchLeadFormSubmissions(businessId, formId);
         if (res.data) setSubmissions(prev => ({ ...prev, [formId]: res.data! }));
-      } catch {
+      } catch (__nfErr) { console.warn(`[lead-forms-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         toast.error("Failed to load submissions");
       }
     }
@@ -344,7 +347,7 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
       try {
         await deleteLeadForm(businessId, id);
         deleted++;
-      } catch {}
+      } catch (__nfErr) { console.warn(`[lead-forms-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     setForms(prev => prev.filter(f => !selectedIds.has(f.id)));
     ids.forEach(id => moduleEvents.emit("marketing:form_deleted", "marketing", { formId: id }));
@@ -365,7 +368,7 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
           setForms(prev => prev.map(f => f.id === id ? res.data! : f));
           count++;
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[lead-forms-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     setSelectedIds(new Set());
     setBulkLoading(false);
@@ -385,7 +388,7 @@ export const LeadFormsPanel = React.memo(function LeadFormsPanel({
           setForms(prev => prev.map(f => f.id === id ? res.data! : f));
           count++;
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[lead-forms-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
     setSelectedIds(new Set());
     setBulkLoading(false);

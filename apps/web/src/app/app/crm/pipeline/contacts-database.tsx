@@ -199,7 +199,7 @@ export function ContactsDatabase({
               placeholder="Search all fields..."
               value={db.searchInput}
               onChange={(e) => changeSearch(e.target.value)}
-              className="w-full pl-9 pr-8 py-1.5 text-sm bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-all"
+              className="w-full pl-9 pr-8 py-1.5 text-sm bg-white/[0.03] border border-border/40 rounded-lg focus:outline-none focus:ring-1 focus:ring-[hsl(var(--kf-accent1))]/40 focus:border-[hsl(var(--kf-accent1))]/40 placeholder:text-muted-foreground/40 transition-colors"
               aria-label="Search contacts database"
             />
             {db.searchInput && (
@@ -216,7 +216,7 @@ export function ContactsDatabase({
           <button
             onClick={db.handleSync}
             disabled={db.syncing}
-            className="inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] transition-all disabled:opacity-40 shrink-0"
+            className="inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] transition-colors disabled:opacity-40 shrink-0"
             aria-label="Sync contacts from cloud"
           >
             {db.syncing ? (
@@ -229,7 +229,7 @@ export function ContactsDatabase({
           <div className="relative" ref={viewsPickerRef}>
             <button
               onClick={db.toggleViewsPicker}
-              className={`inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] transition-all shrink-0 ${db.showViewsPicker ? "ring-1 ring-[hsl(var(--kf-accent1))]/40" : ""}`}
+              className={`inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] transition-colors shrink-0 ${db.showViewsPicker ? "ring-1 ring-[hsl(var(--kf-accent1))]/40" : ""}`}
               aria-label="Saved views"
               aria-haspopup="true"
               aria-expanded={db.showViewsPicker}
@@ -344,7 +344,7 @@ export function ContactsDatabase({
           <div className="relative" ref={columnPickerRef}>
             <button
               onClick={db.toggleColumnPicker}
-              className={`inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] transition-all shrink-0 ${db.showColumnPicker ? "ring-1 ring-[hsl(var(--kf-accent1))]/40" : ""}`}
+              className={`inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] transition-colors shrink-0 ${db.showColumnPicker ? "ring-1 ring-[hsl(var(--kf-accent1))]/40" : ""}`}
               aria-label="Toggle column visibility"
               aria-haspopup="true"
               aria-expanded={db.showColumnPicker}
@@ -396,7 +396,7 @@ export function ContactsDatabase({
             <button
               ref={exportTriggerRef}
               onClick={db.toggleExport}
-              className="inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-all shrink-0"
+              className="inline-flex items-center gap-1.5 px-2 py-1.5 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-colors shrink-0"
               aria-haspopup="dialog"
               aria-expanded={db.showExport}
             >
@@ -451,7 +451,7 @@ export function ContactsDatabase({
               <button
                 key={s}
                 onClick={() => db.setStatusFilter(s)}
-                className={`px-2.5 py-1 text-[11px] rounded-md transition-all inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1 text-[11px] rounded-md transition-colors inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0 ${
                   db.statusFilter === s
                     ? "bg-white/[0.08] border border-border/60 " + (STATUS_COLORS[s] || "")
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -488,7 +488,7 @@ export function ContactsDatabase({
                     return next;
                   });
                 }}
-                className={`px-2 py-1 text-[11px] rounded-md transition-all inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0 ${
+                className={`px-2 py-1 text-[11px] rounded-md transition-colors inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0 ${
                   isActive
                     ? "bg-[hsl(var(--kf-accent1))]/15 border border-[hsl(var(--kf-accent1))]/40 text-[hsl(var(--kf-accent1))]"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -526,7 +526,7 @@ export function ContactsDatabase({
                     return next;
                   });
                 }}
-                className={`px-2 py-1 text-[11px] rounded-md transition-all inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0 ${
+                className={`px-2 py-1 text-[11px] rounded-md transition-colors inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0 ${
                   isActive
                     ? "bg-[hsl(var(--kf-accent2))]/15 border border-[hsl(var(--kf-accent2))]/40 text-[hsl(var(--kf-accent2))]"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -564,7 +564,7 @@ export function ContactsDatabase({
                     return next;
                   });
                 }}
-                className={`px-2 py-1 text-[11px] rounded-md transition-all inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0 ${
+                className={`px-2 py-1 text-[11px] rounded-md transition-colors inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0 ${
                   isActive
                     ? "bg-amber-500/15 border border-amber-500/40 text-amber-300"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -587,7 +587,7 @@ export function ContactsDatabase({
           )}
           <button
             onClick={() => db.setFavoriteFilter(!db.favoriteFilter)}
-            className={`ml-2 px-2 py-1 text-[11px] rounded-md transition-all whitespace-nowrap shrink-0 ${
+            className={`ml-2 px-2 py-1 text-[11px] rounded-md transition-colors whitespace-nowrap shrink-0 ${
               db.favoriteFilter
                 ? "bg-yellow-500/15 border border-yellow-500/40 text-yellow-300"
                 : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -598,7 +598,7 @@ export function ContactsDatabase({
           </button>
           <button
             onClick={() => setHasUnreadFilter((v) => !v)}
-            className={`px-2 py-1 text-[11px] rounded-md transition-all whitespace-nowrap shrink-0 inline-flex items-center gap-1 ${
+            className={`px-2 py-1 text-[11px] rounded-md transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1 ${
               hasUnreadFilter
                 ? "bg-[hsl(var(--kf-accent1))]/15 border border-[hsl(var(--kf-accent1))]/40 text-[hsl(var(--kf-accent1))]"
                 : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -615,7 +615,7 @@ export function ContactsDatabase({
           </button>
           <button
             onClick={() => db.setBestTimeNowFilter(!db.bestTimeNowFilter)}
-            className={`px-2 py-1 text-[11px] rounded-md transition-all whitespace-nowrap shrink-0 ${
+            className={`px-2 py-1 text-[11px] rounded-md transition-colors whitespace-nowrap shrink-0 ${
               db.bestTimeNowFilter
                 ? "bg-[hsl(var(--kf-accent2))]/15 border border-[hsl(var(--kf-accent2))]/40 text-[hsl(var(--kf-accent2))]"
                 : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -635,7 +635,7 @@ export function ContactsDatabase({
                   if (active) next.delete(ch); else next.add(ch);
                   db.setBestChannelFilter(next);
                 }}
-                className={`px-2 py-1 text-[11px] rounded-md transition-all whitespace-nowrap shrink-0 ${
+                className={`px-2 py-1 text-[11px] rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? "bg-[hsl(var(--kf-accent1))]/15 border border-[hsl(var(--kf-accent1))]/40 text-[hsl(var(--kf-accent1))]"
                     : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -648,7 +648,7 @@ export function ContactsDatabase({
           })}
           <button
             onClick={() => db.setIncludeArchived(!db.includeArchived)}
-            className={`px-2 py-1 text-[11px] rounded-md transition-all whitespace-nowrap shrink-0 ${
+            className={`px-2 py-1 text-[11px] rounded-md transition-colors whitespace-nowrap shrink-0 ${
               db.includeArchived
                 ? "bg-slate-500/15 border border-slate-500/40 text-slate-300"
                 : "bg-white/[0.02] border border-transparent text-muted-foreground/60 hover:bg-white/[0.05]"
@@ -702,7 +702,7 @@ export function ContactsDatabase({
             <button
               disabled={db.page <= 1}
               onClick={db.handlePrevPage}
-              className="px-2.5 py-1.5 min-h-[44px] rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] disabled:opacity-25 disabled:cursor-not-allowed transition-all font-medium text-muted-foreground/60"
+              className="px-2.5 py-1.5 min-h-[44px] rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] disabled:opacity-25 disabled:cursor-not-allowed transition-colors font-medium text-muted-foreground/60"
               aria-label="Previous page"
             >
               Previous
@@ -711,7 +711,7 @@ export function ContactsDatabase({
             <button
               disabled={db.page >= db.totalPages}
               onClick={db.handleNextPage}
-              className="px-2.5 py-1.5 min-h-[44px] rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] disabled:opacity-25 disabled:cursor-not-allowed transition-all font-medium text-muted-foreground/60"
+              className="px-2.5 py-1.5 min-h-[44px] rounded-lg border border-border/40 bg-white/[0.02] hover:bg-white/[0.05] disabled:opacity-25 disabled:cursor-not-allowed transition-colors font-medium text-muted-foreground/60"
               aria-label="Next page"
             >
               Next

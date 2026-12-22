@@ -677,6 +677,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
       ID.ownerA,
     );
     expect(badMethod.status).toBe(400);
+    expect(badMethod.body?.message).toBe('Quick sales accept cash or bank_transfer payment methods only');
 
     // Discount refused 400 in v1 (taxorder ruling D-164)
     const withDiscount = await postQuickSale(
@@ -685,6 +686,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
       ID.ownerA,
     );
     expect(withDiscount.status).toBe(400);
+    expect(withDiscount.body?.message).toBe('Discounts are not supported on quick sales in v1');
 
     expect(await businessRowCounts(ID.bizA)).toEqual(countsAfterOk);
   });
@@ -789,6 +791,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
         .set(HEADER, ID.ownerA)
         .send({ status });
       expect(res.status).toBe(400);
+      expect(res.body?.message).toMatch(/quick sale/i);
     }
 
     // StoreOrderService.updateOrderStatus -> rejects BadRequestException
@@ -837,5 +840,6 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
       ID.ownerA,
     );
     expect(hugeQty.status).toBe(400);
+    expect(String(hugeQty.body?.message ?? '')).toMatch(/items\.0\.quantity must not be greater than 1000000/);
   });
 });

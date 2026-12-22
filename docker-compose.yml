@@ -59,6 +59,8 @@ services:
       retries: 5
 
   minio:
+    # Note: public minio/minio registry tags currently return HTTP 401; replace
+    # with a mirrored/managed S3 endpoint when provisioning a fresh environment.
     image: minio/minio:latest
     restart: unless-stopped
     command: server /data --console-address ":9001"
@@ -79,7 +81,7 @@ services:
   # Document parse layer for the ingestion pipeline (AP invoices, receipts,
   # contracts). CPU-only; the server talks to it over DOCLING_URL.
   docling:
-    image: quay.io/docling-project/docling-serve:latest
+    image: quay.io/docling-project/docling-serve:v1.43.0
     restart: unless-stopped
     environment:
       DOCLING_SERVE_ENABLE_UI: "false"
@@ -92,6 +94,21 @@ services:
       timeout: 5s
       retries: 20
       start_period: 60s
+
+  # Deterministic Python compute sidecar (OR-Tools, SimPy, Z3).
+  # The NestJS server talks to it over COMPUTE_ENGINE_URL.
+  compute-engine:
+    build:
+      context: ./apps/compute-engine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   # Real-time audio/video for KEY voice (in-app full-duplex voice chat,
   # concurrent rooms, human handoff). Dev keys only — production deploys
@@ -119,7 +136,7 @@ services:
   #   docker compose run --rm chatwoot bundle exec rails db:chatwoot_prepare
   #   bash scripts/chatwoot-setup.sh
   chatwoot: &chatwoot
-    image: chatwoot/chatwoot:latest
+    image: chatwoot/chatwoot:v4.21.0
     restart: unless-stopped
     # rm stale puma pidfile first — an unclean stop (docker restart, WSL
     # shutdown) otherwise deadlocks Rails boot with "A server is already

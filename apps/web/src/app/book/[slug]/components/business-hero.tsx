@@ -257,7 +257,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
               {displayProofChips.map((chip: ProofChip, i: number) => (
                 <div
                   key={i}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-semibold backdrop-blur-md transition-all duration-300 hover:scale-105 hover:shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-semibold backdrop-blur-md transition-colors duration-300 hover:scale-105 hover:shadow-sm"
                   style={{
                     backgroundColor: `${primaryColor}08`,
                     border: `1px solid ${primaryColor}15`,
@@ -283,7 +283,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
               {builtInProofChips.slice(0, 4).map((badge, i) => (
                 <div
                   key={i}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-semibold backdrop-blur-md transition-all duration-300 hover:scale-105 hover:shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-semibold backdrop-blur-md transition-colors duration-300 hover:scale-105 hover:shadow-sm"
                   style={{
                     backgroundColor: `${badge.iconColor ?? primaryColor}08`,
                     border: `1px solid ${badge.iconColor ?? primaryColor}15`,
@@ -315,7 +315,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
             >
               <button
                 onClick={onScrollToCatalog}
-                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 ${ctaPadding} rounded-full font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-xl active:scale-[0.97] min-h-[48px]`}
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 ${ctaPadding} rounded-full font-semibold text-white shadow-lg transition-colors duration-300 hover:scale-[1.03] hover:shadow-xl active:scale-[0.97] min-h-[48px]`}
                 style={{
                   backgroundColor: primaryColor,
                   boxShadow: `0 8px 32px ${primaryColor}35, 0 2px 8px ${primaryColor}20`,
@@ -328,7 +328,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
               {secondaryCtaLabel && (
                 <button
                   onClick={onScrollToCatalog}
-                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${ctaPadding} rounded-full font-medium transition-all duration-300 hover:scale-[1.03] active:scale-[0.97] min-h-[48px]`}
+                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 ${ctaPadding} rounded-full font-medium transition-colors duration-300 hover:scale-[1.03] active:scale-[0.97] min-h-[48px]`}
                   style={{
                     color: primaryColor,
                     border: `1.5px solid ${primaryColor}30`,
@@ -384,7 +384,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
                 <a
                   href={business.facebook.startsWith("http") ? business.facebook : `https://facebook.com/${business.facebook}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-all hover:scale-110 hover:shadow-md min-h-[44px]"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-colors hover:scale-110 hover:shadow-md min-h-[44px]"
                   style={{ backgroundColor: `${primaryColor}06`, borderColor: `${primaryColor}15` }}
                   aria-label="Facebook"
                 >
@@ -395,7 +395,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
                 <a
                   href={business.instagram.startsWith("http") ? business.instagram : `https://instagram.com/${business.instagram}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-all hover:scale-110 hover:shadow-md min-h-[44px]"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-colors hover:scale-110 hover:shadow-md min-h-[44px]"
                   style={{ backgroundColor: `${primaryColor}06`, borderColor: `${primaryColor}15` }}
                   aria-label="Instagram"
                 >
@@ -406,7 +406,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
                 <a
                   href={business.twitter.startsWith("http") ? business.twitter : `https://twitter.com/${business.twitter}`}
                   target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-all hover:scale-110 hover:shadow-md min-h-[44px]"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-colors hover:scale-110 hover:shadow-md min-h-[44px]"
                   style={{ backgroundColor: `${primaryColor}06`, borderColor: `${primaryColor}15` }}
                   aria-label="Twitter"
                 >
@@ -417,7 +417,7 @@ export function BusinessHero({ business, primaryColor, secondaryColor, accentCol
                 <a
                   href={buildWhatsAppLink({ to: business.whatsapp, country: business.country })}
                   target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-all hover:scale-110 hover:shadow-md min-h-[44px]"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center border transition-colors hover:scale-110 hover:shadow-md min-h-[44px]"
                   style={{ backgroundColor: "rgba(16,185,129,0.06)", borderColor: "rgba(16,185,129,0.18)" }}
                   aria-label="WhatsApp"
                 >

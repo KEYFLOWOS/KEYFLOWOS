@@ -2308,7 +2308,14 @@ test('CLI end to end: --apply on an invalid checkpoint journals nothing, writes 
       delete env.GITHUB_RUN_ID;
       const invoke = (...flags) => {
         const res = spawnSync(process.execPath, [script, ...flags, '--truth-file', truth], { encoding: 'utf8', env, cwd: root });
-        return { status: res.status, stdout: res.stdout, stderr: res.stderr, text: fs.readFileSync(path.join(root, STATE_PATH), 'utf8') };
+        return {
+          status: res.status,
+          signal: res.signal ?? null,
+          error: res.error ? `${res.error.code ?? 'ERR'}: ${res.error.message}` : null,
+          stdout: res.stdout ?? '',
+          stderr: res.stderr ?? '',
+          text: fs.readFileSync(path.join(root, STATE_PATH), 'utf8'),
+        };
       };
       const files = () => fs.readdirSync(root, { recursive: true }).map(String).sort();
       return fn(invoke, files);
@@ -2316,6 +2323,9 @@ test('CLI end to end: --apply on an invalid checkpoint journals nothing, writes 
       fs.rmSync(root, { recursive: true, force: true });
     }
   };
+  // FU-WIN-ORCHESTRATE-CLI-EXIT1: print stdout, stderr, signal, and spawn error whenever a subprocess fails.
+  const diag = (label, res) =>
+    `${label}: status=${res.status} signal=${res.signal} error=${res.error} stderr=${JSON.stringify(res.stderr)} stdout=${JSON.stringify(res.stdout)}`;
   const shape = (detail) => [{ code: SHAPE_INVALID, detail }];
 
   const invalid = [
@@ -2329,14 +2339,14 @@ test('CLI end to end: --apply on an invalid checkpoint journals nothing, writes 
       const before = files();
       // Referent: without --apply this checkpoint is reported as drift and the run exits 0.
       const plain = invoke('--json');
-      assert.equal(plain.status, 0, `${label}: ${plain.stderr}`);
+      assert.equal(plain.status, 0, diag(`${label} (--json)`, plain));
       const dry = JSON.parse(plain.stdout);
       assert.equal(dry.decision.action, ACTIONS.REPORT_DRIFT, label);
       assert.ok(!('applied' in dry) && !('apply_refused' in dry), label);
 
       const applied = invoke('--json', '--apply');
-      assert.equal(applied.status, 0, `${label}: ${applied.stderr}`);
-      assert.equal(applied.stderr, '', label);
+      assert.equal(applied.status, 0, diag(`${label} (--json --apply)`, applied));
+      assert.equal(applied.stderr, '', diag(`${label} (--json --apply stderr)`, applied));
       const out = JSON.parse(applied.stdout);
       // The journal step was reached: an actionable event that is not a duplicate.
       assert.deepEqual([out.event.actionable, out.duplicate], [true, false], label);
@@ -2355,8 +2365,8 @@ test('CLI end to end: --apply on an invalid checkpoint journals nothing, writes 
 
       // The plain form prints the same decision and says why nothing was journaled.
       const human = invoke('--apply');
-      assert.equal(human.status, 0, `${label}: ${human.stderr}`);
-      assert.equal(human.stderr, '', label);
+      assert.equal(human.status, 0, diag(`${label} (--apply)`, human));
+      assert.equal(human.stderr, '', diag(`${label} (--apply stderr)`, human));
       assert.match(human.stdout, /^ACTION : REPORT_DRIFT$/m, label);
       assert.match(human.stdout, /^DRIFT {2}: DERIVED_STATE_INVALID /m, label);
       assert.ok(human.stdout.includes(`APPLY  : refused, nothing journaled or written: CHECKPOINT_INVALID ${JSON.stringify(problems)}\n`), label);
@@ -2369,7 +2379,7 @@ test('CLI end to end: --apply on an invalid checkpoint journals nothing, writes 
   inRoot(committedText, (invoke, files) => {
     const before = files();
     const first = invoke('--json', '--apply');
-    assert.equal(first.status, 0, first.stderr);
+    assert.equal(first.status, 0, diag('referent first (--json --apply)', first));
     const out = JSON.parse(first.stdout);
     assert.equal(out.reconciliation.consistent, true, JSON.stringify(out.reconciliation.findings));
     assert.equal(out.decision.action, ACTIONS.WAIT_AUTHORITY);
@@ -2385,7 +2395,7 @@ test('CLI end to end: --apply on an invalid checkpoint journals nothing, writes 
     assert.deepEqual(files(), before, 'only the checkpoint is written');
 
     const second = invoke('--json', '--apply');
-    assert.equal(second.status, 0, second.stderr);
+    assert.equal(second.status, 0, diag('referent second (--json --apply)', second));
     const again = JSON.parse(second.stdout);
     assert.equal(again.duplicate, true);
     assert.equal(again.decision.action, ACTIONS.DUPLICATE_EVENT);

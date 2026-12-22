@@ -128,6 +128,13 @@ import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 // times out with no assertion failing. The assertions are unchanged.
 vi.setConfig({ testTimeout: 30_000 });
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import {
+  prismaRunner,
+  raceBudget,
+  waitForLockWaiter,
+  type LockModeSpec,
+  type LockWaiter,
+} from './helpers/pg-lock-probe.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL.
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -945,47 +952,34 @@ describe('R0-SEC-04 SEC03-2: concurrent POST /complete from the owner completes 
 // mirror both write the blueprint of one business
 // ---------------------------------------------------------------------------
 describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is still mirroring into the blueprint', () => {
-  interface Waiter { pid: number; query: string; blockedBy: number[] }
   /**
-   * The statement a blueprint seed waits in, and the one updateBlueprint waits
-   * in when another transaction holds the row: the row lock it takes before it
-   * reads the row (V1-FU-BLUEPRINT-LOST-UPDATE; before that it waited in its
-   * UPDATE of the sections, its read already made).
+   * D-409 (#273 7436361548, OQ-R0-RACE-BARRIER-MECHANICS): recognise both
+   * seed and row-lock waiters by their live Postgres locks (pg-lock-probe.js),
+   * never by Prisma's SQL text, and size each case's timeout to its two
+   * barrier waits plus holder maxWait via raceBudget. Titles and assertions
+   * are unchanged.
    */
-  const SEED_INSERT = /^INSERT INTO "public"\."business_blueprints"/;
-  const BLUEPRINT_WRITE_WAIT = /^SELECT id FROM business_blueprints WHERE business_id = \$1 FOR NO KEY UPDATE/;
+  const SEED_AT_UNIQUE_KEY: LockModeSpec = {
+    relation: 'business_blueprints',
+    holds: 'RowExclusiveLock',
+    waitsOn: ['transactionid', 'spectoken'],
+    rowLockOn: null,
+  };
+  const SEED_AT_FOREIGN_KEY: LockModeSpec = {
+    relation: 'business_blueprints',
+    holds: 'RowExclusiveLock',
+    waitsOn: ['transactionid', 'tuple'],
+    rowLockOn: 'businesses',
+  };
+  const SEED_WAITS: LockModeSpec[] = [SEED_AT_UNIQUE_KEY, SEED_AT_FOREIGN_KEY];
+  const BLUEPRINT_WRITE_WAIT: LockModeSpec = {
+    relation: 'business_blueprints',
+    holds: 'RowShareLock',
+    waitsOn: ['transactionid', 'tuple'],
+    rowLockOn: 'business_blueprints',
+  };
+  const BARRIER_TIMEOUT_MS = 20_000;
   const TX = { timeout: 60_000, maxWait: 20_000 };
-
-  /**
-   * Backends blocked by `holderPid`, directly or behind a backend that is. The
-   * holder below only ever holds a lock on ONE row of this suite's own fixture
-   * (review R1: no table lock), so these are backends waiting on that row and
-   * nothing another suite runs on the shared test database is among them.
-   */
-  async function blockedBehind(holderPid: number): Promise<Waiter[]> {
-    return db.$queryRaw`
-      WITH RECURSIVE blocked(pid) AS (
-        SELECT a.pid FROM pg_stat_activity a WHERE ${holderPid}::int = ANY(pg_blocking_pids(a.pid))
-        UNION
-        SELECT a.pid FROM pg_stat_activity a JOIN blocked b ON b.pid = ANY(pg_blocking_pids(a.pid))
-      )
-      SELECT a.pid::int AS pid, a.query AS query, pg_blocking_pids(a.pid)::int[] AS "blockedBy"
-        FROM blocked b JOIN pg_stat_activity a ON a.pid = b.pid
-       ORDER BY a.pid`;
-  }
-
-  /** Resolves with the first backend behind `holderPid` waiting in `statement` that is not one of `known`. */
-  async function waitForWaiter(holderPid: number, statement: RegExp, known: number[], what: string): Promise<Waiter> {
-    const deadline = Date.now() + 20_000;
-    let seen: Waiter[] = [];
-    while (Date.now() < deadline) {
-      seen = await blockedBehind(holderPid);
-      const found = seen.find((w) => statement.test(w.query) && !known.includes(w.pid));
-      if (found) return found;
-      await new Promise((r) => setTimeout(r, 25));
-    }
-    throw new Error(`the barrier did not form (${what}); waiting now: ${JSON.stringify(seen.map((w) => [w.pid, w.query.slice(0, 70)]))}`);
-  }
 
   async function holderPidOf(holder: typeof db): Promise<number> {
     const rows: Array<{ pid: number }> = await holder.$queryRaw`SELECT pg_backend_pid()::int AS pid`;
@@ -1014,19 +1008,26 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
     let complete: Promise<Resp> | undefined;
     let winnerPid = 0;
     let winnerRowId = '';
-    let mirrorWait: Waiter | undefined;
-    let completeWait: Waiter | undefined;
+    let mirrorWait: LockWaiter | undefined;
+    let completeWait: LockWaiter | undefined;
     const profile = { name: `${P}bizR Bakery`, currency: 'USD', timezone: 'America/New_York' };
     await db.$transaction(async (winner: typeof db) => {
       winnerPid = await holderPidOf(winner);
       winnerRowId = (await seeder.seedFromBusiness(businessId, winner)).id;
 
       patched = await call('patch', routes.profile(businessId), T[ID.rowner], profile);
-      mirrorWait = await waitForWaiter(winnerPid, SEED_INSERT, [], "the mirror's INSERT");
+      mirrorWait = await waitForLockWaiter(prismaRunner(db), winnerPid, SEED_WAITS, {
+        timeoutMs: BARRIER_TIMEOUT_MS,
+        what: "the mirror's INSERT",
+      });
 
       complete = call('post', routes.complete(businessId), T[ID.rowner]);
       complete.catch(() => undefined);
-      completeWait = await waitForWaiter(winnerPid, SEED_INSERT, [mirrorWait.pid], "/complete's INSERT");
+      completeWait = await waitForLockWaiter(prismaRunner(db), winnerPid, SEED_WAITS, {
+        known: [mirrorWait.pid],
+        timeoutMs: BARRIER_TIMEOUT_MS,
+        what: "/complete's INSERT",
+      });
     }, TX);
     const completed = await complete!;
 
@@ -1046,7 +1047,7 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
     expect(f.onboardingCompletedAt).toBeInstanceOf(Date);
     const actions = (await activity(businessId)).map((r: { userId: string; action: string }) => [r.userId, r.action]);
     expect(actions).toContainEqual([ID.rowner, 'onboarding_completed']);
-  });
+  }, raceBudget({ waits: 2, barrierMs: BARRIER_TIMEOUT_MS, maxWaitMs: TX.maxWait }));
 
   // V1-FU-BLUEPRINT-LOST-UPDATE: both writers' changes are stored. /complete, queued behind the mirror, must not
   // write back the sections as they were before the mirror committed (that dropped the tagline from the
@@ -1083,18 +1084,25 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
     let patched: Resp | undefined;
     let complete: Promise<Resp> | undefined;
     let holderPid = 0;
-    let mirrorWait: Waiter | undefined;
-    let completeWait: Waiter | undefined;
+    let mirrorWait: LockWaiter | undefined;
+    let completeWait: LockWaiter | undefined;
     await db.$transaction(async (holder: typeof db) => {
       holderPid = await holderPidOf(holder);
       await holder.$queryRaw`SELECT id FROM business_blueprints WHERE business_id = ${businessId} FOR UPDATE`;
 
       patched = await call('patch', routes.profile(businessId), T[ID.towner], { tagline: `${P}fresh daily` });
-      mirrorWait = await waitForWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [], "the mirror's write");
+      mirrorWait = await waitForLockWaiter(prismaRunner(db), holderPid, BLUEPRINT_WRITE_WAIT, {
+        timeoutMs: BARRIER_TIMEOUT_MS,
+        what: "the mirror's write",
+      });
 
       complete = call('post', routes.complete(businessId), T[ID.towner]);
       complete.catch(() => undefined);
-      completeWait = await waitForWaiter(holderPid, BLUEPRINT_WRITE_WAIT, [mirrorWait.pid], "/complete's write");
+      completeWait = await waitForLockWaiter(prismaRunner(db), holderPid, BLUEPRINT_WRITE_WAIT, {
+        known: [mirrorWait.pid],
+        timeoutMs: BARRIER_TIMEOUT_MS,
+        what: "/complete's write",
+      });
     }, TX);
     const completed = await complete!;
 
@@ -1118,7 +1126,7 @@ describe('V1-FU-BLUEPRINT-CONCURRENT-SEED: /complete while the profile PATCH is 
     const business = await db.business.findUnique({ where: { id: businessId }, select: { tagline: true } });
     expect({ business: business?.tagline ?? null, blueprint: (blueprint?.identity as { tagline?: string } | null)?.tagline ?? null })
       .toEqual({ business: `${P}fresh daily`, blueprint: `${P}fresh daily` });
-  });
+  }, raceBudget({ waits: 2, barrierMs: BARRIER_TIMEOUT_MS, maxWaitMs: TX.maxWait }));
 });
 
 // ---------------------------------------------------------------------------

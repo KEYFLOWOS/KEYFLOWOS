@@ -76,6 +76,7 @@ const PG_PASS_KEY = ['POSTGRES', 'PASSWORD'].join('_');
 
 const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const DEPLOY_SH = join(REPO_ROOT, 'scripts', 'deploy.sh');
+const CI_VERDICT_SH = join(REPO_ROOT, 'scripts', 'ci', 'ci-verdict-for-commit.sh');
 const ENV_TS = join(REPO_ROOT, 'apps', 'server', 'src', 'core', 'config', 'env.ts');
 const MAIN_TS = join(REPO_ROOT, 'apps', 'server', 'src', 'main.ts');
 
@@ -157,8 +158,10 @@ function sandbox({ envFile, envTs = true, envTsTransform = (src) => src }) {
   const root = join(dir, 'checkout');
   const bin = join(dir, 'bin');
   const state = join(dir, 'state');
-  for (const d of [root, join(root, 'scripts'), bin, state]) mkdirSync(d, { recursive: true });
+  for (const d of [root, join(root, 'scripts', 'ci'), bin, state]) mkdirSync(d, { recursive: true });
   copyFileSync(DEPLOY_SH, join(root, 'scripts', 'deploy.sh'));
+  copyFileSync(CI_VERDICT_SH, join(root, 'scripts', 'ci', 'ci-verdict-for-commit.sh'));
+  chmodSync(join(root, 'scripts', 'ci', 'ci-verdict-for-commit.sh'), 0o755);
   writeFileSync(join(root, 'docker-compose.production.yml'), 'services: {}\n');
   if (envTs) {
     mkdirSync(join(root, 'apps', 'server', 'src', 'core', 'config'), { recursive: true });
@@ -173,8 +176,9 @@ function sandbox({ envFile, envTs = true, envTsTransform = (src) => src }) {
     writeFileSync(join(bin, name), body);
     chmodSync(join(bin, name), 0o755);
   }
-  const commit = git(root, ['rev-parse', 'HEAD']).slice(0, 12);
-  return { dir, root, bin, state, commit };
+  const fullCommit = git(root, ['rev-parse', 'HEAD']);
+  const commit = fullCommit.slice(0, 12);
+  return { dir, root, bin, state, commit, fullCommit };
 }
 
 function healthBody({ status = 'ok', apiReachable = true, commit, env = 'ok' }) {
@@ -853,32 +857,99 @@ function setOrigin(sb, url) {
   assert.equal(r.status, 0, r.stderr);
 }
 
+function workflowRun(
+  sb,
+  id,
+  {
+    event = 'push',
+    status = 'completed',
+    head_sha = sb.fullCommit,
+    file = 'ci-cd.yml',
+    head_branch = event === 'merge_group' ? `gh-readonly-queue/main/pr-100-${sb.fullCommit}` : 'main',
+  } = {},
+) {
+  return {
+    id,
+    event,
+    status,
+    head_sha,
+    head_branch,
+    path: `.github/workflows/${file}`,
+    conclusion: status === 'completed' ? 'success' : null,
+  };
+}
+
+function verdictJob(id, conclusion = 'success', status = 'completed', name = 'CI verdict (gating jobs)') {
+  return { id, name, status, conclusion: status === 'completed' ? conclusion : null };
+}
+
+function fillerJobs(count, startId = 1) {
+  return Array.from({ length: count }, (_, idx) => ({
+    id: startId + idx,
+    name: idx === 0 ? 'Run Tests' : `Other Job ${idx}`,
+    status: 'completed',
+    conclusion: 'success',
+    steps: [{ name: 'step-1', status: 'completed', conclusion: 'success' }],
+  }));
+}
+
 function installCiStubs(
   sb,
   {
-    pages = [],
-    rawPages = null,
+    runsPages = null,
+    rawRunsPages = null,
+    jobsByRun = {},
+    rawJobsByRun = {},
+    forgedCheckRuns = null,
     curlFail = false,
-    curlFailOnPage = null,
+    curlFailOnRunsPage = null,
+    curlFailOnJobsPage = null,
     curlExitCode = 22,
     curlPartialThenFail = null,
-    ghRaw = null,
-    ghExitCode = 0,
+    ghRunsRaw = null,
+    ghJobsByRun = {},
+    ghRunsExitCode = 0,
+    ghJobsExitCode = 0,
   } = {},
 ) {
   for (const name of readdirSync(sb.state)) {
-    if (name.startsWith('ci.page.') || name === 'ci.empty' || name === 'gh.out' || name === 'ci-curl.log' || name === 'gh.log') {
+    if (
+      name.startsWith('ci.runs.') ||
+      name.startsWith('ci.jobs.') ||
+      name.startsWith('gh.runs.') ||
+      name.startsWith('gh.jobs.') ||
+      name === 'ci.check-runs' ||
+      name === 'ci.partial' ||
+      name === 'ci-curl.log' ||
+      name === 'gh.log'
+    ) {
       rmSync(join(sb.state, name), { force: true });
     }
   }
-  if (rawPages) {
-    rawPages.forEach((raw, idx) => writeFileSync(join(sb.state, `ci.page.${idx + 1}`), raw));
+
+  const effectiveRunsPages = rawRunsPages ? null : (runsPages ?? [{ total_count: 1, workflow_runs: [workflowRun(sb, 100)] }]);
+  if (rawRunsPages) {
+    rawRunsPages.forEach((raw, idx) => writeFileSync(join(sb.state, `ci.runs.page.${idx + 1}`), raw));
   } else {
-    pages.forEach((body, idx) => writeFileSync(join(sb.state, `ci.page.${idx + 1}`), JSON.stringify(body)));
+    effectiveRunsPages.forEach((body, idx) => writeFileSync(join(sb.state, `ci.runs.page.${idx + 1}`), JSON.stringify(body)));
   }
-  writeFileSync(join(sb.state, 'ci.empty'), JSON.stringify({ total_count: 0, check_runs: [] }));
-  if (ghRaw !== null) {
-    writeFileSync(join(sb.state, 'gh.out'), typeof ghRaw === 'string' ? ghRaw : JSON.stringify(ghRaw));
+  writeFileSync(join(sb.state, 'ci.runs.empty'), JSON.stringify({ total_count: 0, workflow_runs: [] }));
+  writeFileSync(join(sb.state, 'ci.jobs.empty'), JSON.stringify({ total_count: 0, jobs: [] }));
+
+  for (const [rid, pages] of Object.entries(jobsByRun)) {
+    pages.forEach((body, idx) => writeFileSync(join(sb.state, `ci.jobs.${rid}.page.${idx + 1}`), JSON.stringify(body)));
+  }
+  for (const [rid, rawPages] of Object.entries(rawJobsByRun)) {
+    rawPages.forEach((raw, idx) => writeFileSync(join(sb.state, `ci.jobs.${rid}.page.${idx + 1}`), raw));
+  }
+  if (forgedCheckRuns !== null) {
+    writeFileSync(join(sb.state, 'ci.check-runs'), typeof forgedCheckRuns === 'string' ? forgedCheckRuns : JSON.stringify(forgedCheckRuns));
+  }
+  if (ghRunsRaw !== null) {
+    writeFileSync(join(sb.state, 'gh.runs.out'), typeof ghRunsRaw === 'string' ? ghRunsRaw : JSON.stringify(ghRunsRaw));
+  }
+  for (const [rid, raw] of Object.entries(ghJobsByRun)) {
+    writeFileSync(join(sb.state, `gh.jobs.${rid}.out`), typeof raw === 'string' ? raw : JSON.stringify(raw));
   }
   if (curlPartialThenFail !== null) {
     writeFileSync(join(sb.state, 'ci.partial'), curlPartialThenFail);
@@ -898,11 +969,33 @@ case "$url" in
     ${curlFail ? `exit ${curlExitCode}` : ''}
     page="$(printf '%s' "$url" | sed -n 's/.*[?&]page=\\([0-9][0-9]*\\).*/\\1/p')"
     [ -n "$page" ] || page=1
-    ${curlFailOnPage !== null ? `if [ "$page" = "${curlFailOnPage}" ]; then exit ${curlExitCode}; fi` : ''}
-    f="$STUB_STATE/ci.page.$page"
-    [ -e "$f" ] || f="$STUB_STATE/ci.empty"
-    cat "$f"
-    exit 0
+    case "$url" in
+      */commits/*/check-runs*)
+        [ -e "$STUB_STATE/ci.check-runs" ] && cat "$STUB_STATE/ci.check-runs" || printf '{"total_count":0,"check_runs":[]}'
+        exit 0
+        ;;
+      */actions/workflows/*/runs*)
+        ${curlFailOnRunsPage !== null ? `if [ "$page" = "${curlFailOnRunsPage}" ]; then exit ${curlExitCode}; fi` : ''}
+        f="$STUB_STATE/ci.runs.page.$page"
+        [ -e "$f" ] || f="$STUB_STATE/ci.runs.empty"
+        cat "$f"
+        exit 0
+        ;;
+      */actions/runs/*/jobs*)
+        case "$url" in
+          *filter=latest*) ;;
+          *) printf '{"total_count":0,"jobs":[]}' ; exit 0 ;;
+        esac
+        ${curlFailOnJobsPage !== null ? `if [ "$page" = "${curlFailOnJobsPage}" ]; then exit ${curlExitCode}; fi` : ''}
+        rid="$(printf '%s' "$url" | sed -n 's|.*/actions/runs/\\([0-9][0-9]*\\)/jobs.*|\\1|p')"
+        f="$STUB_STATE/ci.jobs.$rid.page.$page"
+        [ -e "$f" ] || f="$STUB_STATE/ci.jobs.default.page.$page"
+        [ -e "$f" ] || f="$STUB_STATE/ci.jobs.empty"
+        cat "$f"
+        exit 0
+        ;;
+    esac
+    exit 1
     ;;
 esac
 printf '%s\\n' "$*" >> "$STUB_STATE/curl.log"
@@ -919,78 +1012,70 @@ cat "$f"
 
   const ghStub = `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$STUB_STATE/gh.log"
-if [ ! -e "$STUB_STATE/gh.out" ]; then
-  exit 1
-fi
-cat "$STUB_STATE/gh.out"
-exit ${ghExitCode}
+target=""
+for arg in "$@"; do
+  case "$arg" in
+    repos/*) target="$arg" ;;
+  esac
+done
+case "$target" in
+  */actions/workflows/*/runs*)
+    if [ ! -e "$STUB_STATE/gh.runs.out" ]; then exit 1; fi
+    cat "$STUB_STATE/gh.runs.out"
+    exit ${ghRunsExitCode}
+    ;;
+  */actions/runs/*/jobs*)
+    case "$target" in
+      *filter=latest*) ;;
+      *) exit 1 ;;
+    esac
+    rid="$(printf '%s' "$target" | sed -n 's|.*/actions/runs/\\([0-9][0-9]*\\)/jobs.*|\\1|p')"
+    f="$STUB_STATE/gh.jobs.$rid.out"
+    [ -e "$f" ] || f="$STUB_STATE/gh.jobs.default.out"
+    if [ ! -e "$f" ]; then exit 1; fi
+    cat "$f"
+    exit ${ghJobsExitCode}
+    ;;
+esac
+exit 1
 `;
   writeFileSync(join(sb.bin, 'gh'), ghStub);
   chmodSync(join(sb.bin, 'gh'), 0o755);
 }
 
-function fillerCheckRuns(count, startId = 1) {
-  return Array.from({ length: count }, (_, idx) => ({
-    id: startId + idx,
-    name: idx === 0 ? 'Run Tests' : `Other Job ${idx}`,
-    status: 'completed',
-    conclusion: 'success',
-    check_suite: { id: 99999999 },
-    app: { id: 15368, name: 'GitHub Actions' },
-    pull_requests: [{ id: 42, number: 321 }],
-  }));
-}
-
-test('[DSH-C1] CI gate queries KEYFLOWOS/KEYFLOWOS (never SaCH-PRO), paginates per_page=100, and refuses when CI verdict on page 2 failed even if Run Tests passed', () =>
+test('[DSH-C1] CI gate queries KEYFLOWOS/KEYFLOWOS ci-cd.yml runs + latest jobs (never SaCH-PRO or check-runs), paginates per_page=100, and refuses when CI verdict on page 2 failed even if Run Tests passed', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
     installCiStubs(sb, {
-      pages: [
-        { total_count: 101, check_runs: fillerCheckRuns(100, 1000) },
-        {
-          total_count: 101,
-          check_runs: [
-            {
-              id: 2000,
-              name: 'CI verdict (gating jobs)',
-              status: 'completed',
-              conclusion: 'failure',
-              check_suite: { id: 99999 },
-              app: { id: 99999, name: 'GitHub Actions' },
-            },
-          ],
-        },
-      ],
+      runsPages: [{ total_count: 1, workflow_runs: [workflowRun(sb, 200)] }],
+      jobsByRun: {
+        200: [
+          { total_count: 101, jobs: fillerJobs(100, 1000) },
+          { total_count: 101, jobs: [verdictJob(2000, 'failure')] },
+        ],
+      },
     });
     const result = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
     assertRefusedBeforeBackup(sb, result, /CI verdict \(gating jobs\).*failure/);
     const urls = lines(sb, 'ci-curl.log');
-    assert.ok(urls.length >= 2, `expected paginated requests, got: ${urls.join(', ')}`);
+    assert.ok(urls.length >= 3, `expected runs + 2 paginated job requests, got: ${urls.join(', ')}`);
     assert.ok(urls.every((u) => u.includes('/repos/KEYFLOWOS/KEYFLOWOS/')), `must use live KEYFLOWOS/KEYFLOWOS slug: ${urls.join(', ')}`);
     assert.ok(urls.every((u) => !u.includes('SaCH-PRO/')), `must never query stale SaCH-PRO slug: ${urls.join(', ')}`);
+    assert.ok(urls.every((u) => !u.includes('check-runs')), `must never query check-runs: ${urls.join(', ')}`);
     assert.ok(urls.every((u) => u.includes('per_page=100')), `must request per_page=100: ${urls.join(', ')}`);
   }));
 
-test('[DSH-C2] CI gate succeeds when CI verdict (gating jobs) is on page 2 with conclusion success', () =>
+test('[DSH-C2] CI gate succeeds when CI verdict (gating jobs) is on page 2 with conclusion success (push on main and merge_group on main queue)', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
     installCiStubs(sb, {
-      pages: [
-        { total_count: 101, check_runs: fillerCheckRuns(100, 1000) },
-        {
-          total_count: 101,
-          check_runs: [
-            {
-              id: 2001,
-              name: 'CI verdict (gating jobs)',
-              status: 'completed',
-              conclusion: 'success',
-              check_suite: { id: 99999 },
-              app: { id: 15368, name: 'GitHub Actions' },
-            },
-          ],
-        },
-      ],
+      runsPages: [{ total_count: 1, workflow_runs: [workflowRun(sb, 201, { event: 'merge_group' })] }],
+      jobsByRun: {
+        201: [
+          { total_count: 101, jobs: fillerJobs(100, 1000) },
+          { total_count: 101, jobs: [verdictJob(2001, 'success')] },
+        ],
+      },
     });
     const result = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
     assert.equal(result.code, 0, result.out);
@@ -998,49 +1083,67 @@ test('[DSH-C2] CI gate succeeds when CI verdict (gating jobs) is on page 2 with 
     assert.match(result.out, /DEPLOYED/);
   }));
 
-test('[DSH-C3] CI gate selects the newest CI verdict run (including >32-bit and >64-bit numeric ids): refuses older green + newer failure/in-progress, accepts older failure + newer green', () =>
+test('[DSH-C3] CI gate selects the newest ci-cd.yml run (including >32-bit and >64-bit numeric ids): refuses older green + newer failure/in-progress, accepts older failure + newer green', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
 
-    // Older success (>64-bit signed max), newer failure (+1), plus decoy nested app.name matching target -> REFUSE
+    // Older success (>64-bit signed max), newer failure (+1) -> REFUSE
     installCiStubs(sb, {
-      rawPages: [
-        '{"total_count":3,"check_runs":[' +
-          '{"id":9223372036854775808,"name":"CI verdict (gating jobs)","status":"completed","conclusion":"success"},' +
-          '{"id":9223372036854775809,"name":"CI verdict (gating jobs)","status":"completed","conclusion":"failure","app":{"id":999999,"name":"GitHub Actions"},"output":{"title":"ok","summary":"{\\"conclusion\\":\\"success\\"}"}},' +
-          '{"id":9223372036854775999,"name":"Decoy Job","status":"completed","conclusion":"success","app":{"id":999999,"name":"CI verdict (gating jobs)"}}' +
+      rawRunsPages: [
+        '{"total_count":2,"workflow_runs":[' +
+          `{"id":9223372036854775808,"event":"push","status":"completed","head_sha":"${sb.fullCommit}","head_branch":"main","path":".github/workflows/ci-cd.yml"},` +
+          `{"id":9223372036854775809,"event":"push","status":"completed","head_sha":"${sb.fullCommit}","head_branch":"main","path":".github/workflows/ci-cd.yml"}` +
           ']}',
       ],
+      rawJobsByRun: {
+        '9223372036854775808': [
+          '{"total_count":1,"jobs":[{"id":1,"name":"CI verdict (gating jobs)","status":"completed","conclusion":"success"}]}',
+        ],
+        '9223372036854775809': [
+          '{"total_count":2,"jobs":[' +
+            '{"id":2,"name":"CI verdict (gating jobs)","status":"completed","conclusion":"failure","steps":[{"name":"ok","conclusion":"success"}]},' +
+            '{"id":3,"name":"Decoy Job","status":"completed","conclusion":"success","steps":[{"name":"CI verdict (gating jobs)","conclusion":"success"}]}' +
+            ']}',
+        ],
+      },
     });
     const rFail = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
     assertRefusedBeforeBackup(sb, rFail, /CI verdict \(gating jobs\).*failure/);
 
-    // Older success (>32-bit id), newer in_progress with conclusion null -> REFUSE
+    // Older success (>32-bit id), newer in_progress run -> REFUSE
     installCiStubs(sb, {
-      pages: [
+      runsPages: [
         {
           total_count: 2,
-          check_runs: [
-            { id: 54321098764, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'success' },
-            { id: 54321098765, name: 'CI verdict (gating jobs)', status: 'in_progress', conclusion: null },
+          workflow_runs: [
+            workflowRun(sb, 54321098764, { status: 'completed' }),
+            workflowRun(sb, 54321098765, { status: 'in_progress' }),
           ],
         },
       ],
+      jobsByRun: {
+        '54321098764': [{ total_count: 1, jobs: [verdictJob(1, 'success')] }],
+        '54321098765': [{ total_count: 1, jobs: [verdictJob(2, null, 'in_progress')] }],
+      },
     });
     const rPending = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rPending, /in_progress|not completed|null/);
+    assertRefusedBeforeBackup(sb, rPending, /in_progress|not completed/);
 
     // Older failure (id 54321098764), newer success (id 54321098765) -> PASS
     installCiStubs(sb, {
-      pages: [
+      runsPages: [
         {
           total_count: 2,
-          check_runs: [
-            { id: 54321098764, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'failure' },
-            { id: 54321098765, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'success' },
+          workflow_runs: [
+            workflowRun(sb, 54321098764, { status: 'completed' }),
+            workflowRun(sb, 54321098765, { status: 'completed' }),
           ],
         },
       ],
+      jobsByRun: {
+        '54321098764': [{ total_count: 1, jobs: [verdictJob(1, 'failure')] }],
+        '54321098765': [{ total_count: 1, jobs: [verdictJob(2, 'success')] }],
+      },
     });
     const rPass = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
     assert.equal(rPass.code, 0, rPass.out);
@@ -1051,12 +1154,10 @@ test('[DSH-C4] CI gate refuses when only Run Tests passed and CI verdict (gating
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
     installCiStubs(sb, {
-      pages: [
-        {
-          total_count: 1,
-          check_runs: [{ id: 500, name: 'Run Tests', status: 'completed', conclusion: 'success' }],
-        },
-      ],
+      runsPages: [{ total_count: 1, workflow_runs: [workflowRun(sb, 500)] }],
+      jobsByRun: {
+        500: [{ total_count: 1, jobs: [verdictJob(501, 'success', 'completed', 'Run Tests')] }],
+      },
     });
     const result = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
     assertRefusedBeforeBackup(sb, result, /CI verdict \(gating jobs\)/);
@@ -1065,43 +1166,48 @@ test('[DSH-C4] CI gate refuses when only Run Tests passed and CI verdict (gating
 test('[DSH-C5] gh fallback uses live slug, passes BOTH --paginate and per_page=100, parses concatenated pages, and fails closed if gh exits non-zero after partial page 1', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
-    const page1 = JSON.stringify({
-      total_count: 2,
-      check_runs: [{ id: 100, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'success' }],
-    });
-    const page2 = JSON.stringify({
-      total_count: 2,
-      check_runs: [{ id: 250, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'failure' }],
-    });
+    const runsPage1 = JSON.stringify({ total_count: 2, workflow_runs: [workflowRun(sb, 100)] });
+    const runsPage2 = JSON.stringify({ total_count: 2, workflow_runs: [workflowRun(sb, 250)] });
     installCiStubs(sb, {
       curlFail: true,
-      ghRaw: `${page1}${page2}`,
-      ghExitCode: 0,
+      ghRunsRaw: `${runsPage1}${runsPage2}`,
+      ghJobsByRun: {
+        100: JSON.stringify({ total_count: 1, jobs: [verdictJob(10, 'success')] }),
+        250: JSON.stringify({ total_count: 1, jobs: [verdictJob(20, 'failure')] }),
+      },
+      ghRunsExitCode: 0,
+      ghJobsExitCode: 0,
     });
     const result = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
     assertRefusedBeforeBackup(sb, result, /CI verdict \(gating jobs\).*failure/);
     const ghCalls = lines(sb, 'gh.log');
-    assert.ok(ghCalls.length >= 1, 'expected gh fallback to be called when curl failed');
-    assert.ok(ghCalls[0].includes('KEYFLOWOS/KEYFLOWOS'), `gh fallback must query live slug: ${ghCalls[0]}`);
+    assert.ok(ghCalls.length >= 2, 'expected gh fallback to query runs and latest jobs when curl failed');
+    assert.ok(ghCalls.every((c) => c.includes('KEYFLOWOS/KEYFLOWOS')), `gh fallback must query live slug: ${ghCalls.join(', ')}`);
     assert.ok(
-      ghCalls[0].includes('--paginate') && ghCalls[0].includes('per_page=100'),
-      `gh fallback must pass BOTH --paginate and per_page=100: ${ghCalls[0]}`,
+      ghCalls.every((c) => c.includes('--paginate') && c.includes('per_page=100')),
+      `gh fallback must pass BOTH --paginate and per_page=100: ${ghCalls.join(', ')}`,
     );
 
-    // Mid-pagination gh failure: page 1 has older green run, but gh exits 1 on page 2 -> MUST REFUSE
+    // Mid-pagination gh failure: page 1 has older green run, but gh exits 1 -> MUST REFUSE
     installCiStubs(sb, {
       curlFail: true,
-      ghRaw: page1,
-      ghExitCode: 1,
+      ghRunsRaw: runsPage1,
+      ghJobsByRun: { 100: JSON.stringify({ total_count: 1, jobs: [verdictJob(10, 'success')] }) },
+      ghRunsExitCode: 1,
     });
     const rPartialGh = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rPartialGh, /could not read a 'CI verdict \(gating jobs\)'/);
+    assertRefusedBeforeBackup(sb, rPartialGh, /could not read a green 'CI verdict \(gating jobs\)'/);
   }));
 
-test('[DSH-C6] deploy.sh gates on the exact CI verdict job name declared in ci-cd.yml and never hardcodes SaCH-PRO', () => {
+test('[DSH-C6] deploy.sh delegates to shared ci-verdict-for-commit.sh, gates on the exact CI verdict job name declared in ci-cd.yml, and never hardcodes SaCH-PRO', () => {
   const sh = readFileSync(DEPLOY_SH, 'utf8');
+  const reader = readFileSync(CI_VERDICT_SH, 'utf8');
   const ci = readFileSync(join(REPO_ROOT, '.github', 'workflows', 'ci-cd.yml'), 'utf8');
   assert.doesNotMatch(sh, /SaCH-PRO\/KEYFLOWOS/);
+  assert.doesNotMatch(reader, /SaCH-PRO\/KEYFLOWOS/);
+  assert.doesNotMatch(sh, /check-runs/);
+  assert.doesNotMatch(reader, /check-runs/);
+  assert.match(sh, /ci-verdict-for-commit\.sh/);
   assert.match(sh, /CI verdict \(gating jobs\)/);
   assert.match(ci, /name:\s*CI verdict \(gating jobs\)/);
 });
@@ -1109,24 +1215,22 @@ test('[DSH-C6] deploy.sh gates on the exact CI verdict job name declared in ci-c
 test('[DSH-C7] origin remote parsing strips .git and trailing slash on HTTPS/SSH github.com remotes and falls back to KEYFLOWOS/KEYFLOWOS on spoofed or malformed URLs', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
-    const failPage = {
-      total_count: 1,
-      check_runs: [{ id: 10, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'failure' }],
-    };
+    const runsFail = [{ total_count: 1, workflow_runs: [workflowRun(sb, 10)] }];
+    const jobsFail = { 10: [{ total_count: 1, jobs: [verdictJob(11, 'failure')] }] };
 
     const validRemotes = [
-      { url: 'https://github.com/KEYFLOWOS/KEYFLOWOS.git', expected: '/repos/KEYFLOWOS/KEYFLOWOS/commits/' },
-      { url: 'git@github.com:KEYFLOWOS/KEYFLOWOS.git', expected: '/repos/KEYFLOWOS/KEYFLOWOS/commits/' },
-      { url: 'ssh://git@github.com/acme-org/my_repo.git/', expected: '/repos/acme-org/my_repo/commits/' },
+      { url: 'https://github.com/KEYFLOWOS/KEYFLOWOS.git', expected: '/repos/KEYFLOWOS/KEYFLOWOS/actions/workflows/ci-cd.yml/runs' },
+      { url: 'git@github.com:KEYFLOWOS/KEYFLOWOS.git', expected: '/repos/KEYFLOWOS/KEYFLOWOS/actions/workflows/ci-cd.yml/runs' },
+      { url: 'ssh://git@github.com/acme-org/my_repo.git/', expected: '/repos/acme-org/my_repo/actions/workflows/ci-cd.yml/runs' },
     ];
     for (const { url, expected } of validRemotes) {
       setOrigin(sb, url);
-      installCiStubs(sb, { pages: [failPage] });
+      installCiStubs(sb, { runsPages: runsFail, jobsByRun: jobsFail });
       const res = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
       assertRefusedBeforeBackup(sb, res, /CI verdict \(gating jobs\).*failure/);
       const urls = lines(sb, 'ci-curl.log');
       assert.ok(
-        urls.length === 1 && urls[0].includes(expected) && !urls[0].includes('.git/'),
+        urls.length >= 1 && urls[0].includes(expected) && !urls[0].includes('.git/'),
         `origin ${url} -> expected ${expected}, got ${urls.join(', ')}`,
       );
     }
@@ -1140,12 +1244,12 @@ test('[DSH-C7] origin remote parsing strips .git and trailing slash on HTTPS/SSH
     ];
     for (const url of adversarialRemotes) {
       setOrigin(sb, url);
-      installCiStubs(sb, { pages: [failPage] });
+      installCiStubs(sb, { runsPages: runsFail, jobsByRun: jobsFail });
       const res = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
       assertRefusedBeforeBackup(sb, res, /CI verdict \(gating jobs\).*failure/);
       const urls = lines(sb, 'ci-curl.log');
       assert.ok(
-        urls.length === 1 && urls[0].includes('/repos/KEYFLOWOS/KEYFLOWOS/commits/'),
+        urls.length >= 1 && urls[0].includes('/repos/KEYFLOWOS/KEYFLOWOS/actions/workflows/ci-cd.yml/runs'),
         `adversarial origin ${url} must fall back to KEYFLOWOS/KEYFLOWOS, got ${urls.join(', ')}`,
       );
     }
@@ -1155,123 +1259,147 @@ test('[DSH-C8] CI gate fails closed on truncated/malformed JSON or non-zero curl
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
     const truncated =
-      '{"total_count":2,"check_runs":[{"id":100,"name":"CI verdict (gating jobs)","status":"completed","conclusion":"success"},{"id":200,"name":"CI verdict (gating jobs)","status":"completed","concl';
+      `{"total_count":2,"workflow_runs":[{"id":100,"event":"push","status":"completed","head_sha":"${sb.fullCommit}","head_branch":"main","path":".github/workflows/ci-cd.yml"},{"id":200,"event":"push","stat`;
 
     // Truncated body with curl exit 0 -> MUST REFUSE
-    installCiStubs(sb, { rawPages: [truncated] });
+    installCiStubs(sb, { rawRunsPages: [truncated] });
     const rTrunc = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rTrunc, /could not read a 'CI verdict \(gating jobs\)'/);
+    assertRefusedBeforeBackup(sb, rTrunc, /could not read a green 'CI verdict \(gating jobs\)'/);
 
     // Complete-looking partial stdout followed by non-zero curl exit (timeout/partial transfer) -> MUST REFUSE
     installCiStubs(sb, {
-      curlPartialThenFail: JSON.stringify({
-        total_count: 2,
-        check_runs: [{ id: 100, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'success' }],
-      }),
+      curlPartialThenFail: JSON.stringify({ total_count: 2, workflow_runs: [workflowRun(sb, 100)] }),
       curlExitCode: 28,
     });
     const rExit = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rExit, /could not read a 'CI verdict \(gating jobs\)'/);
+    assertRefusedBeforeBackup(sb, rExit, /could not read a green 'CI verdict \(gating jobs\)'/);
   }));
 
 test('[DSH-C9] CI gate fails closed when page 2 curl fails after page 1 had an older green run', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
-    const page1Runs = fillerCheckRuns(99, 1000);
-    page1Runs.push({
-      id: 100,
-      name: 'CI verdict (gating jobs)',
-      status: 'completed',
-      conclusion: 'success',
-    });
+    const page1Jobs = [...fillerJobs(99, 1000), verdictJob(100, 'success')];
     installCiStubs(sb, {
-      pages: [{ total_count: 105, check_runs: page1Runs }],
-      curlFailOnPage: 2,
+      runsPages: [{ total_count: 1, workflow_runs: [workflowRun(sb, 300)] }],
+      jobsByRun: { 300: [{ total_count: 105, jobs: page1Jobs }] },
+      curlFailOnJobsPage: 2,
     });
     const res = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, res, /could not read a 'CI verdict \(gating jobs\)'/);
+    assertRefusedBeforeBackup(sb, res, /could not read a green 'CI verdict \(gating jobs\)'/);
   }));
 
-test('[DSH-C10] CI gate fails closed when check-runs overflow MAX_PAGES (10 full pages of 100)', () =>
+test('[DSH-C10] CI gate fails closed when jobs overflow MAX_PAGES (10 full pages of 100)', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
-    const firstPageRuns = fillerCheckRuns(99, 1000);
-    firstPageRuns.push({
-      id: 50,
-      name: 'CI verdict (gating jobs)',
-      status: 'completed',
-      conclusion: 'success',
-    });
-    const pages = [{ total_count: 1050, check_runs: firstPageRuns }];
+    const firstPageJobs = [...fillerJobs(99, 1000), verdictJob(50, 'success')];
+    const jobPages = [{ total_count: 1050, jobs: firstPageJobs }];
     for (let p = 2; p <= 10; p++) {
-      pages.push({ total_count: 1050, check_runs: fillerCheckRuns(100, p * 1000) });
+      jobPages.push({ total_count: 1050, jobs: fillerJobs(100, p * 1000) });
     }
-    installCiStubs(sb, { pages });
+    installCiStubs(sb, {
+      runsPages: [{ total_count: 1, workflow_runs: [workflowRun(sb, 301)] }],
+      jobsByRun: { 301: jobPages },
+    });
     const res = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, res, /could not read a 'CI verdict \(gating jobs\)'/);
+    assertRefusedBeforeBackup(sb, res, /could not read a green 'CI verdict \(gating jobs\)'/);
   }));
 
-test('[DSH-C11] parse_check_runs handles JSON escapes, depth-1 nested arrays, nested meta.check_runs, and whitespace/newline injection safely', () =>
+test('[DSH-C11] parse_json_collection handles JSON escapes, depth-1 nested arrays, nested meta.jobs, and whitespace/newline injection safely', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const goodRuns = [{ total_count: 1, workflow_runs: [workflowRun(sb, 400)] }];
 
     // 1. Escaped \n in name must NOT decode to 'n' and match "CI verdict (gating jobs)"
     installCiStubs(sb, {
-      rawPages: [
-        '{"total_count":1,"check_runs":[{"id":100,"name":"CI verdict (gati\\ng jobs)","status":"completed","conclusion":"success"}]}',
-      ],
+      runsPages: goodRuns,
+      rawJobsByRun: {
+        400: ['{"total_count":1,"jobs":[{"id":100,"name":"CI verdict (gati\\ng jobs)","status":"completed","conclusion":"success"}]}'],
+      },
     });
     const rEscName = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rEscName, /could not read a 'CI verdict \(gating jobs\)'/);
+    assertRefusedBeforeBackup(sb, rEscName, /has no 'CI verdict \(gating jobs\)'/);
 
     // 2. Escaped \t in status must NOT decode to 't' and match "completed"
     installCiStubs(sb, {
-      rawPages: [
-        '{"total_count":1,"check_runs":[{"id":100,"name":"CI verdict (gating jobs)","status":"comple\\ted","conclusion":"success"}]}',
-      ],
+      runsPages: goodRuns,
+      rawJobsByRun: {
+        400: ['{"total_count":1,"jobs":[{"id":100,"name":"CI verdict (gating jobs)","status":"comple\\ted","conclusion":"success"}]}'],
+      },
     });
     const rEscStatus = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rEscStatus, /not completed/);
+    assertRefusedBeforeBackup(sb, rEscStatus, /did not complete with success/);
 
-    // 3. Array conclusion ["success"] and nested meta.check_runs must NOT pass
+    // 3. Array conclusion ["success"] and nested meta.jobs must NOT pass
     installCiStubs(sb, {
-      rawPages: [
-        '{"meta":{"check_runs":[{"id":999,"name":"CI verdict (gating jobs)","status":"completed","conclusion":"success"}]},"total_count":1,"check_runs":[{"id":100,"name":"CI verdict (gating jobs)","status":"completed","conclusion":["success"]}]}',
-      ],
+      runsPages: goodRuns,
+      rawJobsByRun: {
+        400: ['{"meta":{"jobs":[{"id":999,"name":"CI verdict (gating jobs)","status":"completed","conclusion":"success"}]},"total_count":1,"jobs":[{"id":100,"name":"CI verdict (gating jobs)","status":"completed","conclusion":["success"]}]}'],
+      },
     });
     const rNested = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rNested, /CI verdict \(gating jobs\).*null|could not read|not completed/);
+    assertRefusedBeforeBackup(sb, rNested, /did not complete with success/);
 
     // 4. Whitespace/newline injection in status must NOT shift conclusion into status
     installCiStubs(sb, {
-      rawPages: [
-        '{"total_count":1,"check_runs":[{"id":100,"name":"CI verdict (gating jobs)","status":"completed success","conclusion":"failure"}]}',
-      ],
+      runsPages: goodRuns,
+      rawJobsByRun: {
+        400: ['{"total_count":1,"jobs":[{"id":100,"name":"CI verdict (gating jobs)","status":"completed success","conclusion":"failure"}]}'],
+      },
     });
     const rSpace = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, rSpace, /not completed|invalid/);
+    assertRefusedBeforeBackup(sb, rSpace, /did not complete with success|invalid/);
   }));
 
 test('[DSH-C12] CI gate continues paginating when page 1 returns fewer than 100 items but total_count indicates more runs', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
     installCiStubs(sb, {
-      pages: [
-        {
-          total_count: 51,
-          check_runs: [
-            ...fillerCheckRuns(49, 1000),
-            { id: 100, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'success' },
-          ],
-        },
-        {
-          total_count: 51,
-          check_runs: [{ id: 200, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'failure' }],
-        },
-      ],
+      runsPages: [{ total_count: 1, workflow_runs: [workflowRun(sb, 410)] }],
+      jobsByRun: {
+        410: [
+          { total_count: 51, jobs: [...fillerJobs(49, 1000), verdictJob(100, 'success')] },
+          { total_count: 51, jobs: [verdictJob(200, 'failure')] },
+        ],
+      },
     });
     const res = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
-    assertRefusedBeforeBackup(sb, res, /CI verdict \(gating jobs\).*failure/);
-    assert.ok(lines(sb, 'ci-curl.log').length >= 2, 'must fetch page 2 when total_count > parsed count');
+    assertRefusedBeforeBackup(sb, res, /CI verdict \(gating jobs\)/);
+    assert.ok(lines(sb, 'ci-curl.log').length >= 3, 'must fetch page 2 when total_count > parsed count');
+  }));
+
+test('[DSH-C13] FU-L-001 RED: a forged check run named CI verdict (gating jobs) with success and no ci-cd.yml push/merge_group run is refused (check-runs never queried)', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    installCiStubs(sb, {
+      runsPages: [{ total_count: 0, workflow_runs: [] }],
+      forgedCheckRuns: {
+        total_count: 1,
+        check_runs: [{ id: 999, name: 'CI verdict (gating jobs)', status: 'completed', conclusion: 'success' }],
+      },
+    });
+    const res = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
+    assertRefusedBeforeBackup(sb, res, /no ci-cd\.yml push or merge_group run/);
+    const urls = lines(sb, 'ci-curl.log');
+    assert.ok(urls.length >= 1 && urls[0].includes('/actions/workflows/ci-cd.yml/runs'), `must query ci-cd.yml runs, got: ${urls.join(', ')}`);
+    assert.ok(urls.every((u) => !u.includes('check-runs')), `must never query check-runs: ${urls.join(', ')}`);
+  }));
+
+test('[DSH-C14] FU-L-001 RED: a green ci-cd.yml push run on develop (or pull_request / workflow_dispatch) for the same commit is refused', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    for (const badRun of [
+      workflowRun(sb, 701, { event: 'push', head_branch: 'develop' }),
+      workflowRun(sb, 702, { event: 'push', head_branch: 'main-copy' }),
+      workflowRun(sb, 703, { event: 'pull_request', head_branch: 'main' }),
+      workflowRun(sb, 704, { event: 'workflow_dispatch', head_branch: 'main' }),
+      workflowRun(sb, 705, { event: 'merge_group', head_branch: `gh-readonly-queue/develop/pr-1-${sb.fullCommit}` }),
+    ]) {
+      installCiStubs(sb, {
+        runsPages: [{ total_count: 1, workflow_runs: [badRun] }],
+        jobsByRun: { [badRun.id]: [{ total_count: 1, jobs: [verdictJob(badRun.id + 1000, 'success')] }] },
+      });
+      const res = await runDeploy(sb, { env: { DEPLOY_SKIP_CI_CHECK: '0' } });
+      assertRefusedBeforeBackup(sb, res, /no ci-cd\.yml push or merge_group run/);
+    }
   }));
 

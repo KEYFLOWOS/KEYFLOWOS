@@ -217,7 +217,7 @@ export function GuidedSelector({ slug, primaryColor, secondaryColor, onClose, on
             return (
               <div
                 key={rec.productId}
-                className="relative rounded-2xl border p-5 transition-all duration-200 cursor-pointer group hover:shadow-lg"
+                className="relative rounded-2xl border p-5 transition-colors duration-200 cursor-pointer group hover:shadow-lg"
                 style={{
                   borderColor: idx === 0 ? `${primaryColor}40` : "rgba(0,0,0,0.08)",
                   background: idx === 0 ? `linear-gradient(135deg, ${primaryColor}06, ${primaryColor}02)` : "white",
@@ -275,7 +275,7 @@ export function GuidedSelector({ slug, primaryColor, secondaryColor, onClose, on
                 <div className="mt-3 flex items-center gap-2">
                   <div className="flex-1 h-1.5 rounded-full bg-gray-100 overflow-hidden">
                     <div
-                      className="h-full rounded-full transition-all duration-500"
+                      className="h-full rounded-full transition-colors duration-500"
                       style={{
                         width: `${rec.score}%`,
                         background: `linear-gradient(90deg, ${primaryColor}, ${secondaryColor})`,
@@ -317,7 +317,7 @@ export function GuidedSelector({ slug, primaryColor, secondaryColor, onClose, on
         {questions.map((_, i) => (
           <div
             key={i}
-            className="flex-1 h-1.5 rounded-full transition-all duration-300"
+            className="flex-1 h-1.5 rounded-full transition-colors duration-300"
             style={{
               background: i <= step
                 ? `linear-gradient(90deg, ${primaryColor}, ${secondaryColor})`
@@ -344,7 +344,7 @@ export function GuidedSelector({ slug, primaryColor, secondaryColor, onClose, on
                 <button
                   key={opt.value}
                   onClick={() => handleAnswer(currentQuestion.id, opt.value, opt.tags)}
-                  className="w-full text-left px-4 py-3 rounded-xl border transition-all duration-200 text-sm"
+                  className="w-full text-left px-4 py-3 rounded-xl border transition-colors duration-200 text-sm"
                   style={{
                     borderColor: isSelected ? `${primaryColor}50` : "rgba(0,0,0,0.08)",
                     background: isSelected ? `${primaryColor}08` : "white",
@@ -353,7 +353,7 @@ export function GuidedSelector({ slug, primaryColor, secondaryColor, onClose, on
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all"
+                      className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors"
                       style={{
                         borderColor: isSelected ? primaryColor : "rgba(0,0,0,0.15)",
                         background: isSelected ? primaryColor : "transparent",
@@ -382,7 +382,7 @@ export function GuidedSelector({ slug, primaryColor, secondaryColor, onClose, on
         <button
           onClick={handleNext}
           disabled={!hasAnswer || submitting}
-          className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-sm font-medium text-white transition-all disabled:opacity-40"
+          className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-sm font-medium text-white transition-colors disabled:opacity-40"
           style={{ background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})` }}
         >
           {submitting ? (

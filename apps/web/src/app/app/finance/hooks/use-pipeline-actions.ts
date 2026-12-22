@@ -21,6 +21,7 @@ import {
 } from "@/lib/client";
 import { exportToCsv } from "../../commerce/components/bulk-action-bar";
 import { newPaymentAttemptKey } from "../components/payment-record-modal";
+import { toastSendOutcome } from "@/lib/send-outcome";
 import type { FinancialRecord } from "@/lib/finance/types";
 
 export interface PaymentForm {
@@ -333,11 +334,11 @@ export function usePipelineActions({
       if (!businessId) return;
       setLoading(`remind-${invoice.id}`, true);
       try {
-        const { error } = await sendInvoiceReminder(businessId, invoice.id, { recipientEmail: email, message });
-        if (!error) {
-          toast.success("Reminder sent");
+        const res = await sendInvoiceReminder(businessId, invoice.id, { recipientEmail: email, message });
+        const outcome = toastSendOutcome(res, "reminder");
+        if (outcome.ok) {
           setEmailModalFor(null);
-        } else toast.error(error ?? "Failed to send reminder");
+        }
       } finally {
         setLoading(`remind-${invoice.id}`, false);
       }
@@ -350,9 +351,8 @@ export function usePipelineActions({
       if (!businessId) return;
       setLoading(`receipt-${invoiceId}`, true);
       try {
-        const { error } = await resendInvoiceReceipt(businessId, invoiceId);
-        if (!error) toast.success("Receipt resent");
-        else toast.error(error ?? "Failed to resend receipt");
+        const res = await resendInvoiceReceipt(businessId, invoiceId);
+        toastSendOutcome(res, "receipt");
       } finally {
         setLoading(`receipt-${invoiceId}`, false);
       }

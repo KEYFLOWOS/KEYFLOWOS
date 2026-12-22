@@ -352,7 +352,7 @@ export function ConstitutionPanel({ genome }: ConstitutionPanelProps) {
                       </span>
                     </div>
                     <p className="text-[10px] text-muted-foreground truncate">
-                      {new Date(v.generatedAt).toLocaleString()} · Genome {v.sourceGenomeIntegrity ?? "—"}% · Readiness {v.sourceExecutiveReadiness ?? "—"}%
+                      {new Date(v.generatedAt).toLocaleString()} · Genome {pctOrWithheld(v.sourceGenomeIntegrity)} · Readiness {pctOrWithheld(v.sourceExecutiveReadiness)}
                     </p>
                     {v.changeNotes && (
                       <p className="text-[10px] text-muted-foreground truncate mt-0.5">{v.changeNotes}</p>

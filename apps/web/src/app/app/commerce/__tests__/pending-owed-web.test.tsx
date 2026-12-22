@@ -138,22 +138,23 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("FU-PENDING-OWED-WEB (D-256): shared canonical status sets in @/lib/commerce-status", () => {
-  it("PO-W01 RED-BEFORE: isInvoiceOpen counts PENDING, SENT, OVERDUE, and PARTIALLY_PAID and excludes non-owed statuses", () => {
+describe("FU-PENDING-OWED-WEB (D-256) & FU-LIST-CREDIT-AWARE-REMAINING: shared canonical status sets in @/lib/commerce-status", () => {
+  it("PO-W01 RED-BEFORE: isInvoiceOpen counts PENDING, SENT, OVERDUE, PARTIALLY_PAID, and PARTIALLY_CREDITED and excludes non-owed statuses", () => {
     expect(commerceStatus.isInvoiceOpen("PENDING")).toBe(true);
     expect(commerceStatus.isInvoiceOpen("SENT")).toBe(true);
     expect(commerceStatus.isInvoiceOpen("OVERDUE")).toBe(true);
     expect(commerceStatus.isInvoiceOpen("PARTIALLY_PAID")).toBe(true);
+    expect(commerceStatus.isInvoiceOpen("PARTIALLY_CREDITED")).toBe(true);
     for (const closed of ["DRAFT", "PAID", "VOID", "FULLY_CREDITED", "FAILED"]) {
       expect(commerceStatus.isInvoiceOpen(closed), closed).toBe(false);
     }
   });
 
-  it("PO-W02 RED-BEFORE: OWED_STATUSES lives in @/lib/commerce-status, is shared by payments-tab.tsx, and matches server OPEN_RECEIVABLE_STATUSES less PARTIALLY_CREDITED", () => {
+  it("PO-W02 RED-BEFORE: OWED_STATUSES lives in @/lib/commerce-status, is shared by payments-tab.tsx, and matches server OPEN_RECEIVABLE_STATUSES exactly", () => {
     const shared = (commerceStatus as Record<string, unknown>).OWED_STATUSES as ReadonlySet<string> | undefined;
     expect(shared, "OWED_STATUSES exported from @/lib/commerce-status").toBeInstanceOf(Set);
     expect(PAYMENTS_TAB_OWED, "payments-tab.tsx re-exports the exact shared Set").toBe(shared);
-    expect([...shared!].sort()).toEqual(["OVERDUE", "PARTIALLY_PAID", "PENDING", "SENT"]);
+    expect([...shared!].sort()).toEqual(["OVERDUE", "PARTIALLY_CREDITED", "PARTIALLY_PAID", "PENDING", "SENT"]);
 
     const serverSource = readFileSync(
       resolve(__dirname, "../../../../../../server/src/modules/commerce/commerce-stats.service.ts"),
@@ -162,7 +163,7 @@ describe("FU-PENDING-OWED-WEB (D-256): shared canonical status sets in @/lib/com
     const match = serverSource.match(/export const OPEN_RECEIVABLE_STATUSES\b\s*(?::[^=]*)?=\s*new Set\(\[([^\]]*)\]\)/);
     expect(match, "server OPEN_RECEIVABLE_STATUSES").not.toBeNull();
     const server = [...match![1].matchAll(/'([A-Z_]+)'/g)].map((m) => m[1]);
-    expect(server.filter((s) => s !== "PARTIALLY_CREDITED").sort()).toEqual([...shared!].sort());
+    expect(server.sort()).toEqual([...shared!].sort());
     expect(server).toContain("PARTIALLY_CREDITED");
     expect(PaymentsTab).toBeTypeOf("function");
   });

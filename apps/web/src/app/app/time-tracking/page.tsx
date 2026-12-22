@@ -28,6 +28,7 @@ import {
   createTimeEntry,
 } from "@/lib/time-tracking";
 import { apiGet } from "@/lib/api";
+import { showRefusal } from "@/lib/failure-kit";
 import { useControlTowerData } from "../control-tower/components/use-control-tower-data";
 import { format, startOfWeek, addDays, subDays, isSameDay, parseISO } from "date-fns";
 
@@ -207,16 +208,18 @@ export default function TimeTrackingPage() {
   async function handleDelete(entryId: string) {
     if (!businessId) return;
     if (!confirm("Delete this time entry?")) return;
-    await deleteTimeEntry(businessId, entryId);
+    const res = await deleteTimeEntry(businessId, entryId);
+    if (showRefusal(res, { what: "delete this time entry" })) return;
     loadData();
   }
 
   async function handleUpdate(entryId: string, updates: Partial<TimeEntry>) {
     if (!businessId) return;
-    await updateTimeEntry(businessId, entryId, {
+    const res = await updateTimeEntry(businessId, entryId, {
       description: updates.description ?? undefined,
       billable: updates.billable,
     });
+    if (showRefusal(res, { what: "update this time entry" })) return;
     setEditingId(null);
     loadData();
   }
@@ -517,7 +520,7 @@ export default function TimeTrackingPage() {
                   ) : (
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium truncate">{entry.description || "Untitled"}</span>
-                      <button onClick={() => setEditingId(entry.id)} className="opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button onClick={() => setEditingId(entry.id)} className="opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
                         <Edit3 className="w-3 h-3 text-muted-foreground" />
                       </button>
                     </div>

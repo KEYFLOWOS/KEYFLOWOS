@@ -1,0 +1,82 @@
+name: ORCH-02 SPRT Flake Classifier & Queue Keeper
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/orchestration/flake-classifier.mjs'
+      - 'scripts/orchestration/merge-queue-hygiene.mjs'
+      - 'scripts/agent-memory/tests/orch-02-flake-classifier.spec.mjs'
+      - 'scripts/agent-memory/tests/ci-queue-hygiene.spec.mjs'
+      - '.github/workflows/orch-02-queue-keeper.yml'
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply superseded zombie run cancellations and drifted tip-SHA dequeues'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: orch-02-queue-keeper-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  flake-classifier-and-audit:
+    name: ORCH-02 Flake Classifier & Queue Hygiene Proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Run ORCH-02 Wald SPRT & CI-QUEUE-HYGIENE-01 negative-control proofs
+        run: |
+          node --test scripts/agent-memory/tests/orch-02-flake-classifier.spec.mjs
+          node --test scripts/agent-memory/tests/ci-queue-hygiene.spec.mjs
+
+  queue-hygiene-reaper:
+    name: CI-QUEUE-HYGIENE-01 Superseded Zombie Reaper & Drift Guard
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: flake-classifier-and-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+      actions: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Run ORCH-02 ejected CLEAN PR audit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/orchestration/flake-classifier.mjs >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run CI-QUEUE-HYGIENE-01 zombie reaper & tip-SHA drift guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then
+            node scripts/orchestration/merge-queue-hygiene.mjs --apply >> "$GITHUB_STEP_SUMMARY"
+          else
+            node scripts/orchestration/merge-queue-hygiene.mjs >> "$GITHUB_STEP_SUMMARY"
+          fi

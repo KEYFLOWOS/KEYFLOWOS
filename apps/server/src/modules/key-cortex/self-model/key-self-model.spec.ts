@@ -245,7 +245,7 @@ describe('KEY-GENESIS-001 (KG-02 & KG-03): Persistent Self-Model, Epistemic Logi
   });
 
   describe('Bitemporal Diff & Discovery Honest Degradation (D-141)', () => {
-    it('discovers real repo modules + 529 clauses and honestly reports unavailable OPERATIONAL facet when runtime is absent', async () => {
+    it('discovers real repo modules + 563 clauses and honestly reports unavailable OPERATIONAL facet when runtime is absent', async () => {
       const discovery = new KeySelfModelDiscoveryService(undefined, undefined);
       const { snapshotDraft, constitutionalSummary } = await discovery.discover({
         commitSha: '23851495b',
@@ -254,7 +254,7 @@ describe('KEY-GENESIS-001 (KG-02 & KG-03): Persistent Self-Model, Epistemic Logi
 
       expect(snapshotDraft.facets.STRUCTURAL.status).toBe('available');
       expect(snapshotDraft.facets.CONSTITUTIONAL.status).toBe('available');
-      expect(constitutionalSummary?.totalClauses).toBe(529);
+      expect(constitutionalSummary?.totalClauses).toBe(563);
       // D-141 honest degradation: DeterministicRuntimeService not injected -> MUST be unavailable
       expect(snapshotDraft.facets.OPERATIONAL.status).toBe('unavailable');
       expect(snapshotDraft.unavailableFacets).toContain('OPERATIONAL');

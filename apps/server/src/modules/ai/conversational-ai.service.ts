@@ -228,7 +228,10 @@ export class ConversationalAIService {
    * promises a follow-up is removed, the rest of the reply kept, and the business's own contact route appended. A
    * reply that promises nothing (a booking confirmation, "follow up with us at ...") is left exactly as written.
    */
-  private honestReply(reply: string, turn: InboundTurnSight): string {
+  private honestReply(reply: unknown, turn: InboundTurnSight): string {
+    if (typeof reply !== 'string') {
+      return turn.handoff ? '' : noHandoffReply(turn.contactRoute);
+    }
     return turn.handoff ? reply : withoutFollowUpPromises(reply, turn.contactRoute);
   }
 

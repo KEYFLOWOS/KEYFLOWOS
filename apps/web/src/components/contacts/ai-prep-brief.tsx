@@ -60,7 +60,7 @@ export function AiPrepBriefPanel({ contactId }: { contactId: string }) {
         setBrief(res.data);
         setExpanded(true);
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-prep-brief] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to generate prep brief");
     } finally {
       setLoading(false);

@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import {
   Injectable,
   NestInterceptor,
@@ -251,7 +253,7 @@ export class BusinessEventInterceptor implements NestInterceptor {
                 : {}),
             },
           });
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[business-event.interceptor] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           // Never fail the request because logging failed
         }
       }),

@@ -259,7 +259,7 @@ const MODULE_TABLE: Record<string, { modules: string[]; cite: string[] }> = {
   "/app/payments": { modules: ["revenue"], cite: [SRV("payments/payments-ops.controller.ts", "GET transactions")] },
   "/app/money/expenses": { modules: ["expenses"], cite: [SRV("expenses/expenses.controller.ts", "GET businesses/:businessId/expenses")] },
   "/app/procurement": { modules: ["operations"], cite: [SRV("procurement/procurement.controller.ts", "GET businesses/:businessId")] },
-  "/app/retainers": { modules: ["revenue"], cite: ["unscoped:modules/retainers/retainer.controller.ts#GET businesses/:businessId", "hub:money"] },
+  "/app/retainers": { modules: ["revenue"], cite: ["modules/retainers/retainer.controller.ts#GET businesses/:businessId", "hub:money"] },
   "/app/budgeting": { modules: ["expenses"], cite: [SRV("expenses/expenses.controller.ts", "GET businesses/:businessId/expense-budgets")] },
   "/app/payroll": { modules: ["operations"], cite: [SRV("payroll/payroll.controller.ts", "GET rates")] },
   "/app/reports": { modules: ["revenue", "analytics"], cite: [SRV("reports/reports.controller.ts", "GET businesses/:businessId/reports/generate"), "D-179:analytics"] },
@@ -546,12 +546,12 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
      */
     const NEST = "@nestjs/common";
     const SCOPE_GUARD = "core/auth/module-scope.guard";
-    const SOURCE: Record<string, string> = {
+    const SOURCE: Record<string, string | readonly string[]> = {
       Get: NEST, UseGuards: NEST, Header: NEST, HttpCode: NEST, Controller: NEST, SetMetadata: NEST, applyDecorators: NEST,
       RequireModuleScope: SCOPE_GUARD, ModuleScopeGuard: SCOPE_GUARD, ShadowEffectiveAuthority: SCOPE_GUARD, MODULE_SCOPE_KEY: SCOPE_GUARD,
       RateLimit: "core/decorators/rate-limit.decorator",
       PublicRateLimit: "core/guards/public-rate-limit.guard",
-      CrmRateLimit: "modules/crm/guards/rate-limit.guard",
+      CrmRateLimit: ["core/guards/crm-rate-limit.guard", "modules/crm/guards/rate-limit.guard"],
       RequireFeature: "modules/crm/guards/feature-flag.guard",
       RequirePlanLimit: "modules/subscriptions/plan-limit.guard",
       Public: "core/auth/public.decorator",
@@ -687,7 +687,11 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
           const local = node.name.text;
           const from = resolveImport(file, (node.parent.parent.parent.moduleSpecifier as ts.StringLiteral).text);
           if (node.propertyName && (importedName in SOURCE || local in SOURCE)) fail(`renamed import ${node.getText()}`);
-          else if (local in SOURCE && from !== SOURCE[local]) fail(`${local} imported from ${from}, not ${SOURCE[local]}`);
+          else if (local in SOURCE) {
+            const expected = SOURCE[local];
+            const ok = Array.isArray(expected) ? expected.includes(from) : from === expected;
+            if (!ok) fail(`${local} imported from ${from}, not ${Array.isArray(expected) ? expected.join(" | ") : expected}`);
+          }
         } else if (ts.isNamespaceImport(node) || ts.isImportEqualsDeclaration(node)) fail(`namespace or import-equals ${node.getText()}`);
         else if (ts.isImportClause(node) && node.name && node.name.text in SOURCE) fail(`default import ${node.name.text}`);
         else if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "require") fail(`require ${node.getText()}`);

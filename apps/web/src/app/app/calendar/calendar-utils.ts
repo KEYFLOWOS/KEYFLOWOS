@@ -129,7 +129,7 @@ export function fmtMoney(amount: number, currency: string | null | undefined): s
       style: "currency",
       currency: currency ?? "USD",
     }).format(amount);
-  } catch {
+  } catch (__nfErr) { console.warn(`[calendar-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return `${currency ?? "USD"} ${amount.toFixed(2)}`;
   }
 }

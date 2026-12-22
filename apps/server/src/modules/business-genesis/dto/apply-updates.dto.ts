@@ -8,7 +8,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { DNA_SECTION_KEYS, type DnaSectionKey } from '../../blueprint/blueprint.types';
+import { DNA_SECTION_KEYS, type DnaSectionKey } from '../../../core/blueprint/blueprint.types';
 
 export class ApplyUpdatesDto {
   @IsIn(DNA_SECTION_KEYS)

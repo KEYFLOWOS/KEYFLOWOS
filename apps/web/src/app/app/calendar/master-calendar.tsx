@@ -67,6 +67,8 @@ interface Props {
   compact?: boolean;
   /** Hide the Time Intelligence rail. */
   hideRail?: boolean;
+  /** Called after an event or booking is modified/created so parent hosts can refresh strips and metrics. */
+  onChanged?: () => void;
 }
 
 const VIEW_LABEL: Record<CalendarViewMode, string> = {
@@ -108,6 +110,7 @@ export function MasterCalendar({
   allowedSourceIds,
   compact,
   hideRail,
+  onChanged,
 }: Props) {
   const { state, update, reset } = useCalendarUrlState();
   const [events, setEvents] = useState<CalendarEvent[]>([]);
@@ -571,14 +574,20 @@ export function MasterCalendar({
         businessId={businessId}
         event={drawerEvent}
         onClose={() => setDrawerOpen(false)}
-        onChanged={() => setReloadKey((k) => k + 1)}
+        onChanged={() => {
+          setReloadKey((k) => k + 1);
+          onChanged?.();
+        }}
       />
       <CreateEventDialog
         open={createOpen}
         businessId={businessId}
         defaultDate={createDate}
         onClose={() => setCreateOpen(false)}
-        onCreated={() => setReloadKey((k) => k + 1)}
+        onCreated={() => {
+          setReloadKey((k) => k + 1);
+          onChanged?.();
+        }}
       />
     </div>
   );

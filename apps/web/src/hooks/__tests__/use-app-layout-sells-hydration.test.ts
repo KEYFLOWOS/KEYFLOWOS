@@ -60,7 +60,7 @@ afterEach(() => {
 });
 
 describe("app shell, hydrated: a products-only business never sees Schedule", () => {
-  it("not on the hydration render (settings idle), nor after its settings are ready", async () => {
+  it("not on the hydration render (settings loading while hydrating), nor after its settings are ready", async () => {
     const { useAppLayout } = await import("@/hooks/use-app-layout");
     const settingsStatus = (await import("@/lib/business-settings")).useBusinessSettings;
     const renders: { status: string; hubs: string[]; bar: string[] }[] = [];
@@ -78,8 +78,9 @@ describe("app shell, hydrated: a products-only business never sees Schedule", ()
     await waitFor(() => expect(result.current.bottomBarHubs.map((h) => h.id)).toEqual(["sales", "customers"]));
 
     expect(renders.length).toBeGreaterThan(1);
-    // The render this pins: the hydration render, where the settings are idle (the stored business not yet read).
-    expect(renders[0].status).toBe("idle");
+    // The render this pins: the hydration render, before the stored business is read (FU-SOT-IDLE-FINAL-NO-CLIENT-ONLY
+    // reports "loading" while hydrating so callers treating "idle" as a final no never settle during SSR/hydration).
+    expect(renders[0].status).toBe("loading");
     // A real hydration, with nothing mismatched.
     expect(consoleErrors()).toEqual([]);
     expect(renders.filter((r) => r.hubs.includes("schedule") || r.bar.includes("schedule"))).toEqual([]);

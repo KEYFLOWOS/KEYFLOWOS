@@ -80,9 +80,27 @@ export default function BusinessSettingsPage() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="business-default-tax-rate" className="block text-sm font-medium text-foreground">
-              Default tax rate (%)
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="business-default-tax-rate" className="block text-sm font-medium text-foreground">
+                Default tax rate (%)
+              </label>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setField("defaultTaxRate", "12.5")}
+                  className="rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                >
+                  12.5% VAT
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setField("defaultTaxRate", "0")}
+                  className="rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground hover:bg-muted transition-colors"
+                >
+                  Off (0%)
+                </button>
+              </div>
+            </div>
             <input
               id="business-default-tax-rate"
               name="defaultTaxRate"
@@ -90,6 +108,7 @@ export default function BusinessSettingsPage() {
               step="0.1"
               min="0"
               max="100"
+              placeholder="Off (0)"
               value={form.defaultTaxRate}
               onChange={(e) => setField("defaultTaxRate", e.target.value)}
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"

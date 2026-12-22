@@ -286,6 +286,7 @@ describe('Commerce authorization e2e (L1: real guards, mocked service)', () => {
     it('RA-G1-01: path paid with body SENT is refused with 400 before the service is called', async () => {
       const res = await setStatus(ID.ownerA, 'paid', { businessId: ID.bizA, status: 'SENT' });
       expect(res.status).toBe(400);
+      expect(res.body?.message).toBe('status mismatch: the URL status and the body status disagree');
       expect(commerceMock.updateInvoiceStatus).not.toHaveBeenCalled();
     });
 
@@ -293,6 +294,7 @@ describe('Commerce authorization e2e (L1: real guards, mocked service)', () => {
       for (const value of ['partially_paid', 'pending', 'failed', 'draft', 'PAID', 'Paid', 'void%20']) {
         const res = await setStatus(ID.ownerA, value, { businessId: ID.bizA, status: 'SENT' });
         expect(res.status, `path ${value}`).toBe(400);
+        expect(res.body?.message, `path ${value}`).toBe('status mismatch: the URL status and the body status disagree');
       }
       expect(commerceMock.updateInvoiceStatus).not.toHaveBeenCalled();
     });

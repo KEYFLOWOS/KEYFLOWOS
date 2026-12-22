@@ -274,7 +274,7 @@ function PortDot({ port, color, side, onMouseDown, onMouseUp }: PortDotProps) {
       {/* Tooltip label on hover */}
       {port.label && (
         <span
-          className="absolute top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-[9px] text-[#9AA0A6] whitespace-nowrap pointer-events-none bg-[#2A2D31] px-1.5 py-0.5 rounded"
+          className="absolute top-1/2 -translate-y-1/2 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity text-[9px] text-[#9AA0A6] whitespace-nowrap pointer-events-none bg-[#2A2D31] px-1.5 py-0.5 rounded"
           style={{ [side === "left" ? "right" : "left"]: 18 }}
         >
           {port.label}

@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { SocialService } from '../src/modules/social/social.service';
+import type { SocialPublishingService } from '../src/modules/social/social-publishing.service';
+import type { MetaSocialConnector } from '../src/core/connectors/implementations/meta-social.connector';
 import { PrismaService } from '../src/core/prisma/prisma.service';
 
 class PrismaMock implements Partial<PrismaService> {
@@ -79,7 +81,7 @@ describe('SocialService', () => {
     const prisma = new PrismaMock();
     prisma.connections = [{ id: 'conn_1', platform: 'meta', status: 'CONNECTED' }];
     const emit = vi.fn();
-    const publishToChannels = vi.fn(async () => [{ platform: 'meta', ok: true }]);
+    const publishToChannels = vi.fn(async () => [{ platform: 'meta', success: true }]);
     const service = new SocialService(prisma as unknown as PrismaService, { emit } as unknown as EventEmitter2, {
       publishToChannels,
     } as any);
@@ -93,8 +95,9 @@ describe('SocialService', () => {
 
   it('publishes when explicit channelIds are given even with no stored connection', async () => {
     const prisma = new PrismaMock();
+    const emit = vi.fn();
     const publishToChannels = vi.fn(async () => []);
-    const service = new SocialService(prisma as unknown as PrismaService, { emit: vi.fn() } as unknown as EventEmitter2, {
+    const service = new SocialService(prisma as unknown as PrismaService, { emit } as unknown as EventEmitter2, {
       publishToChannels,
     } as any);
 
@@ -102,5 +105,60 @@ describe('SocialService', () => {
     await service.publishPost('biz_1', draft.id, ['chan_1']);
 
     expect(publishToChannels).toHaveBeenCalledTimes(1);
+    expect(emit).not.toHaveBeenCalledWith('post.published', expect.anything());
+  });
+
+  it('FU-SOCIAL-PUBLISHED-ON-ALL-FAILED: does NOT emit post.published or meta event when every channel fails', async () => {
+    const prisma = new PrismaMock();
+    prisma.connections = [
+      { id: 'conn_fb', platform: 'FACEBOOK', status: 'CONNECTED' },
+      { id: 'conn_ig', platform: 'INSTAGRAM', status: 'CONNECTED' },
+    ];
+    const emit = vi.fn();
+    const emitPostPublished = vi.fn(async () => undefined);
+    const publishToChannels = vi.fn(async () => [
+      { platform: 'FACEBOOK', success: false, error: 'OAuth token expired' },
+      { platform: 'INSTAGRAM', success: false, error: 'Rate limit exceeded' },
+    ]);
+    const service = new SocialService(
+      prisma as unknown as PrismaService,
+      { emit } as unknown as EventEmitter2,
+      { publishToChannels } as unknown as SocialPublishingService,
+      { emitPostPublished } as unknown as MetaSocialConnector,
+    );
+
+    const draft = await service.createDraft('biz_1', 'Launch day', []);
+    const outcome = await service.publishPost('biz_1', draft.id);
+
+    expect(outcome.results).toHaveLength(2);
+    expect(outcome.results.every((r) => !r.success)).toBe(true);
+    expect(emit).not.toHaveBeenCalledWith('post.published', expect.anything());
+    expect(emitPostPublished).not.toHaveBeenCalled();
+  });
+
+  it('FU-SOCIAL-PUBLISHED-ON-ALL-FAILED: emits post.published when at least one channel succeeds (partial success)', async () => {
+    const prisma = new PrismaMock();
+    prisma.connections = [
+      { id: 'conn_fb', platform: 'FACEBOOK', status: 'CONNECTED' },
+      { id: 'conn_ig', platform: 'INSTAGRAM', status: 'CONNECTED' },
+    ];
+    const emit = vi.fn();
+    const emitPostPublished = vi.fn(async () => undefined);
+    const publishToChannels = vi.fn(async () => [
+      { platform: 'FACEBOOK', success: false, error: 'OAuth token expired' },
+      { platform: 'INSTAGRAM', success: true, platformPostId: 'ig_999' },
+    ]);
+    const service = new SocialService(
+      prisma as unknown as PrismaService,
+      { emit } as unknown as EventEmitter2,
+      { publishToChannels } as unknown as SocialPublishingService,
+      { emitPostPublished } as unknown as MetaSocialConnector,
+    );
+
+    const draft = await service.createDraft('biz_1', 'Launch day', []);
+    await service.publishPost('biz_1', draft.id);
+
+    expect(emit).toHaveBeenCalledWith('post.published', expect.objectContaining({ businessId: 'biz_1' }));
+    expect(emitPostPublished).toHaveBeenCalledTimes(1);
   });
 });

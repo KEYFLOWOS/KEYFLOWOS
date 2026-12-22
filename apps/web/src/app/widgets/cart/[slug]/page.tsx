@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import { apiGet, apiPost } from '@/lib/api';
 import { storeCheckoutOffered, STORE_CHECKOUT_NOT_OFFERED } from '@/lib/api/store-checkout';
+import { safeRedirectUrl } from '@/lib/safe-url';
 
 interface Product {
   id: string;
@@ -14,15 +15,19 @@ interface Product {
 }
 
 /**
- * SWP-STORE-FRAME (BUG-056, D-186): other websites may frame this widget, but a payment provider's step never runs
- * inside that frame. Only an http(s) address is a provider step; anything else is neither followed nor linked.
+ * SWP-STORE-FRAME (BUG-056, D-186) & FU-SSF-WIDGET-REDIRECT-HTTPS: other websites may frame this
+ * widget, but a payment provider's step never runs inside that frame. Only a same-origin relative
+ * path or a secure HTTPS address (plus http://localhost in local dev) with no embedded userinfo
+ * is followed or linked; anything else is ignored.
  */
 function providerUrl(url: string | undefined): string | null {
-  if (!url) return null;
+  const safe = safeRedirectUrl(url);
+  if (!safe) return null;
+  if (safe.startsWith('/')) return safe;
   try {
-    // Resolved against the widget's own address, so a relative redirect is kept (and stays on this origin).
-    const { protocol } = new URL(url, window.location.href);
-    return protocol === 'https:' || protocol === 'http:' ? url : null;
+    const parsed = new URL(safe);
+    if (parsed.username || parsed.password) return null;
+    return safe;
   } catch {
     return null;
   }
@@ -32,9 +37,43 @@ function providerUrl(url: string | undefined): string | null {
 function isFramed(): boolean {
   try {
     return window.self !== window.top;
-  } catch {
+  } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return true;
   }
+}
+
+/**
+ * FU-SSF-WIDGET-RETURN-URL: when the cart widget is embedded inside a host page on the same origin,
+ * return the customer to the embedding page (explicit same-origin `?returnUrl=` or same-origin
+ * `document.referrer`) rather than the bare `/widgets/cart/[slug]` page. Cross-origin and non-http(s)
+ * candidates are rejected so the server's `PUBLIC_URL_ALLOWLIST` never refuses checkout with 400 and
+ * open-redirect / `javascript:` URLs are never forwarded.
+ */
+function resolveWidgetReturnUrl(explicitReturnUrl: string | null): string {
+  const fallback = window.location.href;
+  if (!isFramed()) return fallback;
+
+  const sameOriginCandidate = (raw: string | null | undefined, rejectWidgetPath: boolean): string | null => {
+    if (!raw) return null;
+    try {
+      const parsed = new URL(raw, window.location.origin);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+      if (parsed.origin !== window.location.origin) return null;
+      if (rejectWidgetPath && parsed.pathname.startsWith('/widgets/')) return null;
+      return parsed.href;
+    } catch (__nfErr) {
+      console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
+      return null;
+    }
+  };
+
+  const fromParam = sameOriginCandidate(explicitReturnUrl, false);
+  if (fromParam) return fromParam;
+
+  const fromReferrer = sameOriginCandidate(document.referrer, true);
+  if (fromReferrer) return fromReferrer;
+
+  return fallback;
 }
 
 interface CartItem {
@@ -52,6 +91,7 @@ export default function CartWidgetPage() {
   const theme = searchParams.get('theme') || 'dark';
   const primary = searchParams.get('primary') || '#f97316';
   const singleProductId = searchParams.get('productId') || '';
+  const explicitReturnUrl = searchParams.get('returnUrl');
 
   const [step, setStep] = useState<'loading' | 'browse' | 'checkout' | 'success' | 'error' | 'unavailable'>('loading');
   const [products, setProducts] = useState<Product[]>([]);
@@ -141,7 +181,7 @@ export default function CartWidgetPage() {
         items: cart.map((i) => ({ productId: i.productId, quantity: i.quantity })),
         customerInfo: { name: customerName, email: customerEmail, phone: customerPhone },
         paymentMethod: 'STRIPE',
-        returnUrl: window.location.href,
+        returnUrl: resolveWidgetReturnUrl(explicitReturnUrl),
       },
     });
     if (error || !data?.order) {

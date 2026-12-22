@@ -10,7 +10,7 @@ import { PromoCodeService } from './promo-code.service';
 import { CrmService } from '../crm/crm.service';
 import { PublicEventsService } from '../public-events/public-events.service';
 import { InvoiceWorkflowService, balanceOfStoredRows } from '../commerce/invoice-workflow.service';
-import { fromCents, toCents } from '../commerce/money';
+import { fromCents, lineAmount, percentOf, subtractMoney, sumMoney, toCents } from '../commerce/money';
 import { InventoryRiskService } from '../commerce/inventory-risk.service';
 import { RevenueAttributionService } from '../commerce/revenue-attribution.service';
 import { RevenuePostingService } from '../finance/revenue-posting.service';
@@ -671,7 +671,7 @@ export class StoreOrderService {
           sku: product.sku,
           unitPrice,
           quantity: item.quantity,
-          total: unitPrice * item.quantity,
+          total: lineAmount(item.quantity, unitPrice),
           currency: product.currency,
         };
       }),
@@ -685,7 +685,7 @@ export class StoreOrderService {
     shippingZoneId?: string,
   ) {
     const validated = await this.validateCart(items, businessId);
-    const subtotal = validated.products.reduce((sum, p) => sum + p.total, 0);
+    const subtotal = sumMoney(validated.products.map((p) => p.total));
     const currency = validated.products[0]?.currency ?? 'TTD';
 
     const business = await this.prisma.client.business.findFirst({
@@ -700,14 +700,15 @@ export class StoreOrderService {
 
     if (promoCode) {
       const promo = await this.promoCodeService.validate(businessId, promoCode, subtotal);
-      const result = this.promoCodeService.apply(promo, subtotal);
+      const promoValue = Number(promo.value);
+      const result = this.promoCodeService.apply({ type: promo.type, value: promoValue }, subtotal);
       discountAmount = result.discount;
       freeShipping = result.freeShipping;
       promoDetails = {
         id: promo.id,
         code: promo.code,
         type: promo.type,
-        value: promo.value,
+        value: promoValue,
         discount: discountAmount,
         freeShipping,
       };
@@ -735,9 +736,9 @@ export class StoreOrderService {
     }
 
     const taxRate = business.defaultTaxRate ?? 0;
-    const taxableAmount = subtotal - discountAmount;
-    const taxAmount = Math.round(((taxableAmount * taxRate) / 100) * 100) / 100;
-    const total = Math.round((subtotal - discountAmount + taxAmount + shippingFee) * 100) / 100;
+    const taxableAmount = Math.max(0, subtractMoney(subtotal, discountAmount));
+    const taxAmount = percentOf(taxableAmount, taxRate);
+    const total = sumMoney([taxableAmount, taxAmount, shippingFee]);
 
     return {
       items: validated.products,
@@ -964,7 +965,7 @@ export class StoreOrderService {
     // claim (the payment step is this call's); one that needs none commits it
     // 'completed' with no session (V1-33 review, V33-CR-1).
     const order =
-      retryClaim || trackedCheckedIds.length > 0
+      retryClaim || trackedCheckedIds.length > 0 || Boolean(totals.promo?.id)
         ? await this.prisma.client.$transaction(async (tx) => {
             if (trackedCheckedIds.length > 0) {
               await lockStockRowsInOrder(tx, input.businessId, trackedCheckedIds);
@@ -995,6 +996,9 @@ export class StoreOrderService {
                 }
               }
             }
+            if (totals.promo?.id) {
+              await this.promoCodeService.incrementUsage(totals.promo.id, input.businessId, tx);
+            }
             const created = await tx.marketplaceOrder.create({ data: orderData, include: { items: true } });
             if (retryClaim) {
               const record: CheckoutRetryRecord = retryClaim.claim
@@ -1015,9 +1019,6 @@ export class StoreOrderService {
         : await this.prisma.client.marketplaceOrder.create({ data: orderData, include: { items: true } });
 
     const serializedOrder = this.serializeOrder(order);
-    if (totals.promo?.id) {
-      await this.promoCodeService.incrementUsage(totals.promo.id);
-    }
 
     this.events.emit('store_order.created', { order: serializedOrder, businessId: input.businessId });
 

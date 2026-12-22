@@ -107,7 +107,7 @@ export default function SecuritySection({ onStatus }: SecuritySectionProps) {
         onStatus({ type: "success", message: res.data?.message ?? "Password updated successfully" });
         setPasswordForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[security-section] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       onStatus({ type: "error", message: "Network error" });
     }
     setSavingPassword(false);

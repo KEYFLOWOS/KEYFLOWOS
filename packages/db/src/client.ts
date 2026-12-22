@@ -3,6 +3,7 @@ import { Pool } from "pg";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { softDelete } from "./middleware/soft-delete";
 import { tokenEncryptionExtension } from "./middleware/token-encryption";
+import { createTenantRlsDriverAdapterFactory, runWithRlsBypass } from "./rls-adapter";
 export {
   tokenEncryptionKeySource,
   isProductionTokenEncryptionEnv,
@@ -52,16 +53,39 @@ if (connectionString) {
     console.error("[PrismaPool] Unexpected pool error:", err.message);
   });
 
-  adapter = new PrismaPg(pool as any);
+  // Audit Finding #1 (EG-011): Bind transaction-local `app.rls_strict = 'on'`
+  // and `app.current_business_id = $1` on every query and transaction executed
+  // under an active TenantContext so PostgreSQL FORCE ROW LEVEL SECURITY is
+  // actively enforced at the database engine layer, not fail-open.
+  adapter = createTenantRlsDriverAdapterFactory(new PrismaPg(pool as any), getCurrentBusinessId);
 }
 
-// Default pagination guard: prevents unbounded findMany queries
+export const DEFAULT_FIND_MANY_CAP = 1000;
+
+// Default pagination guard: prevents unbounded findMany queries and makes
+// silent truncation loud when an unpaginated query exceeds 1,000 rows (Audit Finding 5).
 const defaultTakeExtension = Prisma.defineExtension({
   query: {
     $allModels: {
-      async findMany({ args, query }) {
-        const take = args.take ? Math.min(args.take as number, 1000) : 1000;
-        return query({ ...args, take });
+      async findMany({ model, args, query }) {
+        if (typeof args.take === "number") {
+          const take = Math.min(args.take, DEFAULT_FIND_MANY_CAP);
+          return query({ ...args, take });
+        }
+        const rows = (await query({ ...args, take: DEFAULT_FIND_MANY_CAP + 1 })) as unknown[];
+        if (Array.isArray(rows) && rows.length > DEFAULT_FIND_MANY_CAP) {
+          const msg =
+            `[PrismaDefaultTakeCap] Silent truncation detected on ${model}.findMany(): ` +
+            `returned >${DEFAULT_FIND_MANY_CAP} rows without an explicit take. ` +
+            `Use cursor pagination (readAllPages) or DB groupBy/aggregate.`;
+          if (process.env.PRISMA_THROW_ON_DEFAULT_TRUNCATION === "1") {
+            throw new Error(msg);
+          }
+          // eslint-disable-next-line no-console
+          console.warn(msg);
+          return rows.slice(0, DEFAULT_FIND_MANY_CAP);
+        }
+        return rows;
       },
       async findFirst({ args, query }) {
         // findFirst is already implicitly limited to 1, but guard depth
@@ -76,7 +100,7 @@ const defaultTakeExtension = Prisma.defineExtension({
 // (polymorphic taskType+taskId). Injecting businessId here throws
 // PrismaClientValidationError. Its tenancy is enforced at the service layer via
 // TaskAssignmentService's task/assignable ownership checks.
-const BUSINESS_ID_MODELS = new Set([
+export const BUSINESS_ID_MODELS = new Set([
   'BusinessEvent', 'Evidence', 'ContentRequest',
   'ContentDeliveryPackage', 'CallLog', 'ApprovalRequest', 
   'Asset', 'Contact', 'Account', 'Deal', 'Invoice', 'Quote', 'Product',
@@ -441,6 +465,26 @@ const BUSINESS_ID_MODELS = new Set([
   'CadenceRule', 'ServiceEquipment', 'CadenceEnrollment', 'CadenceCompletion',
 ]);
 
+/**
+ * Audit Finding 4: Authoritative registry of schema models carrying a
+ * `businessId` column that are intentionally excluded from automatic Prisma
+ * tenant injection. Every other model with `businessId` MUST be in
+ * `BUSINESS_ID_MODELS` — enforced by `scripts/ci/tenant-model-coverage.spec.mjs`
+ * and `apps/server/src/core/prisma/tenant-model-list.spec.ts`.
+ */
+export const EXPLICITLY_UNSCOPED_BUSINESS_ID_MODELS: Readonly<Record<string, string>> = Object.freeze({
+  Payment: 'Resolved by global provider payment keys in unauthenticated webhooks (BAN-005); authenticated routes pass explicit where.businessId.',
+  MarketplaceOrder: 'Resolved by global provider/order keys in unauthenticated webhooks (BAN-005); authenticated routes pass explicit where.businessId.',
+  WebhookEvent: 'Deduplicated by global @@unique([provider, providerEventId]) in unauthenticated webhook ingestion (BAN-005).',
+  ApiKey: 'Pre-tenant authentication lookup by { prefix, hashedKey } derives businessId as the output of auth; management queries pass explicit where.businessId.',
+  BusinessReputation: 'Cross-tenant percentile ranking queries count across all businesses by design.',
+  ContactExportJob: 'Public GDPR download links redeem unique token with no tenant session; tenant is read from the matched job.',
+  VoiceSession: 'LiveKit webhooks match active sessions by room metadata with no tenant context; HTTP routes pass explicit where.businessId.',
+  PortalAccess: 'Customer portal links redeem unique token with no tenant session; tenant write routes pass explicit where: { id, businessId }.',
+  PushSubscription: 'Device endpoints are globally unique per browser and swept across businesses on expiry/logout.',
+  ContactForgetRequest: 'Scheduled GDPR purge cycles process due erasure obligations across all tenants.',
+});
+
 
 
 function activeBusinessId(): string | undefined {
@@ -705,47 +749,51 @@ export function skipTenantIsolation<T extends object>(args: T): T {
  * `skipTenantIsolation(...)` opts one call out (monitored by the shrink-only AST
  * census in `apps/server/src/core/prisma/skip-tenant-isolation-census.spec.ts`).
  */
+function execMaybeBypassingRls<T>(args: unknown, fn: () => T): T {
+  return skipRequested(args) ? runWithRlsBypass(fn) : fn();
+}
+
 const tenantIsolationExtension = Prisma.defineExtension({
   query: {
     $allModels: {
       async findUnique({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findUniqueOrThrow({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findFirst({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findFirstOrThrow({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async findMany({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async count({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async update({ model, args, query }) {
-        return query(scopedUpdate(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scopedUpdate(model, args) as never));
       },
       async updateMany({ model, args, query }) {
-        return query(scopedUpdate(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scopedUpdate(model, args) as never));
       },
       async updateManyAndReturn({ model, args, query }) {
-        return query(scopedUpdate(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scopedUpdate(model, args) as never));
       },
       async delete({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async deleteMany({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async aggregate({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
       async groupBy({ model, args, query }) {
-        return query(scoped(model, args) as never);
+        return execMaybeBypassingRls(args, () => query(scoped(model, args) as never));
       },
     },
   },
@@ -770,10 +818,14 @@ const tenantWriteIsolationExtension = Prisma.defineExtension({
     [...BUSINESS_ID_MODELS].map((model) => [
       delegateName(model),
       {
-        create: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
-        createMany: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
-        createManyAndReturn: ({ args, query }: HookParams) => query(scopedCreate(model, args) as never),
-        upsert: ({ args, query }: HookParams) => query(scopedUpsert(model, args) as never),
+        create: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedCreate(model, args) as never)),
+        createMany: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedCreate(model, args) as never)),
+        createManyAndReturn: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedCreate(model, args) as never)),
+        upsert: ({ args, query }: HookParams) =>
+          execMaybeBypassingRls(args, () => query(scopedUpsert(model, args) as never)),
       },
     ]),
   ),
@@ -844,9 +896,12 @@ export type { CrmAccess, CrmAccessResolution, CrmVisibilityClause } from "./crm-
 export {
   assertValidRlsBusinessId,
   BAN_005_EXCLUDED_RLS_TABLES,
+  RLS_STRICT_SETTING_KEY,
   RLS_TENANT_SETTING_KEY,
+  SET_LOCAL_STRICT_RLS_SQL,
   SET_LOCAL_TENANT_RLS_SQL,
   TENANT_RLS_TABLES,
+  withStrictTenantRlsContext,
   withTenantRlsContext,
 } from "./rls";
 export type { RlsTransactionalClient, RlsTransactionExecutor } from "./rls";

@@ -1,24 +1,25 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { keySafeModeActive } from '../../../core/config/env';
+import * as envMod from '../../../core/config/env';
 import { KeyActionBoundaryService } from './key-action-boundary.service';
 import { AdminOpsConsoleService } from '../../admin-platform/admin-ops-console.service';
 
 describe('LC-D56 Lens 4 (L4-P5): Spacecraft Safe Mode (KEY_SAFE_MODE) & /admin/ops runtime posture', () => {
   afterEach(() => {
-    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
   });
 
   it('keySafeModeActive() defaults to false and activates on KEY_SAFE_MODE=1/true', () => {
-    vi.stubEnv('KEY_SAFE_MODE', '');
-    expect(keySafeModeActive()).toBe(false);
-    vi.stubEnv('KEY_SAFE_MODE', '1');
-    expect(keySafeModeActive()).toBe(true);
-    vi.stubEnv('KEY_SAFE_MODE', 'true');
-    expect(keySafeModeActive()).toBe(true);
+    // Pass isolated env maps instead of mutating shared process.env across Vitest worker threads.
+    expect(envMod.keySafeModeActive({})).toBe(false);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: '' })).toBe(false);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: '0' })).toBe(false);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: '1' })).toBe(true);
+    expect(envMod.keySafeModeActive({ KEY_SAFE_MODE: 'true' })).toBe(true);
   });
 
   it('KeyActionBoundaryService.prepare() holds Tier >= 2 writes fail-closed when KEY_SAFE_MODE=1', async () => {
-    vi.stubEnv('KEY_SAFE_MODE', '1');
+    // Thread-local module spy avoids mutating process.env across async ticks in Vitest's shared-process thread pool.
+    vi.spyOn(envMod, 'keySafeModeActive').mockReturnValue(true);
     const capabilities = {
       get: vi.fn(() => ({
         name: 'helpdesk_create_ticket',
@@ -57,7 +58,7 @@ describe('LC-D56 Lens 4 (L4-P5): Spacecraft Safe Mode (KEY_SAFE_MODE) & /admin/o
   });
 
   it('AdminOpsConsoleService.getSnapshot() exposes read-only runtimePosture proprioception reflecting KEY_SAFE_MODE', async () => {
-    vi.stubEnv('KEY_SAFE_MODE', '1');
+    vi.spyOn(envMod, 'keySafeModeActive').mockReturnValue(true);
     const svc = new AdminOpsConsoleService({
       repoRoot: process.cwd(),
       fetchImpl: (async () => new Response('{}', { status: 404 })) as typeof fetch,

@@ -3,6 +3,7 @@ import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { LandedCostEngine } from './landed-cost-engine.service';
+import { lineAmount, subtractMoney } from './money';
 
 /**
  * R5: Margin-on-payment.
@@ -166,7 +167,10 @@ export class MarginOnPaymentListener {
         ? Math.round(((sellingPrice - cost.landedCostEstimate) / sellingPrice) * 100 * 10) / 10
         : 0;
       const marginBand = this.landedCostEngine.classifyMarginBand(grossMargin);
-      const grossProfit = Math.round((sellingPrice - cost.landedCostEstimate) * quantity * 100) / 100;
+      const grossProfit = subtractMoney(
+        lineAmount(quantity, sellingPrice),
+        lineAmount(quantity, cost.landedCostEstimate),
+      );
 
       await this.prisma.client.marginSnapshot.create({
         data: {

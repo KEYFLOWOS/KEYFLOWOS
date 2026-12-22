@@ -6,6 +6,9 @@
  */
 
 export const RLS_TENANT_SETTING_KEY = 'app.current_business_id' as const;
+export const RLS_STRICT_SETTING_KEY = 'app.rls_strict' as const;
+export const SET_LOCAL_STRICT_RLS_SQL =
+  `SELECT set_config('${RLS_STRICT_SETTING_KEY}', 'on', true)` as const;
 
 /**
  * The 29 core tenant-scoped PostgreSQL tables protected by `tenant_isolation_policy`
@@ -104,6 +107,33 @@ export async function withTenantRlsContext<T, Tx extends RlsTransactionExecutor 
     } else {
       throw new Error('Transaction client does not support parameterized raw SQL for RLS binding');
     }
+    return fn(tx);
+  });
+}
+
+/**
+ * Audit Finding 3: Runs `fn` inside a Prisma transaction with BOTH
+ * `app.rls_strict = 'on'` (fail closed on unset tenant) and
+ * `app.current_business_id = $1` bound transaction-locally (`is_local = true`).
+ */
+export async function withStrictTenantRlsContext<T, Tx extends RlsTransactionExecutor = RlsTransactionExecutor>(
+  client: { $transaction: <R>(cb: (tx: Tx) => Promise<R>) => Promise<R> },
+  businessId: string,
+  fn: (tx: Tx) => Promise<T>,
+): Promise<T> {
+  const safeBusinessId = assertValidRlsBusinessId(businessId);
+  return client.$transaction(async (tx) => {
+    const exec =
+      typeof tx.$queryRawUnsafe === 'function'
+        ? tx.$queryRawUnsafe.bind(tx)
+        : typeof tx.$executeRawUnsafe === 'function'
+          ? tx.$executeRawUnsafe.bind(tx)
+          : null;
+    if (!exec) {
+      throw new Error('Transaction client does not support parameterized raw SQL for RLS binding');
+    }
+    await exec(SET_LOCAL_STRICT_RLS_SQL);
+    await exec(SET_LOCAL_TENANT_RLS_SQL, safeBusinessId);
     return fn(tx);
   });
 }

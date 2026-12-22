@@ -15,7 +15,7 @@ import {
   resolveCrmAccess,
   visibilityClause,
   type CrmAccess,
-} from '../crm/crm-permissions.helper';
+} from '../../core/crm/crm-permissions.helper';
 
 /**
  * The session member a call-log route reads or writes for (V1-84): their user id and their

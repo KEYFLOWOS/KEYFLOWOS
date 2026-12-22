@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import { BadRequestException, Inject, Injectable, Logger, Optional, ServiceUnavailableException } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { timingSafeStringEqual } from '../security/timing-safe-equal';
@@ -50,7 +51,7 @@ export async function resolveGmailService(moduleRef: ModuleRef): Promise<GmailSe
   let gmail: GmailService | undefined;
   try {
     gmail = moduleRef.get(GmailServiceClass, { strict: false });
-  } catch {
+  } catch (__nfErr) { logNonFatalError('google-suite.service', __nfErr);
     gmail = undefined;
   }
   if (!gmail) throw new ServiceUnavailableException('The Gmail connection service is not available');
@@ -594,7 +595,7 @@ export class GoogleSuiteService {
       // claiming runs via claimStateNonce() (Redis setNx with non-prod fallback).
       if (typeof state.nonce !== 'string' || state.nonce.length === 0) return null;
       return state as OAuthState;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('google-suite.service', __nfErr);
       return null;
     }
   }

@@ -4,7 +4,7 @@ import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { fenceUntrusted, withUntrustedContentRule } from '../ai/untrusted-content';
+import { fenceUntrusted, withUntrustedContentRule } from '../../core/ai/untrusted-content';
 import { CrmSequenceService } from './crm-sequence.service';
 import { CrmListsService } from './crm-lists.service';
 import { CrmTimelineService } from './crm-timeline.service';

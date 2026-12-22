@@ -405,6 +405,22 @@ class ScopedAliases {
   }
 }
 
+class ScopedMethodAliases {
+  private readonly map = new Map<string, { scope: ts.Node; model: string; method: string }[]>();
+  set(name: string, model: string, method: string, scope: ts.Node): void {
+    const list = this.map.get(name) ?? [];
+    list.push({ scope, model, method });
+    this.map.set(name, list);
+  }
+  get(name: string, use: ts.Node): { model: string; method: string } | undefined {
+    const visible = (this.map.get(name) ?? []).filter((a) => isAncestor(a.scope, use));
+    if (visible.length === 0) return undefined;
+    const nearest = visible.reduce((a, b) => (depthOf(b.scope) > depthOf(a.scope) ? b : a)).scope;
+    const entries = visible.filter((a) => a.scope === nearest);
+    return entries.find((e) => (KEY_TOOL_WRITER_MODELS as readonly string[]).includes(e.model)) ?? entries[0];
+  }
+}
+
 function classOf(node: ts.Node): ts.Node {
   for (let p: ts.Node | undefined = node.parent; p; p = p.parent) if (ts.isClassLike(p)) return p;
   return node.getSourceFile();
@@ -429,6 +445,8 @@ class FileScanner {
    */
   private readonly aliases = new ScopedAliases();
   private readonly thisAliases = new ScopedAliases();
+  /** FU-GUARD-CENSUS-BACKSTOP: variables holding a write method destructured, aliased, or bound off a delegate. */
+  private readonly methodAliases = new ScopedMethodAliases();
   private readonly localFunctions = new Map<string, ts.Node>();
   /**
    * Mutations, per variable name and the function they are made in (a variable is matched by name, so a mutation
@@ -456,6 +474,7 @@ class FileScanner {
 
   scan(): KeyToolWrite[] {
     this.collectDeclarations(this.sf);
+    this.collectCallDelegateArgs(this.sf);
     this.visit(this.sf);
     return this.writeNodes.map(({ write, call }) => ({ ...write, checksBefore: this.checksBefore(call) }));
   }
@@ -504,7 +523,12 @@ class FileScanner {
     if (ts.isParameter(node) && node.parent) {
       this.bind(node.name, node.parent, null);
       // A delegate destructured from a parameter (`$transaction(async ({ aiPlanStep }) => ...)`, review round 5).
-      if (!ts.isIdentifier(node.name)) this.patternAliases(node.name, node.parent);
+      if (!ts.isIdentifier(node.name)) {
+        this.patternAliases(node.name, node.parent);
+      } else {
+        const typedModel = this.keyDelegateFromType(node.type);
+        if (typedModel) this.aliases.set(node.name.text, typedModel, node.parent);
+      }
     }
     if (ts.isCatchClause(node) && node.variableDeclaration) this.bind(node.variableDeclaration.name, node, null);
     if (ts.isPropertyDeclaration(node) && node.initializer) {
@@ -514,24 +538,40 @@ class FileScanner {
       if (key && model) this.thisAliases.set(key, model, classOf(node));
     }
     if (ts.isVariableDeclaration(node) && node.initializer) {
+      const scope = blockScopeOf(node);
       if (ts.isIdentifier(node.name)) {
         const model = this.delegateModel(node.initializer);
-        if (model) this.aliases.set(node.name.text, model, blockScopeOf(node));
+        if (model) this.aliases.set(node.name.text, model, scope);
+        const wm = this.writeMethodFromExpr(node.initializer);
+        if (wm) this.methodAliases.set(node.name.text, wm.model, wm.method, scope);
         if (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) {
           this.localFunctions.set(node.name.text, node.initializer);
         }
       } else {
-        this.patternAliases(node.name, blockScopeOf(node));
+        this.patternAliases(node.name, scope);
+        const delModel = this.delegateModel(node.initializer);
+        if (delModel && ts.isObjectBindingPattern(node.name)) {
+          for (const el of node.name.elements) {
+            if (!ts.isBindingElement(el) || !ts.isIdentifier(el.name)) continue;
+            const prop = el.propertyName ? staticKey(el.propertyName) : el.name.text;
+            if (prop && (TOP_LEVEL_CREATE_METHODS.has(prop) || TOP_LEVEL_UPDATE_METHODS.has(prop))) {
+              this.methodAliases.set(el.name.text, delModel, prop, scope);
+            }
+          }
+        }
       }
     }
     if (ts.isBinaryExpression(node) && isAssignmentOperator(node.operatorToken.kind) && ts.isIdentifier(node.left)) {
       const list = this.assignments.get(node.left.text) ?? [];
       list.push({ scope: enclosingFunction(node, this.sf).node, value: node.right });
       this.assignments.set(node.left.text, list);
+      const assignScope = this.bindingScope(node.left) ?? enclosingFunction(node, this.sf).node;
       // A delegate assigned to a variable after it was declared (`d = tx.aiPlanStep`).
       const model = this.delegateModel(node.right);
       // Stored at the scope of the binding it reassigns, so it joins that binding's aliases (review round 7).
-      if (model) this.aliases.set(node.left.text, model, this.bindingScope(node.left) ?? enclosingFunction(node, this.sf).node);
+      if (model) this.aliases.set(node.left.text, model, assignScope);
+      const wm = this.writeMethodFromExpr(node.right);
+      if (wm) this.methodAliases.set(node.left.text, wm.model, wm.method, assignScope);
     }
     // A delegate assigned to a class property (`this.steps = prisma.client.aiPlanStep`, e.g. in the constructor).
     if (
@@ -665,6 +705,95 @@ class FileScanner {
     }
     const name = memberName(n);
     return name ? this.schema.delegateToModel.get(name) ?? null : null;
+  }
+
+  /** FU-GUARD-CENSUS-BACKSTOP: a parameter typed as a KEY Prisma delegate (e.g. `Prisma.AiPlanStepDelegate`). */
+  private keyDelegateFromType(typeNode: ts.TypeNode | undefined): string | null {
+    if (!typeNode) return null;
+    const text = typeNode.getText(this.sf);
+    for (const model of this.keyModels) {
+      const delegate = model[0].toLowerCase() + model.slice(1);
+      if (new RegExp(`\\b${model}Delegate\\b`).test(text)) return model;
+      if (new RegExp(`['"]${delegate}['"]`).test(text)) return model;
+    }
+    return null;
+  }
+
+  /** FU-GUARD-CENSUS-BACKSTOP: a write method taken off a delegate (`tx.aiPlanStep.create` or `.bind(...)`). */
+  private writeMethodFromExpr(expr: ts.Expression): { model: string; method: string } | null {
+    const n = unwrapExpr(expr);
+    if (ts.isCallExpression(n)) {
+      const innerCallee = unwrapExpr(n.expression);
+      if (
+        (ts.isPropertyAccessExpression(innerCallee) || ts.isElementAccessExpression(innerCallee)) &&
+        memberName(innerCallee) === 'bind'
+      ) {
+        return this.writeMethodFromExpr(innerCallee.expression);
+      }
+      return null;
+    }
+    if (!ts.isPropertyAccessExpression(n) && !ts.isElementAccessExpression(n)) return null;
+    const method = memberName(n);
+    if (!method || (!TOP_LEVEL_CREATE_METHODS.has(method) && !TOP_LEVEL_UPDATE_METHODS.has(method))) return null;
+    const model = this.delegateModel(n.expression);
+    return model ? { model, method } : null;
+  }
+
+  /** Resolve a direct call (`fn(...)` or `this.fn(...)`) to its same-file function declaration, if any. */
+  private localFunctionForCall(call: ts.CallExpression): ts.SignatureDeclaration | null {
+    const callee = unwrapExpr(call.expression);
+    let name: string | null = null;
+    if (ts.isIdentifier(callee)) name = callee.text;
+    else if (ts.isPropertyAccessExpression(callee) && unwrapExpr(callee.expression).kind === ts.SyntaxKind.ThisKeyword) {
+      name = callee.name.text;
+    }
+    if (!name) return null;
+    const target = this.localFunctions.get(name);
+    return target && ts.isFunctionLike(target) ? target : null;
+  }
+
+  /** FU-GUARD-CENSUS-BACKSTOP: propagate delegates passed positionally to same-file helpers into their parameters. */
+  private collectCallDelegateArgs(node: ts.Node): void {
+    if (ts.isCallExpression(node)) {
+      const local = this.localFunctionForCall(node);
+      if (local) {
+        node.arguments.forEach((arg, idx) => {
+          const model = this.delegateModel(arg);
+          const param = local.parameters[idx];
+          if (model && param && ts.isIdentifier(param.name)) {
+            this.aliases.set(param.name.text, model, local);
+          }
+        });
+      }
+    }
+    ts.forEachChild(node, (c) => this.collectCallDelegateArgs(c));
+  }
+
+  /** KEY delegate models referenced directly or nested inside an object/array literal argument. */
+  private keyDelegatesInExpr(expr: ts.Expression): string[] {
+    const out: string[] = [];
+    const walk = (e: ts.Expression): void => {
+      const n = unwrapExpr(e);
+      const model = this.delegateModel(n);
+      if (model && this.keyModels.has(model)) {
+        out.push(model);
+        return;
+      }
+      if (ts.isObjectLiteralExpression(n)) {
+        for (const p of n.properties) {
+          if (ts.isPropertyAssignment(p)) walk(p.initializer);
+          else if (ts.isShorthandPropertyAssignment(p)) walk(p.name);
+          else if (ts.isSpreadAssignment(p)) walk(p.expression);
+        }
+      } else if (ts.isArrayLiteralExpression(n)) {
+        for (const el of n.elements) {
+          if (ts.isSpreadElement(el)) walk(el.expression);
+          else if (!ts.isOmittedExpression(el)) walk(el);
+        }
+      }
+    };
+    walk(expr);
+    return out;
   }
 
   private resolve(expr: ts.Expression | undefined, depth = 0, seen = new Set<ts.Node>()): Resolved {
@@ -887,24 +1016,24 @@ class FileScanner {
     }
   }
 
-  private visitCall(node: ts.CallExpression): void {
-    const callee = unwrapExpr(node.expression);
-    if (!ts.isPropertyAccessExpression(callee) && !ts.isElementAccessExpression(callee)) return;
-    const method = memberName(callee);
-    if (!method) return;
+  private checkDelegateWrite(
+    node: ts.CallExpression,
+    model: string,
+    method: string,
+    arg: ts.Expression | undefined,
+    forceUnresolved = false,
+  ): void {
     const isCreate = TOP_LEVEL_CREATE_METHODS.has(method);
-    const isUpdate = TOP_LEVEL_UPDATE_METHODS.has(method);
-    if (!isCreate && !isUpdate) return;
-    const model = this.delegateModel(callee.expression);
-    if (!model) return;
     const delegate = model[0].toLowerCase() + model.slice(1);
-    const arg = node.arguments[0];
     const label = `${delegate}.${method}`;
     if (this.keyModels.has(model)) {
       const data = this.prop(arg, 'data');
       if (isCreate) this.record(node, node, model, label);
-      else if (this.properties(arg).unresolved || data.unresolved) this.record(node, node, model, `${label} (unreadable argument)`);
-      else if (this.setsToolName(model, data.value)) this.record(node, node, model, `${label} (sets a tool field)`);
+      else if (forceUnresolved || this.properties(arg).unresolved || data.unresolved) {
+        this.record(node, node, model, `${label} (unreadable argument)`);
+      } else if (this.setsToolName(model, data.value)) {
+        this.record(node, node, model, `${label} (sets a tool field)`);
+      }
       if (method === 'upsert' && this.setsToolName(model, this.prop(arg, 'update').value)) {
         this.record(node, node, model, `${label} (update sets a tool field)`);
       }
@@ -913,7 +1042,7 @@ class FileScanner {
     // A KEY model's own unreadable write is recorded above; here only the other KEY models it could reach count.
     const self = this.keyModels.has(model) ? model : undefined;
     const { unresolved } = this.properties(arg);
-    if (unresolved) {
+    if (forceUnresolved || unresolved) {
       this.recordUnresolved(node, node, model, label, self);
       return;
     }
@@ -925,6 +1054,78 @@ class FileScanner {
       if (data.unresolved) this.recordUnresolved(node, node, model, label, self);
       this.walkData(node, model, data.value, delegate, 0, self);
     }
+  }
+
+  private visitCall(node: ts.CallExpression): void {
+    const callee = unwrapExpr(node.expression);
+
+    // FU-GUARD-CENSUS-BACKSTOP: destructured, aliased, or .bind()-stored write method (`const { create } = tx.aiPlanStep; create(...)`).
+    if (ts.isIdentifier(callee)) {
+      const aliased = this.methodAliases.get(callee.text, callee);
+      if (aliased) {
+        this.checkDelegateWrite(node, aliased.model, aliased.method, node.arguments[0]);
+        return;
+      }
+    }
+
+    // FU-GUARD-CENSUS-BACKSTOP: immediately invoked `.bind(...)` (`tx.aiPlanStep.create.bind(tx.aiPlanStep)(args)`).
+    if (ts.isCallExpression(callee)) {
+      const bound = this.writeMethodFromExpr(callee);
+      if (bound) {
+        this.checkDelegateWrite(node, bound.model, bound.method, node.arguments[0]);
+        return;
+      }
+    }
+
+    if (ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee)) {
+      const method = memberName(callee);
+      if (method === 'bind' && this.writeMethodFromExpr(callee.expression)) {
+        // Creating a bound function alone does not write; calling it is flagged via methodAliases or the IIFE check above.
+        return;
+      }
+      if (method === 'call' || method === 'apply') {
+        const wm = this.writeMethodFromExpr(callee.expression);
+        if (wm) {
+          if (method === 'call') {
+            this.checkDelegateWrite(node, wm.model, wm.method, node.arguments[1]);
+          } else {
+            const arr = node.arguments[1] ? unwrapExpr(node.arguments[1]) : undefined;
+            const firstEl =
+              arr && ts.isArrayLiteralExpression(arr) && arr.elements.length > 0 && !ts.isSpreadElement(arr.elements[0]) && !ts.isOmittedExpression(arr.elements[0])
+                ? arr.elements[0]
+                : undefined;
+            this.checkDelegateWrite(node, wm.model, wm.method, firstEl, !firstEl);
+          }
+          return;
+        }
+      }
+      if (method && (TOP_LEVEL_CREATE_METHODS.has(method) || TOP_LEVEL_UPDATE_METHODS.has(method))) {
+        const model = this.delegateModel(callee.expression);
+        if (model) {
+          this.checkDelegateWrite(node, model, method, node.arguments[0]);
+          return;
+        }
+      }
+    }
+
+    // FU-GUARD-CENSUS-BACKSTOP: coarse backstop when a KEY delegate is passed as an argument to another function
+    // (or inside an object/array literal). Positional calls to a same-file helper are already bound to its parameter
+    // in collectCallDelegateArgs so read-only local helpers do not false-positive while writes inside them are caught.
+    const local = this.localFunctionForCall(node);
+    const seenModels = new Set<string>();
+    node.arguments.forEach((arg, idx) => {
+      const directModel = this.delegateModel(arg);
+      if (directModel && this.keyModels.has(directModel)) {
+        const param = local?.parameters[idx];
+        if (param && ts.isIdentifier(param.name)) return;
+      }
+      for (const model of this.keyDelegatesInExpr(arg)) {
+        if (seenModels.has(model)) continue;
+        seenModels.add(model);
+        const delegate = model[0].toLowerCase() + model.slice(1);
+        this.record(node, arg, model, `${delegate} passed as argument`);
+      }
+    });
   }
 
   /** The columns a reader takes the tool from (TOOL_IDENTITY_FIELDS and the tool-name columns, through `@map`). */
@@ -1487,6 +1688,56 @@ describe('GUARD-KEY-TOOL-SIGHT K7: every writer of a stored KEY tool reads the b
 
     it('[K7-NC-10] FALSE POSITIVE: approvalRequest.create({ steps: { create } }) holds approval stages, not KEY tools', () => {
       expect(plant(`async function go(p: any) { await p.client.approvalRequest.create({ data: { steps: { create: [{ order: 1 }] } } }); }`)).toEqual([]);
+    });
+
+    it('[K7-NC-35] FU-GUARD-CENSUS-BACKSTOP: a write method destructured or aliased off a KEY delegate is flagged', () => {
+      for (const src of [
+        `async function go(tx: any) { const { create } = tx.aiPlanStep; await create({ data: { toolName: 't' } }); }`,
+        `async function go(p: any) { const { create: add } = p.client.aiApprovalItem; await add({ data: { toolName: 't' } }); }`,
+        `async function go(tx: any) { const fn = tx.keyActionProposal.create; await fn({ data: { toolName: 't' } }); }`,
+        `async function go(tx: any, args: any) { const { update } = tx.aiPlanStep; await update(args); }`,
+      ]) {
+        expect(unchecked(src).length, src).toBe(1);
+      }
+    });
+
+    it('[K7-NC-36] FU-GUARD-CENSUS-BACKSTOP: .bind/.call/.apply on a KEY delegate write method is flagged', () => {
+      for (const src of [
+        `async function go(tx: any) { const fn = tx.aiPlanStep.create.bind(tx.aiPlanStep); await fn({ data: { toolName: 't' } }); }`,
+        `async function go(tx: any) { await tx.aiPlanStep.create.call(tx.aiPlanStep, { data: { toolName: 't' } }); }`,
+        `async function go(tx: any, args: any) { await tx.aiApprovalItem.update.apply(tx.aiApprovalItem, [args]); }`,
+      ]) {
+        expect(unchecked(src).length, src).toBe(1);
+      }
+    });
+
+    it('[K7-NC-37] FU-GUARD-CENSUS-BACKSTOP: a KEY delegate passed as an argument or received via a delegate-typed parameter is flagged', () => {
+      expect(
+        unchecked(`class S {
+          async save(del: any) { await del.create({ data: { toolName: 't' } }); }
+          async go(tx: any) { await this.save(tx.aiPlanStep); }
+        }`).map((w) => w.model),
+      ).toEqual(['AiPlanStep']);
+      expect(
+        unchecked(`async function go(tx: any) { await externalWrite(tx.aiApprovalItem, { data: { toolName: 't' } }); }`).map((w) => w.model),
+      ).toEqual(['AiApprovalItem']);
+      expect(
+        unchecked(`async function go(tx: any) { await externalWrite({ delegate: tx.keyActionProposal }); }`).map((w) => w.model),
+      ).toEqual(['KeyActionProposal']);
+      expect(
+        unchecked(`async function save(del: Prisma.AiPlanStepDelegate) { await del.create({ data: { toolName: 't' } }); }`).map((w) => w.model),
+      ).toEqual(['AiPlanStep']);
+    });
+
+    it('[K7-NC-38] FALSE POSITIVE: non-KEY delegate arguments, read-only destructured methods, and read-only same-file helpers are not flagged', () => {
+      expect(plant(`async function go(p: any) { await upsertFor(p.client.contact); }`)).toEqual([]);
+      expect(plant(`async function go(tx: any) { const { findMany } = tx.aiPlanStep; await findMany({ where: {} }); }`)).toEqual([]);
+      expect(
+        plant(`class S {
+          async countRows(del: any) { return del.count({ where: {} }); }
+          async go(tx: any) { return this.countRows(tx.aiPlanStep); }
+        }`),
+      ).toEqual([]);
     });
   });
 });

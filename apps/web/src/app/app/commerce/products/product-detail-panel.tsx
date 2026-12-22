@@ -214,12 +214,18 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     setForm(f => ({ ...f, sku: `${prefix}-${namePart || "ITEM"}-${suffix}` }));
   }, [form.category, form.name]);
 
+  const saveWholesaleRef = useRef<(() => Promise<boolean>) | null>(null);
+
   const handleSave = useCallback(async () => {
     setSaving(true);
     try {
+      if (saveWholesaleRef.current) {
+        const wholesaleSaved = await saveWholesaleRef.current();
+        if (!wholesaleSaved) return;
+      }
       await onSave(form, imageFile);
       setEditing(false);
-    } catch {
+    } catch (__nfErr) { console.warn(`[product-detail-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     } finally {
       setSaving(false);
     }
@@ -230,7 +236,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
     if (isNaN(num) || num <= 0) return null;
     try {
       return new Intl.NumberFormat(undefined, { style: "currency", currency, minimumFractionDigits: 2 }).format(num);
-    } catch { return `${currency} ${num.toFixed(2)}`; }
+    } catch (__nfErr) { console.warn(`[product-detail-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr)); return `${currency} ${num.toFixed(2)}`; }
   }, [form.price, currency]);
 
   if (!product) return null;
@@ -286,7 +292,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
             style={{ touchAction: "none" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-10 h-1 rounded-full bg-white/20" />
+            <div className="w-10 h-1 rounded-full bg-muted/60" />
           </div>
           <div className="relative overflow-hidden shrink-0">
             {!editing && displayImage && !imgError ? (
@@ -309,7 +315,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
               {!editing && (
                 <button
                   onClick={() => setEditing(true)}
-                  className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-black/60 transition-colors"
+                  className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-foreground hover:text-white hover:bg-black/60 transition-colors"
                   aria-label="Edit product"
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -317,7 +323,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
               )}
               <button
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-black/60 transition-colors"
+                className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-foreground hover:text-white hover:bg-black/60 transition-colors"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -378,7 +384,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                         const selected = form.category === cat.value;
                         return (
                           <button key={cat.value} type="button" onClick={() => setForm(f => ({ ...f, category: cat.value }))}
-                            className={`flex flex-col items-center gap-1 p-2 rounded-lg border transition-all text-center ${selected ? `bg-gradient-to-b ${cat.color} ring-1 ring-white/10` : "border-border/40 bg-white/[0.02] hover:bg-white/[0.04] text-muted-foreground"}`}
+                            className={`flex flex-col items-center gap-1 p-2 rounded-lg border transition-colors text-center ${selected ? `bg-gradient-to-b ${cat.color} ring-1 ring-white/10` : "border-border/40 bg-white/[0.02] hover:bg-white/[0.04] text-muted-foreground"}`}
                           >
                             <CatIcon className="w-4 h-4" />
                             <span className="text-[11px] font-semibold">{cat.label}</span>
@@ -436,8 +442,8 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                         {/* eslint-disable-next-line @next/next/no-img-element -- user-supplied URL with unknown host (cannot pre-configure remotePatterns) */}
                         <img src={imagePreview} alt="Preview" className="w-full h-28 object-cover" onError={() => { setImagePreview(null); }} />
                         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                          <button type="button" onClick={() => fileInputRef.current?.click()} className="p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-colors"><Upload className="w-3.5 h-3.5" /></button>
-                          <button type="button" onClick={handleRemoveImage} className="p-1.5 rounded-lg bg-red-500/30 hover:bg-red-500/50 text-white transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>
+                          <button type="button" onClick={() => fileInputRef.current?.click()} className="p-1.5 rounded-lg bg-muted/60 hover:bg-white/30 text-white transition-colors"><Upload className="w-3.5 h-3.5" /></button>
+                          <button aria-label="Delete" type="button" onClick={handleRemoveImage} className="p-1.5 rounded-lg bg-red-500/30 hover:bg-red-500/50 text-white transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>
                         </div>
                       </div>
                     ) : imageMode === "upload" ? (
@@ -446,7 +452,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                         onDragOver={(e) => { e.preventDefault(); e.currentTarget.classList.add("border-[hsl(var(--kf-accent1))]/60"); }}
                         onDragLeave={(e) => { e.preventDefault(); e.currentTarget.classList.remove("border-[hsl(var(--kf-accent1))]/60"); }}
                         onDrop={(e) => { e.preventDefault(); e.currentTarget.classList.remove("border-[hsl(var(--kf-accent1))]/60"); const file = e.dataTransfer.files[0]; if (file) handleFileSelect(file); }}
-                        className="w-full h-20 rounded-lg border-2 border-dashed border-border/50 bg-white/[0.02] flex items-center justify-center gap-2 cursor-pointer hover:border-[hsl(var(--kf-accent1))]/40 transition-all"
+                        className="w-full h-20 rounded-lg border-2 border-dashed border-border/50 bg-white/[0.02] flex items-center justify-center gap-2 cursor-pointer hover:border-[hsl(var(--kf-accent1))]/40 transition-colors"
                       >
                         <ImageIcon className="w-5 h-5 text-muted-foreground/40" />
                         <span className="text-xs text-muted-foreground/50">Click or drop image</span>
@@ -469,8 +475,8 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                     </div>
                   </div>
 
-                  {/* TOF-TIER-PRICING-WEB: the wholesale price, an advanced field saved on its own route. */}
-                  <ProductWholesalePrice key={product.id} productId={product.id} currency={currency} inputClass={inputClass} />
+                  {/* TOF-TIER-PRICING-WEB & FU-TIER-WHOLESALE-SEPARATE-SAVE: the wholesale price, saved both standalone and via main Save. */}
+                  <ProductWholesalePrice key={product.id} productId={product.id} currency={currency} inputClass={inputClass} saveRef={saveWholesaleRef} />
                 </div>
               </div>
             ) : (
@@ -560,14 +566,14 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                           } else {
                             toast.error("Failed to update cost profile");
                           }
-                        } catch {
+                        } catch (__nfErr) { console.warn(`[product-detail-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
                           toast.error("Failed to update cost profile");
                         } finally {
                           setSavingCost(false);
                         }
                       }}
                       disabled={savingCost}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-gradient-to-r from-[hsl(var(--kf-accent1))]/20 to-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/30 hover:to-[hsl(var(--kf-accent1))]/15 border border-[hsl(var(--kf-accent1))]/20 transition-all disabled:opacity-50"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-gradient-to-r from-[hsl(var(--kf-accent1))]/20 to-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/30 hover:to-[hsl(var(--kf-accent1))]/15 border border-[hsl(var(--kf-accent1))]/20 transition-colors disabled:opacity-50"
                     >
                       <Save className="w-3 h-3" />
                       {savingCost ? "Saving..." : "Save Cost Profile"}
@@ -585,7 +591,7 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                       });
                       setEditingCost(true);
                     }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground hover:text-foreground border border-border/30 transition-all"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground hover:text-foreground border border-border/30 transition-colors"
                   >
                     <Pencil className="w-3 h-3" /> Edit Cost Profile
                   </button>
@@ -651,12 +657,12 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
             {editing ? (
               <div className="flex items-center gap-2">
                 <button onClick={() => { setForm(productToForm(product)); setEditing(false); }} disabled={saving}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground border border-border/30 transition-all disabled:opacity-50"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground border border-border/30 transition-colors disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button onClick={handleSave} disabled={saving}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-[hsl(var(--kf-accent1))]/20 to-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/30 hover:to-[hsl(var(--kf-accent1))]/15 border border-[hsl(var(--kf-accent1))]/20 transition-all disabled:opacity-50"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-[hsl(var(--kf-accent1))]/20 to-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/30 hover:to-[hsl(var(--kf-accent1))]/15 border border-[hsl(var(--kf-accent1))]/20 transition-colors disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   {saving ? "Saving..." : "Save Changes"}
@@ -667,14 +673,14 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                 <div className="flex items-center gap-2">
                   {onCreateQuote && (
                     <button onClick={() => onCreateQuote(product)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-all"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-colors"
                     >
                       <ShoppingCart className="w-3.5 h-3.5" /> Quote
                     </button>
                   )}
                   {onCreateInvoice && (
                     <button onClick={() => onCreateInvoice(product)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-blue-500/15 to-blue-500/5 text-blue-400 hover:from-blue-500/25 hover:to-blue-500/10 transition-all"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-blue-500/15 to-blue-500/5 text-blue-400 hover:from-blue-500/25 hover:to-blue-500/10 transition-colors"
                     >
                       <FileText className="w-3.5 h-3.5" /> Invoice
                     </button>
@@ -682,26 +688,26 @@ export const ProductDetailPanel = React.memo(function ProductDetailPanel({
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button onClick={() => setEditing(true)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground hover:text-foreground border border-border/30 transition-all"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground hover:text-foreground border border-border/30 transition-colors"
                   >
                     <Pencil className="w-3.5 h-3.5" /> Edit
                   </button>
                   {onDuplicate && (
                     <button onClick={() => onDuplicate(product)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground hover:text-foreground border border-border/30 transition-all"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.08] text-muted-foreground hover:text-foreground border border-border/30 transition-colors"
                     >
                       <Copy className="w-3.5 h-3.5" /> Duplicate
                     </button>
                   )}
                   {onToggleActive && (
                     <button onClick={() => onToggleActive(product)}
-                      className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-border/30 transition-all ${isInactive ? "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20" : "bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"}`}
+                      className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-border/30 transition-colors ${isInactive ? "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20" : "bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"}`}
                     >
                       {isInactive ? <ToggleRight className="w-3.5 h-3.5" /> : <ToggleLeft className="w-3.5 h-3.5" />}
                     </button>
                   )}
                   <button onClick={() => setShowDeleteConfirm(true)}
-                    className="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 transition-all"
+                    className="inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

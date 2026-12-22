@@ -154,7 +154,7 @@ export default function PerformanceView({
     >
       <Link
         href="/app/reports?tab=bookings"
-        className="kf-card p-2.5 flex items-center justify-between gap-3 transition-all hover:border-[hsl(var(--kf-accent1)_/_0.4)]"
+        className="kf-card p-2.5 flex items-center justify-between gap-3 transition-colors hover:border-[hsl(var(--kf-accent1)_/_0.4)]"
       >
         <div className="flex items-center gap-2">
           <BarChart3 className="w-3.5 h-3.5" style={{ color: "hsl(var(--kf-accent1))" }} />
@@ -188,7 +188,7 @@ export default function PerformanceView({
           return (
             <MetricExplainer key={card.label} label={card.label} explanation={card.explanation} formula={card.formula} goodValue={card.goodValue}>
               {card.link ? (
-                <Link href={card.link} className="block transition-all hover:ring-1 hover:ring-[hsl(var(--kf-accent1)/0.2)] rounded-xl">
+                <Link href={card.link} className="block transition-colors hover:ring-1 hover:ring-[hsl(var(--kf-accent1)/0.2)] rounded-xl">
                   {inner}
                 </Link>
               ) : inner}
@@ -219,7 +219,7 @@ export default function PerformanceView({
                   <div key={i} className="flex-1 flex flex-col items-center gap-0.5">
                     <div className="w-full relative rounded-t-md overflow-hidden" style={{ height: "100%" }}>
                       <div
-                        className="absolute bottom-0 left-0 right-0 rounded-t-md transition-all duration-500"
+                        className="absolute bottom-0 left-0 right-0 rounded-t-md transition-colors duration-500"
                         style={{
                           height: `${Math.max(rate, 4)}%`,
                           background: `hsl(${barColor} / 0.6)`,
@@ -304,7 +304,7 @@ export default function PerformanceView({
                     </div>
                     <div className="h-1 rounded-full overflow-hidden" style={{ background: "hsl(var(--muted) / 0.3)" }}>
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="h-full rounded-full transition-colors duration-500"
                         style={{ width: `${pct}%`, background: "hsl(var(--kf-accent1) / 0.6)" }}
                       />
                     </div>

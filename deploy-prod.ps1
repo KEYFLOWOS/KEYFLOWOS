@@ -16,9 +16,13 @@
 #      swallowed the closing quote of the whole string — which is why the first
 #      version of this file would not parse at all.
 #
-#   Run with:  .\deploy-prod.ps1
+#   Run with:  $env:KEYFLOW_PROD_REMOTE = "root@<prod-vps-host>"; .\deploy-prod.ps1
 $ErrorActionPreference = "Continue"
-$Remote = "root@37.27.27.0"
+$Remote = $env:KEYFLOW_PROD_REMOTE
+if ([string]::IsNullOrWhiteSpace($Remote)) {
+  Write-Error 'Set $env:KEYFLOW_PROD_REMOTE (for example: root@<prod-vps-host>) before running deploy-prod.ps1.'
+  exit 1
+}
 
 # Single-quoted so PowerShell passes it through untouched; the remote shell is
 # the only thing that should be interpreting any of it.

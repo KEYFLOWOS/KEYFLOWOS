@@ -39,13 +39,36 @@ import { QualificationConfig } from "./qualification-config";
 import type { StorefrontConfig, StoreStatus, DeliveryMethod, Product } from "@/lib/client";
 
 /**
+ * FU-SOW-FULFILMENT-STATUS-SET (D-100, D-234): mirrors server `FULFILMENT_TIMELINE_STATUSES` in
+ * `apps/server/src/modules/site/store-order.service.ts` so payment, refund, and unknown timeline
+ * entries are never kept in a non-revenue reader's client fulfilment view.
+ */
+export const FULFILMENT_TIMELINE_STATUSES: ReadonlySet<string> = new Set([
+  "placed",
+  "pending",
+  "confirmed",
+  "processing",
+  "awaiting_fulfillment",
+  "routes_created",
+  "routed",
+  "supplier_ordered",
+  "picking_packing",
+  "shipped",
+  "delivered",
+  "completed",
+  "cancelled",
+  "on_hold",
+  "tracking_updated",
+]);
+
+/**
  * SWP-STORE-OPS-WEB review repair (security; FU-STORE-ORDERS-MONEY-SCOPE, D-100/D-234): the fulfilment view of an
  * order a fulfil action answered. The fulfil route (/marketplace/.../fulfill) answers the whole row, money included,
  * to any member; for a member the money-scoped list served without money, the card keeps only what the server's
  * fulfilment view keeps (store-order.service.ts FULFILMENT_ORDER_SELECT and redactOrderMetadataForFulfilment): no
- * total, currency, payment fields or item prices, and a status timeline of status, time and note.
+ * total, currency, payment fields or item prices, and only status timeline entries in FULFILMENT_TIMELINE_STATUSES.
  */
-function fulfilmentView(order: Order): Order {
+export function fulfilmentView(order: Order): Order {
   const timeline = order.metadata?.statusTimeline;
   return {
     id: order.id,
@@ -57,11 +80,19 @@ function fulfilmentView(order: Order): Order {
     items: (order.items ?? []).map((i) => ({ id: i.id, name: i.name, quantity: i.quantity })) as Order["items"],
     metadata: Array.isArray(timeline)
       ? {
-          statusTimeline: timeline.map((e) => ({
-            status: e.status,
-            timestamp: e.timestamp,
-            ...(typeof e.note === "string" ? { note: e.note } : {}),
-          })),
+          statusTimeline: timeline
+            .filter(
+              (e): e is NonNullable<typeof e> =>
+                Boolean(e) &&
+                typeof e === "object" &&
+                typeof e.status === "string" &&
+                FULFILMENT_TIMELINE_STATUSES.has(e.status.trim().toLowerCase()),
+            )
+            .map((e) => ({
+              status: e.status,
+              timestamp: typeof e.timestamp === "string" ? e.timestamp : "",
+              ...(typeof e.note === "string" ? { note: e.note } : {}),
+            })),
         }
       : undefined,
   };
@@ -131,7 +162,7 @@ function StoreStatusControl({
             onClick={() => onStatusChange(s.key)}
             disabled={busy}
             aria-busy={busy || undefined}
-            className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               background: isSelected ? `${s.color}14` : "hsl(var(--kf-muted)/0.04)",
               border: `1px solid ${isSelected ? `${s.color}36` : "hsl(var(--kf-border)/0.25)"}`,
@@ -159,7 +190,7 @@ function Toggle({ enabled, onToggle, label }: { enabled: boolean; onToggle: () =
     <button type="button" role="switch" aria-checked={enabled} onClick={onToggle} className="flex items-center justify-between w-full py-2.5 group">
       <span className="text-sm" style={{ color: "hsl(var(--kf-muted-foreground))" }}>{label}</span>
       <div className="w-10 h-5 rounded-full transition-colors relative flex-shrink-0" style={{ background: enabled ? "hsl(var(--kf-accent1))" : "hsl(var(--kf-muted-foreground)/0.3)" }}>
-        <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${enabled ? "left-[22px]" : "left-0.5"}`} />
+        <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-colors ${enabled ? "left-[22px]" : "left-0.5"}`} />
       </div>
     </button>
   );
@@ -278,7 +309,7 @@ function DeliveryOptionsLegacy({
             key={opt.key}
             type="button"
             onClick={() => toggleDelivery(opt.key)}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors"
             style={{
               background: isActive ? "hsl(var(--kf-info)/0.08)" : "hsl(var(--kf-muted)/0.06)",
               border: isActive ? "1px solid hsl(var(--kf-info)/0.2)" : "1px solid hsl(var(--kf-border)/0.25)",
@@ -290,7 +321,7 @@ function DeliveryOptionsLegacy({
               <p className="text-[10px]" style={{ color: "hsl(var(--kf-muted-foreground))" }}>{opt.description}</p>
             </div>
             <div className="w-10 h-5 rounded-full transition-colors relative flex-shrink-0" style={{ background: isActive ? "hsl(var(--kf-info))" : "hsl(var(--kf-muted-foreground)/0.3)" }}>
-              <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${isActive ? "left-[22px]" : "left-0.5"}`} />
+              <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-colors ${isActive ? "left-[22px]" : "left-0.5"}`} />
             </div>
           </button>
         );
@@ -420,7 +451,7 @@ function OrdersSnapshot({ businessId }: { businessId: string }) {
             </span>
           )}
         </div>
-        <button onClick={load} disabled={loading} className="p-1.5 rounded-lg transition-colors hover:bg-[hsl(var(--kf-muted)/0.1)]">
+        <button aria-label="Refresh" onClick={load} disabled={loading} className="p-1.5 rounded-lg transition-colors hover:bg-[hsl(var(--kf-muted)/0.1)]">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} style={{ color: "hsl(var(--kf-muted-foreground))" }} />
         </button>
       </div>
@@ -519,7 +550,7 @@ function SupplierHealthCard({
             <span className="text-xs font-bold" style={{ color: statusColor }}>{pct}%</span>
           </div>
           <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "hsl(var(--kf-muted)/0.2)" }}>
-            <div className="h-full rounded-full transition-all duration-700" style={{ width: `${pct}%`, background: statusColor }} />
+            <div className="h-full rounded-full transition-colors duration-700" style={{ width: `${pct}%`, background: statusColor }} />
           </div>
         </div>
       </div>
@@ -653,7 +684,7 @@ export function OperationsMode({
           onClick={() => handleStatusChange(storeStatus === "active" ? "paused" : "active")}
           disabled={statusBusy}
           aria-busy={statusBusy || undefined}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] transition-all hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] transition-colors hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
           style={{
             background: storeStatus === "active" ? "hsl(var(--kf-warning)/0.15)" : "hsl(var(--kf-success)/0.15)",
             color: storeStatus === "active" ? "hsl(var(--kf-warning))" : "hsl(var(--kf-success))",

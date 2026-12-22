@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { scrypt, timingSafeEqual } from 'crypto';
@@ -97,7 +98,7 @@ export class AdminAuthService {
     const body = parts[1];
     try {
       return JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as AdminTokenPayload;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('admin-auth.service', __nfErr);
       return null;
     }
   }
@@ -133,7 +134,7 @@ export class AdminAuthService {
         }
         try {
           resolve(timingSafeEqual(derivedKey, Buffer.from(key, 'hex')));
-        } catch {
+        } catch (__nfErr) { logNonFatalError('admin-auth.service', __nfErr);
           resolve(false);
         }
       });

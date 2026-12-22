@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { PinnedDispatcher, resolvePublicAddress } from '../../core/security/outbound-address';
 
 export interface SlackMessageBlock {
   type: 'section' | 'divider' | 'header' | 'context';
@@ -18,24 +19,50 @@ export class SlackService {
   private readonly logger = new Logger(SlackService.name);
 
   async sendWebhook(webhookUrl: string, payload: SlackMessagePayload): Promise<{ success: boolean; error?: string }> {
+    let dispatcher: PinnedDispatcher | undefined;
     try {
-      const response = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(`Slack webhook returned ${response.status}: ${text}`);
+      let parsed: URL;
+      try {
+        parsed = new URL(webhookUrl);
+      } catch {
+        throw new Error('Invalid Slack webhook URL');
+      }
+      if (
+        parsed.protocol !== 'https:' ||
+        parsed.hostname.toLowerCase() !== 'hooks.slack.com' ||
+        parsed.port !== '' ||
+        !parsed.pathname.startsWith('/services/')
+      ) {
+        throw new Error('Slack webhook URL must use https://hooks.slack.com/services/...');
       }
 
-      this.logger.log(`Slack message sent to ${webhookUrl.slice(0, 40)}...`);
+      const checked = await resolvePublicAddress(parsed.hostname);
+      dispatcher = new PinnedDispatcher(checked);
+
+      const response = await fetch(parsed.toString(), {
+        method: 'POST',
+        redirect: 'error',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        dispatcher,
+      } as RequestInit);
+
+      if (!response.ok) {
+        const text = await response.text().catch(() => '');
+        this.logger.warn(`Slack webhook returned ${response.status}: ${text.slice(0, 200)}`);
+        throw new Error(`Slack webhook returned ${response.status}`);
+      }
+
+      this.logger.log('Slack message sent to hooks.slack.com');
       return { success: true };
     } catch (err: any) {
       const message = (err as Error).message;
       this.logger.error(`Slack webhook failed: ${message}`);
       return { success: false, error: message };
+    } finally {
+      if (dispatcher) {
+        await dispatcher.close().catch(() => {});
+      }
     }
   }
 

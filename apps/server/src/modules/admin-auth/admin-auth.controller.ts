@@ -7,10 +7,13 @@ import {
   HttpException,
   HttpStatus,
   Optional,
+  Req,
+  Res,
   UnauthorizedException,
   Inject,
   UseGuards,
 } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { AdminAuthService } from './admin-auth.service';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../core/decorators/current-user.decorator';
@@ -18,6 +21,7 @@ import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { AccountLockoutService } from '../../core/auth/account-lockout.service';
 import { verifyTotpCode } from '../../core/auth/totp-mfa.util';
+import { clearSessionCookies, setSessionCookies } from '../../core/auth/session-cookie.util';
 import { IsEmail, IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
 import { Public } from '../../core/auth/public.decorator';
 
@@ -63,7 +67,11 @@ export class AdminAuthController {
   @Post('login')
   @UseGuards(RateLimitGuard)
   @RateLimit(5, 60_000)
-  async login(@Body() body: AdminLoginDto) {
+  async login(
+    @Body() body: AdminLoginDto,
+    @Req() req?: Request,
+    @Res({ passthrough: true }) res?: Response,
+  ) {
     const accountKey = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
 
     // LC-D41 Wave 36 (EG-017): Enforce progressive per-account lockout before
@@ -114,6 +122,7 @@ export class AdminAuthController {
     if (accountKey) this.accountLockout?.recordSuccess(accountKey);
 
     const token = this.adminAuth.generateToken(user);
+    setSessionCookies(res, req, { adminToken: token });
 
     return {
       accessToken: token,
@@ -127,7 +136,11 @@ export class AdminAuthController {
 
   @Public('Admin session logout endpoint')
   @Post('logout')
-  async logout(@CurrentUser() user: AuthenticatedUser | undefined) {
+  async logout(
+    @CurrentUser() user: AuthenticatedUser | undefined,
+    @Req() req?: Request,
+    @Res({ passthrough: true }) res?: Response,
+  ) {
     if (!user) {
       throw new UnauthorizedException('Authentication required');
     }
@@ -136,6 +149,7 @@ export class AdminAuthController {
     }
     // Revoke the current token via jti if available; otherwise fall back to user-wide revocation
     await this.adminAuth.revokeAllTokens(user.id);
+    clearSessionCookies(res, req, ['admin']);
     return { success: true };
   }
 

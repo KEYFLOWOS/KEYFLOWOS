@@ -89,7 +89,8 @@ describe('streamAnthropic: a stream that errors or is cut off is a failed stream
     savedEnv = { ...process.env };
   });
   afterEach(() => {
-    process.env = savedEnv;
+    for (const k of Object.keys(process.env)) { if (!(k in savedEnv) || savedEnv[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(savedEnv)) { if (val !== undefined) process.env[k] = val; }
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });

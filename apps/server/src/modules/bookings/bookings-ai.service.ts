@@ -1,6 +1,8 @@
+import { Logger as __KfNfLogger, Optional } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 
 @Injectable()
 export class BookingsAiService {
@@ -8,7 +10,7 @@ export class BookingsAiService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
   ) {}
 
   private get db() {
@@ -146,7 +148,7 @@ Respond in valid JSON:
 
 Only include filters relevant to the query. Current date: ${new Date().toISOString()}.`;
 
-    const result = await this.aiUsage.callAi({
+    const result = await this.aiUsage!.callAi({
       businessId,
       feature: 'bookings_nl_search',
       messages: [
@@ -166,7 +168,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       const parsed = JSON.parse(result.content);
       const resultData = await this.executeNlSearch(businessId, parsed);
       return { ...parsed, results: resultData };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[bookings-ai.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return { type: 'bookings', filters: {}, interpretation: result.content, confidence: 0, results: [] };
     }
   }
@@ -263,7 +265,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
         hour: Number.isFinite(hourToken) ? ((hourToken % 24) + 24) % 24 : date.getUTCHours(),
         day: weekdayMap[weekdayToken] ?? date.getUTCDay(),
       };
-    } catch {
+    } catch (__nfErr) { __kfNfLogger.warn(`[bookings-ai.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
       return { hour: date.getUTCHours(), day: date.getUTCDay() };
     }
   }

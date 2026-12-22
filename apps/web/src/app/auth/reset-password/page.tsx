@@ -71,7 +71,7 @@ function ResetPasswordInner() {
     if (initial?.status === "ready") {
       try {
         window.history.replaceState(null, "", window.location.pathname);
-      } catch {
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         /* ignore */
       }
     }

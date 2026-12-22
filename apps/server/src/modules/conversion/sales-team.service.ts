@@ -38,8 +38,10 @@ export class SalesTeamService {
     });
   }
 
-  async getSalesReps(businessId: string, options?: { includeRevenue?: boolean }): Promise<SalesRep[]> {
-    const includeRevenue = options?.includeRevenue !== false;
+  async getSalesReps(businessId: string, options: { includeRevenue: boolean }): Promise<SalesRep[]> {
+    // SIGHT-FLAG-REQUIRED (FU-L-053(a), D-100/D-128/D-234): require the revenue-sight flag at
+    // compile time and fail closed at runtime when omitted across untyped boundaries.
+    const includeRevenue = options?.includeRevenue === true;
     const staff = await this.prisma.client.staffMember.findMany({
       where: { businessId },
       select: { id: true, name: true },

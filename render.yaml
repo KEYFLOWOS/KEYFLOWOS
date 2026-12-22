@@ -12,7 +12,7 @@
 # looked like the deployment config. It was not.
 #
 #   ┌─────────────────────────────────────────────────────────────────────────┐
-#   │  PRODUCTION IS A HETZNER VPS AT 37.27.27.0, RUNNING DOCKER COMPOSE.      │
+#   │  PRODUCTION IS A HETZNER VPS (HOST IN OPERATOR INVENTORY), DOCKER.       │
 #   │                                                                          │
 #   │    project dir   /opt/keyflowos                                          │
 #   │    compose file  docker-compose.production.yml                           │

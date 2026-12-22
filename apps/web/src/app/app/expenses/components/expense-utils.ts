@@ -47,13 +47,13 @@ function cachedBusiness(businessId?: string | null): { currency?: unknown; timez
     if (!expected) {
       try {
         expected = getStoredBusinessId();
-      } catch {
+      } catch (__nfErr) { console.warn(`[expense-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         expected = null;
       }
     }
     if (expected && cached.id !== expected) return null;
     return cached;
-  } catch {
+  } catch (__nfErr) { console.warn(`[expense-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -75,7 +75,7 @@ export function businessTimeZone(businessId?: string | null): string {
     try {
       new Intl.DateTimeFormat("en-CA", { timeZone: tz.trim() });
       return tz.trim();
-    } catch {
+    } catch (__nfErr) { console.warn(`[expense-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       // an unknown zone: Trinidad's
     }
   }
@@ -305,7 +305,7 @@ export function expenseExportFileName(businessId: string, now: Date = new Date()
   let cached: { id?: string; name?: string } | null = null;
   try {
     cached = getCachedBusiness();
-  } catch {
+  } catch (__nfErr) { console.warn(`[expense-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     cached = null;
   }
   // R16-5: only this business's cache entry names it; another's never does.
@@ -389,7 +389,7 @@ export function startRefusal(businessId: string | null | undefined, isCurrent?: 
   let stored: string | null = null;
   try {
     stored = getStoredBusinessId();
-  } catch {
+  } catch (__nfErr) { console.warn(`[expense-utils] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return BUSINESS_UNREADABLE;
   }
   return stored === businessId && (isCurrent ? isCurrent(businessId) : true) ? null : BUSINESS_CHANGED_ELSEWHERE;

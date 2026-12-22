@@ -59,6 +59,89 @@ const KNOWN_DEAD: string[] = [];
  */
 const KNOWN_UNVERIFIED = ['recurring_invoice.deleted', 'relationship_health.changed'];
 
+/**
+ * RR-DEAD-EVENT-CENSUS (2026-12-19 baseline: 71 publish-only events):
+ * Events emitted via EventEmitter2 with neither an @OnEvent listener nor a
+ * forwarding pattern in EventEmitterFlowBridgeService.
+ *
+ * Shrink-only: adding a new publish-only event fails CI; wiring a listener or
+ * bridge pattern for an event below requires removing it here so the list
+ * never outlives the problem.
+ */
+const KNOWN_PUBLISH_ONLY: Readonly<Record<string, string>> = {
+  'action.failed': 'unreviewed 2026-12-19',
+  'action.undone': 'unreviewed 2026-12-19',
+  'agent.message': 'unreviewed 2026-12-19',
+  'agent.state_changed': 'unreviewed 2026-12-19',
+  'approval.auto_approved': 'unreviewed 2026-12-19',
+  'approval.cancelled': 'unreviewed 2026-12-19',
+  'approval.created': 'unreviewed 2026-12-19',
+  'approval.delegated': 'unreviewed 2026-12-19',
+  'approval.escalated': 'unreviewed 2026-12-19',
+  'asset.created': 'unreviewed 2026-12-19',
+  'asset.deleted': 'unreviewed 2026-12-19',
+  'asset.tagged': 'unreviewed 2026-12-19',
+  'asset.updated': 'unreviewed 2026-12-19',
+  'asset.used': 'unreviewed 2026-12-19',
+  'briefing.generated': 'unreviewed 2026-12-19',
+  'connector.smoke_tested': 'unreviewed 2026-12-19',
+  'connector.tested': 'unreviewed 2026-12-19',
+  'content_calendar.gap_detected': 'unreviewed 2026-12-19',
+  'conversation.handled': 'unreviewed 2026-12-19',
+  'conversation.message_received': 'unreviewed 2026-12-19',
+  'conversation.thread_created': 'unreviewed 2026-12-19',
+  'cortex.monitor.created': 'unreviewed 2026-12-19',
+  'cortex.monitor.manual_run': 'unreviewed 2026-12-19',
+  'cortex.monitor.toggled': 'unreviewed 2026-12-19',
+  'cortex.monitor.updated': 'unreviewed 2026-12-19',
+  'crm.contact_insight.recomputed': 'unreviewed 2026-12-19',
+  'crm.conversation.analyzed': 'unreviewed 2026-12-19',
+  'delegation_loop.approval_required': 'unreviewed 2026-12-19',
+  'delegation_loop.blocked': 'unreviewed 2026-12-19',
+  'delegation_loop.completed': 'unreviewed 2026-12-19',
+  'delegation_loop.failed': 'unreviewed 2026-12-19',
+  'delegation_loop.started': 'unreviewed 2026-12-19',
+  'delegation_loop.trust_degraded': 'unreviewed 2026-12-19',
+  'delegation_loop.trust_elevated': 'unreviewed 2026-12-19',
+  'feedback.correction_proposed': 'unreviewed 2026-12-19',
+  'goal.achieved': 'unreviewed 2026-12-19',
+  'goal.created': 'unreviewed 2026-12-19',
+  'goal.deleted': 'unreviewed 2026-12-19',
+  'goal.updated': 'unreviewed 2026-12-19',
+  'governance.authority_matrix.updated': 'unreviewed 2026-12-19',
+  'governance.privacy.consent_granted': 'unreviewed 2026-12-19',
+  'governance.privacy.consent_revoked': 'unreviewed 2026-12-19',
+  'governance.privacy.kill_switch_activated': 'unreviewed 2026-12-19',
+  'governance.privacy.kill_switch_deactivated': 'unreviewed 2026-12-19',
+  'governance.privacy.tier_updated': 'unreviewed 2026-12-19',
+  'graph.cache_invalidated': 'unreviewed 2026-12-19',
+  'journey.started': 'unreviewed 2026-12-19',
+  'key.chat.completed': 'unreviewed 2026-12-19',
+  'key.cortex.approval.required': 'unreviewed 2026-12-19',
+  'key.cortex.batch.completed': 'unreviewed 2026-12-19',
+  'key.cortex.batch.started': 'unreviewed 2026-12-19',
+  'key.cortex.execution.rollback': 'unreviewed 2026-12-19',
+  'key.cortex.execution.started': 'unreviewed 2026-12-19',
+  'key.genome.signal_merged': 'unreviewed 2026-12-19',
+  'manager.alert_detected': 'unreviewed 2026-12-19',
+  'manager.chase_notice': 'unreviewed 2026-12-19',
+  'manager.overload_detected': 'unreviewed 2026-12-19',
+  'manager.task_rebalanced': 'unreviewed 2026-12-19',
+  'memory.stored': 'unreviewed 2026-12-19',
+  'notification.send': 'unreviewed 2026-12-19',
+  'pattern.detected': 'unreviewed 2026-12-19',
+  'plan.executed': 'unreviewed 2026-12-19',
+  'plan.replan_required': 'unreviewed 2026-12-19',
+  'plan.stalled': 'unreviewed 2026-12-19',
+  'plan.step_proposed': 'unreviewed 2026-12-19',
+  'role.action_executed': 'unreviewed 2026-12-19',
+  'seo.sync_completed': 'unreviewed 2026-12-19',
+  'shopify.customers_synced': 'unreviewed 2026-12-19',
+  'shopify.orders_synced': 'unreviewed 2026-12-19',
+  'shopify.products_synced': 'unreviewed 2026-12-19',
+  'social_post.published': 'unreviewed 2026-12-19',
+};
+
 describe('every listener has something that can trigger it', () => {
   const wiring = analyseEventWiring();
 
@@ -147,6 +230,61 @@ describe('every listener has something that can trigger it', () => {
       );
       const res = analyseEventWiring(tmp);
       expect(res.dead).toContain('synthetic.canary');
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('adds no new event with nothing to consume it (RR-DEAD-EVENT-CENSUS)', () => {
+    const unexpected = wiring.publishOnly.filter((e) => !Object.hasOwn(KNOWN_PUBLISH_ONLY, e));
+    expect(
+      unexpected,
+      'A new publish-only event was emitted with neither an @OnEvent listener ' +
+        'nor a forwarding pattern in EventEmitterFlowBridgeService. Wire a ' +
+        'consumer or register it intentionally with a reason in KNOWN_PUBLISH_ONLY.',
+    ).toEqual([]);
+  });
+
+  it('the known-publish-only list does not outlive the problem (RR-DEAD-EVENT-CENSUS)', () => {
+    const stale = Object.keys(KNOWN_PUBLISH_ONLY).filter((e) => !wiring.publishOnly.includes(e));
+    expect(
+      stale,
+      'These events are now listened/bridged or no longer emitted — remove them ' +
+        'from KNOWN_PUBLISH_ONLY so the publish-only ratchet keeps shrinking.',
+    ).toEqual([]);
+  });
+
+  it('publish-only negative controls: unheard emit fails, flow-bridge pattern passes as BRIDGED (RR-DEAD-EVENT-CENSUS)', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-event-publish-canary-'));
+    try {
+      fs.writeFileSync(
+        path.join(tmp, 'publisher.service.ts'),
+        `
+          export class FixturePublisher {
+            constructor(private readonly events: { emit: (name: string, payload: unknown) => void }) {}
+            run() {
+              this.events.emit('rr.fixture.unheard', { ok: true });
+              this.events.emit('invoice.fixture_bridged', { ok: true });
+              this.events.emit('rr.fixture.listened', { ok: true });
+            }
+          }
+        `,
+      );
+      fs.writeFileSync(
+        path.join(tmp, 'consumer.listener.ts'),
+        `
+          import { OnEvent } from '@nestjs/event-emitter';
+          export class FixtureConsumer {
+            @OnEvent('rr.fixture.listened')
+            onListened() {}
+          }
+        `,
+      );
+      const res = analyseEventWiring(tmp);
+      expect(res.publishOnly).toContain('rr.fixture.unheard');
+      expect(res.publishOnly).not.toContain('invoice.fixture_bridged');
+      expect(res.bridgedEmits).toContain('invoice.fixture_bridged');
+      expect(res.listenedEmits).toContain('rr.fixture.listened');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

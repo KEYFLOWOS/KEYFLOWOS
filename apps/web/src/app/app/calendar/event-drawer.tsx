@@ -67,6 +67,16 @@ function BookingEventSheet({ open, businessId, event, onClose, onChanged }: Prop
   const [busy, setBusy] = useState<string | null>(null);
   const [askCancel, setAskCancel] = useState(false);
   const [cancelledBy, setCancelledBy] = useState<BookingCancelInitiator | null>(null);
+  const [prevOpen, setPrevOpen] = useState(open);
+
+  // FU-CAL-CANCEL-QUESTION: closing and reopening the same booking starts with the cancel prompt closed and unselected.
+  if (prevOpen !== open) {
+    setPrevOpen(open);
+    if (!open) {
+      setAskCancel(false);
+      setCancelledBy(null);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -119,23 +129,76 @@ function BookingEventSheet({ open, businessId, event, onClose, onChanged }: Prop
       width="md"
       footer={
         booking && actionable ? (
-          <div className="flex items-center justify-end gap-2 w-full flex-wrap">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setCancelledBy(null);
-                setAskCancel(true);
-              }}
-              aria-expanded={askCancel}
-              disabled={!!busy}
-              className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
-            >
-              Cancel
-            </Button>
-            {actionButton("No-show", "NO_SHOW")}
-            {status === "PENDING" && actionButton("Confirm", "CONFIRMED", "primary")}
-            {status === "CONFIRMED" && actionButton("Complete", "COMPLETED", "primary")}
+          <div className="w-full space-y-3">
+            {askCancel && (
+              <div className="rounded-xl border border-border/50 p-3 space-y-3">
+                <div role="radiogroup" aria-labelledby="calendar-cancel-initiator-label" className="space-y-2">
+                  <p id="calendar-cancel-initiator-label" className="text-xs font-semibold">
+                    Who cancelled?
+                  </p>
+                  <p className="text-[11px] text-muted-foreground">
+                    A paid deposit is kept as forfeited only when the customer cancelled.
+                  </p>
+                  {CANCEL_INITIATORS.map(([value, label]) => (
+                    <label key={value} className="flex items-center gap-2 min-h-[44px] text-xs cursor-pointer">
+                      <input
+                        type="radio"
+                        name="calendar-cancel-initiator"
+                        value={value}
+                        checked={cancelledBy === value}
+                        onChange={() => setCancelledBy(value)}
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setAskCancel(false);
+                      setCancelledBy(null);
+                    }}
+                  >
+                    Keep booking
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={!cancelledBy || !!busy}
+                    onClick={() => {
+                      if (!cancelledBy) return;
+                      const chosen = cancelledBy;
+                      setAskCancel(false);
+                      setCancelledBy(null);
+                      void setStatus("CANCELLED", chosen);
+                    }}
+                  >
+                    Confirm cancel
+                  </Button>
+                </div>
+              </div>
+            )}
+            <div className="flex items-center justify-end gap-2 w-full flex-wrap">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setCancelledBy(null);
+                  setAskCancel(true);
+                }}
+                aria-expanded={askCancel}
+                disabled={!!busy}
+                className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+              >
+                Cancel
+              </Button>
+              {actionButton("No-show", "NO_SHOW")}
+              {status === "PENDING" && actionButton("Confirm", "CONFIRMED", "primary")}
+              {status === "CONFIRMED" && actionButton("Complete", "COMPLETED", "primary")}
+            </div>
           </div>
         ) : undefined
       }
@@ -174,47 +237,6 @@ function BookingEventSheet({ open, businessId, event, onClose, onChanged }: Prop
               <div className="space-y-1.5">
                 <div className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">Notes</div>
                 <p className="text-xs whitespace-pre-wrap">{booking.notes}</p>
-              </div>
-            )}
-            {askCancel && actionable && (
-              <div className="rounded-xl border border-border/50 p-3 space-y-3">
-                <div role="radiogroup" aria-labelledby="calendar-cancel-initiator-label" className="space-y-2">
-                  <p id="calendar-cancel-initiator-label" className="text-xs font-semibold">
-                    Who cancelled?
-                  </p>
-                  <p className="text-[11px] text-muted-foreground">
-                    A paid deposit is kept as forfeited only when the customer cancelled.
-                  </p>
-                  {CANCEL_INITIATORS.map(([value, label]) => (
-                    <label key={value} className="flex items-center gap-2 min-h-[44px] text-xs cursor-pointer">
-                      <input
-                        type="radio"
-                        name="calendar-cancel-initiator"
-                        value={value}
-                        checked={cancelledBy === value}
-                        onChange={() => setCancelledBy(value)}
-                      />
-                      {label}
-                    </label>
-                  ))}
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button type="button" variant="ghost" size="sm" onClick={() => setAskCancel(false)}>
-                    Keep booking
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    disabled={!cancelledBy || !!busy}
-                    onClick={() => {
-                      if (!cancelledBy) return;
-                      setAskCancel(false);
-                      void setStatus("CANCELLED", cancelledBy);
-                    }}
-                  >
-                    Confirm cancel
-                  </Button>
-                </div>
               </div>
             )}
             {!actionable && (

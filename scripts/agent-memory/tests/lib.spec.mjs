@@ -627,6 +627,9 @@ test('P299 R1 hardening: fail-closed files, split-predicate, path traversal, dir
   );
   assert.equal(isDocOnlyPath('././docs/notes.txt'), true);
   assert.equal(isDocOnlyPath('docs/../apps/server/src/app.ts'), false);
+  assert.equal(isDocOnlyPath('architecture/dependencies.json'), true);
+  assert.equal(isDocOnlyPath('architecture/inventory.json'), true);
+  assert.equal(isDocOnlyPath('architecture/runtime-config.json'), false);
   assert.equal(isTestFilePath('apps/server/test/../../apps/server/src/app.ts'), false);
 
   // 2. Directory without trailing slash & top-level files (.env.example) match concretely

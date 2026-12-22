@@ -8,10 +8,10 @@ import type {
   BlueprintPatch,
   BlueprintRecommendedEntityType,
   BlueprintRiskItem,
-} from '../blueprint/blueprint.types';
-import { AiUsageService } from '../ai/ai-usage.service';
-import { coerceToContractState } from '../ai/ai-output-contracts';
-import type { GenesisIdeaExtractionContract } from '../ai/ai-output-contracts';
+} from '../../core/blueprint/blueprint.types';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
+import { coerceToContractState } from '../../core/ai/ai-output-contracts';
+import type { GenesisIdeaExtractionContract } from '../../core/ai/ai-output-contracts';
 import {
   GenesisActionPlan,
   GenesisIdeaAnalysis,
@@ -28,7 +28,7 @@ import { GenesisRiskRegisterService } from './genesis-risk-register.service';
 import { inferCompliance } from './trinidad-compliance-rules';
 import { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
 import { GenomeEvidenceService } from '../business-genome/key-genome/genome-evidence.service';
-import type { BlueprintSectionKey } from '../blueprint/blueprint.types';
+import type { BlueprintSectionKey } from '../../core/blueprint/blueprint.types';
 import { normalizeRecommendedEntityType } from '../blueprint/entity-type.helpers';
 
 /**
@@ -229,7 +229,7 @@ export class BusinessGenesisService {
   constructor(
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
     @Inject(GenesisProjectionService) private readonly projection: GenesisProjectionService,
     @Inject(GenesisReadinessScorer) private readonly readiness: GenesisReadinessScorer,
     @Inject(GenesisActionPlanBuilder) private readonly actionPlanBuilder: GenesisActionPlanBuilder,
@@ -279,7 +279,7 @@ Use null or omit fields when unknown. Keep the summary concrete and actionable.`
 
     let raw: unknown;
     try {
-      const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'genesis_idea_extraction', {
+      const response = await this.aiUsage!.trackAndComplete(businessId, undefined, 'genesis_idea_extraction', {
         taskCategory: 'extraction',
         messages: [
           { role: 'system', content: systemPrompt },

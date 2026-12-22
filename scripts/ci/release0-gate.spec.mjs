@@ -80,4 +80,90 @@ describe('P293 (FG-RELEASE0-EXIT3): Release 0 exit gate fails closed, tracks exp
       }
     }
   });
+
+  it('P293-4 (CI-SPEED-02C): HEAD-bound proof witness verifies exact HEAD/tree/digest and fails closed on every tamper/staleness vector', async () => {
+    const { buildManifestsWitness, verifyRelease0Witness } = await import('../proof-admission/witness.mjs');
+
+    const head = 'a'.repeat(40);
+    const tree = 'b'.repeat(40);
+    const digest = 'c'.repeat(64);
+    const nowMs = Date.UTC(2026, 11, 21, 3, 30, 0);
+    const syntheticManifest = {
+      manifestVersion: 1,
+      packageId: 'R0-SYNTH',
+      proofScope: 'unit',
+      requireReportSuccess: true,
+      allowAdditionalCases: true,
+      suites: ['src/synth.spec.ts'],
+      requiredCases: ['synth case 1'],
+    };
+    const syntheticReport = {
+      success: true,
+      startTime: nowMs - 10_000,
+      testResults: [
+        {
+          name: '/repo/apps/server/src/synth.spec.ts',
+          status: 'passed',
+          assertionResults: [{ fullName: 'synth case 1', title: 'synth case 1', status: 'passed' }],
+        },
+      ],
+    };
+    const index = { manifests: ['synth.json'] };
+    const baseOpts = {
+      index,
+      expectedHead: head,
+      expectedTree: tree,
+      expectedDigest: digest,
+      treeClean: true,
+      nowMs,
+      loadManifest: () => syntheticManifest,
+    };
+
+    const validWitness = buildManifestsWitness({
+      gitHead: head,
+      gitTree: tree,
+      manifestsDigest: digest,
+      satisfiedManifests: ['synth.json'],
+      vitestExit: 0,
+      vitestReport: syntheticReport,
+      createdAt: new Date(nowMs - 5_000).toISOString(),
+    });
+
+    const okRes = verifyRelease0Witness(validWitness, baseOpts);
+    assert.equal(okRes.ok, true, `valid witness must verify: ${okRes.reasons.join('; ')}`);
+
+    // Negative controls: every single mutation MUST fail closed
+    const badCases = [
+      ['dirty git tree', validWitness, { ...baseOpts, treeClean: false }],
+      ['stale gitHead', { ...validWitness, gitHead: 'd'.repeat(40) }, baseOpts],
+      ['mismatched gitTree', { ...validWitness, gitTree: 'e'.repeat(40) }, baseOpts],
+      ['tampered manifestsDigest', { ...validWitness, manifestsDigest: 'f'.repeat(64) }, baseOpts],
+      ['non-zero vitestExit', { ...validWitness, vitestExit: 1 }, baseOpts],
+      ['expired witness (>1800s)', { ...validWitness, createdAt: new Date(nowMs - 3600_000).toISOString() }, baseOpts],
+      ['missing required manifest', { ...validWitness, satisfiedManifests: [] }, baseOpts],
+      [
+        'failed assertion on independent re-eval',
+        {
+          ...validWitness,
+          vitestReport: {
+            ...syntheticReport,
+            testResults: [
+              {
+                name: '/repo/apps/server/src/synth.spec.ts',
+                status: 'failed',
+                assertionResults: [{ fullName: 'synth case 1', title: 'synth case 1', status: 'failed' }],
+              },
+            ],
+          },
+        },
+        baseOpts,
+      ],
+    ];
+
+    for (const [label, witness, opts] of badCases) {
+      const res = verifyRelease0Witness(witness, opts);
+      assert.equal(res.ok, false, `negative control "${label}" MUST be rejected`);
+      assert.ok(res.reasons.length > 0, `negative control "${label}" must report rejection reason`);
+    }
+  });
 });

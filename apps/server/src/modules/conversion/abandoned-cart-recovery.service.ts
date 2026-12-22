@@ -1,6 +1,6 @@
-import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailDispatchPort } from '../../core/ports/transactional-email-dispatch.port';
 import { appUrl } from '../../core/config/runtime-urls';
 import { schedulersDisabled } from '../../core/config/env';
 
@@ -13,7 +13,7 @@ export class AbandonedCartRecoveryService implements OnModuleInit, OnModuleDestr
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(TransactionalEmailService) private readonly transactionalEmail: TransactionalEmailService,
+    @Optional() @Inject(TRANSACTIONAL_EMAIL_PORT) private readonly transactionalEmail: TransactionalEmailDispatchPort | undefined,
   ) {}
 
   onModuleInit() {
@@ -139,7 +139,7 @@ export class AbandonedCartRecoveryService implements OnModuleInit, OnModuleDestr
         const recoveryUrl = base ? `${base}/storefront/${job.businessId}?recover=${p.visitorId}` : undefined;
         const discountPercent = p.hour === 72 ? 10 : undefined; // final email: 10% off
 
-        await this.transactionalEmail.send({
+        await this.transactionalEmail?.send({
           businessId: job.businessId,
           type: 'booking_created', // reuse booking_created as generic reminder template; ideally add abandoned_cart template
           recipientEmail: p.contactEmail,

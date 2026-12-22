@@ -1,5 +1,8 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { randomBytes } from 'crypto';
+import type Redis from 'ioredis';
+import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 import { getToolByName } from './flow-tool-registry';
 
 export interface CodeExecutionResult {
@@ -13,6 +16,8 @@ export interface CodeExecutionResult {
 const MAX_TOOL_CALLS = 10;
 const MAX_OUTPUT_CHARS = 4000;
 const E2B_TIMEOUT_MS = 30_000;
+const EXEC_TTL_MS = E2B_TIMEOUT_MS + 30_000;
+const REDIS_EXEC_PREFIX = 'code-executor:exec:';
 const BLOCKED_TOOLS = new Set(['execute_custom_logic']);
 const RESULT_MARKER = '__KF_RESULT__';
 const DISABLED_ERROR =
@@ -66,22 +71,73 @@ const api = {
 `;
 
 /**
- * Isolated custom-logic executor (SEC-KEY-CUSTOM-LOGIC, P0, D-272.4):
+ * Isolated custom-logic executor (SEC-KEY-CUSTOM-LOGIC, P0, D-272.4; Audit Finding 7):
  * Evaluates an LLM-written JS snippet ONLY inside an isolated E2B cloud microVM
- * with a hard timeout. The only capability the snippet gets is
- * `api.callTool(name, args)`, brokered back through KEY's existing tool
- * executor — restricted to tier ≤ 2 tools so custom code can never escalate
- * into tier-3 actions.
- *
- * Local API-host execution (`child_process` / `new Function`) is permanently
- * disabled: shadowing `process`/`require` in JS is trivially bypassed via the
- * Function constructor and grants full RCE on the API host. When E2B is not
- * configured or unavailable, execution fails closed.
+ * with a hard timeout. Execution tokens, expiry, and tool-call budgets are stored
+ * in Redis when available so horizontal scaling across multiple API replicas works
+ * cleanly without relying solely on in-process state.
  */
 @Injectable()
 export class CodeExecutorService {
   private readonly logger = new Logger(CodeExecutorService.name);
-  private readonly activeExecutions = new Map<string, ActiveExecution>();
+  private readonly localExecutions = new Map<string, ActiveExecution>();
+  private defaultToolExecutor?: InnerToolExecutor;
+
+  constructor(
+    @Optional()
+    @Inject(REDIS_CLIENT)
+    private readonly redis?: Redis,
+  ) {}
+
+  /**
+   * Register the default tool executor used when a tool-bridge callback lands
+   * on a different replica instance than the one that initiated `execute()`.
+   */
+  registerDefaultToolExecutor(executor: InnerToolExecutor): void {
+    this.defaultToolExecutor = executor;
+  }
+
+  private redisKey(token: string): string {
+    return `${REDIS_EXEC_PREFIX}${token}`;
+  }
+
+  private async registerExecution(token: string, exec: ActiveExecution): Promise<void> {
+    this.localExecutions.set(token, exec);
+    if (!this.redis) return;
+    try {
+      const key = this.redisKey(token);
+      await this.redis.hset(key, {
+        businessId: exec.businessId,
+        toolCalls: '0',
+        expiresAt: String(exec.expiresAt),
+      });
+      await this.redis.pexpire(key, EXEC_TTL_MS);
+    } catch (err) {
+      this.logger.warn(
+        `Redis execution registration failed (falling back to local instance state): ${(err as Error).message}`,
+      );
+    }
+  }
+
+  private async unregisterExecution(token: string): Promise<number> {
+    const local = this.localExecutions.get(token);
+    this.localExecutions.delete(token);
+    let totalCalls = local?.toolCalls ?? 0;
+    if (this.redis) {
+      try {
+        const key = this.redisKey(token);
+        const stored = await this.redis.hget(key, 'toolCalls');
+        if (stored !== null) {
+          const parsed = Number(stored);
+          if (Number.isFinite(parsed) && parsed > totalCalls) totalCalls = parsed;
+        }
+        await this.redis.del(key);
+      } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr);
+        // Best-effort cleanup; key TTL will expire automatically.
+      }
+    }
+    return totalCalls;
+  }
 
   /** Which backend will handle executions under the current env. */
   backend(): ExecutorBackend {
@@ -124,24 +180,67 @@ export class CodeExecutorService {
   // ── Tool bridge (E2B → our API) ────────────────────────────────────────
 
   /**
-   * Serve a tool call from inside an E2B sandbox. Token-authenticated: only
-   * an execution this service minted can call, and only while it is live.
+   * Serve a tool call from inside an E2B sandbox. Token-authenticated across
+   * API replicas via Redis (with local fallback when Redis is unconfigured).
    */
   async handleToolBridge(
     token: string | undefined,
     body: { name?: string; args?: Record<string, unknown> },
   ): Promise<{ result?: unknown; error?: string }> {
-    const exec = token ? this.activeExecutions.get(token) : undefined;
-    if (!exec || exec.expiresAt < Date.now()) {
-      if (exec) this.activeExecutions.delete(token!);
+    if (!token) return { error: 'Invalid or expired execution token' };
+
+    const local = this.localExecutions.get(token);
+    let businessId = local?.businessId;
+    let expiresAt = local?.expiresAt ?? 0;
+    let currentToolCalls = local?.toolCalls ?? 0;
+    let backedByRedis = false;
+
+    if (this.redis) {
+      try {
+        const key = this.redisKey(token);
+        const hash = await this.redis.hgetall(key);
+        if (hash && hash.businessId) {
+          backedByRedis = true;
+          businessId = hash.businessId;
+          expiresAt = Number(hash.expiresAt ?? 0);
+          currentToolCalls = Number(hash.toolCalls ?? 0);
+        }
+      } catch (err) {
+        this.logger.warn(`Redis lookup failed in handleToolBridge: ${(err as Error).message}`);
+      }
+    }
+
+    if (!businessId || expiresAt < Date.now()) {
+      await this.unregisterExecution(token);
       return { error: 'Invalid or expired execution token' };
     }
+
     const name = String(body?.name ?? '');
-    const invalid = this.validateToolCall(exec.toolCalls, name);
+    const invalid = this.validateToolCall(currentToolCalls, name);
     if (invalid) return { error: invalid };
-    exec.toolCalls++;
+
+    const executor = local?.innerToolExecutor ?? this.defaultToolExecutor;
+    if (!executor) {
+      return { error: 'Execution tool bridge is unavailable on this instance' };
+    }
+
+    if (backedByRedis && this.redis) {
+      try {
+        const nextCount = await this.redis.hincrby(this.redisKey(token), 'toolCalls', 1);
+        if (nextCount > MAX_TOOL_CALLS) {
+          return { error: `Tool call budget exceeded (max ${MAX_TOOL_CALLS})` };
+        }
+        if (local) local.toolCalls = nextCount;
+      } catch (err) {
+        this.logger.warn(`Redis budget increment failed: ${(err as Error).message}`);
+        if (local) local.toolCalls += 1;
+      }
+    } else if (local) {
+      local.toolCalls += 1;
+    }
+
     try {
-      const result = await exec.innerToolExecutor(exec.businessId, name, (body.args ?? {}) as Record<string, unknown>);
+      const result = await executor(businessId, name, (body.args ?? {}) as Record<string, unknown>);
       return { result: result ?? null };
     } catch (err) {
       return { error: (err as Error).message };
@@ -171,7 +270,7 @@ export class CodeExecutorService {
     let parsedUrl: URL;
     try {
       parsedUrl = new URL(publicUrl);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr);
       return { ok: false, error: 'PUBLIC_API_URL must be a valid https URL for the E2B tool bridge', logs: [], toolCalls: 0 };
     }
     if (parsedUrl.protocol !== 'https:') {
@@ -198,9 +297,9 @@ export class CodeExecutorService {
       businessId: opts.businessId,
       innerToolExecutor: opts.innerToolExecutor,
       toolCalls: 0,
-      expiresAt: Date.now() + E2B_TIMEOUT_MS + 30_000,
+      expiresAt: Date.now() + EXEC_TTL_MS,
     };
-    this.activeExecutions.set(token, exec);
+    await this.registerExecution(token, exec);
 
     let sandbox: E2bSandboxLike | undefined;
     try {
@@ -227,21 +326,24 @@ export class CodeExecutorService {
         ?? stdoutLines.filter((l) => l.includes(RESULT_MARKER)).map((l) => l.slice(l.indexOf(RESULT_MARKER) + RESULT_MARKER.length)).pop();
       if (!jsonText) {
         const errText = run?.error ? `${run.error.name ?? 'E2BError'}: ${run.error.value ?? ''}` : 'no result marker in sandbox output';
-        return { ok: false, error: `E2B execution failed: ${errText}`, logs: capLogs(stdout), toolCalls: exec.toolCalls };
+        const totalCalls = await this.unregisterExecution(token);
+        return { ok: false, error: `E2B execution failed: ${errText}`, logs: capLogs(stdout), toolCalls: totalCalls };
       }
       const parsed = JSON.parse(jsonText) as { ok: boolean; value?: unknown; error?: string; logs?: string[] };
+      const totalCalls = await this.unregisterExecution(token);
       return {
         ok: parsed.ok,
         value: capOutput(parsed.value),
         error: parsed.error,
         logs: capLogs(parsed.logs ?? []),
-        toolCalls: exec.toolCalls,
+        toolCalls: totalCalls,
       };
     } catch (err) {
-      return { ok: false, error: `E2B sandbox error: ${(err as Error).message}`, logs: [], toolCalls: exec.toolCalls };
+      const totalCalls = await this.unregisterExecution(token);
+      return { ok: false, error: `E2B sandbox error: ${(err as Error).message}`, logs: [], toolCalls: totalCalls };
     } finally {
-      this.activeExecutions.delete(token);
-      try { await sandbox?.kill?.(); } catch { /* best effort */ }
+      await this.unregisterExecution(token);
+      try { await sandbox?.kill?.(); } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr); /* best effort */ }
     }
   }
 }
@@ -259,7 +361,7 @@ function capOutput(value: unknown): unknown {
     const text = JSON.stringify(value ?? null);
     if (text.length <= MAX_OUTPUT_CHARS) return value;
     return text.slice(0, MAX_OUTPUT_CHARS) + '…(truncated)';
-  } catch {
+  } catch (__nfErr) { logNonFatalError('code-executor.service', __nfErr);
     return String(value).slice(0, MAX_OUTPUT_CHARS);
   }
 }

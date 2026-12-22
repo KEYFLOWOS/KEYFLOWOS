@@ -14,7 +14,7 @@
 import type { PrismaService } from '../../../core/prisma/prisma.service';
 import type { DnaSectionKey, DnaSectionScore, GenomeIntegrityResult } from '../../blueprint/blueprint.types';
 import type { TemporalFlowService } from '../../temporal-flow/temporal-flow.service';
-import type { TemporalFlowAnalysis } from '../../temporal-flow/temporal-flow.types';
+import type { TemporalFlowAnalysis } from '../../../core/temporal/temporal-flow.types';
 import {
   dnaScoresForReader,
   genomeReaderReadsRevenue,

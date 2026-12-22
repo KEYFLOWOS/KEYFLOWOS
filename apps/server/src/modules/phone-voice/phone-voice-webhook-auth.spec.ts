@@ -47,7 +47,8 @@ describe('inbound voice webhook authentication', () => {
   });
 
   afterEach(() => {
-    process.env = { ...saved };
+    for (const k of Object.keys(process.env)) { if (!(k in saved) || saved[k] === undefined) delete process.env[k]; }
+    for (const [k, val] of Object.entries(saved)) { if (val !== undefined) process.env[k] = val; }
     vi.restoreAllMocks();
   });
 

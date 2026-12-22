@@ -8,7 +8,7 @@ import {
   BlueprintPatch,
   BlueprintSectionKey,
   DnaSectionKey,
-} from '../blueprint/blueprint.types';
+} from '../../core/blueprint/blueprint.types';
 import { normalizeRecommendedEntityType } from '../blueprint/entity-type.helpers';
 
 export interface OnboardingMessage {

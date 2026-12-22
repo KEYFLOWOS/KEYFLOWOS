@@ -9,6 +9,7 @@ import {
   IsOptional,
   IsString,
   IsUrl,
+  Matches,
   Max,
   MaxLength,
   Min,
@@ -26,6 +27,16 @@ import {
   type BusinessSells,
   type HubDepth,
 } from '../../../core/prisma/business-meta';
+
+/**
+ * FU-SERVER-VAT-NUMBER-FORMAT:
+ * Allows empty/horizontal-whitespace strings (cleared to null by IdentityService)
+ * or trimmed ASCII alphanumeric registration numbers with optional spaces,
+ * dots, hyphens, or slashes (rejecting HTML/script, control/newline, formula,
+ * and punctuation-only inputs).
+ */
+export const VAT_NUMBER_FORMAT =
+  /^(?:[ \t]*|[ \t]*[A-Za-z0-9](?:[A-Za-z0-9 ./-]*[A-Za-z0-9])?[ \t]*)$/;
 
 export enum BusinessStage {
   IDEA = 'idea',
@@ -167,6 +178,10 @@ export class UpdateBusinessDto {
   @ValidateIf((o: UpdateBusinessDto) => o.vatNumber !== undefined && o.vatNumber !== null)
   @IsString()
   @MaxLength(64)
+  @Matches(VAT_NUMBER_FORMAT, {
+    message:
+      'vatNumber must contain only letters, numbers, spaces, hyphens, dots, or slashes',
+  })
   vatNumber?: string | null;
 
   @IsString()

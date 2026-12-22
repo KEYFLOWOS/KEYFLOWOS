@@ -29,7 +29,7 @@ export function LessonViewer({ course, enrollment, businessId, onBack, onEnrollm
       if (res.data) {
         onEnrollmentUpdate(res.data);
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[lesson-viewer] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
   }, [businessId, enrollment, course.id, onEnrollmentUpdate]);
 
   const completedCount = enrollment?.progress

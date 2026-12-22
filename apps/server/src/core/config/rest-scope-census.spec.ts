@@ -572,7 +572,7 @@ const SETTINGS_ADMIN_ARGS = /['"]settings['"]\s*,\s*['"]admin['"]/;
 const CREDENTIAL_CHECKS: Record<string, CheckRule> = {
   assertMemberModuleLevel: { decl: ['fn:assertMemberModuleLevel@core/auth/member-module-level.ts'], args: SETTINGS_ADMIN_ARGS, biz: 1, actor: 2, why: 'settings admin, read as ModuleScopeGuard reads it' },
   assertConnectorSettingsAdmin: { decl: ['ConnectorController.assertConnectorSettingsAdmin'], biz: 0, actor: 2, why: 'settings admin; gmail and the Google Suite connections answer their owner rules (D-11, D-99)' },
-  assertConnectorBindingAuthority: { decl: ['ConnectorController.assertConnectorBindingAuthority'], biz: 0, actor: 2, why: 'settings admin, or the Gmail (D-11, D-42) and Google Suite (D-99) owner rules for those connections, for a route that starts or resumes a binding' },
+  assertConnectorBindingAuthority: { decl: ['ConnectorController.assertConnectorBindingAuthority'], biz: 0, actor: 2, why: 'D-181 (A1) settings admin for non-connected binding starts (already-connected status reads stay open to every member per D-181 A1 / R0-CMF6-K04), with Gmail (D-11, D-42) and Google Suite (D-99) owner rules answered first' },
   assertGoogleConnectOwner: { decl: ['fn:assertGoogleConnectOwner@core/connectors/google-suite.controller.ts'], biz: 1, actor: 2, why: 'D-99: every Google connection is the owner\'s' },
   assertConnectAuthority: { decl: ['GmailService.assertConnectAuthority'], biz: 0, actor: 1, why: 'D-11, D-42: the business mailbox is the owner\'s (GMAIL_OWNER_ONLY)' },
   connectStanding: { decl: ['GmailService.connectStanding'], biz: 0, actor: 1, why: 'D-11, D-42: the Gmail owner rule assertConnectAuthority runs, answering the standing for the audit row' },
@@ -652,7 +652,7 @@ const EXPORT_CHECKS: Record<string, CheckRule> = {
   assertConnectAuthority: { decl: ['GmailService.assertConnectAuthority'], biz: 0, actor: 1, why: 'D-11, D-42: the owner\'s mailbox' },
   assertBusinessOwner: { decl: ['IdentityService.assertBusinessOwner'], biz: 0, actor: 1, why: 'D-11: the owner' },
   channelRecipients: {
-    decl: ['fn:channelRecipients@modules/communications/channel-audience.ts'],
+    decl: ['fn:channelRecipients@core/communications/channel-audience.ts'],
     // no `biz`: the rows a send queues name their business through a list the method builds (deliveryData.push),
     // which the one-local rule of sameBusiness cannot follow; channelRecipients reads the connections it is handed.
     actor: 3,
@@ -865,9 +865,17 @@ const strip = (expr: ts.Expression): ts.Expression => {
   return e;
 };
 
+/** Cached delegate lookup table & map over schemaModels() so modelOf/aliasesIn/nestedRelationLeaf stay O(1) (FU-L-008). */
+let allSchemaDelegatesCache: Record<string, true> | null = null;
+const allSchemaDelegates = (): Record<string, true> =>
+  (allSchemaDelegatesCache ??= Object.fromEntries([...schemaModels().values()].map((m) => [m.delegate, true])) as Record<string, true>);
+let schemaByDelegateCache: Map<string, SchemaModel> | null = null;
+const schemaByDelegate = (): Map<string, SchemaModel> =>
+  (schemaByDelegateCache ??= new Map([...schemaModels().values()].map((m) => [m.delegate, m])));
+
 /** The Prisma delegate an expression names: `x.socialConnection`, `x['socialConnection']`, or a local or class alias of one (any schema model with `any`). */
 function modelOf(expr: ts.Expression, aliases: ReadonlyMap<string, string>, any = false): string | null {
-  const models = any ? Object.fromEntries([...schemaModels().values()].map((m) => [m.delegate, true])) : credentialModels();
+  const models = any ? allSchemaDelegates() : credentialModels();
   const e = strip(expr);
   const known = (m: string | undefined) => (m && Object.hasOwn(models, m) ? m : null);
   if (ts.isIdentifier(e)) return known(aliases.get(e.text));
@@ -882,10 +890,16 @@ function modelOf(expr: ts.Expression, aliases: ReadonlyMap<string, string>, any 
   return null;
 }
 
+const aliasesInEmptyBaseCache = new WeakMap<ts.Node, Map<string, string>>();
+
 /** The locals of a body that hold a Prisma delegate (`const repo = tx.socialConnection`, `const { socialConnection } = this.prisma.client`). */
 function aliasesIn(body: ts.Node, base: ReadonlyMap<string, string>): Map<string, string> {
+  if (base.size === 0) {
+    const cached = aliasesInEmptyBaseCache.get(body);
+    if (cached) return cached;
+  }
   const out = new Map(base);
-  const models = Object.fromEntries([...schemaModels().values()].map((m) => [m.delegate, true]));
+  const models = allSchemaDelegates();
   const holder = (init: ts.Expression) => {
     const e = strip(init);
     return ts.isIdentifier(e) || ts.isPropertyAccessExpression(e) || e.kind === ts.SyntaxKind.ThisKeyword;
@@ -905,12 +919,13 @@ function aliasesIn(body: ts.Node, base: ReadonlyMap<string, string>): Map<string
     n.forEachChild(visit);
   };
   visit(body);
+  if (base.size === 0) aliasesInEmptyBaseCache.set(body, out);
   return out;
 }
 
 /** Round 3 (CM-2 g06): a nested write inside a Prisma write's data on a relation that holds a credential model. */
 function nestedRelationLeaf(model: string, op: string, first: ts.Expression | undefined): string | null {
-  const schema = [...schemaModels().values()].find((m) => m.delegate === model);
+  const schema = schemaByDelegate().get(model);
   if (!schema || !first || !ts.isObjectLiteralExpression(first)) return null;
   const models = credentialModels();
   const parts = first.properties.filter((p) => p.name && /^(data|create|update)$/.test(p.name.getText(p.getSourceFile())));
@@ -943,7 +958,6 @@ function credentialLeafOfCall(call: ts.CallExpression | ts.TaggedTemplateExpress
     return /\$(executeRaw|queryRaw)(Unsafe)?$/.test(textOf(call.tag)) ? rawSqlLeaf(textOf(call.template)) : null;
   }
   const callee = call.expression;
-  const argsText = call.arguments.map(textOf).join(', ');
   if (!ts.isPropertyAccessExpression(callee)) return null;
   // Round 3 (CM-2 g07): the SQL may be a constant the call names.
   if (/^\$(executeRaw|queryRaw)(Unsafe)?$/.test(callee.name.text)) return rawSqlLeaf(call.arguments.map((a) => ctx.constText(a)).join(', '));
@@ -959,6 +973,7 @@ function credentialLeafOfCall(call: ts.CallExpression | ts.TaggedTemplateExpress
   if (nested) return nested;
   const model = named ?? modelOf(callee.expression, aliases);
   if (!model) return null;
+  const argsText = call.arguments.map(textOf).join(', ');
   const cols = credentialModels()[model];
   // the data is built elsewhere: a data / create / update / metadata value that is not an object literal, a shorthand, or a spread
   // (a parenthesised spread, `...(cond && { col: v })`, is still written out in the call)
@@ -1034,6 +1049,14 @@ const EXPORT_RULES: GraphRules = {
   doors: OUTBOUND_DESTINATIONS,
 };
 
+interface BodyScan {
+  calls: ts.CallExpression[];
+  rawSql: ts.TaggedTemplateExpression[];
+  calledNames: Set<string>;
+  ownText: string;
+}
+const bodyScanCache = new WeakMap<ts.Node, BodyScan>();
+
 function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGraph {
   const classes = new Map<string, GraphClass>();
   const interfaces = new Map<string, string[]>();
@@ -1106,7 +1129,7 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
       }
       n.forEachChild(visitProviders);
     };
-    visitProviders(sf);
+    if (sf.text.includes('provide')) visitProviders(sf);
   }
 
   /** The string values an expression may stand for: a literal, a constant (local, file-level or imported, or a member of a constant object), a conditional's branches, a map's values. */
@@ -1387,15 +1410,23 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
   };
 
   /** Round 2 (CW-5 M8): an event a call emits goes to every listener of it (`@OnEvent('a.b')`, or a pattern `a.*`). Round 3 (CM-2 g04): the name may be a constant. */
+  const wildcardListeners: Array<{ pattern: RegExp; ids: string[] }> = [];
+  for (const [event, ids] of listeners) {
+    if (event.includes('*')) {
+      const pattern = new RegExp(`^${event.split('.').map((s) => (s === '*' ? '[^.]+' : s === '**' ? '.+' : s.replace(/[$()*+.?[\\\]^{|}]/g, '\\$&'))).join('\\.')}$`);
+      wildcardListeners.push({ pattern, ids });
+    }
+  }
   const emitted = (call: ts.CallExpression, scope: ts.Node): string[] => {
     const callee = call.expression;
     if (!ts.isPropertyAccessExpression(callee) || !/^emit(Async)?$/.test(callee.name.text)) return [];
     const names = stringValues(call.arguments[0], call.getSourceFile(), scope);
     const out: string[] = [];
     for (const name of names) {
-      for (const [event, ids] of listeners) {
-        const pattern = new RegExp(`^${event.split('.').map((s) => (s === '*' ? '[^.]+' : s === '**' ? '.+' : s.replace(/[$()*+.?[\\\]^{|}]/g, '\\$&'))).join('\\.')}$`);
-        if (event === name || pattern.test(name)) out.push(...ids);
+      const exact = listeners.get(name);
+      if (exact) out.push(...exact);
+      for (const wl of wildcardListeners) {
+        if (wl.pattern.test(name)) out.push(...wl.ids);
       }
     }
     return [...new Set(out)];
@@ -1547,13 +1578,6 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
     });
     return out;
   };
-  const rawSqlIn = (n: ts.Node, out: ts.TaggedTemplateExpression[] = []): ts.TaggedTemplateExpression[] => {
-    n.forEachChild((c) => {
-      if (ts.isTaggedTemplateExpression(c)) out.push(c);
-      rawSqlIn(c, out);
-    });
-    return out;
-  };
   const containsReturn = (n: ts.Node): boolean =>
     ts.isReturnStatement(n) || (!ts.isFunctionLike(n) && (n.forEachChild((c) => (containsReturn(c) ? true : undefined)) ?? false));
   /** A branch that ends in return or throw. */
@@ -1646,22 +1670,64 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
     }
     return undefined;
   };
-  const sites = new Map<string, { site: Site; params: readonly ts.ParameterDeclaration[] }>();
+  /**
+   * FU-L-008: single-pass AST scan per body capturing calls, raw SQL templates, and callee names
+   * so the wrapper fixed point and graph builder never re-walk bodies or run dominated() on
+   * methods that cannot possibly invoke any check or wrapper.
+   */
+  const scanBody = (body: ts.Node): BodyScan => {
+    const cached = bodyScanCache.get(body);
+    if (cached) return cached;
+    const calls: ts.CallExpression[] = [];
+    const rawSql: ts.TaggedTemplateExpression[] = [];
+    const calledNames = new Set<string>();
+    const visit = (n: ts.Node) => {
+      if (ts.isCallExpression(n)) {
+        calls.push(n);
+        const callee = n.expression;
+        if (ts.isIdentifier(callee)) calledNames.add(callee.text);
+        else if (ts.isPropertyAccessExpression(callee)) calledNames.add(callee.name.text);
+      } else if (ts.isTaggedTemplateExpression(n)) {
+        rawSql.push(n);
+      }
+      n.forEachChild(visit);
+    };
+    visit(body);
+    const result: BodyScan = { calls, rawSql, calledNames, ownText: textOf(body) };
+    bodyScanCache.set(body, result);
+    return result;
+  };
+  const checkOrWrapperNames = new Set<string>(Object.keys(rules.checks));
+  const mayCallCheckOrWrapper = (calledNames: ReadonlySet<string>): boolean => {
+    for (const n of checkOrWrapperNames) if (calledNames.has(n)) return true;
+    return false;
+  };
+  const registerWrapper = (id: string, biz: number | null) => {
+    wrappers.set(id, biz);
+    checkOrWrapperNames.add(id.startsWith('fn:') ? id.slice(3) : id.slice(id.lastIndexOf('.') + 1));
+  };
+
+  const sites = new Map<string, { site: Site; params: readonly ts.ParameterDeclaration[]; scan: BodyScan }>();
   for (const [name, c] of classes) for (const [m, body] of c.methods) {
-    const params = methodParams.get(`${name}.${m}`) ?? [];
-    sites.set(`${name}.${m}`, { site: siteOf(`${name}.${m}`, body, name, params), params });
+    const id = `${name}.${m}`;
+    const params = methodParams.get(id) ?? [];
+    sites.set(id, { site: siteOf(id, body, name, params), params, scan: scanBody(body) });
+  }
+  const funcSites = new Map<string, Array<{ f: { body: ts.Node; sf: ts.SourceFile; params: readonly ts.ParameterDeclaration[] }; site: Site; scan: BodyScan }>>();
+  for (const [name, list] of functions) {
+    funcSites.set(name, list.map((f) => ({ f, site: siteOf(`fn:${name}`, f.body, null, f.params), scan: scanBody(f.body) })));
   }
   for (let changed = true; changed; ) {
     changed = false;
-    for (const [id, { site, params }] of sites) {
-      if (wrappers.has(id)) continue;
+    for (const [id, { site, params, scan }] of sites) {
+      if (wrappers.has(id) || !mayCallCheckOrWrapper(scan.calledNames)) continue;
       const biz = alwaysChecks(site, params);
-      if (biz !== undefined) { wrappers.set(id, biz); changed = true; }
+      if (biz !== undefined) { registerWrapper(id, biz); changed = true; }
     }
-    for (const [name, list] of functions) {
-      if (wrappers.has(`fn:${name}`)) continue;
-      const each = list.map((f) => alwaysChecks(siteOf(`fn:${name}`, f.body, null, f.params), f.params));
-      if (each.every((b) => b !== undefined && b === each[0])) { wrappers.set(`fn:${name}`, each[0]!); changed = true; }
+    for (const [name, list] of funcSites) {
+      if (wrappers.has(`fn:${name}`) || !list.every(({ scan }) => mayCallCheckOrWrapper(scan.calledNames))) continue;
+      const each = list.map(({ f, site }) => alwaysChecks(site, f.params));
+      if (each.every((b) => b !== undefined && b === each[0])) { registerWrapper(`fn:${name}`, each[0]!); changed = true; }
     }
   }
 
@@ -1673,7 +1739,9 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
   const queueProps = new Map<string, string[]>();
   const workers = new Map<string, Array<{ id: string; body: ts.Node; cls: string; params: readonly ts.ParameterDeclaration[] }>>();
   for (const [name, c] of classes) {
-    for (const body of c.methods.values()) {
+    for (const [m, body] of c.methods) {
+      const ownText = sites.get(`${name}.${m}`)?.scan.ownText ?? textOf(body);
+      if (!ownText.includes('Queue') && !ownText.includes('Worker')) continue;
       const sf = body.getSourceFile();
       const visit = (n: ts.Node) => {
         if (ts.isNewExpression(n) && ts.isIdentifier(n.expression) && /^(Queue|Worker)$/.test(n.expression.text)) {
@@ -1710,26 +1778,37 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
   const nodes = new Map<string, GraphNode>();
   const doorWrites = new Map<string, string[]>();
   const ownLeaves = new Map<string, string[]>();
-  const add = (id: string, body: ts.Node, cls: string | null, params?: readonly ts.ParameterDeclaration[]) => {
+  const add = (
+    id: string,
+    body: ts.Node,
+    cls: string | null,
+    params?: readonly ts.ParameterDeclaration[],
+    precomputed?: { site: Site; scan: BodyScan },
+  ) => {
     const sf = body.getSourceFile();
-    let mention = textOf(body);
+    const scan = precomputed?.scan ?? scanBody(body);
+    const own = scan.ownText;
+    let mention = own;
     const fileConstants = fileConsts.get(sf) ?? new Map<string, ts.Expression>();
-    for (const ident of new Set(textOf(body).match(/\b[A-Z][A-Z0-9_]{2,}\b/g) ?? [])) {
+    for (const ident of new Set(own.match(/\b[A-Z][A-Z0-9_]{2,}\b/g) ?? [])) {
       const value = fileConstants.get(ident);
       if (value) mention += '\n' + textOf(value);
     }
     if (cls) {
-      for (const c of callsIn(body)) {
+      for (const c of scan.calls) {
         const callee = c.expression;
         if (ts.isPropertyAccessExpression(callee) && callee.expression.kind === ts.SyntaxKind.ThisKeyword) {
-          const helper = methodBody(resolveMethod(cls, callee.name.text) ?? '');
-          if (helper && helper !== body) mention += '\n' + textOf(helper);
+          const resolvedId = resolveMethod(cls, callee.name.text) ?? '';
+          const helper = methodBody(resolvedId);
+          if (helper && helper !== body) mention += '\n' + (sites.get(resolvedId)?.scan.ownText ?? textOf(helper));
         }
       }
     }
-    const site = siteOf(id, body, cls, params);
+    const site = precomputed?.site ?? siteOf(id, body, cls, params);
+    const canBeDominated = mayCallCheckOrWrapper(scan.calledNames);
+    const isDominated = (n: ts.Node) => (canBeDominated ? dominated(n, site) : false);
     const ctx: LeafContext = {
-      own: textOf(body),
+      own,
       mention,
       aliases: aliasesIn(body, cls ? classAliases(cls) : new Map()),
       constText: (e) => {
@@ -1760,16 +1839,26 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
       },
     };
     const node: GraphNode = { leaves: [], edges: [] };
-    const whole = rules.leafOfMethod(id, textOf(body), mention);
+    const whole = rules.leafOfMethod(id, own, mention);
     if (whole) node.leaves.push({ write: whole, guarded: false });
-    for (const sql of rawSqlIn(body)) {
+    for (const sql of scan.rawSql) {
       const leaf = rules.leafOfCall(sql, ctx);
-      if (leaf) node.leaves.push({ write: leaf, guarded: dominated(sql, site) });
+      if (leaf) node.leaves.push({ write: leaf, guarded: isDominated(sql) });
     }
-    for (const call of callsIn(body)) {
+    for (const call of scan.calls) {
       const leaf = rules.leafOfCall(call, ctx);
-      if (leaf) node.leaves.push({ write: leaf, guarded: dominated(call, site) });
-      for (const to of [...targets(call, cls, site.locals), ...emitted(call, body), ...queuedTo(call, cls)]) if (to !== id) node.edges.push({ to, guarded: dominated(call, site) });
+      const callTargets = [...targets(call, cls, site.locals), ...emitted(call, body), ...queuedTo(call, cls)];
+      let callGuarded: boolean | undefined;
+      if (leaf) {
+        callGuarded = isDominated(call);
+        node.leaves.push({ write: leaf, guarded: callGuarded });
+      }
+      for (const to of callTargets) {
+        if (to !== id) {
+          callGuarded ??= isDominated(call);
+          node.edges.push({ to, guarded: callGuarded });
+        }
+      }
     }
     ownLeaves.set(id, node.leaves.map((l) => l.write));
     if (Object.hasOwn(rules.doors, id)) {
@@ -1778,8 +1867,12 @@ function buildGraph(rules: GraphRules, files: Parsed[] = parsed()): CredentialGr
     }
     nodes.set(id, node);
   };
-  for (const [name, c] of classes) for (const [m, body] of c.methods) add(`${name}.${m}`, body, name, methodParams.get(`${name}.${m}`));
-  for (const [name, list] of functions) for (const f of list) add(`fn:${name}`, f.body, null, f.params);
+  for (const [name, c] of classes) for (const [m, body] of c.methods) {
+    const id = `${name}.${m}`;
+    const entry = sites.get(id)!;
+    add(id, body, name, entry.params, entry);
+  }
+  for (const [name, list] of funcSites) for (const entry of list) add(`fn:${name}`, entry.f.body, null, entry.f.params, entry);
   for (const list of workers.values()) for (const w of list) add(w.id, w.body, w.cls, w.params);
 
   // Least fixed points: a method reaches a leaf (any path), and reaches one by a path with no check.

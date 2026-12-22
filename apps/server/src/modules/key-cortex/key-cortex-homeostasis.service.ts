@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -274,7 +275,7 @@ export class KeyCortexHomeostasisService {
       if (rows.length < MIN_SAMPLE) return null;
       const ok = rows.filter((r: { success: boolean }) => r.success).length;
       return ok / rows.length;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-homeostasis.service', __nfErr);
       return null;
     }
   }
@@ -299,7 +300,7 @@ export class KeyCortexHomeostasisService {
         0,
       );
       return total / rows.length / LATENCY_CEILING_MS;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-homeostasis.service', __nfErr);
       return null;
     }
   }
@@ -324,7 +325,7 @@ export class KeyCortexHomeostasisService {
     try {
       const body = await this.interoception?.senseBody(businessId);
       return body && body.totalCount > 0 ? body.integrity : null;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('key-cortex-homeostasis.service', __nfErr);
       return null;
     }
   }

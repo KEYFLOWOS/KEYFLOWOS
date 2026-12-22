@@ -1,3 +1,4 @@
+import { logNonFatalError } from '../observability/non-fatal-error';
 import {
   S3Client,
   GetObjectCommand,
@@ -222,7 +223,7 @@ function endpointPathPrefix(endpoint: string | undefined): string {
   if (!endpoint) return "";
   try {
     return decodeURIComponent(new URL(endpoint).pathname).replace(/^\/+/, "").replace(/\/+$/, "");
-  } catch {
+  } catch (__nfErr) { logNonFatalError('objectStorage', __nfErr);
     return "";
   }
 }
@@ -567,7 +568,7 @@ export class ObjectStorageService {
     let url: URL;
     try {
       url = new URL(raw);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('objectStorage', __nfErr);
       return null;
     }
     if (url.protocol !== "http:" && url.protocol !== "https:") return null;
@@ -576,7 +577,7 @@ export class ObjectStorageService {
     try {
       const path = this.normalizeObjectEntityPath(`${url.origin}${url.pathname}`);
       return path.startsWith("/objects/") ? path : null;
-    } catch {
+    } catch (__nfErr) { logNonFatalError('objectStorage', __nfErr);
       // Storage not configured, or a malformed %-escape: not ours.
       return null;
     }
@@ -593,7 +594,7 @@ export class ObjectStorageService {
     let url: URL;
     try {
       url = new URL(rawPath);
-    } catch {
+    } catch (__nfErr) { logNonFatalError('objectStorage', __nfErr);
       // not a valid URL, return as-is
       return rawPath;
     }

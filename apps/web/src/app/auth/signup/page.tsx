@@ -21,7 +21,6 @@ import {
   CheckCircle2,
   Loader2,
   X,
-  Zap,
   BarChart3,
   Users,
   ShieldCheck,
@@ -70,10 +69,9 @@ async function signUpWithGoogle() {
 }
 
 
-// P319 (D-330, D-303): what the product does, with no figure, time or user base
+// P319 (D-330, D-303) & FU-L-085: what the product does, with no figure, time, unshipped AI promise or user base
 const FEATURES = [
-  { icon: Zap, label: "AI Assistant", desc: "Drafts replies and suggests next steps" },
-  { icon: BarChart3, label: "Smart Analytics", desc: "Revenue, expense and cash-flow reports" },
+  { icon: BarChart3, label: "Reports", desc: "Revenue, expense and cash-flow reports" },
   { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
   { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
 ];
@@ -419,7 +417,7 @@ export default function AuthSignup() {
                   </AnimatePresence>
                   <button type="button" onClick={() => router.push("/auth/login")}
                     suppressHydrationWarning
-                    className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors flex items-center justify-center gap-2">
                     I verified — sign in <ArrowRight className="w-4 h-4" />
                   </button>
                   <button type="button" onClick={() => { setPendingVerification(false); setStep(1); setResendNote(null); setResendCooldownSec(0); }}
@@ -479,7 +477,7 @@ export default function AuthSignup() {
                           <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_35%)]" />
                           <input required value={firstName} onChange={(e) => setFirstName(e.target.value)}
                             suppressHydrationWarning
-                            className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                            className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                             placeholder="John" />
                         </div>
                       </div>
@@ -487,7 +485,7 @@ export default function AuthSignup() {
                         <label className="text-xs font-medium text-[hsl(30_10%_55%)]">Last name</label>
                         <input required value={lastName} onChange={(e) => setLastName(e.target.value)}
                           suppressHydrationWarning
-                          className="w-full px-3 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                          className="w-full px-3 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                           placeholder="Doe" />
                       </div>
                     </div>
@@ -498,7 +496,7 @@ export default function AuthSignup() {
                         <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_35%)]" />
                         <input required value={username} onChange={(e) => setUsername(e.target.value.replace(/\s/g, ""))}
                           suppressHydrationWarning
-                          className={`w-full pl-10 pr-9 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)] ${
+                          className={`w-full pl-10 pr-9 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)] ${
                             usernameStatus === "taken" ? "border border-red-500/50 focus:border-red-500/50" :
                             usernameStatus === "available" ? "border border-emerald-500/50 focus:border-emerald-500/50" :
                             usernameStatus === "unknown" ? "border border-amber-500/50 focus:border-amber-500/50" :
@@ -522,7 +520,7 @@ export default function AuthSignup() {
                         <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_35%)]" />
                         <input value={company} onChange={(e) => setCompany(e.target.value)}
                           suppressHydrationWarning
-                          className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                          className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                           placeholder="Acme Inc" />
                       </div>
                     </div>
@@ -533,14 +531,14 @@ export default function AuthSignup() {
                         <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_35%)]" />
                         <input value={phone} onChange={(e) => setPhone(e.target.value)}
                           suppressHydrationWarning
-                          className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                          className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                           placeholder="+1 868 555-1234" />
                       </div>
                     </div>
 
                     <button type="submit" disabled={!canProceedStep1}
                       suppressHydrationWarning
-                      className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                      className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2">
                       Continue <ArrowRight className="w-4 h-4" />
                     </button>
                   </>
@@ -571,7 +569,7 @@ export default function AuthSignup() {
                         <input required type="email" value={email} autoComplete="email"
                           onChange={(e) => setEmail(e.target.value)}
                           suppressHydrationWarning
-                          className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                          className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                           placeholder="you@example.com" />
                       </div>
                     </div>
@@ -583,7 +581,7 @@ export default function AuthSignup() {
                         <input required type={showPassword ? "text" : "password"} value={password} autoComplete="new-password"
                           onChange={(e) => setPassword(e.target.value)}
                           suppressHydrationWarning
-                          className="w-full pl-10 pr-12 py-2.5 rounded-xl text-sm outline-none transition-all bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
+                          className="w-full pl-10 pr-12 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
                           placeholder="Create a strong password" />
                         <button type="button" onClick={() => setShowPassword((p) => !p)}
                           suppressHydrationWarning
@@ -595,7 +593,7 @@ export default function AuthSignup() {
                         <div className="flex flex-col gap-2 mt-1">
                           <div className="flex gap-1">
                             {[0, 1, 2, 3].map((i) => (
-                              <div key={i} className="flex-1 h-1 rounded-full transition-all duration-300"
+                              <div key={i} className="flex-1 h-1 rounded-full transition-colors duration-300"
                                 style={{ background: i < passwordStrength
                                   ? passwordStrength <= 2 ? "hsl(0 84% 60%)" : passwordStrength === 3 ? "hsl(45 93% 47%)" : "hsl(142 72% 45%)"
                                   : "hsl(20 10% 15%)" }} />
@@ -619,7 +617,7 @@ export default function AuthSignup() {
 
                     <button type="submit" disabled={loading || !canProceedStep2}
                       suppressHydrationWarning
-                      className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                      className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2">
                       {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Creating account...</> : <>Create account <ArrowRight className="w-4 h-4" /></>}
                     </button>
                   </>
@@ -635,7 +633,7 @@ export default function AuthSignup() {
 
                     <button type="button" onClick={signUpWithGoogle}
                       suppressHydrationWarning
-                      className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl font-medium text-sm bg-white text-gray-700 hover:bg-gray-50 transition-all">
+                      className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl font-medium text-sm bg-white text-gray-700 hover:bg-gray-50 transition-colors">
                       <svg className="w-5 h-5" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                         <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>

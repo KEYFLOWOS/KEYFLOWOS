@@ -385,7 +385,7 @@ export default function DataInboxPage() {
                 {getSourceIcon(selectedItem.sourceType, "w-5 h-5 text-[hsl(var(--kf-muted-foreground))] flex-shrink-0")}
                 <h2 className="font-semibold truncate">{selectedItem.summary ?? "Ingestion item"}</h2>
               </div>
-              <button onClick={closeDetail} className="p-1 rounded-md hover:bg-muted">
+              <button aria-label="Close" onClick={closeDetail} className="p-1 rounded-md hover:bg-muted">
                 <X className="w-5 h-5" />
               </button>
             </div>

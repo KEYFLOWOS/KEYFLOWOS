@@ -68,7 +68,7 @@ export function FeedbackWidget({
       }
       setSubmitted(true);
       onSubmitted?.();
-    } catch {
+    } catch (__nfErr) { console.warn(`[feedback-widget] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       setError("Failed to send feedback");
     } finally {
       setSubmitting(false);

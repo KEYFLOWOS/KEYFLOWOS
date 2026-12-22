@@ -76,42 +76,55 @@ cat "$KF_STUB_DIR/prs"
 // Stands in for both scripts the steps run. As the evaluator: one JSON object
 // on stdout with no trailing newline. As the recorder: it notes the MERGE_JSON
 // it was handed and exits with the status chosen for that PR (default 0).
+// Uses pure bash builtins (no sed/tr/cat child forks) so the 40-PR sweep does
+// not spawn 120+ extra MSYS2 processes on Windows runners.
 const STUB_NODE = `#!/usr/bin/env bash
 case "$1" in
   *list-open-impl-prs.mjs)
     # The paged lister: the fixture's numbers on stdout, or (listing-fails)
     # its documented failure -- nothing on stdout, one line on stderr, exit 2.
     if [ -f "$KF_STUB_DIR/listing-fails" ]; then echo "list-open-impl-prs: http: HTTP 502" >&2; exit 2; fi
-    cat "$KF_STUB_DIR/prs"
+    while IFS= read -r line || [ -n "$line" ]; do
+      printf '%s\\n' "$line"
+    done < "$KF_STUB_DIR/prs"
     exit 0
     ;;
   *record-auto-merge.mjs)
     printf '%s\\n' "$MERGE_JSON" >> "$KF_STUB_DIR/records"
-    pr="$(printf '%s' "$MERGE_JSON" | sed -n 's/.*"pr":\\([0-9]*\\).*/\\1/p')"
+    pr=""
+    if [[ "$MERGE_JSON" =~ \\"pr\\":([0-9]+) ]]; then pr="\${BASH_REMATCH[1]}"; fi
     code=0
-    [ -f "$KF_STUB_DIR/record-status-$pr" ] && code="$(cat "$KF_STUB_DIR/record-status-$pr")"
-    echo "{\\"outcome\\":\\"stub\\",\\"status\\":$code}"
+    if [ -n "$pr" ] && [ -f "$KF_STUB_DIR/record-status-$pr" ]; then
+      IFS= read -r code < "$KF_STUB_DIR/record-status-$pr" || true
+      code="\${code%$'\\r'}"
+    fi
+    printf '{"outcome":"stub","status":%s}\\n' "$code"
     exit "$code"
     ;;
 esac
-echo "$PR_NUMBER $*" >> "$KF_STUB_DIR/calls"
+printf '%s %s\\n' "$PR_NUMBER" "$*" >> "$KF_STUB_DIR/calls"
 answer="$KF_STUB_DIR/pr-$PR_NUMBER"
-sed -n 2p "$answer" | tr -d '\\n'
-exit "$(sed -n 1p "$answer")"
+code=0
+body=""
+{ IFS= read -r code || true; IFS= read -r body || true; } < "$answer"
+code="\${code%$'\\r'}"
+body="\${body%$'\\r'}"
+printf '%s' "$body"
+exit "$code"
 `;
 
 /**
  * Runs a step's script as GitHub would. `answers` maps a PR number to the
  * evaluator's [exit status, stdout] for it; `prs` is what the lister answers.
  */
-function runStep(script, { prs = [], answers = {}, listingFails = false, recordStatus = {}, env = {} } = {}) {
+function runStep(script, { prs = [], prsRaw = null, answers = {}, listingFails = false, recordStatus = {}, env = {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-autopilot-'));
   try {
     const bin = path.join(dir, 'bin');
     fs.mkdirSync(bin);
     fs.writeFileSync(path.join(bin, 'gh'), STUB_GH, { mode: 0o755 });
     fs.writeFileSync(path.join(bin, 'node'), STUB_NODE, { mode: 0o755 });
-    fs.writeFileSync(path.join(dir, 'prs'), prs.map((n) => `${n}\n`).join(''));
+    fs.writeFileSync(path.join(dir, 'prs'), prsRaw ?? prs.map((n) => `${n}\n`).join(''));
     if (listingFails) fs.writeFileSync(path.join(dir, 'listing-fails'), '');
     for (const [pr, [status, stdout]] of Object.entries(answers)) {
       fs.writeFileSync(path.join(dir, `pr-${pr}`), `${status}\n${stdout}\n`);
@@ -139,6 +152,11 @@ function runStep(script, { prs = [], answers = {}, listingFails = false, recordS
     const callsFile = path.join(dir, 'calls');
     const recordsFile = path.join(dir, 'records');
     const ghCallsFile = path.join(dir, 'gh-calls');
+    const stdout = run.stdout || '';
+    const stderr = run.stderr || '';
+    const evaluated = fs.existsSync(callsFile)
+      ? fs.readFileSync(callsFile, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => Number(l.split(' ')[0]))
+      : [];
     return {
       // Every `gh` invocation the step made, as its argument line.
       ghCalls: fs.existsSync(ghCallsFile) ? fs.readFileSync(ghCallsFile, 'utf8').split(/\r?\n/).filter(Boolean) : [],
@@ -147,10 +165,12 @@ function runStep(script, { prs = [], answers = {}, listingFails = false, recordS
         ? fs.readFileSync(recordsFile, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l))
         : [],
       status: run.status,
-      out: (run.stdout || '') + (run.stderr || ''),
-      evaluated: fs.existsSync(callsFile)
-        ? fs.readFileSync(callsFile, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => Number(l.split(' ')[0]))
-        : [],
+      signal: run.signal,
+      stdout,
+      stderr,
+      out: stdout + stderr,
+      diag: `status=${run.status} signal=${run.signal} evaluated=${evaluated.length}/${prs.length}\nstderr:\n${stderr}\nstdout:\n${stdout}`,
+      evaluated,
       githubOutput: fs.readFileSync(output, 'utf8'),
     };
   } finally {
@@ -215,9 +235,39 @@ test('hourly: the candidates come from the paged lister, and gh pr list is not c
   const prs = Array.from({ length: 40 }, (_, i) => 101 + i);
   const answers = Object.fromEntries(prs.map((pr) => [pr, DRAFT]));
   const r = runStep(HOURLY(), { prs, answers });
-  assert.equal(r.status, 0, r.out);
+  assert.equal(r.status, 0, r.diag);
   assert.deepEqual(r.evaluated, prs, 'every listed PR is evaluated, beyond the 30th included');
   assert.deepEqual(r.ghCalls, [], 'the sweep never lists through gh, whose default page is 30');
+});
+
+test('hourly: an unexpected shell error inside the sweep reports PR, line and status and closes the open group instead of exiting silently', () => {
+  // FU-WIN-AUTOPILOT-SWEEP-FLAKE: simulate an untrapped non-zero command
+  // right after opening the PR group (the exact point where bash -e used to
+  // exit 1 with zero diagnostic and an unclosed ::group::).
+  const injected = HOURLY().replace(
+    'echo "::group::Reconciling PR #$pr"',
+    'echo "::group::Reconciling PR #$pr"\nfalse # simulated unexpected shell failure',
+  );
+  assert.notEqual(injected, HOURLY(), 'step script must contain the group open line');
+  const r = runStep(injected, { prs: [162, 161], answers: { 162: DRAFT, 161: DRAFT } });
+  assert.equal(r.status, 1, r.diag);
+  assert.match(r.stderr, /^::error::hourly sweep aborted unexpectedly on PR #162 at line \d+ \(status 1\):/m, r.diag);
+  assert.match(r.stdout, /^::endgroup::$/m, 'ERR trap must close the open ::group::');
+});
+
+test('hourly: CRLF lister output is stripped and split without here-string temp files', () => {
+  // FU-CI-WIN-HOURLY-SILENT-EXIT: avoid here-string temp files on Windows
+  // runners and strip trailing CR from Windows line endings.
+  const codeLines = HOURLY().split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+  assert.doesNotMatch(codeLines, /<<</, 'hourly sweep must not use here-string temp files');
+  const r = runStep(HOURLY(), {
+    prs: [162, 159],
+    prsRaw: '162\r\n159\r\n\r\n',
+    answers: { 162: DRAFT, 159: merged(159) },
+  });
+  assert.equal(r.status, 0, r.diag);
+  assert.deepEqual(r.evaluated, [162, 159]);
+  assert.match(r.out, /PR #159 merged at its admitted head/);
 });
 
 test('hourly: the listing is read once, before any evaluator runs, and in the lister\'s order', () => {

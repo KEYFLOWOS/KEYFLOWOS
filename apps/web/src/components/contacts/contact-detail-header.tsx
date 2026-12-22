@@ -332,7 +332,7 @@ export function ContactDetailHeader({
             </div>
           )}
           {onClose && (
-            <button onClick={onClose} className="p-1 hover:bg-muted rounded-lg transition-colors lg:hidden">
+            <button aria-label="Close" onClick={onClose} className="p-1 hover:bg-muted rounded-lg transition-colors lg:hidden">
               <X className="w-5 h-5 text-muted-foreground" />
             </button>
           )}

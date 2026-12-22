@@ -440,7 +440,7 @@ export default function CustomFieldsSettingsPage() {
                         <p className="text-xs text-muted-foreground mt-1">{def.description}</p>
                       )}
                     </div>
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
                       <button
                         onClick={() => startEdit(def)}
                         className="p-2 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"

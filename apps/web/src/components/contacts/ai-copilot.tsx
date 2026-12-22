@@ -191,7 +191,7 @@ export function AiCopilot({
                           Suggested Message
                         </div>
                         <div className="flex items-center gap-1">
-                          <button
+                          <button aria-label="Copy message"
                             onClick={copyMessage}
                             className="p-1.5 rounded-lg hover:bg-muted transition-colors"
                             title="Copy message"

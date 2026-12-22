@@ -5,7 +5,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { SupplierService } from './supplier.service';
 import { CreateConnectionDto, UpdateConnectionDto } from './dto';
-import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
+import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
 @HiddenModuleWrites('suppliers', 'storefront')

@@ -112,14 +112,11 @@ export class OperationsGenomeService {
     private readonly prisma: PrismaService,
     private readonly processes: GenomeOperationalProcessService,
     private readonly capabilities: GenomeDeliveryCapabilityService,
-    @Inject(forwardRef(() => FinanceGenomeService))
     @Inject(forwardRef(() => FinanceGenomeService)) private readonly financeGenome: FinanceGenomeService,
     @Inject(forwardRef(() => CustomerSalesGenomeService)) private readonly customerSalesGenome: CustomerSalesGenomeService,
     private readonly signals: GenomeSignalService,
-    @Inject(forwardRef(() => GenomeRecommendationService))
     @Inject(forwardRef(() => GenomeRecommendationService)) private readonly recommendations: GenomeRecommendationService,
     private readonly memory: GenomeMemoryService,
-    @Inject(forwardRef(() => DepartmentReadinessService))
     @Inject(forwardRef(() => DepartmentReadinessService)) private readonly departmentReadiness: DepartmentReadinessService,
   ) {}
 

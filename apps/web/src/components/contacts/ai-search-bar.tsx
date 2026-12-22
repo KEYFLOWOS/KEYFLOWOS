@@ -167,7 +167,7 @@ export function AiSearchBar({ onSelectContact, onApplyFilters, onExecuteCommand 
       } else {
         toast.error(searchResult.error ?? "Search failed");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-search-bar] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("AI processing failed");
     } finally {
       setLoading(false);
@@ -373,7 +373,7 @@ export function AiSearchBar({ onSelectContact, onApplyFilters, onExecuteCommand 
           className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 outline-none"
         />
         {query && (
-          <button onClick={clear} className="p-0.5 rounded hover:bg-white/10">
+          <button aria-label="Close" onClick={clear} className="p-0.5 rounded hover:bg-white/10">
             <X className="w-3.5 h-3.5 text-muted-foreground/50" />
           </button>
         )}
@@ -505,7 +505,7 @@ export function AiSearchBar({ onSelectContact, onApplyFilters, onExecuteCommand 
                     Apply filters
                   </button>
                 )}
-                <button onClick={clear} className="p-0.5 rounded hover:bg-white/10">
+                <button aria-label="Close" onClick={clear} className="p-0.5 rounded hover:bg-white/10">
                   <X className="w-3 h-3 text-muted-foreground/50" />
                 </button>
               </div>

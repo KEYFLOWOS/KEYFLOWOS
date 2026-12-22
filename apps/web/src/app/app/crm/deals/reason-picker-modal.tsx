@@ -33,7 +33,7 @@ export function ReasonPickerModal({ open, kind, reasons, onCancel, onSubmit }: R
       <div className="bg-background border border-border rounded-lg shadow-lg w-full max-w-md">
         <div className="flex items-center justify-between p-3 border-b border-border">
           <h2 className="text-sm font-semibold">{kind === "WON" ? "Mark deal as won" : "Mark deal as lost"}</h2>
-          <button onClick={onCancel} className="p-1 rounded hover:bg-muted text-muted-foreground"><X className="w-4 h-4" /></button>
+          <button aria-label="Close" onClick={onCancel} className="p-1 rounded hover:bg-muted text-muted-foreground"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-3 space-y-3">
           <div>

@@ -24,6 +24,9 @@ concurrency:
   group: uptime-monitor
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   probe:
     runs-on: ubuntu-latest

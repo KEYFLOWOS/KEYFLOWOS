@@ -34,7 +34,7 @@ export function AudienceHealthDashboard({ businessId, onCreateCampaign }: Audien
     try {
       const res = await getAudienceHealth(businessId);
       if (res.data) setData(res.data);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[audience-health-dashboard] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -115,7 +115,7 @@ export function AudienceHealthDashboard({ businessId, onCreateCampaign }: Audien
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs text-muted-foreground">{data.segments.length} segment{data.segments.length !== 1 ? "s" : ""}</span>
-            <button onClick={load} className="p-1 rounded hover:bg-muted/20 transition-colors">
+            <button aria-label="Refresh" onClick={load} className="p-1 rounded hover:bg-muted/20 transition-colors">
               <RefreshCw className="w-3 h-3 text-muted-foreground" />
             </button>
           </div>

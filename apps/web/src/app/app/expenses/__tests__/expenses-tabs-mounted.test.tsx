@@ -89,7 +89,7 @@ vi.setConfig({ testTimeout: 30000 });
  * wait, so a lookup made at once always runs before any reply (as P265 R2-1 does in expenses-hub3-repair-page).
  */
 const gate = { release: () => {} };
-function holdReads(fns: Array<ReturnType<typeof vi.fn>>) {
+function holdReads(fns: Array<ReturnType<typeof vi.fn<(...args: unknown[]) => unknown>>>) {
   let release: () => void = () => {};
   const opened = new Promise<void>((r) => { release = r; });
   gate.release = release;

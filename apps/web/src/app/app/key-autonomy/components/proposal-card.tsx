@@ -120,7 +120,7 @@ export function ProposalCard({ businessId, proposal, onUpdated }: ProposalCardPr
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <ProposalStatusBadge status={proposal.status} />
+              <ProposalStatusBadge status={proposal.status} understanding={proposal.understanding} />
               <ProposalRiskBadge riskLevel={proposal.riskLevel} />
               <span className="text-[10px] text-muted-foreground">{proposal.actionType.replace(/_/g, " ")}</span>
             </div>
@@ -128,6 +128,17 @@ export function ProposalCard({ businessId, proposal, onUpdated }: ProposalCardPr
             {proposal.summary && (
               <p className="text-xs text-muted-foreground line-clamp-2">{proposal.summary}</p>
             )}
+            {(proposal.status === "BLOCKED" || proposal.understanding?.phase === "BLOCKED") && (
+              <p className="text-xs text-destructive flex items-start gap-1.5 pt-0.5">
+                <ShieldAlert className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+                <span>{resolveBlockedProposalMessage(proposal)}</span>
+              </p>
+            )}
+            {proposal.understanding?.authority?.reason &&
+              (proposal.understanding.phase === "AWAITING_CONFIRMATION" ||
+                proposal.understanding.phase === "AWAITING_APPROVAL") && (
+                <p className="text-[11px] text-muted-foreground">{proposal.understanding.authority.reason}</p>
+              )}
           </div>
           <div className="flex-shrink-0">{actionButtons}</div>
         </div>
@@ -188,7 +199,7 @@ export function ProposalCard({ businessId, proposal, onUpdated }: ProposalCardPr
           {proposal.failureReason && (
             <div className="text-xs text-destructive">{proposal.failureReason}</div>
           )}
-          {proposal.status === "BLOCKED" && (() => {
+          {(proposal.status === "BLOCKED" || proposal.understanding?.phase === "BLOCKED") && (() => {
             const blockedMessage = resolveBlockedProposalMessage(proposal);
             return (
               <div className="rounded-lg bg-destructive/5 p-2.5 space-y-2">
@@ -251,15 +262,17 @@ function ActionButton({ label, icon: Icon, onClick, loading, variant }: ActionBu
 }
 
 /**
- * BG-4 (KF-KEY-ACTION-UNDERSTANDING-001 / LC-D56 Lens 3): Surface the exact
- * boundary/policy denial explanation recorded on a BLOCKED proposal instead of
- * misattributing every block to KEY Genome readiness.
+ * BG-4 (KF-KEY-ACTION-UNDERSTANDING-001 / LC-D56 Lens 3) + RR-ACTION-UNDERSTANDING-WEB:
+ * Surface the exact boundary/policy denial explanation recorded on a BLOCKED proposal
+ * (preferring server-projected understanding.blockedReason) instead of misattributing
+ * every block to KEY Genome readiness.
  */
 export function resolveBlockedProposalMessage(proposal: Pick<
   KeyActionProposal,
-  "boundaryExplanation" | "denialReason" | "failureReason" | "blockedBy" | "denialCode"
+  "understanding" | "boundaryExplanation" | "denialReason" | "failureReason" | "blockedBy" | "denialCode"
 >): string {
   const explicit =
+    proposal.understanding?.blockedReason?.trim() ||
     proposal.boundaryExplanation?.trim() ||
     proposal.denialReason?.trim() ||
     proposal.failureReason?.trim();

@@ -103,7 +103,7 @@ function loadStack(): NavigationEntry[] {
     const raw = sessionStorage.getItem(STACK_STORAGE_KEY);
     if (!raw) return [];
     return JSON.parse(raw) as NavigationEntry[];
-  } catch {
+  } catch (__nfErr) { console.warn(`[navigation-context] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return [];
   }
 }
@@ -112,7 +112,7 @@ function saveStack(stack: NavigationEntry[]) {
   if (!isClient()) return;
   try {
     sessionStorage.setItem(STACK_STORAGE_KEY, JSON.stringify(stack));
-  } catch {}
+  } catch (__nfErr) { console.warn(`[navigation-context] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 function loadTaskOrigin(): NavigationEntry | null {
@@ -121,7 +121,7 @@ function loadTaskOrigin(): NavigationEntry | null {
     const raw = sessionStorage.getItem(TASK_ORIGIN_KEY);
     if (!raw) return null;
     return JSON.parse(raw) as NavigationEntry;
-  } catch {
+  } catch (__nfErr) { console.warn(`[navigation-context] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return null;
   }
 }
@@ -134,7 +134,7 @@ function saveTaskOrigin(entry: NavigationEntry | null) {
     } else {
       sessionStorage.setItem(TASK_ORIGIN_KEY, JSON.stringify(entry));
     }
-  } catch {}
+  } catch (__nfErr) { console.warn(`[navigation-context] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
 }
 
 const NavigationContext = createContext<NavigationContextValue>({
@@ -287,7 +287,7 @@ export function NavigationContextProvider({ children }: { children: React.ReactN
       try {
         sessionStorage.removeItem(STACK_STORAGE_KEY);
         sessionStorage.removeItem(TASK_ORIGIN_KEY);
-      } catch {}
+      } catch (__nfErr) { console.warn(`[navigation-context] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     }
   }, []);
 

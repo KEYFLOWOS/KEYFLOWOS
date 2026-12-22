@@ -168,26 +168,19 @@ export function useKeyboardShortcuts(legacyGroups?: LegacyShortcutGroup[], _enab
 
       const key = e.key.toLowerCase();
 
-      // Check global shortcuts first
+      // Check ownedBy global shortcuts first (e.g. KeyAgent owns Cmd/Ctrl+K and Cmd/Ctrl+J)
       for (const shortcut of SHORTCUTS) {
+        if (!shortcut.ownedBy) continue;
         const keyMatch = shortcut.key.toLowerCase() === key;
         const modifierMatch = shortcut.modifier === modifier || (!shortcut.modifier && !modifier);
-        const isQuestionMark = shortcut.key === "?" && e.key === "?";
-
-        if ((keyMatch || isQuestionMark) && modifierMatch) {
+        if (keyMatch && modifierMatch) {
           e.preventDefault();
-          // Its owner answers it (kept from the browser here too, so a route without the owner, such as onboarding,
-          // does not hand Ctrl+K to the browser); nor is it a page's shortcut.
-          if (shortcut.ownedBy) return;
-          const now = Date.now();
-          if (shortcut.category === "Navigation" && now - lastNavTime.current < 100) continue;
-          lastNavTime.current = now;
-          shortcut.handler();
           return;
         }
       }
 
-      // Check legacy page-specific shortcuts
+      // Check page-specific shortcuts before generic global shortcuts (FU-SOT-SHORTCUT-NUMBER:
+      // pages that bind Cmd/Ctrl+1..5 to their tabs must not be shadowed by global Cmd+1..3).
       const groups = legacyRef.current;
       if (groups) {
         for (const group of groups) {
@@ -202,6 +195,23 @@ export function useKeyboardShortcuts(legacyGroups?: LegacyShortcutGroup[], _enab
               return;
             }
           }
+        }
+      }
+
+      // Fall back to global shortcuts
+      for (const shortcut of SHORTCUTS) {
+        if (shortcut.ownedBy) continue;
+        const keyMatch = shortcut.key.toLowerCase() === key;
+        const modifierMatch = shortcut.modifier === modifier || (!shortcut.modifier && !modifier);
+        const isQuestionMark = shortcut.key === "?" && e.key === "?";
+
+        if ((keyMatch || isQuestionMark) && modifierMatch) {
+          e.preventDefault();
+          const now = Date.now();
+          if (shortcut.category === "Navigation" && now - lastNavTime.current < 100) continue;
+          lastNavTime.current = now;
+          shortcut.handler();
+          return;
         }
       }
     };

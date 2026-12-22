@@ -67,6 +67,39 @@ export function directOpenAiNotConfigured(): ServiceUnavailableException {
  */
 type AiResponseMode = 'user_text' | 'structured_json';
 
+export interface ActionSubCallContext {
+  /** RND-P §5.2 bound (a): non-billable sub-calls are permitted ONLY after a verified prior credit check passed in the same user action. */
+  parentCreditCheckPassed: boolean;
+  parentFeature?: string;
+}
+
+export interface AiCostAttributionMetadata {
+  billingClass: 'billable' | 'system_background' | 'action_subcall';
+  billable: boolean;
+  parentFeature?: string;
+  postCreditLimitBackground: boolean;
+  creditsUsedInPeriod: number | null;
+  creditsLimitInPeriod: number | null;
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+  estimatedCostUsd: number;
+}
+
+export interface AiCostBreakdown {
+  billableCostUsd: number;
+  billableTokens: number;
+  nonBillableSystemCostUsd: number;
+  nonBillableSystemTokens: number;
+  nonBillableSystemCalls: number;
+  actionSubCallCostUsd: number;
+  actionSubCallTokens: number;
+  actionSubCallCount: number;
+  postCreditLimitBackgroundCostUsd: number;
+  postCreditLimitBackgroundTokens: number;
+  postCreditLimitBackgroundCalls: number;
+}
+
 interface AiCallOptions {
   businessId: string;
   userId?: string;
@@ -86,6 +119,8 @@ interface AiCallOptions {
   actorAuthority?: ActorAuthorityLevel;
   /** Optional untrusted operationId field — if supplied and unequal to feature, rejected fail-closed. */
   operationId?: string;
+  /** D-414 Ruling #1 (OQ-RND-P-01): mark extra model sub-calls within a single already-charged user action as non-billable while tracking full token & USD cost. */
+  actionSubCall?: ActionSubCallContext;
 }
 
 interface AiCallResult {
@@ -101,7 +136,7 @@ interface AiCallResult {
   };
 }
 
-interface UsageSummary {
+export interface UsageSummary {
   currentPlan: string;
   creditsUsed: number;
   creditsLimit: number;
@@ -111,6 +146,7 @@ interface UsageSummary {
   overageCost: number;
   overageCurrency: string;
   totalEstimatedCost: number;
+  costBreakdown: AiCostBreakdown;
   periodStart: Date;
   periodEnd: Date;
   byFeature: Array<{ feature: string; credits: number; calls: number; cost: number }>;
@@ -410,9 +446,24 @@ export class AiUsageService {
 
     this.checkRateLimit(businessId);
 
-    const creditCost = AI_CREDIT_COSTS[feature] || 1;
+    const actionSubCall = options.actionSubCall;
+    if (actionSubCall !== undefined && actionSubCall.parentCreditCheckPassed !== true) {
+      throw new ForbiddenException(
+        'Non-billable AI action sub-call requires a verified prior credit check in the same request (RND-P bound a).',
+      );
+    }
 
-    await this.assertCreditsFor(businessId, feature, creditCost);
+    const isActionSubCall = actionSubCall?.parentCreditCheckPassed === true;
+    const creditCost = isActionSubCall ? 0 : AI_CREDIT_COSTS[feature] || 1;
+    let backgroundCreditSnapshot:
+      | { postCreditLimitBackground: boolean; creditsUsedInPeriod: number | null; creditsLimitInPeriod: number | null }
+      | undefined;
+    if (!isActionSubCall) {
+      await this.assertCreditsFor(businessId, feature, creditCost);
+      if (!isBillableAiFeature(feature)) {
+        backgroundCreditSnapshot = await this.snapshotBackgroundCreditState(businessId, feature);
+      }
+    }
 
     let messages = options.messages;
     let resolvedTemplate: ResolvedTemplate | null = null;
@@ -541,6 +592,12 @@ export class AiUsageService {
         },
         businessId,
         creditCost,
+        isActionSubCall || backgroundCreditSnapshot
+          ? {
+              ...(isActionSubCall ? { actionSubCall } : {}),
+              ...(backgroundCreditSnapshot ? { backgroundCreditSnapshot } : {}),
+            }
+          : undefined,
       ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
 
       return {
@@ -666,6 +723,79 @@ export class AiUsageService {
     };
   }
 
+  private roundUsd(amount: number): number {
+    return Math.round(amount * 1_000_000) / 1_000_000;
+  }
+
+  private computeNonBillableBreakdown(
+    nonBillableRows: Array<{ estimatedCost?: unknown; totalTokens?: number | null; metadata?: unknown }>,
+    billableCostUsd: number,
+    billableTokens: number,
+    totalCostUsd: number,
+    totalTokens: number,
+  ): AiCostBreakdown {
+    let nonBillableSystemCostUsd = 0;
+    let nonBillableSystemTokens = 0;
+    let nonBillableSystemCalls = 0;
+    let actionSubCallCostUsd = 0;
+    let actionSubCallTokens = 0;
+    let actionSubCallCount = 0;
+    let postCreditLimitBackgroundCostUsd = 0;
+    let postCreditLimitBackgroundTokens = 0;
+    let postCreditLimitBackgroundCalls = 0;
+
+    for (const row of nonBillableRows) {
+      const cost = Number(row.estimatedCost ?? 0);
+      const tokens = Number(row.totalTokens ?? 0);
+      const meta =
+        row.metadata && typeof row.metadata === 'object' && !Array.isArray(row.metadata)
+          ? (row.metadata as Record<string, unknown>)
+          : null;
+      const attr =
+        meta?.costAttribution && typeof meta.costAttribution === 'object' && !Array.isArray(meta.costAttribution)
+          ? (meta.costAttribution as Record<string, unknown>)
+          : null;
+
+      if (attr?.billingClass === 'action_subcall') {
+        actionSubCallCostUsd += cost;
+        actionSubCallTokens += tokens;
+        actionSubCallCount += 1;
+      } else {
+        nonBillableSystemCostUsd += cost;
+        nonBillableSystemTokens += tokens;
+        nonBillableSystemCalls += 1;
+        if (attr?.postCreditLimitBackground === true) {
+          postCreditLimitBackgroundCostUsd += cost;
+          postCreditLimitBackgroundTokens += tokens;
+          postCreditLimitBackgroundCalls += 1;
+        }
+      }
+    }
+
+    // If non-billable row scan is empty (e.g. legacy aggregate-only mocks), still derive
+    // non-billable cost & token totals accurately from total - billable.
+    const derivedNonBillableCost = Math.max(0, totalCostUsd - billableCostUsd);
+    const derivedNonBillableTokens = Math.max(0, totalTokens - billableTokens);
+    if (nonBillableRows.length === 0 && derivedNonBillableCost > 0) {
+      nonBillableSystemCostUsd = derivedNonBillableCost;
+      nonBillableSystemTokens = derivedNonBillableTokens;
+    }
+
+    return {
+      billableCostUsd: this.roundUsd(billableCostUsd),
+      billableTokens,
+      nonBillableSystemCostUsd: this.roundUsd(nonBillableSystemCostUsd),
+      nonBillableSystemTokens,
+      nonBillableSystemCalls,
+      actionSubCallCostUsd: this.roundUsd(actionSubCallCostUsd),
+      actionSubCallTokens,
+      actionSubCallCount,
+      postCreditLimitBackgroundCostUsd: this.roundUsd(postCreditLimitBackgroundCostUsd),
+      postCreditLimitBackgroundTokens,
+      postCreditLimitBackgroundCalls,
+    };
+  }
+
   async getUsageSummary(businessId: string): Promise<UsageSummary> {
     const sub = await this.subscriptionsService.getActiveSubscription(businessId);
     const limit = sub.limits.aiCreditsPerMonth;
@@ -673,13 +803,13 @@ export class AiUsageService {
 
     const { periodStart, periodEnd } = this.resolveEntitlementPeriod(sub);
 
-    const [usageAgg, byFeatureRaw, totalCostAgg] = await Promise.all([
+    const [usageAgg, byFeatureRaw, totalCostAgg, nonBillableRows] = await Promise.all([
       this.prisma.client.aiUsageLog.aggregate({
         // L4-P1 (F229): Customer credit allowance and overage MUST only count
         // billable customer features, matching checkCredits() — never internal
         // SYSTEM_AI_FEATURES like semantic_embedding.
         where: { businessId, createdAt: { gte: periodStart }, billable: true },
-        _sum: { creditsUsed: true, estimatedCost: true },
+        _sum: { creditsUsed: true, estimatedCost: true, totalTokens: true },
       }),
       this.prisma.client.aiUsageLog.groupBy({
         by: ['feature'],
@@ -689,12 +819,30 @@ export class AiUsageService {
       }),
       this.prisma.client.aiUsageLog.aggregate({
         where: { businessId, createdAt: { gte: periodStart } },
-        _sum: { estimatedCost: true },
+        _sum: { estimatedCost: true, totalTokens: true },
       }),
+      typeof this.prisma.client.aiUsageLog.findMany === 'function'
+        ? this.prisma.client.aiUsageLog.findMany({
+            where: { businessId, createdAt: { gte: periodStart }, billable: false },
+            select: { estimatedCost: true, totalTokens: true, metadata: true },
+            orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+            take: 5000,
+          })
+        : Promise.resolve([]),
     ]);
 
     const creditsUsed = usageAgg._sum.creditsUsed ?? 0;
+    const billableEstimatedCost = Number(usageAgg._sum.estimatedCost ?? 0);
+    const billableTokens = Number(usageAgg._sum.totalTokens ?? 0);
     const totalEstimatedCost = Number(totalCostAgg._sum.estimatedCost ?? 0);
+    const totalTokens = Number(totalCostAgg._sum.totalTokens ?? 0);
+    const costBreakdown = this.computeNonBillableBreakdown(
+      Array.isArray(nonBillableRows) ? nonBillableRows : [],
+      billableEstimatedCost,
+      billableTokens,
+      totalEstimatedCost,
+      totalTokens,
+    );
 
     const overageCredits = isUnlimited ? 0 : Math.max(0, creditsUsed - limit);
     const currency = sub.subscription?.currency || 'TTD';
@@ -725,10 +873,38 @@ export class AiUsageService {
       overageCost: Math.round(overageCost * 100) / 100,
       overageCurrency: currency,
       totalEstimatedCost: Math.round(totalEstimatedCost * 10000) / 10000,
+      costBreakdown,
       periodStart,
       periodEnd,
       byFeature,
       budget,
+    };
+  }
+
+  /**
+   * D-414 Rulings #1 & #2 (OQ-RND-P-01 / OQ-RND-P-02): dedicated cost-attribution
+   * summary separating billable user actions, non-billable multi-call sub-calls,
+   * normal background system calls, and post-credit-limit background AI spend.
+   */
+  async getCostAttributionSummary(businessId: string): Promise<
+    AiCostBreakdown & {
+      periodStart: Date;
+      periodEnd: Date;
+      totalEstimatedCostUsd: number;
+      totalTokens: number;
+    }
+  > {
+    const summary = await this.getUsageSummary(businessId);
+    const totalTokens =
+      summary.costBreakdown.billableTokens +
+      summary.costBreakdown.nonBillableSystemTokens +
+      summary.costBreakdown.actionSubCallTokens;
+    return {
+      periodStart: summary.periodStart,
+      periodEnd: summary.periodEnd,
+      totalEstimatedCostUsd: summary.totalEstimatedCost,
+      totalTokens,
+      ...summary.costBreakdown,
     };
   }
 
@@ -863,6 +1039,7 @@ export class AiUsageService {
     request: Omit<GatewayRequest, 'businessId' | 'taskCategory' | 'operationId'> & {
       taskCategory?: TaskCategory;
       operationId?: string;
+      actionSubCall?: ActionSubCallContext;
     },
   ): Promise<GatewayResponse> {
     // U05-R1 Steps 4-11: Bind trusted operation from server-side `feature` param,
@@ -890,8 +1067,26 @@ export class AiUsageService {
 
     this.checkRateLimit(businessId);
 
-    const creditCost = AI_CREDIT_COSTS[feature] || 1;
-    await this.assertCreditsFor(businessId, feature, creditCost);
+    // D-414 Ruling #1 (OQ-RND-P-01 / RND-P §5.2 bound a): extra model calls inside a single
+    // user action may be logged as non-billable sub-calls ONLY when a prior credit check passed.
+    const actionSubCall = request.actionSubCall;
+    if (actionSubCall !== undefined && actionSubCall.parentCreditCheckPassed !== true) {
+      throw new ForbiddenException(
+        'Non-billable AI action sub-call requires a verified prior credit check in the same request (RND-P bound a).',
+      );
+    }
+
+    const isActionSubCall = actionSubCall?.parentCreditCheckPassed === true;
+    const creditCost = isActionSubCall ? 0 : AI_CREDIT_COSTS[feature] || 1;
+    let backgroundCreditSnapshot:
+      | { postCreditLimitBackground: boolean; creditsUsedInPeriod: number | null; creditsLimitInPeriod: number | null }
+      | undefined;
+    if (!isActionSubCall) {
+      await this.assertCreditsFor(businessId, feature, creditCost);
+      if (!isBillableAiFeature(feature)) {
+        backgroundCreditSnapshot = await this.snapshotBackgroundCreditState(businessId, feature);
+      }
+    }
 
     const authorizationGrant = authorizeModelInvocation({
       operationId: feature,
@@ -950,6 +1145,12 @@ export class AiUsageService {
         },
         businessId,
         creditCost,
+        isActionSubCall || backgroundCreditSnapshot
+          ? {
+              ...(isActionSubCall ? { actionSubCall } : {}),
+              ...(backgroundCreditSnapshot ? { backgroundCreditSnapshot } : {}),
+            }
+          : undefined,
       ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
       return response;
     } catch (error: any) {
@@ -1449,6 +1650,50 @@ export class AiUsageService {
   // blocked by logging hiccups.
   // ---------------------------------------------------------------------------
 
+  private resolveEstimatedCostUsd(
+    explicitCost: number | undefined,
+    model: string | undefined,
+    promptTokens: number,
+    completionTokens: number,
+  ): number {
+    if (typeof explicitCost === 'number' && Number.isFinite(explicitCost) && explicitCost >= 0) {
+      return this.roundUsd(explicitCost);
+    }
+    if (promptTokens <= 0 && completionTokens <= 0) {
+      return 0;
+    }
+    const rates = priceFor(model || 'gpt-4o-mini');
+    const computed = (promptTokens / 1000) * rates.input + (completionTokens / 1000) * rates.output;
+    return this.roundUsd(computed);
+  }
+
+  private async snapshotBackgroundCreditState(
+    businessId: string,
+    feature: string,
+  ): Promise<{
+    postCreditLimitBackground: boolean;
+    creditsUsedInPeriod: number | null;
+    creditsLimitInPeriod: number | null;
+  }> {
+    try {
+      const verdict = await this.checkCredits(businessId, 1);
+      return {
+        postCreditLimitBackground: !verdict.isUnlimited && verdict.remaining <= 0,
+        creditsUsedInPeriod: verdict.used,
+        creditsLimitInPeriod: verdict.limit,
+      };
+    } catch (err: unknown) {
+      this.logger.warn(
+        `Post-credit-limit background cost attribution lookup failed for ${feature}: ${err instanceof Error ? err.message : String(err)}`,
+      );
+      return {
+        postCreditLimitBackground: false,
+        creditsUsedInPeriod: null,
+        creditsLimitInPeriod: null,
+      };
+    }
+  }
+
   private async persistUsageLog(
     data: {
       businessId: string;
@@ -1469,17 +1714,65 @@ export class AiUsageService {
     },
     businessId: string,
     creditCost: number,
+    options?: {
+      actionSubCall?: ActionSubCallContext;
+      backgroundCreditSnapshot?: {
+        postCreditLimitBackground: boolean;
+        creditsUsedInPeriod: number | null;
+        creditsLimitInPeriod: number | null;
+      };
+    },
   ): Promise<void> {
     // Classified HERE, at the single write site, rather than by each caller.
     // Every track* method funnels through this function, so a new AI feature
     // cannot be added to the product and silently land in the customer's
     // allowance because its author did not know the distinction existed.
-    const billable = isBillableAiFeature(data.feature);
+    const isActionSubCall = options?.actionSubCall?.parentCreditCheckPassed === true;
+    const billable = isActionSubCall ? false : isBillableAiFeature(data.feature);
+    const creditsUsed = isActionSubCall ? 0 : data.creditsUsed;
+
+    // Preserve exact metadata shape for standard billable calls (R0 bound spec),
+    // and attach structured D-414 costAttribution metadata to every non-billable
+    // row (multi-call action sub-calls and background system calls, including
+    // post-credit-limit background AI tracking).
+    let finalMetadata = data.metadata;
+    if (!billable) {
+      const baseMeta =
+        data.metadata && typeof data.metadata === 'object' && !Array.isArray(data.metadata)
+          ? (data.metadata as Record<string, unknown>)
+          : {};
+      const snap = options?.backgroundCreditSnapshot;
+      const costAttribution: AiCostAttributionMetadata = {
+        billingClass: isActionSubCall ? 'action_subcall' : 'system_background',
+        billable: false,
+        ...(options?.actionSubCall?.parentFeature ? { parentFeature: options.actionSubCall.parentFeature } : {}),
+        postCreditLimitBackground: !isActionSubCall && Boolean(snap?.postCreditLimitBackground),
+        creditsUsedInPeriod: snap?.creditsUsedInPeriod ?? null,
+        creditsLimitInPeriod: snap?.creditsLimitInPeriod ?? null,
+        promptTokens: data.promptTokens,
+        completionTokens: data.completionTokens,
+        totalTokens: data.totalTokens,
+        estimatedCostUsd: this.roundUsd(data.estimatedCost),
+      };
+      finalMetadata = {
+        ...baseMeta,
+        costAttribution,
+      };
+    }
+
+    const enrichedData = {
+      ...data,
+      creditsUsed,
+      billable,
+      metadata: finalMetadata,
+    };
 
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        await this.prisma.client.aiUsageLog.create({ data: { ...data, billable } as any });
-        await this.checkAlertThresholds(businessId, creditCost);
+        await this.prisma.client.aiUsageLog.create({ data: enrichedData as any });
+        if (billable) {
+          await this.checkAlertThresholds(businessId, creditCost);
+        }
         return;
       } catch (err: any) {
         this.logger.error(
@@ -1552,6 +1845,10 @@ export class AiUsageService {
   }): Promise<void> {
     const feature = opts.feature || 'key_cortex';
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
+    const promptTokens = opts.promptTokens ?? opts.tokensUsed ?? 0;
+    const completionTokens = opts.completionTokens ?? 0;
+    const totalTokens = opts.tokensUsed ?? promptTokens + completionTokens;
+    const estimatedCost = this.resolveEstimatedCostUsd(opts.cost, opts.model, promptTokens, completionTokens);
     await this.persistUsageLog(
       {
         businessId: opts.businessId,
@@ -1559,10 +1856,10 @@ export class AiUsageService {
         feature,
         model: opts.model,
         provider: 'openai',
-        promptTokens: opts.promptTokens ?? opts.tokensUsed ?? 0,
-        completionTokens: opts.completionTokens ?? 0,
-        totalTokens: opts.tokensUsed ?? (opts.promptTokens ?? 0) + (opts.completionTokens ?? 0),
-        estimatedCost: opts.cost ?? 0,
+        promptTokens,
+        completionTokens,
+        totalTokens,
+        estimatedCost,
         creditsUsed: creditCost,
         latencyMs: opts.durationMs,
         taskCategory: 'general',
@@ -1583,6 +1880,8 @@ export class AiUsageService {
   }): Promise<void> {
     const feature = opts.feature || 'key_cortex';
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
+    const promptTokens = opts.tokensUsed ?? 0;
+    const estimatedCost = this.resolveEstimatedCostUsd(opts.costUsd, opts.model, promptTokens, 0);
     await this.persistUsageLog(
       {
         businessId: opts.businessId,
@@ -1590,10 +1889,10 @@ export class AiUsageService {
         feature,
         model: opts.model,
         provider: 'openai',
-        promptTokens: opts.tokensUsed ?? 0,
+        promptTokens,
         completionTokens: 0,
-        totalTokens: opts.tokensUsed ?? 0,
-        estimatedCost: opts.costUsd ?? 0,
+        totalTokens: promptTokens,
+        estimatedCost,
         creditsUsed: creditCost,
         taskCategory: 'general',
         metadata: opts.metadata,
@@ -1616,6 +1915,12 @@ export class AiUsageService {
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
     const promptTokens = opts.inputTokens ?? 0;
     const completionTokens = opts.outputTokens ?? 0;
+    const estimatedCost = this.resolveEstimatedCostUsd(
+      opts.estimatedCost,
+      opts.model,
+      promptTokens,
+      completionTokens,
+    );
     await this.persistUsageLog(
       {
         businessId: opts.businessId,
@@ -1626,7 +1931,7 @@ export class AiUsageService {
         promptTokens,
         completionTokens,
         totalTokens: promptTokens + completionTokens,
-        estimatedCost: 0,
+        estimatedCost,
         creditsUsed: creditCost,
         taskCategory: 'extraction',
       },
@@ -1653,6 +1958,7 @@ export class AiUsageService {
         where: {
           businessId,
           createdAt: { gte: startOfMonth },
+          billable: true,
         },
         _sum: { creditsUsed: true },
       });

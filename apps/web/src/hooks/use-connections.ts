@@ -76,7 +76,7 @@ export function useConnections() {
       cache.data = data;
       cache.ts = Date.now();
       if (mounted.current) setState(data);
-    } catch {
+    } catch (__nfErr) { console.warn(`[use-connections] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       if (mounted.current) setState((s) => ({ ...s, loading: false }));
     }
   }, []);

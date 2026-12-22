@@ -57,20 +57,26 @@ export class MailchimpConnector implements IConnector {
   }
 
   async healthCheck(businessId: string): Promise<ConnectorHealth> {
-    const apiKey =
-      (await this.credentials.readCredential(businessId, CONNECTOR_TYPE, 'apiKey', 'mailchimpApiKey')) ||
-      process.env.MAILCHIMP_API_KEY;
+    const ownApiKey = await this.credentials.readCredential(businessId, CONNECTOR_TYPE, 'apiKey', 'mailchimpApiKey');
+    const hasOwnKey = Boolean(ownApiKey?.trim());
+    const hasPlatformKey = Boolean(process.env.MAILCHIMP_API_KEY?.trim());
     const accountName = await this.credentials.readCredential(businessId, CONNECTOR_TYPE, 'accountName', 'mailchimpAccount');
     const stored = await this.getConnectorStatus(businessId);
+    const credentialSource: ConnectorHealth['credentialSource'] = hasOwnKey
+      ? 'business'
+      : hasPlatformKey
+        ? 'platform'
+        : 'none';
     return {
-      status: apiKey ? 'connected' : 'disconnected',
+      status: hasOwnKey ? 'connected' : 'disconnected',
+      credentialSource,
       lastSyncAt: stored?.lastSyncAt ?? null,
       lastErrorAt: stored?.lastErrorAt ?? null,
       lastError: stored?.lastError ?? null,
       errorCount: stored?.errorCount ?? 0,
       syncCount: stored?.syncCount ?? 0,
       connectedAt: stored?.connectedAt ?? null,
-      connectedAccount: apiKey ? (stored?.connectedAccount ?? accountName ?? 'Mailchimp Account') : null,
+      connectedAccount: hasOwnKey ? (stored?.connectedAccount ?? accountName ?? 'Mailchimp Account') : null,
     };
   }
 

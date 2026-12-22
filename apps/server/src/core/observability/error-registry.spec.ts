@@ -131,3 +131,49 @@ describe('ErrorRegistry: snapshot shape', () => {
     expect(errorRegistry).toBeInstanceOf(ErrorRegistry);
   });
 });
+
+describe('RR-ERROR-CAPSULE: reproduction capsule fields and HTTP correlation propagation', () => {
+  it('attaches non-empty release, replica, failureClass, and updates lastCorrelationId on repeats', () => {
+    const reg = new ErrorRegistry();
+    const prismaErr = Object.assign(new Error('Unique constraint failed'), { code: 'P2002' });
+
+    reg.record('http', 'POST /commerce/invoices', prismaErr, { correlationId: 'corr-1' });
+    let entry = reg.snapshot().entries[0];
+    expect(entry.release).toBeTruthy();
+    expect(entry.replica).toBeTruthy();
+    expect(entry.failureClass).toBe('Prisma:P2002');
+    expect(entry.lastCorrelationId).toBe('corr-1');
+
+    reg.record('http', 'POST /commerce/invoices', prismaErr, { correlationId: 'corr-2' });
+    entry = reg.snapshot().entries[0];
+    expect(entry.count).toBe(2);
+    expect(entry.lastCorrelationId).toBe('corr-2');
+  });
+
+  it('GlobalHttpExceptionFilter forwards request correlationId into errorRegistry on 500s', async () => {
+    const { GlobalHttpExceptionFilter } = await import('../filters/http-exception.filter');
+    errorRegistry.reset();
+    const filter = new GlobalHttpExceptionFilter();
+    const statusJson = { status: () => statusJson, json: () => statusJson };
+    const req = {
+      method: 'GET',
+      url: '/api/v1/capsule-probe',
+      route: { path: '/api/v1/capsule-probe' },
+      correlationId: 'corr-http-500',
+    };
+    const host = {
+      switchToHttp: () => ({
+        getResponse: () => statusJson,
+        getRequest: () => req,
+      }),
+    } as any;
+
+    filter.catch(new Error('simulated 500 failure'), host);
+    const snap = errorRegistry.snapshot();
+    expect(snap.entries).toHaveLength(1);
+    expect(snap.entries[0].lastCorrelationId).toBe('corr-http-500');
+    expect(snap.entries[0].release).toBeTruthy();
+    expect(snap.entries[0].replica).toBeTruthy();
+    expect(snap.entries[0].failureClass).toBe('Error');
+  });
+});

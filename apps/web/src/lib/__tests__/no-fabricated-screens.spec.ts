@@ -408,4 +408,51 @@ describe('no component renders invented data', () => {
       `no longer fabricating (or gone) — remove from the list: ${stale.join(', ')}`,
     ).toEqual([]);
   });
+
+  it('no screen or component charts a hardcoded numeric data series (FU-WEB-MONEY-HONESTY / FU-L-070, D-392)', () => {
+    // A component that genuinely fetches data can still fabricate part of its
+    // UI by embedding a literal numeric series in a sparkline or bar chart
+    // (e.g. `[185, 210, 195, 230, 205, 245, avgOrderValue]`,
+    // `const h = [45, 52, 48, 60, 58, 72][i]`, or `sparkData: [3, 5, 4, 7, ...]`).
+    // Catch any 4+ non-sequential numeric literal array passed to sparkData or
+    // mapped/indexed directly into chart bar heights or values.
+    const SERIES_PATTERNS: RegExp[] = [
+      // sparkData: [3, 5, 4, 7, ...]
+      /sparkData\s*:\s*\[\s*\d+(?:\.\d+)?(?:\s*,\s*\d+(?:\.\d+)?){3,}[^\]]*\]/,
+      // [185, 210, 195, 230, ...].map((val, i) => ... height / title / $)
+      /\[\s*\d+(?:\.\d+)?(?:\s*,\s*\d+(?:\.\d+)?){3,}[^\]]*\]\s*\.map\s*\([^)]*\)\s*=>[\s\S]{0,400}(?:height:|maxVal|\$\{)/,
+      // [45, 52, 48, 60, 58, 72][i] near height:
+      /\[\s*\d+(?:\.\d+)?(?:\s*,\s*\d+(?:\.\d+)?){3,}\s*\]\s*\[\s*[a-zA-Z_]\w*\s*\][\s\S]{0,450}height:/,
+    ];
+
+    const isSequentialCounter = (literal: string): boolean => {
+      const nums = (literal.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+      if (nums.length < 4) return true;
+      const fromZero = nums.every((n, idx) => n === idx);
+      const fromOne = nums.every((n, idx) => n === idx + 1);
+      return fromZero || fromOne;
+    };
+
+    const hits: string[] = [];
+    for (const file of walk(APP_DIR)) {
+      const rel = path.relative(WEB_SRC, file).split(path.sep).join('/');
+      if (rel.includes('__tests__/') || /\.(test|spec)\.tsx?$/.test(rel)) continue;
+      if (rel.endsWith('-skeleton.tsx') || rel.includes('/skeleton')) continue;
+      const body = fs.readFileSync(file, 'utf8');
+      for (const pat of SERIES_PATTERNS) {
+        const match = body.match(pat);
+        if (!match) continue;
+        const arrayPart = match[0].match(/\[[^\]]+\]/)?.[0] ?? '';
+        if (isSequentialCounter(arrayPart)) continue;
+        hits.push(rel);
+        break;
+      }
+    }
+
+    expect(
+      hits,
+      'these components render a hardcoded numeric chart or sparkline series instead of real data (D-392)',
+    ).toEqual([]);
+  });
 });
+

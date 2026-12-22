@@ -131,7 +131,7 @@ export default function WebhooksSettingsPage() {
       const res = await fetchWebhooks(businessId);
       if (res.data) setWebhooks(res.data);
       setLoadError(res.data ? null : res.error ?? null);
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setLoading(false);
   }, [businessId]);
 
@@ -160,7 +160,7 @@ export default function WebhooksSettingsPage() {
         // SWEEP-P0-SCOPES (BUG-001): the server's reason (a refusal, a URL that is not public).
         toast.error(res.error || "Failed to create webhook");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to create webhook");
     }
     setWebhookForm({ name: "", url: "", events: "" });
@@ -180,7 +180,7 @@ export default function WebhooksSettingsPage() {
       }
       setWebhooks((prev) => prev.filter((w) => w.id !== webhookId));
       toast.success("Webhook deleted");
-    } catch {
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to delete webhook");
     }
   };
@@ -199,7 +199,7 @@ export default function WebhooksSettingsPage() {
           setDeliveryLogs((prev) => ({ ...prev, [webhookId]: logsRes.data! }));
         }
       }
-    } catch {}
+    } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
     setTestingId(null);
   };
 
@@ -229,7 +229,7 @@ export default function WebhooksSettingsPage() {
         if (res.data) {
           setDeliveryLogs((prev) => ({ ...prev, [webhookId]: res.data! }));
         }
-      } catch {}
+      } catch (__nfErr) { console.warn(`[page] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));}
       setLoadingLogs(null);
     }
   };
@@ -289,17 +289,17 @@ export default function WebhooksSettingsPage() {
       </div>
 
       {loading ? (
-        <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-12 flex items-center justify-center">
+        <div className="bg-muted/40 backdrop-blur border border-border rounded-xl p-12 flex items-center justify-center">
           <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
         </div>
       ) : loadError ? (
-        <div role="alert" className="bg-white/5 backdrop-blur border border-red-500/20 rounded-xl p-8 text-center">
+        <div role="alert" className="bg-muted/40 backdrop-blur border border-red-500/20 rounded-xl p-8 text-center">
           <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-3" />
           <h3 className="text-sm font-semibold mb-1">Webhooks are not available to you</h3>
           <p className="text-sm text-muted-foreground">{loadError}</p>
         </div>
       ) : webhooks.length === 0 ? (
-        <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-12 text-center">
+        <div className="bg-muted/40 backdrop-blur border border-border rounded-xl p-12 text-center">
           <Webhook className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
           <h3 className="text-lg font-semibold mb-1">No webhooks configured</h3>
           <p className="text-sm text-muted-foreground mb-4">
@@ -323,7 +323,7 @@ export default function WebhooksSettingsPage() {
                 key={webhook.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white/5 backdrop-blur border border-white/10 rounded-xl overflow-hidden"
+                className="bg-muted/40 backdrop-blur border border-border rounded-xl overflow-hidden"
               >
                 <div className="p-4">
                   <div className="flex items-start justify-between mb-3">
@@ -336,7 +336,7 @@ export default function WebhooksSettingsPage() {
                           className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-medium ${
                             webhook.isActive
                               ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"
-                              : "bg-white/5 text-muted-foreground border border-white/10"
+                              : "bg-muted/40 text-muted-foreground border border-border"
                           }`}
                         >
                           <div className={`w-1.5 h-1.5 rounded-full ${webhook.isActive ? "bg-emerald-400" : "bg-muted-foreground"}`} />
@@ -358,7 +358,7 @@ export default function WebhooksSettingsPage() {
                     <div className="flex items-center gap-1 ml-2">
                       <button
                         onClick={() => handleToggle(webhook.id, webhook.isActive)}
-                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/10 transition-colors min-w-[32px] min-h-[32px] flex items-center justify-center"
+                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors min-w-[32px] min-h-[32px] flex items-center justify-center"
                         title={webhook.isActive ? "Pause" : "Activate"}
                       >
                         <Power className="w-3.5 h-3.5" />
@@ -366,7 +366,7 @@ export default function WebhooksSettingsPage() {
                       <button
                         onClick={() => handleTest(webhook.id)}
                         disabled={testingId === webhook.id}
-                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/10 transition-colors min-w-[32px] min-h-[32px] flex items-center justify-center disabled:opacity-40"
+                        className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors min-w-[32px] min-h-[32px] flex items-center justify-center disabled:opacity-40"
                         title="Send Test Event"
                       >
                         {testingId === webhook.id ? (
@@ -412,7 +412,7 @@ export default function WebhooksSettingsPage() {
                     {webhook.events.map((event) => (
                       <span
                         key={event}
-                        className="text-[10px] font-medium uppercase px-2 py-0.5 rounded-full bg-white/10 text-muted-foreground"
+                        className="text-[10px] font-medium uppercase px-2 py-0.5 rounded-full bg-muted/60 text-muted-foreground"
                       >
                         {event}
                       </span>
@@ -425,7 +425,7 @@ export default function WebhooksSettingsPage() {
                       <p className="text-[11px] text-amber-400">
                         Signing secret: only members with settings admin can see it again, and only for a webhook whose events they can read.
                       </p>
-                      <div className="flex items-center gap-2 bg-white/5 rounded-lg px-3 py-1.5">
+                      <div className="flex items-center gap-2 bg-muted/40 rounded-lg px-3 py-1.5">
                         <span className="text-xs text-muted-foreground shrink-0">Secret:</span>
                         <code className="text-xs font-mono flex-1 truncate">
                           {showSecrets.has(webhook.id)
@@ -453,7 +453,7 @@ export default function WebhooksSettingsPage() {
                     )}
                     <button
                       onClick={() => handleExpand(webhook.id)}
-                      className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1.5 rounded-lg hover:bg-white/5 min-h-[32px]"
+                      className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1.5 rounded-lg hover:bg-muted/60 min-h-[32px]"
                     >
                       <Activity className="w-3 h-3" />
                       Deliveries
@@ -516,7 +516,7 @@ export default function WebhooksSettingsPage() {
         </div>
       )}
 
-      <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-4">
+      <div className="bg-muted/40 backdrop-blur border border-border rounded-xl p-4">
         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
           Delivery Guarantees
         </h3>
@@ -534,7 +534,7 @@ export default function WebhooksSettingsPage() {
                 {g.events.map((event) => (
                   <span
                     key={event}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-muted-foreground"
+                    className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-muted/40 border border-border text-muted-foreground"
                   >
                     {event}
                   </span>
@@ -559,7 +559,7 @@ export default function WebhooksSettingsPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-slate-900 border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto"
+              className="bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold">Add Webhook</h3>
@@ -620,7 +620,7 @@ export default function WebhooksSettingsPage() {
                                 className={`text-[10px] font-mono px-2 py-0.5 rounded border transition-colors min-h-[28px] ${
                                   selected
                                     ? "bg-[hsl(var(--kf-accent1)_/_0.15)] border-[hsl(var(--kf-accent1)_/_0.4)] text-foreground"
-                                    : "bg-white/5 border-white/10 text-muted-foreground hover:bg-white/10 hover:text-foreground"
+                                    : "bg-muted/40 border-border text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                                 }`}
                               >
                                 {selected ? "\u2713" : "+"} {event}

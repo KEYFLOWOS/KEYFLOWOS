@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
@@ -124,7 +126,7 @@ export class KeyCortexSessionService {
     if (cached) {
       try {
         return JSON.parse(cached) as CortexSession;
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-session.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         this.logger.warn(`[findSession] Cache corruption for session=${sessionId}`);
       }
     }
@@ -344,7 +346,7 @@ export class KeyCortexSessionService {
             this.SESSION_TTL,
             JSON.stringify(session),
           );
-        } catch {
+        } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-session.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
           // Ignore cache update failures
         }
       }

@@ -1,4 +1,5 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { BUSINESS_INTELLIGENCE_PORT } from '../../core/ports/business-intelligence.port';
 import { IntelligenceController } from './intelligence.controller';
 import { BusinessIntelligenceController } from './business-intelligence.controller';
 import { RulesService } from './rules.service';
@@ -15,6 +16,7 @@ import { TemporalFlowModule } from '../temporal-flow/temporal-flow.module';
 import { BusinessGenomeModule } from '../business-genome/business-genome.module';
 import { BusinessAssetsModule } from '../business-assets/business-assets.module';
 
+@Global()
 @Module({
   imports: [BlueprintModule, TemporalFlowModule, BusinessGenomeModule, BusinessAssetsModule],
   controllers: [IntelligenceController, BusinessIntelligenceController, KeyExecutiveModeController],
@@ -26,6 +28,7 @@ import { BusinessAssetsModule } from '../business-assets/business-assets.module'
     ScheduledScansService,
     EntityResolverService,
     BusinessIntelligenceService,
+    { provide: BUSINESS_INTELLIGENCE_PORT, useExisting: BusinessIntelligenceService },
     KeyExecutiveModeService,
   ],
   exports: [
@@ -36,6 +39,7 @@ import { BusinessAssetsModule } from '../business-assets/business-assets.module'
     ScheduledScansService,
     EntityResolverService,
     BusinessIntelligenceService,
+    BUSINESS_INTELLIGENCE_PORT,
     KeyExecutiveModeService,
   ],
 })

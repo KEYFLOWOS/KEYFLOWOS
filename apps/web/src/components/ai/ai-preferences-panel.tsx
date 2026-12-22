@@ -152,7 +152,7 @@ export function AiPreferencesPanel() {
       const res = await fetchAiMemory(biz);
       if (res.data) setMemories(res.data.memories);
       else if (res.error) toast.error(res.error);
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-preferences-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to load AI preferences");
     } finally {
       setLoading(false);
@@ -169,7 +169,7 @@ export function AiPreferencesPanel() {
         if (cancelled) return;
         if (res.data) setMemories(res.data.memories);
         else if (res.error) toast.error(res.error);
-      } catch {
+      } catch (__nfErr) { console.warn(`[ai-preferences-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
         if (!cancelled) toast.error("Failed to load AI preferences");
       } finally {
         if (!cancelled) setLoading(false);
@@ -207,7 +207,7 @@ export function AiPreferencesPanel() {
           toast.success("Preference saved");
         }
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-preferences-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to save preference");
     } finally {
       setSaving(false);
@@ -229,7 +229,7 @@ export function AiPreferencesPanel() {
         });
         toast.success("Added");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-preferences-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to add item");
     } finally {
       setSaving(false);
@@ -245,7 +245,7 @@ export function AiPreferencesPanel() {
       if (delRes.error) { toast.error(delRes.error); return; }
       setMemories(prev => prev.filter(m => !(m.category === category && m.key === key)));
       toast.success("Removed");
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-preferences-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to remove item");
     } finally {
       setSaving(false);
@@ -264,7 +264,7 @@ export function AiPreferencesPanel() {
       } else {
         toast.error(res.error || "Failed to analyze patterns");
       }
-    } catch {
+    } catch (__nfErr) { console.warn(`[ai-preferences-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       toast.error("Failed to analyze patterns");
     } finally {
       setSummarizing(false);
@@ -287,7 +287,7 @@ export function AiPreferencesPanel() {
       <div>
         <h2 className="text-sm font-semibold text-foreground/80 mb-1">AI Preferences</h2>
         <p className="text-xs text-muted-foreground/60 mb-4">
-          Teach your AI copilot how you prefer to work. These preferences shape recommendations, communication style, and planning decisions.
+          Teach your AI Assistant how you prefer to work. These preferences shape recommendations, communication style, and planning decisions.
         </p>
       </div>
 

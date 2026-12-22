@@ -1,4 +1,5 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Global, Module, forwardRef } from '@nestjs/common';
+import { COMMERCE_INVOICE_PORT, GMAIL_PORT } from '../../core/ports/commerce-structure-ports';
 import { CommerceController } from './commerce.controller';
 import { AccountingController } from './accounting.controller';
 import { CommerceAiController } from './commerce-ai.controller';
@@ -7,6 +8,7 @@ import { FinancialCopilotController } from './financial-copilot.controller';
 import { RecurringInvoiceController } from './recurring-invoice.controller';
 import { CommerceService } from './commerce.service';
 import { CommerceStatsService } from './commerce-stats.service';
+import { CommerceStatsCacheListener } from './commerce-stats-cache.listener';
 import { InvoiceWorkflowService } from './invoice-workflow.service';
 import { InvoiceOverdueScheduler } from './invoice-overdue.scheduler';
 import { QuoteStaleScheduler } from './quote-stale.scheduler';
@@ -64,6 +66,7 @@ import { ReadyToSendController } from './ready-to-send.controller';
 import { ReadyToSendService } from './ready-to-send.service';
 import type { NotificationsModule as NotificationsModuleType } from '../notifications/notifications.module';
 
+@Global()
 @Module({
   imports: [
     forwardRef(() => CrmModule),
@@ -77,7 +80,6 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
     TimeTrackingModule,
     forwardRef(() => AiModule),
     CatalogModule,
-    forwardRef(() => FinanceModule),
     // Registers DocumentTemplateController itself. This module ALSO listed that
     // controller in its own `controllers` array, so Nest mapped all five of its
     // routes twice and built two instances of it. Express serves whichever was
@@ -96,8 +98,10 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
   controllers: [CommerceController, AccountingController, CommerceAiController, CommerceInsightsController, FinancialCopilotController, RecurringInvoiceController, RevenueActionController, RevenueReportingController, RevenueIntelligenceController, LeverageController, DriveIntakeController, ReadyToSendController],
   providers: [
     CommerceService,
+    { provide: COMMERCE_INVOICE_PORT, useExisting: CommerceService },
     ReadyToSendService,
     CommerceStatsService,
+    CommerceStatsCacheListener,
     InvoiceWorkflowService,
     InvoiceOverdueScheduler,
     QuoteStaleScheduler,
@@ -107,6 +111,7 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
     RecurringInvoiceService,
     InvoiceReceiptBuilderService,
     GmailService,
+    { provide: GMAIL_PORT, useExisting: GmailService },
     FinancialCopilotService,
     FinancialBriefingSchedulerService,
     LandedCostEngine,
@@ -139,10 +144,12 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
   ],
   exports: [
     CommerceService,
+    COMMERCE_INVOICE_PORT,
     CommerceStatsService,
     InvoiceWorkflowService,
     RecurringInvoiceService,
     GmailService,
+    GMAIL_PORT,
     FinancialCopilotService,
     LandedCostEngine,
     MarginAnalysisService,

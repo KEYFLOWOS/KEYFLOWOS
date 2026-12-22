@@ -48,7 +48,7 @@ const SERVICE = {
   quantity: 1,
 } as CartItem;
 
-function renderToSchedule(onSubmit: ReturnType<typeof vi.fn>) {
+function renderToSchedule(onSubmit: Parameters<typeof CheckoutFlow>[0]["onSubmit"]) {
   const view = render(
     <CheckoutFlow
       business={business}

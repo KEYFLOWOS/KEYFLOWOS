@@ -1,3 +1,5 @@
+import { Logger as __KfNfLogger } from '@nestjs/common';
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import type { ContactEventType } from '@keyflow/shared';
@@ -465,7 +467,7 @@ export class RevenueEventListener {
           select: { id: true },
         });
         return contact?.id ?? null;
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[revenue-event.listener] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         return null;
       }
     });
@@ -582,7 +584,7 @@ export class RevenueEventListener {
           select: { contactId: true },
         });
         return inv?.contactId ?? null;
-      } catch {
+      } catch (__nfErr) { __kfNfLogger.warn(`[revenue-event.listener] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         return null;
       }
     });

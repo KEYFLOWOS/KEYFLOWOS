@@ -51,7 +51,7 @@ export function AdvancedEditorPanel({ onGenomeUpdate }: AdvancedEditorPanelProps
     let parsed: Record<string, unknown>;
     try {
       parsed = JSON.parse(raw);
-    } catch {
+    } catch (__nfErr) { console.warn(`[advanced-editor-panel] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
       return;
     }
 

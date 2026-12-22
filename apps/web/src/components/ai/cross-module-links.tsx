@@ -129,7 +129,7 @@ function LinkSection({
               <span className={`text-[9px] font-medium ${STATUS_COLORS[item.status] || "text-muted-foreground/50"}`}>
                 {item.status}
               </span>
-              <ExternalLink className="w-3 h-3 text-muted-foreground/30 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <ExternalLink className="w-3 h-3 text-muted-foreground/30 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity" />
             </div>
           </button>
         ))}
