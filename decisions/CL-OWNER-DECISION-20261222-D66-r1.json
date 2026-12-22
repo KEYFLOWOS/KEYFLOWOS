@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-22T10:09:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261222-D66-r1",
+ "alias": "LC-D66",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-22 06:09 America/Port_of_Spain (live)",
+   "question": "Claude asked (06:06 update): (1) the 93 O*NET 'All Other' codes with no task statements: alias each to its nearest certified sibling (recommended), exclude them, or write them as variants; (2) the correction pass on the CORRECTIONS list: run it now (recommended) or not at all; (3) who may read research participants' stored answers; (4) child data on school runs (L029 SLOT-CAPACITY support need, L150 INCIDENT behaviour record). Claude gave a recommendation only for (1) and (2).",
+   "verbatim": "Proceed as recommended"
+  }
+ ],
+ "basis": "LC-D65 (decisions/CL-OWNER-DECISION-20261218-D65-r1.json); scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierCAll; the 93 tier C codes with no O*NET task statements (tools/lean_queue.py output after ledger A566).",
+ "decision": {
+  "LC-D66a": "The 93 O*NET 'All Other' codes that have no O*NET task statements are covered by alias: each maps to its nearest certified O*NET sibling (same detailed or broad SOC group where one is certified), recorded in an alias map with its relation, the sibling's certifying ledger and the reason for the choice. No lean dossier is written for them. The map gets an independent review and a recording ledger like any other lane output.",
+  "LC-D66b": "The correction pass on the lane's correction list runs now: conflicting certified ratings are settled to one rule and the minority rows are corrected by superseding revisions (reviewed and recorded as usual); factual and wording errors in certified dossiers are corrected the same way; process defects are recorded as errata without rewriting history (no Drive file is edited or overwritten; past commits are not rewritten).",
+  "LC-D66c": "Questions (3) research participants' stored answers and (4) child data on school runs were not answered; they stay open, and no rating may rest on them."
+ },
+ "enforcement": [
+  "tools/lean_queue.py",
+  "tools/lane_check.py"
+ ]
+}

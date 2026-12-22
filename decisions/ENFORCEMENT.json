@@ -565,6 +565,14 @@
     "tests/test_lc_d65.py"
    ],
    "note": "LC-D65: the newest lane allocation (scope/CL-LANE-ALLOCATION-20261218-r2.json) adds every remaining O*NET tier C code as tierCAll; lane_check refuses a new dossier whose code is in no Claude list (CODE_NOT_CLAUDE_LANE) and checks tierCAll for duplicates, overlap and tier; lean_queue serves tierCAll after tierC."
+  },
+  "CL-OWNER-DECISION-20261222-D66-r1": {
+   "enforcedBy": [
+    "tools/lean_queue.py",
+    "tools/lane_check.py",
+    "ledgers/MANIFEST.json"
+   ],
+   "note": "LC-D66a alias map for the 93 no-task All Other codes and LC-D66b correction pass: both go through independent review and superseding/recording ledgers checked by tools/prepush.sh and tools/atlas_state.py; the alias map gets its own validator when written."
   }
  }
 }
