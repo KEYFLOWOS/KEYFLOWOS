@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-22T01:05:10Z",
+ "repoMainCommit": "35520a8b45f3fe4f8ae2c8b930c2db2afeae3f63",
+ "notes": "Absorbed 1 updated origin/main .md file from PR #763 (3adc4e9d8, merged 2026-12-22T00:35:45Z; identical blob at main@35520a8b4): docs/reconstruction/REST-READ-SCOPE-CENSUS.md into C06.29 [C06-r158], superseding DELTA-00116. Detected via manual git diff 08126e4b7..35520a8b4 -- '*.md' because tools/lc_sync.py::scan_repo_main_md_drift silently skips shallow-clone Invalid revision range 7e14a152..origin/main. Also synced C06-r158 for PRs #920/#919/#918/#820/#922/#921/#763/#926/#924 and CL-LEAN-20261222-A562..A566 (lean=901, ledgers=592).",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00132",
+   "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+   "prNumber": 763,
+   "mergeCommit": "3adc4e9d88b53283839c55fc21785217422b187e",
+   "format": "md",
+   "sha256": "c577e7d2512e97fedfe3284adc8978b3539427ea305bc376f7fbed753c8aa9d3",
+   "bytes": 141716,
+   "supersedes": "DELTA-00116",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r158",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [],
+   "summaryDelta": "Enforced-scope member @Get 330->346 (+16), membership-only @Get 586->570 (-16), applied 10->26 (+16), open 428->412 (-16); total pinned 606."
+  }
+ ]
+}
