@@ -59,6 +59,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     doNotContact: false,
     notesInternal: "",
     ageGroup: "",
+    birthday: "",
     relationshipType: "",
     priority: "",
     linkedinUrl: "",
@@ -81,6 +82,9 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   const storedLinkedin = initialValues?.linkedinUrl ?? "";
   const storedInstagram = initialValues?.instagramUrl ?? "";
   const storedTwitter = initialValues?.twitterUrl ?? "";
+  // Legacy non-ISO stored birthdays (e.g. numeric 19900412) keep a text box on edit so type="date" never wipes them.
+  const storedBirthday = initialValues?.birthday?.trim() ?? "";
+  const birthdayInputType = isEditing && storedBirthday && !/^\d{4}-\d{2}-\d{2}$/.test(storedBirthday) ? "text" : "date";
   const resolver = useMemo(
     () => zodResolver(contactFormSchemaFor({
       reservedCustomKeys, storedEmail, storedSecondaryEmail,
@@ -506,23 +510,38 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="contact-form-ageGroup" className="text-xs text-muted-foreground flex items-center gap-1">
-                  <Users className="w-3 h-3" /> Age Group
-                  <span className="text-[10px] text-muted-foreground/60 ml-1">(optional)</span>
-                </label>
-                <Controller
-                  name="ageGroup"
-                  control={control}
-                  render={({ field }) => (
-                    <select id="contact-form-ageGroup" {...field} className="kf-input w-full">
-                      <option value="">Not specified</option>
-                      {CONTACT_AGE_GROUPS.map((g) => (
-                        <option key={g} value={g}>{CONTACT_AGE_GROUP_LABELS[g]}</option>
-                      ))}
-                    </select>
-                  )}
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-form-ageGroup" className="text-xs text-muted-foreground flex items-center gap-1">
+                    <Users className="w-3 h-3" /> Age Group
+                    <span className="text-[10px] text-muted-foreground/60 ml-1">(optional)</span>
+                  </label>
+                  <Controller
+                    name="ageGroup"
+                    control={control}
+                    render={({ field }) => (
+                      <select id="contact-form-ageGroup" {...field} className="kf-input w-full">
+                        <option value="">Not specified</option>
+                        {CONTACT_AGE_GROUPS.map((g) => (
+                          <option key={g} value={g}>{CONTACT_AGE_GROUP_LABELS[g]}</option>
+                        ))}
+                      </select>
+                    )}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-form-birthday" className="text-xs text-muted-foreground flex items-center gap-1">
+                    <CalendarClock className="w-3 h-3" /> Birthday
+                    <span className="text-[10px] text-muted-foreground/60 ml-1">(optional)</span>
+                  </label>
+                  <input
+                    id="contact-form-birthday"
+                    type={birthdayInputType}
+                    placeholder="YYYY-MM-DD"
+                    {...register("birthday")}
+                    className="kf-input w-full"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2">
