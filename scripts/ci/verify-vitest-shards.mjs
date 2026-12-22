@@ -33,7 +33,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TEST_FILE_RE = /\.(spec|test)\.[cm]?[jt]sx?$/;
-const EXCLUDED_SEGMENTS_RE = /(?:^|\/)(?:dist|node_modules)\//;
+const EXCLUDED_SEGMENTS_RE = /(?:^|\/)(?:dist|node_modules|\.next)\//;
+const WEB_E2E_EXCLUDED_RE = /(?:^apps\/web\/e2e\/|\.e2e\.spec\.[cm]?[jt]sx?$)/;
 
 /**
  * Shrink-only allowlist of acknowledged non-passed assertions (`skipped` or `todo`)
@@ -119,6 +120,7 @@ function parseArgs(argv) {
     totalShards: null,
     unitShardsPrefix: null,
     extraReports: [],
+    excludeWebE2e: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
@@ -145,6 +147,8 @@ function parseArgs(argv) {
       }
       out.extraReports.push(...items);
       i += 1;
+    } else if (flag === '--exclude-web-e2e') {
+      out.excludeWebE2e = true;
     } else {
       throw new Error(`Unknown or incomplete argument: ${flag}`);
     }
@@ -171,7 +175,7 @@ function toPosix(p) {
   return p.replace(/\\/g, '/');
 }
 
-function expectedTestFiles(rootDir, subdir) {
+function expectedTestFiles(rootDir, subdir, { excludeWebE2e = false } = {}) {
   const normalizedSubdir = toPosix(subdir).replace(/^\/+|\/+$/g, '');
   const res = spawnSync('git', ['ls-files', '-z', '--', normalizedSubdir], {
     cwd: rootDir,
@@ -184,7 +188,7 @@ function expectedTestFiles(rootDir, subdir) {
     .split('\0')
     .filter(Boolean)
     .map(toPosix)
-    .filter((f) => TEST_FILE_RE.test(f) && !EXCLUDED_SEGMENTS_RE.test(f))
+    .filter((f) => TEST_FILE_RE.test(f) && !EXCLUDED_SEGMENTS_RE.test(f) && !(excludeWebE2e && WEB_E2E_EXCLUDED_RE.test(f)))
     .sort();
 }
 
@@ -256,6 +260,7 @@ export function verifyShards({
   totalShards,
   unitShardsPrefix = null,
   extraReports = [],
+  excludeWebE2e = false,
   allowlist = NON_PASSED_ASSERTION_ALLOWLIST,
   checkUnseenAllowlist,
 }) {
@@ -283,11 +288,14 @@ export function verifyShards({
   const resolvedRoot = path.resolve(rootDir);
   const resolvedShardsDir = path.resolve(shardsDir);
   const normalizedSubdir = toPosix(subdir).replace(/^\/+|\/+$/g, '');
+  if (excludeWebE2e && normalizedSubdir !== 'apps/web') {
+    throw new Error(`--exclude-web-e2e is only permitted for --subdir apps/web, got: ${normalizedSubdir}`);
+  }
   const problems = [];
 
   validateAllowlist(allowlist, normalizedSubdir, problems);
 
-  const expected = expectedTestFiles(resolvedRoot, normalizedSubdir);
+  const expected = expectedTestFiles(resolvedRoot, normalizedSubdir, { excludeWebE2e });
   if (expected.length === 0) {
     problems.push(`No expected test files discovered under ${normalizedSubdir}`);
   }
@@ -511,6 +519,7 @@ function main() {
     totalShards: args.totalShards,
     unitShardsPrefix: args.unitShardsPrefix,
     extraReports: args.extraReports,
+    excludeWebE2e: args.excludeWebE2e,
   });
 
   if (!result.ok) {

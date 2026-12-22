@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "about": "CI-SPEED-02D/02E: Per-file median Vitest duration weights (ms) used by scripts/ci/plan-vitest-shards.mjs for Graham LPT makespan balancing. Refreshed automatically by nightly CI velocity telemetry. Any test file absent here still receives defaultMs and is guaranteed to be assigned to exactly one shard.",
+  "generatedAt": "2026-12-21T03:35:00Z",
+  "defaultMs": 2500,
+  "files": {}
+}
