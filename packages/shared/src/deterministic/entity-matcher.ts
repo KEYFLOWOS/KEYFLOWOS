@@ -156,7 +156,11 @@ export function normalizePhoneE164(
 
   // Strip whatsapp: prefix and trailing extensions ("ext 123", "x45")
   const hasWhatsappPrefix = /^whatsapp:/i.test(cleaned);
-  cleaned = cleaned.replace(/^whatsapp:/i, '').replace(/\s*(?:ext\.?|extension|x)\s*\d+\s*$/i, '').trim();
+  cleaned = cleaned.replace(/^whatsapp:/i, '').trim();
+  const extMatch = cleaned.match(/(?:ext\.?|extension|x)[ \t]{0,4}\d{1,8}$/i);
+  if (extMatch && typeof extMatch.index === 'number') {
+    cleaned = cleaned.slice(0, extMatch.index).trimEnd();
+  }
 
   const hasExplicitPlus = cleaned.startsWith('+') || hasWhatsappPrefix;
   let digits = cleaned.replace(/\D/g, '');
@@ -319,20 +323,25 @@ export function phoneticKey(word: string): string {
 // String Similarities (Jaro-Winkler & Token-Set Ratio)
 // ---------------------------------------------------------------------------
 
+const MAX_JARO_STRING_LENGTH = 256;
+
 export function jaroWinklerSimilarity(a: string, b: string): number {
+  if (typeof a !== 'string' || typeof b !== 'string') return 0;
   if (a === b) return a.length === 0 ? 0 : 1;
   if (!a || !b) return 0;
 
-  const s1 = a;
-  const s2 = b;
-  const matchWindow = Math.max(0, Math.floor(Math.max(s1.length, s2.length) / 2) - 1);
-  const s1Matches = new Array<boolean>(s1.length).fill(false);
-  const s2Matches = new Array<boolean>(s2.length).fill(false);
+  const s1 = a.slice(0, MAX_JARO_STRING_LENGTH);
+  const s2 = b.slice(0, MAX_JARO_STRING_LENGTH);
+  const len1 = Math.min(s1.length, MAX_JARO_STRING_LENGTH);
+  const len2 = Math.min(s2.length, MAX_JARO_STRING_LENGTH);
+  const matchWindow = Math.max(0, Math.floor(Math.max(len1, len2) / 2) - 1);
+  const s1Matches = new Array<boolean>(len1).fill(false);
+  const s2Matches = new Array<boolean>(len2).fill(false);
 
   let matches = 0;
-  for (let i = 0; i < s1.length; i++) {
+  for (let i = 0; i < len1; i++) {
     const start = Math.max(0, i - matchWindow);
-    const end = Math.min(i + matchWindow + 1, s2.length);
+    const end = Math.min(i + matchWindow + 1, len2);
     for (let j = start; j < end; j++) {
       if (s2Matches[j] || s1[i] !== s2[j]) continue;
       s1Matches[i] = true;
@@ -345,18 +354,18 @@ export function jaroWinklerSimilarity(a: string, b: string): number {
 
   let k = 0;
   let transpositions = 0;
-  for (let i = 0; i < s1.length; i++) {
+  for (let i = 0; i < len1; i++) {
     if (!s1Matches[i]) continue;
-    while (!s2Matches[k]) k++;
-    if (s1[i] !== s2[k]) transpositions++;
+    while (k < len2 && !s2Matches[k]) k++;
+    if (k < len2 && s1[i] !== s2[k]) transpositions++;
     k++;
   }
 
   const m = matches;
-  const jaro = (m / s1.length + m / s2.length + (m - transpositions / 2) / m) / 3;
+  const jaro = (m / len1 + m / len2 + (m - transpositions / 2) / m) / 3;
 
   let prefix = 0;
-  for (let i = 0; i < Math.min(4, s1.length, s2.length); i++) {
+  for (let i = 0; i < Math.min(4, len1, len2); i++) {
     if (s1[i] === s2[i]) prefix++;
     else break;
   }

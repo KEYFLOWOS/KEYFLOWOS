@@ -1,5 +1,5 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import {
   buildEntityBlockingKeys,
   evaluateEntityResolution,
@@ -633,4 +633,21 @@ export class EntityResolutionService {
     }
   }
 
+  /**
+   * Consumer for UH-03 Fellegi-Sunter HUMAN_REVIEW candidates (RR-DEAD-EVENT-CENSUS).
+   * Logs structured tenant-scoped audit details without auto-merging ambiguous records.
+   */
+  @OnEvent('entity.resolution.review_required')
+  handleReviewRequired(payload: {
+    businessId: string;
+    source: string;
+    reviewCandidates?: readonly EntityPairScore[];
+    blockingKeys?: readonly string[];
+  }): void {
+    const candidateCount = payload.reviewCandidates?.length ?? 0;
+    const topScore = payload.reviewCandidates?.[0]?.probability ?? 0;
+    this.logger.warn(
+      `[UH-03] Entity resolution review required for business=${payload.businessId} source=${payload.source} candidates=${candidateCount} topProbability=${topScore.toFixed(4)}`,
+    );
+  }
 }
