@@ -1,0 +1,93 @@
+{
+  "schema": "keyflowos.federated-inference-manifest.v1",
+  "description": "Repeatable multi-node manifest for KEYFLOWOS Zero-Dollar Federated Inference Fabric. Supports both LOCAL_ONLY_FAIL_CLOSED and BOUNDED_CLOUD_OVERFLOW policies and all 5 zero-trust transports.",
+  "overflowPolicies": {
+    "strictZeroDollar": {
+      "overflowPolicy": "LOCAL_ONLY_FAIL_CLOSED",
+      "dailyCloudBudgetUsd": 0,
+      "notes": "Strict $0/token mode. If all local/private nodes are asleep or offline, falls back cleanly to deterministic engines without spending cloud API budget."
+    },
+    "boundedHybrid": {
+      "overflowPolicy": "BOUNDED_CLOUD_OVERFLOW",
+      "dailyCloudBudgetUsd": 5.0,
+      "notes": "Uses $0 local/private nodes first. Only overflows to paid cloud when all $0 nodes are unavailable or saturated, strictly capped by the D-400 daily USD ceiling."
+    }
+  },
+  "nodes": [
+    {
+      "id": "laptop-ollama-01",
+      "label": "Founder Laptop (Ollama + Tailscale WireGuard)",
+      "engine": "ollama",
+      "hardwareTier": "PERSONAL_LAPTOP",
+      "transport": "tailscale-wireguard",
+      "endpointUrl": "https://kf-laptop-01.tailnet-example.ts.net:8443",
+      "authTokenEnv": "KF_NODE_TOKEN_LAPTOP_01",
+      "models": [
+        "qwen2.5:7b-instruct-q4_K_M",
+        "llama3.1:8b-instruct-q4_K_M"
+      ],
+      "costPer1MTokensUsd": 0,
+      "maxConcurrency": 2,
+      "dataTierMax": "INTERNAL",
+      "kvCachePolicy": "TENANT_ISOLATED_NO_CROSS_SHARING",
+      "allowPhi": false,
+      "supportsJsonSchema": true
+    },
+    {
+      "id": "desktop-rtx-vllm-01",
+      "label": "Office/Home Desktop GPU Rig (vLLM + XGrammar + Cloudflare Tunnel)",
+      "engine": "vllm",
+      "hardwareTier": "OFFICE_GPU_RIG",
+      "transport": "cloudflare-tunnel",
+      "endpointUrl": "https://gpu-node-01.internal.keyflowos.example",
+      "authTokenEnv": "KF_NODE_TOKEN_GPU_01",
+      "models": [
+        "Qwen/Qwen2.5-32B-Instruct-AWQ",
+        "meta-llama/Llama-3.3-70B-Instruct-AWQ"
+      ],
+      "costPer1MTokensUsd": 0,
+      "maxConcurrency": 12,
+      "dataTierMax": "INTERNAL",
+      "kvCachePolicy": "TENANT_ISOLATED_NO_CROSS_SHARING",
+      "allowPhi": false,
+      "supportsJsonSchema": true
+    },
+    {
+      "id": "mac-studio-exo-01",
+      "label": "Apple Silicon Unified-Memory Cluster (exo + Self-Hosted Headscale)",
+      "engine": "exo",
+      "hardwareTier": "OFFICE_GPU_RIG",
+      "transport": "headscale-wireguard",
+      "endpointUrl": "https://mac-cluster-01.headscale.keyflowos.internal:8443",
+      "authTokenEnv": "KF_NODE_TOKEN_MAC_01",
+      "models": [
+        "llama-3.3-70b-instruct-4bit",
+        "qwen2.5-72b-instruct-4bit"
+      ],
+      "costPer1MTokensUsd": 0,
+      "maxConcurrency": 6,
+      "dataTierMax": "INTERNAL",
+      "kvCachePolicy": "TENANT_ISOLATED_NO_CROSS_SHARING",
+      "allowPhi": false,
+      "supportsJsonSchema": true
+    },
+    {
+      "id": "independent-compat-01",
+      "label": "Independent OpenAI-Compatible Endpoint (mTLS Private VPC)",
+      "engine": "openai-compat-api",
+      "hardwareTier": "MANAGED_PRIVATE_CLOUD",
+      "transport": "mtls-private-vpc",
+      "endpointUrl": "https://llm-gateway.vpc.keyflowos.internal:8443",
+      "authTokenEnv": "KF_NODE_TOKEN_VPC_01",
+      "models": [
+        "qwen2.5-32b-instruct"
+      ],
+      "costPer1MTokensUsd": 0,
+      "maxConcurrency": 24,
+      "dataTierMax": "INTERNAL",
+      "kvCachePolicy": "TENANT_ISOLATED_NO_CROSS_SHARING",
+      "allowPhi": false,
+      "supportsJsonSchema": true
+    }
+  ]
+}

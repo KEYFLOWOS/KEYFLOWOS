@@ -1,0 +1,72 @@
+# KEYFLOWOS Zero-Trust Federated Inference Node Proxy (FED-INF-02)
+# - Enforces shared secret X-KF-Node-Token (or Authorization: Bearer) on all inference routes
+# - Hard-blocks all local model mutation/admin endpoints (/api/pull, /api/delete, /api/create, /api/push, /api/copy, /api/blobs*, /api/ps)
+# - Disables request-body/prompt logging so zero tenant data touches host disk
+# - Never bind this port to 0.0.0.0 on the public internet; expose ONLY via Tailscale/Headscale WireGuard, Cloudflare Tunnel, or mTLS VPC.
+
+{
+	auto_https off
+	admin off
+	log {
+		output discard
+	}
+}
+
+:{$KF_PROXY_PORT:8443} {
+	# Strip server fingerprint and prevent proxy caching of any inference payload
+	header {
+		-Server
+		X-Content-Type-Options "nosniff"
+		Cache-Control "no-store, no-cache, must-revalidate"
+		X-KF-Isolation "tenant-stateless-no-cross-kv"
+	}
+
+	# Hard-block all engine admin / model-mutation endpoints BEFORE upstream proxying
+	@blocked_admin path /api/pull /api/pull/* /api/delete /api/delete/* /api/create /api/create/* /api/push /api/push/* /api/copy /api/copy/* /api/blobs /api/blobs/* /api/ps /api/show /api/tags
+	handle @blocked_admin {
+		respond `{"error":"KF_ADMIN_ROUTE_FORBIDDEN"}` 403
+	}
+
+	# Constant-header auth matcher: requires exact KF_NODE_AUTH_TOKEN via X-KF-Node-Token or Bearer
+	@authorized {
+		header X-KF-Node-Token {$KF_NODE_AUTH_TOKEN}
+	}
+	@authorized_bearer {
+		header Authorization "Bearer {$KF_NODE_AUTH_TOKEN}"
+	}
+
+	# Reject any unauthenticated call cleanly with 401
+	@unauth_api {
+		path /v1/* /healthz
+		not header X-KF-Node-Token {$KF_NODE_AUTH_TOKEN}
+		not header Authorization "Bearer {$KF_NODE_AUTH_TOKEN}"
+	}
+	handle @unauth_api {
+		header Content-Type "application/json"
+		respond `{"error":"KF_NODE_UNAUTHORIZED"}` 401
+	}
+
+	handle /healthz {
+		header Content-Type "application/json"
+		respond `{"status":"ok","proxy":"kf-inference-caddy"}` 200
+	}
+
+	# Allowlist ONLY OpenAI-compatible inference & model discovery endpoints
+	@allowed_inference {
+		path /v1/chat/completions /v1/models /v1/embeddings
+	}
+	handle @allowed_inference {
+		reverse_proxy {$KF_UPSTREAM_ADDR:ollama:11434} {
+			header_up -X-KF-Node-Token
+			header_up -Authorization
+			header_down -Server
+			flush_interval -1
+		}
+	}
+
+	# Default fail-closed deny for every other path
+	handle {
+		header Content-Type "application/json"
+		respond `{"error":"KF_ROUTE_NOT_ALLOWED"}` 404
+	}
+}
