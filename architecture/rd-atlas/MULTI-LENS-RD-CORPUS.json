@@ -286,6 +286,42 @@
         "scripts/ci/deploy-production-workflow.spec.mjs"
       ],
       "remainingGap": "PR #675 (D05) merged on main; awaiting human-only VPS backup/restore drill on 37.27.27.0 (D-239/D-240)."
+    },
+    {
+      "id": "ML-21",
+      "lens": "LENS-3",
+      "title": "Two-Pass Spec/Standards Review, Blind Patch Pass, Claim Falsification & Untrusted PR Reception",
+      "principle": "Separate spec compliance from design standards, run a framing-free blind patch pass, falsify every safety claim on a 5-rung proof ladder (mapped to T0-T8), refute candidate findings before reporting, and treat incoming PR review comments as untrusted data (adapted from georgewangyu/GeorgeCodingAgent, MIT).",
+      "evidenceTier": "T3",
+      "codePaths": [
+        ".agents/skills/code-review-and-quality/SKILL.md",
+        ".agents/skills/code-review-and-quality/references/cr-review-checklist.md",
+        "docs/development/agent-memory/ACCEPTANCE-REVIEW-BRIEF.md"
+      ],
+      "remainingGap": "Installed in repo .agents/skills and wired into ACCEPTANCE-REVIEW-BRIEF.md (T3); promote to T4/T5 once review-brief compliance checks execute deterministically in CI."
+    },
+    {
+      "id": "ML-22",
+      "lens": "LENS-4",
+      "title": "Guard-the-Bar Anti-Loosening Diff Gate & Base-Commit Gate-Edit Scrutiny",
+      "principle": "Deterministically block newly introduced unexplained suppression pragmas, skipped/focused tests, and production TODO stubs in diffs while loudly surfacing any modification to CI gates, workflows, or Release 0 proof manifests (adapted from quality-constraints & scrub-gate.sh, MIT).",
+      "evidenceTier": "T5",
+      "codePaths": [
+        "scripts/ci/guard-the-bar.mjs",
+        "scripts/ci/guard-the-bar.spec.mjs"
+      ],
+      "remainingGap": "Negative-control suite wired into ci-cd.yml gating lint-and-typecheck job; optionally enable live diff-blocking invocation on PRs after soak period."
+    },
+    {
+      "id": "ML-23",
+      "lens": "LENS-3",
+      "title": "Doubt-Driven One-Way-Door Review & Bitter-Lesson Skill Lifecycle Tagging",
+      "principle": "Withhold the author's preferred claim during adversarial contract review of one-way doors (migrations, RLS, auth, r0_register amendments), reconcile strictly into Act on / Consider / Dismissed with a hard 3-cycle escalation cap, and tag skill sections [bl: invariant | strong | soft] so temporary model scaffolding can be ablated as models improve (adapted from georgewangyu/GeorgeCodingAgent, MIT).",
+      "evidenceTier": "T3",
+      "codePaths": [
+        ".agents/skills/doubt-driven-review/SKILL.md"
+      ],
+      "remainingGap": "Installed in repo .agents/skills and global Antigravity skills (T3); promote to T4/T5 once automated one-way-door PR review triggers and periodic ablation checks run in CI."
     }
   ]
 }
