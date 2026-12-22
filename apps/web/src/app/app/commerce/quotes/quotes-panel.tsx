@@ -143,6 +143,8 @@ interface QuotesPanelProps {
   onViewClientIntel?: (contactId: string) => void;
   onSelectProduct?: (productId: string) => void;
   initialStatusFilter?: string;
+  initialQuoteId?: string | null;
+  onInitialQuoteHandled?: () => void;
 }
 
 export default function QuotesPanel({
@@ -166,6 +168,8 @@ export default function QuotesPanel({
   onViewClientIntel,
   onSelectProduct,
   initialStatusFilter,
+  initialQuoteId,
+  onInitialQuoteHandled,
 }: QuotesPanelProps) {
   const {
     showQuoteBuilder,
@@ -288,6 +292,20 @@ export default function QuotesPanel({
   }
   const [sortKey, setSortKey] = useState<BillingSortKey>("date-desc");
   const [selectedQuote, setSelectedQuote] = useState<Quote | null>(null);
+  const [handledInitialQuoteId, setHandledInitialQuoteId] = useState<string | null>(null);
+  // FU-QES-TODAY-DRAWER-OPEN-QUOTE: open the specific quote named by the Today record drawer.
+  const initialQuoteMatch = initialQuoteId && initialQuoteId !== handledInitialQuoteId
+    ? (quotes.find((q) => q.id === initialQuoteId) ?? null)
+    : null;
+  if (initialQuoteMatch && initialQuoteId) {
+    setHandledInitialQuoteId(initialQuoteId);
+    setSelectedQuote(initialQuoteMatch);
+  }
+  useEffect(() => {
+    if (initialQuoteId && handledInitialQuoteId === initialQuoteId) {
+      onInitialQuoteHandled?.();
+    }
+  }, [initialQuoteId, handledInitialQuoteId, onInitialQuoteHandled]);
   // MOUNT-QUOTES (SWP-PIPELINE-DRAWER-TRUTH): the detail reads the quote from
   // the list, so an accept, an extension, a refresh of the list or a bulk
   // change is what it shows, never the snapshot it opened with.
