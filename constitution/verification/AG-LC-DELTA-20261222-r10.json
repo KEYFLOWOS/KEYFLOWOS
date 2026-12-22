@@ -1,0 +1,29 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T15:05:00Z",
+  "repoMainCommit": "dd532dfceb5a2d5761757b9f1edd0cae7f9a42d5",
+  "notes": "Absorbed 1 new origin/main governance JSON file from 832ae5ff8..dd532dfce (4 first-parent merges: #972 00cca09b6, #782 380d757f8, #954 446296026, #803 dd532dfce; 15 commits, 18 files changed, +3284/-1442, 0 .md diffs, 1 .json diff, 0 new forwardRef, 0 bare catches): DELTA-00155 (.github/settings-expected.json) into C09.18 [C09-r11]. Also updated C06-r172 with the 4 merged PRs and 51 open PRs (-4 merged, +0 newly opened). Detected via direct git fetch origin main & git diff 832ae5ff8..dd532dfce (local worktree has origin/main fetched cleanly).",
+  "verifiedCount": 1,
+  "entries": [
+    {
+      "deltaId": "DELTA-00155",
+      "path": ".github/settings-expected.json",
+      "prNumber": 972,
+      "mergeCommit": "00cca09b6",
+      "format": "json",
+      "sha256": "ca91026a4a84ef865718c4e3e3d3e9fc55e5dc21b022da47011a697b42af0f0b",
+      "bytes": 2059,
+      "sections": [
+        "C09.18"
+      ],
+      "chapterFile": "constitution/chapters/C09-operations-security-and-audits.md",
+      "chapterRevision": "C09-r11",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Pins expected GitHub main ruleset (7 required status checks, CodeQL high_or_higher/errors, review thread resolution, merge-only, merge queue 90m timeout) and Production environment protections (min 1 reviewer, bypass off, custom branch policy exact main) with zero reviewer identities per D-24; enforced offline, in deploy-production.yml preflight + gh/jq deploy-job recheck (DPA-16), and via pipeline-watch.mjs W3."
+    }
+  ]
+}
