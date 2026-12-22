@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-22T06:04:00Z",
+ "repoMainCommit": "47c79a1867e78590af2fb92994ffd5e1230192ef",
+ "notes": "Absorbed 1 updated origin/main .md file from PR #815 (24e2fc01b, merged 2026-12-21T04:19:32Z; identical blob at main@47c79a186): docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md into C06.29 [C06-r163], superseding DELTA-00119. Detected via git diff 3d1c3cc1a..origin/main -- '*.md' because tools/lc_sync.py::scan_repo_main_md_drift silently skips shallow-clone Invalid revision range 7e14a152..origin/main. Also synced C06-r163 for PRs #779/#815/#957/#959/#878/#968/#965 (85 open PRs; +1 new #1019; lean=901, ledgers=592).",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00134",
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "prNumber": 815,
+   "mergeCommit": "24e2fc01b236fb44cca07050bf76a728e05358f6",
+   "format": "md",
+   "sha256": "6cc79f9c525285e200b702c62d4c3226389a9a6268bc9a9d36bb25080e702c92",
+   "bytes": 334687,
+   "supersedes": "DELTA-00119",
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r163",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [],
+   "summaryDelta": "Adds ChangeOrderController.approve (POST /change-orders/businesses/:businessId/:id/approve) and ChangeOrderController.reject (POST /change-orders/businesses/:businessId/:id/reject) marked applied (projects:write, RR-CHANGE-ORDER-APPROVE-COMMAND, D-152)."
+  }
+ ]
+}
