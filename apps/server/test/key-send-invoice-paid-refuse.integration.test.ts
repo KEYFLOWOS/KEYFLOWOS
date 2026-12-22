@@ -456,6 +456,7 @@ describe('FU-KEY-SEND-INVOICE-PAID-REFUSE (V1-92, P153; D-248)', () => {
       status: 'SENT',
       emailedTo: EMAIL_A,
       delivery: 'SENT',
+      providerMessageId: `${P}mail_1`,
     });
 
     const links = await linksOf(draftId);
@@ -492,6 +493,7 @@ describe('FU-KEY-SEND-INVOICE-PAID-REFUSE (V1-92, P153; D-248)', () => {
       status: 'SENT',
       emailedTo: EMAIL_A,
       delivery: 'SENT',
+      providerMessageId: `${P}mail_1`,
     });
     expect(resend.emailSendSpy).toHaveBeenCalledTimes(1);
     expect(resend.emailSendSpy.mock.calls[0][0].templateData.invoiceUrl).toContain(`/public/invoice/${links[0].token}`);

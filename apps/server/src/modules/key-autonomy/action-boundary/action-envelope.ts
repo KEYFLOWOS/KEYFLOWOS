@@ -19,6 +19,7 @@ import { createHash } from 'crypto';
  */
 
 export const HELPDESK_CREATE_TICKET = 'helpdesk_create_ticket';
+export const COMMERCE_SEND_INVOICE = 'commerce_send_invoice';
 
 /**
  * The capabilities the boundary governs (LC-D53a / EG-020 / KF-EXEC-ACTION-001).
@@ -186,7 +187,32 @@ export const HELPDESK_CREATE_TICKET_FINGERPRINT_FIELDS = [
   'source',
 ] as const satisfies ReadonlyArray<keyof HelpdeskCreateTicketMaterial>;
 
-export type BoundaryActionMaterial = HelpdeskCreateTicketMaterial | Record<string, unknown>;
+export interface CommerceSendInvoiceMaterial {
+  invoiceId: string;
+  recipientEmail: string | null;
+  total: string | null;
+  currency: string | null;
+  hasPayLink: boolean;
+}
+
+/**
+ * RR-ACTION-BOUNDARY-NEXT-CAPABILITY: explicit fingerprint fields for
+ * commerce_send_invoice (invoiceId, server-resolved recipient email, total,
+ * currency, and D-248 pay-link presence). Changing any field after confirmation
+ * invalidates the envelope fingerprint.
+ */
+export const COMMERCE_SEND_INVOICE_FINGERPRINT_FIELDS = [
+  'invoiceId',
+  'recipientEmail',
+  'total',
+  'currency',
+  'hasPayLink',
+] as const satisfies ReadonlyArray<keyof CommerceSendInvoiceMaterial>;
+
+export type BoundaryActionMaterial =
+  | HelpdeskCreateTicketMaterial
+  | CommerceSendInvoiceMaterial
+  | Record<string, unknown>;
 
 export interface ActionEnvelope<M = BoundaryActionMaterial> {
   /** Envelope format version. Bump when the canonical form changes. */
@@ -321,6 +347,72 @@ export function buildHelpdeskCreateTicketEnvelope(input: {
  * Build a server-side canonical, frozen ActionEnvelope for any capability
  * adopted by BOUNDARY_CAPABILITIES (LC-D53a / EG-020).
  */
+export function buildCommerceSendInvoiceEnvelope(input: {
+  businessId: string;
+  capabilityVersion: number;
+  rawArgs: unknown;
+}): ActionEnvelope<CommerceSendInvoiceMaterial> {
+  if (!input.businessId || typeof input.businessId !== 'string') {
+    throw new ActionEnvelopeError('An action envelope needs a business');
+  }
+  const args =
+    input.rawArgs && typeof input.rawArgs === 'object' && !Array.isArray(input.rawArgs)
+      ? (input.rawArgs as Record<string, unknown>)
+      : null;
+  if (!args) {
+    throw new ActionEnvelopeError(`Arguments for ${COMMERCE_SEND_INVOICE} must be an object`);
+  }
+
+  const rawInvoiceId = args.invoiceId;
+  if (typeof rawInvoiceId !== 'string' || rawInvoiceId.trim() === '') {
+    throw new ActionEnvelopeError(`Missing required fields for ${COMMERCE_SEND_INVOICE}: invoiceId`);
+  }
+  const invoiceId = rawInvoiceId.trim();
+
+  let recipientEmail: string | null = null;
+  if (args.recipientEmail !== undefined && args.recipientEmail !== null) {
+    if (typeof args.recipientEmail !== 'string') {
+      throw new ActionEnvelopeError(`Field "recipientEmail" for ${COMMERCE_SEND_INVOICE} must be a string`);
+    }
+    const trimmed = args.recipientEmail.trim().toLowerCase();
+    recipientEmail = trimmed === '' ? null : trimmed;
+  }
+
+  let total: string | null = null;
+  if (args.total !== undefined && args.total !== null && args.total !== '') {
+    const num = typeof args.total === 'number' ? args.total : Number(args.total);
+    if (!Number.isFinite(num)) {
+      throw new ActionEnvelopeError(`Field "total" for ${COMMERCE_SEND_INVOICE} must be a finite number`);
+    }
+    total = num.toFixed(2);
+  }
+
+  let currency: string | null = null;
+  if (args.currency !== undefined && args.currency !== null) {
+    if (typeof args.currency !== 'string') {
+      throw new ActionEnvelopeError(`Field "currency" for ${COMMERCE_SEND_INVOICE} must be a string`);
+    }
+    const trimmed = args.currency.trim().toUpperCase();
+    currency = trimmed === '' ? null : trimmed;
+  }
+
+  const hasPayLink = Boolean(args.hasPayLink);
+
+  return deepFreeze({
+    v: 1,
+    capability: COMMERCE_SEND_INVOICE,
+    capabilityVersion: input.capabilityVersion,
+    businessId: input.businessId,
+    material: {
+      invoiceId,
+      recipientEmail,
+      total,
+      currency,
+      hasPayLink,
+    },
+  } satisfies ActionEnvelope<CommerceSendInvoiceMaterial>);
+}
+
 export function buildCapabilityEnvelope(input: {
   capability: string;
   businessId: string;
@@ -332,6 +424,13 @@ export function buildCapabilityEnvelope(input: {
   }
   if (input.capability === HELPDESK_CREATE_TICKET) {
     return buildHelpdeskCreateTicketEnvelope({
+      businessId: input.businessId,
+      capabilityVersion: input.capabilityVersion,
+      rawArgs: input.rawArgs,
+    });
+  }
+  if (input.capability === COMMERCE_SEND_INVOICE) {
+    return buildCommerceSendInvoiceEnvelope({
       businessId: input.businessId,
       capabilityVersion: input.capabilityVersion,
       rawArgs: input.rawArgs,
@@ -407,6 +506,24 @@ export function fingerprintEnvelope(envelope: ActionEnvelope): string {
     const material: Record<string, unknown> = {};
     for (const field of HELPDESK_CREATE_TICKET_FINGERPRINT_FIELDS) {
       material[field] = ticketMaterial[field];
+    }
+    return createHash('sha256')
+      .update(
+        canonicalJson({
+          v: envelope.v,
+          capability: envelope.capability,
+          capabilityVersion: envelope.capabilityVersion,
+          businessId: envelope.businessId,
+          material,
+        }),
+      )
+      .digest('hex');
+  }
+  if (envelope.capability === COMMERCE_SEND_INVOICE) {
+    const invoiceMaterial = envelope.material as CommerceSendInvoiceMaterial;
+    const material: Record<string, unknown> = {};
+    for (const field of COMMERCE_SEND_INVOICE_FINGERPRINT_FIELDS) {
+      material[field] = invoiceMaterial[field];
     }
     return createHash('sha256')
       .update(
