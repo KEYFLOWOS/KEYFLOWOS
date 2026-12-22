@@ -235,13 +235,25 @@ export default function PaymentsPage() {
         body: {},
       });
       if (error || !data) {
-        // No HTTP answer at all (a network failure): the server may have recorded it. Say so, never "not done".
-        const unknown = action === "confirm" && status === undefined;
-        const message = unknown
-          ? "We could not tell whether the payment was recorded. Refresh to check; confirming again will not record it twice."
+        // FU-CLW-GATEWAY-5XX-UNKNOWN & FU-CLW-DISMISS-NETWORK-COPY: no HTTP answer
+        // or a gateway error (502, 503, 504) means the server may already have
+        // processed the action. Say plainly that the result is unknown and the list
+        // was refreshed rather than claiming "Not done" or showing raw transport text.
+        const unknownOutcome = status === undefined || status === 502 || status === 503 || status === 504;
+        const message = unknownOutcome
+          ? action === "confirm"
+            ? "We could not tell whether the payment was recorded. We refreshed the list to check; confirming again will not record it twice."
+            : "We could not tell whether the claim was dismissed. We refreshed the list to check."
           : error ?? (action === "confirm" ? "The payment was not recorded." : "The claim was not updated.");
         setClaimErrors((prev) => ({ ...prev, [c.id]: message }));
-        await loadClaims();
+        // FU-CLW-UNKNOWN-REREAD-PAYMENTS: when Confirm's outcome is unknown, the
+        // payment may have landed — re-read both claims and recorded payments,
+        // matching the success path.
+        if (action === "confirm" && unknownOutcome) {
+          await Promise.all([loadClaims(), loadRecorded()]);
+        } else {
+          await loadClaims();
+        }
         return;
       }
       if (action === "confirm") {
