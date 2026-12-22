@@ -1,0 +1,42 @@
+{
+  "schema": "keyflow.owner-ruling-dispositions.v1",
+  "purpose": "Canonical bridge disposition ledger for answered WORK-LEDGER.json owner_queue D-xxx rulings not yet promoted into packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json (RD-DOSSIER-006 Wave G WG-02).",
+  "dispositions": {
+    "D-413": {
+      "status": "SUPERSEDED_BY_REGISTRY_CLAUSE",
+      "sourcePr": "#762",
+      "effectiveDateUtc": "2026-12-18",
+      "ownerQueueIds": [
+        "OQ-ALIAS2-01"
+      ],
+      "targetPacket": "CONSTITUTION-SYNC-D413",
+      "rationale": "Owner ruling D-413 confirms S0-DEPENDABOT-FREEZE is moot and superseded by existing registered clause D-332 (2) (triage and close under P305); tracked here until promoted into CONSTITUTION-EVIDENCE-REGISTRY.json via a dedicated governance PR."
+    },
+    "D-414": {
+      "status": "PENDING_CONSTITUTION_PROMOTION",
+      "sourcePr": "#998",
+      "effectiveDateUtc": "2026-12-22",
+      "ownerQueueIds": [
+        "OQ-ATTACHED-ASSETS-DRIVE",
+        "OQ-E3-01",
+        "OQ-E3-02",
+        "OQ-E3-03",
+        "OQ-E4-01",
+        "OQ-E4-02",
+        "OQ-E4-03",
+        "OQ-E4-04",
+        "OQ-HB-03",
+        "OQ-HB-10",
+        "OQ-HB-11",
+        "OQ-HB-12",
+        "OQ-RND-P-01",
+        "OQ-RND-P-02",
+        "OQ-SPEND-BATCH4",
+        "OQ-STATE-19",
+        "OQ-TODAY-QUEUE-SECTION-SCOPE"
+      ],
+      "targetPacket": "CONSTITUTION-SYNC-D414",
+      "rationale": "Owner ruling batch D-414 (17 answered owner_queue rulings merged in PR #998) unblocks E3/E4, RND-P, healthcare-enterprise generic engines, Today Command Queue hiding (FU-WEB-TODAY-QUEUE-SECTION-SCOPE), and attached_assets Drive archive; tracked fail-closed here until promoted into CONSTITUTION-EVIDENCE-REGISTRY.json via a dedicated governance-reviewed PR."
+    }
+  }
+}
