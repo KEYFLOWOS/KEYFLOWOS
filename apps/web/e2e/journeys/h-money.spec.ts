@@ -746,6 +746,15 @@ test.describe("journey H: know my money", () => {
     // on a real business with posted ledger activity, with web-first loaded-state waits.
     test.setTimeout(5 * 60_000);
     await seedMonth(request, owner);
+    // NAV-B-HIDE (D-152): /app/finance/accounting-periods is gated by DormantFeatureGate
+    // (featureFlags.financePack=false in V1) unless the business has an accounting_periods
+    // row (packages/shared/src/v1-modules.ts). Seed one open period before navigating so
+    // NAV-B-LEGACY-SERVER unlocks the live screen without weakening the V1 dormant gate.
+    const now = new Date();
+    await api(request, owner, "POST", `/finance/businesses/${owner.businessId}/accounting-periods`, {
+      year: now.getUTCFullYear(),
+      month: now.getUTCMonth() + 1,
+    });
     const main = page.locator("main").first();
 
     await test.step("open /app/finance/reconciliation and wait for its loaded state", async () => {
@@ -773,7 +782,7 @@ test.describe("journey H: know my money", () => {
     await test.step("open /app/finance/accounting-periods and wait for Accounting Periods to settle", async () => {
       await page.goto("/app/finance/accounting-periods");
       await expect(
-        main.getByRole("heading", { name: /Accounting Periods/i }).filter({ visible: true }).first(),
+        main.getByRole("heading", { name: /^Accounting Periods$/i }).filter({ visible: true }).first(),
         "/app/finance/accounting-periods heading is visible",
       ).toBeVisible({ timeout: 20_000 });
       await expect(
