@@ -1,4 +1,4 @@
-import { ForbiddenException, Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
+import { ForbiddenException, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { McpServerConfig, BridgedTool } from './mcp.types';
@@ -6,6 +6,7 @@ import { loadMcpServerConfigs, parseMcpToolName } from './mcp.types';
 import { fenceUntrusted } from '../../core/ai/untrusted-content';
 
 const TOOL_CACHE_TTL_MS = 5 * 60 * 1000;
+const FAILURE_BACKOFF_MS = 30 * 1000;
 const CONNECT_TIMEOUT_MS = 10_000;
 const CALL_TIMEOUT_MS = 60_000;
 
@@ -98,7 +99,9 @@ interface ServerEntry {
   client: Client | null;
   tools: BridgedTool[];
   toolsLoadedAt: number;
+  lastFailureAt: number;
   connecting: Promise<Client | null> | null;
+  refreshing: Promise<void> | null;
 }
 
 /**
@@ -108,15 +111,15 @@ interface ServerEntry {
  * the server is bound to; per-business credentials are a later slice).
  *
  * Tenancy (RR-MCP-TENANT-BOUND, D-261/D-262): each server config names the
- * businesses it may serve (`businessIds`). listBridgedTools(businessId) lists
- * only servers bound to that business, and callTool(businessId, ...) refuses
- * any other business with a ForbiddenException before anything connects. An
- * unknown server, an unbound one (dropped at load) and one bound to other
- * businesses all get the same refusal. With MCP_REMOTE_SERVERS empty nothing
- * here runs.
+ * businesses it may serve (`businessIds`). listBridgedTools(businessId) and
+ * listCachedBridgedTools(businessId) list only servers bound to that business,
+ * and callTool(businessId, ...) refuses any other business with a
+ * ForbiddenException before anything connects. An unknown server, an unbound
+ * one (dropped at load) and one bound to other businesses all get the same
+ * refusal. With MCP_REMOTE_SERVERS empty nothing here runs.
  */
 @Injectable()
-export class McpClientManagerService implements OnModuleDestroy {
+export class McpClientManagerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(McpClientManagerService.name);
   private readonly servers = new Map<string, ServerEntry>();
   private readonly configs: McpServerConfig[];
@@ -125,6 +128,13 @@ export class McpClientManagerService implements OnModuleDestroy {
     this.configs = loadMcpServerConfigs((message) => this.logger.error(message));
     if (this.configs.length > 0) {
       this.logger.log(`MCP client manager: ${this.configs.length} allowlisted server(s) configured`);
+    }
+  }
+
+  onModuleInit() {
+    if (process.env.NODE_ENV === 'test' || this.configs.length === 0) return;
+    for (const config of this.configs) {
+      this.scheduleBackgroundRefresh(config);
     }
   }
 
@@ -138,6 +148,54 @@ export class McpClientManagerService implements OnModuleDestroy {
 
   isConfigured(): boolean {
     return this.configs.length > 0;
+  }
+
+  /**
+   * Strictly non-blocking (0 ms hot-path) reader for cached bridged tools of
+   * servers bound to `businessId`. Never awaits network I/O on the chat request
+   * path: returns any warm cached tools immediately and schedules a single
+   * deduplicated background refresh when cold or expired (subject to failure
+   * backoff so unreachable servers never stall turns or hammer reconnects).
+   */
+  listCachedBridgedTools(businessId: string): BridgedTool[] {
+    const out: BridgedTool[] = [];
+    const now = Date.now();
+    for (const config of this.configs) {
+      if (!config.businessIds.includes(businessId)) continue;
+      const entry = this.servers.get(config.key);
+      if (entry && entry.tools.length > 0) {
+        out.push(...entry.tools);
+      }
+      const cacheFresh = Boolean(entry?.client && now - entry.toolsLoadedAt < TOOL_CACHE_TTL_MS);
+      const inBackoff = Boolean(entry && entry.lastFailureAt > 0 && now - entry.lastFailureAt < FAILURE_BACKOFF_MS);
+      if (!cacheFresh && !inBackoff) {
+        this.scheduleBackgroundRefresh(config);
+      }
+    }
+    return out;
+  }
+
+  private scheduleBackgroundRefresh(config: McpServerConfig): void {
+    let entry = this.servers.get(config.key);
+    if (!entry) {
+      entry = {
+        config,
+        client: null,
+        tools: [],
+        toolsLoadedAt: 0,
+        lastFailureAt: 0,
+        connecting: null,
+        refreshing: null,
+      };
+      this.servers.set(config.key, entry);
+    }
+    if (entry.refreshing) return;
+    entry.refreshing = this.ensureEntry(config)
+      .then(() => undefined)
+      .catch(() => undefined)
+      .finally(() => {
+        if (entry) entry.refreshing = null;
+      });
   }
 
   /** List bridged tools of the enabled servers bound to this business. */
@@ -187,7 +245,15 @@ export class McpClientManagerService implements OnModuleDestroy {
   private async ensureEntry(config: McpServerConfig): Promise<ServerEntry | null> {
     let entry = this.servers.get(config.key);
     if (!entry) {
-      entry = { config, client: null, tools: [], toolsLoadedAt: 0, connecting: null };
+      entry = {
+        config,
+        client: null,
+        tools: [],
+        toolsLoadedAt: 0,
+        lastFailureAt: 0,
+        connecting: null,
+        refreshing: null,
+      };
       this.servers.set(config.key, entry);
     }
 
@@ -203,15 +269,20 @@ export class McpClientManagerService implements OnModuleDestroy {
       entry.connecting = null;
     });
 
-    if (!client) return entry.client ? entry : null;
+    if (!client) {
+      entry.lastFailureAt = Date.now();
+      return entry.client ? entry : null;
+    }
 
     entry.client = client;
     try {
       const listed = await client.listTools();
       entry.tools = (listed.tools ?? []).map((t) => this.bridgeTool(config, t));
       entry.toolsLoadedAt = Date.now();
+      entry.lastFailureAt = 0;
       this.logger.log(`MCP server ${config.name}: ${entry.tools.length} tool(s) bridged`);
     } catch (err) {
+      entry.lastFailureAt = Date.now();
       this.logger.warn(`MCP listTools failed for server ${JSON.stringify(config.key)}: ${logSafe(err, config)}`);
     }
     return entry;
