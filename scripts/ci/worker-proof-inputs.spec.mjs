@@ -544,7 +544,6 @@ export const NOT_READ = {
   'apps/server': 'a path glob in negative-controls.yaml fixture text',
   'architecture': 'part of identifiers such as architecture_authority',
   'artifacts': 'part of prose and identifiers (control artifacts)',
-  'attached_assets/screenshots': 'a long file name built for the Windows worktree-path test, in a temporary world',
   docs: 'a directory made inside temporary fixtures (reconcile.spec.mjs) and fixture text',
   'docs/development': 'a directory made inside a temporary fixture (reconcile.spec.mjs); its files read are listed singly',
   'docs/intelligence': 'cited in a comment of lib/state.mjs',
