@@ -32,6 +32,10 @@ export interface McpServerConfig {
    * or tool listing for any other business is refused before anything connects.
    */
   businessIds: string[];
+  /** UH-07: require explicit ActionBoundary approval for mutating/write tools. */
+  requireWriteApproval?: boolean;
+  /** UH-07: optional static SHA-256 tool fingerprints keyed by tool name. */
+  pinnedToolHashes?: Record<string, string>;
 }
 
 type ConfigLog = (message: string) => void;
@@ -118,6 +122,9 @@ export interface BridgedTool {
   inputSchema: Record<string, unknown>;
   riskTier: 2 | 3;
   riskLevel: 'medium' | 'high';
+  fingerprintSha256?: string;
+  quarantined?: boolean;
+  quarantineReason?: string | null;
 }
 
 export const MCP_TOOL_PREFIX = 'mcp__';

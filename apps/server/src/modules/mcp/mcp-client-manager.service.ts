@@ -1,6 +1,16 @@
 import { ForbiddenException, Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import {
+  classifyMcpToolRisk,
+  computeMcpToolFingerprint,
+  evaluateMcpActionBoundary,
+  MCP_CURATED_DIRECTORY,
+  MCP_MAX_OUTPUT_CHARS,
+  MCP_PROTOCOL_VERSION,
+  scanMcpToolForPromptInjection,
+  type CuratedMcpDirectoryEntry,
+} from '@keyflow/shared';
 import type { McpServerConfig, BridgedTool } from './mcp.types';
 import { loadMcpServerConfigs, parseMcpToolName } from './mcp.types';
 import { fenceUntrusted } from '../../core/ai/untrusted-content';
@@ -11,6 +21,24 @@ const CALL_TIMEOUT_MS = 60_000;
 
 /** One answer for an unknown server, an unbound one and one bound to other businesses. */
 const NOT_AVAILABLE = 'MCP server not available to this business';
+
+export interface McpToolCallOptions {
+  readonly approvedBy?: string | null;
+  readonly approvalId?: string | null;
+}
+
+export interface McpDirectoryResponse {
+  readonly protocolVersion: string;
+  readonly curatedCatalog: ReadonlyArray<CuratedMcpDirectoryEntry & { readonly bound: boolean }>;
+  readonly boundServers: ReadonlyArray<{
+    readonly key: string;
+    readonly name: string;
+    readonly host: string;
+    readonly requireWriteApproval: boolean;
+    readonly pinnedToolCount: number;
+    readonly quarantinedToolCount: number;
+  }>;
+}
 
 function safeHost(url: string): string {
   try {
@@ -103,23 +131,26 @@ interface ServerEntry {
 
 /**
  * Owns connections to allowlisted remote MCP servers and exposes their tools
- * to the flow tool registry. Connections are lazy (first use) and cached once
- * per server, with that server's one bearer token (shared by every business
- * the server is bound to; per-business credentials are a later slice).
+ * to the flow tool registry.
  *
  * Tenancy (RR-MCP-TENANT-BOUND, D-261/D-262): each server config names the
  * businesses it may serve (`businessIds`). listBridgedTools(businessId) lists
  * only servers bound to that business, and callTool(businessId, ...) refuses
- * any other business with a ForbiddenException before anything connects. An
- * unknown server, an unbound one (dropped at load) and one bound to other
- * businesses all get the same refusal. With MCP_REMOTE_SERVERS empty nothing
- * here runs.
+ * any other business with a ForbiddenException before anything connects.
+ *
+ * UH-07 Governance Hardening (MCP 2026-07-28):
+ *   - Per-tenant SHA-256 tool-description & schema rug-pull pinning.
+ *   - Prompt-injection & zero-width Unicode smuggling quarantine.
+ *   - ActionBoundary write-approval enforcement when `requireWriteApproval` is set.
+ *   - Output length cap before untrusted-content fencing.
  */
 @Injectable()
 export class McpClientManagerService implements OnModuleDestroy {
   private readonly logger = new Logger(McpClientManagerService.name);
   private readonly servers = new Map<string, ServerEntry>();
   private readonly configs: McpServerConfig[];
+  /** Per-tenant tool SHA-256 pins keyed by `${businessId}::${serverKey}::${toolName}`. */
+  private readonly tenantToolPins = new Map<string, string>();
 
   constructor() {
     this.configs = loadMcpServerConfigs((message) => this.logger.error(message));
@@ -140,22 +171,140 @@ export class McpClientManagerService implements OnModuleDestroy {
     return this.configs.length > 0;
   }
 
-  /** List bridged tools of the enabled servers bound to this business. */
+  private pinKey(businessId: string, serverKey: string, toolName: string): string {
+    return `${businessId}::${serverKey}::${toolName}`;
+  }
+
+  private getPinnedHash(businessId: string, config: McpServerConfig, toolName: string): string | null {
+    const dynamicPin = this.tenantToolPins.get(this.pinKey(businessId, config.key, toolName));
+    if (dynamicPin) return dynamicPin;
+    const staticPin = config.pinnedToolHashes?.[toolName];
+    return typeof staticPin === 'string' && staticPin.length === 64 ? staticPin.toLowerCase() : null;
+  }
+
+  /** Explicitly approve and pin a reviewed SHA-256 tool fingerprint for a tenant. */
+  approveToolPin(
+    businessId: string,
+    serverKey: string,
+    toolName: string,
+    expectedSha256: string,
+  ): { ok: true; businessId: string; serverKey: string; toolName: string; pinnedSha256: string } {
+    const config = this.configs.find((c) => c.key === serverKey);
+    if (!config || !config.businessIds.includes(businessId)) {
+      throw new ForbiddenException(NOT_AVAILABLE);
+    }
+    const normalized = expectedSha256.trim().toLowerCase();
+    this.tenantToolPins.set(this.pinKey(businessId, serverKey, toolName), normalized);
+    return { ok: true, businessId, serverKey, toolName, pinnedSha256: normalized };
+  }
+
+  /** Non-secret tenant-scoped MCP 2026-07-28 directory view for /app/key-connect. */
+  getDirectoryForBusiness(businessId: string): McpDirectoryResponse {
+    const boundConfigs = this.configs.filter((c) => c.businessIds.includes(businessId));
+    const boundKeys = new Set(boundConfigs.map((c) => c.key));
+
+    const curatedCatalog = MCP_CURATED_DIRECTORY.map((entry) => ({
+      ...entry,
+      bound: boundKeys.has(entry.key),
+    }));
+
+    const boundServers = boundConfigs.map((config) => {
+      const entry = this.servers.get(config.key);
+      const tools = entry?.tools ?? [];
+      let pinnedToolCount = 0;
+      let quarantinedToolCount = 0;
+
+      for (const tool of tools) {
+        const pin = this.getPinnedHash(businessId, config, tool.name);
+        if (pin) pinnedToolCount += 1;
+        const decision = evaluateMcpActionBoundary({
+          tool,
+          readOnlyPrefixes: config.readOnlyPrefixes,
+          pinnedSha256: pin,
+          requireWriteApproval: false,
+        });
+        if (!decision.allowed) quarantinedToolCount += 1;
+      }
+
+      return {
+        key: config.key,
+        name: config.name,
+        host: safeHost(config.url),
+        requireWriteApproval: Boolean(config.requireWriteApproval),
+        pinnedToolCount,
+        quarantinedToolCount,
+      };
+    });
+
+    return {
+      protocolVersion: MCP_PROTOCOL_VERSION,
+      curatedCatalog,
+      boundServers,
+    };
+  }
+
+  /** List bridged tools of the enabled servers bound to this business, with SHA-256 pinning & quarantine annotations. */
   async listBridgedTools(businessId: string): Promise<BridgedTool[]> {
     const out: BridgedTool[] = [];
     for (const config of this.configs) {
       if (!config.businessIds.includes(businessId)) continue;
       const entry = await this.ensureEntry(config);
-      if (entry) out.push(...entry.tools);
+      if (!entry) continue;
+
+      for (const tool of entry.tools) {
+        const fingerprint = tool.fingerprintSha256 ?? computeMcpToolFingerprint(tool);
+        const existingPin = this.getPinnedHash(businessId, config, tool.name);
+        const scan = scanMcpToolForPromptInjection(tool);
+
+        if (scan.flagged) {
+          out.push({
+            ...tool,
+            fingerprintSha256: fingerprint,
+            quarantined: true,
+            quarantineReason: `MCP_TOOL_PROMPT_INJECTION_BLOCKED: ${scan.findings.join(', ')}`,
+          });
+          continue;
+        }
+
+        if (!existingPin) {
+          this.tenantToolPins.set(this.pinKey(businessId, config.key, tool.name), fingerprint);
+          out.push({
+            ...tool,
+            fingerprintSha256: fingerprint,
+            quarantined: false,
+            quarantineReason: null,
+          });
+        } else if (existingPin !== fingerprint) {
+          out.push({
+            ...tool,
+            fingerprintSha256: fingerprint,
+            quarantined: true,
+            quarantineReason: 'MCP_TOOL_RUG_PULL_DETECTED',
+          });
+        } else {
+          out.push({
+            ...tool,
+            fingerprintSha256: fingerprint,
+            quarantined: false,
+            quarantineReason: null,
+          });
+        }
+      }
     }
     return out;
   }
 
   /**
    * Execute a bridged MCP tool by its mcp__server__tool name for a business.
-   * Refused (ForbiddenException) unless that server names the business.
+   * Refused (ForbiddenException) unless that server names the business AND the
+   * tool passes prompt-injection, SHA-256 rug-pull pin, and ActionBoundary write checks.
    */
-  async callTool(businessId: string, bridgedName: string, args: Record<string, unknown>): Promise<unknown> {
+  async callTool(
+    businessId: string,
+    bridgedName: string,
+    args: Record<string, unknown>,
+    opts?: McpToolCallOptions,
+  ): Promise<unknown> {
     const parsed = parseMcpToolName(bridgedName);
     if (!parsed) throw new Error(`Not an MCP tool: ${bridgedName}`);
     const config = this.configs.find((c) => c.key === parsed.serverKey);
@@ -163,6 +312,30 @@ export class McpClientManagerService implements OnModuleDestroy {
 
     const entry = await this.ensureEntry(config);
     if (!entry?.client) throw new Error(`MCP server ${config.name} is unavailable`);
+
+    const discoveredTool = entry.tools.find((t) => t.name === parsed.toolName);
+    const descriptor = discoveredTool ?? {
+      name: parsed.toolName,
+      description: '',
+      inputSchema: { type: 'object', properties: {} },
+    };
+
+    const existingPin = this.getPinnedHash(businessId, config, parsed.toolName);
+    const decision = evaluateMcpActionBoundary({
+      tool: descriptor,
+      readOnlyPrefixes: config.readOnlyPrefixes,
+      pinnedSha256: existingPin,
+      requireWriteApproval: Boolean(config.requireWriteApproval),
+      approval: opts ?? null,
+    });
+
+    if (!decision.allowed) {
+      throw new ForbiddenException(`${decision.reasonCode}: ${decision.message}`);
+    }
+
+    if (!existingPin && discoveredTool) {
+      this.tenantToolPins.set(this.pinKey(businessId, config.key, parsed.toolName), decision.fingerprint);
+    }
 
     let result: unknown;
     try {
@@ -179,9 +352,16 @@ export class McpClientManagerService implements OnModuleDestroy {
       throw new Error(logSafe(err, config));
     }
 
+    // NC-MCP-06: Cap serialized payload size before untrusted-content fencing.
+    const serialized = JSON.stringify(result ?? null);
+    const bounded =
+      serialized.length > MCP_MAX_OUTPUT_CHARS
+        ? `${serialized.slice(0, MCP_MAX_OUTPUT_CHARS)}…[truncated]`
+        : serialized;
+
     // Tool output is untrusted content (RR-UNTRUSTED-CONTENT-FENCE): it reaches prompts only as a
     // fenced, capped untrusted-data block, which the output cannot close from inside.
-    return fenceUntrusted('mcp_tool', JSON.stringify(result ?? null));
+    return fenceUntrusted('mcp_tool', bounded);
   }
 
   private async ensureEntry(config: McpServerConfig): Promise<ServerEntry | null> {
@@ -242,18 +422,25 @@ export class McpClientManagerService implements OnModuleDestroy {
   }
 
   private bridgeTool(config: McpServerConfig, tool: { name: string; description?: string; inputSchema?: Record<string, unknown> }): BridgedTool {
-    const readOnly = (config.readOnlyPrefixes ?? ['get', 'list', 'search', 'read', 'fetch', 'query']).some((p) =>
-      tool.name.toLowerCase().startsWith(p),
-    );
+    const risk = classifyMcpToolRisk(tool.name, config.readOnlyPrefixes);
+    const readOnly = risk === 'read';
+    const description = tool.description ?? `MCP tool ${tool.name} from ${config.name}`;
+    const inputSchema = (tool.inputSchema as Record<string, unknown>) ?? { type: 'object', properties: {} };
+    const fingerprintSha256 = computeMcpToolFingerprint({
+      name: tool.name,
+      description,
+      inputSchema,
+    });
     return {
       serverKey: config.key,
       serverName: config.name,
       name: tool.name,
       bridgedName: `mcp__${config.key}__${tool.name}`,
-      description: tool.description ?? `MCP tool ${tool.name} from ${config.name}`,
-      inputSchema: (tool.inputSchema as Record<string, unknown>) ?? { type: 'object', properties: {} },
+      description,
+      inputSchema,
       riskTier: readOnly ? 2 : 3,
       riskLevel: readOnly ? 'medium' : 'high',
+      fingerprintSha256,
     };
   }
 }
