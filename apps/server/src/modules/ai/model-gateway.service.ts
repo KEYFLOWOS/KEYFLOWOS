@@ -146,6 +146,10 @@ export interface GatewayRequest {
   correlationId?: string;
   /** RR-AI-TRACE-ATTEMPTS-CORRELATION: optional session id propagated to Langfuse spans as langfuse.session.id. */
   sessionId?: string;
+  /** Optional local compute-pool scheduling priority (0 = interactive KEY, 1 = background builder). */
+  priority?: 0 | 1;
+  /** Optional epigenetic cell profile label forwarded to self-hosted native pools. */
+  cellType?: string;
 }
 
 export interface ContractValidationResult {
@@ -851,7 +855,11 @@ export class ModelGatewayService {
       configured: !!process.env.KIMI_API_KEY,
     });
     this.providerClients.set('native', {
-      configured: !!process.env.NATIVE_AI_API_KEY,
+      configured: !!(
+        process.env.NATIVE_AI_API_KEY ||
+        process.env.KEYFLOW_NATIVE_AI_URL ||
+        process.env.NATIVE_AI_BASE_URL
+      ),
     });
     this.providerClients.set('opensource', {
       configured: !!process.env.OPENROUTER_API_KEY || !!process.env.OLLAMA_BASE_URL,
@@ -2135,9 +2143,17 @@ export class ModelGatewayService {
     // "this endpoint does not want one" rather than "nobody configured this".
     const apiKey = byokKey || process.env.NATIVE_AI_API_KEY || 'no-key-required';
 
+    const defaultHeaders: Record<string, string> = {
+      'X-Key-Priority': String(request.priority ?? 0),
+    };
+    if (request.cellType) {
+      defaultHeaders['X-Key-Cell'] = request.cellType;
+    }
+
     const client = new OpenAI({
       apiKey,
       baseURL,
+      defaultHeaders,
     });
 
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
@@ -2517,6 +2533,25 @@ export class ModelGatewayService {
     // exactly the behaviour that existed before the preference was set. The
     // caller loop already skips unavailable candidates; this only changes the
     // order they are tried in.
+    // Sovereign local-first routing (opt-in via KEYFLOW_NATIVE_AI_FIRST=true):
+    // When enabled and the self-hosted native endpoint is configured and healthy
+    // (circuit closed), promote native to primary while preserving the full cloud
+    // strategy as automatic fallbacks when the local GPU node is offline or busy.
+    if (
+      process.env.KEYFLOW_NATIVE_AI_FIRST === 'true' &&
+      this.isProviderAvailable('native', preferences)
+    ) {
+      const nativeModel =
+        (process.env.KEYFLOW_NATIVE_AI_MODEL || '').trim() || 'key-mesh-auto';
+      const cloudChain = [strategy.primary, ...strategy.fallbacks].filter(
+        (c) => !(c.provider === 'native' && c.model === nativeModel),
+      );
+      return {
+        primary: { provider: 'native', model: nativeModel },
+        fallbacks: cloudChain,
+      };
+    }
+
     const preferred = preferences.preferredProvider;
     if (!preferred || preferred === strategy.primary.provider) return strategy;
     if (!this.isProviderAvailable(preferred, preferences)) return strategy;
@@ -2585,7 +2620,12 @@ export class ModelGatewayService {
         process.env.GEMINI_API_KEY
       );
     } else if (provider === 'native') {
-      configured = !!(preferences.byokNative || process.env.NATIVE_AI_API_KEY || process.env.KEYFLOW_NATIVE_AI_URL);
+      configured = !!(
+        preferences.byokNative ||
+        process.env.NATIVE_AI_API_KEY ||
+        process.env.KEYFLOW_NATIVE_AI_URL ||
+        process.env.NATIVE_AI_BASE_URL
+      );
     } else if (provider === 'opensource') {
       configured = !!(process.env.OPENROUTER_API_KEY || process.env.OLLAMA_BASE_URL);
     }
@@ -3516,9 +3556,17 @@ export class ModelGatewayService {
     // "this endpoint does not want one" rather than "nobody configured this".
     const apiKey = byokKey || process.env.NATIVE_AI_API_KEY || 'no-key-required';
 
+    const defaultHeaders: Record<string, string> = {
+      'X-Key-Priority': String(request.priority ?? 0),
+    };
+    if (request.cellType) {
+      defaultHeaders['X-Key-Cell'] = request.cellType;
+    }
+
     const client = new OpenAI({
       apiKey,
       baseURL,
+      defaultHeaders,
     });
 
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
