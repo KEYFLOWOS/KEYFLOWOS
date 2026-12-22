@@ -747,7 +747,12 @@ describe("D7, the deposit sweep and J6 read Sales once its figures have loaded (
     expect(none, "and asserts revenue none").toBeGreaterThan(access);
     expect(none, "before any screen is opened").toBeLessThan(j6.indexOf("page.goto("));
     expect(j6).toMatch(/\["Sales", "\/app\/commerce", "commerce-kpi-strip"\]/);
-    expect(j6).toMatch(/if \(refusedBy\) await expect\(page\.locator\("main"\)\.first\(\)\.getByTestId\(refusedBy\), [^)]*\)\.toHaveAttribute\("data-state", "no-access"\);/);
+    expect(j6).toMatch(
+      /main\.locator\(`\[data-testid="\$\{refusedBy\}"\]\[data-state="no-access"\], \[role="status"\]\[data-state="no-access"\]`\)\.first\(\)[\s\S]*?\.toBeVisible\(\);/,
+    );
+    expect(j6).toMatch(
+      /main\.locator\(`\[data-testid="\$\{refusedBy\}"\]:not\(\[data-state="no-access"\]\)`\)[\s\S]*?\.toHaveCount\(0\);/,
+    );
     const zero = j6.match(/const COMPACT_ZERO = \/(.*)\/;/);
     expect(zero, "J6 has its compact-zero pattern, case-sensitive (a /i would match any word before 0)").not.toBeNull();
     const re = new RegExp(zero![1]);
