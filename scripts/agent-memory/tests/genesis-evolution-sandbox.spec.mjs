@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   inspectPatchSafety,
+  resolveShellCommand,
   runIsolatedEvolutionCycle,
   verifyIndependentReview,
 } from '../../genesis/run-evolution-sandbox.mjs';
@@ -156,5 +157,40 @@ describe('KEY-GENESIS-001 (KG-06 / RD-027): Isolated worktree evolution sandbox 
       'sha1',
     );
     assert.equal(validRev.valid, true);
+  });
+
+  it('resolves cross-platform shell commands cleanly for arrays, POSIX, and Windows', () => {
+    assert.deepEqual(resolveShellCommand(['node', '--version'], 'win32'), ['node', '--version']);
+    assert.deepEqual(resolveShellCommand('echo ok', 'linux'), ['bash', '-lc', 'echo ok']);
+    const winCmd = resolveShellCommand('echo ok', 'win32');
+    assert.equal(winCmd[winCmd.length - 1], 'echo ok');
+    assert.ok(winCmd[0] === 'cmd.exe' || winCmd[0].toLowerCase().endsWith('bash.exe'));
+  });
+
+  it('honors custom worktreeBaseDir and leaves zero residue inside it after completion', async () => {
+    const repo = createFixtureRepo({ introduceBug: true });
+    const customWtBase = fs.mkdtempSync(path.join(os.tmpdir(), 'keyflow-custom-wt-base-'));
+    try {
+      let seenWorktreeDir = '';
+      const result = await runIsolatedEvolutionCycle({
+        repoRoot: repo,
+        worktreeBaseDir: customWtBase,
+        reproCommand: ['node', '--test', 'src/discount.spec.mjs'],
+        applyPatch: (wt) => {
+          seenWorktreeDir = wt;
+          fs.writeFileSync(
+            path.join(wt, 'src', 'discount.mjs'),
+            'export function applyDiscountCents(total, pct) {\n  if (pct < 0 || pct > 100) throw new RangeError("INVALID_DISCOUNT_PCT");\n  return total - Math.round((total * pct) / 100);\n}\n',
+            'utf8',
+          );
+        },
+      });
+      assert.equal(result.ok, true);
+      assert.ok(seenWorktreeDir.startsWith(customWtBase), 'worktree must be created inside custom worktreeBaseDir');
+      assert.deepEqual(fs.readdirSync(customWtBase), [], 'custom worktreeBaseDir must have zero residue');
+    } finally {
+      fs.rmSync(repo, { recursive: true, force: true });
+      fs.rmSync(customWtBase, { recursive: true, force: true });
+    }
   });
 });
