@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C6",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-2098.00-L071c4.json",
+  "sha256": "b5483bbd9ae81318bfce319242efa1ad73a389baf473cd134b8a36132012b989"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-2098.00-L071c3.json",
+  "sha256": "c2e15cc0b0b5fd49934ccedbdc927220bdb2d5f3264df1456a7827b6cd1105f4"
+ },
+ "holdReview": {
+  "file": "REVIEW-49-2098.00-C6-reviewer-sonnet.json",
+  "sha256": "bed9aac213b9705242bfbbe8d2bef6ef800105b123a17f38a02470da830163d8"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "49-2098.00 recheck of the fixed L071c4: sha256 of L071c3 matches chunk and revision.ofSha256. Own leaf walk (review/scripts/verify.py): differences equal revision.changes with exact old/new; replay reproduces the new file; prior equals L071c3's revision; batch and authorSession unchanged; reason names C05 and C08a. Status changes are exactly 20800, 11765, 11767 partial->missing, judged missing as in the first review. Against the text dumped at the first review, only productGapsNote differs. It drops the document generator from the list; bookings at the customer's address with notes (11761, 11764), quotes accepted by link (11771), bills and stock (11773) are each named by a remaining partial row, and system, settings and serials, job and warranty are stated as not held across 11761, 11764, 11772, 11773. Recount 0 covered / 5 partial / 5 missing matches the note and scopeStatement. Cites of the three changed rows unchanged since the first review's git show check. lean_check LEAN_OK; lane_check LANE_OK."
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C6",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-1011.00-L024c2.json",
+  "sha256": "be27b0d3b2ba699cb0ee8cc30e877cacd2b1637605b7ee5239b80c8c355d18c0"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-1011.00-L024c1.json",
+  "sha256": "64912e95f47a58baa9d457d33ed276b85babe1ab5c813cf14f873ae919e800db"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    11,
+    "product"
+   ],
+   "text": "Unchanged certified text says every documents write is hidden in v1; documents.controller.ts:21 is a HiddenModuleWrites('legal','operations') gate that requires operations write. Outside this revision's scope."
+  }
+ ],
+ "checked": "49-1011.00: sha256 of L024c1 matches chunk and revision.ofSha256. Own leaf walk (review/scripts/verify.py): differences equal revision.changes with exact old/new; replay reproduces L024c2; prior equals L024c1's revision; batch and authorSession unchanged; reason names C05 only. Status changes are exactly 2929, 15263, 2915 partial->missing. Read their O*NET task text and full rows: inspecting/testing completed work, inspecting work areas plus safety training, examining to determine needed repairs; none names a record, so missing is right under the rating rule. Recount 0 covered / 13 partial / 6 missing matches productGapsNote; its workaround list still appears in partial rows. No other sentence restates an old rating of a changing row (rows 2926 and 15262 'see 2929/15263' remain true). Cites of the three changed rows printed with git show at d54df7df and compared with b7fa1bc74d (review/scripts/cites.py). lean_check LEAN_OK; lane_check LANE_OK."
+}

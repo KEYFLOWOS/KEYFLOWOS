@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C10",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-9199.08-L059c4.json",
+  "sha256": "36e3f94aff389b518ecb63dae15b0adbd4e1a22303f1637021c63d44026efbad"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9199.08-L059c3.json",
+  "sha256": "509e3228275d94b0d78e30ae27d8f90fe0f79c5ee938e50ba9bef61cc014aa4b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    10,
+    "product"
+   ],
+   "reason": "Unchanged earlier clause 'no test log, fault, recording-retention check or location is held' holds for Asset Registry entries and at the row's pin 9f09892fa; at main b7fa1bc74d the Settings > Compliance equipment register also takes a site/location and a next PM or calibration date (workspace-assets-and-state-panel.tsx; page.tsx:134). No rating effect; refresh at the next re-pin."
+  }
+ ],
+ "checked": "Original sha256 509e3228... equals the chunk's sha256 and revision.ofSha256; revision.of, r c4, reason naming LC-D66b item (C05), prior equal to L059c3's own revision chain, batch and authorSession verified. Own script (review/scripts/chk.py): leaf walk shows exactly three changed leaves (productGaps[10].status, productGaps[10].product, gapSummary), all listed with exact old/new; replay reproduces the new file byte for byte, key order kept. Row 15790 ('Verify correct use and maintenance of physical security systems ...', Core, read in task_statements.csv): verifying physical equipment is inspecting, names no record or report, so missing is right under F4; Asset Registry entries and the expiry list are records around the act. Cites asset-registry-panel.tsx:38-39, 110-118, 218-236, business-assets.controller.ts:19 and schema.prisma:846 read at pins 9f09892fa and d37089a71f and at b7fa1bc74d. gapSummary '0 covered, 13 partial, 2 missing' recounted over 15 rows. Read scopeStatement, derivedFrom, coreDuties, records (including 'Security-system register'), roleAccess, approvals and ownedEventsNote for restatements of the old rating or of ids in ALL_CHANGING_ROWS.json: none (numeric hits are file line numbers or task ids without a rating). lean_check LEAN_OK; lane_check LANE_OK."
+}

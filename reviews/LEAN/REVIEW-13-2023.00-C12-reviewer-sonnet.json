@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C12",
+ "reviewerModel": "claude-sonnet-5-6",
+ "occupationId": "13-2023.00",
+ "payload": {
+  "file": "LEAN-13-2023.00-L085c3.json",
+  "sha256": "a38422bb8de177a084271b1e0662165bf8ea9c8f7e4e913a23135f1d9dce5929"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-2023.00-L085c2.json",
+  "sha256": "774a101ef2b4a7a174af60ea066dcd10b778f5391fa0c57e4788b93d5881e20b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Inherited, unchanged cites in rows 21556 and 21551 match at the dossier pin a34a5d716 but have moved at b7fa1bc74d, and the text names no pin: schema.prisma:2714-2726, 3470-3479, 3870, 3883-3884, 4968, 10275; booking-form.tsx:487-499; book/[slug]/page.tsx:963-974; bookings.service.ts:87, 524-528, 726-727; crm-import.service.ts:706; client.ts:2026.",
+  "Outside this revision's scope (no unlisted status may change here): row 21568 (interview persons) is partial although interviewing is normally missing (L447 lesson), and row 21574 (testify in court) is partial on a hearing event, contact and fee invoice. Both are candidates for a later consistency check."
+ ],
+ "checked": "Original payload sha256 equals the chunk file's and revision.ofSha256. Own leaf walk (review/scripts/verify.py): 6 differences outside revision, equal to the 6 revision.changes; replaying them on the certified file gives the new file exactly; prior equals the old revision; batch and authorSession unchanged; reason names item (C05). Status changes are exactly 21551 and 21556, partial to missing, matching the chunk. Ratings judged on the duty text and row: both duties are physical inspection to set a value and name no record; the inspection booking, notes, Mark done and fee invoice sit around the act, so missing is right. Counts by script: 0 covered, 3 partial (21550, 21568, 21574), 10 missing, matching productGapsNote and scopeStatement. Read journey, records, approvals, roleAccess, followUp, derivedFrom and tool strings for the old rating of these rows and ran the sweep over ALL_CHANGING_ROWS ids: none found. Cites in the two rewritten product texts read with git show at b7fa1bc74d and at the dossier pin a34a5d716. New sentences add no listed absolute and no law claim. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

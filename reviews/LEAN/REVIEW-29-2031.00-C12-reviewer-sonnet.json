@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C12",
+ "reviewerModel": "claude-sonnet-5-6",
+ "occupationId": "29-2031.00",
+ "payload": {
+  "file": "LEAN-29-2031.00-L102c3.json",
+  "sha256": "5a3f0580930a782903c663229fee02ce4c23f295d428745b5db92a188d5e6254"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-2031.00-L102c2.json",
+  "sha256": "2c428c98bafa129dd0a439a7515c8e6de9255d27cd235e98d49400aaf8565415"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Inherited, unchanged cites in row 4137 match at the dossier pin 0e48dcfa7 but have moved at b7fa1bc74d, and the text names no pin for them: schema.prisma:3029-3089 and 3048; nav-config.ts:276-279; event-drawer.tsx:302-306; v1-modules.ts:585 and 817."
+ ],
+ "checked": "Original payload sha256 equals the chunk file's and revision.ofSha256. Own leaf walk (review/scripts/verify.py): 3 differences outside revision (row 4137 status and product, productGapsNote), equal to revision.changes; replay gives the new file exactly; prior equals the old revision; batch and authorSession unchanged; reason names item (C05). Only status change is 4137 partial to missing, matching the chunk. Rating judged on the duty text: checking, testing, maintaining and minor repair of cardiology machines is physical work and names no log or record; the Asset Registry expiry date, calendar event and repair bill are around it, so missing is right. Counts by script: 0 covered, 5 partial (4132, 4129, 4134, 4138, 15234), 6 missing (4127, 4128, 4133, 4135, 4136, 4137), matching the note; the five clinical rows' followUps do rest on D-395 and D-396 (1). Read journey step 5, records 'Equipment register and service log', approvals, roleAccess, scopeStatement and followUps for the old rating: none found; sweep over ALL_CHANGING_ROWS ids clean. Cites in the rewritten row read at b7fa1bc74d, at 0e48dcfa7 and, for use-app-layout.ts and nav-config.ts:82, at 23851495b2; Mark done and Upcoming expirations still exist at b7fa1bc74d, and no repeat field matched in CalendarEvent there. New sentences add no listed absolute and no law claim. lean_check: LEAN_OK; lane_check: LANE_OK."
+}

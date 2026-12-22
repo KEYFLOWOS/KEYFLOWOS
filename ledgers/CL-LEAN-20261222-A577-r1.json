@@ -1,0 +1,146 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261222-A577-r1",
+  "ledgerSequence": "A577",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D66b-C10",
+  "timestampUtc": "2026-12-22T19:09:03Z",
+  "authority": "LC-D52a; LC-D66b (decisions/CL-OWNER-DECISION-20261222-D66-r1.json); plan scope/CL-CORRECTION-D66B-r1.json (review reviews/LEAN/REVIEW-CL-CORRECTION-D66B-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "C10",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9179.02",
+    "11-9199.08"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9179.02",
+      "title": "Spa Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D66b-C10",
+      "authorBatch": "C10",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-11-9179.02-L020c2.json",
+        "sha256": "d62c57a81d6b9e39d540fb7f5da7d9942427fb47006486652e356f858daf688e",
+        "bytes": 42164,
+        "driveFileId": "1vGdkMKmX8fHipPmDz89qyPZVhVMvcSnZ",
+        "receiptFile": "LEAN-11-9179.02-L020c2-receipt.json",
+        "receiptSha256": "58ca91ec834be71fe82f7eabd596b2ac8b0fc357ee9d8e0eb82eba8eb1f3b80f",
+        "receiptDriveFileId": "1ype3cSVamAtxgKQndtaHXGAczGbUqlXV"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C10",
+        "model": "claude-sonnet-5-6",
+        "result": "PASS",
+        "file": "REVIEW-11-9179.02-C10-reviewer-sonnet.json",
+        "sha256": "7e2a5e962527bd8760a52a87cdc2f6e5354ecc355aae1ea5af92dfc87a4b876c",
+        "branchPath": "reviews/LEAN/REVIEW-11-9179.02-C10-reviewer-sonnet.json",
+        "driveFileId": "1KHnW7dnAzP1sUGRI32VpUBoNBYrVUFlG",
+        "receiptSha256": "6d793d1881cfa301151afe16cb6b6c236603c045b0b7fe049820ab871a4815c7",
+        "receiptDriveFileId": "1TMT-L_SD0ogGB3UDl5qTTtUyNwFTPewp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261217-A296-r1.json",
+        "payloadSha256": "6d6cf5c01263b9b3e5790bdd1300494acd55444bcc6dcead3723d4f3dd0e9945",
+        "reason": "LC-D66b item (C05) correction (owner LC-D66b, live 2026-12-22); plan scope/CL-CORRECTION-D66B-r1.json"
+      },
+      "notes": {
+        "summary": "LC-D66b correction chunk C10. Superseding correction of the certified LEAN-11-9179.02-L020c1.json (sha256 6d6cf5c01263b9b3e5790bdd1300494acd55444bcc6dcead3723d4f3dd0e9945, certified by CL-LEAN-20261217-A296-r1.json). Rows changed status, under LC-D66b item(s) C05: row 17604 partial to missing (F4-inspect-and-test-physical-things). No other row changed status. The payload's revision r 'c2' lists 2 changes. Counts after: covered 1, partial 18, missing 1 (20 rows). Relevance tier A, as the payload declares. The payload keeps its original authorSession and batch. session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C10 (claude-sonnet-5-6) passed this exact sha256; lean_check LEAN_OK and lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+        "minorFindings": [
+          "productGaps/6/product: Unchanged earlier clause 'there is no equipment register or fault log' is true at the dossier's pin d54df7dfe but stale at main b7fa1bc74d: Settings > Compliance now registers equipment or device serial assets with a next PM or calibration date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx; page.tsx:134). The rating stays missing either way; refresh at the next re-pin."
+        ]
+      }
+    },
+    {
+      "id": "11-9199.08",
+      "title": "Loss Prevention Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/corrector-D66b-C10",
+      "authorBatch": "C10",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-11-9199.08-L059c4.json",
+        "sha256": "36e3f94aff389b518ecb63dae15b0adbd4e1a22303f1637021c63d44026efbad",
+        "bytes": 59452,
+        "driveFileId": "1YCWTWu3QMPSint67shjk8uimFNrXRkU7",
+        "receiptFile": "LEAN-11-9199.08-L059c4-receipt.json",
+        "receiptSha256": "16a7268f38800cb07b87c5e37207fb8c902172a9c6b2067c9f2bc42e46c34723",
+        "receiptDriveFileId": "1tTvNUYAHbVXLQ5L0e46JuSXMZ2wDIEA6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C10",
+        "model": "claude-sonnet-5-6",
+        "result": "PASS",
+        "file": "REVIEW-11-9199.08-C10-reviewer-sonnet.json",
+        "sha256": "0afcdd0f654e250d86f2699bbf1137a314e0ba55bab3b463e3b5bfaba7623c53",
+        "branchPath": "reviews/LEAN/REVIEW-11-9199.08-C10-reviewer-sonnet.json",
+        "driveFileId": "1wb-jp4gZXJ0lWKcZ_D6ref47zz8laMu2",
+        "receiptSha256": "8493dc2972aecbecf4770d6c0a35988ed2ad278000d9f646f03c5f9c73e4aa56",
+        "receiptDriveFileId": "1fRmNyHBIlBr6rZLBomUdKgcUUDyW-KXf",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261217-A308-r1.json",
+        "payloadSha256": "509e3228275d94b0d78e30ae27d8f90fe0f79c5ee938e50ba9bef61cc014aa4b",
+        "reason": "LC-D66b item (C05) correction (owner LC-D66b, live 2026-12-22); plan scope/CL-CORRECTION-D66B-r1.json"
+      },
+      "notes": {
+        "summary": "LC-D66b correction chunk C10. Superseding correction of the certified LEAN-11-9199.08-L059c3.json (sha256 509e3228275d94b0d78e30ae27d8f90fe0f79c5ee938e50ba9bef61cc014aa4b, certified by CL-LEAN-20261217-A308-r1.json). Rows changed status, under LC-D66b item(s) C05: row 15790 partial to missing (F4-inspect-and-test-physical-things). No other row changed status. The payload's revision r 'c4' lists 3 changes. Counts after: covered 0, partial 13, missing 2 (15 rows). Relevance tier A, as the payload declares. The payload keeps its original authorSession and batch. session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C10 (claude-sonnet-5-6) passed this exact sha256; lean_check LEAN_OK and lane_check LANE_OK (rerun by the recorder). Counts once: the certified total does not change.",
+        "minorFindings": [
+          "productGaps/10/product: Unchanged earlier clause 'no test log, fault, recording-retention check or location is held' holds for Asset Registry entries and at the row's pin 9f09892fa; at main b7fa1bc74d the Settings > Compliance equipment register also takes a site/location and a next PM or calibration date (workspace-assets-and-state-panel.tsx; page.tsx:134). No rating effect; refresh at the next re-pin."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": null,
+    "status": "no follow-up file: the chunk lists no companion follow-up file",
+    "notes": [
+      "No follow-up row or amendment is written by C10."
+    ]
+  },
+  "batchNotes": [
+    "SUPERSEDING ledger: LC-D66b correction chunk C10 (2 occupations). Each entry supersedes the ledger that currently lean-certifies the occupation in state/ATLAS-STATE.json ledgersReplayed order; that ledger and payload sha256 equal the chunk list's and the payload's revision.ofSha256 (checked by script). The certified lean total stays 901.",
+    "Inputs: chunk list /home/user/work/d66b/chunks/chunk_C10.json (sha256 91a4def2535c76d250cc41cac4cb0e614e150eca73623092cbdb59c9f698c996); plan scope/CL-CORRECTION-D66B-r1.json (sha256 8d948ad2b14743c2f59e67425b67abaf52a2673d4140dbd0090149e740df3c4f).",
+    "Chunks C5-C12 are recorded in one session, one ledger each.",
+    "Recorder checks: every input sha256; tools/lean_check.py --onet LEAN_OK and tools/lane_check.py LANE_OK on each final payload; status changes compared with the superseded payload; Drive upload to Claude/ of every final payload and review file (HOLD reviews included) with byte-equal readback, receipts via tools/make_receipt.py (stage LEAN_CERTIFIED), each receipt uploaded and read back byte-equal. Recorder model: claude-sonnet-5-6."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 901,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261222-A576-r1.json"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 901
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

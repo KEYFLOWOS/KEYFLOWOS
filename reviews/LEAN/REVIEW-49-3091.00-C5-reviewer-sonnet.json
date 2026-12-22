@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C5",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-3091.00-L063c2.json",
+  "sha256": "409c1986eb037d0a59cef8f66fe41d57cb7f9be70e9b3febce9ee00a4f59543b"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3091.00-L063c1.json",
+  "sha256": "ff237316d7c89250b042f03e6fd3456d8181fa0295fa0a138a2a908a3901df63"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Certified payload sha256 ff237316... matches chunk_C5 and revision.of/ofSha256. Own script (C5/review/scripts/diff.py): 3 changed leaves (productGaps[5].status, productGaps[5].product, productGapsNote) equal the listed paths, replay over L063c1 gives the new file exactly, revision.prior equals the c1 revision, batch and authorSession unchanged, reason names exactly C04; only 24057 moved partial to missing. Judged 24057 myself: adjusting a bicycle for fit and riding position is a physical act; booking notes, custom fields and an invoice line are around it, so missing is right. productGapsNote 'Six rows are partial and one (24057) is missing' and 'No row is covered' reproduce from the 7 rows. Cites in the rewritten row read with git show at 9f09892fa (bookings.controller 170-179/204-208, schema.prisma 2726/3883, contact bookings page 40-45/104, crm-custom-fields.controller 44-48) and point at what is said; row 5186 reference still says parts do not leave stock and 5186 is unchanged. Swept all strings for ALL_CHANGING_ROWS ids and fit/rating wording (scripts/sweep.py): roleAccess, records, coreDuties and follow-ups state no old rating of 24057. lean_check LEAN_OK; lane_check LANE_OK."
+}

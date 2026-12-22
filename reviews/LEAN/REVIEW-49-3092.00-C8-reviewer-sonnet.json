@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C8",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-3092.00-L090c4.json",
+  "sha256": "a90bf06b3a3abac4415dbe0d3924514a3a79f877b693c21da1d2913f4b8d562b"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3092.00-L090c3.json",
+  "sha256": "d660a5a7e31d88f3835cdec3dde38fbad0ca124b61d66aaadecf7391cb2238f9"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    0,
+    "product"
+   ],
+   "text": "A pre-existing cite has moved at main b7fa1bc74d: bookings.service.ts:980-983 (the invoicing preconditions) is near :987-990 there, and the price test now reads Number(service.price ?? 0). It holds at the payload's source pin a34a5d716d. The correction brief says not to refresh cites."
+  }
+ ],
+ "checked": "revision.of/ofSha256 match the chunk and the c3 file's computed sha256; own walk: 6 changed leaves (status and product of rows 10004, 10006, 20802), each listed with exact old/new; replaying them over c3 gives c4 exactly; prior equals c3's revision; batch and authorSession unchanged; reason names C05 and C08a. Judged against the rating rule: 10004 (examine/test repairs) and 10006 (inspect, diagnose, repair) are inspecting and physical acts that name no record; 20802 (explain operation to customers) is spoken advice; all three missing is right. Rows 10008 and 10009 unchanged; productGaps now 1 partial, 4 missing, 0 covered; scopeStatement 'No row is covered' agrees; the payload has no other count. Read the cited lines of the three rewritten rows with git show at a34a5d716d and compared with b7fa1bc74d. Swept the other fields and the ids in ALL_CHANGING_ROWS.json: mentions of 10004, 10006 and 20802 elsewhere state no rating; no other changing row is cited. lean_check LEAN_OK, lane_check LANE_OK."
+}

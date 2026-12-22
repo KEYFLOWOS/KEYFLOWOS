@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C8",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-9072.00-L044c2.json",
+  "sha256": "c9a68a9c8830c249b97529569391c148bcbccdbda63f3d67718667a5ffcc41e7"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9072.00-L044c1.json",
+  "sha256": "67420ceb828ff4e086ce050701d17bd39e7854be6dce65a001889b20935ab79c"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    5,
+    "product"
+   ],
+   "text": "The retained context repeats that the inspection is physical work after the new opening already calls it the duty itself; wording only."
+  },
+  {
+   "path": [
+    "productGaps",
+    5,
+    "product"
+   ],
+   "text": "The pre-existing CalendarEvent cite schema.prisma:3029-3089 has shifted at main b7fa1bc74d; it holds at the payload's source pin 6a29120308."
+  }
+ ],
+ "checked": "revision.of/ofSha256 match the chunk and the c1 file's computed sha256; own walk: 4 changed leaves (row 21405 status and product, productGapsNote, scopeStatement), each listed with exact old/new; replay over c1 gives c2 exactly; prior equals c1's revision; batch and authorSession unchanged; reason names C05. Row 21405 (inspect rides, games and vehicles for wear and damage) is an inspecting act whose task names no record, so missing is right. Script count of productGaps is 0 covered, 12 partial, 2 missing, matching both rewritten count sentences. Read the row's cites with git show at 6a29120308 and compared with b7fa1bc74d; no CalendarEvent recurrence field found at main. Other mentions of 21405 (coreDuties, records, journey, approvals, rows 21411 and the out-of-scope notes) state no old rating; no other row in ALL_CHANGING_ROWS.json is cited. lean_check LEAN_OK, lane_check LANE_OK."
+}

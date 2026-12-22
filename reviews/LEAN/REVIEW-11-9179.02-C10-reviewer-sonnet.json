@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C10",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-9179.02-L020c2.json",
+  "sha256": "d62c57a81d6b9e39d540fb7f5da7d9942427fb47006486652e356f858daf688e"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9179.02-L020c1.json",
+  "sha256": "6d6cf5c01263b9b3e5790bdd1300494acd55444bcc6dcead3723d4f3dd0e9945"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGaps",
+    6,
+    "product"
+   ],
+   "reason": "Unchanged earlier clause 'there is no equipment register or fault log' is true at the dossier's pin d54df7dfe but stale at main b7fa1bc74d: Settings > Compliance now registers equipment or device serial assets with a next PM or calibration date (apps/web/src/app/app/settings/compliance/workspace-assets-and-state-panel.tsx; page.tsx:134). The rating stays missing either way; refresh at the next re-pin."
+  }
+ ],
+ "checked": "Original sha256 6d6cf5c0... equals the chunk's sha256 and revision.ofSha256; revision.of, r c2, reason naming LC-D66b item (C05), prior equal to L020c1's own revision, batch and authorSession verified. Own script (review/scripts/chk.py): leaf walk shows exactly two changed leaves (productGaps[6].status and .product), both listed with exact old/new; replaying revision.changes reproduces the new file byte for byte, key order kept. Row 17604 ('Check spa equipment to ensure proper functioning', Core, read in task_statements.csv): an inspecting act with no record, report, log, order or request named, so missing is right under the rating rule and F4; the free-text calendar event does not do part of it. Cites calendar.controller.ts:448-450 and v1-modules.ts:306-313 read at the dossier's pin d54df7dfe and at b7fa1bc74d. Added sentences introduce no law or unchecked absolute. Recount: 1 covered, 18 partial, 1 missing over 20 rows; the payload has no gapSummary or prose count. Scanned every string outside revision for rating words, ids in ALL_CHANGING_ROWS.json (hits are file line numbers or unchanged task ids) and equipment-check restatements (records, journey, row 19 of productGaps): none states the old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

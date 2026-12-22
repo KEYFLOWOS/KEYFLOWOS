@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C11",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-13-1032.00-L069c4.json",
+  "sha256": "1afd065565aa7f17d0a99d0341b6ff31a41bbf115685b9d4b47dbaf659e279bb"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1032.00-L069c3.json",
+  "sha256": "b011f9a6b38225b574c3c474c924cdd144a83ef58f97c73c00b19a2a5f366a2d"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "note": "The list of general tools behind the partial rows still names 'products', which none of the three remaining partial rows (7247, 7251, 7252) relies on; it dates from before this revision (row 7246 went missing under LC-D55c). Not a hold."
+  }
+ ],
+ "checked": "Certified payload sha256 b011f9a6... equals the chunk file and revision.ofSha256. Own script (review/scripts/verify.py): leaf walk finds only productGaps[2].status and .product (duty 7248) and productGapsNote outside revision; all listed; replay gives the new file exactly; prior equals the certified payload's revision; batch L069r2 and authorSession unchanged; reason names C05 only. 7248 partial->missing judged against 'Examine damaged vehicle to determine extent of ... damage': a booking with location and notes records the visit and does no examining, so missing is right (plan F4). Count recomputed from productGaps: 0 covered, 3 partial, 4 missing, matching the note. scopeStatement, records, journey, roleAccess and ownedEvents read: none restates 7248 as partial; a string search for all ALL_CHANGING_ROWS ids hits only this row's own id. Cites in the rewritten row re-read with git show: bookings.controller.ts 172-180 and 207-232, booking-form.tsx 487-499, schema.prisma 2726 and 3883 at 9f09892fa; use-products.ts 28-43 at 23851495b2. The added sentence has no new absolute or law claim. lean_check LEAN_OK, lane_check LANE_OK."
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C11",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-13-1022.00-L034c2.json",
+  "sha256": "9730b5778f8869b7cbf5f1aacaa6b8e4bab9cdc3ceb280c0e6296976b8668873"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1022.00-L034c1.json",
+  "sha256": "98b038ae10f1c565ffca551466878d52139285e71a1d134b156e9d45f891d082"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Certified payload sha256 98b038ae... equals the chunk file and revision.ofSha256. Own script (review/scripts/verify.py): leaf walk finds only productGaps[1].status and .product (duty 20716) outside revision; both listed; replay gives the new file exactly; prior equals the certified payload's revision; batch L034r3 and authorSession unchanged; reason names C05 only. 20716 partial->missing judged against the duty 'Inspect merchandise or products to determine quality, value, or yield': the stock adjustment note, Add Stock Record and sheet import record goods received and do no inspecting, so missing is right (plan F4). The other 8 statuses are unchanged (now 0 covered, 6 partial, 3 missing; the payload states no count). scopeStatement ('every buying row is therefore partial or missing') stays true; row 20710's mention of 20716 concerns stock entry, not its rating; a string search for all ALL_CHANGING_ROWS ids hits only this row's own id. Cites in the rewritten row re-read with git show at 16695fb78: marketplace.controller.ts 161-166, 531-541, 574-577; inventory-command-center.tsx 455, 900-901, 1965-1972; inventory/page.tsx 142-163; marketplace.service.ts 586-590, 3226, 3250-3274; v1-modules.ts 342-354, 658-675. The added sentence has no new absolute or law claim. lean_check LEAN_OK, lane_check LANE_OK."
+}

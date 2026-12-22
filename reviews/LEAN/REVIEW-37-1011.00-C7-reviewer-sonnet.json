@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C7",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-37-1011.00-L095c3.json",
+  "sha256": "b629187e00caba43f6c31028bb40099818bf820fe04bf54547bd509910636a38"
+ },
+ "originalPayload": {
+  "file": "LEAN-37-1011.00-L095c2.json",
+  "sha256": "8091fbde3c7e92e67047d6aade036545f767fdc6df3a7daa43daa2bddf5cfcef"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Pre-existing, not from this revision: the cite business-assets.controller.ts:18 (row 20130 text and roleAccess) points at a blank line; the HiddenModuleWrites decorator is at line 19 at 3c68a23450 and at b7fa1bc74d.",
+  "coreDutiesSelectionNote still says estimating 'is the quote of row 9519'; it states no rating, but row 9519 is now missing and the quote is kept there as context only."
+ ],
+ "checked": "revision.of/ofSha256 match the chunk entry and the certified file's sha256. Own leaf walk (review/scripts/walk.py): 6 differences outside revision, all 6 listed with exact old and new; replay over L095c2 gives the new file; prior equals L095c2's revision; batch (L095r2) and authorSession unchanged; reason names exactly C05. Only rows 9513, 9519, 20130 change status (partial to missing), matching the chunk. Judged each: inspecting finished work, inspecting and evaluating facility condition, and checking and maintaining equipment are inspecting or physical acts; none names recording results, so missing is right. Each new product text is the old text behind a new opening sentence. Read with git show at pin 3c68a23450 the cites resolved by review/scripts/cites.py in the three rows (booking, notes and status routes, drawer, QC Checklist and Maintenance Schedule taxonomy lines, quote and recurring-invoice paths, plans.ts:366, Asset Registry, bills, seed category, v1 gate). Payload has no productGapsNote; scopeStatement 'No row is covered' agrees with the script count (0 covered, 9 partial, 3 missing). Swept every string outside revision for ALL_CHANGING_ROWS ids and rating words, including the 'row 9513/9519' mentions in dutiesOutOfProductScope and coreDutiesSelectionNote and the 'row 20130' mention in row 9524: none states a rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C6",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-2098.00-L071c4.json",
+  "sha256": "dbf945e8cd0063a53b3d89c97cbac0ca3868231829a00388840a71cf45ec719d"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-2098.00-L071c3.json",
+  "sha256": "c2e15cc0b0b5fd49934ccedbdc927220bdb2d5f3264df1456a7827b6cd1105f4"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": [
+    "productGapsNote"
+   ],
+   "reason": "False after the rating change: 'Each partial row names the v1 workaround (..., the document generator for a member with operations write)'. No partial row (11761, 11764, 11773, 11772, 11771) names it as a workaround; 11772 mentions the generator only as having no warranty type. It came from 11767 and 20800 (and missing 11768), so it restates the old rating's reasoning. Fix: drop that item from the list and list the change in revision.changes."
+  }
+ ],
+ "minorFindings": [],
+ "checked": "49-2098.00: sha256 of L071c3 matches chunk and revision.ofSha256. Own leaf walk: differences equal revision.changes with exact old/new; replay reproduces L071c4; prior equals L071c3's revision; batch and authorSession unchanged; reason names C05 and C08a. Status changes are exactly 20800, 11765 (C05) and 11767 (C08a) partial->missing. Read their O*NET task text and full rows: testing security features, testing and repairing circuits, demonstrating the system and explaining false alarms; missing is right for all three. Recount 0 covered / 5 partial / 5 missing matches productGapsNote and scopeStatement. Read every productGaps row, records, journey, roleAccess, approvals and notes for sentences resting on the old rating; one found (hold). Cites of the three changed rows printed with git show at 9f09892f and compared with b7fa1bc74d; documents HiddenModuleWrites gate read at both. lean_check LEAN_OK; lane_check LANE_OK."
+}

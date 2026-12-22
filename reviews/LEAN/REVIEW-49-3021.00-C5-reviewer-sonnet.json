@@ -1,0 +1,19 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C5",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-3021.00-L054c4.json",
+  "sha256": "5521cbea744d4c8602f85ecbf68d514308df60876d71d1a56cf547c81c0484e6"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3021.00-L054c3.json",
+  "sha256": "0030005ba5952cd8efe1643b6d2b97924d155fdb593a69ef65c695181686e6d5"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "physicalDutiesOutOfProductScope notes still say parts are 'recorded under 2943'; true as a pointer to where parts records are discussed and states no rating; no change needed."
+ ],
+ "checked": "Certified payload sha256 0030005b... matches chunk_C5 and revision.of/ofSha256. Own script (C5/review/scripts/diff.py): 5 changed leaves equal the 5 listed paths, replay over L054c3 gives the new file exactly, revision.prior equals the c3 revision, batch and authorSession unchanged, reason names exactly C04 and C05; only statuses 18580 and 2943 moved partial to missing. Judged both against the RATING RULE from the duty text and whole row: 18580 is inspecting and test-driving with no recording named; 2943 is fitting, welding and grinding; booking, notes, checklist, stock, bills are around the act, so missing is right. Rows 2935, 2946, 2938, 2950, 2955 unchanged. gapSummary '0 covered, 2 partial, 5 missing' reproduces (7 rows). Cites in the two rewritten rows read with git show at 9f09892fa (bookings.controller, schema.prisma, documents-tab, documents.controller, nav-config, marketplace.controller, commerce.service, bills.controller, expense-form-sidesheet, v1-modules) and point at what is said; new lead sentences add no unsourced law and no new product absolute. Swept all strings for every ALL_CHANGING_ROWS id and old-rating wording (scripts/sweep.py): references to 18580/2943 and to other dossiers (L024 in derivedFrom and follow-ups) state no old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

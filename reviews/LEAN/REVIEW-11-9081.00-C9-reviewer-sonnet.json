@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C9",
+  "reviewerModel": "claude-sonnet-5-6",
+  "payload": {
+    "file": "LEAN-11-9081.00-L023c3.json",
+    "sha256": "b7e67b75b2f1d04937706703c8b1c4432c86e0c69ea45e154437f8df3abc4c21"
+  },
+  "originalPayload": {
+    "file": "LEAN-11-9081.00-L023c2.json",
+    "sha256": "6e7f76fccc264741fb4e66077700b292a10e62749e232252067799e19aa327c9"
+  },
+  "result": "PASS",
+  "holds": [],
+  "minorFindings": [
+    {
+      "path": [
+        "productGaps",
+        19,
+        "product"
+      ],
+      "text": "'not held: a shift or station rota, cover, and a duty list per member (L012 FU-ATLAS-WORK-ASSIGNMENT)': that draft holds the per-member work list and reassignment, but its note says the rota is distinct (L004 FU-ATLAS-SHIFT-ROTA). The reference reads as if it held the rota too."
+    },
+    {
+      "path": [
+        "physicalDutiesOutOfProductScope",
+        0,
+        "note"
+      ],
+      "text": "'the inspection record is task 1116' states no rating, but 1116 is now missing as an inspecting act whose task names no record."
+    },
+    {
+      "path": [
+        "roleAccess",
+        0,
+        "why"
+      ],
+      "text": "The Lodging manager or owner bookings entry does not list task 1122, which now relies on it."
+    }
+  ],
+  "checked": "revision.of/ofSha256 match the payload listed in chunk_C9.json (sha256 recomputed); own leaf-by-leaf walk and replay (review/scripts/walk.py): replaying revision.changes gives the new file exactly, no unlisted or extra leaf, revision.prior equals the certified payload's revision, batch and authorSession unchanged, tag c2 -> c3; reason names exactly (C05) and (C21). Four leaves changed: status and product of rows 1116 and 1122, the chunk's two statusChanges. O*NET text read for both. 1116 (inspect rooms, areas and grounds for cleanliness) missing: an inspecting act with no record, report or log named. 1122 (organize and coordinate staff and convention personnel work for meetings) partial: F7 / LC-D64(1) readingApplied (1) in the D63-CONSISTENCY-r3 scope; roleAccess gives 'Lodging manager or owner' bookings write; rests on no unruled question specific to the row. Cites added to 1122 read with git show at the dossier pin d54df7dfea: calendar.controller.ts:448-450, v1-modules.ts:221-233, schema.prisma:3866-3868 and 3870, booking-form.tsx:245, bookings.controller.ts:205-207. 'No v1 page assigns a task' context checked: web hits for assigneeId at that pin are calendar display only. Read the L012 FU-ATLAS-WORK-ASSIGNMENT draft. Sweep (review/scripts/sweep.py) over every string outside revision for all ALL_CHANGING_ROWS ids and for count phrases: ids 1116 and 1122 recur only in records, roleAccess and the physical-duty note, none stating a rating; the dossier has no count sentence (productGaps now 18 partial, 5 missing). lean_check LEAN_OK; lane_check LANE_OK."
+}

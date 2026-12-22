@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C7",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-49-3042.00-L092c3.json",
+  "sha256": "1bf010cb8f7de186544ff22f2ed9ea0e8b8101639442e210c6d79681e5cfc064"
+ },
+ "originalPayload": {
+  "file": "LEAN-49-3042.00-L092c2.json",
+  "sha256": "9854ea3ff94479527467bd638ad4df42aec15df0e9fdbadb8009413da22ab222"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "revision.of/ofSha256 match the chunk entry and the certified file's sha256. Own leaf walk (review/scripts/walk.py): 9 differences outside revision, all 9 listed with exact old and new; replay over L092c2 gives the new file; prior equals L092c2's revision; batch and authorSession unchanged; reason names exactly C05. Only rows 3000, 3002, 3003, 3006 change status (partial to missing), matching the chunk. Judged each against the duty text and whole row: testing after repair, operating and inspecting to diagnose, diagnosing with test equipment, and examining parts with gauges are inspecting acts; no task names recording, so missing is right. Each new product text is the old text behind a new opening sentence. Read with git show at pin 3c68a23450 the cites resolved by review/scripts/cites.py in those four rows (notes and status routes, contact notes, Complete button, booking and quote routes, schema fields, quote acceptance). productGapsNote recounted by script: 0 covered, 6 partial, 4 missing. Swept every string outside revision for ALL_CHANGING_ROWS ids and rating words: references to 3000/3002/3003/3006 in duties, records, journey, roleAccess, bench notes and row 3014 state no rating. lean_check LEAN_OK; lane_check LANE_OK."
+}
