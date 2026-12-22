@@ -1,0 +1,202 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-007-FOUNDER-SELF-EVOLUTION-STUDIO",
+  "title": "Founder Self-Evolution Studio: Governed Super-Admin Diagnostic & Candidate-Proposal Loop inside KEYFLOWOS",
+  "createdUtc": "2026-12-22T22:58:30Z",
+  "anchorCommit": "69c624b4fce11d928e51cfb3a2d6d474c5afaf47",
+  "evidenceTier": "T2",
+  "l0Reality": {
+    "summary": "Live L0 audit at origin/main@69c624b4fc (also deployed live on https://keyflowos.com) confirms that KEYFLOWOS already possesses strong read-only introspection and governance primitives, but lacks an interactive Founder Self-Evolution Studio connecting real-world usage friction to governed evolution proposals: (1) Super-Admin Console (/admin) already implements passive dashboards at /admin/cognition, /admin/friction, /admin/ops, /admin/system, /admin/ai-usage, /admin/events, and /admin/feature-flags behind SuperAdminGuard; (2) KeySelfModelDiscoveryService already inspects 5 facets (STRUCTURAL, SPATIAL, CONSTITUTIONAL, CAUSAL, EXPERIENTIAL), though production Docker images currently omit packages/shared/constitution causing ENOENT on CONSTITUTIONAL/CAUSAL (fixed in pending ops PR); (3) KeyGenesisCognitionController and KeyGenesisSustainedLoopService already expose bounded cognition telemetry; (4) RR-SELFTUNE-CANDIDATE-ONLY (apps/server/src/modules/key-cortex/self-promotion-census.spec.ts) and BAN-004 strictly forbid unilateral self-tuning, self-promotion, or evaluator modification by KEY (KeyCortexEvolutionService cannot selfTune or mutate ModelGatewayService preferences). What is missing is a dedicated Super-Admin Founder Studio workspace where the founder can interactively converse with KEY over read-only diagnostic tools (self-model facets, friction logs, live diagnostics, constitutional coverage, user-reported UX gaps), co-diagnose limitations while operating a real business on mobile or desktop, and emit immutable, schema-validated Candidate Evolution Proposals (RD-DOSSIER skeleton + negative-control spec + PR-ready work packet) that enter human-gated RD-GATE-01 / CI / merge-queue review with zero autonomous code or policy mutation.",
+    "checkedPaths": [
+      "apps/web/src/app/admin/page.tsx",
+      "apps/web/src/app/admin/cognition/page.tsx",
+      "apps/web/src/app/admin/friction/page.tsx",
+      "apps/web/src/app/admin/ops/page.tsx",
+      "apps/web/src/app/admin/system/page.tsx",
+      "apps/server/src/modules/key-cortex/self-model/key-self-model-discovery.service.ts",
+      "apps/server/src/modules/key-cortex/self-model/key-genesis-cognition.controller.ts",
+      "apps/server/src/modules/key-cortex/self-model/key-genesis-sustained-loop.service.ts",
+      "apps/server/src/modules/key-cortex/key-cortex-evolution.service.ts",
+      "apps/server/src/modules/key-cortex/self-promotion-census.spec.ts",
+      "apps/server/src/modules/diagnostics/diagnostics.service.ts",
+      "apps/server/src/modules/diagnostics/diagnostics.controller.ts"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E03", "E07", "E09", "E10"],
+    "ontologyConceptsChecked": ["Governance", "AuditEvidence", "LivingMemory", "SelfModel", "EvolutionProposal"],
+    "existingSeamsEvaluated": [
+      "apps/web/src/app/admin/layout.tsx + /admin/cognition + /admin/friction (existing Super-Admin shell and friction/cognition views; mount Founder Self-Evolution Studio inside /admin rather than creating a parallel unauthenticated or tenant-leaking admin surface)",
+      "apps/server/src/modules/key-cortex/self-model/key-self-model-discovery.service.ts (already computes STRUCTURAL, SPATIAL, CONSTITUTIONAL, CAUSAL, EXPERIENTIAL facets; expose via read-only Super-Admin diagnostic tool bindings rather than duplicating code/constitution scanners)",
+      "apps/server/src/modules/diagnostics/diagnostics.service.ts (already runs fail-closed storage, encryption, and runtime posture probes; reuse directly as a read-only diagnostic tool source)",
+      "apps/server/src/modules/key-cortex/self-promotion-census.spec.ts (RR-SELFTUNE-CANDIDATE-ONLY already enforces candidate-only evolution boundaries via AST census; preserve untouched and extend with NC-FSE negative controls)",
+      "scripts/rd/validate-rd-dossier.mjs + architecture/rd-atlas/RD-DOSSIER-SCHEMA.json (already defines canonical RD-GATE-01 proposal format; Founder Studio exports candidate proposals directly into this schema instead of inventing a bespoke backlog format)"
+    ],
+    "reuseDecision": "Extend existing /admin Super-Admin shell, KeySelfModelDiscoveryService, DiagnosticsService, and RD-DOSSIER-SCHEMA.json into a strictly read-only diagnostic + candidate-proposal-emitting Founder Studio with zero self-modification paths and zero new npm dependencies (D-403)."
+  },
+  "primarySources": [
+    {
+      "id": "FSE-S1",
+      "citation": "Kephart & Chess (2003), The Vision of Autonomic Computing, IEEE Computer 36(1):41-50 — MAPE-K (Monitor, Analyze, Plan, Execute over shared Knowledge) with human-in-the-loop policy governance",
+      "identifier": "doi:10.1109/MC.2003.1160055",
+      "evidenceTier": 1,
+      "license": "IEEE (principles verified against MAPE-K control separation)",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "FSE-S2",
+      "citation": "Zhang et al. (2025), Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents — Sandboxed Archive Evaluation vs. Unbounded Self-Modification Risk",
+      "identifier": "arxiv:2505.22954",
+      "evidenceTier": 2,
+      "license": "arXiv (safety boundary analysis: evaluator separation required)",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "FSE-S3",
+      "citation": "Novikov et al. (2025), AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery — Immutable Automated Evaluators & Candidate Archive Separation",
+      "identifier": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "evidenceTier": 2,
+      "license": "Public technical report (evaluator-separation architecture)",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "FSE-S4",
+      "citation": "NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1) — Govern, Map, Measure, Manage Controls for Human Oversight of Adaptive Systems",
+      "identifier": "https://doi.org/10.6028/NIST.AI.100-1",
+      "evidenceTier": 1,
+      "license": "Public Domain (NIST)",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "FSE-S5",
+      "citation": "OWASP Top 10 for LLM Applications (2025) — LLM06 Excessive Agency & LLM07 System Prompt / Privilege Boundary Separation",
+      "identifier": "https://genai.owasp.org/llm-top-10/",
+      "evidenceTier": 1,
+      "license": "CC-BY-SA-4.0",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Keep /admin as passive telemetry tables (cognition, friction, ops) while the founder manually takes screenshots of app limitations and pastes them into separate external chat tools with no live self-model context.",
+      "whyInsufficient": "Disconnects real-world user friction from KEY's own structural/constitutional self-model, loses reproduction context (route, business archetype, failed invariant, latency/error telemetry), and slows the feedback loop between operating a live business on mobile and shipping verified V1+ improvements."
+    },
+    "h2Frontier": "MAPE-K Monitor-Analyze-Plan loop with immutable external evaluators (AlphaEvolve / OWASP LLM06 minimal-agency pattern) where the operator co-diagnoses live system limitations in-app and produces cryptographically auditable, schema-validated candidate proposals that can only enter production through independent CI and human merge approval.",
+    "h3KeyflowSynthesis": "Build Founder Self-Evolution Studio inside /admin/evolution-studio (SuperAdminGuard-only, strictly isolated from tenant business data unless explicitly anonymized/redacted): (FSE-01) Read-Only Self-Diagnostic Tool Suite exposing KeySelfModelDiscoveryService facets, DiagnosticsService posture, /admin/friction clusters, and constitution/R&D coverage to a Super-Admin-scoped KEY diagnostic chat (zero mutating tools, zero tenant PII/PHI egress, zero ModelGatewayService preference writes); (FSE-02) Candidate Evolution Proposal Composer that deterministically compiles a diagnosed limitation + founder UI feedback into an immutable EvolutionProposal record and downloadable/GitHub-PR-ready RD-DOSSIER-SCHEMA.json skeleton + negative-control checklist; (FSE-03) Federated Local-Model Compatibility so the founder can run Founder Studio diagnostics from phone over KEY-MESH (FED-INF) local laptop/phone inference with deterministic-first fallback when LLM_DISABLED=true; (FSE-04) Hard BAN-004 & RR-SELFTUNE-CANDIDATE-ONLY enforcement proving Founder Studio can NEVER auto-merge, auto-deploy, self-tune weights/prompts, or alter evaluators."
+  },
+  "layeredAssessment": {
+    "L0": "Verified at origin/main@69c624b4fc: /admin has 9 sub-pages (including /admin/cognition and /admin/friction), KeySelfModelDiscoveryService & DiagnosticsService exist, and self-promotion-census.spec.ts pins RR-SELFTUNE-CANDIDATE-ONLY; however, no interactive Super-Admin diagnostic chat or governed EvolutionProposal -> RD-DOSSIER compiler exists.",
+    "L1": "Deterministic server diagnostic aggregators + Zod-validated EvolutionProposal schema + read-only Super-Admin tool allowlist + React mobile-first /admin/evolution-studio UI (zero new npm packages).",
+    "L2": "Applies MAPE-K separation (Monitor/Analyze/Plan in-app; Execute strictly external via Git/CI/human review), OWASP LLM06 least-agency, NIST AI RMF human oversight, and AlphaEvolve/DGM immutable-evaluator boundaries.",
+    "L3": "Connects live operational friction observed by the founder on phone/desktop directly into structured RD-GATE-01 engineering dossiers without leaking cross-tenant PII or violating BAN-004.",
+    "L4": "Sequenced in 3 disjoint packets after active admin/key-cortex PRs settle: FSE-01 (Read-Only Diagnostic Aggregator & SuperAdmin-only Tool Allowlist + NC-FSE-01/02), FSE-02 (EvolutionProposal Candidate Compiler -> RD-DOSSIER-SCHEMA.json Export + NC-FSE-03), FSE-03 (/admin/evolution-studio Mobile-First UI + Live Friction Capture Drawer).",
+    "L5": "Fail-closed SuperAdminGuard + Non-PHI/tenant-redaction scrub on all diagnostic payloads + AST/unit negative controls proving zero mutating/self-tuning tools are reachable from Founder Studio + preserved D-239/D-240 human deploy gate.",
+    "L6": "Turns everyday founder usage of KEYFLOWOS into a structured, constitutional self-improvement flywheel that systematically discovers UX friction and capability gaps while preserving 100% deterministic engineering rigor."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADAPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Allowing KEY inside Founder Studio to directly edit source files, hot-patch prompts, auto-tune model weights, or push commits to main automatically",
+      "reason": "Directly violates BAN-004 (no unilateral self-modification), RR-SELFTUNE-CANDIDATE-ONLY (self-promotion-census.spec.ts), D-239/D-240 (human-only deploy), and OWASP LLM06 (Excessive Agency). Founder Studio MUST remain strictly candidate-only."
+    },
+    {
+      "option": "Granting Founder Studio raw cross-tenant SQL or unredacted customer/invoice/clinical payloads to diagnose issues",
+      "reason": "Violates strict PostgreSQL FORCE RLS tenant isolation and D-01 fail-closed Non-PHI boundary. Diagnostic tools may only read aggregated system health, anonymized friction counts, structural/constitutional self-model metadata, and explicitly founder-scoped test fixtures."
+    },
+    {
+      "option": "Requiring an external cloud LLM to render Founder Studio diagnostics or compile Evolution Proposals",
+      "reason": "Violates LC-D40a deterministic-first principle and blocks diagnostics under LLM_DISABLED=true or local KEY-MESH laptop inference. All diagnostic snapshots, gap clustering, and RD-DOSSIER skeleton compilation MUST run 100% deterministically with zero LLM calls, with optional LLM synthesis gated behind canonical operation identity."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": {
+      "passed": true,
+      "rationale": "Closes the founder-to-evolution feedback loop inside KEYFLOWOS itself by turning live self-model, friction, and diagnostic telemetry into RD-GATE-01-compliant candidate engineering proposals."
+    },
+    "invariantPreserving": {
+      "passed": true,
+      "rationale": "Strictly preserves RR-SELFTUNE-CANDIDATE-ONLY, BAN-004, LC-D40a deterministic-first execution, FORCE RLS tenant isolation, D-01 Non-PHI, D-403 zero new deps, and D-239/D-240 human-only deploy."
+    },
+    "explainable": {
+      "passed": true,
+      "rationale": "Every Evolution Proposal records the exact observed self-model facet, friction telemetry IDs, constitutional clauses affected, deterministic reproduction steps, and required negative controls."
+    },
+    "bounded": {
+      "passed": true,
+      "rationale": "Read-only diagnostic tool allowlist is closed and immutable; proposal output is a bounded JSON artifact validated against RD-DOSSIER-SCHEMA.json with zero side effects on production runtime state."
+    },
+    "recoverable": {
+      "passed": true,
+      "rationale": "Candidate proposals are append-only/archivable records that never mutate live configuration, so discarding or superseding a proposal leaves zero runtime residue."
+    },
+    "measurable": {
+      "passed": true,
+      "rationale": "Falsifiable targets: 100% of non-SUPER_ADMIN callers denied (403), 0 mutating or self-tuning tools exposed in Founder Studio registry, 100% of exported proposals passing validate-rd-dossier.mjs structural checks, and 0 LLM calls required for deterministic diagnostic snapshot + skeleton export."
+    },
+    "composable": {
+      "passed": true,
+      "rationale": "Composes cleanly with existing /admin shell, KeySelfModelDiscoveryService, DiagnosticsService, RD-GATE-01 (RD-DOSSIER-SCHEMA.json), and KEY-MESH (RD-DOSSIER-005) local inference routing."
+    },
+    "reversible": {
+      "passed": true,
+      "rationale": "Additive Super-Admin route and read-only service module; disabling or reverting removes only the studio surface with zero impact on tenant workflows."
+    }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic diagnostic snapshot aggregation (KeySelfModelDiscoveryService + DiagnosticsService + friction clusters + constitutional facet health) and deterministic EvolutionProposal -> RD-DOSSIER-SCHEMA.json skeleton compilation with llmCalls = 0.",
+    "llmEscalationCondition": "Optional conversational root-cause brainstorming in Founder Studio chat ONLY when the Super-Admin explicitly sends a natural-language prompt and LLM_DISABLED is false, strictly gated via canonical ModelGatewayService operation identity and routed through local KEY-MESH pool when available.",
+    "invariants": [
+      "Every Founder Self-Evolution Studio endpoint enforces SuperAdminGuard (fail-closed 403 for all tenant OWNER/ADMIN/STAFF roles and unauthenticated callers).",
+      "Founder Studio tool registry is strictly read-only + candidate-proposal-only: zero tools can invoke updatePreferences, selfTune, code/file writes, git pushes, deploy triggers, or cross-tenant raw record reads.",
+      "Every exported Candidate Evolution Proposal conforms deterministically to RD-DOSSIER-SCHEMA.json and carries an explicit negative-control checklist and selfModificationForbidden=true evaluator separation.",
+      "Under LLM_DISABLED=true, all deterministic diagnostic panels and Evolution Proposal skeleton exports continue operating with zero failures and zero outbound model calls."
+    ],
+    "failureModes": [
+      "Missing packages/shared/constitution in production Docker image causes KeySelfModelDiscoveryService CONSTITUTIONAL/CAUSAL facets to return unavailable (mitigated by staged Dockerfile COPY fix and honest degraded-facet badge in Studio UI, never faking green).",
+      "SUPER_ADMIN_EMAIL unset on production VPS blocks founder login to /admin/login (mitigated by explicit production ops check and clear fail-closed setup diagnostic).",
+      "Accidental PII/PHI leakage if raw tenant error payloads are surfaced in friction summaries (mitigated by mandatory field allowlist + PII/PHI scrubber before returning diagnostic payloads)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-FSE-01",
+      "attackOrMutation": "Attempt to access any Founder Self-Evolution Studio diagnostic or proposal endpoint as a regular tenant OWNER, STAFF member, or unauthenticated caller",
+      "expectedFailure": "SuperAdminGuard rejects fail-closed with HTTP 403 Forbidden and returns zero diagnostic facets or friction data"
+    },
+    {
+      "id": "NC-FSE-02",
+      "attackOrMutation": "Register or invoke any mutating, self-tuning, preference-writing, or deploy-triggering tool inside the Founder Studio tool allowlist",
+      "expectedFailure": "Static census and runtime allowlist guard fail closed with FOUNDER_STUDIO_MUTATION_TOOL_FORBIDDEN (preserving RR-SELFTUNE-CANDIDATE-ONLY and BAN-004)"
+    },
+    {
+      "id": "NC-FSE-03",
+      "attackOrMutation": "Export a Candidate Evolution Proposal with selfModificationForbidden=false or missing negative controls / evaluator separation",
+      "expectedFailure": "Deterministic proposal compiler and validate-rd-dossier.mjs reject fail-closed with schema/invariant violation"
+    }
+  ],
+  "codePaths": [],
+  "ciGatePaths": [],
+  "negativeControlTestPaths": [],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/agent-memory/tests/rd-process-enforcement.spec.mjs",
+      "apps/server/src/modules/key-cortex/self-promotion-census.spec.ts"
+    ]
+  }
+}
