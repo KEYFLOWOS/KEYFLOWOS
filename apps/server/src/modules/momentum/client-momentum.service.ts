@@ -2,6 +2,7 @@ import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { forEachPageById } from '../../core/prisma/page-all-by-id';
 import { AutopilotService } from '../autopilot/autopilot.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 
@@ -259,21 +260,24 @@ export class ClientMomentumService {
     let recommendationsGenerated = 0;
     let snapshotsSaved = 0;
     let totalProcessed = 0;
-    let cursor: string | undefined;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    while (true) {
-      const contacts = await this.db.contact.findMany({
-        where: { businessId, deletedAt: null, status: { not: 'LOST' } },
-        select: { id: true, firstName: true, lastName: true, custom: true },
-        take: BATCH_SIZE,
-        ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
-        orderBy: { id: 'asc' },
-      });
-
-      if (contacts.length === 0) break;
+    await forEachPageById(
+      (afterId) =>
+        this.db.contact.findMany({
+          where: {
+            businessId,
+            deletedAt: null,
+            status: { not: 'LOST' },
+            ...(afterId ? { id: { gt: afterId } } : {}),
+          },
+          select: { id: true, firstName: true, lastName: true, custom: true },
+          take: BATCH_SIZE,
+          orderBy: { id: 'asc' },
+        }),
+      async (contacts) => {
 
       for (const contact of contacts) {
         try {
@@ -357,10 +361,9 @@ export class ClientMomentumService {
       }
 
       totalProcessed += contacts.length;
-      cursor = contacts[contacts.length - 1].id;
-
-      if (contacts.length < BATCH_SIZE) break;
-    }
+      },
+      { source: 'ClientMomentumService.contacts', pageSize: BATCH_SIZE },
+    );
 
     await this.autoExecuteLowRisk(businessId);
 

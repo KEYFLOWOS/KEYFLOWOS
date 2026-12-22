@@ -1,6 +1,7 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { pageAllById } from '../../core/prisma/page-all-by-id';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { CashPositionService, otherCurrencyCash } from '../finance/cash-position.service';
 import { getBusinessFinancialSnapshotRevision } from '../../core/finance/finance-accounting.util';
@@ -249,21 +250,6 @@ function money(currency: string, amount: number): string {
 
 const toCents = (value: unknown) => Math.round(Number(value ?? 0) * 100);
 const fromCents = (cents: number) => cents / 100;
-
-/** Every row of a paged read (cursor on id), past the client's 1000-row cap. */
-async function readAll<T>(page: (cursor: string | undefined) => Promise<T[]>): Promise<T[]> {
-  const out: T[] = [];
-  let cursor: string | undefined;
-  for (;;) {
-    const rows = (await page(cursor)) ?? [];
-    out.push(...rows);
-    if (rows.length < PAGE_SIZE) break;
-    const last = (rows[rows.length - 1] as { id?: string }).id;
-    if (!last) break;
-    cursor = last;
-  }
-  return out;
-}
 
 /** Sum `rows` in cents per normalized currency, `fallback` for a row with none. */
 function centsByCurrency<T>(rows: T[], amount: (r: T) => unknown, currency: (r: T) => string | null | undefined, fallback: string) {
@@ -783,27 +769,50 @@ export class BusinessGraphService {
     const db = this.prisma.client;
     const [cash, bills, runs, deals, openTicketCount] = await Promise.all([
       this.cashPosition.getCashPosition(businessId),
-      readAll((cursor) => db.expense.findMany({
-        where: { businessId, deletedAt: null, status: 'BILL' },
-        select: { id: true, amount: true, currency: true },
-        orderBy: { id: 'asc' },
-        take: PAGE_SIZE,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
-      })),
-      readAll((cursor) => db.payrollRun.findMany({
-        where: { businessId, status: { in: ['DRAFT', 'APPROVED'] } },
-        select: { id: true, totalGross: true, currency: true },
-        orderBy: { id: 'asc' },
-        take: PAGE_SIZE,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
-      })),
-      readAll((cursor) => db.deal.findMany({
-        where: { businessId, deletedAt: null, status: 'OPEN' },
-        select: { id: true, value: true, currency: true },
-        orderBy: { id: 'asc' },
-        take: PAGE_SIZE,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
-      })),
+      pageAllById(
+        (afterId) =>
+          db.expense.findMany({
+            where: {
+              businessId,
+              deletedAt: null,
+              status: 'BILL',
+              ...(afterId ? { id: { gt: afterId } } : {}),
+            },
+            select: { id: true, amount: true, currency: true },
+            orderBy: { id: 'asc' },
+            take: PAGE_SIZE,
+          }),
+        { source: 'BusinessGraphService.bills', pageSize: PAGE_SIZE },
+      ),
+      pageAllById(
+        (afterId) =>
+          db.payrollRun.findMany({
+            where: {
+              businessId,
+              status: { in: ['DRAFT', 'APPROVED'] },
+              ...(afterId ? { id: { gt: afterId } } : {}),
+            },
+            select: { id: true, totalGross: true, currency: true },
+            orderBy: { id: 'asc' },
+            take: PAGE_SIZE,
+          }),
+        { source: 'BusinessGraphService.payrollRuns', pageSize: PAGE_SIZE },
+      ),
+      pageAllById(
+        (afterId) =>
+          db.deal.findMany({
+            where: {
+              businessId,
+              deletedAt: null,
+              status: 'OPEN',
+              ...(afterId ? { id: { gt: afterId } } : {}),
+            },
+            select: { id: true, value: true, currency: true },
+            orderBy: { id: 'asc' },
+            take: PAGE_SIZE,
+          }),
+        { source: 'BusinessGraphService.deals', pageSize: PAGE_SIZE },
+      ),
       db.supportTicket.count({ where: { businessId, deletedAt: null, status: { in: OPEN_TICKET_STATUSES } } }),
     ]);
 

@@ -1,5 +1,6 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { pageAllById } from '../prisma/page-all-by-id';
 import {
   CANONICAL_MODULES,
   EXPLICIT_MAP_MISSING_KEY,
@@ -177,9 +178,14 @@ export class EffectiveAuthorityResolver {
     }
 
     // ── active positions ─────────────────────────────────────────────────────
-    const assignments = await this.pageAll('orgAssignment', (cursor) =>
+    const assignments = await this.pageAll('orgAssignment', (afterId) =>
       this.prisma.client.orgAssignment.findMany({
-        where: { businessId, membershipId: membership.id, endedAt: null },
+        where: {
+          businessId,
+          membershipId: membership.id,
+          endedAt: null,
+          ...(afterId ? { id: { gt: afterId } } : {}),
+        },
         select: {
           id: true,
           jobRoleId: true,
@@ -187,7 +193,6 @@ export class EffectiveAuthorityResolver {
         },
         orderBy: { id: 'asc' },
         take: this.pageSize,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       }),
     );
 
@@ -425,7 +430,7 @@ export class EffectiveAuthorityResolver {
     userId: string,
     now: Date,
   ): Promise<GrantContribution[]> {
-    const rows = await this.pageAll('authorityGrant', (cursor) =>
+    const rows = await this.pageAll('authorityGrant', (afterId) =>
       this.prisma.client.authorityGrant.findMany({
         where: {
           businessId,
@@ -436,11 +441,11 @@ export class EffectiveAuthorityResolver {
           revokedAt: null,
           validFrom: { lte: now },
           OR: [{ validUntil: null }, { validUntil: { gte: now } }],
+          ...(afterId ? { id: { gt: afterId } } : {}),
         },
         select: { id: true, scope: true, maxAmount: true, validUntil: true, grantorId: true },
         orderBy: { id: 'asc' },
         take: this.pageSize,
-        ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       }),
     );
 
@@ -462,13 +467,12 @@ export class EffectiveAuthorityResolver {
       // Paged like everything else: a truncated grantor lookup would silently
       // reclassify a live grant as unresolvable, which is the same class of wrong
       // answer in the opposite direction.
-      const found = await this.pageAll('membership', (cursor) =>
+      const found = await this.pageAll('membership', (afterId) =>
         this.prisma.client.membership.findMany({
-          where: { id: { in: batch }, businessId },
+          where: { id: { in: batch, ...(afterId ? { gt: afterId } : {}) }, businessId },
           select: { id: true, role: true, permissionScopes: true, maxApprovalTier: true },
           orderBy: { id: 'asc' },
           take: this.pageSize,
-          ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
         }),
       );
       for (const m of found) grantors.set(m.id, resolveMembershipApprovalTier(m).tier);
@@ -518,7 +522,7 @@ export class EffectiveAuthorityResolver {
     // Chunked because `delegateId: { in: [...] }` grows with the principal's positions,
     // and paged within each chunk because the matching rules can outnumber them.
     for (const batch of chunk(assignmentIds, this.pageSize)) {
-      const page = await this.pageAll('delegationRule', (cursor) =>
+      const page = await this.pageAll('delegationRule', (afterId) =>
         this.prisma.client.delegationRule.findMany({
           where: {
             businessId,
@@ -526,11 +530,11 @@ export class EffectiveAuthorityResolver {
             isActive: true,
             activeFrom: { lte: now },
             OR: [{ activeUntil: null }, { activeUntil: { gte: now } }],
+            ...(afterId ? { id: { gt: afterId } } : {}),
           },
           select: { id: true, scope: true, maxTier: true, delegateId: true, activeUntil: true },
           orderBy: { id: 'asc' },
           take: this.pageSize,
-          ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
         }),
       );
       rows.push(...page);
@@ -549,7 +553,7 @@ export class EffectiveAuthorityResolver {
   }
 
   /**
-   * Pages a read to EXHAUSTION on a stable id cursor, stopping on an EMPTY page.
+   * Pages a read to EXHAUSTION on a keyset `id > afterId` boundary, stopping on an EMPTY page.
    *
    * Not a short page. `defaultTakeExtension` can return fewer rows than `take` asked
    * for, so treating a short page as the end is exactly how a narrowing position goes
@@ -557,26 +561,20 @@ export class EffectiveAuthorityResolver {
    */
   private async pageAll<T extends { id: string }>(
     source: string,
-    fetch: (cursor: string | undefined) => Promise<T[]>,
+    fetch: (afterId: string | undefined) => Promise<T[]>,
   ): Promise<T[]> {
-    const out: T[] = [];
-    let cursor: string | undefined;
-    for (let page = 0; ; page += 1) {
-      if (page >= EffectiveAuthorityResolver.MAX_PAGES) {
+    return pageAllById(fetch, {
+      source,
+      maxPages: EffectiveAuthorityResolver.MAX_PAGES,
+      onMaxPages: (src, max) => {
         throw new AuthorityReadIncompleteError(
-          `${source} exceeded ${EffectiveAuthorityResolver.MAX_PAGES} pages — cursor is not advancing`,
+          `${src} exceeded ${max} pages — cursor is not advancing`,
         );
-      }
-      const rows = await fetch(cursor);
-      if (rows.length === 0) break;
-      out.push(...rows);
-      const next = rows[rows.length - 1]?.id;
-      if (!next || next === cursor) {
-        throw new AuthorityReadIncompleteError(`${source} returned a non-advancing cursor`);
-      }
-      cursor = next;
-    }
-    return out;
+      },
+      onNonAdvancing: (src) => {
+        throw new AuthorityReadIncompleteError(`${src} returned a non-advancing cursor`);
+      },
+    });
   }
 
   private superAdminResult(

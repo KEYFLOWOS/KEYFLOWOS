@@ -313,6 +313,11 @@
       "packet": "V1-06-BK-BASELINE-PARITY"
     },
     {
+      "prefix": "v06k_",
+      "owner": "apps/server/test/cursor-paging-keyset.integration.test.ts",
+      "packet": "V1-06 (FU-L-006 CURSOR-PAGING-KEYSET)"
+    },
+    {
       "prefix": "v09a_",
       "owner": "apps/server/test/key-command-ask-governed.integration.test.ts",
       "packet": "V1-09-KEY-COMMAND-GOVERNED"

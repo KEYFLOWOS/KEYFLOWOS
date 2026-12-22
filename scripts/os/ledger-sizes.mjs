@@ -61,6 +61,7 @@ export const LEDGERS = [
   { name: 'prisma.business_meta_allowlist', file: 'apps/server/src/core/prisma/business-meta-writers.spec.ts', constant: 'D13_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'prisma.business_meta_ceiling', file: 'apps/server/src/core/prisma/business-meta-writers.spec.ts', constant: 'ALLOWLIST_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'prisma.paged_order_allow_listed', file: 'apps/server/src/core/prisma/paged-order-census.spec.ts', constant: 'ALLOW_LISTED', kind: 'object-keys', direction: 'shrink' },
+  { name: 'prisma.cursor_paging_allowed_sites', file: 'apps/server/src/core/prisma/cursor-paging-keyset-census.spec.ts', constant: 'ALLOWED_CURSOR_SITES', kind: 'object-keys', direction: 'shrink' },
   { name: 'tenant.acknowledged_unindexed', file: 'apps/server/src/core/prisma/tenant-index-coverage.spec.ts', constant: 'ACKNOWLEDGED_UNINDEXED', kind: 'object-keys', direction: 'shrink' },
   { name: 'ai.direct_provider_census', file: 'apps/server/src/modules/ai/direct-provider-census.ts', constant: 'DIRECT_PROVIDER_CENSUS', kind: 'array-elements', direction: 'shrink' },
   // GUARD-KEY-TOOL-SIGHT (K7): the stored-tool census's two shrink-only ceilings.
