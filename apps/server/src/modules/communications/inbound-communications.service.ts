@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import {
   buildEmailDropExternalId,
   classifyEmailAuthentication,
@@ -383,5 +383,21 @@ export class InboundCommunicationsService {
       select: { businessId: true },
     });
     return dest?.businessId ?? null;
+  }
+
+  /**
+   * Consumer for UH-05 signed tenant email drops (RR-DEAD-EVENT-CENSUS).
+   * Logs structured drop provenance and spoof-quarantine state for observability.
+   */
+  @OnEvent('email.drop.received')
+  handleEmailDropReceived(payload: {
+    businessId: string;
+    purpose?: string;
+    spoofWarning?: boolean;
+    filesAccepted?: number;
+  }): void {
+    this.logger.log(
+      `[UH-05] Email drop recorded business=${payload.businessId} purpose=${payload.purpose ?? 'inbox'} spoofWarning=${Boolean(payload.spoofWarning)} files=${payload.filesAccepted ?? 0}`,
+    );
   }
 }
