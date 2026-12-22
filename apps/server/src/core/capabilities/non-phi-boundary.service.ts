@@ -1,4 +1,12 @@
-import { Inject, Injectable, InternalServerErrorException, Logger, Optional, UnprocessableEntityException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+  Optional,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   scanForPhiViolation,
@@ -275,11 +283,25 @@ export class NonPhiBoundaryService {
   ): Promise<{ items: NonPhiEventRow[]; nextCursor: string | null }> {
     if (!this.prisma) return { items: [], nextCursor: null };
     const take = Math.min(Math.max(Math.trunc(opts.limit ?? NON_PHI_EVENTS_PAGE_SIZE), 1), 100);
+    // FU-L-006 keyset paging (owner ruling 2026-12-22): the cursor carries the last row's
+    // (createdAt, id), and the next page starts strictly after it, so a page never ends early
+    // because the boundary row went away (Prisma's cursor+skip:1 answers [] then).
+    const after = opts.cursor ? decodeNonPhiEventsCursor(opts.cursor) : null;
     const rows = await this.prisma.client.complianceBoundaryEvent.findMany({
-      where: { businessId, ...(opts.kind ? { kind: opts.kind } : {}) },
+      where: {
+        businessId,
+        ...(opts.kind ? { kind: opts.kind } : {}),
+        ...(after
+          ? {
+              OR: [
+                { createdAt: { lt: after.createdAt } },
+                { createdAt: after.createdAt, id: { lt: after.id } },
+              ],
+            }
+          : {}),
+      },
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: take + 1,
-      ...(opts.cursor ? { cursor: { id: opts.cursor }, skip: 1 } : {}),
       select: {
         id: true,
         kind: true,
@@ -318,7 +340,7 @@ export class NonPhiBoundaryService {
           .map((k) => PHI_VIOLATION_KIND_LABELS[k]),
         actorName: r.actorUserId ? (names.get(r.actorUserId) ?? null) : null,
       })),
-      nextCursor: rows.length > take ? (page[page.length - 1]?.id ?? null) : null,
+      nextCursor: rows.length > take && page.length > 0 ? encodeNonPhiEventsCursor(page[page.length - 1]) : null,
     };
   }
 
@@ -522,4 +544,20 @@ export class NonPhiBoundaryService {
       return null;
     }
   }
+}
+
+/**
+ * The events list's opaque keyset cursor: base64url of `<createdAt ms>:<id>` of the last row
+ * on the page. Exported for the spec.
+ */
+export function encodeNonPhiEventsCursor(row: { createdAt: Date; id: string }): string {
+  return Buffer.from(`${row.createdAt.getTime()}:${row.id}`, 'utf8').toString('base64url');
+}
+
+/** Decodes encodeNonPhiEventsCursor's cursor; anything else is a 400, never a silent first page. */
+export function decodeNonPhiEventsCursor(cursor: string): { createdAt: Date; id: string } {
+  const raw = Buffer.from(cursor, 'base64url').toString('utf8');
+  const m = /^(\d{1,15}):([A-Za-z0-9_-]{1,64})$/.exec(raw);
+  if (!m) throw new BadRequestException('cursor is not a valid events cursor');
+  return { createdAt: new Date(Number(m[1])), id: m[2] };
 }

@@ -6,12 +6,14 @@
  * and the owner's events list (T9).
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { InternalServerErrorException, Logger, UnprocessableEntityException } from '@nestjs/common';
+import { BadRequestException, InternalServerErrorException, Logger, UnprocessableEntityException } from '@nestjs/common';
 import { NON_PHI_SURFACES, SANITISED_KEY_TOKEN } from '@keyflow/shared';
 import {
   NON_PHI_DAILY_REFUSAL_CAP,
   NON_PHI_REFUSED_EVENT,
   NonPhiBoundaryService,
+  decodeNonPhiEventsCursor,
+  encodeNonPhiEventsCursor,
 } from './non-phi-boundary.service';
 
 interface EventRow {
@@ -39,6 +41,7 @@ type Where = {
   surface?: string;
   createdAt?: { gte?: Date };
   violationPaths?: { isEmpty?: boolean };
+  OR?: Array<{ createdAt: Date | { lt: Date }; id?: { lt: string } }>;
 };
 
 function matches(r: EventRow, where: Where): boolean {
@@ -47,6 +50,17 @@ function matches(r: EventRow, where: Where): boolean {
   if (where.surface !== undefined && r.surface !== where.surface) return false;
   if (where.createdAt?.gte && r.createdAt < where.createdAt.gte) return false;
   if (where.violationPaths?.isEmpty !== undefined && (r.violationPaths.length === 0) !== where.violationPaths.isEmpty) {
+    return false;
+  }
+  // The events list's keyset clause: (createdAt, id) strictly before the cursor row.
+  if (
+    where.OR &&
+    !where.OR.some((c) =>
+      c.createdAt instanceof Date
+        ? r.createdAt.getTime() === c.createdAt.getTime() && c.id !== undefined && r.id < c.id.lt
+        : r.createdAt < c.createdAt.lt,
+    )
+  ) {
     return false;
   }
   return true;
@@ -96,14 +110,13 @@ function makePrisma(complianceData: Record<string, unknown> | null, archetype: s
         Object.assign(row, args.data);
         return { id: row.id };
       },
-      findMany: async (args: { where: Where; take: number; cursor?: { id: string }; skip?: number }) => {
-        let list = rows
+      findMany: async (args: { where: Where; take: number; cursor?: unknown; skip?: number }) => {
+        // FU-L-006: the list pages by keyset in `where`, never by Prisma cursor+skip.
+        expect(args.cursor).toBeUndefined();
+        expect(args.skip).toBeUndefined();
+        const list = rows
           .filter((r) => matches(r, args.where))
           .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || (a.id < b.id ? 1 : -1));
-        if (args.cursor) {
-          const at = list.findIndex((r) => r.id === args.cursor?.id);
-          list = list.slice(at + (args.skip ?? 0));
-        }
         return list.slice(0, args.take);
       },
     },
@@ -367,5 +380,35 @@ describe('E1 events list (owner table data)', () => {
     expect(second.items).toHaveLength(1);
     expect(second.nextCursor).toBeNull();
     expect(JSON.stringify([first, second])).not.toContain('0001234');
+  });
+
+  it('keyset paging: a deleted boundary row does not end the list early, and a bad cursor is a 400', async () => {
+    const { prisma, rows } = makePrisma(NON_PHI);
+    vi.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+    const svc = new NonPhiBoundaryService(prisma as never, { emit: vi.fn() } as never);
+    for (let i = 0; i < 3; i++) {
+      await refusalOf(
+        svc.enforce({
+          businessId: 'biz_1',
+          surface: 'crm.note.add',
+          payload: { body: `MRN: 0001234${i}` },
+          actor: { kind: 'member', userId: 'u_staff' },
+        }),
+      );
+    }
+    rows.forEach((r) => (r.createdAt = new Date('2026-12-22T10:00:00.000Z'))); // ties broken by id
+    const first = await svc.listEvents('biz_1', { limit: 1 });
+    expect(first.items.map((i) => i.id)).toEqual(['cbe_000003']);
+    rows.splice(
+      rows.findIndex((r) => r.id === 'cbe_000003'),
+      1,
+    ); // the boundary row goes away between pages
+    const second = await svc.listEvents('biz_1', { limit: 5, cursor: first.nextCursor ?? undefined });
+    expect(second.items.map((i) => i.id)).toEqual(['cbe_000002', 'cbe_000001']);
+    expect(decodeNonPhiEventsCursor(encodeNonPhiEventsCursor({ createdAt: new Date(5), id: 'x_1' }))).toEqual({
+      createdAt: new Date(5),
+      id: 'x_1',
+    });
+    await expect(svc.listEvents('biz_1', { cursor: 'cbe_000001' })).rejects.toBeInstanceOf(BadRequestException);
   });
 });
