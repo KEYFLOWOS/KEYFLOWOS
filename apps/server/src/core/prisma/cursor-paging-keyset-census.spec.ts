@@ -124,9 +124,11 @@ function countCursorSkipSites(sourceText: string, fileName: string): number {
 
 describe('FU-L-006 (CURSOR-PAGING-KEYSET) shrink-only Prisma cursor+skip census', () => {
   it('blocks new Prisma cursor+skip:1 scans and freezes remaining sites shrink-only', () => {
+    const files = walkTsFiles(SRC_ROOT);
+    expect(files.length).toBeGreaterThan(200);
     const found: Record<string, number> = {};
 
-    for (const file of walkTsFiles(SRC_ROOT)) {
+    for (const file of files) {
       const rel = path.relative(SRC_ROOT, file).split(path.sep).join('/');
       const text = fs.readFileSync(file, 'utf8');
       if (!text.includes('cursor')) continue;

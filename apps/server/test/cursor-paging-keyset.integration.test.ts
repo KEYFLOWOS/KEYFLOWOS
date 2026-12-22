@@ -17,25 +17,26 @@ import type { PrismaService } from '../src/core/prisma/prisma.service';
 
 describe('FU-L-006 (CURSOR-PAGING-KEYSET): keyset pagination survives deleted cursor row on real Postgres', () => {
   const prisma = new PrismaClient();
-  const suffix = `fu_l_006_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-  const ownerId = `usr_own_${suffix}`;
-  const staffId = `usr_stf_${suffix}`;
-  const businessId = `biz_${suffix}`;
+  const P = 'v06k_';
+  const suffix = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  const ownerId = `${P}own_${suffix}`;
+  const staffId = `${P}stf_${suffix}`;
+  const businessId = `${P}biz_${suffix}`;
   let ownerMembershipId = '';
 
   beforeAll(async () => {
     await prisma.$connect();
     await prisma.user.createMany({
       data: [
-        { id: ownerId, email: `own_${suffix}@example.test`, name: 'Owner' },
-        { id: staffId, email: `stf_${suffix}@example.test`, name: 'Staff' },
+        { id: ownerId, email: `${P}own_${suffix}@example.test`, name: 'Owner' },
+        { id: staffId, email: `${P}stf_${suffix}@example.test`, name: 'Staff' },
       ],
     });
     await prisma.business.create({
       data: {
         id: businessId,
         name: 'FU-L-006 Keyset Business',
-        slug: `biz-${suffix}`,
+        slug: `${P}biz-${suffix}`,
         ownerId,
       },
     });
