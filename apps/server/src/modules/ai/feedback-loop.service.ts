@@ -14,6 +14,10 @@ import {
   withUntrustedContentRule,
   withoutInvisible,
 } from './untrusted-content';
+import {
+  analyzeDeterministicToolFailure,
+  runDeterministicFirstWithFallback,
+} from '../../core/ai/deterministic-escalation.helper';
 
 export interface FeedbackContext {
   businessId: string;
@@ -250,24 +254,74 @@ ${fencedOutput}
 Error:
 ${fencedError}`;
 
-      const response = await this.aiUsage.trackAndComplete(
-        ctx.businessId,
-        undefined,
-        'feedback_loop',
-        {
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt },
-          ],
-          maxTokens: 800,
-          temperature: 0.2,
-        },
-      );
+      const messages = [
+        { role: 'system' as const, content: systemPrompt },
+        { role: 'user' as const, content: userPrompt },
+      ];
 
-      const content = response.content?.trim() ?? '';
-      const jsonMatch = content.match(/\{[\s\S]*\}/);
-      if (jsonMatch) {
-        return JSON.parse(jsonMatch[0]) as FeedbackAnalysis;
+      const outcome = await runDeterministicFirstWithFallback<FeedbackAnalysis | null>({
+        operationId: 'feedback_loop',
+        enginesEvaluated: ['E09'],
+        reasonCode: 'semantic_classification',
+        inputPayload: messages,
+        deterministicSolve: () => {
+          if (ctx.success) {
+            return {
+              resolved: true,
+              engine: 'E09',
+              summary: `Tool ${ctx.toolName} succeeded; deterministic continuation requires zero LLM calls.`,
+              value: {
+                shouldContinue: true,
+                shouldSkipNext: false,
+                shouldReplan: false,
+              },
+            };
+          }
+          const det = analyzeDeterministicToolFailure(ctx.toolName, ctx.errorMessage);
+          if (!det.resolved) {
+            return {
+              resolved: false,
+              engine: det.engine,
+              outcome: det.outcome,
+              summary: det.summary,
+            };
+          }
+          return {
+            resolved: true,
+            engine: det.engine,
+            summary: det.summary,
+            value: {
+              shouldContinue: false,
+              shouldSkipNext: det.value.recommendedAction === 'skip',
+              shouldReplan: det.value.recommendedAction === 'replan',
+              correction: {
+                category: det.value.correctionCategory,
+                reason: det.value.diagnosis,
+                learnedPattern: det.value.learnedPattern,
+              },
+            },
+          };
+        },
+        llmFallback: async (escalationEvidence) => {
+          const response = await this.aiUsage.trackAndComplete(
+            ctx.businessId,
+            undefined,
+            'feedback_loop',
+            {
+              messages,
+              maxTokens: 800,
+              temperature: 0.2,
+              escalationEvidence,
+            },
+          );
+          const content = response.content?.trim() ?? '';
+          const jsonMatch = content.match(/\{[\s\S]*\}/);
+          return jsonMatch ? (JSON.parse(jsonMatch[0]) as FeedbackAnalysis) : null;
+        },
+      });
+
+      if (outcome.value) {
+        return outcome.value;
       }
     } catch (err: any) {
       this.logger.warn(`AI feedback analysis failed: ${(err as Error).message}`);
