@@ -33,6 +33,7 @@ import { BlueprintOnboardingService } from './blueprint-onboarding.service';
 import { BlueprintOnboardingController } from './blueprint-onboarding.controller';
 import { WorkspaceRecommendationsService } from './workspace-recommendations.service';
 import { ModelGatewayService } from './model-gateway.service';
+import { FederatedInferenceAdapter } from './federated-inference.adapter';
 import { MODEL_LIFECYCLE_CATALOG, MODEL_LIFECYCLE_CATALOG_TOKEN } from './model-lifecycle-catalog';
 import { LLMCostService } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
@@ -110,6 +111,7 @@ import { AiApprovalsService } from './ai-approvals.service';
   providers: [
     AiListener,
     ModelGatewayService,
+    FederatedInferenceAdapter,
     LLMCostService,
     LangfuseService,
     AiAdvisorService,
@@ -179,6 +181,7 @@ import { AiApprovalsService } from './ai-approvals.service';
   ],
   exports: [
     ModelGatewayService,
+    FederatedInferenceAdapter,
     LLMCostService,
     AiAdvisorService,
     AiUsageService,
