@@ -466,20 +466,23 @@ export default function CommercePage() {
     else billing.setTriggerNewInvoice((n: number) => n + 1);
   }, [activeTab, billing]);
 
+  const visibleTabs = useMemo(
+    () => REVENUE_TABS.filter((t) => t.key !== "orders" || hasOrdersTab),
+    [hasOrdersTab],
+  );
+
   const commerceShortcuts = useMemo<ShortcutGroup[]>(
     () => [
       {
         groupName: "Revenue Navigation",
-        shortcuts: [
-          { key: "1", description: "Snapshot", action: () => handleTabChange("snapshot") },
-          { key: "2", description: "Quotes", action: () => handleTabChange("quotes") },
-          { key: "3", description: "Collections", action: () => handleTabChange("collections") },
-          { key: "4", description: "Recurring", action: () => handleTabChange("recurring") },
-          ...(hasOrdersTab ? [{ key: "5", description: "Orders", action: () => handleTabChange("orders") }] : []),
-        ],
+        shortcuts: visibleTabs.map((t, idx) => ({
+          key: String(idx + 1),
+          description: t.label,
+          action: () => handleTabChange(t.key),
+        })),
       },
     ],
-    [handleTabChange, hasOrdersTab],
+    [handleTabChange, visibleTabs],
   );
 
   useKeyboardShortcuts(commerceShortcuts, !shell.workspaceLoading);
@@ -524,7 +527,7 @@ export default function CommercePage() {
     originContext && originContext.workspace && originContext.workspace !== "Revenue" && billing.pendingPrefill?.contactId;
   const limitCheck = checkLimit("invoices");
 
-  const tabsForShell = REVENUE_TABS.filter((t) => t.key !== "orders" || hasOrdersTab).map((t) => ({
+  const tabsForShell = visibleTabs.map((t) => ({
     key: t.key,
     label: t.label,
     icon: t.icon,
