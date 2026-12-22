@@ -136,6 +136,20 @@ jobs:
           # workflow-run verdict reader also used by scripts/deploy.sh.
           bash scripts/ci/ci-verdict-for-commit.sh
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Verify Production environment protections
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # FU-L-002 (SETTINGS-EXPECTED): fail closed if Production environment
+          # protections drifted (bypass off, required reviewer on, main-only branch).
+          node scripts/ci/settings-expected.mjs --check-production-env
+
   deploy:
     name: Deploy (waits for owner approval)
     needs: preflight
@@ -147,6 +161,26 @@ jobs:
       attempted: ${{ steps.send.outputs.attempted }}
       answered: ${{ steps.send.outputs.answered }}
     steps:
+      - name: Verify Production environment protections
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # FU-L-002 (SETTINGS-EXPECTED): revalidate with gh/jq (no third-party actions in deploy per DPA-16)
+          # before touching any deploy secret so "Re-run failed jobs" cannot bypass changed Production protections.
+          env_ok="$(gh api "repos/${REPO}/environments/Production" | jq -r '.can_admins_bypass == false and .deployment_branch_policy.protected_branches == false and .deployment_branch_policy.custom_branch_policies == true and (([.protection_rules[]? | select(.type == "required_reviewers") | (.reviewers | length)] | add // 0) >= 1)')"
+          if [ "$env_ok" != "true" ]; then
+            echo "::error title=deploy-production::Production environment protections drifted (bypass, reviewers, or branch policy). Nothing was deployed."
+            exit 1
+          fi
+          pol_ok="$(gh api "repos/${REPO}/environments/Production/deployment-branch-policies" | jq -r '(.branch_policies | length) == 1 and (.branch_policies[0].name == "main") and (.branch_policies[0].type == "branch")')"
+          if [ "$pol_ok" != "true" ]; then
+            echo "::error title=deploy-production::Production deployment branch policy drifted (must allow only branch main). Nothing was deployed."
+            exit 1
+          fi
+          echo "Production environment protections verified"
+
       - name: Install the deploy key and host key
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
