@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C3",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-29-2081.00-L067c3.json",
+  "sha256": "0e0be419a68e9ff04dfa778cc54bfb098805a9a3023456499d937bb664fc08a3"
+ },
+ "originalPayload": {
+  "file": "LEAN-29-2081.00-L067c2.json",
+  "sha256": "8363894017ffe94a116da1ef6489b4d6963be53bccc1434e93466b12d63068b8"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "note",
+   "text": "Sweep judgement: unchanged sentences that cite other dossiers' rows as '(occupation, status, CL-LEAN-...json)' include rows this pass changes. They are accepted as dated certification labels: each names the ledger that certified that status, and the reviewed plan's citingDossiersNote leaves such citations to the correction ledger's supersession record. No unlabelled sentence restating another dossier's old rating was found by the id sweep.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Manifest sha256 of the new file matches; certified L067c2 sha256 matches the chunk and revision.ofSha256. Own leaf walk (review/scripts/diff.py): 7 differing leaves = 7 listed, old and new exact, replay over L067c2 gives the new file, key order kept; revision.prior equals the old revision; batch and authorSession unchanged; reason names C04 and C08a. Statuses: only 4209, 4213 and 4211, partial->missing. Rating judged: 4209 is fitting (physical); 4213 is shown instruction and 4211 spoken advice on wear and care; a booking, emailed note or reminder does none of them, so all missing is right. Counts by script: 0 covered, 10 partial, 11 missing over 21 rows, matching productGapsNote. Cites in the three rewritten rows printed with git show at 9f09892fa7. Text added introduces no new unchecked absolute or law claim. Strings searched for the three duty ids, fitting/instruction wording, partial/rated, and ids in ALL_CHANGING_ROWS.json; journey step 5 carries no product claim. lean_check LEAN_OK; lane_check LANE_OK."
+}

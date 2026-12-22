@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C2",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-3051.01-L361c1.json",
+  "sha256": "552649475adc339c84ae4298e9ac52ce78c80eb21820520037b3d025e3931c70"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3051.01-L361r2.json",
+  "sha256": "332cd89e3972e03a5266822635f1f4cb1a98ba2b0b0a4c6b45e5ea6487495a46"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  "Row 15422 (productGaps[16]) states that L230r5 row 14649 'is moved from partial to missing'; the C3 folder held no revision of L230r5 when this review ran, so the sentence depends on batch C3 applying and certifying that change as planned.",
+  "timing.r2Utc.note still reads 'counts now covered 0, partial 5, missing 22'. It is a dated record of the r2 repair, true of r2, and not a current count; the current counts are 0/4/23."
+ ],
+ "checked": "Judged at sha256 552649475adc339c (after the sweep edit). Original sha256 equals the chunk's; revision.of/ofSha256 right, prior equals the certified payload's revision, batch and authorSession unchanged, reason names LC-D66b item (C03). Own leaf walk: 4 differing leaves outside revision (row 15425 status and product, productGapsNote, row 15422 product), all listed with exact old/new; replay gives the new file. Only row 15425 changes status. Task 15425 read (create and implement inspection and testing criteria or procedures; no written document named): missing is right; row 15423 (document testing procedures) stays partial. Counts by script over 27 rows: 0 covered, 4 partial (15415, 15416, 15423, 15406), 23 missing, matching productGapsNote. Corrector's flag on row 15422: the rewritten sentence says L230r5 row 14649 is moved to missing by C03, 15423 is rated partial and 15425 missing; all agree with the plan, chunk_C3.json and this file. Cites in rows 15422 and 15425 read with git show at 4aa09676 (document-taxonomy.ts:224, 302, 304; documents.controller.ts:21; profile/page.tsx:74; outputs-tab.tsx:213; documents-tab.tsx:287-296; nav-config.ts:279; schema.prisma:7019-7042; [instanceId]/page.tsx:909-912; documents.service.ts:312, 437-446, 457, 491-498, 514-524); grep of apps and packages for 'sampling plans?|acceptance sampling' finds nothing. Sweep over ALL_CHANGING_ROWS.json and a read of partial/precedent sentences outside revision: no sentence states an old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

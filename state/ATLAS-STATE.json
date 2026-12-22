@@ -594,7 +594,11 @@
   "CL-LEAN-20261222-A564-r1.json",
   "CL-LEAN-20261222-A565-r1.json",
   "CL-LEAN-20261222-A566-r1.json",
-  "CL-ALIAS-20261222-A567-r1.json"
+  "CL-ALIAS-20261222-A567-r1.json",
+  "CL-LEAN-20261222-A568-r1.json",
+  "CL-LEAN-20261222-A569-r1.json",
+  "CL-LEAN-20261222-A570-r1.json",
+  "CL-LEAN-20261222-A571-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -5542,6 +5546,38 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": null
+  },
+  {
+   "file": "CL-LEAN-20261222-A568-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A569-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A570-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261222-A571-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [

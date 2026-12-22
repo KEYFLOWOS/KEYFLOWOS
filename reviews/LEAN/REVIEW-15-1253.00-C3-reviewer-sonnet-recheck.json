@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C3",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-15-1253.00-L230c1.json",
+  "sha256": "a4b913d766666ae21fd4a08d6f9ba48a3579c418891e1b693d577460a349ed3d"
+ },
+ "originalPayload": {
+  "file": "LEAN-15-1253.00-L230r5.json",
+  "sha256": "0acb4cdea34ca1cfb8aa11bac42ddc0ed753085fa6f8c0e1d331e3ebac61e299"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "severity": "note",
+   "text": "productGapsNote still says every row whose status differs from a certified row of a comparable duty names that row. The siblingCheck searches for 14638 and 14649 now say certified rows on the other side of the new status were not searched in this correction, so that sentence is no longer checked for these two rows.",
+   "fix": "Qualify the sentence for 14638 and 14649, or run the reverse search."
+  },
+  {
+   "severity": "note",
+   "text": "Sweep judgement: unchanged sentences that cite other dossiers' rows as '(occupation, status, CL-LEAN-...json)' include rows this pass changes. They are accepted as dated certification labels: each names the ledger that certified that status, and the reviewed plan's citingDossiersNote leaves such citations to the correction ledger's supersession record. No unlabelled sentence restating another dossier's old rating was found by the id sweep.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Recheck of the repaired file (new sha256 matches). Certified L230r5 sha256 matches the chunk and revision.ofSha256. Own leaf walk and replay rerun: 19 differing leaves = 19 listed, exact, replay gives the file; prior, batch, authorSession, reason (C03, C06) right; only 14649 partial->missing and 14638 missing->partial; 30 rows, 7 partial, 23 missing. Compared with the change texts printed at the first review: only the three reasons siblingCheck[9].differingSiblings[34], [35], [42] changed. Each was read against L230r5: they now say developing or specifying standards with no named written document, are true, and change no more than needed. All strings searched for specify/written/in-writing wording: no sentence still gives 14649's old reasoning. Ratings, cites and the id sweep were judged at the first review and those leaves are unchanged. lean_check LEAN_OK; lane_check LANE_OK.",
+ "holdReview": {
+  "file": "REVIEW-15-1253.00-C3-reviewer-sonnet.json",
+  "sha256": "77ad0c2de2475627c1c15791d4f26653b1e7e9cc62d3f7cded3260212ed8dd4d"
+ }
+}

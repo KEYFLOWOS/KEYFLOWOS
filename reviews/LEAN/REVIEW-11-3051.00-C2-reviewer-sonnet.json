@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C2",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-11-3051.00-L083c5.json",
+  "sha256": "89ee8e345dddb1a08fa209fa69ec048dc672c7da4386bda8c4fff16034a7b6e6"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-3051.00-L083c4.json",
+  "sha256": "6b005b179e04732a63f078b699564f91e4177ac53f9201116569f90436d1a32e"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [],
+ "checked": "Original sha256 equals the chunk's; revision.of/ofSha256 right, prior equals the certified payload's revision, batch and authorSession unchanged, reason names LC-D66b item (C03), the chunk's one item. Own leaf walk (review/scripts/diff.py): 4 differing leaves outside revision, all 4 listed with exact old/new; replay gives the new file. Only row 39 changes status (partial to missing). Task 39 read in task_statements.csv (set and monitor product standards, examine samples, direct testing; no written document named): missing is right under the RATING RULE and family F2; row 39 text read in full. Counts by script over 15 rows: 0 covered, 10 partial, 5 missing (35, 39, 40, 41, 45), matching productGapsNote and scopeStatement. Cites in row 39 read with git show at 961cb0909: document-taxonomy.ts:302, 304, 305; documents-tab.tsx:287-296; documents.controller.ts:21; documents/[instanceId]/page.tsx:909-911; inventory-command-center.tsx:1967; grep of schema.prisma finds no inspection model. Sweep (review/scripts/sweep.py, sentences naming any row of ALL_CHANGING_ROWS.json, plus a read of the partial/precedent mentions outside revision): no sentence states an old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

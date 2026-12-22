@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-33-9091.00-L150c3.json",
+  "sha256": "e7ab391fe6a2657f06a116165036333a9fc71320a27130aa82619c3292882ebe"
+ },
+ "originalPayload": {
+  "file": "LEAN-33-9091.00-L150c2.json",
+  "sha256": "56651dd4174ce564b2a3d467cdcea50ce351b66072fb770ba23849e59bbc657b"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "derivedFrom"
+   ],
+   "text": "Still says 'the report rows follow the certified L113 security supervisors dossier'. It reads as drafting provenance, and productGapsNote states that 11120 and 11121 now differ from L113 row 22960; a later revision could say so here too."
+  },
+  {
+   "path": [
+    "productGaps",
+    6,
+    "product"
+   ],
+   "text": "Question (1) of FU-ATLAS-INVESTIGATION-SUBJECT-SCOPE is worded for a person a business investigates for a client. Applying it to passing drivers is the reviewed plan's family F1 reading, not the draft's own words."
+  }
+ ],
+ "checked": "33-9091.00: of/ofSha256 match the chunk and the L150c2 bytes; own leaf walk found 7 differing paths (scopeStatement, productGaps 5 and 6 status and product, productGapsNote, statusChanges), each listed with exact old/new; replay gives the new file; prior, batch and authorSession unchanged; reason names only C02. Flips 11120 and 11121 partial->missing match the chunk; no other status changed; script count 0 covered, 0 partial, 12 missing matches scopeStatement and productGapsNote. 11120 judged against D66-r1 LC-D66c, which names child data on school runs and the L150 INCIDENT behaviour record: missing is right. 11121 judged against the L272 follow-ups draft question (1), unruled: missing is right. Both rewritten rows and productGapsNote read in full; the added sentences carry no new cite, and the existing cites are the certified ones, reordered only (not re-opened). The corrector's change of top-level statusChanges from 'none' to the two flips is listed, matches the flips and their reasons, and lean_check accepts it. Sweep of every string for the ids in ALL_CHANGING_ROWS.json (ids under 4 digits only as 'row N') found no sentence calling 11120 or 11121 partial. lean_check LEAN_OK, lane_check LANE_OK."
+}

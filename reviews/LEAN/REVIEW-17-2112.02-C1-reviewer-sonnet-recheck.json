@@ -1,0 +1,58 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-17-2112.02-L463c1.json",
+  "sha256": "331a0445e1ae42fedf8570705a9c231ff0a4deb33570b644a2748a8e4e7d8be3"
+ },
+ "originalPayload": {
+  "file": "LEAN-17-2112.02-L463r2.json",
+  "sha256": "853f188e1a2e91517b26e3f35187b36b3b1544616506f00e68bd4e0c4a56c3f4"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "toolsNote"
+   ],
+   "text": "Names the written plans, procedures, reports and documents of rows 18129, 18137 and 18146; 18130 is not added. Still true as written: it does not say these are the only rows."
+  },
+  {
+   "path": [
+    "records",
+    1,
+    "basis"
+   ],
+   "text": "'tasks 18129, 18137 and 18146 (rated partial)' covers a record that includes protocol text but omits 18130. Still true as written: it does not say these are the only rows."
+  },
+  {
+   "path": [
+    "roleAccess",
+    4,
+    "why"
+   ],
+   "text": "Operations write names rows 18129, 18137 and 18146 for the generator; row 18130 now names it too. Still true as written: it does not say these are the only rows."
+  },
+  {
+   "path": [
+    "scopeStatement"
+   ],
+   "text": "'As the batch instructions direct' now also leads the partial rating of 18130, which comes from LC-D66b (the row says the batch instructions rated it missing)."
+  },
+  {
+   "path": [
+    "productGaps",
+    10,
+    "product"
+   ],
+   "text": "States 15425 'is corrected to missing in the same LC-D66b pass'; that holds only once the 11-3051.01 correction (another chunk) is certified."
+  }
+ ],
+ "checked": "17-2112.02 recheck after the HOLD on roleAccessNote: corrected file sha256 matches the value given (331a0445); of/ofSha256 match the chunk and the L463r2 bytes; own leaf walk rerun found 5 differing paths (scopeStatement, productGaps 10 status and product, productGapsNote, roleAccessNote), each listed with exact old/new; replay over L463r2 gives the new file; prior, batch and authorSession unchanged; reason names only C03. Script count 0 covered, 6 partial, 15 missing matches productGapsNote and roleAccessNote, whose ids 18129, 18130, 18137, 18146 plus 18133 and 18143 are the six partial rows. Only flip is 18130 missing->partial, judged right as in the first review (task names preparing protocols; test design stays missing in the row). The other changed paths have the same lengths as at the first review, where the row text, its copied cites (git show at 8774648650 and b7fa1bc74d) were checked. toolsNote, records[1].basis and roleAccess[4].why judged: each true, none claims to be the full list. Sweep rerun for ids in ALL_CHANGING_ROWS.json and partial counts: no sentence states an old rating as current. lean_check LEAN_OK, lane_check LANE_OK.",
+ "holdReview": {
+  "file": "REVIEW-17-2112.02-C1-reviewer-sonnet.json",
+  "sha256": "939627ace6043434da356a41d8bfd3fda122cade9dbe7e43643bb25568fb464d"
+ }
+}

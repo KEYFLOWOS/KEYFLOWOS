@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C4",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-31-2021.00-L053c3.json",
+  "sha256": "1297b17fb23a5695688ecd7d3d6899c0a678dbe02fd09df6d7c45e3b1e02dea7"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-2021.00-L053c2.json",
+  "sha256": "a38d1fb93803c9eff78b333b216cd97dce169adc101404684bbc02b1277e6645"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "coreDutiesSelectionNote"
+   ],
+   "text": "'2014 for the device supplied' explains why the task was selected, not its rating; it stays true with the row missing."
+  }
+ ],
+ "checked": "revision.of/ofSha256 name the chunk's certified L053c2 payload and its sha256 reproduces. Own script (review/scripts/verify.py): 3 differing leaves outside revision, exactly the 3 listed (status and product of row 2014, productGapsNote); replay over L053c2 gives the new file; prior equals L053c2's revision (with its own prior chain); batch, authorSession and duty order unchanged; reason names only LC-D66b item (C04). Only 2014 moved, partial to missing. Rating judged: fitting patients for braces, prostheses or crutches is a physical and clinical act; the invoice line and recorded payment for a supplied device do not fit anyone, and the task names no sale, so missing is right. Counts by script: 0 covered, 5 partial (2008, 21192, 15249, 2017, 2021), 6 missing (15247, 2009, 2018, 2012, 15250, 2014); the note's 'three clinical', 2014 and 'other two' (2018, 15250) add to 6. Row 2014 cites read with git show at pin 9f09892fa794: invoice create at revenue write, items on the invoice DTO, payments route, whole-unit check for stock-tracked products. Sweep: all ids in ALL_CHANGING_ROWS.json and rating words searched across every string; scopeStatement, coreDutiesSelectionNote, journey, roleAccess, approvals and records carry no old rating of 2014. lean_check LEAN_OK; lane_check LANE_OK."
+}

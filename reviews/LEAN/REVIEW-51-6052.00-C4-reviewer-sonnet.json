@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C4",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-6052.00-L091c4.json",
+  "sha256": "91b37f6a98bfab7008693017062d8c9cf86aced2d85da818ef48dd57f34cf73a"
+ },
+ "originalPayload": {
+  "file": "LEAN-51-6052.00-L091c3.json",
+  "sha256": "1e1cc4f5251c924c7c3391a21183ac2ebbc93d71bf710ece2da6e83f1fda265f"
+ },
+ "result": "PASS",
+ "holds": [],
+ "minorFindings": [
+  {
+   "path": [
+    "coreDutiesSelectionNote"
+   ],
+   "text": "'billed through rows 12191 and 12184' is not a rating statement, but both rows are now missing; the billing is context in row 12184."
+  },
+  {
+   "path": [
+    "productGaps",
+    2,
+    "product"
+   ],
+   "text": "Unchanged cites are true at the payload pin 3c68a234503f; several have shifted line or changed at main b7fa1bc74d (e.g. bookings.service.ts:952-997 and 2532-2540, Bookings tab page.tsx:42-45). Cites were not refreshed by design."
+  }
+ ],
+ "checked": "revision.of/ofSha256 name the chunk's certified L091c3 payload and its sha256 reproduces. Own script (review/scripts/verify.py): leaf walk outside revision finds 5 differences, exactly the 5 listed (status and product of rows 12175 and 12184, productGapsNote) with exact old/new; replaying them over L091c3 plus the revision object gives the new file; prior equals L091c3's revision; batch, authorSession and duty order unchanged; reason names only LC-D66b item (C04). Rows 12175 and 12184 moved partial to missing as the chunk lists; no other status moved. Ratings judged from the duty text: 12175 (fit and study garments on customers) and 12184 (fit, alter, repair, make clothing) are physical work; bookings, notes, completion invoice, converted quote and deposit are kept around it, so missing is right. Counts by script: 0 covered, 2 partial (12190, 12182), 5 missing (12175, 12184, 12191, 12193, 12188), matching productGapsNote and scopeStatement. Cites in the two rewritten rows printed with git show at the payload's product pin 3c68a234503f (review/scripts/cites.py): booking create and notes, booking form staff requirement, public booking staffId, Bookings tab filter, Complete button, completion invoicing, one-line invoice, quote convert, payments and pay link, public deposit path, status list, 42-day rebook. Sweep: every string searched for all ids in ALL_CHANGING_ROWS.json and for rating words; hits are this dossier's own ids in duty/basis/journey/role fields, row 12188's upload remark and the updated note; none states an old rating. lean_check LEAN_OK; lane_check LANE_OK."
+}

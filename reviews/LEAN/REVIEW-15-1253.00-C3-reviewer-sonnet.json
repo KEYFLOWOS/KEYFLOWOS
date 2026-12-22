@@ -1,0 +1,56 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C3",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-15-1253.00-L230c1.json",
+  "sha256": "cd9427cab1c6d7749120a1feeb32a3c2777f1a7283ecc4f2ff3f711cda34af59"
+ },
+ "originalPayload": {
+  "file": "LEAN-15-1253.00-L230r5.json",
+  "sha256": "0acb4cdea34ca1cfb8aa11bac42ddc0ed753085fa6f8c0e1d331e3ebac61e299"
+ },
+ "result": "HOLD",
+ "holds": [
+  {
+   "path": [
+    "siblingCheck",
+    9,
+    "differingSiblings",
+    35,
+    "why"
+   ],
+   "reason": "Still states the old reasoning for row 14649: 'specifying is setting the standard down in writing, as the certified L182r2 row 3477 and L202r2 row 1298 were rated partial on the written half'. The corrected row 14649 says 'specify' is not a writing verb and the task names no written document. Only a closing clause was appended.",
+   "fix": "Remove the 'specifying is setting the standard down in writing ... partial on the written half' reasoning and give the reason that agrees with the missing rating."
+  },
+  {
+   "path": [
+    "siblingCheck",
+    9,
+    "differingSiblings",
+    42,
+    "why"
+   ],
+   "reason": "Still says 'this task names specifying written quality and release standards'; the duty names no writing or written document, which is why C03 makes the row missing.",
+   "fix": "Say the task names developing or specifying standards, with no writing verb or named document."
+  }
+ ],
+ "minorFindings": [
+  {
+   "severity": "note",
+   "text": "siblingCheck[9].differingSiblings[34].why calls this task's standards 'the firm's own written quality standards', a looser echo of the same old reasoning.",
+   "fix": "Drop 'written' in the same repair."
+  },
+  {
+   "severity": "note",
+   "text": "productGapsNote still says every row whose status differs from a certified row of a comparable duty names that row. The siblingCheck searches for 14638 and 14649 now say certified rows on the other side of the new status were not searched in this correction, so that sentence is no longer checked for these two rows.",
+   "fix": "Qualify the sentence for 14638 and 14649, or run the reverse search."
+  },
+  {
+   "severity": "note",
+   "text": "Sweep judgement: unchanged sentences that cite other dossiers' rows as '(occupation, status, CL-LEAN-...json)' include rows this pass changes. They are accepted as dated certification labels: each names the ledger that certified that status, and the reviewed plan's citingDossiersNote leaves such citations to the correction ledger's supersession record. No unlabelled sentence restating another dossier's old rating was found by the id sweep.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Manifest sha256 of the new file matches; certified L230r5 sha256 matches the chunk and revision.ofSha256. Own leaf walk (review/scripts/diff.py): 19 differing leaves = 19 listed, old and new exact, replay over L230r5 gives the new file, key order kept; revision.prior equals the old revision; batch and authorSession unchanged; reason names C03 and C06. Statuses: only 14649 partial->missing and 14638 missing->partial. Rating judged: 14638 (design test plans, scenarios, scripts, procedures) partial on the named test plan is right; 14649 (develop or specify standards, methods, procedures; no named document) missing is right. Counts by script: 30 rows, 7 partial, 23 missing, id lists match productGapsNote; 6 partial labels in row 14638's text and siblingCheck[3], 53 missing labels in row 14649's text and siblingCheck[9]. Cites in rows 14638 and 14649 printed with git show at c172b9687d. All strings swept for ids in ALL_CHANGING_ROWS.json; siblingCheck[3] and [9] reasons read. lean_check LEAN_OK; lane_check LANE_OK."
+}
