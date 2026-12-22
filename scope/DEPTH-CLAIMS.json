@@ -284,6 +284,20 @@
    "batch": "CL-ONET-20261222-D304-r1",
    "until": "2026-12-23T04:34:40Z",
    "status": "AUTHORING"
+  },
+  {
+   "code": "31-1131.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261222-D305-r1",
+   "until": "2026-12-23T05:07:53Z",
+   "status": "AUTHORING"
+  },
+  {
+   "code": "13-1051.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261222-D305-r1",
+   "until": "2026-12-23T05:07:53Z",
+   "status": "AUTHORING"
   }
  ]
 }
