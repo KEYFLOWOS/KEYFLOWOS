@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
 import { Prisma, type AiMemory } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
@@ -44,6 +45,8 @@ export type MemoryCategory =
   | 'patterns'
   | 'preferences'
   | 'learned_corrections'
+  | 'learned_corrections_pending'
+  | 'learning'
   | 'execution_patterns'
   | 'role_activity'
   | 'user_preference'
@@ -58,7 +61,14 @@ export type MemoryCategory =
   | 'long_term_strategy'
   | 'document_extraction';
 
-export type MemorySource = 'user' | 'inferred' | 'approval_signal' | 'pattern_analysis' | 'feedback_loop' | 'role_engine';
+export type MemorySource =
+  | 'user'
+  | 'inferred'
+  | 'approval_signal'
+  | 'pattern_analysis'
+  | 'feedback_loop'
+  | 'role_engine'
+  | 'human_undo';
 
 /**
  * MEM-DOC-EXTRACTION-SIGHT (D-234, D-257): the category KeyCortexDocumentService.extractData stores an uploaded document's
@@ -127,6 +137,14 @@ export interface MemoryContextBlock {
    */
   learnedCorrections: string[];
   patterns: string[];
+  /** Consolidated durable facts (`category: 'learning'`) promoted by MemoryConsolidationService. */
+  learnings: string[];
+  /** Durable business facts (`category: 'business_fact'`). */
+  businessFacts: string[];
+  /** Durable user preferences (`category: 'user_preference'`). */
+  userPreferences: string[];
+  /** Durable recorded past decisions (`category: 'past_decision'`). */
+  pastDecisions: string[];
 }
 
 /**
@@ -573,6 +591,10 @@ export class AiMemoryService {
       corrections: [],
       learnedCorrections: [],
       patterns: [],
+      learnings: [],
+      businessFacts: [],
+      userPreferences: [],
+      pastDecisions: [],
     };
 
     // Prefer canonical Business Blueprint for structured DNA, fall back to legacy AiMemory.
@@ -632,6 +654,23 @@ export class AiMemoryService {
           if (opts.patternVisible && !opts.patternVisible(mem)) break;
           if (!block.patterns.includes(mem.value)) block.patterns.push(mem.value);
           break;
+        case 'learning':
+          if (opts.patternVisible && !opts.patternVisible(mem)) break;
+          if (!block.learnings.includes(mem.value)) block.learnings.push(mem.value);
+          break;
+        case 'business_fact':
+          if (opts.patternVisible && !opts.patternVisible(mem)) break;
+          if (!block.businessFacts.includes(mem.value)) block.businessFacts.push(mem.value);
+          break;
+        case 'user_preference':
+          if (!block.userPreferences.includes(mem.value)) block.userPreferences.push(mem.value);
+          break;
+        case 'past_decision':
+          if (opts.patternVisible && !opts.patternVisible(mem)) break;
+          if (!block.pastDecisions.includes(mem.value)) block.pastDecisions.push(mem.value);
+          break;
+        // NOTE: `document_extraction` (MEM-DOC-EXTRACTION-SIGHT) and `learned_corrections_pending`
+        // (KF-DIS-LEARN-001 quarantine) are deliberately NEVER rendered into this context block.
       }
     }
 
@@ -652,6 +691,10 @@ export class AiMemoryService {
     if (ctx.learnedCorrections.length > 0)
       lines.push(`- Lessons from past failures: ${ctx.learnedCorrections.join('; ')}`);
     if (ctx.patterns.length > 0) lines.push(`- Behavioral patterns: ${ctx.patterns.join('; ')}`);
+    if (ctx.learnings?.length > 0) lines.push(`- Consolidated learnings: ${ctx.learnings.join('; ')}`);
+    if (ctx.businessFacts?.length > 0) lines.push(`- Verified business facts: ${ctx.businessFacts.join('; ')}`);
+    if (ctx.userPreferences?.length > 0) lines.push(`- User preferences: ${ctx.userPreferences.join('; ')}`);
+    if (ctx.pastDecisions?.length > 0) lines.push(`- Past decisions: ${ctx.pastDecisions.join('; ')}`);
 
     if (lines.length === 0) return '';
 
@@ -833,6 +876,101 @@ export class AiMemoryService {
     } catch (err: any) {
       this.logger.error(`Pattern summarization failed: ${(err as Error).message}`);
       return [];
+    }
+  }
+
+  /**
+   * Wave D1 — Durably persist quarantined correction proposals emitted by
+   * `FeedbackLoopService`. Stored strictly under `learned_corrections_pending`
+   * (NEVER rendered by `buildContextBlock` / `buildPromptSection`) so proposals
+   * survive across turns for governed review while preserving `KF-DIS-LEARN-001`.
+   */
+  @OnEvent('feedback.correction_proposed')
+  async handleFeedbackCorrectionProposed(payload: {
+    businessId?: string;
+    toolName?: string;
+    key?: string;
+    correction?: {
+      category?: string;
+      learnedPattern?: string;
+      severity?: string;
+      toolName?: string;
+    };
+    moduleScope?: string[];
+  }): Promise<void> {
+    const businessId = payload?.businessId?.trim();
+    const learnedPattern = payload?.correction?.learnedPattern?.trim();
+    if (!businessId || !learnedPattern) return;
+
+    const toolName = payload.toolName || payload.correction?.toolName || 'tool';
+    const key = (payload.key || `${toolName}:${payload.correction?.category || 'general'}`).slice(0, 120);
+    const scope =
+      Array.isArray(payload.moduleScope) && payload.moduleScope.length > 0
+        ? payload.moduleScope
+        : modulesFromIdentifiers(toolName);
+
+    try {
+      await this.upsert(businessId, {
+        category: 'learned_corrections_pending',
+        key,
+        value: JSON.stringify({
+          toolName,
+          category: payload.correction?.category ?? 'general',
+          severity: payload.correction?.severity ?? 'medium',
+          learnedPattern: learnedPattern.slice(0, 500),
+          requiresReview: true,
+        }),
+        confidence: 0.7,
+        source: 'feedback_loop',
+        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+        moduleScope: scope,
+      });
+    } catch (err) {
+      this.logger.warn(
+        `Failed to persist quarantined feedback correction for ${businessId}: ${(err as Error).message}`,
+      );
+    }
+  }
+
+  /**
+   * Wave D1 — Close the human-in-the-loop undo learning loop (`MT-11`).
+   * Because an undo is an explicit human action (not untrusted tool output),
+   * record a bounded `learned_corrections` lesson with `source: 'human_undo'`
+   * so KEY confirms before repeating similar mutations on that entity type.
+   */
+  @OnEvent('action.undone')
+  async handleActionUndone(payload: {
+    businessId?: string;
+    undoId?: string;
+    entityType?: string;
+    entityId?: string;
+    userId?: string;
+    toolName?: string;
+    reason?: string;
+  }): Promise<void> {
+    const businessId = payload?.businessId?.trim();
+    const entityType = payload?.entityType?.trim();
+    if (!businessId || !entityType) return;
+
+    const targetLabel = payload.toolName?.trim() || entityType;
+    const key = `human_undo:${targetLabel}`.slice(0, 120);
+    const scope = modulesFromIdentifiers(payload.toolName, entityType);
+    const reasonSuffix = payload.reason?.trim() ? ` (${payload.reason.trim().slice(0, 180)})` : '';
+
+    try {
+      await this.upsert(businessId, {
+        category: 'learned_corrections',
+        key,
+        value: `Human undid recent ${targetLabel} mutation${reasonSuffix}; confirm parameters and intent before repeating similar changes.`,
+        confidence: 0.85,
+        source: 'human_undo',
+        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+        moduleScope: scope,
+      });
+    } catch (err) {
+      this.logger.warn(
+        `Failed to record human undo lesson for ${businessId}: ${(err as Error).message}`,
+      );
     }
   }
 }

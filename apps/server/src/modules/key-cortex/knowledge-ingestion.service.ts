@@ -4,6 +4,7 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import {
   assertHealthcareConsentForMemoryWrite,
@@ -11,6 +12,7 @@ import {
   type HealthcareConsentProof,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { SemanticMemoryService } from '../ai/semantic-memory.service';
 
 export const MAX_PG_INT32 = 2_147_483_647;
 
@@ -44,6 +46,9 @@ export class KnowledgeIngestionService {
   constructor(
     @Inject(PrismaService)
     private readonly prisma: PrismaService,
+    @Optional()
+    @Inject(SemanticMemoryService)
+    private readonly semanticMemory?: SemanticMemoryService,
   ) {}
 
   async ingestText(input: IngestTextInput): Promise<string> {
@@ -144,6 +149,38 @@ export class KnowledgeIngestionService {
       throw new ConflictException(
         'Knowledge source status changed concurrently and cannot be approved',
       );
+    }
+
+    // Contextual Retrieval (Anthropic 2024): only AFTER atomic approval succeeds,
+    // load approved content and prepend [title | sourceType] header before indexing
+    // into pgvector SemanticMemoryService. Best-effort / non-fatal if embeddings disabled.
+    if (this.semanticMemory) {
+      try {
+        const approvedRow = await this.prisma.client.knowledgeSource.findFirst({
+          where: { id: existing.id, businessId, status: 'approved' },
+          select: { id: true, title: true, sourceType: true, content: true },
+        });
+        const rawContent = typeof approvedRow?.content === 'string' ? approvedRow.content.trim() : '';
+        if (approvedRow && rawContent.length > 0) {
+          const contextualText = `[${approvedRow.title} | ${approvedRow.sourceType}]\n${rawContent.slice(0, 6000)}`;
+          await this.semanticMemory.store({
+            businessId,
+            sourceType: 'document',
+            sourceId: approvedRow.id,
+            content: contextualText,
+            metadata: {
+              kind: 'knowledge_source',
+              title: approvedRow.title,
+              sourceType: approvedRow.sourceType,
+              approvedAt: new Date().toISOString(),
+            },
+          });
+        }
+      } catch (err) {
+        this.logger.warn(
+          `Approved knowledge source ${existing.id} saved, semantic indexing skipped: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
     }
 
     return { sourceId: existing.id, status: 'approved' as const };
