@@ -19,6 +19,7 @@ import {
   Terminal,
   Flame,
   Sparkles,
+  Wrench,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { adminSignOut, canOpenOwnerConsole } from "@/lib/workspace";
@@ -30,6 +31,7 @@ const getServerAdminAccess = () => false;
 
 const navItems = [
   { label: "Overview", href: "/admin", icon: Home },
+  { label: "Evolution Studio", href: "/admin/evolution-studio", icon: Wrench },
   { label: "Cognition Centre", href: "/admin/cognition", icon: Sparkles },
   { label: "Users", href: "/admin/users", icon: Users },
   { label: "Businesses", href: "/admin/businesses", icon: Building2 },
@@ -151,6 +153,30 @@ function GuardedAdminShell({ children, pathname }: { children: ReactNode; pathna
               </button>
             </div>
           </header>
+          <nav
+            aria-label="Owner Console mobile navigation"
+            className="md:hidden flex items-center gap-1.5 overflow-x-auto border-b border-border/70 bg-slate-950/80 px-3 py-2"
+          >
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
+                    active
+                      ? "text-primary bg-primary/15 border-primary/40"
+                      : "text-muted-foreground border-border/60 hover:text-foreground",
+                  )}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
           <div className="p-4 md:p-6">{children}</div>
         </main>
       </div>
