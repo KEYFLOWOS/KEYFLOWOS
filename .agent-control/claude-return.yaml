@@ -1,6 +1,6 @@
 packet_id: KF-ATLAS-E4-SPLIT-PAYER
-source_main: 2e07801d521a99e6bb6477082714bf1957b05c4b
-source_head: 30dcc33e0009638454cd8803ebccb977e972ca88
+source_main: 69c624b4fce11d928e51cfb3a2d6d474c5afaf47
+source_head: 0a2345285648c83154bb3a847d54d9b2a6458479
 implementation_branch: impl/atlas-e4-split-payer
 pr_number: 709
 state: RETURNED
