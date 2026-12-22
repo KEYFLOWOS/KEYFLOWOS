@@ -1,6 +1,6 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { db } from '@keyflow/db';
 import {
@@ -134,6 +134,8 @@ export interface PersistedSyncKernelState {
 const MAX_CONFLICTS_RETAINED = 200;
 const KERNEL_SETTINGS_KEY = 'uh02SyncKernel';
 
+export const SYNC_ENGINE_OPTIONS = Symbol('SYNC_ENGINE_OPTIONS');
+
 @Injectable()
 export class SyncEngineService {
   private readonly logger = new Logger(SyncEngineService.name);
@@ -151,7 +153,11 @@ export class SyncEngineService {
   private readonly workerId: string;
   private readonly clock: () => number;
 
-  constructor(opts?: { workerId?: string; clock?: () => number; breakerCooldownMs?: number; breakerThreshold?: number }) {
+  constructor(
+    @Optional()
+    @Inject(SYNC_ENGINE_OPTIONS)
+    opts?: { workerId?: string; clock?: () => number; breakerCooldownMs?: number; breakerThreshold?: number },
+  ) {
     this.workerId = opts?.workerId ?? `sync-worker-${process.pid}`;
     this.clock = opts?.clock ?? (() => Date.now());
     this.breakers = new CircuitBreakerRegistry({
