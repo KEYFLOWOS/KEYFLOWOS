@@ -1,0 +1,49 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-22T11:05:00Z",
+  "repoMainCommit": "03dcd83462f73409b4f0e413fcfa77f43e03c3be",
+  "notes": "Absorbed 2 updated origin/main .md files from PR #1010 (d45c27aaa, merged 2026-12-22T10:23:39Z) across 7 first-parent merges (2a14ba58f..03dcd8346; 84 total commits, 15 files changed, +617/-135, 0 forwardRef, 0 bare catches): docs/development/AGENT_AUTOPILOT_OPERATIONS.md (DELTA-00145, updating LIB-00505) and docs/development/AGENT_CONTROL_PLANE.md (DELTA-00146, updating LIB-00506) into C10.17 [C10-r13]. Also recorded all 7 merged PRs (#1009, #1010, #1011, #910, #1013, #1014, #1017), 63 open PRs (incl. newly opened #1025), and LC-D66 (55 post-LC-D16 decisions) in C06-r168. Detected via git diff 2a14ba58f..origin/main -- '*.md' because tools/lc_sync.py::scan_repo_main_md_drift skips shallow-clone Invalid revision range.",
+  "verifiedCount": 2,
+  "entries": [
+    {
+      "deltaId": "DELTA-00145",
+      "path": "docs/development/AGENT_AUTOPILOT_OPERATIONS.md",
+      "prNumber": 1010,
+      "mergeCommit": "d45c27aaa4000e63400642675402bcbeb9847d48",
+      "format": "md",
+      "sha256": "7a67aa3a054706e5f9d654a4203baa16f8891972e5dd17c03eb086381a67a83e",
+      "bytes": 29958,
+      "supersedesLibId": "LIB-00505",
+      "sections": [
+        "C10.17"
+      ],
+      "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+      "chapterRevision": "C10-r13",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Section 3 updated for FU-WORKER-LOCK-ROLLOVER: stop every running claude-worker.ps1 before updating checkout and restarting on any control-room.json ledger rollover."
+    },
+    {
+      "deltaId": "DELTA-00146",
+      "path": "docs/development/AGENT_CONTROL_PLANE.md",
+      "prNumber": 1010,
+      "mergeCommit": "d45c27aaa4000e63400642675402bcbeb9847d48",
+      "format": "md",
+      "sha256": "32f57620ab6e003f5e4c89bfcaf8ba638ea7571676a2a5ea3bcd035169d80ab8",
+      "bytes": 49801,
+      "supersedesLibId": "LIB-00506",
+      "sections": [
+        "C10.17"
+      ],
+      "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+      "chapterRevision": "C10-r13",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [],
+      "summaryDelta": "Adds rollover worker stop-and-restart rule (FU-WORKER-LOCK-ROLLOVER / NC-WORKER-LOCK-KEYED-BY-ISSUE): running worker reads control-room.json once at start and keys its lock by repo and active issue, so old and new workers hold different locks unless stopped first."
+    }
+  ]
+}
