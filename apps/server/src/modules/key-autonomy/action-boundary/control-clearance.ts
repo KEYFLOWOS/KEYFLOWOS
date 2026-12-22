@@ -1,5 +1,6 @@
 import { MAX_APPROVAL_TIER } from '../../../core/authority/module-vocabulary';
 import { resolveMembershipApprovalTier } from '../../../core/authority/approval-tier';
+import { keySafeMode, KEY_SAFE_MODE_REFUSAL } from '../../../core/config/env';
 import { tightenForHealth, type ActionBoundaryHealth } from './health-control';
 
 /**
@@ -142,6 +143,7 @@ export interface KeyAutonomyVerdict {
 export type ControlDenialCode =
   | 'UNKNOWN_CAPABILITY'
   | 'UNTRUSTED_TENANT_BINDING'
+  | 'SAFE_MODE'
   | 'BLOCKED_BY_POLICY'
   | 'PRINCIPAL_NOT_AUTHORIZED';
 
@@ -181,6 +183,9 @@ export function deriveControlRequirement(input: ControlRequirementInput): Contro
       code: 'UNTRUSTED_TENANT_BINDING',
       reason: `${capability.name} cannot run from ${surface}: nothing on that surface proves the business or the actor`,
     };
+  }
+  if (keySafeMode()) {
+    return { kind: 'DENY', code: 'SAFE_MODE', reason: KEY_SAFE_MODE_REFUSAL };
   }
   if (!autonomy.allowed) {
     return { kind: 'DENY', code: 'BLOCKED_BY_POLICY', reason: autonomy.reason };

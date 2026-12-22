@@ -4,7 +4,8 @@ import { Injectable, Logger, Inject, forwardRef, ForbiddenException, NotFoundExc
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiMemoryService } from './ai-memory.service';
-import { getToolByName } from './flow-tool-registry';
+import { getToolByName, isReadOnlyTool } from './flow-tool-registry';
+import { keySafeMode, KEY_SAFE_MODE_REFUSAL } from '../../core/config/env';
 import { v1ToolRefusalReason } from './v1-tool-allowlist';
 import { keyToolSightInvocationRefusal } from './key-tool-sight';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
@@ -217,6 +218,14 @@ export class AiOversightService {
     const settings = applied?.settings ?? businessSettings;
 
     const blocked = { allowed: false, requiresQuickConfirm: false, requiresFormalApproval: false, requiresAdminApproval: false, tier };
+
+    // RR-KEY-SAFE-MODE (D-261, D-262): operator-set partial safe mode blocks
+    // every tool isReadOnlyTool does not prove read-only (including unknown
+    // names and crud/write tools under slice-1 defaults). READ tools proceed
+    // through role, module, and business governance checks unchanged.
+    if (keySafeMode() && !isReadOnlyTool(toolName)) {
+      return { ...blocked, reason: KEY_SAFE_MODE_REFUSAL };
+    }
 
     // Position-scoped governance wins over department roles when present.
     if (envelope) {

@@ -1892,6 +1892,11 @@
       "packet": "V1-96 (FU-ATTACHMENT-PERSIST-SEPARATE real-DB Postgres flow_sessions persistence, legacy replay fencing & genome separation)"
     },
     {
+      "prefix": "v72f_",
+      "owner": "apps/server/test/key-safe-mode.integration.test.ts",
+      "packet": "V1-72 (RR-KEY-SAFE-MODE)"
+    },
+    {
       "prefix": "v72g_",
       "owner": "apps/server/test/key-action-understanding.integration.test.ts",
       "packet": "V1-72 (RR-ACTION-UNDERSTANDING-SERVER)"

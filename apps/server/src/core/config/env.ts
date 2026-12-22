@@ -351,6 +351,26 @@ export function speechModelsDisabled(): boolean {
   return envFlagOn(process.env.SPEECH_MODELS_DISABLED);
 }
 
+export const KEY_SAFE_MODE_REFUSAL =
+  'KEY is in safe mode: it can read and answer but not act' as const;
+
+/**
+ * Operator-set partial safe mode (RR-KEY-SAFE-MODE, D-261, D-262):
+ * KEY keeps identity, authority checks, audit and read answers while refusing
+ * every non-read-only tool, every action-boundary proposal, and KEY crons.
+ * False by default; ignored when KEY_DISABLED is set (KEY_DISABLED still wins).
+ */
+export function keySafeMode(env: Record<string, string | undefined> = process.env): boolean {
+  if (envFlagOn(env.KEY_DISABLED)) return false;
+  return envFlagOn(env.KEY_SAFE_MODE);
+}
+
+/** Boot-time log line for KEY_SAFE_MODE entry/exit visibility. */
+export function formatKeySafeModeBootLog(env: Record<string, string | undefined> = process.env): string {
+  const raw = env.KEY_SAFE_MODE ?? 'unset';
+  return `[boot] KEY_SAFE_MODE=${keySafeMode(env) ? 'on' : 'off'} (raw=${raw}, key_disabled=${envFlagOn(env.KEY_DISABLED)})`;
+}
+
 /**
  * Spacecraft Safe Mode (L4-P5 / LC-D56 Lens 4): KEY_SAFE_MODE.
  * When active, KeyActionBoundaryService holds autonomous Tier >= 2 writes
@@ -362,8 +382,8 @@ export function keySafeModeActive(env: Record<string, string | undefined> = proc
 }
 
 /**
- * The guard every cortex @Cron handler runs first: KEY is off, or schedulers
- * are switched off (schedulersDisabled(): DISABLE_SCHEDULERS,
+ * The guard every cortex @Cron handler runs first: KEY is off, safe mode is on,
+ * or schedulers are switched off (schedulersDisabled(): DISABLE_SCHEDULERS,
  * KF_DISABLE_SCHEDULERS, or NODE_ENV=test without ENABLE_SCHEDULERS_IN_TEST).
  * V1-24 left NODE_ENV=test out because the cortex specs call these handlers
  * directly; but a spawned test server that does not set DISABLE_SCHEDULERS
@@ -372,7 +392,7 @@ export function keySafeModeActive(env: Record<string, string | undefined> = proc
  * directly opts in with ENABLE_SCHEDULERS_IN_TEST.
  */
 export function keyCronsDisabled(): boolean {
-  return keyDisabled() || schedulersDisabled() || envFlagOn(process.env.KEY_CRONS_DISABLED);
+  return keyDisabled() || keySafeMode() || schedulersDisabled() || envFlagOn(process.env.KEY_CRONS_DISABLED);
 }
 
 /**
