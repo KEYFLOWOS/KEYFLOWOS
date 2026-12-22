@@ -1,0 +1,37 @@
+{
+ "reviewOf": "CORRECTION-PLAN-20261222-r6.json",
+ "sha256": "6485dc1989eedd7027c5ea2d2b48bb858a673bbc78e248d7c975977df9e5c97f",
+ "comparedWith": {
+  "file": "CORRECTION-PLAN-20261222-r5.json",
+  "sha256": "8d948ad2b14743c2f59e67425b67abaf52a2673d4140dbd0090149e740df3c4f"
+ },
+ "verdict": "PASS",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewedUtc": "2026-12-22",
+ "findings": [
+  {
+   "check": 1,
+   "result": "PASS",
+   "detail": "Leaf differences are confined to planId, supersedes, the new top-level erratum (erratum.r6), and batches[34] (C35) dossiers[0] (29-1051.00) items [] -> ['C08a']."
+  },
+  {
+   "check": 2,
+   "result": "PASS",
+   "detail": "Row 20404 is in F6 rowsChangingStatus for LEAN-29-1051.00-L058c1.json. C08a (family F6) lists that file in affected, has row 20404 in proposedChange.statusChanges (partial->missing) and names it in evidence. affected is a list of files, not rows."
+  },
+  {
+   "check": 3,
+   "result": "PASS",
+   "detail": "60 batches, 98 dossiers with statusChangeRows, 169 rows: no family gaps, no row without a family, no family row missing from batches, none repeated or in two families. F10 has no status-changing rows. Extra check: every item-level statusChange has its item on the matching dossier."
+  },
+  {
+   "check": "note",
+   "result": "non-blocking",
+   "detail": "supersedes changed from a list of r1-r4 (file, sha256, review) to a single string naming r5; the r1-r4 chain is no longer in r6 itself and remains in r5."
+  }
+ ],
+ "ran": [
+  "sha256sum on r5 and r6",
+  "own python3 -I inline scripts: recursive JSON leaf diff; F6 row and C08a lookup; row-to-family-to-item check over all batches; item-level statusChanges-to-batch check"
+ ]
+}
