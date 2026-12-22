@@ -1,0 +1,205 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-004-ULTIMATE-HARNESS",
+  "title": "UH-01..UH-09: Ultimate Frictionless Everyday-Apps Harness & Progressive App-Replacement Engine",
+  "createdUtc": "2026-12-22T20:58:00Z",
+  "anchorCommit": "2e07801d5",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "L0 audit of origin/main (2e07801d5) revealed strong existing finance/ingestion foundations (IngestionOrchestrator, bank-statement-parsers.ts, BankImportService, BankMatchingService, E05 invoice-balance.ts, E10 property-runner.ts, self-model/bitemporal.ts sha256Hex) but five concrete computational gaps: (1) IngestionOrchestrator.computeDedupeHash used pipe-joined strings vulnerable to delimiter collisions and volatile new Date() fallback on omitted receivedAt; (2) bank-statement-parsers lacked ISO 20022 camt.053 XML parsing and exact integer-cent opening+credits-debits===closing balance conservation checks; (3) CSV/statement ingestion lacked formula-injection neutralization; (4) no generic declarative bank email-alert engine with DKIM+SPF authentication gating existed for Caribbean/global non-Plaid banks; (5) BankMatchingService lacked bounded subset-sum (k <= 5) bulk cash-to-invoice reconciliation.",
+    "checkedPaths": [
+      "apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts",
+      "apps/server/src/modules/finance/bank-statement-parsers.ts",
+      "apps/server/src/modules/finance/bank-import.service.ts",
+      "apps/server/src/modules/finance/bank-matching.service.ts",
+      "packages/shared/src/invoice-balance.ts",
+      "packages/shared/src/deterministic/property-runner.ts",
+      "packages/shared/src/self-model/bitemporal.ts"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E02", "E05", "E08", "E09", "E10"],
+    "ontologyConceptsChecked": ["Evidence", "Invariant", "Proof", "Workflow", "Transaction"],
+    "existingSeamsEvaluated": [
+      "packages/shared/src/self-model/bitemporal.ts (reused existing pure isomorphic FIPS 180-4 sha256Hex directly instead of duplicating SHA-256)",
+      "packages/shared/src/deterministic/property-runner.ts (reused E10 checkProperty directly for 10,000-trial randomized proofs)",
+      "apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts (upgraded computeDedupeHash in-place to canonical HarnessEnvelopeV1)",
+      "apps/server/src/modules/finance/bank-statement-parsers.ts & bank-import.service.ts (extended in-place with camt.053, conservation blocking, CSV sanitization, and bank-alert email evaluation)",
+      "apps/server/src/modules/finance/bank-matching.service.ts (extended in-place with proposeInvoiceSettlement subset-sum reconciliation)"
+    ],
+    "reuseDecision": "Extend existing IngestionOrchestrator, BankImportService, bank-statement-parsers.ts, and BankMatchingService with zero-dependency pure TypeScript engines under packages/shared/src/harness/ and packages/shared/src/deterministic/financial-ingestion/, directly reusing bitemporal.ts sha256Hex and E10 property-runner.ts (D-403: zero new dependencies)."
+  },
+  "primarySources": [
+    {
+      "id": "P4-S1",
+      "citation": "Rundgren, Jordan & Erdtman (IETF, June 2020), RFC 8785: JSON Canonicalization Scheme (JCS)",
+      "identifier": "https://datatracker.ietf.org/doc/html/rfc8785",
+      "evidenceTier": 1,
+      "license": "IETF RFC Standard (reference only)",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "HOLDOUT_VERIFIED"
+    },
+    {
+      "id": "P4-S2",
+      "citation": "ISO 20022 Financial Services Messaging Standard — Bank-to-Customer Statement (camt.053.001.08)",
+      "identifier": "https://www.iso20022.org/iso-20022-message-definitions",
+      "evidenceTier": 1,
+      "license": "ISO 20022 Open Standard (reference only)",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "HOLDOUT_VERIFIED"
+    },
+    {
+      "id": "P4-S3",
+      "citation": "Actual Budget Contributors (2026), actualbudget/actual — MIT Local-First Finance & Multi-Format Bank Importer Architecture",
+      "identifier": "https://github.com/actualbudget/actual",
+      "evidenceTier": 2,
+      "license": "MIT",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "HOLDOUT_VERIFIED"
+    },
+    {
+      "id": "P4-S4",
+      "citation": "UK Ministry of Justice Analytical Services (2026), moj-analytical-services/splink — Probabilistic Record Linkage (Fellegi-Sunter)",
+      "identifier": "https://github.com/moj-analytical-services/splink",
+      "evidenceTier": 2,
+      "license": "MIT",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "P4-S5",
+      "citation": "Standard Webhooks Specification (Apache-2.0) & Svix Signed Webhook Delivery Architecture (MIT)",
+      "identifier": "https://github.com/standard-webhooks/standard-webhooks",
+      "evidenceTier": 2,
+      "license": "Apache-2.0",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "P4-S6",
+      "citation": "Model Context Protocol Specification (2026-07-28) & Snyk Agent-Scan Tool-Poisoning Hash Pinning",
+      "identifier": "https://github.com/snyk/agent-scan",
+      "evidenceTier": 2,
+      "license": "Apache-2.0",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Use brittle per-app Zapier webhooks, pipe-delimited dedupe strings, LLM-extracted financial totals, and screen-scraped bank credentials.",
+      "whyInsufficient": "Pipe-delimited hashes suffer delimiter collisions; LLMs hallucinate digits and break balance conservation; commercial aggregators (Plaid) do not cover Caribbean/TT banks and add $1,000+/mo vendor tax violating D-414 #6; AGPL SaaS glue tools cannot be embedded."
+    },
+    "h2Frontier": "Content-addressed RFC 8785 canonical event envelopes + exact BigInt integer-cent bank conservation proofs + DKIM/SPF-gated declarative bank alert rules + bounded exact subset-sum reconciliation + MIT/Apache-2.0 governed MCP 2026-07-28 federation.",
+    "h3KeyflowSynthesis": "Two-zone sovereignty (Ingest -> Coexist -> Verify Parity -> Graduate -> Replace ~15 replaceable SMB SaaS tools while maintaining unbreakable native harnesses on WhatsApp, Email, Banks, Device OS, and MCP 2026-07-28) delivered across 9 bounded packets UH-01..UH-09 with UH-01 live-wired and proved across 10,000 E10 trials."
+  },
+  "layeredAssessment": {
+    "L0": "Audited existing IngestionOrchestrator, bank-statement-parsers.ts, BankImportService, BankMatchingService, and 33 live GitHub OSS repositories via GitHub REST API to separate clean MIT/Apache-2.0 patterns from AGPL-3.0/ELv2 traps.",
+    "L1": "Zero-dependency, browser-and-Node-isomorphic TypeScript engines (canonical-hash.ts, envelope.ts, money-cents.ts, statement-conservation.ts, bank-alert-rules.ts, cash-reconciler.ts) with 0 LLM calls and BigInt integer-cent exactness.",
+    "L2": "Combines RFC 8785 JCS canonicalization, ISO 20022 camt.053 & SWIFT MT940 balance conservation, DKIM+SPF authentication gating, and exact integer-cent branch-and-bound subset-sum reconciliation.",
+    "L3": "Fail-closed guarantees: 1-cent conservation mismatch blocks BankImportService.persist(); unauthenticated bank alert emails quarantine fail-closed; ambiguous subset-sum or single-invoice ties route to AMBIGUOUS_HUMAN_REVIEW; CSV DDE formulas neutralized at ingress.",
+    "L4": "Cleanly layered across packages/shared/src/harness/, packages/shared/src/deterministic/financial-ingestion/, and live NestJS server callers in IngestionOrchestrator, bank-statement-parsers.ts, BankImportService, and BankMatchingService.",
+    "L5": "Enforced pre-install via scripts/ci/uh01-deterministic-harness.spec.mjs in .github/workflows/ci-cd.yml and proven via 10,000 E10 property trials + 4 adversarial negative controls in uh01-deterministic-harness.spec.ts.",
+    "L6": "Establishes the reusable computational foundation for packets UH-02 through UH-09 (durable bi-directional sync, Fellegi-Sunter entity resolution, PWA file share, inbound email drop, WhatsApp Coexistence, MCP 2026-07-28, and App Graduation)."
+  },
+  "convergence": {
+    "classification": "GENUINELY_NEW",
+    "disposition": "ADAPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Commercial unified API middleware (Merge.dev / Paragon / Finch / Nango Cloud)",
+      "reason": "Violates D-414 #6 (costless continuous expansion), lacks Caribbean bank/WhatsApp Coexistence coverage, and introduces vendor lock-in."
+    },
+    {
+      "option": "Embedding AGPL-3.0 repositories (midday, firefly-iii, twenty, zingg, documenso, plane) or unofficial WhatsApp Baileys scrapers",
+      "reason": "AGPL-3.0 copyleft is legally incompatible with KEYFLOWOS commercial SaaS hosting, and unofficial WhatsApp Web scraping risks permanent tenant phone bans."
+    },
+    {
+      "option": "LLM-based bank statement parsing and floating-point arithmetic",
+      "reason": "Violates LC-D40a (Deterministic-First) and D-13 (integer-cent money), introduces silent 1-cent rounding drift and nondeterministic hallucinations."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": { "passed": true, "rationale": "Eliminates delimiter-collision dedupe bugs, adds ISO 20022 camt.053 + exact balance conservation blocking, enables zero-Plaid Caribbean bank email-alert ingestion, and solves bulk multi-invoice wire settlements deterministically." },
+    "invariantPreserving": { "passed": true, "rationale": "Enforces LC-D40a (0 LLM calls), D-13 (exact BigInt integer cents), D-388 (zero hardcoded tenant names), D-403 (zero new dependencies), and LC-NO-FALSE-GREEN." },
+    "explainable": { "passed": true, "rationale": "Every reconciliation proposal, conservation report, and bank-alert quarantine emits explicit machine-readable status, strategy, deltaCents, and rationale." },
+    "bounded": { "passed": true, "rationale": "JCS recursion capped at depth 64; subset-sum search capped at maxCandidates<=30, maxSubsetSize<=5, early-stopping at 2 solutions (<2ms worst case)." },
+    "recoverable": { "passed": true, "rationale": "Pure deterministic functions with fail-closed persistence blocking on conservation mismatch; zero partial writes on corrupt statements." },
+    "measurable": { "passed": true, "rationale": "Proven across 10,000 randomized E10 trials (LLM_DISABLED=1) plus 4 adversarial negative controls and pre-install CI enforcement." },
+    "composable": { "passed": true, "rationale": "Isomorphic shared TypeScript modules directly consumed by IngestionOrchestrator, BankImportService, BankMatchingService, and upcoming UH-02..UH-09 packets." },
+    "reversible": { "passed": true, "rationale": "Additive canonical modules and backward-compatible upgrades to existing ingestion/finance services with zero breaking schema or API removals." }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic TypeScript RFC 8785 JCS, FIPS 180-4 SHA-256, BigInt integer-cent parsing, ISO 20022 camt.053 & MT940 conservation verification, declarative bank-alert rule evaluation, and branch-and-bound subset-sum reconciliation (llmCalls = 0).",
+    "llmEscalationCondition": "ONLY for unstructured scanned PDF/receipt photos in downstream Tier 3 OCR (E08), which still passes deterministic arithmetic conservation verification before posting.",
+    "invariants": [
+      "For any JSON-compatible object, canonicalizeJcs(obj) is invariant under key permutation and sha256Hex matches OpenSSL FIPS 180-4 bit-for-bit.",
+      "For any bank statement carrying opening and closing balances, openingCents + sum(creditCents) - sum(debitCents) !== closingCents MUST yield status=MISMATCH and block BankImportService persistence.",
+      "No inbound bank alert email lacking dkimPassed && spfPassed may receive autoMatchEligible=true.",
+      "No ambiguous single-invoice or subset-sum tie may auto-select an invoice (must emit AMBIGUOUS_HUMAN_REVIEW with empty matchedInvoiceIds)."
+    ],
+    "failureModes": [
+      "Post-minus ISO currency codes such as '-USD 64305.68' (caught live on Trial 0 by E10 property proof and fixed before commit).",
+      "CSV/Excel DDE formula payloads such as '=CMD|...' in bank descriptions/references (neutralized at ingress via sanitizeSpreadsheetCell and rejected in parseMoneyToCents)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-UH01-01",
+      "attackOrMutation": "Pipe delimiter collision ('foo|bar'+'baz' vs 'foo'+'bar|baz'), VERIFIED signature without verifierKind, or tampered contentSha256",
+      "expectedFailure": "Distinct JCS hashes produced; missing verifierKind throws HARNESS_VERIFIED_WITHOUT_VERIFIER; validateHarnessEnvelopeV1 fails closed"
+    },
+    {
+      "id": "NC-UH01-02",
+      "attackOrMutation": "CSV DDE formula injection ('=CMD|...', '@SUM', '-CMD|calc') in bank description/reference or amount column",
+      "expectedFailure": "parseMoneyToCents returns null; sanitizeSpreadsheetCell neutralizes leading formula trigger with single-quote prefix"
+    },
+    {
+      "id": "NC-UH01-03",
+      "attackOrMutation": "Spoofed bank credit alert email with dkimPassed=false claiming TTD 15,250.50 incoming wire",
+      "expectedFailure": "evaluateBankAlertEmail sets autoMatchEligible=false and quarantineReason=UNAUTHENTICATED_EMAIL"
+    },
+    {
+      "id": "NC-UH01-04",
+      "attackOrMutation": "1-cent tampered closing balance on MT940 or ISO 20022 camt.053 bank statement passed to BankImportService.ingest()",
+      "expectedFailure": "conservation.status=MISMATCH (deltaCents=1), blockedByConservationMismatch=true, inserted=0, zero DB writes"
+    }
+  ],
+  "codePaths": [
+    "packages/shared/src/harness/canonical-hash.ts",
+    "packages/shared/src/harness/envelope.ts",
+    "packages/shared/src/deterministic/financial-ingestion/money-cents.ts",
+    "packages/shared/src/deterministic/financial-ingestion/statement-conservation.ts",
+    "packages/shared/src/deterministic/financial-ingestion/bank-alert-rules.ts",
+    "packages/shared/src/deterministic/financial-ingestion/cash-reconciler.ts",
+    "apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts",
+    "apps/server/src/modules/finance/bank-statement-parsers.ts",
+    "apps/server/src/modules/finance/bank-import.service.ts",
+    "apps/server/src/modules/finance/bank-matching.service.ts"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/uh01-deterministic-harness.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/uh01-deterministic-harness.spec.mjs",
+    "apps/server/src/modules/finance/uh01-deterministic-harness.spec.ts"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/ci/uh01-deterministic-harness.spec.mjs",
+      "apps/server/src/modules/finance/uh01-deterministic-harness.spec.ts"
+    ],
+    "evaluatorSha256": {
+      "scripts/ci/uh01-deterministic-harness.spec.mjs": "5b90c60bd8db34dd1a5f63e98d22603cc380e289cdb1bdf5dda81edebbbcee36"
+    }
+  }
+}

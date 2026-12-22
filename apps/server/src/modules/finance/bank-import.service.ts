@@ -7,6 +7,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { FinanceAuditService } from './finance-audit.service';
 import {
   detectFormat,
+  parseCamt053,
   parseOfx,
   parseQif,
   parseMt940,
@@ -14,6 +15,14 @@ import {
   type ParsedStatementRow,
   type StatementFormat,
 } from './bank-statement-parsers';
+import {
+  evaluateBankAlertEmail,
+  sanitizeSpreadsheetCell,
+  type BankAlertEvaluationResult,
+  type BankAlertRule,
+  type InboundBankAlertEmail,
+  type StatementConservationReport,
+} from '@keyflow/shared';
 
 const D = Prisma.Decimal;
 
@@ -41,6 +50,10 @@ export interface BankImportResult {
    * this is true — see the note on `ingest`.
    */
   exactDedupe?: boolean;
+  /** Exact integer-cent opening + credits - debits === closing balance conservation report. */
+  conservation?: StatementConservationReport;
+  /** True when persistence was blocked fail-closed due to a >= 1 cent conservation mismatch. */
+  blockedByConservationMismatch?: boolean;
 }
 
 /**
@@ -213,8 +226,10 @@ export function parseBankCsv(
       errors.push(`Row ${idx + 2}: invalid amount`);
       return;
     }
-    const description = (rec[descCol] ?? '').trim() || '(no description)';
-    const reference = refCol ? (rec[refCol] ?? '').trim() || null : null;
+    const rawDesc = (rec[descCol] ?? '').trim() || '(no description)';
+    const description = sanitizeSpreadsheetCell(rawDesc);
+    const rawRef = refCol ? (rec[refCol] ?? '').trim() || null : null;
+    const reference = rawRef ? sanitizeSpreadsheetCell(rawRef) : null;
     rows.push({ date, description, amount, reference, raw: rec });
   });
 
@@ -265,7 +280,8 @@ export class BankImportService {
     const format = detectFormat(content);
     let outcome: ParseOutcome;
 
-    if (format === 'ofx') outcome = parseOfx(content);
+    if (format === 'camt053') outcome = parseCamt053(content);
+    else if (format === 'ofx') outcome = parseOfx(content);
     else if (format === 'qif') outcome = parseQif(content);
     else if (format === 'mt940') outcome = parseMt940(content);
     else {
@@ -280,6 +296,17 @@ export class BankImportService {
     }
 
     return this.persist(businessId, account, outcome, opts);
+  }
+
+  /**
+   * UH-01 / Component C4 — Deterministic bank email-alert evaluation with hard
+   * DKIM+SPF authentication gate (zero LLM calls).
+   */
+  parseBankAlertEmail(
+    email: InboundBankAlertEmail,
+    rules?: readonly BankAlertRule[],
+  ): BankAlertEvaluationResult {
+    return evaluateBankAlertEmail(email, rules);
   }
 
   /**
@@ -324,7 +351,13 @@ export class BankImportService {
       errors: outcome.errors,
       format: outcome.format,
       exactDedupe: outcome.exactDedupe,
+      conservation: outcome.conservation,
+      blockedByConservationMismatch: false,
     };
+    if (outcome.conservation?.status === 'MISMATCH') {
+      result.blockedByConservationMismatch = true;
+      return result;
+    }
     if (outcome.rows.length === 0) return result;
 
     const minDate = new Date(Math.min(...outcome.rows.map((r) => r.date.getTime())));

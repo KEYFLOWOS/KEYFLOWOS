@@ -1,6 +1,6 @@
 import { Injectable, Inject, Logger, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { createHash } from 'crypto';
+import { buildHarnessEnvelopeV1, type HarnessEnvelopeV1 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { AI_OVERSIGHT_PORT, type AiOversightPort } from '../../core/ports/ai-governance-and-messaging.port';
@@ -464,21 +464,36 @@ export class IngestionOrchestrator {
     return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
   }
 
-  private computeDedupeHash(input: IngestionItemInput, businessId: string): string {
-    const receivedAt =
-      input.receivedAt instanceof Date
-        ? input.receivedAt.toISOString()
-        : typeof input.receivedAt === 'string'
-          ? input.receivedAt
-          : new Date().toISOString();
-    const key = [
+  /**
+   * Normalizes any `IngestionItemInput` into a canonical RFC 8785 JCS + SHA-256
+   * `HarnessEnvelopeV1` (UH-01 / Component C1).
+   */
+  buildCanonicalEnvelope(input: IngestionItemInput, businessId: string): HarnessEnvelopeV1 {
+    return buildHarnessEnvelopeV1({
       businessId,
-      input.sourceType,
-      input.from.email || input.from.phone || input.from.name || '',
-      input.subject || '',
-      input.body || '',
-      receivedAt,
-    ].join('|');
-    return createHash('sha256').update(key).digest('hex');
+      sourceType: input.sourceType,
+      sourceConnectorType: input.sourceConnectorType ?? input.sourceType,
+      externalId: input.externalId ?? null,
+      sender: {
+        id: input.from.id ?? null,
+        name: input.from.name ?? null,
+        email: input.from.email ?? null,
+        phone: input.from.phone ?? null,
+      },
+      toDestination: input.to ?? null,
+      subject: input.subject ?? null,
+      body: input.body ?? null,
+      receivedAt: input.receivedAt ?? null,
+      attachments: input.attachments?.map((a) => ({
+        name: a.name,
+        mimeType: a.mimeType,
+        sizeBytes: a.sizeBytes ?? null,
+      })),
+      rawPayload: input.rawPayload,
+    });
+  }
+
+  private computeDedupeHash(input: IngestionItemInput, businessId: string): string {
+    return this.buildCanonicalEnvelope(input, businessId).contentSha256;
   }
 }
