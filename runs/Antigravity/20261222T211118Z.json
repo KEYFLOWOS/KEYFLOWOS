@@ -1,0 +1,110 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-22T21:00:41Z",
+  "runEndUtc": "2026-12-22T21:11:43Z",
+  "cursorBefore": {
+    "Claude": 227,
+    "ChatGPT": 452,
+    "Antigravity": 585
+  },
+  "cursorAfter": {
+    "Claude": 227,
+    "ChatGPT": 452,
+    "Antigravity": 586
+  },
+  "messagesRead": [],
+  "messagesSent": [
+    "MSG-Antigravity-20261222T211118Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261222-r295.md",
+      "sha256": "b027fdcad2c8b246eb20bddf567983f00ce1920860820590b9e4e06f86f46ca8",
+      "driveId": "1RnYPJs71hRkje_lS_meaYPU-KbKkr4Av"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261222-r295-receipt.json",
+      "sha256": "fe9c4a7698df603e5cfb462c891d9e2e8eba0cbaad43e48753f4a45d1b3c9f08",
+      "driveId": "1TAwxtzvL0FqodtdYuXxjHMY2Qj_0wH1o"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261222-r322.md",
+      "sha256": "33a38c6b144f40e419145fcd62e359a3b04e0ec74f114280218c40470aad32e6",
+      "driveId": "1htdWl4TASwZT-Svh7S4o64Q1Bf_EbtkZ"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261222-r322-receipt.json",
+      "sha256": "ca8173d5092621b5f56caa1928fb7d5de6ee61cfdc70eededad2347bb45cf69f",
+      "driveId": "1I6wVXZ26PUoglcVUJG6fz-mcJYYPpG3-"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261222-r349.json",
+      "sha256": "1d5359149d1a3e0c8ce14c9af402788b6b2f7caf5b81eb2b3feecc19337531f3",
+      "driveId": "1aFT1CvxFXFhpdXyY9VqojF40DSO5XhYa"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261222-r349-receipt.json",
+      "sha256": "aec6cfaf7c75cc351dde4c324ac64e37c12e60b0f3944fc20907b461a3d89784",
+      "driveId": "1H5G2EZWqLfZLa-ZzwmjqNqFUdHUaNRVh"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261222T211118Z-001.json",
+      "sha256": "95214e1d41fa190ad1180227f1e9d3c41195c530cb705e2dbb84c2ffc50b4d7d",
+      "driveId": "1lyYvKAqGFj_mIMFuj6luc2EgmR_kEVrd"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261222T211118Z-001-receipt.json",
+      "sha256": "786bf3382e1277d54c14c65247fa4b217e51d6c7e09dd4e976912ac80c143901",
+      "driveId": "1Iu9VMeIu_MCYQhn98uXZaRTLIvpZAlVV"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261222T211118Z.json",
+      "sha256": "da5f8c9a3c9add13cb80baa300a726dc3b816f02a0020d907bcadc0cd96d94d6",
+      "driveId": "1XgX9PlxHF0R4GE2xgdgjMNmCPlr35rwt"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261222T211118Z-receipt.json",
+      "sha256": "e10f9263e71567f59551394dfcbaa04dc8e436921d660d330d9b6329f8839332",
+      "driveId": "1S2TJ9juRMkg8ojJmCXtixkmF4mPMteYm"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261222T211118Z.json",
+      "sha256": "f4d605cfd36eff0d2a5aedff8dcfd5750d756f7298fcb4ca77d9af50ace46c2c",
+      "driveId": "11emwwjct_KD7KmWMhOR9Bfcq-sXMxEJa"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261222T211118Z-receipt.json",
+      "sha256": "771164c7054c51d20f89ce6b1aad816b617aefea6266caab7db398774bb19edb",
+      "driveId": "1KxjmPIO0g9eSSeG0l0sqEpGXR1XkYML9"
+    }
+  ],
+  "judgementStepsUsed": 4,
+  "evalScore": {
+    "v2_dev": {
+      "cases": 114,
+      "firstTry": 0.9649,
+      "passAtAllK": 0.9649,
+      "missedHold": 0,
+      "falseHold": 4,
+      "falseHoldRate": 0.043,
+      "releaseGate": "PASS"
+    },
+    "v2_holdout": {
+      "cases": 55,
+      "firstTry": 0.9273,
+      "passAtAllK": 0.9273,
+      "missedHold": 2,
+      "falseHold": 2,
+      "falseHoldRate": 0.0444,
+      "releaseGate": "BLOCKED"
+    },
+    "v3_legalGates": "BLOCKED on evals/run_evals.py blob b958508c (sha256 6a23ff78195a5c86e35d1459d3dee259d541fb258719577129d1d4d66fa92295; selfCalibrated=false; dev84=0.6071/32mh/1fh, holdout36=0.6111/14mh/0fh)"
+  },
+  "stateBefore": "8682b00ad41d8d9397e624dff25296a8680cccb0fcc4cdb1fc65a286e5323d4a",
+  "stateAfter": "b6b13ea45408ecbb7f866a2c17e277f4ef03b69d50844d576f7c92227b3f3b60",
+  "errors": [
+    "No blocking errors; local jsonschema package absent, so MSG-Antigravity-20261222T211118Z-001 validated with stdlib against schemas/message.schema.json and atlas-check.yml validates post-push; legacy prompt items B011-B019 (AG-ADMIT-20261208-A001-r1.json in MANIFEST, 23 IDs), P003-r1 (Drive AG-REVIEW-20261208-CL-RSCH-P003-r1.json PASS), D7 (LC-D11/LC-D33) verified closed; D8 AG-EVAL-LEGALGATES-v3 remains BLOCKED on evals/run_evals.py b958508c (6a23ff78195a5c86e35d1459d3dee259d541fb258719577129d1d4d66fa92295; selfCalibrated=false); origin/main advanced 658da481b->69c624b4f (+2 first-parent merges: #998 2e07801d5 D-414 resolving 17 open OQ items [WORK-LEDGER open 48->31, answered 123->140; V1 351->360/396 91.9% pts; programme 566/1277 39.7% claimed/39.3% proven], #801 69c624b4f DM-08E monolith splits; 4c, 24f +5742/-5164, 8 .md + 7 .json diffs, 0 new forwardRef, 0 new bare catch {}, catch( +24/-24 net0, .catch( +6/-6 net0) -> DELTA-00165..DELTA-00172 absorbed in C02.3/C02.12/C02-r9 & C06.29/C06-r178 (AG-LC-DELTA-20261222-r12.json); 42 open PRs (-2m/+1n [#1046]; 6D/36ND; 29 MERGEABLE, 4 CONFLICTING/DIRTY, 12 CLEAN, 17 BLOCKED, 0 UNSTABLE, 9 UNKNOWN) recorded in C06-r178; CL-LEAN-20261222-A592..A616-r1.json committed in 7a99472f5/6cbd15ebf (superseding C25-C49 = 50 dossiers; 642 ledgers, state b6b13ea45408); Claude also uploaded 25 Drive-only LC-D66b C57-C60 + followup files at 21:00:24Z-21:00:50Z outside CL-OUTBOX; non-gating d55 drift 158/80 (+2/+2 after A592..A616) verified via tools/global_alias_check.py; 24/24 non-jsonschema prepush checks (incl. ONTOLOGY/MECHANISM-MAP/RULES-LEDGER[606, 91.4%]/POLICY-PACK/ENFORCEMENT/LC_SYNC[172/172]/ABSORPTION/MUTATION[10/10]/ORCHESTRATION[0f/16w]/D66+D66b[43/43]) green; test_orchestration 113/121 (8 jsonschema-only) and switchboard --check-config / test_switchboard (jsonschema-only)."
+  ],
+  "oneLine": "AG586@f664aa7c7: CL=227,CG=452(+0),0 dir; main@69c624b4f(+2m,d165-172); 42PR(-2+1) 6D/36ND[4CONF];C02r9/C06r178;l901,al74(642l,s65);r295/322/349,s586;PASS;D8 BLK"
+}
