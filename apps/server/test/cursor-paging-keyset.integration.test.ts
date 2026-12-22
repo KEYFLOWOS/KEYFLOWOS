@@ -52,7 +52,7 @@ describe('FU-L-006 (CURSOR-PAGING-KEYSET): keyset pagination survives deleted cu
   afterAll(async () => {
     await prisma.authorityGrant.deleteMany({ where: { businessId } }).catch(() => {});
     await prisma.membership.deleteMany({ where: { businessId } }).catch(() => {});
-    await prisma.business.deleteMany({ where: { id: businessId } }).catch(() => {});
+    await prisma.$executeRaw`DELETE FROM businesses WHERE id = ${businessId}`.catch(() => {});
     await prisma.user.deleteMany({ where: { id: { in: [ownerId, staffId] } } }).catch(() => {});
     await prisma.$disconnect();
   });
