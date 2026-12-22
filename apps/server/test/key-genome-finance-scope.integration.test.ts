@@ -1236,14 +1236,14 @@ describe('FU-PROPOSAL-REVENUE-SIGHT (D-238; D-226, D-227, D-234): a KEY proposal
   beforeAll(async () => {
     for (const [id, title, metadata] of [
       [PROP.fin, 'Action executed: Invoice Acme for the March retainer', { actionType: 'CREATE_INVOICE', module: 'commerce', toolName: 'commerce.create_invoice' }],
-      [PROP.task, 'Action executed: Call Kerry back', { actionType: 'CREATE_TASK', module: 'crm', toolName: null }],
+      [PROP.task, 'Action executed: Call Kerry back', { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null }],
       [PROP.unknown, 'Action executed: KEY action proposal', { actionType: 'EXECUTE_TOOL' }],
     ] as const) {
       // D-238 round 3 (security M3): an outcome event is judged by its underlying proposal row, so each event has the
       // real row OutcomeLearningService copies it from (a missing row is withheld).
-      const m = metadata as { actionType: string; module?: string; toolName?: string | null };
+      const m = metadata as { carriesMoney?: boolean; actionType: string; module?: string; toolName?: string | null };
       await db.keyActionProposal.create({
-        data: { id: `${id}_kap`, businessId: ID.biz, sourceType: 'KEY_CORTEX', actionType: m.actionType, module: m.module ?? null, toolName: m.toolName ?? null, title: title.replace('Action executed: ', ''), riskLevel: 'LOW', status: 'EXECUTED' },
+        data: { id: `${id}_kap`, businessId: ID.biz, sourceType: 'KEY_CORTEX', carriesMoney: m.carriesMoney ?? null, actionType: m.actionType, module: m.module ?? null, toolName: m.toolName ?? null, title: title.replace('Action executed: ', ''), riskLevel: 'LOW', status: 'EXECUTED' },
       });
       await db.genomeMemoryEvent.create({
         data: { id, businessId: ID.biz, sourceType: 'KEY_ACTION_PROPOSAL', sourceEntityId: `${id}_kap`, eventType: 'ACTION_EXECUTED', domain: null, section: null, title, summary: 'KEY action was executed.', outcome: 'SUCCESS', impactScore: 0.75, occurredAt: new Date(), metadata },
@@ -1271,7 +1271,7 @@ describe('FU-PROPOSAL-REVENUE-SIGHT review repairs (security MAJOR-1, MAJOR-2; D
   const R = { kapMoney: `${P}kap_money`, kapTask: `${P}kap_task`, expMoney: `${P}exp_money`, expOps: `${P}exp_ops` };
   beforeAll(async () => {
     await db.keyActionProposal.create({ data: { id: R.kapMoney, businessId: ID.biz, sourceType: 'KEY_CORTEX', actionType: 'EXECUTE_TOOL', module: 'monitoring', toolName: 'monitor.flag', title: '3 clients overdue', summary: 'Chase them this week.', riskLevel: 'HIGH', status: 'PENDING', requiresApproval: true } });
-    await db.keyActionProposal.create({ data: { id: R.kapTask, businessId: ID.biz, sourceType: 'KEY_CORTEX', actionType: 'CREATE_TASK', module: 'crm', title: 'V97U call the supplier', summary: 'About the delivery slot.', riskLevel: 'HIGH', status: 'PENDING', requiresApproval: true } });
+    await db.keyActionProposal.create({ data: { id: R.kapTask, businessId: ID.biz, sourceType: 'KEY_CORTEX', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', title: 'V97U call the supplier', summary: 'About the delivery slot.', riskLevel: 'HIGH', status: 'PENDING', requiresApproval: true } });
     await db.genomeExperiment.create({ data: { id: R.expMoney, businessId: ID.biz, hypothesis: 'Validating revenue pattern: concentration in the top three accounts', action: 'Concentrate on the top three accounts.', successMetric: 'Revenue share of the top three accounts' } });
     await db.genomeExperiment.create({ data: { id: R.expOps, businessId: ID.biz, hypothesis: 'Documented SOPs cut delivery delays', action: 'Write the SOPs.', successMetric: 'Delivery delays per week' } });
   }, 60_000);

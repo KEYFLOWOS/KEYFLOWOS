@@ -14,7 +14,7 @@ const event = (id: string, extra: Record<string, unknown> = {}) => ({
   domain: null,
   section: null,
   title: 'KEY action executed: Call back',
-  metadata: { actionType: 'CREATE_TASK', module: 'crm' },
+  metadata: { carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm' },
   ...extra,
 });
 const OPS = { id: 'ops', sourceType: 'OPERATIONS_GENOME', eventType: 'OPERATIONS_SNAPSHOT_COMPUTED', domain: 'OPERATIONS', section: 'OPERATIONS', title: 'ops' };
@@ -30,12 +30,12 @@ function prismaWith(rows: Array<Record<string, unknown>>) {
 
 describe('readableMemoryEvents (D-238, round-3 security M3)', () => {
   it('RED-BEFORE: a proposal event whose own metadata reads non-financial is withheld when its proposal row is financial', async () => {
-    const prisma = prismaWith([{ id: 'kap_a', actionType: 'CREATE_TASK', module: 'crm', title: 'Chase the $4,000 invoice' }]);
+    const prisma = prismaWith([{ id: 'kap_a', carriesMoney: true, actionType: 'CREATE_TASK', module: 'crm', title: 'Chase the $4,000 invoice' }]);
     expect((await readableMemoryEvents(prisma, 'biz_1', [event('a'), OPS])).map((e) => e.id)).toEqual(['ops']);
   });
 
   it('a proposal event whose row cannot be found is withheld; one whose row is non-financial is kept', async () => {
-    const prisma = prismaWith([{ id: 'kap_b', actionType: 'CREATE_TASK', module: 'crm', title: 'Call Kerry back' }]);
+    const prisma = prismaWith([{ id: 'kap_b', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', title: 'Call Kerry back' }]);
     expect((await readableMemoryEvents(prisma, 'biz_1', [event('a'), event('b'), OPS])).map((e) => e.id)).toEqual(['b', 'ops']);
   });
 

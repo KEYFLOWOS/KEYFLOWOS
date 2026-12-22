@@ -14,8 +14,8 @@ const EVENTS = [
   { id: 'ev_booking', businessId: 'biz_1', entityType: 'booking', entityId: 'bk_1', title: 'Booking confirmed', description: null, metadata: {} },
 ];
 const PROPOSALS = [
-  { id: 'kap_money', actionType: 'EXECUTE_TOOL', module: 'commerce', toolName: 'commerce.record_payment', title: 'Record the payment' },
-  { id: 'kap_task', actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' },
+  { id: 'kap_money', carriesMoney: true, actionType: 'EXECUTE_TOOL', module: 'commerce', toolName: 'commerce.record_payment', title: 'Record the payment' },
+  { id: 'kap_task', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' },
 ];
 const MEMBERS: Record<string, unknown> = {
   blind: { role: 'STAFF', permissionScopes: { revenue: 'none', operations: 'read' } },
@@ -60,7 +60,7 @@ describe('round-3 repair (security m1): a proposal event whose own payload state
     const prisma = {
       client: {
         temporalFlowEvent: { findMany: vi.fn(async () => [{ id: 'ev_rej', businessId: 'biz_1', entityType: 'key_action_proposal', entityId: 'kap_task', title: 'KEY action rejected', description: null, payload: { reason: 'not now: $9,876 is due first' }, metadata: {} }]) },
-        keyActionProposal: { findMany: vi.fn(async () => [{ id: 'kap_task', actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' }]) },
+        keyActionProposal: { findMany: vi.fn(async () => [{ id: 'kap_task', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' }]) },
         membership: { findUnique: vi.fn(async () => ({ role: 'STAFF', permissionScopes: { revenue: 'none' } })) },
       },
     };
@@ -120,7 +120,7 @@ describe('review of the Codex fixes on #218: the timeline', () => {
     };
     return { svc: new TemporalFlowService(prisma as any) as any, findMany };
   };
-  const TASK = { id: 'kap_task', actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' };
+  const TASK = { id: 'kap_task', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' };
   const FIN = { id: 'kap_fin', actionType: 'EXECUTE_TOOL', toolName: 'commerce.create_invoice', title: 'Invoice Acme' };
   const ev = (id: string, entityType: string, entityId: string, extra: object = {}) => ({ id, businessId: 'biz_1', entityType, entityId, title: 'Event', description: null, payload: {}, metadata: {}, ...extra });
 
@@ -176,7 +176,7 @@ describe('confirmation review of the #218 repairs: the paged timeline read', () 
   const blind = { id: 'blind', role: 'USER' };
   const ev = (id: string, entityType: string, entityId: string, extra: object = {}) => ({ id, businessId: 'biz_1', entityType, entityId, title: 'Event', description: null, payload: {}, metadata: {}, ...extra });
   const FIN = { id: 'kap_fin', actionType: 'EXECUTE_TOOL', toolName: 'commerce.create_invoice', title: 'Invoice Acme' };
-  const TASK = { id: 'kap_task', actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' };
+  const TASK = { id: 'kap_task', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' };
   const make = (findMany: any, proposals: any[] = [FIN, TASK]) => {
     const membership = { findUnique: vi.fn(async () => ({ role: 'STAFF', permissionScopes: { revenue: 'none' } })) };
     const prisma = { client: { temporalFlowEvent: { findMany }, keyActionProposal: { findMany: vi.fn(async ({ where }: any) => proposals.filter((p) => where.id.in.includes(p.id))) }, genomeRecommendation: { findMany: vi.fn(async () => []) }, membership } };
@@ -228,7 +228,7 @@ describe('confirmation review of the #218 repairs: the paged timeline read', () 
 });
 
 describe('third review of the #218 repairs: an event\'s execution result is read as the proposal content is', () => {
-  const TASK = { id: 'kap_task', actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' };
+  const TASK = { id: 'kap_task', carriesMoney: false, actionType: 'CREATE_TASK', module: 'crm', toolName: null, title: 'Call Kerry back' };
   const list = async (executionResult: unknown) => {
     const rows = [{ id: 'ev', businessId: 'biz_1', entityType: 'key_action_proposal', entityId: 'kap_task', title: 'KEY action executed', description: null, payload: { actionType: 'CREATE_TASK', executionResult }, metadata: {} }];
     const prisma = { client: { temporalFlowEvent: { findMany: vi.fn(async () => rows) }, keyActionProposal: { findMany: vi.fn(async () => [TASK]) }, genomeRecommendation: { findMany: vi.fn(async () => []) }, membership: { findUnique: vi.fn(async () => ({ role: 'STAFF', permissionScopes: { revenue: 'none' } })) } } };
