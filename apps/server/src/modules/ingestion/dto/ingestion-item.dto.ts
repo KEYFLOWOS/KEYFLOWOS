@@ -84,3 +84,25 @@ export class ListIngestionItemsQuery {
   @IsOptional()
   limit?: number = 25;
 }
+
+export class MobileShareIntakeDto {
+  @IsString()
+  @IsOptional()
+  title?: string;
+
+  @IsString()
+  @IsOptional()
+  text?: string;
+
+  @IsString()
+  @IsOptional()
+  url?: string;
+
+  @IsString()
+  @IsOptional()
+  clientCaptureId?: string;
+
+  @IsString()
+  @IsOptional()
+  sourceApp?: string;
+}

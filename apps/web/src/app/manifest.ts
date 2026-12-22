@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { PWA_SHARE_TARGET_ACCEPT } from '@keyflow/shared'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -98,11 +99,18 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     share_target: {
       action: '/app/share-intake',
-      method: 'GET',
+      method: 'POST',
+      enctype: 'multipart/form-data',
       params: {
         title: 'title',
         text: 'text',
         url: 'url',
+        files: [
+          {
+            name: 'files',
+            accept: [...PWA_SHARE_TARGET_ACCEPT],
+          },
+        ],
       },
     },
   }

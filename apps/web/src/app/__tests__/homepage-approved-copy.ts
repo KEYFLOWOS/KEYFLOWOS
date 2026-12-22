@@ -126,7 +126,16 @@ export const APPROVED_MANIFEST: readonly string[] = [
   "Add Contact", "Contact", "Save a customer in 3 fields", "/app/crm/contacts?new=1", "/icons/icon-192x192.png", "192x192", "image/png",
   "Log Expense", "Expense", "Record a receipt or supplier cost", "/app/expenses", "/icons/icon-192x192.png", "192x192", "image/png",
   "Share & Match Slip", "Slip", "Parse a bank-transfer slip or WhatsApp message", "/app/share-intake", "/icons/icon-192x192.png", "192x192", "image/png",
-  "/app/share-intake", "GET", "title", "text", "url",
+  "/app/share-intake", "POST", "multipart/form-data", "title", "text", "url", "files",
+  "image/jpeg", "image/png", "image/webp", "image/gif", "image/heic", "image/heif",
+  "application/pdf", "text/csv",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "text/vcard",
+  "audio/mpeg", "audio/mp4", "audio/ogg", "audio/wav", "audio/webm", "audio/aac",
+  "text/plain",
+  ".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif",
+  ".pdf", ".csv", ".xlsx", ".ofx", ".qfx", ".mt940", ".sta", ".qif",
+  ".vcf", ".mp3", ".m4a", ".ogg", ".opus", ".wav", ".webm", ".aac", ".txt",
 ];
 
 /** The name, content and property of each of the layout's own <meta> tags, read from its source, in order. */
