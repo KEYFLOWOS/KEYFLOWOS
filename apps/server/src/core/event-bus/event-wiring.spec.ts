@@ -84,6 +84,8 @@ const KNOWN_PUBLISH_ONLY: Readonly<Record<string, string>> = {
   'asset.updated': 'unreviewed 2026-12-19',
   'asset.used': 'unreviewed 2026-12-19',
   'briefing.generated': 'unreviewed 2026-12-19',
+  'capability.profile.changed':
+    'ATLAS-E6 (#704): emitted after a capability profile commit for consumers that later slices add; publish-only by owner ruling 2026-12-22 (LC-D68c), no listener yet',
   'connector.smoke_tested': 'unreviewed 2026-12-19',
   'connector.tested': 'unreviewed 2026-12-19',
   'content_calendar.gap_detected': 'unreviewed 2026-12-19',
