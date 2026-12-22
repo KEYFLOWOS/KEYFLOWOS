@@ -8,6 +8,7 @@ import { ProviderRegistryService } from './providers/provider-registry.service';
 import { HealthCheckService } from './health/health-check.service';
 import { SyncEngineService } from './sync/sync-engine.service';
 import { AiGatewayService } from './ai-gateway/ai-gateway.service';
+import { StandardWebhooksGraduationService } from './graduation/standard-webhooks-graduation.service';
 
 /**
  * ── Key Connector Module ───────────────────────────────────────────────
@@ -44,7 +45,8 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     HealthCheckService,
     SyncEngineService,
     AiGatewayService,
+    StandardWebhooksGraduationService,
   ],
-  exports: [KeyConnectorService],
+  exports: [KeyConnectorService, StandardWebhooksGraduationService],
 })
 export class KeyConnectorModule {}
