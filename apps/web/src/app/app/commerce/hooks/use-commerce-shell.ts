@@ -12,7 +12,7 @@ import {
   Quote,
 } from "@/lib/client";
 import { apiGet } from "@/lib/api";
-import { readState as classifyReadState, type ReadState } from "@/lib/failure-kit";
+import { readState as classifyReadState, scopeRefusalOf, type ReadState } from "@/lib/failure-kit";
 import { refreshWorkspace, getStoredBusinessId } from "@/lib/workspace";
 import { getAllProductImages } from "@/lib/image-store";
 import { useCommerceIntegrations } from "./use-commerce-integrations";
@@ -29,6 +29,24 @@ export interface CommerceListReadStates {
   quotes: ReadState;
 }
 
+function deriveContactsFromDocuments(quotes: Quote[], invoices: Invoice[]): Contact[] {
+  const byId = new Map<string, Contact>();
+  const add = (c: { id?: string; firstName?: string | null; lastName?: string | null; email?: string | null; phone?: string | null } | null | undefined, fallbackId?: string | null) => {
+    const id = c?.id ?? fallbackId ?? null;
+    if (!id || byId.has(id)) return;
+    byId.set(id, {
+      id,
+      firstName: c?.firstName ?? null,
+      lastName: c?.lastName ?? null,
+      email: c?.email ?? null,
+      phone: c?.phone ?? null,
+    } as Contact);
+  };
+  for (const q of quotes) add(q.contact, q.contactId);
+  for (const inv of invoices) add(inv.contact, inv.contactId);
+  return [...byId.values()];
+}
+
 export function useCommerceShell(options?: UseCommerceShellOptions) {
   const skipRevenueReads = Boolean(options?.skipRevenueReads);
   const [businessId, setBusinessId] = useState<string | null>(null);
@@ -40,6 +58,7 @@ export function useCommerceShell(options?: UseCommerceShellOptions) {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
+  const [contactsPermissionDenied, setContactsPermissionDenied] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [readStates, setReadStates] = useState<CommerceListReadStates | null>(null);
@@ -78,6 +97,7 @@ export function useCommerceShell(options?: UseCommerceShellOptions) {
       setLoading(true);
       setError(null);
       setReadState(null);
+      setContactsPermissionDenied(false);
       try {
         // MOUNT-QUOTES (D-153): no Gmail probe on load. Nothing on the Sales
         // page read the status (the invoices list and detail fetch their
@@ -93,10 +113,17 @@ export function useCommerceShell(options?: UseCommerceShellOptions) {
         // Ignore stale responses
         if (currentRequestId !== requestIdRef.current || !mountedRef.current) return;
 
+        const loadedInvoices = invoicesRes.data ?? [];
+        const loadedQuotes = quotesRes.data ?? [];
+        // FU-QES-QUOTES-TAB-CRM-SCOPE: a member with revenue access and no CRM read scope gets 403
+        // from /crm/.../contacts. Do not block the Sales/Quotes tabs with a CRM refusal; surface
+        // only the contact summaries already returned on the member's quotes and invoices.
+        const crmDenied = scopeRefusalOf(contactsRes)?.module === "crm";
+        setContactsPermissionDenied(crmDenied);
         setProducts((productsRes.data ?? []).map((p) => ({ ...p, currency: p.currency ?? "TTD" } as Product)));
-        setInvoices(invoicesRes.data ?? []);
-        setContacts(contactsRes.data?.contacts ?? []);
-        setQuotes(quotesRes.data ?? []);
+        setInvoices(loadedInvoices);
+        setContacts(crmDenied ? deriveContactsFromDocuments(loadedQuotes, loadedInvoices) : (contactsRes.data?.contacts ?? []));
+        setQuotes(loadedQuotes);
         if (bizRes.data) {
           const biz = bizRes.data as Record<string, unknown>;
           if (typeof biz.currency === "string" && biz.currency) {
@@ -117,15 +144,23 @@ export function useCommerceShell(options?: UseCommerceShellOptions) {
           quotes: classifyReadState(quotesRes, { what: "quotes" }),
         };
         setReadStates(states);
-        const ordered = [states.products, states.invoices, states.contacts, states.quotes];
+        const ordered = [
+          states.products,
+          states.invoices,
+          ...(crmDenied ? [] : [states.contacts]),
+          states.quotes,
+        ];
         const noAccess = ordered.find((s) => s.kind === "no-access");
         const failed = ordered.find((s) => s.kind === "failed");
         setReadState(noAccess ?? failed ?? { kind: "ok" });
 
-        if (productsRes.error) setError(productsRes.error);
-        if (invoicesRes.error && !productsRes.error) setError(invoicesRes.error);
-        if (contactsRes.error && !productsRes.error && !invoicesRes.error) setError(contactsRes.error);
-        if (quotesRes.error && !productsRes.error && !invoicesRes.error && !contactsRes.error) setError(quotesRes.error);
+        const firstBlockingError =
+          productsRes.error ||
+          invoicesRes.error ||
+          (crmDenied ? null : contactsRes.error) ||
+          quotesRes.error ||
+          null;
+        if (firstBlockingError) setError(firstBlockingError);
         try {
           const imgs = await getAllProductImages();
           if (currentRequestId === requestIdRef.current && mountedRef.current) {
@@ -194,6 +229,7 @@ export function useCommerceShell(options?: UseCommerceShellOptions) {
     quotes,
     setQuotes,
     contacts,
+    contactsPermissionDenied,
     loading: skipRevenueReads ? false : loading,
     error: skipRevenueReads ? null : error,
     readStates: skipRevenueReads ? null : readStates,
