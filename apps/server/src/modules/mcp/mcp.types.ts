@@ -133,3 +133,66 @@ export function parseMcpToolName(bridged: string): { serverKey: string; toolName
   if (idx === -1) return null;
   return { serverKey: rest.slice(0, idx), toolName: rest.slice(idx + 2) };
 }
+
+export interface McpToolAnnotations {
+  readonly readOnlyHint?: boolean;
+  readonly destructiveHint?: boolean;
+}
+
+export interface LocalOwnerMcpContext {
+  readonly actorRole?: string | null;
+  readonly hasBoundMcpServer?: boolean;
+  readonly env?: Readonly<Record<string, string | undefined>>;
+}
+
+/**
+ * Fail-closed gate for local non-production Owner Builder Cockpit MCP access.
+ *
+ * Preserves V1/V2/V3 constitutional invariants (`D-352`, `D-336`, `D-261/D-262`):
+ *  - Returns `false` unconditionally in production (`NODE_ENV === 'production'`).
+ *  - Requires explicit `KEY_LOCAL_OWNER_MCP_ENABLED=true`, authenticated `OWNER` role,
+ *    and an explicitly tenant-bound MCP server for the caller's business.
+ */
+export function isLocalOwnerMcpAdmitted(ctx?: LocalOwnerMcpContext): boolean {
+  if (!ctx) return false;
+  const env = ctx.env ?? process.env;
+  if (env.NODE_ENV === 'production') return false;
+  if (env.KEY_LOCAL_OWNER_MCP_ENABLED !== 'true') return false;
+  if (ctx.actorRole !== 'OWNER') return false;
+  return ctx.hasBoundMcpServer === true;
+}
+
+/**
+ * Resolve risk tier for a bridged MCP tool:
+ *  - Production / default: preserves existing `2` (readOnlyPrefixes match) or `3` (write/other).
+ *  - Opt-in local dev Owner Cockpit (`NODE_ENV !== 'production'` && `KEY_LOCAL_OWNER_MCP_ENABLED=true`):
+ *    explicitly read-only tools (`readOnlyPrefixes` match or `annotations.readOnlyHint === true`
+ *    with `destructiveHint !== true`) resolve to `riskTier: 1` (`low`) so `general` role
+ *    read-only inspection works without widening write authority; mutating/destructive tools
+ *    always stay `riskTier: 3` (`high`).
+ */
+export function resolveMcpToolRiskTier(
+  toolName: string,
+  config: Pick<McpServerConfig, 'readOnlyPrefixes'>,
+  annotations?: McpToolAnnotations,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): { riskTier: 1 | 2 | 3; riskLevel: 'low' | 'medium' | 'high' } {
+  const prefixReadOnly = (config.readOnlyPrefixes ?? []).some((prefix) =>
+    toolName.startsWith(prefix),
+  );
+  const annotationReadOnly =
+    annotations?.readOnlyHint === true && annotations?.destructiveHint !== true;
+  const isReadOnly =
+    annotations?.destructiveHint === true ? false : prefixReadOnly || annotationReadOnly;
+
+  if (
+    env.NODE_ENV !== 'production' &&
+    env.KEY_LOCAL_OWNER_MCP_ENABLED === 'true' &&
+    isReadOnly
+  ) {
+    return { riskTier: 1, riskLevel: 'low' };
+  }
+  return prefixReadOnly
+    ? { riskTier: 2, riskLevel: 'medium' }
+    : { riskTier: 3, riskLevel: 'high' };
+}
