@@ -4334,3 +4334,32 @@ negative_controls:
           return { sendsInvoice: steps.length > 0 };
     proof_command: node --test --test-name-pattern="planning-correctness" scripts/agent-control/tests/eval-harness-no-vacuous.spec.mjs
     timeout_ms: 120000
+
+  # ---- RR-KEY-FAKE-MODEL-TRAJECTORY (V1-72): Flow confirmation gate negative control
+
+  - id: NC-RR-KEY-FAKE-MODEL-CONFIRM-GATE
+    claim: >
+      FlowOrchestratorService.chat must stop at quick confirmation for a high-risk
+      tool proposed by the model rather than dispatching it without confirmation.
+    mutation:
+      file: apps/server/src/modules/ai/flow-orchestrator.service.ts
+      find: |-
+        if (needsQuickConfirm.length > 0) {
+                const pendingConfirmations = await this.issuePendingConfirmations(businessId, needsQuickConfirm, {
+                  userId,
+                  crew,
+                  role: detectedRole ?? null,
+                  surface: 'CHAT',
+                  sessionId: effectiveSessionId,
+                });
+      replace: |-
+        if (false && needsQuickConfirm.length > 0) {
+                const pendingConfirmations = await this.issuePendingConfirmations(businessId, needsQuickConfirm, {
+                  userId,
+                  crew,
+                  role: detectedRole ?? null,
+                  surface: 'CHAT',
+                  sessionId: effectiveSessionId,
+                });
+    proof_command: node --test --test-name-pattern="confirmation-gate" scripts/agent-control/tests/key-flow-trajectory-nc.spec.mjs
+    timeout_ms: 120000
