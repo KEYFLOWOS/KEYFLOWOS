@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L518",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4072.00-L518.json",
+  "sha256": "a36a34a97269b72fe6bf4c124de244df705ef1e6fed300faca0e89d4a153337f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d47b366e05ce775f9496a28a67fdbc08915ee1831404e2185a172209580ea85e",
+  "verdict": "PASS"
+ },
+ "result": "HOLD",
+ "checked": "51-4072.00 only. Hash matched. lean_check LEAN_OK, lane_check LANE_OK, `python3 /home/user/work/scratch/dutyscan.py <both L518 dossiers>` DUTYSCAN_OK. Against the pinned CSVs by script: 29 tasks (16319-16347), texts, types, IM values and rating lines, 10 Core and 19 Supplemental, order and ranks, 10 software rows (Hot 5, In Demand 0), related-occupation ordinals, relevance.csv:861 and scope line 661. 3 partials (10184 recording only; 10189 and 10199 each name inventories the shop keeps), 26 missing; cited precedents matched at atlas 4c8531c. Read at 08126e4b: stock upsert, adjust and every stockMovement.create writer including store checkout, StockMovement schema, alert delegate, inventory page and command center, Approvals create form and service, booking and calendar endpoints, team presets, v1-modules store entry. storefront write for the operator exists by grant. Own reruns: term search, emit search (3 inventory lines, 14 booking), onboarding replay, follow-up index. Holder drafts read: L046, L207, L381, L363, L083, L097/L055, L004 RECIPE-STOCK, L017 and L410 amendments of L003, MD-INV-BATCH-* plan lines. Bracket, string-end and absolute-word scans.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "records[4].fields[2] says that besides manual adjustments 'other movements carry their own reason codes'. This is false: the store-checkout sale movement (apps/server/src/modules/site/store-order.service.ts:2217-2225) writes type 'sale' and a referenceId, with no reasonCode, note or createdBy; StockMovement.reasonCode is nullable (packages/db/prisma/schema.prisma:5892). The brief requires the stock-movement lesson, including store checkout writing no reason code.",
+   "fix": "Say that some other writers set their own codes (for example SET and EXCEL_IMPORT) and that store checkout writes none."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 10189 and 10199 and records say 'a record with a reorder level also appears on the page's alerts'. Read alone this is false: getInventoryAlerts returns a record only when it has a reorder level AND available stock (quantity less reserved) is at zero or at or below that level (fulfillment-po-inventory.delegate.ts:514-565).",
+   "fix": "'such a record also appears on the alerts when it has a reorder level (on available stock, quantity less reserved)'."
+  },
+  {
+   "severity": "minor",
+   "text": "The Purchase Order request is described as having 'a title and a free-text description'; the form also has Type and requires Approver IDs typed by hand (apps/web/src/app/app/approvals/page.tsx:406-423).",
+   "fix": "Say 'fields including a title, a description, a type and required approver IDs'."
+  },
+  {
+   "severity": "minor",
+   "text": "The L097 amendment of L055 METER-READINGS is listed among the holders of row 10184; it is about wind-turbine energy and downtime and names nothing in that row's not-held list, which L046 and L207 hold.",
+   "fix": "Drop it as a holder or mark it a neighbouring subject."
+  }
+ ]
+}

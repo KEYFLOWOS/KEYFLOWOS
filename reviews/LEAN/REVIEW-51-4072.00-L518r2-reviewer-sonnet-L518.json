@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L518",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4072.00-L518r2.json",
+  "sha256": "4ef37a89b2878edb85c7b4b1054ac09784b27e5c983c96a654256e059406a132"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d47b366e05ce775f9496a28a67fdbc08915ee1831404e2185a172209580ea85e",
+  "verdict": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta review of 51-4072.00 r2 against r1 (a36a34a9...) after the r1 HOLD. Hashes matched; followups.json is unchanged, so its PASS carries over. A script diff of every key found changes only in batch, notes.followUps, productGaps[5], [18] and [21], records[4] and [5], roleAccess[6].why and the new revision block. No status changed: 3 partial, 26 missing. On r2: lean_check LEAN_OK, lane_check LANE_OK, dutyscan (L518 51-4052.00 and r2) DUTYSCAN_OK, bracket and string-end scan clean. Read at 08126e4b7b with git show: store-order.service.ts checkout movement (type sale, referenceId, no reasonCode, note or createdBy) and every stockMovement.create site listed by git grep, including the SET and EXCEL_IMPORT writer; getInventoryAlerts (skips records with no reorder level; available is quantity less reserved; alerts at zero or at or below the level); the Approvals create form and submit handler (title, description, type, approver IDs); the bookings status and notes routes and the drawer's Complete button. L097 is no longer named as a holder of row 10184; its remaining mentions are the L097c3 precedent and the revision log. The revision's r2 write time agrees with the file time (00:30 UTC). Content unchanged from r1 was not re-reviewed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The alerts sentence (rows 10189, 10199, records[4].basis) is true, but its cite fulfillment-po-inventory.delegate.ts:514-516, 535-547 covers the out-of-stock branch only; the 'at or below that level' branch is lines 549-563.",
+   "fix": "Cite 514-516, 534-564 at a later revision."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json (unchanged) still lists the L097 amendment of L055 FU-ATLAS-METER-READINGS among the holders of row 10184, which r2 dropped. The note hedges 'as far as each draft names it' and proposes no row or amendment, so the verdict is unaffected.",
+   "fix": "Drop it from that note if followups.json is revised."
+  }
+ ],
+ "priorHoldFindings": "The r1 hold (records[4].fields[2], store checkout reason code) is fixed; the three r1 minors are fixed in the dossier."
+}

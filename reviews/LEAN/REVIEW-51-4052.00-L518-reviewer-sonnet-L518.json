@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L518",
+ "reviewerModel": "claude-sonnet-5-6",
+ "payload": {
+  "file": "LEAN-51-4052.00-L518.json",
+  "sha256": "8687c63ec69d79456bb8b9196232b359a7e87aa18593d3a01c0dd240188d7339"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d47b366e05ce775f9496a28a67fdbc08915ee1831404e2185a172209580ea85e",
+  "verdict": "PASS"
+ },
+ "result": "PASS",
+ "checked": "51-4052.00 only. Hash matched. lean_check LEAN_OK, lane_check LANE_OK, `python3 /home/user/work/scratch/dutyscan.py <both L518 dossiers>` DUTYSCAN_OK. Against the pinned CSVs by script: 16 tasks (16259-16274), texts, types, IM values and rating lines, 9 Core and 7 Supplemental, order and ranks, 5 software rows (Hot 4, In Demand 0), occupation line, related-occupation ordinals, no emerging tasks; relevance.csv:857 and the scope line 660. All 16 rows missing: no task names a record, log or business-kept stock. Every 'certified L.. row N' cite in both dossiers (121 distinct) matched task text, status, occupation, batch and certifying ledger at atlas 4c8531c (546 ledgers). Full-path cites printed and read at KEYFLOWOS 08126e4b by git show/git archive. Own reruns: term search (3,431 files; castings 2 lines, others 0), WORK-LEDGER (106/361/171 rows, 0 hits), emit searches (0 and 14), follow-up index (571 files; foundry 2, moulds 6, castings 15), onboarding keyword replay. Holder drafts read: L046, L207(1), L017 and L003. Bracket, string-end and absolute-word scans. No unsourced law, licence or 'regulated' claim; no worker health datum.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess (Pourer, bookings) says the pourer reads the booking and marks it Complete and cites apps/server/src/modules/bookings/bookings.controller.ts:170-179, which is the notes endpoint. The status endpoint is at :138-147. The claim is true (bookings write).",
+   "fix": "Cite bookings.controller.ts:138-147 for marking Complete."
+  }
+ ]
+}
