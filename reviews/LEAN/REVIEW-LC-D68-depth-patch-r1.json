@@ -1,0 +1,40 @@
+{
+ "schema": "peopleworks.atlas.patch-review.v1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patch": "/home/user/work/d67/depth/depth.patch",
+ "patchSha256": "4439303a0ed3fc9682437af89e4dfbbb0f293371bfb787151aa00d188422dd32",
+ "scopeSha256": "1c9843b1c137749926a8bcef3cf39c1032fc4d8e20df39ba26f295eb0bd6103f",
+ "verdict": "HOLD",
+ "findings": [
+  {"id": "F1", "severity": "critical", "kind": "regression/loophole",
+   "detail": "lc_d68_gate matches -(D\\d+)-r(\\d+)$ (end-anchored); the old closure used an unanchored search. A batch such as CL-ONET-20261223-D118-r1x or with a trailing space was refused before the patch and is now accepted, for any admitted code (tested with 15-1299.01) and for any suffix in scope.",
+   "fix": "Detect closure with the unanchored search (or refuse any non-canonical batch in a post-close ledger); require the exact form to open."},
+  {"id": "F2", "severity": "major", "kind": "loophole (pre-existing)",
+   "detail": "authorBatch missing, empty, or without -rN skips the gate entirely: a post-decision ledger adds depth for an out-of-scope code, LC-D36 or old-program, including an Antigravity recorder. Same before the patch, but it defeats 'only 14 codes'.",
+   "fix": "In post-close ledgers, a depth entry with no parsable batch must be LC_D52_DEPTH_CLOSED."},
+  {"id": "F3", "severity": "major", "kind": "loophole",
+   "detail": "49-9098.00 lift with a depthReviews entry of worker ChatGPT / model gpt-5 is accepted. lift_ok reads only keys.depthReview.worker, not LC-D36 keys.depthReviews, so 'not reviewed by ChatGPT' is unenforced (only the recorder is, via the lane check).",
+   "fix": "For the lift, check every depthReviews entry (worker/model) against the freezer."},
+  {"id": "F4", "severity": "minor", "kind": "residual",
+   "detail": "Closure by ledger-declared timestamp: a new ledger dated before 2026-12-12T01:41:20Z with an old D number (D104-r10) still certifies any code. Pre-existing; consider closing by manifest position."},
+  {"id": "F5", "severity": "blocking", "kind": "failing check",
+   "detail": "prepush with only this patch plus the D68 decision file: PREPUSH_FAIL tools/check_orchestration.py DECISION_WITHOUT_ENFORCEMENT CL-OWNER-DECISION-20261222-D68-r1. With a temporary decisions/ENFORCEMENT.json entry: PREPUSH_OK.",
+   "fix": "Ship the ENFORCEMENT.json entry in the patch."},
+  {"id": "N1", "severity": "note",
+   "detail": "/home/user/work/d67/depth/repo already holds an ENFORCEMENT entry that describes LC-D68f and lc_d68_breadth_errors, which are not in this patch. Not reviewed."}
+ ],
+ "confirmed": {
+  "existingReplay": "unchanged: atlas_state --check clean, depth 21, errors 0",
+  "pilotCodes": "the 14 scope codes equal exactly the pilot codes without a depth certificate in scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json (27 total). That crosswalk is still marked PROPOSED_CROSSWALK_PENDING_PEER_REVIEW. PILOT-ROLLOUT-AND-CAPABILITIES.json defines no occupation codes.",
+  "scopePin": "matches",
+  "refused": "for well-formed batches: wrong code, D118, D307, stale D104 dated after close, other lanes, D002 r13, pre-decision date (test suite)"
+ },
+ "ran": [
+  "tests/test_lc_d68_depth.py: 22 OK",
+  "mutations (gate off, code list, lane, date, sha pin, stale-date clause, minRevision): each caused test failures",
+  "tools/atlas_state.py --check",
+  "adversarial probes on patched and pre-patch copies",
+  "tools/prepush.sh without and with a stand-in enforcement entry"
+ ],
+ "testGaps": "no case for malformed or missing authorBatch, or a ChatGPT reviewer on the freeze lift"
+}

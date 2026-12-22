@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.code-review.v1",
+ "patch": {
+  "file": "pairs.patch",
+  "sha256": "9d18b06cd952cfda31d27c7eccf6687b61e4080487916e918d42f33894ef44db"
+ },
+ "appliedOn": "copy of /home/claude/keyflowos at b83d4f8",
+ "reviewerModel": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "findings": [
+  {
+   "severity": "moderate",
+   "kind": "stale decision copy",
+   "detail": "The decision file inside pairs.patch is older than /home/user/work/d67/CL-OWNER-DECISION-20261222-D68-r1.json (it lacks LC-D68d and D68e, four of the owner answers, note and workerName; README's claim of a one-field edit no longer holds). Commit the current source file instead of the patch's copy. The ENFORCEMENT note names only D68a/c as unenforced; add D68d/e."
+  },
+  {
+   "severity": "minor",
+   "kind": "test gap",
+   "detail": "No test guards the build() call site for dropped aliases: passing raw alias['codes'] (which includes dropped aliases) to paired() still passes all 9 tests, because current ledgers hold no dropped alias. The shipped code is correct. Suggested: a build-level test with a synthetic dropped alias."
+  },
+  {
+   "severity": "note",
+   "kind": "pre-existing",
+   "detail": "atlas_state.py has no way to withdraw a lean certification: reversed[] removes admitted and depth ids but not lean ids, and a supersede keeps the id certified. Paired names inherit this. 31-1122.00 was reversed (2026-12-10) before its lean certification (2026-12-12), so counting it is correct."
+  },
+  {
+   "severity": "note",
+   "kind": "pre-existing",
+   "detail": "A register status of COVERED_VIA_ADMITTED_CANONICAL still counts regardless of later ledger changes (old rule, unchanged)."
+  }
+ ],
+ "verified": {
+  "v2": "817 -> 1160 of 2666",
+  "pairedNamesCovered": "112 -> 455 (breadth 112, lean 327, alias 16), pending 0",
+  "unchanged": "every state key except v2_withPairedNames, pairedNamesCoveredIds and the new pairedNamesCoveredIdsBySource",
+  "idLists": "independent replay of raw ledgers: 0 source mismatches across 455 ids; 455 unique",
+  "spotCheck": "20 names (7 breadth, 8 lean, 5 alias, random seed 7) against register and ledgers",
+  "drop": "removing a canonical's certification drops the alias name; removing a lean certification drops the lean name; uncertified code does not count"
+ },
+ "ran": [
+  "git apply --exclude=constitution/* --exclude=state/*",
+  "python3 -m unittest tests/test_lc_d68.py (9 OK)",
+  "bash tools/prepush.sh (PREPUSH_OK)",
+  "7 mutations of atlas_state.py: no-lean, no-alias, double count and count-uncertified fail tests; raw-alias and dropped-alias variants pass (finding 1); one harmless control passes",
+  "replaced the decision copy with the current source file and reran prepush.sh: see prepushWithCurrentDecision"
+ ],
+ "prepushWithCurrentDecision": "PREPUSH_OK"
+}

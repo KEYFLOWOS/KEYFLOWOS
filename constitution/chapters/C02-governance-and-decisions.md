@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D66`, `55` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D68`, `56` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -119,6 +119,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D64` | 2026-12-17 22:54Z | `[LC]` | **LC-D64:** Split rule: a row is partial only where a v1 page keeps the actual record or schedule the task produces; otherwise missing. **LC-D64(1):** Staff coordination: partial where the task names coordinating, scheduling or assigning staff work (a booking or calendar assigns a staff member to a job, so the schedule is kept); missing where it names sup... | `tools/lane_check.py`, `tests/test_lc_d63.py` | `decisions/CL-OWNER-DECISION-20261217-D64-r1.json` |
 | `LC-D65` | 2026-12-18 02:01Z | `[LC]` | **LC-D65a:** The Claude lane continues new lean dossiers without pausing until every occupation in the atlas universe has one. This answers 2026-12-13 Q6: all of O*NET tier C, not only score >= 35. **LC-D65b:** Order: every uncertified O*NET tier C code below score 35, highest score first (scope/CL-LANE-ALLOCATION-20261218-r2.json newDossiers.Claude.tierC... | `tools/lane_check.py`, `tools/lean_queue.py`, `tests/test_lc_d65.py` | `decisions/CL-OWNER-DECISION-20261218-D65-r1.json` |
 | `LC-D66` | 2026-12-22 10:09Z | `[LC]` | **LC-D66a:** The 93 O*NET 'All Other' codes that have no O*NET task statements are covered by alias: each maps to its nearest certified O*NET sibling (same detailed or broad SOC group where one is certified), recorded in an alias map with its relation, the sibling's certifying ledger and the reason for the choice. No lean dossier is written for them. The ... | `tools/lean_queue.py`, `tools/lane_check.py`, `ledgers/MANIFEST.json`, `tools/atlas_state.py` (+3) | `decisions/CL-OWNER-DECISION-20261222-D66-r1.json` |
+| `LC-D68` | 2026-12-22 21:10Z | `[LC]` |  | `tools/atlas_state.py`, `scope/CL-DEPTH-REOPEN-D68-r1.json`, `tests/test_lc_d68.py`, `tests/test_lc_d68_depth.py` | `decisions/CL-OWNER-DECISION-20261222-D68-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

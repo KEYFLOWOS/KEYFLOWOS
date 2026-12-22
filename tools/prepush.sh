@@ -16,7 +16,7 @@ done
 for c in "tools/atlas_state.py --check" "tools/check_review.py" "evals/run_evals.py --split dev" "tools/check_orchestration.py" "tests/test_orchestration.py" \
          "tools/absorption.py" "tools/lc_sync.py --check --deltas-only" "tests/test_lc_sync.py" "tools/ontology.py --check" \
          "tests/test_ontology.py" "tools/mechanism_map.py --check" "tools/lc_sync.py --check" "tools/clause_extractor.py --check" \
-         "tools/enforcement_audit.py --check" "tools/lane_check.py --check" "tests/test_lc_d58.py" "tools/lean_queue.py --check" "tests/test_lc_d60.py" "tests/test_lc_d61.py" "tests/test_lc_d62.py" "tools/onet_notask.py --check" "tools/allother_alias_check.py --recorded" "tests/test_lc_d66.py" "tests/test_lc_d66b.py" "tools/mutation_check.py --check" "tools/switchboard.py --check-config" "tests/test_switchboard.py"; do
+         "tools/enforcement_audit.py --check" "tools/lane_check.py --check" "tests/test_lc_d58.py" "tools/lean_queue.py --check" "tests/test_lc_d60.py" "tests/test_lc_d61.py" "tests/test_lc_d62.py" "tools/onet_notask.py --check" "tools/allother_alias_check.py --recorded" "tests/test_lc_d66.py" "tests/test_lc_d66b.py" "tests/test_lc_d68.py" "tests/test_lc_d68_depth.py" "tools/mutation_check.py --check" "tools/switchboard.py --check-config" "tests/test_switchboard.py"; do
   if ! out=$(python3 $c 2>&1); then echo "PREPUSH_FAIL $c"; echo "$out" | tail -5; exit 1; fi
 done
 echo PREPUSH_OK

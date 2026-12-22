@@ -20,6 +20,8 @@ Ledger kinds, told apart by their "schema" field:
       reviewer and recorder other than the freezing worker. PROTOCOL section 19.
   alias recording (LC-D66a)      aliasCovered {mapFile, mapSha256, review, codes[]}: a code from scope/ONET-NOTASK-CODES-31.json
       counts in aliasCoveredIds / v1_aliasCovered (never in lean or depth) while its canonical stays lean- or depth-certified.
+  paired names (LC-D68b)         a register name counts in v2 when breadth-admitted (old rule), else when its code is in
+      leanCertifiedIds, else in aliasCoveredIds; pairedNamesCoveredBy shows which rule counted it. Each name counts once.
 """
 import hashlib, json, os, re, sys
 
@@ -127,6 +129,120 @@ def lc_d47_delta_errors(fname, i, r, batch=None):
             return errs
         cur = pr["delta"]
 
+# LC-D52d closed depth admission after D117; LC-D68a (owner 2026-12-22 live) reopens it for the Claude lane only, for
+# the 14 pilot codes in a committed scope file pinned here by sha256. Any change to that file grants nothing until this
+# pin changes under a new owner ruling.
+LC_D52_CLOSED_AFTER = "2026-12-12T01:41:20Z"  # CL-ADMIT-20261212-A014-r1 (D117), the last depth ledger under LC-D52d
+LC_D68_FROM = "2026-12-22T21:10:00Z"
+LC_D68_DECISION = ("decisions", "CL-OWNER-DECISION-20261222-D68-r1.json")
+LC_D68_SCOPE = ("scope", "CL-DEPTH-REOPEN-D68-r1.json")
+LC_D68_SCOPE_SHA256 = "ffbdfd8af3e1669ad3a83707fb816ce62bb72708f80469bec93e665494c18e8a"
+
+
+def lc_d68_scope():
+    """The pinned LC-D68a scope (batches of codes), or None if the file is missing or altered."""
+    try:
+        with open(P(*LC_D68_SCOPE), "rb") as f:
+            raw = f.read()
+    except OSError:
+        return None
+    if sha(raw) != LC_D68_SCOPE_SHA256:
+        return None
+    return json.loads(raw)
+
+
+BATCH_CANON = re.compile(r"((?:CL|CG|AG)-ONET-\d{8})-(D\d{3})-r([1-9]\d*)")  # exact form; matched with fullmatch only
+
+
+def lc_d68_batch(scope, batch):
+    """The scope batch that authorBatch names, or None. A new batch matches CL-ONET-<8 digits>-Dnnn-r<N>; a batch with
+    batchBase (D002, the frozen 49-9098.00) matches that exact base at any rN; minRevision is checked by the caller."""
+    m = BATCH_CANON.fullmatch(batch) if isinstance(batch, str) else None
+    if not scope or not m:
+        return None
+    for b in scope.get("batches") or []:
+        if b.get("batch") != m.group(2):
+            continue
+        if b.get("batchBase"):
+            if f"{m.group(1)}-{m.group(2)}" == b["batchBase"]:
+                return b
+        elif re.fullmatch(re.escape(scope.get("batchPrefix") or "CL-ONET-") + r"\d{8}", m.group(1)):
+            return b
+    return None
+
+
+def lc_d68_gate(fname, d, x):
+    """LC-D52d / LC-D68a. An entry is closed if (a) its authorBatch names D118 or later anywhere (unanchored search, as
+    before LC-D68), or (b) its ledger is dated after the last D117 ledger and either its authorBatch names any D-batch
+    or it is an LC-D36 or Claude-authored entry (so stale numbers, malformed or missing batch names cannot reopen
+    depth). A closed entry counts only if its batch is exactly <XX>-ONET-<8 digits>-D<nnn>-r<N> and is a Claude-lane
+    LC-D36 entry of a batch in the pinned LC-D68a scope, for a code listed under that batch, at or above its
+    minRevision, in a ledger dated at or after the decision, with the decision file on the branch, every review and the
+    attack on a claude-* model and no review or recording by another worker. Everything else is refused, whatever
+    the lane. Entries that are not closed are untouched (every ledger recorded before LC-D68)."""
+    i, b = x.get("id"), x.get("authorBatch")
+    bs = b if isinstance(b, str) else ""
+    loose = re.search(r"-(D\d+)-r(\d+)", bs)
+    ts = d.get("timestampUtc") or ""
+    claude_entry = x.get("program") == "LC-D36" or x.get("authorWorker") == "Claude"
+    if not ((loose and int(loose.group(1)[1:]) >= 118) or (ts > LC_D52_CLOSED_AFTER and (loose or claude_entry))):
+        return []
+    m = BATCH_CANON.fullmatch(bs)
+    closed = f"LC_D52_DEPTH_CLOSED {fname}: {i} depth admission of occupation dossiers closed after D117; D118+ use the lean format (LC-D52a/d)"
+    scope = lc_d68_scope()
+    if scope is None:
+        return [closed, f"LC_D68_SCOPE_ALTERED {fname}: {i} {'/'.join(LC_D68_SCOPE)} is missing or differs from its pinned sha256"]
+    if not m:
+        return [closed + f"; authorBatch {b!r} is not exactly <XX>-ONET-<8 digits>-D<nnn>-r<N>"]
+    sb = lc_d68_batch(scope, bs)
+    if sb is None:
+        return [closed + f"; {bs} is not an LC-D68a batch"]
+    errs = []
+    if ts < LC_D68_FROM:
+        errs.append(f"LC_D68_BEFORE_DECISION {fname}: {i} ledger dated before LC-D68a ({LC_D68_FROM})")
+    if not os.path.isfile(P(*LC_D68_DECISION)):
+        errs.append(f"LC_D68_DECISION_MISSING {fname}: {i} {'/'.join(LC_D68_DECISION)} is not on the branch")
+    if d.get("workerName") != "Claude" or x.get("program") != "LC-D36" or x.get("authorWorker") != "Claude":
+        errs.append(f"LC_D68_LANE {fname}: {i} LC-D68a reopens depth for the Claude lane only (workerName and authorWorker Claude, program LC-D36)")
+    keys = [r for r in ((x.get("keys") or {}).get("depthReviews") or []) if isinstance(r, dict)]
+    atk = x.get("attackAudit") if isinstance(x.get("attackAudit"), dict) else {}
+    if (x.get("keys") or {}).get("depthReview") or any(not str(r.get("model") or "").startswith("claude-")
+            or r.get("worker") not in (None, "Claude") for r in keys) or not str(atk.get("auditorModel") or "").startswith("claude-"):
+        errs.append(f"LC_D68_LANE {fname}: {i} every LC-D68a review key and the attack audit run on a claude-* model, by no other worker")
+    if i not in [c.get("onetCode") for c in sb.get("codes") or []]:
+        errs.append(f"LC_D68_NOT_IN_SCOPE {fname}: {i} is not listed under LC-D68a batch {sb.get('batch')}")
+    if sb.get("minRevision") and int(m.group(3)) < sb["minRevision"]:
+        errs.append(f"LC_D68_REVISION {fname}: {i} {sb.get('batch')} counts under LC-D68a only from r{sb['minRevision']}")
+    return [closed] + errs if errs else []
+
+
+def lc_d68_breadth_errors(fname, d, x, reversed_ever):
+    """LC-D68f (owner 2026-12-22 live): an admitted (breadth) entry in an LC-D68a batch is allowed only for the 7 pilot
+    codes in the scope's breadthAdmissions, recorded with that code's depthCertified entry of the same batch in the same
+    ledger. A code reversed earlier carries readmission {reversedIn: the reversal the scope names, which must be its
+    latest reversal, authority naming LC-D68f}; this overrides those reversals and no other. Lane, batch, code, date and
+    revision are checked by lc_d68_gate. Entries outside LC-D68a batches are untouched."""
+    scope = lc_d68_scope()
+    if scope is None or lc_d68_batch(scope, x.get("authorBatch")) is None:
+        return []
+    i = x.get("id")
+    allowed = {e.get("onetCode"): e for e in scope.get("breadthAdmissions") or []}
+    if i not in allowed:
+        return [f"LC_D68F_NOT_BREADTH {fname}: {i} LC-D68f admits breadth only for {sorted(allowed)}"]
+    errs = []
+    if not any(y.get("id") == i and y.get("authorBatch") == x.get("authorBatch") for y in d.get("depthCertified") or []):
+        errs.append(f"LC_D68F_BREADTH_WITHOUT_DEPTH {fname}: {i} is admitted only with its depthCertified entry of {x.get('authorBatch')} in the same ledger")
+    ra = x.get("readmission")
+    if i in reversed_ever:
+        last = reversed_ever[i][:-5] if reversed_ever[i].endswith(".json") else reversed_ever[i]
+        if not isinstance(ra, dict) or ra.get("reversedIn") != allowed[i].get("reversedIn") or ra.get("reversedIn") != last \
+                or "LC-D68f" not in str(ra.get("authority") or ""):
+            errs.append(f"LC_D68F_READMISSION {fname}: {i} needs readmission {{reversedIn: {last}, authority naming LC-D68f}}")
+    elif ra:
+        errs.append(f"LC_D68F_READMISSION {fname}: {i} was never reversed; it carries no readmission")
+    return errs
+
+
 def lc_d36_errors(fname, d, x):
     """LC-D36 (owner 2026-12-10 ~08:00 AST): the all-Claude dossier program. Independence is checked by session id and
     model instead of worker name. A record entry with "program": "LC-D36" must carry authorSession, an attackAudit
@@ -174,8 +290,7 @@ def lc_d36_errors(fname, d, x):
         if not od or not os.path.exists(os.path.join(ROOT, "decisions", od + ".json")):
             errs.append(f"LC_D38_OWNER_DECISION_MISSING {fname}: {i} review round {rr} needs an owner decision recorded on the branch")
     m = re.search(r"-(D\d+)-r(\d+)", str(x.get("authorBatch") or ""))
-    if m and int(m.group(1)[1:]) >= 118:
-        errs.append(f"LC_D52_DEPTH_CLOSED {fname}: {i} depth admission of occupation dossiers closed after D117; D118+ use the lean format (LC-D52a/d)")
+    errs.extend(lc_d68_gate(fname, d, x))
     if m and m.group(1) in LC_D36_REVISION_FLOOR and int(m.group(2)) < LC_D36_REVISION_FLOOR[m.group(1)]:
         errs.append(f"LC_D37_REVISION {fname}: {i} {m.group(1)} counts under LC-D36 only from r{LC_D36_REVISION_FLOOR[m.group(1)]} (owner decision LC-D37/LC-D38b)")
     return errs
@@ -412,9 +527,12 @@ def replay(man, alias=None):
             author = x.get("authorWorker")
             if x.get("program") == "LC-D36":
                 errors.extend(lc_d36_errors(ent["file"], d, x))
+                errors.extend(lc_d68_breadth_errors(ent["file"], d, x, reversed_ever))
                 if x["id"] in reversed_ever and not x.get("readmission") and x["id"] not in ratified:
                     errors.append(f"READMISSION_WITHOUT_AUTHORITY {ent['file']}: {x['id']} was reversed in {reversed_ever[x['id']]}")
                 continue
+            if lc_d68_batch(lc_d68_scope(), x.get("authorBatch")) is not None:
+                errors.extend(lc_d68_gate(ent["file"], d, x))  # LC-D68f: a non-LC-D36 entry in an LC-D68a batch is refused
             rv = ((x.get("keys") or {}).get("independentReview") or {}).get("worker")
             if author and rv and rv == author:
                 errors.append(f"SELF_REVIEW {ent['file']}: {x['id']} authored and reviewed by {author}")
@@ -438,6 +556,8 @@ def replay(man, alias=None):
                 errors.append(f"DEPTH_OF_UNADMITTED {ent['file']}: {x['id']}")
             elif x.get("program") == "LC-D36" and lc_d36_errors(ent["file"], d, x):
                 errors.extend(lc_d36_errors(ent["file"], d, x))
+            elif x.get("program") != "LC-D36" and lc_d68_gate(ent["file"], d, x):
+                errors.extend(lc_d68_gate(ent["file"], d, x))
             elif x.get("program") != "LC-D36" and (not author or rv.get("result") != "PASS" or not rv.get("worker")):
                 errors.append(f"DEPTH_WITHOUT_REVIEW {ent['file']}: {x['id']}")
             elif x.get("program") != "LC-D36" and rv["worker"] == author:
@@ -536,6 +656,16 @@ def lift_ok(fname, d, x, fz, adm_sha, errors):
     """LC-D28 lift: newer revision of the frozen batch, different payload sha, reviewed and recorded by a non-freezer."""
     i = x["id"]
     reviewer = ((x.get("keys") or {}).get("depthReview") or {}).get("worker")
+    fw = str(fz["workerName"] or "").casefold()
+    gpt = fw == "chatgpt"
+    for r in ((x.get("keys") or {}).get("depthReviews") or []):  # LC-D36 keys (LC-D68a review F3): every key, not only depthReview
+        if not isinstance(r, dict):
+            continue
+        txt = " ".join(str(r.get(k) or "") for k in ("worker", "session", "model")).casefold()
+        if fw and (fw in txt or (gpt and str(r.get("model") or "").casefold().startswith(("gpt", "o1", "o3", "o4", "openai")))):
+            reviewer = fz["workerName"]
+    if fw and fw in str(d.get("recorderSession") or "").casefold():
+        reviewer = fz["workerName"]
     fb, fr = batch_rev(fz["frozenBatch"])
     nb, nr = batch_rev(x.get("authorBatch"))
     sha_new = x.get("authorPayloadSha256") or adm_sha.get(i)
@@ -554,10 +684,26 @@ def lift_ok(fname, d, x, fz, adm_sha, errors):
     return True
 
 
-def paired(admitted):
+def paired(admitted, lean=(), aliased=()):
+    """Paired names (scope v2). A name is covered by the first source that holds, in this fixed order, so it counts once:
+    byBreadth  register status COVERED_VIA_ADMITTED_CANONICAL or its O*NET code in the replayed breadth admitted set;
+    byLean     (LC-D68b) its code in the final leanCertifiedIds (a superseded revision counts once; no revision, no count);
+    byAlias    (LC-D68b) its code in aliasCoveredIds as alias_holding gives them (LC-D66a: a code with its own lean or
+               depth certificate history is never an alias, and an alias drops when its canonical is certified nowhere).
+    Returns (register size, covered ids, {source: sorted ids})."""
     reg = json.load(open(P("scope", "CL-SCOPE-20261208-V2-r1.json")))["pairedNameRegister"]["entries"]
-    cov = [e["id"] for e in reg if e["status"] == "COVERED_VIA_ADMITTED_CANONICAL" or e["onetCode"] in admitted]
-    return len(reg), cov
+    lean, aliased = set(lean), set(aliased)
+    by = {"byBreadth": [], "byLean": [], "byAlias": []}
+    for e in reg:
+        if e["status"] == "COVERED_VIA_ADMITTED_CANONICAL" or e["onetCode"] in admitted:
+            by["byBreadth"].append(e["id"])
+        elif e["onetCode"] in lean:
+            by["byLean"].append(e["id"])
+        elif e["onetCode"] in aliased:
+            by["byAlias"].append(e["id"])
+    by = {k: sorted(v) for k, v in by.items()}
+    cov = sorted(by["byBreadth"] + by["byLean"] + by["byAlias"])
+    return len(reg), cov, by
 
 
 def build():
@@ -565,7 +711,7 @@ def build():
     alias = {"codes": {}, "own": set()}
     admitted, count, history, errors, warnings, depth, frozen, lean = replay(man, alias)
     aliased = alias_holding(alias, lean, depth)
-    n_pairs, cov = paired(admitted)
+    n_pairs, cov, cov_by = paired(admitted, lean, aliased)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
     onet = sum(1 for k in admitted if not k.startswith("PW-DISC-"))
     state = {
@@ -577,7 +723,9 @@ def build():
         "v1": {"covered": count, "denominator": v1d, "percent": round(100 * count / v1d, 4)},
         "v2_withPairedNames": {"covered": count + len(cov), "denominator": v2d,
                                "percent": round(100 * (count + len(cov)) / v2d, 4),
-                               "pairedNamesCovered": len(cov), "pairedNamesPending": n_pairs - len(cov)},
+                               "pairedNamesCovered": len(cov), "pairedNamesPending": n_pairs - len(cov),
+                               "pairedNamesCoveredBy": {k: len(v) for k, v in cov_by.items()},
+                               "coverageRule": "LC-D68b: breadth admission, else lean-certified code (LC-D52a), else LC-D66a alias; each name once"},
         "v1_depthCertified": {"standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
                               "covered": len(depth), "denominator": v1d, "percent": round(100 * len(depth) / v1d, 4),
                               "admittedDepthPending": count - len(depth),
@@ -591,6 +739,7 @@ def build():
         "history": [{k: v for k, v in h.items() if k != "admittedIds"} for h in history],
         "admittedIds": sorted(admitted),
         "pairedNamesCoveredIds": sorted(cov),
+        "pairedNamesCoveredIdsBySource": cov_by,
         "depthCertifiedIds": sorted(depth),
         "depthFrozen": [frozen[k] for k in sorted(frozen)],
         "leanCertifiedIds": sorted(lean),

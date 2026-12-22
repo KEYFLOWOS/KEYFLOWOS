@@ -1,0 +1,261 @@
+{
+ "schema": "peopleworks.atlas.depth-reopen-scope.v1",
+ "scopeId": "CL-DEPTH-REOPEN-D68-r1",
+ "ownerDecision": "LC-D68a",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261222-D68-r1.json",
+ "decisionTimestampUtc": "2026-12-22T21:10:00Z",
+ "decisionText": "LC-D52's depth closure is lifted for the Claude lane for the 14 uncertified pilot codes only (Med Domain first, then HVAC), in batches of 2; any further depth needs a new owner ruling.",
+ "lane": "Claude",
+ "program": "LC-D36",
+ "batchPrefix": "CL-ONET-",
+ "rules": [
+  "tools/atlas_state.py pins this file by sha256 (LC_D68_SCOPE_SHA256); any edit grants nothing until the code pin changes with a new owner ruling.",
+  "A depth entry (or an LC-D36 breadth entry) whose batch is D118+ or whose ledger is dated after CL-ADMIT-20261212-A014-r1 (2026-12-12T01:41:20Z) is refused (LC_D52_DEPTH_CLOSED) unless all of: the batch is one listed here; the ledger is dated at or after decisionTimestampUtc; decisionFile is on the branch; ledger workerName, entry authorWorker are Claude and program is LC-D36; the code is listed under that batch; the revision is at least minRevision where given.",
+  "Every LC-D36 check (attack audit, two PASS reviews on different models, independence, review rounds) and every LC-D28 freeze-lift check still applies unchanged.",
+  "LC-D68f: an admitted (breadth) entry in an LC-D68a batch is allowed only for a code in breadthAdmissions, listed under that batch, with a depthCertified entry for the same code and authorBatch in the same ledger. A code reversed earlier must carry readmission {reversedIn: the reversal named here, authority naming LC-D68f}; a code never admitted carries none. No other code may be (re)admitted through this scope; a non-Claude ledger or worker is refused (LC_D68_LANE).",
+  "Exactly 2 codes per batch, in the order given; Med Domain first, then HVAC."
+ ],
+ "batches": [
+  {
+   "order": 1,
+   "batch": "D301",
+   "batchName": "CL-ONET-<YYYYMMDD>-D301-r<N>",
+   "pilotPhase": "MD",
+   "codes": [
+    {
+     "onetCode": "43-4051.00",
+     "title": "Customer Service Representatives",
+     "pilots": [
+      "HVAC",
+      "MD"
+     ],
+     "pilotRank": 1,
+     "breadthStatus": "REVERSED (CG-REVERSAL-20261209-A009-r1): admitted with its depth entry in the same ledger (LC-D68f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "43-5032.00",
+     "title": "Dispatchers, Except Police, Fire, and Ambulance",
+     "pilots": [
+      "HVAC",
+      "MD"
+     ],
+     "pilotRank": 7,
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D68f)",
+     "breadthAdmit": true
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "batch": "D302",
+   "batchName": "CL-ONET-<YYYYMMDD>-D302-r<N>",
+   "pilotPhase": "MD",
+   "codes": [
+    {
+     "onetCode": "43-3021.00",
+     "title": "Billing and Posting Clerks",
+     "pilots": [
+      "HVAC",
+      "MD"
+     ],
+     "pilotRank": 12,
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D68f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "43-3031.00",
+     "title": "Bookkeeping, Accounting, and Auditing Clerks",
+     "pilots": [
+      "HVAC",
+      "MD"
+     ],
+     "pilotRank": 13,
+     "breadthStatus": "BASELINE"
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "batch": "D303",
+   "batchName": "CL-ONET-<YYYYMMDD>-D303-r<N>",
+   "pilotPhase": "MD",
+   "codes": [
+    {
+     "onetCode": "13-2011.00",
+     "title": "Accountants and Auditors",
+     "pilots": [
+      "MD"
+     ],
+     "pilotRank": 14,
+     "breadthStatus": "BASELINE"
+    },
+    {
+     "onetCode": "11-1021.00",
+     "title": "General and Operations Managers",
+     "pilots": [
+      "HVAC",
+      "MD"
+     ],
+     "pilotRank": 15,
+     "breadthStatus": "BASELINE"
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "batch": "D304",
+   "batchName": "CL-ONET-<YYYYMMDD>-D304-r<N>",
+   "pilotPhase": "MD",
+   "codes": [
+    {
+     "onetCode": "31-1121.00",
+     "title": "Home Health Aides",
+     "pilots": [
+      "MD"
+     ],
+     "pilotRank": 16,
+     "breadthStatus": "REVERSED (CG-REVERSAL-20261209-A014-r1): admitted with its depth entry in the same ledger (LC-D68f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "31-1122.00",
+     "title": "Personal Care Aides",
+     "pilots": [
+      "MD"
+     ],
+     "pilotRank": 17,
+     "breadthStatus": "REVERSED (CG-REVERSAL-20261210-A015-r1): admitted with its depth entry in the same ledger (LC-D68f)",
+     "breadthAdmit": true
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "batch": "D305",
+   "batchName": "CL-ONET-<YYYYMMDD>-D305-r<N>",
+   "pilotPhase": "MD+HVAC",
+   "codes": [
+    {
+     "onetCode": "31-1131.00",
+     "title": "Nursing Assistants",
+     "pilots": [
+      "MD"
+     ],
+     "pilotRank": 18,
+     "breadthStatus": "REVERSED (CG-REVERSAL-20261210-A015-r1): admitted with its depth entry in the same ledger (LC-D68f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "13-1051.00",
+     "title": "Cost Estimators",
+     "pilots": [
+      "HVAC"
+     ],
+     "pilotRank": 21,
+     "breadthStatus": "BASELINE"
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "batch": "D002",
+   "batchBase": "CL-ONET-20261209-D002",
+   "minRevision": 14,
+   "batchName": "CL-ONET-20261209-D002-r14 (or a later rN)",
+   "freezeLift": {
+    "id": "49-9098.00",
+    "freezeLedger": "CG-FREEZE-20261210-A016-r1",
+    "frozenBatch": "CL-ONET-20261209-D002-r13",
+    "frozenPayloadSha256": "a5dfadce98bb2622e1c7f9aeef959d542d8e2434f0d6121ae294810cfedb4280",
+    "rule": "LC-D28 / PROTOCOL 19.5 (tools/atlas_state.py lift_ok): a newer revision of D002 with a different payload sha256; neither reviewed nor recorded by ChatGPT (the freezer). The defect to repair: OP13 reused failed-test attestations bound only to job.id across lockout epochs."
+   },
+   "pilotPhase": "HVAC",
+   "codes": [
+    {
+     "onetCode": "49-9021.00",
+     "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+     "pilots": [
+      "HVAC"
+     ],
+     "pilotRank": 22,
+     "breadthStatus": "BASELINE"
+    },
+    {
+     "onetCode": "49-9098.00",
+     "title": "Helpers--Installation, Maintenance, and Repair Workers",
+     "pilots": [
+      "HVAC"
+     ],
+     "pilotRank": 23,
+     "breadthStatus": "ADMITTED (depth FROZEN by CG-FREEZE-20261210-A016-r1)"
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "batch": "D306",
+   "batchName": "CL-ONET-<YYYYMMDD>-D306-r<N>",
+   "pilotPhase": "HVAC",
+   "codes": [
+    {
+     "onetCode": "13-1023.00",
+     "title": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+     "pilots": [
+      "HVAC"
+     ],
+     "pilotRank": 24,
+     "breadthStatus": "BASELINE"
+    },
+    {
+     "onetCode": "49-1011.00",
+     "title": "First-Line Supervisors of Mechanics, Installers, and Repairers",
+     "pilots": [
+      "HVAC"
+     ],
+     "pilotRank": 27,
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D68f)",
+     "breadthAdmit": true
+    }
+   ]
+  }
+ ],
+ "codeCount": 14,
+ "breadthDecision": "LC-D68f",
+ "breadthDecisionText": "For the LC-D68a pilot depth batches, Claude also admits the breadth entry for the 7 pilot codes that lack one (43-4051, 31-1121, 31-1122, 31-1131 reversed by ChatGPT; 43-5032, 43-3021, 49-1011 never admitted), each reviewed and recorded in its depth batch; this overrides ChatGPT's 4 reversals for these pilot codes only.",
+ "breadthAdmissions": [
+  {
+   "onetCode": "43-4051.00",
+   "reversedIn": "CG-REVERSAL-20261209-A009-r1"
+  },
+  {
+   "onetCode": "31-1121.00",
+   "reversedIn": "CG-REVERSAL-20261209-A014-r1"
+  },
+  {
+   "onetCode": "31-1122.00",
+   "reversedIn": "CG-REVERSAL-20261210-A015-r1"
+  },
+  {
+   "onetCode": "31-1131.00",
+   "reversedIn": "CG-REVERSAL-20261210-A015-r1"
+  },
+  {
+   "onetCode": "43-5032.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "43-3021.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "49-1011.00",
+   "reversedIn": null
+  }
+ ],
+ "pilotCrosswalk": {
+  "file": "scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json",
+  "status": "PROPOSED_CROSSWALK_PENDING_PEER_REVIEW",
+  "note": "The 14 codes are exactly the codes of that 27-code pilot crosswalk without a depth certificate. The crosswalk (pilot roles -> O*NET codes) is Claude's judgement and is still pending a second worker's review; a reviewer may add or drop codes, which would need a new scope revision and owner ruling (LC-D68a)."
+ }
+}

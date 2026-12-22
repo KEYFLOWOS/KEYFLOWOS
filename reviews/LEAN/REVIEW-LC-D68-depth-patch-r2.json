@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.patch-review.v1",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patch": "/home/user/work/d67/depth/depth-plus-pairs.patch",
+ "patchSha256": "2cd299c6696f31816b59646e032921c5c5f3b944c6ba2fdb6f462706494795e7",
+ "appliesTo": "2a86cbc",
+ "components": {"pairs": "9d18b06cd952cfda31d27c7eccf6687b61e4080487916e918d42f33894ef44db (PASS, REVIEW-pairs-patch-r1.json)", "depthR2": "be6696ff6ec7c36a5c3c6d7d340b326ad5587d492a26a3c5050f120a36139553"},
+ "scopeSha256": "ffbdfd8af3e1669ad3a83707fb816ce62bb72708f80469bec93e665494c18e8a",
+ "holdReview": {"file": "/home/user/work/d67/depth/REVIEW-depth-patch-r1.json", "sha256": "8e06853859c6de4b100aa9c21a1739a3fd436e310b582a59fb795327c1950b93"},
+ "verdict": "PASS",
+ "r1Findings": {
+  "F1": "closed: trailing space/newline/suffix refused, in and out of scope",
+  "F2": "closed for LC-D36 and Claude-authored entries (missing, empty, unversioned batch); remainder is G2",
+  "F3": "closed: gpt model, ChatGPT worker or session, and ChatGPT recorder all refused",
+  "F4": "still open, pre-existing",
+  "F5": "closed: ENFORCEMENT entry shipped; prepush PREPUSH_OK on the full patch"
+ },
+ "findings": [
+  {"id": "G2", "severity": "major", "kind": "pre-existing gap, not a HOLD",
+   "detail": "After the close, an old-program depth entry whose author is not exactly 'Claude' (Antigravity, or lowercase claude) with a non-D batch name certifies any code, even in a Claude-recorded ledger. The unpatched head accepts the same (depth 21->22). The frozen 49-9098.00 stays frozen.",
+   "fix": "Follow-up: treat every depthCertified entry in a ledger dated after LC_D52_CLOSED_AFTER as closed, regardless of program or author."},
+  {"id": "F4", "severity": "minor", "kind": "pre-existing gap, not a HOLD",
+   "detail": "A new ledger back-dated before 2026-12-12T01:41:20Z (or, for old-program entries, with no timestamp) with an old D number certifies any code. Unpatched head accepts it.",
+   "fix": "Follow-up: close by manifest position instead of the ledger's own timestamp."},
+  {"id": "G3", "severity": "minor", "kind": "pre-existing gap, not a HOLD",
+   "detail": "A legacy (non-LC-D36) breadth entry outside D68 batches can re-admit a reversed code, e.g. 31-1121.00, with any non-empty readmission. Unpatched head accepts it (v1 705->706). D68f adds no override path for this."},
+  {"id": "N2", "severity": "note",
+   "detail": "BATCH_CANON's \\d accepts non-ASCII digits in the date part (full-width digits pass for an in-scope Claude entry; all other checks still apply). Use [0-9] or re.ASCII."}
+ ],
+ "d68f": "breadth only for the 7 listed codes, under their scope batch, with a same-batch depth entry in the same ledger; readmission must name the scope reversal (4 codes), none for the 3 never admitted; non-Claude ledgers refused in D68 batches. Mutations of the seven-code list, same-ledger rule and reversal-name check each fail tests.",
+ "existingState": "v1 705, lean 901, alias 74, depth 21, errors 0 unchanged; paired 112->455 and v2 817->1160 from the pairs part; only paired/v2 state keys differ. state/ATLAS-STATE.json is not in the patch and must be rebuilt and committed with it (prepush does).",
+ "enforcement": "decisions/ENFORCEMENT.json entry present",
+ "ran": ["prepush on full patch: PREPUSH_OK", "tests/test_lc_d68_depth.py 40 OK; tests/test_lc_d68.py 9 OK", "3 gate mutations", "adversarial probes on patched copy and on unpatched head", "sequential pairs+depth apply gives the same files as the combined patch"],
+ "note": "The pilot crosswalk is still PROPOSED_CROSSWALK_PENDING_PEER_REVIEW (recorded in the scope file)."
+}

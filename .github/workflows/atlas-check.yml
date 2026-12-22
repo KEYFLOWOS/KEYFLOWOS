@@ -42,6 +42,9 @@ jobs:
           python3 tools/allother_alias_check.py --recorded
           python3 tests/test_lc_d66.py
           python3 tests/test_lc_d66b.py
+          python3 tests/test_lc_d68.py
+      - name: LC-D68a/f depth reopen and breadth for the pilot codes (blocking)
+        run: python3 tests/test_lc_d68_depth.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)
