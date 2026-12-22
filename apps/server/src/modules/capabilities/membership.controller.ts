@@ -135,7 +135,7 @@ export class MembershipController {
       take = Number(limit);
     }
     if (cursor !== undefined && cursor !== '' && !/^[A-Za-z0-9_-]{1,64}$/.test(cursor)) {
-      throw new BadRequestException('cursor is not a member id');
+      throw new BadRequestException('cursor is not a valid member list cursor');
     }
     return this.membership.listMembers(businessId, {
       standing: filter,

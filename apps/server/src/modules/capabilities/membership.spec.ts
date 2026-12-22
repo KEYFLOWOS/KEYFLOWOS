@@ -22,7 +22,7 @@ import { validateSync } from 'class-validator';
 import { ModuleScopeGuard, MODULE_SCOPE_KEY } from '../../core/auth/module-scope.guard';
 import { AUDIT_ACTION_KEY, TeamAuditInterceptor } from '../../core/interceptors/team-audit.interceptor';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
-import { MembershipService, standingWhere } from './membership.service';
+import { MembershipService, decodeMemberListCursor, encodeMemberListCursor, standingWhere } from './membership.service';
 import { MembershipController } from './membership.controller';
 import { CreateAssociationMemberDto, CreateMembershipPlanDto } from './dto/membership.dto';
 
@@ -423,16 +423,31 @@ describe('ATLAS-E4 PR 709 review fixes', () => {
     client.associationMember.findMany.mockResolvedValueOnce(two);
     const page = await svc.listMembers(BIZ, { limit: 1 });
     expect(page.members).toHaveLength(1);
-    expect(page.nextCursor).toBe('mem_1');
+    expect(page.nextCursor).toBe(encodeMemberListCursor({ joinedOn: new Date('2020-01-01T00:00:00.000Z'), id: 'mem_1' }));
+    expect(page.nextCursor).toMatch(/^[A-Za-z0-9_-]{1,64}$/);
     const args = client.associationMember.findMany.mock.calls[0][0] as Record<string, unknown>;
     expect(args.take).toBe(2);
     expect(args.where).toMatchObject({ businessId: BIZ, deletedAt: null, contact: { deletedAt: null } });
     expect(args.orderBy).toEqual([{ joinedOn: 'asc' }, { id: 'asc' }]);
 
-    await svc.listMembers(BIZ, { standing: 'ACTIVE', cursor: 'mem_1' });
+    await svc.listMembers(BIZ, { standing: 'ACTIVE', cursor: page.nextCursor ?? undefined });
     const second = client.associationMember.findMany.mock.calls[1][0] as Record<string, unknown>;
-    expect(second).toMatchObject({ cursor: { id: 'mem_1' }, skip: 1, take: 101 });
-    expect(second.where).toMatchObject({ suspendedAt: null, paidThrough: { gte: new Date('2026-12-18T00:00:00.000Z') } });
+    // FU-L-006: keyset in `where`, never Prisma cursor+skip (a removed boundary row cannot end the list).
+    expect(second).toMatchObject({ take: 101 });
+    expect(second).not.toHaveProperty('cursor');
+    expect(second).not.toHaveProperty('skip');
+    const joined = new Date('2020-01-01T00:00:00.000Z');
+    expect(second.where).toEqual({
+      AND: [
+        expect.objectContaining({ suspendedAt: null, paidThrough: { gte: new Date('2026-12-18T00:00:00.000Z') } }),
+        { OR: [{ joinedOn: { gt: joined } }, { joinedOn: joined, id: { gt: 'mem_1' } }] },
+      ],
+    });
+    await expect(svc.listMembers(BIZ, { cursor: 'mem_1' })).rejects.toBeInstanceOf(BadRequestException);
+    expect(decodeMemberListCursor(encodeMemberListCursor({ joinedOn: joined, id: 'mem_9' }))).toEqual({
+      joinedOn: joined,
+      id: 'mem_9',
+    });
   });
 
   it('standingWhere bounds agree with the engine (grace 30 days before today, per plan)', () => {

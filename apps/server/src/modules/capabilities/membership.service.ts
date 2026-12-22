@@ -136,6 +136,21 @@ function dayColumn(date: string, minusDays = 0): Date {
  * SUSPENDED = suspended; ACTIVE = paid through today or later; GRACE = paid through within the
  * plan's grace days before today; LAPSED = never paid or paid through before the grace window.
  */
+/**
+ * The member list's opaque keyset cursor: base64url of `<joinedOn YYYY-MM-DD>:<id>` of the last
+ * row on the page (it stays inside the controller's [A-Za-z0-9_-]{1,64} check).
+ */
+export function encodeMemberListCursor(row: { joinedOn: Date; id: string }): string {
+  return Buffer.from(`${row.joinedOn.toISOString().slice(0, 10)}:${row.id}`, 'utf8').toString('base64url');
+}
+
+/** Decodes encodeMemberListCursor's cursor; anything else is a 400, never a silent first page. */
+export function decodeMemberListCursor(cursor: string): { joinedOn: Date; id: string } {
+  const m = /^(\d{4}-\d{2}-\d{2}):([A-Za-z0-9_-]{1,40})$/.exec(Buffer.from(cursor, 'base64url').toString('utf8'));
+  if (!m || !isCalendarDate(m[1])) throw new BadRequestException('cursor is not a valid member list cursor');
+  return { joinedOn: dayColumn(m[1]), id: m[2] };
+}
+
 export function standingWhere(
   standing: MembershipStanding,
   today: string,
@@ -434,18 +449,29 @@ export class MembershipService {
       });
       Object.assign(where, standingWhere(query.standing, today, plans));
     }
+    // FU-L-006 keyset paging (owner ruling 2026-12-22): the cursor carries the last row's
+    // (joinedOn, id) and the next page starts strictly after it, so a member removed between
+    // pages never ends the list early (Prisma's cursor+skip:1 answers [] then). Kept under AND
+    // because the standing filter brings its own OR.
+    const after = query.cursor ? decodeMemberListCursor(query.cursor) : null;
     const rows = await this.prisma.client.associationMember.findMany({
-      where,
+      where: after
+        ? {
+            AND: [
+              where,
+              { OR: [{ joinedOn: { gt: after.joinedOn } }, { joinedOn: after.joinedOn, id: { gt: after.id } }] },
+            ],
+          }
+        : where,
       select: { ...MEMBER_SELECT, contact: { select: CONTACT_NAME_SELECT } },
       orderBy: [{ joinedOn: 'asc' }, { id: 'asc' }],
       take: limit + 1,
-      ...(query.cursor ? { cursor: { id: query.cursor }, skip: 1 } : {}),
     });
     const page = rows.slice(0, limit);
     return {
       asOf: today,
       members: page.map((m) => this.presentMember(m, today)),
-      nextCursor: rows.length > limit ? page[page.length - 1].id : null,
+      nextCursor: rows.length > limit && page.length > 0 ? encodeMemberListCursor(page[page.length - 1]) : null,
     };
   }
 
