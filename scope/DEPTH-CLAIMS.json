@@ -278,16 +278,18 @@
   {
    "code": "31-1121.00",
    "by": "Claude",
-   "batch": "CL-ONET-20261222-D304-r1",
+   "batch": "CL-ONET-20261222-D304-r4",
    "until": "2026-12-23T04:34:40Z",
-   "status": "AUTHORING"
+   "status": "CERTIFIED",
+   "ledger": "CL-ADMIT-20261223-A630-r1"
   },
   {
    "code": "31-1122.00",
    "by": "Claude",
-   "batch": "CL-ONET-20261222-D304-r1",
+   "batch": "CL-ONET-20261222-D304-r4",
    "until": "2026-12-23T04:34:40Z",
-   "status": "AUTHORING"
+   "status": "CERTIFIED",
+   "ledger": "CL-ADMIT-20261223-A630-r1"
   },
   {
    "code": "31-1131.00",
