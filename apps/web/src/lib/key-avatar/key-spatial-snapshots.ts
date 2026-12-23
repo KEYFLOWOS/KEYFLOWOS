@@ -138,10 +138,12 @@ function subscribeSlots(cb: () => void): () => void {
   };
 }
 
+const EMPTY_SLOTS: readonly KeySpatialIterationSlot[] = [];
+
 export function useSpatialIterations(): readonly KeySpatialIterationSlot[] {
   return useSyncExternalStore(
     subscribeSlots,
     listSpatialIterations,
-    () => [],
+    () => EMPTY_SLOTS,
   );
 }
