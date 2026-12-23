@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
@@ -150,17 +150,21 @@ function createFresnelDomeMaterial(colorHex: string, rimHex: string, baseOpacity
 }
 
 function CameraRigSync({ distance, fov }: { distance: number; fov: number }) {
-  const { camera } = useThree();
-  useEffect(() => {
-    if (camera instanceof THREE.PerspectiveCamera) {
-      camera.fov = fov;
-      const dir = camera.position.clone();
+  const lastRef = useRef<{ distance: number; fov: number } | null>(null);
+  useFrame((state) => {
+    const prev = lastRef.current;
+    if (prev && prev.distance === distance && prev.fov === fov) return;
+    lastRef.current = { distance, fov };
+    const cam = state.camera;
+    if (cam instanceof THREE.PerspectiveCamera) {
+      cam.fov = fov;
+      const dir = cam.position.clone();
       if (dir.lengthSq() < 1e-4) dir.set(0, 0.35, 1);
       dir.normalize().multiplyScalar(distance);
-      camera.position.copy(dir);
-      camera.updateProjectionMatrix();
+      cam.position.copy(dir);
+      cam.updateProjectionMatrix();
     }
-  }, [camera, distance, fov]);
+  });
   return null;
 }
 
@@ -653,11 +657,14 @@ function KeySpiritScene({
     }
   });
 
-  const handleOrganClick = (organ: KeyOrganId) => {
-    pulseRef.current = 1;
-    fireSensory(organ === "nucleus" ? "confirm" : "rune");
-    onSelectOrgan?.(organ);
-  };
+  const handleOrganClick = useCallback(
+    (organ: KeyOrganId) => {
+      pulseRef.current = 1;
+      fireSensory(organ === "nucleus" ? "confirm" : "rune");
+      onSelectOrgan?.(organ);
+    },
+    [onSelectOrgan],
+  );
 
   const orbCfg: KeyAvatarOrbitalsConfig = config.orbitals;
 
