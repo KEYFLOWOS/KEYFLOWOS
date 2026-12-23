@@ -13,6 +13,7 @@ import { NoAccessState } from "@/components/ui/no-access-state";
 import { readState, type ReadState } from "@/lib/failure-kit";
 import { PERMISSION_MODULES, DEFAULT_SCOPES, DEFAULT_TIERS, roleConfig, ownLevel, levelRank, moduleLabel, roleRank, GUARD_REFUSAL, inviterEnvelope, sameEnvelope, LEGACY_MISSING, getDisplayName, effectiveScopes, LEVEL_RANK, joinNames, PERMISSION_LEVELS, levelColor, APPROVAL_TIERS, TABS, levelIcon, type InviteChoice, type InviterEnvelope, type Tab, type DashboardData, type TeamMember, type ActivityItem } from "./components/team-settings-helpers";
 import { SkeletonTeam, MemberCard, PermissionEditor, ActivityFeed } from "./components/team-settings-sections";
+import { CredentialsCommissionPanel } from "./components/credentials-commission-panel";
 
 const onlyModules = (levels: Record<string, string>) =>
   Object.fromEntries(PERMISSION_MODULES.map((m) => [m.key, levels[m.key] ?? "none"]));
@@ -647,6 +648,8 @@ export default function TeamSettingsPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CredentialsCommissionPanel />
 
       <ConfirmDialog
         open={!!confirmRemove}
