@@ -659,7 +659,8 @@
   "CL-ADMIT-20261223-A629-r1.json",
   "CL-ADMIT-20261223-A630-r1.json",
   "CL-ADMIT-20261223-A631-r1.json",
-  "CL-ADMIT-20261223-A632-r1.json"
+  "CL-ADMIT-20261223-A632-r1.json",
+  "CL-ADMIT-20261223-A633-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -843,10 +844,10 @@
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 31,
+  "covered": 33,
   "denominator": 2211,
-  "percent": 1.4021,
-  "admittedDepthPending": 680,
+  "percent": 1.4925,
+  "admittedDepthPending": 678,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v1_leanCertified": {
@@ -6133,6 +6134,17 @@
    "admitted": 1,
    "reversed": 0,
    "declaredAfter": 711
+  },
+  {
+   "file": "CL-ADMIT-20261223-A633-r1.json",
+   "before": 711,
+   "after": 711,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 711,
+   "depthFreezeLifted": [
+    "49-9098.00"
+   ]
   }
  ],
  "admittedIds": [
@@ -7665,19 +7677,11 @@
   "43-5032.00",
   "43-5071.00",
   "43-6013.00",
+  "49-9021.00",
+  "49-9098.00",
   "53-7065.00"
  ],
- "depthFrozen": [
-  {
-   "id": "49-9098.00",
-   "freezeLedger": "CG-FREEZE-20261210-A016-r1",
-   "freezeFile": "CG-FREEZE-20261210-A016-r1.json",
-   "workerName": "ChatGPT",
-   "frozenBatch": "CL-ONET-20261209-D002-r13",
-   "frozenPayloadSha256": "a5dfadce98bb2622e1c7f9aeef959d542d8e2434f0d6121ae294810cfedb4280",
-   "certifiedIn": "AG-ADMIT-20261210-A009-r2.json"
-  }
- ],
+ "depthFrozen": [],
  "leanCertifiedIds": [
   "11-1011.03",
   "11-1021.00",

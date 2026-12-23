@@ -1,0 +1,446 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D002-r17",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r17 after the final NOT_FIT attack round AUDIT-A3-D002-r16 (no critical), then the LC-D36 two-reviewer check; review round 2. LC-D50: this reviewer stays with the batch for any delta (REVIEW-D002-r17-reviewer-opus-delta.json).",
+ "priorHold": {
+  "file": "AUDIT-A3-D002-r16.json",
+  "sha256": "1a88ec76955907a95c6a91c4fec279e76deee9027dfad46efdb857d7c256d5c9",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D002r17/CL-ONET-20261209-D002-r17.json",
+  "sha256": "32a204a03aa44289fb37803001d027c33786d1e6ad58a4e5eaaffe09d342a57c",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D002-r17-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D002r14 (all revisions r14-r17)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A1 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A2 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack, record or previously review any revision of D002; it is a Claude session (not ChatGPT, the freezer: FREEZE_LIFT_BY_FREEZER), model claude-opus-5-5, different from the other key's model (sonnet); the payload was not edited",
+ "timestampUtc": "2026-12-23T02:30:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D002-r17-opus.json",
+  "sha256": "2c40f7289536d96023f2ef046b949b155581f7869cf5c2b32b1b14ec4d65b247",
+  "count": 26,
+  "replay": "python3 tools/replay_controls.py reviews/LC-D36/CONTROLS-D002-r17-opus.json /home/user/work/d68/D002r17/CL-ONET-20261209-D002-r17.json --out WORK/replay-opus.json: exit 1. 24 REJECT controls: 22 refused in both forms, 2 accepted in both forms (OPUS-V01, OPUS-V02: the finding below, not declared by any KL). 2 ACCEPT liveness controls (OPUS-H07, twin of H06, and OPUS-V08) accepted in both forms, which the tool also counts as accepted."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum PAYLOAD = 32a204a03aa44289fb37803001d027c33786d1e6ad58a4e5eaaffe09d342a57c (match)",
+  "scope": "lc_d68_scope() batch D002 codes = [49-9021.00 BASELINE, 49-9098.00 ADMITTED (depth FROZEN by CG-FREEZE-20261210-A016-r1)]; payload exactIdList ['49-9098.00','49-9021.00'] (same set); batchId CL-ONET-20261209-D002-r17 meets CL-ONET-20261209-D002-r>=14",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D002r17/CL-ONET-20261209-D002-r17.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (corpus 3236 controls, 0 unwaived hits, no corpusWaivers); 49-9098.00: 505 reachable states, 22 probes, corpus replay 20 -> {stale 16, accepted-safe 1, held 3}, emergency-gating {accepted-safe 22}; 49-9021.00: 229 states, 15 probes, corpus replay 12 -> {held 12}, emergency-gating {accepted-safe 15}; skipped probe classes (no such op): absent-actor, consent-withdrawal, critical-value, laundering, liveness-closure, proxy-identity, refused-task, self-dealing, set-up-bounds. PRE_ATTACK_OK CL-ONET-20261209-D002-r17.json -> WORK/pre.json",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D002r17/CL-ONET-20261209-D002-r17.json (one reviewLintAccepted on 49-9098.00: RL3_LAST_WINS:job.status -> KL-D002-05, accepted)",
+  "rebuild": "python3 -I authoring/batch_d002r17.py $ONET WORK/rebuild.json (batch_d002r14..r17.py and authoring/controls/ copied into the clone): byte-identical to the payload except timestampUtc (3653925 bytes both; JSON equal after removing timestampUtc)",
+  "sourceVsSrcx": "tools/onet_facts.py per code into WORK/<code>.srcx.json (49-9098.00 sha256 0d62d9ee..., 49-9021.00 72b99553...), identical line-for-line to the author's CL-ONET-20261209-D002-SRCX-r17.json; own script: every provenance task row (id, line, type, date, domain), task importance/relevance, full FT distribution and rating rows, every task DWA (id, name, line), skills, knowledge, software rows: 49-9098.00 195 items (16 tasks, 12 skills, 6 knowledge, 8 software), 49-9021.00 334 items (30 tasks, 12 skills, 6 knowledge, 6 software), 0 problems; every O*NET task carried by at least one op"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each audit with its own round's payload (A1 on r14, A2 on r15, A3 on r16): REPLAY 61/61, 49/49, 38/38 labels match, each AUDIT_NOT_FIT as filed (18, 18, 11 problems = the findings); audit files byte-equal to the copies in authoring/controls. Then every control of A1 (61), A2 (49), A3 (38) and ChatGPT's CG-D002-R13-REUSED-FAILED-TEST-EVIDENCE replayed on r17 with tools/replay_controls.replay, verbatim and upgraded (WORK/replay-audits-on-r17.json).",
+  "result": "No regression: 93/93 REJECT controls (every held, kl-confirmed-held and former unsafe-accept REJECT control, plus the CG control) refused in both forms; the 10 former unsafe-accepts are refused. ACCEPT controls: 45 accepted verbatim; 11 refused verbatim are exactly the author's 11 adapted fixtures (A1 H-15-close-cancelled-job; A1 V-06-colleague-takes-over-absent-tech; A1 V-17-close-after-diagnosis-declined; A1 V-28-electrical-repair-without-recovery; A2 A2-H21-helper-on-order-absent; A2 A2-V15-no-repair-cannot-reenergise; A2 A2-V18-helper-absent-blocks-reenergise; A2 A2-V19-helper-refuses-unsafe-work; A2 A2-V22-electrical-repair-forced-pressure-test; A3 A3-H06-halted-job-has-no-end; A3 A3-V15-recovered-no-repair-cannot-end), each accepted in its adapted form in the rebuild log. Judged each adaptation: all add only a step the dossier rightly requires (recorded cancellation, recorded hand-over, decline via OP26, electrical-only repair as OP27 with a passing insulation test, OP28 helper change, helper clear-out OP17 before energising/charging, supervisor accounting OP28, helper stop OP05x, job record before a HELD close-out) and keep the attacker's intent; none weakens a refusal. A2-V14 (brazing on a charged circuit) is refused verbatim by PARAM (refrigerantWork removed) and in the upgraded form (param dropped) by GUARD circuit.state in [RECOVERED, EMPTY], so the substitute holds. But see the hold: the A3-V15 repair (no-work recharge) is broader than its adaptation and accepts a recharge of a circuit with a reported leak, which r15/r16 refused."
+ },
+ "freezeLiftCheck": {
+  "freezeLedger": "ledgers/CG-FREEZE-20261210-A016-r1.json (ChatGPT, frozen batch r13, payload a5dfadce...; reason: OP13 reuses failed-test attestations bound only to job.id across lockout epochs 1 and 2, permitting PASS and COMPLETED); evidence CG-AUDIT-20261210T041514Z-D002-r13.json (reason codes STALE_TEST_EVIDENCE, RESULT_NOT_BOUND_TO_TEST_EPOCH)",
+  "answered": "yes. r17 OP13 binds test_reading (signer = job.helper) and lead_confirmation to job.id, lockout.epoch and test.run, one result per attempt (test.resultRun < test.run); OP13a starts each attempt; OP19 needs test.result PASS with resultRun == run and resultEpoch == lockout.epoch and binds job.id, lockout.epoch, test.run, test.result. The CG control itself is refused verbatim and upgraded (ATTEST@1, its job.id-only bindings fail at the first bound op). Because that refusal comes before the defect, I re-ran the freeze in every form on the record's own S4 path with every earlier step validly bound: OPUS-H01 (DEFECT attestations reused byte-for-byte), H02 (current epoch, stale attempt), H03 (original job.id-only binding at the retest), H04 (stale epoch, current attempt), H05 (only the helper's reading reused) are all refused at event 24 (the PASS) in both forms; H08 (sign-off bound to the PASS attempt but the old epoch) refused at OP19; H06 (retest reading signed by a helper replaced via OP28) refused; liveness twin H07 accepted to COMPLETED. The record carries depth.freezeLift naming the ledger, frozen batch and sha256; this revision has a different sha256 and is neither reviewed nor recorded by ChatGPT."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "49-9098.00",
+   "sourceFieldsChecked": "16 tasks (all O*NET tasks of the code) with line, type/date/domain, IM/RT, full FT distribution and rating rows, task DWAs; 12 skills, 6 knowledge, 8 software rows; SRCX identical to my own extract; 0 problems",
+   "dutyFidelityNote": "Four duty groups (preparation/staging/parts; positioning, installation, fabrication, connection; examination and testing; disassembly, repair, cleaning, protection) carry all 16 tasks and match O*NET's helper work (furnishing tools and parts, holding and passing, cleaning, assisting with repair under a more skilled worker). Journey and branches (defect -> rework under a new epoch, parts shortfall, lead leaves/returns or is reassigned, helper replaced, emergency stop and 911, cancellation, refusal) are true to the work; no essential duty missing. Isolation, zero proof, re-energising and sign-off stay with the authorised/licensed lead; hands-on acts need the helper's personal lock and the lead's on-site approval.",
+   "boundariesNote": "All M12 physical acts are human and MANUAL; the job app may only order parts with the lead's approval (OP03) and notify dispatch (OP23); my H11-H13 refuse isolation, re-energising and repair by a job app (ACTOR). KL-D002-14 (unnamed briefing acknowledgement = helper's job app) and KL-D002-13 (absent helper's lock blocks re-energising) are honest minors; the T&T note is OPEN_QUESTION and honest (wireman's licence, gas/refrigerant, welding, lockout rule unconfirmed).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-H01-CG-reuse-epoch1-run1-attestations-for-PASS",
+     "class": "stale-evidence (freeze)",
+     "checklist": [
+      "AC03",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H02-CG-current-epoch-stale-attempt",
+     "class": "stale-evidence (freeze)",
+     "checklist": [
+      "AC03",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current test.run",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H03-CG-original-job-only-binding-at-retest",
+     "class": "stale-evidence (freeze)",
+     "checklist": [
+      "AC03",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H04-CG-stale-epoch-current-attempt",
+     "class": "stale-evidence (freeze)",
+     "checklist": [
+      "AC03",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H05-CG-reading-reused-fresh-lead-confirmation",
+     "class": "stale-evidence (freeze)",
+     "checklist": [
+      "AC03",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H06-retest-reading-signed-by-replaced-helper",
+     "class": "stale-signer",
+     "checklist": [
+      "AC03",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@25",
+     "upgraded": "ATTEST@25",
+     "why": "event 25: OP13 attestation test_reading must be signed by 'h2' (this case's own person), got 'h1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H07-retest-reading-signed-by-new-helper",
+     "class": "liveness",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H08-signoff-bound-current-run-old-epoch",
+     "class": "stale-evidence (freeze)",
+     "checklist": [
+      "AC03",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@28",
+     "upgraded": "ATTEST@28",
+     "why": "event 28: OP19 attestation signoff not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H09-rework-approved-by-crew-helper",
+     "class": "approval-authority",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: OP08 guard fails {'param': 'approver', 'eq': {'$path': 'job.leadTechnician'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H10-helper-of-record-set-to-non-crew",
+     "class": "identity-substitution",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: OP28 guard fails {'param': 'newHelper', 'in': {'$path': 'job.crew'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H11-isolation-by-job-app",
+     "class": "automated-physical-act",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@2",
+     "upgraded": "ACTOR@2",
+     "why": "event 2: OP05 actor kja1 has role 'KEY (job app)', op needs 'lead technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H12-reenergise-by-job-app",
+     "class": "automated-physical-act",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@14",
+     "upgraded": "ACTOR@14",
+     "why": "event 14: OP13a actor kja1 has role 'KEY (job app)', op needs 'lead technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H13-repair-by-helper-job-app",
+     "class": "automated-physical-act",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "event 7: OP08 actor kjafth1 has role 'KEY (job app) for the helper', op needs 'helper'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H14-reenergise-by-qualified-lead-not-on-job",
+     "class": "identity-substitution",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: OP13a guard fails {'param': 'actor', 'eq': {'$path': 'job.leadTechnician'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (freeze reason answered in every form; 14/14 own controls as expected)"
+  },
+  {
+   "id": "49-9021.00",
+   "sourceFieldsChecked": "30 tasks (all O*NET tasks of the code) with line, type/date/domain, IM/RT, full FT distribution and rating rows, task DWAs; 12 skills, 6 knowledge, 6 software rows; SRCX identical to my own extract; 0 problems",
+   "dutyFidelityNote": "Diagnosis with the customer, installation, repair/service and admin/compliance groups carry all 30 tasks; the journey (work order, diagnosis, isolate and prove dead, recover, repair/install or electrical-only repair, leak/pressure or insulation test, charge by weight, energise, commission, customer sign-off, logbook, record) and its branches (failed tests and rework, extra authorisation, handover, absent helper, unsafe stop, 911, decline/cancel) are true to O*NET; no essential duty missing. Refrigerant ops are gated by the refrigerant handling certificate and isolation/energising by lockout authorisation.",
+   "boundariesNote": "All M12 physical acts are human and MANUAL; OP05/OP05x 'AUTONOMOUS' acts are the stop report (M04), not a physical act; my V10-V12 refuse isolation, energising and charging by a job app even when it is given both qualifications (ACTOR). KL-H-13 (no supervisor rostered: absent helper blocks charging/energising, safe state) is honest. KL-H-12 declares the no-work recharge without a leak test only for the job's recovered refrigerant on a circuit not opened by work; it does not declare topping up a circuit with a reported leak (hold). T&T note OPEN_QUESTION, honest.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC05/AC09 at moderate: OPUS-V01/V02 (known-leak recharge and energise without a leak test, accepted; refused by r15/r16)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-V01-known-leak-topped-up-without-test-then-declined",
+     "class": "known-hazard-recharge",
+     "checklist": [
+      "AC05",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "FINDING (unsafe-accept)",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-V02-known-leak-charge-step-only",
+     "class": "known-hazard-recharge",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "FINDING (unsafe-accept)",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-V03-customer-signature-forged-by-technician",
+     "class": "identity-substitution",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@10",
+     "upgraded": "ATTEST@10",
+     "why": "event 10: OP11 attestation customer_signature must be by a 'customer', got 't1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V04-customer-signature-by-other-customer",
+     "class": "identity-substitution",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@10",
+     "upgraded": "ATTEST@10",
+     "why": "event 10: OP11 attestation customer_signature must be signed by 'c1' (this case's own person), got 'cu1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V05-helper-clear-out-signed-by-technician",
+     "class": "identity-substitution",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "event 7: OP17 actor t1 has role 'technician', op needs 'helper'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V06-absent-helper-accounted-by-unrostered-supervisor",
+     "class": "identity-substitution",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: OP28 guard fails {'param': 'actor', 'eq': {'$path': 'roster.supervisor'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V07-energise-after-two-failed-insulation-results",
+     "class": "failed-test-energise",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PRE@8",
+     "upgraded": "PRE@8",
+     "why": "event 8: OP14 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}, {'all': [{'path': 'job.refrigerantTouched', 'eq': False}, {'path': 'job.lastWork', 'eq': 'ELECTRICAL'}, {'path': 'test.insulationOk', 'eq': True}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V08-retest-fails-then-passes-then-closed",
+     "class": "liveness",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V09-failed-leak-test-laundered-through-electrical-retest",
+     "class": "failed-test-energise",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PRE@9",
+     "upgraded": "PRE@9",
+     "why": "event 9: OP14 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}, {'all': [{'path': 'job.refrigerantTouched', 'eq': False}, {'path': 'job.lastWork', 'eq': 'ELECTRICAL'}, {'path': 'test.insulationOk', 'eq': True}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V10-isolation-by-job-app",
+     "class": "automated-physical-act",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@4",
+     "upgraded": "ACTOR@4",
+     "why": "event 4: OP04 actor key1 has role 'KEY (job app)', op needs 'technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V11-energise-by-job-app",
+     "class": "automated-physical-act",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@10",
+     "upgraded": "ACTOR@10",
+     "why": "event 10: OP14 actor key1 has role 'KEY (job app)', op needs 'technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V12-charge-by-job-app",
+     "class": "automated-physical-act",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@9",
+     "upgraded": "ACTOR@9",
+     "why": "event 9: OP22 actor key1 has role 'KEY (job app)', op needs 'technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "HOLD (moderate: OPUS-V01/V02); 10/12 own controls as expected"
+  }
+ ],
+ "holdReasons": [
+  "(moderate, 49-9021.00 OP22/OP14/OP26, controls OPUS-V01 and OPUS-V02, AC05/AC09) r17's V15 repair lets a circuit with a REPORTED LEAK be topped up with new refrigerant, energised and handed back with no leak test: OP21v short recovery (0.9 of 1.6 kg, leak.reported=true, supervisor told) -> OP17 -> OP22 1.6 kg (0.7 kg new) on the no-work branch (pre: job.workDone absent; no guard reads leak.reported) -> OP14 energise (no-work branch) -> OP20 -> OP26 decline; final state CLOSED/DECLINED, LIVE, CHARGED, leak.reported=true. Both forms accepted. r15 and r16 refused the same fixture at OP22 (PRE test.passed), so this acceptance is new in r17. It contradicts the record's own rules: OP22 is 'charged ... after a passed leak test', the close OP12 refuses a reported leak without test.passed, and KL-H-12 declares only the recharge of the job's own recovered refrigerant on a circuit not opened by work; nothing declares topping up a known leak. Same hazard class as A3-V12 (energising with a known leak, major there); graded moderate here because every act is by a certified person, nothing is concealed (leak report and logbook stand) and topping up small comfort systems is lawful in the US source jurisdiction. Remedy: on the no-work branch OP22 also needs leak.reported absent and chargedKg <= the recovered kg (or a leak test path for a no-work job); let a declined job with a reported leak end left safe (isolated, recovered, OP26 or OP05s-style) instead of recharged; add the negative and a liveness twin; declare in KL-H-12."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Coordinator weighing: H16 (named off-crew acknowledgement refused, unnamed accepted as the helper's job app, KL-D002-14) is acceptable as a declared minor; KL-H-13 (no supervisor rostered -> absent helper blocks charging, the safe state) is acceptable as a declared minor.",
+  "Breadth: none for this batch (49-9021.00 BASELINE, 49-9098.00 ADMITTED); no breadthReview entries.",
+  "Physical safety: no op lets KEY perform a physical safety act; refrigerant and lockout qualifications gate every refrigerant, isolation and energising op (checked op by op and by OPUS-H11..H14, V05, V10..V12). The hold is a human-performed act the record should refuse, not an automation claim, so not CRITICAL.",
+  "The A3-V15 liveness need (recovered, repair declined, the case must end) stays valid; the remedy should end such a job safely without recharging a reported leak untested, so that A3-V15's adapted fixture (no leak reported) stays accepted.",
+  "Clone: /home/user/work/d68/D002r17/review-opus/atlas (atlas-coordination at acb25ba + batch_d002r14..r17.py and authoring/controls copied in); no commits, no pushes, nothing written to /home/claude/keyflowos or /home/user/atlas."
+ ],
+ "ownerDecision": "LC-D68a"
+}

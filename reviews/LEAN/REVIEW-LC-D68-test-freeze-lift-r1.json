@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.patch-review.v1",
+ "subject": "tests/test_lc_d68_depth.py ExistingState: 49-9098.00 frozen on the pre-D68 baseline; on the branch frozen unless lifted by exactly one LC-D68a scope-batch ledger and depth-certified",
+ "patch": {
+  "file": "test-freeze-lift.patch",
+  "sha256": "eef3e32a72de08be1940ba9780c86d806d4f7dbf5f8af6f38a528d8eddeca1fe"
+ },
+ "result": "PASS",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-test-hermetic",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr (coordinator)",
+ "toolsChanged": false,
+ "evidence": [
+  "49/49 with A633; ExistingState passes without A633",
+  "backdated non-D68 lift ledger fails the test",
+  "silent unfreeze fails the test"
+ ],
+ "followUp": "Reviewer observed a backdated non-D68 freeze-lift ledger passes tools/atlas_state.py checks (caught only by this test); tool gate gap to raise with the owner.",
+ "timestampUtc": "2026-12-23T03:36:04Z"
+}

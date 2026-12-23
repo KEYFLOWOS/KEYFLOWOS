@@ -147,7 +147,22 @@ class ExistingState(unittest.TestCase):
         with open(os.path.join(ROOT, "state", "ATLAS-STATE.json")) as f:
             self.assertEqual(out, f.read(), "replay differs from committed state/ATLAS-STATE.json")
         self.assertEqual(st["v1_depthCertified"]["covered"], len(st["depthCertifiedIds"]))
-        self.assertIn("49-9098.00", [f["id"] for f in st["depthFrozen"]])
+        # 49-9098.00 is frozen on the pre-D68 baseline; on the branch it stays frozen unless an LC-D68a D002 ledger
+        # (r>=14, dated after the decision) lifted it, in which case it is depth-certified and history names the lift.
+        b = Box()
+        try:
+            self.assertIn("49-9098.00", [f["id"] for f in b.base["depthFrozen"]])
+        finally:
+            b.close()
+        frozen = [f["id"] for f in st["depthFrozen"]]
+        lifts = [h for h in st["history"] if "49-9098.00" in (h.get("depthFreezeLifted") or [])]
+        if "49-9098.00" not in frozen:
+            self.assertEqual(len(lifts), 1, "49-9098.00 left depthFrozen without exactly one recorded lift")
+            self.assertIn("49-9098.00", st["depthCertifiedIds"])
+            d = load(os.path.join(ROOT, "ledgers", lifts[0]["file"]))
+            self.assertTrue(d68_batch_ledger(d), "the lift must come from an LC-D68a scope-batch ledger")
+        else:
+            self.assertEqual(lifts, [])
 
     def test_pre_close_old_program_unaffected(self):
         """Another lane's old-program depth entry dated before the close replays exactly as before LC-D68."""

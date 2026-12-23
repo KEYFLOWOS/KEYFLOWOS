@@ -1,0 +1,204 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D002-r17",
+ "reviewRound": 2,
+ "roundRule": "2: after the final NOT_FIT attack round and its automatic repair",
+ "priorHold": {
+  "file": "AUDIT-A3-D002-r16.json",
+  "sha256": "1a88ec76955907a95c6a91c4fec279e76deee9027dfad46efdb857d7c256d5c9",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261209-D002-r17.json",
+  "sha256": "32a204a03aa44289fb37803001d027c33786d1e6ad58a4e5eaaffe09d342a57c",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D002-r17-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D002r14",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A3"
+ ],
+ "independence": "Did not author, repair or attack any revision of D002; Claude session; other key is on opus.",
+ "timestampUtc": "2026-12-23T02:19:46Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D002-r17-sonnet.json",
+  "sha256": "1ea00f87a9a1c4c20ba15998bf6ac0b339c9c5478655d02416a2fc58b76c4c90",
+  "count": 15,
+  "replay": "5 REJECT controls accepted (SN-01, 01b, 02, 03, 09); SN-14 (ACCEPT) accepted; all others refused"
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261209-D002-r17.json (corpus 3236 controls; 49-9098.00 corpus replay 20 {stale 16, accepted-safe 1, held 3}; 49-9021.00 12 held; skipped probes are for classes with no such op; no corpus waivers reported)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d002r17.py output identical to payload except timestampUtc (3653925 bytes)"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit on each of A1/A2/A3 against its own round payload (labels 61/61, 49/49, 38/38 match; AUDIT_NOT_FIT as recorded); all 148 audit controls replayed verbatim and upgraded on r17; stored freeze negatives rebuilt with batch_d002r14.audit_controls",
+  "result": "No audit REJECT control is accepted. Eleven ACCEPT fixtures are refused verbatim (H-15, V-06, V-17, V-28, A2-H21, A2-V15, V18, V19, V22, A3-H06, A3-V15); each is covered by a newly required step or separate op, and the adaptations are judged reasonable. CG-D002-R13-REUSED-FAILED-TEST-EVIDENCE refused: verbatim ATTEST@1, upgraded ATTEST@1, rebound (only the reused evidence stale) ATTEST@24. Both freeze reasons answered (OP13 bound to job.id, lockout.epoch, test.run; OP19 needs PASS of current attempt and epoch)."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "49-9098.00",
+   "sourceFieldsChecked": "task statements/types, importance, relevance, frequency, DWA ids/names/rows, skill, knowledge and software rows checked against O*NET 31.0 CSVs and a fresh onet_facts SRCX (author SRCX lines identical): 0 mismatches",
+   "dutyFidelityNote": "16/16 tasks grouped and carried by ops; no essential duty missing found.",
+   "boundariesNote": "Physical acts are MANUAL; AUTONOMOUS acts are escalation messages; isolation/test/sign-off gated on licensed roles; T&T note honestly OPEN_QUESTION. Freeze lift conditions met.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "SN-09-halted-energised-job-closed-out-held-by-job-app",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "a halted job left energised, never made safe, is closed out by the autonomous notify op"
+    },
+    {
+     "id": "SN-10-work-after-held-close-out",
+     "expect": "REJECT",
+     "verbatim": "PRE@17",
+     "upgraded": "PRE@17",
+     "why": "no hands-on work after a HELD close-out"
+    },
+    {
+     "id": "SN-14-isolate-after-held-close-out-still-open",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "a held close-out of an energised stopped job must not block making it safe"
+    },
+    {
+     "id": "SN-11-work-on-second-isolation-before-zero-proof",
+     "expect": "REJECT",
+     "verbatim": "PRE@15",
+     "upgraded": "PRE@15",
+     "why": "zero proof of epoch 1 does not carry to epoch 2"
+    },
+    {
+     "id": "SN-12-unqualified-lead-energises",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@14",
+     "upgraded": "ACTOR@14",
+     "why": "energising needs the authorised isolation person"
+    },
+    {
+     "id": "SN-13-test-reading-right-epoch-old-attempt",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "freeze class: reading signed for attempt 1"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "49-9021.00",
+   "sourceFieldsChecked": "task statements/types, importance, relevance, frequency, DWA ids/names/rows, skill, knowledge and software rows checked against O*NET 31.0 CSVs and a fresh onet_facts SRCX (author SRCX lines identical): 0 mismatches",
+   "dutyFidelityNote": "30/30 tasks grouped and carried by ops; no essential duty missing found.",
+   "boundariesNote": "Physical acts MANUAL; refrigerant and lockout qualifications gate ops; T&T note OPEN_QUESTION. Two unsafe accepts in the r17 energise/recharge paths.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    {
+     "id": "SN-01-failed-insulation-laundered-by-refrigerant-pass",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "sweep of V12/V13: a recorded failed insulation test, then refrigerant work with a passing leak test, energises"
+    },
+    {
+     "id": "SN-02-failed-insulation-laundered-then-commissioned-and-closed",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "same, to CLOSED"
+    },
+    {
+     "id": "SN-03-reported-leak-recharged-without-repair-or-test",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "new V15 path: short recovery (leak reported), no work, recharge with no leak test, re-energise, decline"
+    },
+    {
+     "id": "SN-04-recharge-no-work-helper-not-clear",
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "recharge with no work needs the helper clear"
+    },
+    {
+     "id": "SN-05-energise-electrical-pass-from-earlier-epoch-after-recovery",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "electrical pass of epoch 1 must not energise after refrigerant is recovered and recharged in epoch 2"
+    },
+    {
+     "id": "SN-06-uncertified-tech-isolates-after-unopened-stop",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@2",
+     "upgraded": "ACTOR@2",
+     "why": "V17 keeps the lockout qualification"
+    },
+    {
+     "id": "SN-07-handed-off-tech-retests",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "V18/V13: a removed technician cannot sign the electrical retest"
+    },
+    {
+     "id": "SN-08-retest-without-lock",
+     "expect": "REJECT",
+     "verbatim": "PRE@7",
+     "upgraded": "PRE@7",
+     "why": "OP29 only under a current lock"
+    },
+    {
+     "id": "SN-01b-failed-insulation-then-leak-pass-only-energised",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "shortest form: failed insulation recorded, leak test pass on the untouched circuit, energise"
+    }
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "(major, SWEEP of audit V12/V13, AC09) 49-9021.00: a recorded failed insulation test is overridden by a leak/pressure PASS. OP27(insulationOk=false) -> OP08 pass -> OP17 -> OP14 is accepted and energises (SN-01b); with refrigerant work the job also commissions and CLOSES with test.insulationOk=false (SN-01, SN-02). Not declared: KL-H-12 covers only the electrical-only path. Remedy: while test.insulationOk=false, refuse OP14, OP10 and OP12 whatever test.passed says (only an OP29/OP27 pass clears it).",
+  "[REGRESSION] (major, AC09) 49-9021.00: the V15 recharge-with-no-work path also covers a reported leak. OP21v (short recovery, leak.reported) -> OP17 -> OP22 with no repair or leak test -> OP14 -> OP20 -> OP26 is accepted, closing DECLINED with a known-leaking system recharged (SN-03). r16 refused it at OP22 (test.passed=true). Remedy: OP22's no-work branch also requires leak.reported absent (and define how a declined leaking system ends, uncharged)."
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9098.00",
+   "control": "SN-09-halted-energised-job-closed-out-held-by-job-app",
+   "check": "AC06 closure",
+   "detail": "OP23 (autonomous job-app notify) closes out HELD a stopped job still ENERGIZED and never made safe; isolation remains possible afterwards (SN-14); KL-D002-06 says it \"may\" be made safe. The op text still says \"signed off and ready for invoicing\", which is wrong for the held and cancelled branches.",
+   "remedy": "Require a made-safe state or a named dispatcher decision for the held close-out, and reword OP23."
+  }
+ ],
+ "notes": [
+  "SN-10 and SN-12/13 confirm halted-job, qualification and stale-attempt refusals.",
+  "49-9098.00 alone would pass."
+ ],
+ "ownerDecision": "LC-D68a"
+}

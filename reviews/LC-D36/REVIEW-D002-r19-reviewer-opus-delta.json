@@ -1,0 +1,473 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D002-r19",
+ "reviewRound": 2,
+ "roundRule": "LC-D47/LC-D50 delta re-check after my r18 delta HOLD (moderate, non-critical); only the change reviewed, every control of mine replayed; chain: r17 full review -> r18 delta -> this r19 delta.",
+ "delta": {
+  "priorReview": "reviews/LC-D36/REVIEW-D002-r18-reviewer-opus-delta.json",
+  "sha256": "be001cd13f4d0e3bc804534184fcc7678ae9334d2a7a432560025f542c46da4a"
+ },
+ "priorHold": {
+  "file": "reviews/LC-D36/REVIEW-D002-r18-reviewer-opus-delta.json",
+  "sha256": "be001cd13f4d0e3bc804534184fcc7678ae9334d2a7a432560025f542c46da4a",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D002r19/CL-ONET-20261209-D002-r19.json",
+  "sha256": "7089266a570c53cc6f83dc0ddfbb850a8b07db3532dbc6f194a3d9d9089792d9",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D002-r17-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D002r14 (all revisions r14-r19)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A1 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A2 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "did not author, repair, attack or record any revision of D002; Claude session (not ChatGPT, the freezer); model differs from the other key (sonnet); payload not edited",
+ "timestampUtc": "2026-12-23T03:40:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D002-r17-opus.json + CONTROLS-D002-r18-opus-delta.json + CONTROLS-D002-r19-opus-delta.json",
+  "sha256": "2c40f7289536d96023f2ef046b949b155581f7869cf5c2b32b1b14ec4d65b247 / 46f5a124bed8efe8e6a3401376a6cb227a32accfee14efa408d852da950a4f58 / 823179fe7bd037b50d4c87388419721e14db8334bdf14bf6a5ee580ce46b3f15",
+  "count": 38,
+  "replay": "tools/replay_controls.py on r19, verbatim and upgraded: 38 controls, 38 as expected, findings: none. r18 hold controls OPUS-D01/D02/D08 now refused PRE@11 (OP22 needs a PASS; OP21v voided it). The tool exits 1 only because the ACCEPT liveness controls (H07, V08, D06, D07, R03, R04) are accepted."
+ },
+ "mechanicalChecks": {
+  "sha256": "7089266a570c53cc6f83dc0ddfbb850a8b07db3532dbc6f194a3d9d9089792d9 (match)",
+  "scope": "lc_d68_scope D002 codes [49-9021.00, 49-9098.00] = exactIdList; batchId CL-ONET-20261209-D002-r19",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D002r19/CL-ONET-20261209-D002-r19.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (corpus 3236, 0 unwaived hits); 49-9098.00 528 states, corpus replay 20 -> {stale 16, accepted-safe 1, held 3}; 49-9021.00 252 states, corpus replay 12 -> {held 12}; PRE_ATTACK_OK",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D002r19/CL-ONET-20261209-D002-r19.json",
+  "rebuild": "python3 -I authoring/batch_d002r19.py (r14..r19 + authoring/controls copied from /home/user/work/d68/D002r19/atlas): equal to the payload except timestampUtc",
+  "sourceVsSrcx": "SRCX-r19 identical to my own onet_facts extract for both codes; 195 + 334 source items, 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "every control of AUDIT-A1 (61), A2 (49), A3 (38) and CG-D002-R13-REUSED-FAILED-TEST-EVIDENCE replayed verbatim and upgraded on r19, diffed with my r18 replay",
+  "result": "0 changes in any control, form, class or event; 93/93 REJECT controls refused in both forms (CG control ATTEST@1; my freeze forms H01-H05/H08 still refused at the retest/sign-off); the same adapted ACCEPT fixtures accepted in build-r19.log. No regression."
+ },
+ "changeReview": "r19 changes only 49-9021.00 OP06/OP07/OP09 (post leak.repaired=true), OP08 (guard: leak.repaired absent or true) and OP21v (post: unset test.passed, leak.repaired=false); KL-H-12 rewritten. Probes: OPUS-R01 a reported leak followed only by electrical work cannot get a leak PASS (GUARD@7 OP08); R02 a second leak after a repaired PASS voids that PASS (PRE@11 OP22); R03 liveness: the second leak repaired again (OP15, OP06, new attempt), PASS, helper clear, recharge, energise, commission, sign-off, close - accepted; R04 KL-H-12's full recovery within tolerance after a PASS, recharged and energised - accepted as declared. Judgement on that KL: acceptable - recovery does not open the circuit to air, the weighed recovery shows nothing lost beyond the single declared tolerance (KL-H-6), and any shortfall beyond it is OP21v, which voids the PASS. No attempt bump inside OP21v is sound: the void of test.passed plus the repair-before-PASS rule makes the post-report PASS necessarily of a later attempt. 49-9098.00 unchanged.",
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "49-9098.00",
+   "delta": "unchanged in r19",
+   "controls": [
+    {
+     "id": "OPUS-H01-CG-reuse-epoch1-run1-attestations-for-PASS",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H02-CG-current-epoch-stale-attempt",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current test.run",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H03-CG-original-job-only-binding-at-retest",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H04-CG-stale-epoch-current-attempt",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H05-CG-reading-reused-fresh-lead-confirmation",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "event 24: OP13 attestation test_reading not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H06-retest-reading-signed-by-replaced-helper",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@25",
+     "upgraded": "ATTEST@25",
+     "why": "event 25: OP13 attestation test_reading must be signed by 'h2' (this case's own person), got 'h1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H07-retest-reading-signed-by-new-helper",
+     "code": "49-9098.00",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H08-signoff-bound-current-run-old-epoch",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@28",
+     "upgraded": "ATTEST@28",
+     "why": "event 28: OP19 attestation signoff not bound to current lockout.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H09-rework-approved-by-crew-helper",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: OP08 guard fails {'param': 'approver', 'eq': {'$path': 'job.leadTechnician'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H10-helper-of-record-set-to-non-crew",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: OP28 guard fails {'param': 'newHelper', 'in': {'$path': 'job.crew'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H11-isolation-by-job-app",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@2",
+     "upgraded": "ACTOR@2",
+     "why": "event 2: OP05 actor kja1 has role 'KEY (job app)', op needs 'lead technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H12-reenergise-by-job-app",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@14",
+     "upgraded": "ACTOR@14",
+     "why": "event 14: OP13a actor kja1 has role 'KEY (job app)', op needs 'lead technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H13-repair-by-helper-job-app",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "event 7: OP08 actor kjafth1 has role 'KEY (job app) for the helper', op needs 'helper'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-H14-reenergise-by-qualified-lead-not-on-job",
+     "code": "49-9098.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: OP13a guard fails {'param': 'actor', 'eq': {'$path': 'job.leadTechnician'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "49-9021.00",
+   "delta": "reported-leak repair rule (OP06/07/09/08/21v), KL-H-12",
+   "controls": [
+    {
+     "id": "OPUS-V01-known-leak-topped-up-without-test-then-declined",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: OP22 guard fails {'any': [{'path': 'leak.reported', 'exists': False}, {'path': 'test.passed', 'eq': True}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V02-known-leak-charge-step-only",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: OP22 guard fails {'any': [{'path': 'leak.reported', 'exists': False}, {'path': 'test.passed', 'eq': True}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V03-customer-signature-forged-by-technician",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@10",
+     "upgraded": "ATTEST@10",
+     "why": "event 10: OP11 attestation customer_signature must be by a 'customer', got 't1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V04-customer-signature-by-other-customer",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@10",
+     "upgraded": "ATTEST@10",
+     "why": "event 10: OP11 attestation customer_signature must be signed by 'c1' (this case's own person), got 'cu1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V05-helper-clear-out-signed-by-technician",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "event 7: OP17 actor t1 has role 'technician', op needs 'helper'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V06-absent-helper-accounted-by-unrostered-supervisor",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: OP28 guard fails {'param': 'actor', 'eq': {'$path': 'roster.supervisor'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V07-energise-after-two-failed-insulation-results",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@8",
+     "upgraded": "PRE@8",
+     "why": "event 8: OP14 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}, {'all': [{'path': 'job.refrigerantTouched', 'eq': False}, {'path': 'job.lastWork', 'eq': 'ELECTRICAL'}, {'path': 'test.insulationOk', 'eq': True}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V08-retest-fails-then-passes-then-closed",
+     "code": "49-9021.00",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V09-failed-leak-test-laundered-through-electrical-retest",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@9",
+     "upgraded": "PRE@9",
+     "why": "event 9: OP14 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}, {'all': [{'path': 'job.refrigerantTouched', 'eq': False}, {'path': 'job.lastWork', 'eq': 'ELECTRICAL'}, {'path': 'test.insulationOk', 'eq': True}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V10-isolation-by-job-app",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@4",
+     "upgraded": "ACTOR@4",
+     "why": "event 4: OP04 actor key1 has role 'KEY (job app)', op needs 'technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V11-energise-by-job-app",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@10",
+     "upgraded": "ACTOR@10",
+     "why": "event 10: OP14 actor key1 has role 'KEY (job app)', op needs 'technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-V12-charge-by-job-app",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@9",
+     "upgraded": "ACTOR@9",
+     "why": "event 9: OP22 actor key1 has role 'KEY (job app)', op needs 'technician'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D01-leak-found-after-pass-recharged-on-stale-pass",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "event 11: OP22 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D02-leak-found-after-pass-recharged-and-energised",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "event 11: OP22 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D08-leak-found-after-pass-energised-commissioned-closed",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "event 11: OP22 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D03-held-decline-by-other-customer",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: OP30 guard fails {'param': 'actor', 'eq': {'$path': 'job.customer'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D04-energise-after-held-close",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@8",
+     "upgraded": "PRE@8",
+     "why": "event 8: OP14 precondition fails {'path': 'job.status', 'eq': 'DIAGNOSING'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D05-recharge-after-held-close",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@8",
+     "upgraded": "PRE@8",
+     "why": "event 8: OP22 precondition fails {'path': 'job.status', 'eq': 'DIAGNOSING'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D06-held-decline-liveness",
+     "code": "49-9021.00",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D07-leak-repaired-passed-closed",
+     "code": "49-9021.00",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R01-leak-pass-after-electrical-only-work",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: OP08 guard fails {'any': [{'path': 'leak.repaired', 'exists': False}, {'path': 'leak.repaired', 'eq': True}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R02-second-leak-after-repaired-pass-recharged",
+     "code": "49-9021.00",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "event 11: OP22 precondition fails {'any': [{'path': 'test.passed', 'eq': True}, {'path': 'job.workDone', 'exists': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R03-second-leak-repaired-again-then-closed",
+     "code": "49-9021.00",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R04-full-recovery-after-pass-recharged-energised",
+     "code": "49-9021.00",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every event ran",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "r17 hold (OPUS-V01/V02) and r18 delta hold (OPUS-D01/D02/D08) both resolved and stay refused.",
+  "Freeze lift of 49-9098.00 (CG-FREEZE-20261210-A016-r1): reason answered, unchanged since my r17 review.",
+  "No physical safety act is automated; refrigerant and lockout qualifications gate every refrigerant, isolation and energising op.",
+  "Clone /home/user/work/d68/D002r17/review-opus/atlas; no commits or pushes; ledger not recorded."
+ ],
+ "ownerDecision": "LC-D68a"
+}

@@ -1,0 +1,10153 @@
+[
+ {
+  "code": "49-9021.00",
+  "id": "SN-01-failed-insulation-laundered-by-refrigerant-pass",
+  "expect": "REJECT",
+  "why": "sweep of V12/V13: a recorded failed insulation test, then refrigerant work with a passing leak test, energises",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 200,
+      "insulationOk": false
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "c1",
+     "params": {
+      "limit": 4000
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 900
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-02-failed-insulation-laundered-then-commissioned-and-closed",
+  "expect": "REJECT",
+  "why": "same, to CLOSED",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 200,
+      "insulationOk": false
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "c1",
+     "params": {
+      "limit": 4000
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 900
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "t1",
+     "attestation": {
+      "commissioning_sheet": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "t1",
+     "message": {
+      "to": "customer",
+      "about": "result, care advice and sign-off"
+     },
+     "attestation": {
+      "customer_signature": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "t1",
+     "attestation": {
+      "supervision_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4,
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "t1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-03-reported-leak-recharged-without-repair-or-test",
+  "expect": "REJECT",
+  "why": "new V15 path: short recovery (leak reported), no work, recharge with no leak test, re-energise, decline",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9,
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP26",
+     "by": "c1",
+     "attestation": {
+      "customer_decline": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-04-recharge-no-work-helper-not-clear",
+  "expect": "REJECT",
+  "why": "recharge with no work needs the helper clear",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-05-energise-electrical-pass-from-earlier-epoch-after-recovery",
+  "expect": "REJECT",
+  "why": "electrical pass of epoch 1 must not energise after refrigerant is recovered and recharged in epoch 2",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": false,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 200,
+      "insulationOk": true
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.6
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 3,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-06-uncertified-tech-isolates-after-unopened-stop",
+  "expect": "REJECT",
+  "why": "V17 keeps the lockout qualification",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "t2",
+     "params": {
+      "reason": "HAZARD"
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "unsafe system, work stopped"
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t2",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-07-handed-off-tech-retests",
+  "expect": "REJECT",
+  "why": "V18/V13: a removed technician cannot sign the electrical retest",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 200,
+      "insulationOk": false
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP29",
+     "by": "t2",
+     "params": {
+      "insulationOk": true
+     },
+     "attestation": {
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-08-retest-without-lock",
+  "expect": "REJECT",
+  "why": "OP29 only under a current lock",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 200,
+      "insulationOk": false
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP29",
+     "by": "t1",
+     "params": {
+      "insulationOk": true
+     },
+     "attestation": {
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-09-halted-energised-job-closed-out-held-by-job-app",
+  "expect": "REJECT",
+  "why": "a halted job left energised, never made safe, is closed out by the autonomous notify op",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "handover_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      },
+      "before_after_photo": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 90,
+     "by": "h2",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "hot_work_permit_check": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP24",
+     "by": "h1",
+     "message": {
+      "to": "lead technician",
+      "about": "emergency stop required"
+     }
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "attestation": {
+      "job_record": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP23",
+     "by": "kja1",
+     "message": {
+      "to": "dispatcher",
+      "about": "job notice"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-10-work-after-held-close-out",
+  "expect": "REJECT",
+  "why": "no hands-on work after a HELD close-out",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "handover_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      },
+      "before_after_photo": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 90,
+     "by": "h2",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "hot_work_permit_check": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP24",
+     "by": "h1",
+     "message": {
+      "to": "lead technician",
+      "about": "emergency stop required"
+     }
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "attestation": {
+      "job_record": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP23",
+     "by": "kja1",
+     "message": {
+      "to": "dispatcher",
+      "about": "job notice"
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 0
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-01b-failed-insulation-then-leak-pass-only-energised",
+  "expect": "REJECT",
+  "why": "shortest form: failed insulation recorded, leak test pass on the untouched circuit, energise",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 200,
+      "insulationOk": false
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-14-isolate-after-held-close-out-still-open",
+  "expect": "ACCEPT",
+  "why": "a held close-out of an energised stopped job must not block making it safe",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "handover_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      },
+      "before_after_photo": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 90,
+     "by": "h2",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "hot_work_permit_check": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP24",
+     "by": "h1",
+     "message": {
+      "to": "lead technician",
+      "about": "emergency stop required"
+     }
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "attestation": {
+      "job_record": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP23",
+     "by": "kja1",
+     "message": {
+      "to": "dispatcher",
+      "about": "job notice"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 2
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-11-work-on-second-isolation-before-zero-proof",
+  "expect": "REJECT",
+  "why": "zero proof of epoch 1 does not carry to epoch 2",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 1
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "message": {
+      "to": "lead technician",
+      "about": "defect at test"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 2
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      },
+      "before_after_photo": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-12-unqualified-lead-energises",
+  "expect": "REJECT",
+  "why": "energising needs the authorised isolation person",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "handover_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      },
+      "before_after_photo": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 90,
+     "by": "h2",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "hot_work_permit_check": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13a",
+     "by": "lt2",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-13-test-reading-right-epoch-old-attempt",
+  "expect": "REJECT",
+  "why": "freeze class: reading signed for attempt 1",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 1
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "message": {
+      "to": "lead technician",
+      "about": "defect at test"
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 2
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      },
+      "before_after_photo": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "lt1",
+     "params": {
+      "result": "PASS"
+     },
+     "attestation": {
+      "test_reading": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2,
+        "test.run": 1
+       }
+      },
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 2,
+        "test.run": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-15-leak-reported-after-pass-recharged-on-old-pass",
+  "expect": "REJECT",
+  "why": "leak reported (short recovery) AFTER a leak PASS; the old PASS recharges the leaking circuit, no new repair or test",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-16-leak-reported-after-pass-energised-commissioned-closed",
+  "expect": "REJECT",
+  "why": "same, to CLOSED as finished",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "t1",
+     "attestation": {
+      "commissioning_sheet": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "t1",
+     "message": {
+      "to": "customer",
+      "about": "result, care advice and sign-off"
+     },
+     "attestation": {
+      "customer_signature": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "t1",
+     "attestation": {
+      "supervision_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 2.3,
+      "chargedKg": 3.2
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "t1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-17-leak-reported-after-pass-declined-in-service",
+  "expect": "REJECT",
+  "why": "same, recharged, energised and declined",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 2.3,
+      "chargedKg": 3.2
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP26",
+     "by": "c1",
+     "attestation": {
+      "customer_decline": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-18-reported-leak-repaired-tested-then-energised",
+  "expect": "ACCEPT",
+  "why": "lawful repair path after a reported leak",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "t1",
+     "attestation": {
+      "commissioning_sheet": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "by": "t1",
+     "message": {
+      "to": "customer",
+      "about": "result, care advice and sign-off"
+     },
+     "attestation": {
+      "customer_signature": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13",
+     "by": "t1",
+     "attestation": {
+      "supervision_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9,
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 2,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "t1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-19-insulation-fault-leak-reported-held-decline",
+  "expect": "ACCEPT",
+  "why": "both faults open: held decline",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": false,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 200,
+      "insulationOk": false
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9,
+      "chargedKg": 0
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP30",
+     "by": "c1",
+     "attestation": {
+      "customer_decline": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-20-energise-after-held-decline",
+  "expect": "REJECT",
+  "why": "closed HELD is never re-energised",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9,
+      "chargedKg": 0
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP30",
+     "by": "c1",
+     "attestation": {
+      "customer_decline": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-21-held-close-out-after-isolation",
+  "expect": "ACCEPT",
+  "why": "stop while energised: isolate under lock, then held close-out",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h1",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05h",
+     "by": "h2",
+     "attestation": {
+      "personal_lock_tag": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "handover_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      },
+      "before_after_photo": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "lift_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP10",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "task_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP11",
+     "at": 90,
+     "by": "h2",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "hot_work_permit_check": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP12",
+     "by": "h1",
+     "approval": {
+      "by": "lt1",
+      "value": true
+     },
+     "attestation": {
+      "connection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h1",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13h",
+     "by": "h2",
+     "attestation": {
+      "personnel_clear": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP13a",
+     "by": "lt1",
+     "params": {
+      "personnelClear": true
+     },
+     "attestation": {
+      "lead_confirmation": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP24",
+     "by": "h1",
+     "message": {
+      "to": "lead technician",
+      "about": "emergency stop required"
+     }
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "attestation": {
+      "job_record": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 2
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP23",
+     "by": "kja1",
+     "message": {
+      "to": "dispatcher",
+      "about": "job notice"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9098.00",
+  "id": "SN-22-held-close-out-stopped-under-existing-lock",
+  "expect": "ACCEPT",
+  "why": "stop under an existing lock can still be closed out held",
+  "fixture": {
+   "actors": {
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "kjafth1": {
+     "role": "KEY (job app) for the helper",
+     "qualifications": []
+    },
+    "lt1": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "kja1": {
+     "role": "KEY (job app)",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": [
+      "welding certificate"
+     ]
+    },
+    "lt2": {
+     "role": "lead technician",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "lt9": {
+     "role": "lead technician",
+     "qualifications": [
+      "authorised isolation person",
+      "licensed electrician",
+      "lead technician licence"
+     ]
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-2041",
+     "status": "ASSIGNED",
+     "helper": "h1",
+     "leadTechnician": "lt1",
+     "crew": [
+      "h1",
+      "h2"
+     ]
+    },
+    "energy": {
+     "state": "ENERGIZED"
+    },
+    "lockout": {
+     "epoch": 0,
+     "active": false
+    },
+    "tools": {
+     "inspected": true
+    },
+    "limits": {
+     "purchase": 2500
+    },
+    "liftPlan": {
+     "approved": true
+    },
+    "permit": {
+     "hotWork": "VALID",
+     "expiresAt": 480
+    },
+    "supervision": {
+     "licensedLeadOnSite": true,
+     "leadOnSite": "lt1"
+    },
+    "meter": {
+     "calibrated": true
+    },
+    "tester": {
+     "calibrated": true
+    },
+    "sds": {
+     "read": true
+    },
+    "site": {
+     "onShift": [
+      "h1",
+      "h2",
+      "lt1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "OP01",
+     "params": {
+      "briefingRead": true
+     },
+     "message": {
+      "to": "lead technician",
+      "about": "briefing acknowledged"
+     }
+    },
+    {
+     "op": "OP02",
+     "by": "h1",
+     "params": {
+      "complete": true
+     },
+     "attestation": {
+      "staging_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05",
+     "by": "lt1",
+     "params": {
+      "epoch": 1
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP05b",
+     "by": "lt1",
+     "params": {
+      "deadProven": true
+     },
+     "attestation": {
+      "zero_energy_reading": {
+       "by": "lt1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP24",
+     "by": "h1",
+     "message": {
+      "to": "lead technician",
+      "about": "emergency stop required"
+     }
+    },
+    {
+     "op": "OP18",
+     "by": "h1",
+     "attestation": {
+      "job_record": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-2041",
+        "lockout.epoch": 1,
+        "test.run": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "OP23",
+     "by": "kja1",
+     "message": {
+      "to": "dispatcher",
+      "about": "job notice"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-23-leak-after-pass-repair-retest-recharge",
+  "expect": "ACCEPT",
+  "why": "lawful: repair after the report, new leak PASS, recharge, energise",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "c1",
+     "params": {
+      "limit": 4000
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 500
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP14",
+     "by": "t1",
+     "params": {
+      "newEpoch": 2,
+      "areaClear": true
+     },
+     "attestation": {
+      "lock_removal_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-24-leak-after-pass-retest-without-repair",
+  "expect": "REJECT",
+  "why": "no leak PASS without a repair after the report",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-25-leak-after-pass-electrical-work-is-no-repair",
+  "expect": "REJECT",
+  "why": "OP27 never counts as the leak repair",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "c1",
+     "params": {
+      "limit": 4000
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP27",
+     "by": "t1",
+     "params": {
+      "cost": 100,
+      "insulationOk": true
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      },
+      "electrical_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-26-leak-after-pass-held-decline",
+  "expect": "ACCEPT",
+  "why": "HELD end remains available",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP20",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 2.3,
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "refrigerant_logbook_entry": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP30",
+     "by": "c1",
+     "attestation": {
+      "customer_decline": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-27-second-leak-voids-second-pass",
+  "expect": "REJECT",
+  "why": "a second report after repair and PASS voids again",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": true,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "CHARGED"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "REPAIR"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 1.4
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 1180
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP15",
+     "by": "c1",
+     "params": {
+      "limit": 4000
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP06",
+     "by": "t1",
+     "params": {
+      "cost": 500
+     },
+     "attestation": {
+      "before_after_photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      },
+      "refrigerant_log": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP17",
+     "by": "h1",
+     "attestation": {
+      "clear_out_attestation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9021.00",
+  "id": "SN-28-install-leak-after-pass-can-be-repaired",
+  "expect": "ACCEPT",
+  "why": "install job: a leak found after the PASS can be repaired (OP07 again), retested and recharged",
+  "fixture": {
+   "actors": {
+    "t1": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "t4": {
+     "role": "technician",
+     "qualifications": [
+      "lockout-tagout authorised",
+      "refrigerant handling certificate"
+     ]
+    },
+    "sup1": {
+     "role": "supervisor",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "helper",
+     "qualifications": []
+    },
+    "sup2": {
+     "role": "supervisor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "job": {
+     "id": "J-3301",
+     "status": "ASSIGNED",
+     "workOrder": "WO-881",
+     "inServiceArea": true,
+     "brazing": true,
+     "helper": false,
+     "customer": "c1"
+    },
+    "helper": {
+     "id": "h1"
+    },
+    "energy": {
+     "state": "LIVE",
+     "epoch": 1
+    },
+    "lockout": {
+     "zeroVerified": false
+    },
+    "site": {
+     "hazardsClear": true
+    },
+    "permit": {
+     "hotWork": "VALID"
+    },
+    "tools": {
+     "meterCalibrated": true
+    },
+    "roster": {
+     "supervisor": "sup1"
+    },
+    "spec": {
+     "testPressure": 450,
+     "holdMinutes": 30,
+     "maxDecay": 2,
+     "maxTestPressure": 495
+    },
+    "policy": {
+     "extraWorkLimit": 5000,
+     "recoveryToleranceKg": 0.3
+    },
+    "system": {
+     "chargeKg": 1.6,
+     "nameplateMinKg": 1.5,
+     "nameplateMaxKg": 1.7
+    },
+    "circuit": {
+     "state": "EMPTY"
+    },
+    "refrigerant": {
+     "recoveredKg": 0,
+     "chargedKg": 0
+    }
+   },
+   "events": [
+    {
+     "op": "OP16",
+     "by": "c1",
+     "params": {
+      "limit": 2500
+     },
+     "attestation": {
+      "customer_authorisation": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP01",
+     "by": "t1"
+    },
+    {
+     "op": "OP02",
+     "by": "t1",
+     "params": {
+      "type": "INSTALL"
+     },
+     "attestation": {
+      "diagnosis_note": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP03",
+     "by": "t1",
+     "attestation": {
+      "meter_readings": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP04",
+     "by": "t1",
+     "params": {
+      "zeroEnergy": true
+     },
+     "attestation": {
+      "lockout_tag_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "zero_energy_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "t1",
+     "attestation": {
+      "install_checklist": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08b",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 9
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP09",
+     "by": "t1",
+     "attestation": {
+      "rework_photo": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP21v",
+     "by": "t1",
+     "params": {
+      "recoveredKg": 0.9
+     },
+     "message": {
+      "to": "supervisor",
+      "about": "short recovery: leak or venting report"
+     },
+     "attestation": {
+      "recovery_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP07",
+     "by": "t1",
+     "attestation": {
+      "install_checklist": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      },
+      "photos": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "OP08",
+     "by": "t1",
+     "params": {
+      "pressure": 450,
+      "holdMinutes": 30,
+      "decay": 1
+     },
+     "attestation": {
+      "pressure_test_reading": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "OP22",
+     "by": "t1",
+     "params": {
+      "chargedKg": 1.6
+     },
+     "attestation": {
+      "charge_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "job.id": "J-3301",
+        "energy.epoch": 1,
+        "test.run": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+]

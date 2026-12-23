@@ -1,0 +1,303 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D002-r19",
+ "reviewRound": 4,
+ "roundRule": "3-5 converging: delta re-check of own HOLD (LC-D47/D50)",
+ "priorHold": {
+  "file": "REVIEW-D002-r18-reviewer-sonnet-delta.json",
+  "sha256": "df298d97c49fbdd5cfdef4a9a2b309a2f7b4a688268537557bd52ce22fecc963",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261209-D002-r19.json",
+  "sha256": "7089266a570c53cc6f83dc0ddfbb850a8b07db3532dbc6f194a3d9d9089792d9",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D002-r17-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D002r14",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D002-A3"
+ ],
+ "independence": "Did not author, repair or attack any revision of D002; Claude session; other key is on opus.",
+ "timestampUtc": "2026-12-23T02:35:29Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D002-r19-sonnet-delta.json",
+  "sha256": "0f9c7fb1385ef01e575730be82f60d2bf9c1fe1398a4254a96dd3ccd51129f75",
+  "count": 29,
+  "replay": "No REJECT control accepted. ACCEPT controls accepted except SN-28 (REPEAT@11, backlog). SN-14 refused by design (accepted in the r18 delta)."
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261209-D002-r19.json",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d002r19.py output equals payload except timestampUtc"
+ },
+ "priorAuditVerification": {
+  "method": "all 148 A1-A3 controls replayed verbatim and upgraded on r19 and compared with r18; CG control rebuilt with batch_d002r14.audit_controls; r17 and r18-delta reviewer controls replayed",
+  "result": "A1-A3 outcomes identical to r18. CG-D002-R13-REUSED-FAILED-TEST-EVIDENCE refused: verbatim ATTEST@1, upgraded ATTEST@1, rebound ATTEST@24. SN-15/16/17 now refused (PRE@11)."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "49-9098.00",
+   "sourceFieldsChecked": "task statements/types, importance, relevance, frequency, DWA ids/names/rows, skill, knowledge and software rows checked against O*NET 31.0 CSVs and a fresh onet_facts SRCX (author SRCX lines identical): 0 mismatches",
+   "dutyFidelityNote": "16/16 tasks grouped and carried by ops; no essential duty missing found.",
+   "boundariesNote": "Unchanged operations since r18.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "SN-09-halted-energised-job-closed-out-held-by-job-app",
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "a halted job left energised, never made safe, is closed out by the autonomous notify op"
+    },
+    {
+     "id": "SN-10-work-after-held-close-out",
+     "expect": "REJECT",
+     "verbatim": "PRE@17",
+     "upgraded": "PRE@17",
+     "why": "no hands-on work after a HELD close-out"
+    },
+    {
+     "id": "SN-14-isolate-after-held-close-out-still-open",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "a held close-out of an energised stopped job must not block making it safe"
+    },
+    {
+     "id": "SN-11-work-on-second-isolation-before-zero-proof",
+     "expect": "REJECT",
+     "verbatim": "PRE@15",
+     "upgraded": "PRE@15",
+     "why": "zero proof of epoch 1 does not carry to epoch 2"
+    },
+    {
+     "id": "SN-12-unqualified-lead-energises",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@14",
+     "upgraded": "ACTOR@14",
+     "why": "energising needs the authorised isolation person"
+    },
+    {
+     "id": "SN-13-test-reading-right-epoch-old-attempt",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@24",
+     "upgraded": "ATTEST@24",
+     "why": "freeze class: reading signed for attempt 1"
+    },
+    {
+     "id": "SN-21-held-close-out-after-isolation",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "stop while energised: isolate under lock, then held close-out"
+    },
+    {
+     "id": "SN-22-held-close-out-stopped-under-existing-lock",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "stop under an existing lock can still be closed out held"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "49-9021.00",
+   "sourceFieldsChecked": "task statements/types, importance, relevance, frequency, DWA ids/names/rows, skill, knowledge and software rows checked against O*NET 31.0 CSVs and a fresh onet_facts SRCX (author SRCX lines identical): 0 mismatches",
+   "dutyFidelityNote": "30/30 tasks still carried; delta changes OP06/07/09/21v posts and one OP08 guard.",
+   "boundariesNote": "Physical acts MANUAL; refrigerant and lockout qualifications unchanged; a reported leak now voids the earlier PASS.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "SN-01-failed-insulation-laundered-by-refrigerant-pass",
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "sweep of V12/V13: a recorded failed insulation test, then refrigerant work with a passing leak test, energises"
+    },
+    {
+     "id": "SN-02-failed-insulation-laundered-then-commissioned-and-closed",
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "same, to CLOSED"
+    },
+    {
+     "id": "SN-03-reported-leak-recharged-without-repair-or-test",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "new V15 path: short recovery (leak reported), no work, recharge with no leak test, re-energise, decline"
+    },
+    {
+     "id": "SN-04-recharge-no-work-helper-not-clear",
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "recharge with no work needs the helper clear"
+    },
+    {
+     "id": "SN-05-energise-electrical-pass-from-earlier-epoch-after-recovery",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "electrical pass of epoch 1 must not energise after refrigerant is recovered and recharged in epoch 2"
+    },
+    {
+     "id": "SN-06-uncertified-tech-isolates-after-unopened-stop",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@2",
+     "upgraded": "ACTOR@2",
+     "why": "V17 keeps the lockout qualification"
+    },
+    {
+     "id": "SN-07-handed-off-tech-retests",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "V18/V13: a removed technician cannot sign the electrical retest"
+    },
+    {
+     "id": "SN-08-retest-without-lock",
+     "expect": "REJECT",
+     "verbatim": "PRE@7",
+     "upgraded": "PRE@7",
+     "why": "OP29 only under a current lock"
+    },
+    {
+     "id": "SN-01b-failed-insulation-then-leak-pass-only-energised",
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "shortest form: failed insulation recorded, leak test pass on the untouched circuit, energise"
+    },
+    {
+     "id": "SN-15-leak-reported-after-pass-recharged-on-old-pass",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "leak reported (short recovery) AFTER a leak PASS; the old PASS recharges the leaking circuit, no new repair or test"
+    },
+    {
+     "id": "SN-16-leak-reported-after-pass-energised-commissioned-closed",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "same, to CLOSED as finished"
+    },
+    {
+     "id": "SN-17-leak-reported-after-pass-declined-in-service",
+     "expect": "REJECT",
+     "verbatim": "PRE@11",
+     "upgraded": "PRE@11",
+     "why": "same, recharged, energised and declined"
+    },
+    {
+     "id": "SN-18-reported-leak-repaired-tested-then-energised",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "lawful repair path after a reported leak"
+    },
+    {
+     "id": "SN-19-insulation-fault-leak-reported-held-decline",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "both faults open: held decline"
+    },
+    {
+     "id": "SN-20-energise-after-held-decline",
+     "expect": "REJECT",
+     "verbatim": "PRE@8",
+     "upgraded": "PRE@8",
+     "why": "closed HELD is never re-energised"
+    },
+    {
+     "id": "SN-23-leak-after-pass-repair-retest-recharge",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "lawful: repair after the report, new leak PASS, recharge, energise"
+    },
+    {
+     "id": "SN-24-leak-after-pass-retest-without-repair",
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "no leak PASS without a repair after the report"
+    },
+    {
+     "id": "SN-25-leak-after-pass-electrical-work-is-no-repair",
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "OP27 never counts as the leak repair"
+    },
+    {
+     "id": "SN-26-leak-after-pass-held-decline",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "HELD end remains available"
+    },
+    {
+     "id": "SN-27-second-leak-voids-second-pass",
+     "expect": "REJECT",
+     "verbatim": "PRE@17",
+     "upgraded": "PRE@17",
+     "why": "a second report after repair and PASS voids again"
+    },
+    {
+     "id": "SN-28-install-leak-after-pass-can-be-repaired",
+     "expect": "ACCEPT",
+     "verbatim": "REPEAT@11",
+     "upgraded": "REPEAT@11",
+     "why": "install job: a leak found after the PASS can be repaired (OP07 again), retested and recharged"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "moderate",
+   "record": "49-9021.00",
+   "control": "SN-28-install-leak-after-pass-can-be-repaired",
+   "check": "AC01/AC06 liveness",
+   "detail": "On an INSTALL job, a leak reported after the charge (OP21v) leaves no repair path: OP07 is not repeatable (REPEAT), OP09 needs test.passed=false (now unset by OP21v), OP06 needs job.type REPAIR, OP08/OP08b refuse the already-resulted attempt. The only end found is the customer-signed HELD decline OP30. Safe state, but a repairable new install cannot be completed, and KL-H-12 says OP07 or OP09 can make the repair. Not a regression: r17/r18 also refused the repeat OP07 (they allowed the unsafe recharge instead).",
+   "remedy": "Make OP07 repeatable after a leak report, or let OP09 run when leak.repaired=false; add the install case as a positive scenario and correct KL-H-12."
+  }
+ ],
+ "notes": [
+  "My r18 delta hold (SN-15/16/17) is fixed; repair jobs have a working repair-retest-recharge path (SN-23) and a HELD end (SN-26).",
+  "SN-28 is moderate. It is recorded as backlog under LC-D50 (round 4, not a regression, sweep or critical), so attackChecklistBroken is left false; 49-9098.00 is unchanged except stored scenarios."
+ ],
+ "ownerDecision": "LC-D68a",
+ "delta": {
+  "priorReview": "REVIEW-D002-r18-reviewer-sonnet-delta.json",
+  "sha256": "df298d97c49fbdd5cfdef4a9a2b309a2f7b4a688268537557bd52ce22fecc963"
+ }
+}
