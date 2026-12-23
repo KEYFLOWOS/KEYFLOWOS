@@ -9,6 +9,7 @@ import { IndustryCapabilitiesPanel } from "./industry-capabilities-panel";
 import { CapabilityEnginesWorkbench } from "./capability-engines-workbench";
 import { WorkspaceAssetsAndStatePanel } from "./workspace-assets-and-state-panel";
 import { ForgeStudioPanel } from "./forge-studio-panel";
+import { NonPhiBoundaryScreener } from "./non-phi-boundary-screener";
 
 interface ConsentRecord {
   id: string;
@@ -133,6 +134,7 @@ export default function ComplianceSettingsPage() {
       <CapabilityEnginesWorkbench businessId={businessId} />
       <WorkspaceAssetsAndStatePanel businessId={businessId} />
       <ForgeStudioPanel businessId={businessId} />
+      <NonPhiBoundaryScreener />
 
       <div className="grid grid-cols-3 gap-4">
         <div className="rounded-2xl border border-border/50 bg-card/40 p-4 text-center">
