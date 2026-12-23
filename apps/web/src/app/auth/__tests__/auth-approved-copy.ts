@@ -10,27 +10,15 @@
  * `value` attribute (what a visitor typed).
  */
 export const APPROVED_COPY: string[] = [
-  // Sweep S5 (main's P309a, e1a4d55fd, computes login's banner at render instead of in an effect, so these now show,
-  // fixing the bug P319's RETURN recorded). True when shown: "Email verified!" only when the verification link came
-  // back with no error in its fragment (an expired one says so instead, F1); "Password updated." only after
-  // reset-password's successful POST sends ?reset=1.
   "Email verified! Sign in to continue.",
   "Password updated. Sign in with your new password.",
-  // Sweep S5 (F1): what the login page says when the verification link came back with an error (expired or invalid);
-  // true: nothing was verified, and an unverified sign-in shows "Resend verification email".
   "That verification link didn't work. It may have expired: sign in to get a new one.",
-  // P371: the plan line as the "signup: a plan picked on the pricing page" screen shows it (the source builds it from
-  // the pricing page's names; its other forms are the template below).
   "Plan picked on the pricing page: Flow, in USD.",
-  // P319 R3: the 60-minute throttles' line (signup, resend, reset), and signup's checklist as the server's rule.
   "Too many attempts. Wait up to an hour and try again.",
-  // P319 R3: two fallbacks read through copy-named variables (a throw that is not an Error; an empty login refusal).
   "Authentication failed",
   "Sign in failed.",
   "A letter",
   "A number",
-  // P319 R3 (review B F2): lines the source writes that R2 never reached (each now reached by a screen, or a
-  // fallback no screen can reach: a throw that is not an Error). Each checked for truth (D-303).
   "Missing PKCE verifier. Please try signing in again.",
   "Failed to exchange OAuth code",
   "No access token received",
@@ -39,6 +27,10 @@ export const APPROVED_COPY: string[] = [
   "An account with this email already exists. Try signing in with your email and password instead.",
   "Too many reset requests. Please try again later.",
   "Could not send the reset email. Please try again.",
+  "Too many sign-in link requests. Wait up to an hour and try again.",
+  "Could not send the sign-in link. Please try again.",
+  "Email sign-in links aren't configured yet — sign in with your password instead.",
+  "Failed to send sign-in link",
   "Enter your email address.",
   "Email password reset isn't configured yet — ask your admin for a password reset.",
   "Failed to send reset email",
@@ -63,9 +55,6 @@ export const APPROVED_COPY: string[] = [
   "Include at least one letter.",
   "Include at least one number.",
   "Could not update password.",
-  "What's your first name?",
-  "And your last name?",
-  "Pick a unique username.",
   "Checking username availability...",
   "That username is taken.",
   "Unable to verify username. Please check your connection and try again.",
@@ -74,30 +63,25 @@ export const APPROVED_COPY: string[] = [
   "Sign up failed.",
   "Sign up failed. Please try again.",
   "Resending...",
-  "(optional)",
   ")",
   "+1 868 555-1234",
   ", you will receive a password reset link.",
+  ", you will receive a sign-in link.",
   ". Try signing in with your email and password instead.",
-  "/2",
   "/icons/icon-192x192.png",
   "/icons/icon-512x512.png",
   "/manifest.webmanifest",
-  "1",
   "12 or more characters",
   "192x192",
-  "2",
   "512x512",
   "; the password is printed once in the API boot log (or set",
-  "@",
   "Acme Inc",
-  "Almost there",
+  "Add profile details (optional)",
   "Already have an account?",
   "An account already exists for",
   "An unexpected error occurred. You can try refreshing or go back to the dashboard.",
   "At least 12 chars, with a letter and number",
   "Authentication Error",
-  "Back",
   "Back to Sign In",
   "Back to sign in",
   "Begin Flow",
@@ -109,7 +93,6 @@ export const APPROVED_COPY: string[] = [
   "Company / brand",
   "Confirm password",
   "Contact support",
-  "Continue",
   "Continue with Google",
   "Couldn’t verify username. Check your connection and try again.",
   "Create a strong password",
@@ -123,7 +106,10 @@ export const APPROVED_COPY: string[] = [
   "Don't have an account? Create one →",
   "Edit info / try again",
   "Email",
+  "Email me a sign-in link",
+  "Email sign-in link",
   "Enter your email to receive a reset link",
+  "Enter your email to receive a sign-in link",
   "Enter your password",
   "First name",
   "Forgot password?",
@@ -131,11 +117,13 @@ export const APPROVED_COPY: string[] = [
   "I verified — sign in",
   "If an account exists for",
   "John",
+  "KEY Assistant",
   "KEYFLOWOS",
   "KEYFLOW_DEV_PASSWORD",
   "KeyFlowOS",
   "KeyFlowOS — Your business, in one place.",
   "Last name",
+  "Last used",
   "New here? Create an account.",
   "New password",
   "New to KeyFlowOS?",
@@ -150,9 +138,10 @@ export const APPROVED_COPY: string[] = [
   "Reset password",
   "Revenue, expense and cash-flow reports",
   "Send reset link",
+  "Send sign-in link",
   "Set a new password",
   "Set up account",
-  "Set up your credentials",
+  "Set up your workspace — add business details during guided onboarding.",
   "Setting up your workspace...",
   "Show password",
   "Sign in",
@@ -163,7 +152,6 @@ export const APPROVED_COPY: string[] = [
   "Start building",
   "TTD currency & local payments",
   "Taken — try another",
-  "Tell us about yourself",
   "That email and password don't match. Try again.",
   "That username is taken. Please choose another.",
   "The AI-powered operating system built for Caribbean businesses.",
@@ -178,7 +166,9 @@ export const APPROVED_COPY: string[] = [
   "Verify your email to get started",
   "We sent a verification link to",
   "We sent you a password reset link",
+  "We sent you a sign-in link",
   "Welcome back",
+  "Workspace chat, drafts, and approvals",
   "Your business,",
   "Your workspace access needs restoring",
   "black-translucent",
@@ -191,8 +181,6 @@ export const APPROVED_COPY: string[] = [
   "you@example.com",
   "your empire.",
   "✓",
-  // P319 R4 (review A W11): the username's format lines (lib/username-availability.ts), and the transport's own
-  // fallbacks the auth pages show when a request fails (lib/client.ts, lib/api.ts). Each says what happened, no more.
   "Username is required.",
   "Username can only contain letters, numbers, dots, underscores, and hyphens.",
   "Request failed",
@@ -209,10 +197,7 @@ export const APPROVED_COPY: string[] = [
 export const APPROVED_TEMPLATES: Array<[string, RegExp]> = [
   ["the resend cooldown note (login-form.tsx, signup/page.tsx)", /^Please wait \d+s before requesting another email\.$/],
   ["the resend cooldown button (signup/page.tsx)", /^Resend available in \d+s$/],
-  // P371 SWP-PUBLIC-SITE-MINOR (BUG-076): what the visitor picked on /pricing, said back as picked. It promises nothing:
-  // the plan is not applied at sign-up.
   ["the plan picked on the pricing page (signup/page.tsx)", /^Plan picked on the pricing page: (Flow|KEY Assistant), in (USD|TTD)\.$/],
-  // P319 R4: the username's length rule (lib/username-availability.ts USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH).
   ["the username's shortest length (signup/page.tsx)", /^Username must be at least \d+ characters\.$/],
   ["the username's longest length (signup/page.tsx)", /^Username must be no more than \d+ characters\.$/],
 ];

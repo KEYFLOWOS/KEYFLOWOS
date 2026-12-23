@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState } from "react";
-// framer-motion removed — using CSS animations for lighter auth pages
 import {
-  Layers,
   Mail,
   Lock,
   Eye,
@@ -14,10 +12,8 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
-  BarChart3,
-  Users,
-  ShieldCheck,
   Loader2,
+  Sparkles,
 } from "lucide-react";
 import { bootstrapIdentity, identityLogin, identityResendVerification } from "@/lib/client";
 import {
@@ -33,9 +29,11 @@ import {
   generateCodeChallenge,
   storeCodeVerifier,
 } from "@/lib/oauth-pkce";
-
 import { safeFromParam } from "@/lib/safe-redirect";
 import { API_BASE } from "@/lib/api";
+import { AuthShell } from "../auth-shell";
+import { setLastAuthMethod, useLastAuthMethod } from "../last-auth-method";
+import { fireSensory } from "@/lib/sensory/sensory-engine";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -46,8 +44,8 @@ const SUPABASE_CONFIGURED =
 
 async function signInWithGoogle() {
   if (!SUPABASE_URL) return;
-  // Always redirect back to the origin the user is actually on (localhost,
-  // tunnel, preview, etc.). The cookie/state is set on the same origin.
+  fireSensory("tap");
+  setLastAuthMethod("google");
   const origin = typeof window !== "undefined" ? window.location.origin : SITE_URL;
   const redirectTo = `${origin.replace(/\/$/, "")}/auth/callback`;
   const codeVerifier = generateCodeVerifier();
@@ -62,23 +60,6 @@ async function signInWithGoogle() {
   window.location.href = url.toString();
 }
 
-/**
- * Request a password reset THROUGH OUR SERVER, not straight to Supabase.
- *
- * This used to POST to `${SUPABASE_URL}/auth/v1/recover` from the browser.
- * Supabase handled it correctly, so nothing appeared broken — but it made
- * recovery the one auth flow that never crossed our backend, and so the only
- * one with no rate limit, no audit row, and no password policy. Login and
- * signup were moved server-side during Tier 2 hardening; this was missed.
- *
- * The server also decides the redirect target now. It was built here from
- * SITE_URL, which is a client-side value — and the link it decorates carries a
- * recovery session in its fragment.
- *
- * The response is deliberately identical for known and unknown addresses, so
- * there is nothing here to branch on: any error we surfaced differently would
- * hand back the account-enumeration oracle the server exists to close.
- */
 async function requestPasswordReset(email: string) {
   const res = await fetch(`${API_BASE}/identity/forgot-password`, {
     method: "POST",
@@ -86,19 +67,24 @@ async function requestPasswordReset(email: string) {
     body: JSON.stringify({ email }),
   });
   if (!res.ok) {
-    // 429 is the one case worth naming: it is actionable and it is about the
-    // caller, not about whether the address exists.
     if (res.status === 429) throw new Error("Too many reset requests. Please try again later.");
     throw new Error("Could not send the reset email. Please try again.");
   }
 }
 
-// P319 (D-330, D-303) & FU-L-085: what the product does, with no figure, time, unshipped AI promise or user base
-const FEATURES = [
-  { icon: BarChart3, label: "Reports", desc: "Revenue, expense and cash-flow reports" },
-  { icon: Users, label: "Full CRM", desc: "Pipeline, contacts & engagement" },
-  { icon: ShieldCheck, label: "Caribbean-Ready", desc: "TTD currency & local payments" },
-];
+async function requestMagicLink(email: string) {
+  const origin = typeof window !== "undefined" ? window.location.origin : SITE_URL;
+  const redirectTo = origin ? `${origin.replace(/\/$/, "")}/auth/callback` : undefined;
+  const res = await fetch(`${API_BASE}/identity/magic-link`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, ...(redirectTo ? { redirectTo } : {}) }),
+  });
+  if (!res.ok) {
+    if (res.status === 429) throw new Error("Too many sign-in link requests. Wait up to an hour and try again.");
+    throw new Error("Could not send the sign-in link. Please try again.");
+  }
+}
 
 export default function LoginForm() {
   const router = useRouter();
@@ -110,17 +96,13 @@ export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  // Sweep S5 (D-303): an expired or invalid verification link comes back to this same ?verified=1 with the failure in
-  // the fragment (#error=...&error_code=...); then nothing was verified, so the page says the link did not work (an
-  // unverified sign-in then offers a new link) instead of "Email verified!". The fragment is never sent to the server:
-  // this holds because /auth/login is statically prerendered and LoginForm (useSearchParams, inside page.tsx's
-  // Suspense) renders in the browser only. If the route ever becomes dynamic (headers(), cookies(), a nonce), move this
-  // check into an effect so the server HTML cannot say "Email verified!" for a failed link.
+
   const verifyLinkFailed = useMemo(() => {
     if (!verified || typeof window === "undefined") return false;
     const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     return fragment.has("error") || fragment.has("error_code");
   }, [verified]);
+
   const [error, setError] = useState<string | null>(
     verifyLinkFailed ? "That verification link didn't work. It may have expired: sign in to get a new one." : null,
   );
@@ -131,15 +113,15 @@ export default function LoginForm() {
       : null;
   const [banner, setBanner] = useState<string | null>(initialBanner);
   const [showPassword, setShowPassword] = useState(false);
-  const [mode, setMode] = useState<"login" | "forgot">("login");
+  const [mode, setMode] = useState<"login" | "magic" | "forgot">("login");
   const [resetSent, setResetSent] = useState(false);
+  const [magicLinkSent, setMagicLinkSent] = useState(false);
   const [needsVerification, setNeedsVerification] = useState(false);
-  // D-113 (W10-RISC-RESET): the password is refused after a security event until it is reset.
   const [resetRequired, setResetRequired] = useState(false);
   const [resending, setResending] = useState(false);
   const [resendNote, setResendNote] = useState<string | null>(null);
+  const lastMethod = useLastAuthMethod();
 
-  // Capture referral code from URL
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -156,6 +138,7 @@ export default function LoginForm() {
     setNeedsVerification(false);
     setResetRequired(false);
     setResendNote(null);
+
     if (mode === "forgot") {
       if (!email.trim()) { setError("Enter your email address."); return; }
       setLoading(true);
@@ -168,10 +151,28 @@ export default function LoginForm() {
       } finally { setLoading(false); }
       return;
     }
+
+    if (mode === "magic") {
+      if (!email.trim()) { setError("Enter your email address."); return; }
+      setLoading(true);
+      try {
+        if (!SUPABASE_CONFIGURED) throw new Error("Email sign-in links aren't configured yet — sign in with your password instead.");
+        await requestMagicLink(email.trim());
+        setLastAuthMethod("magic_link");
+        fireSensory("confirm");
+        setMagicLinkSent(true);
+      } catch (err: unknown) {
+        fireSensory("warning");
+        setError(err instanceof Error ? err.message : "Failed to send sign-in link");
+      } finally { setLoading(false); }
+      return;
+    }
+
     setLoading(true);
     try {
       const result = await identityLogin({ email, password });
       if (result.error || !result.data?.accessToken) {
+        fireSensory("warning");
         applyLoginError(result.error);
         return;
       }
@@ -181,10 +182,9 @@ export default function LoginForm() {
       if (result.data.refreshToken) {
         setStoredRefreshToken(result.data.refreshToken);
       }
+      setLastAuthMethod("email");
       const draft = JSON.parse(window.localStorage.getItem("kf_profile_draft") || "{}");
       const referralCode = window.localStorage.getItem("kf_referral_code") || undefined;
-      // Bootstrap answers with the oldest owned business and stores it; keep
-      // the business this browser had chosen when it is still a membership.
       const previousBusinessId = getStoredBusinessId();
       const bootstrap = await bootstrapIdentity({
         email, firstName: draft.firstName, lastName: draft.lastName,
@@ -196,9 +196,11 @@ export default function LoginForm() {
         if (!bootstrap.data.isNewBusiness) await restoreBusinessChoice(previousBusinessId);
       } else if (bootstrap.error) { throw new Error(bootstrap.error); }
       else { throw new Error("Could not create workspace. Please try again."); }
+      fireSensory("confirm");
       router.push(fromPath);
-    } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "Login failed");
+    } catch (err: unknown) {
+      fireSensory("warning");
+      setError(err instanceof Error ? err.message : "Login failed");
     } finally { setLoading(false); }
   };
 
@@ -214,7 +216,6 @@ export default function LoginForm() {
         setError("That email and password don't match. Try again.");
         return;
       case "rate_limited":
-        // P319 R2: the sign-in throttle windows are 15 minutes (auth-security.service.ts LOGIN_IP, LOGIN_EMAIL).
         setError("Too many attempts. Wait up to 15 minutes and try again.");
         return;
       case "signin_unavailable":
@@ -224,9 +225,6 @@ export default function LoginForm() {
       case "signin_failed":
         setError("Sign in failed. Please try again.");
         return;
-      // D-113 (W10-RISC-RESET; review CR-W9RPC-2): after a security event the
-      // server refuses a password sign-in until the password is reset through
-      // KEYFLOW. Say so, with a link into the existing reset flow below.
       case "password_reset_required":
         setResetRequired(true);
         setError("Password reset required after a security event. Reset your password to sign in with it again, or continue with Google.");
@@ -242,7 +240,6 @@ export default function LoginForm() {
     try {
       const res = await identityResendVerification(email.trim());
       if (res.status === 429 || res.rawError?.code === "rate_limited") {
-        // P319 R3: the server's 429 says "a few minutes"; this throttle's windows are 60 minutes (auth-security.service.ts RESEND_IP, RESEND_EMAIL).
         setResendNote("Too many attempts. Wait up to an hour and try again.");
       } else if (res.error) {
         setResendNote(res.error);
@@ -257,251 +254,279 @@ export default function LoginForm() {
     } finally { setResending(false); }
   };
 
+  const heading =
+    mode === "forgot"
+      ? (resetSent ? "Check your inbox" : "Reset password")
+      : mode === "magic"
+        ? (magicLinkSent ? "Check your inbox" : "Email sign-in link")
+        : "Welcome back";
+
+  const subheading =
+    mode === "forgot"
+      ? (resetSent ? "We sent you a password reset link" : "Enter your email to receive a reset link")
+      : mode === "magic"
+        ? (magicLinkSent ? "We sent you a sign-in link" : "Enter your email to receive a sign-in link")
+        : "Sign in to your workspace";
+
+  const showInboxConfirmation = (mode === "forgot" && resetSent) || (mode === "magic" && magicLinkSent);
+
   return (
-    <div className="min-h-screen flex bg-[hsl(20_14%_4%)] relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-60 -right-60 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,hsl(24_95%_53%/0.12),transparent_70%)]" />
-        <div className="absolute -bottom-60 -left-60 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,hsl(173_58%_39%/0.08),transparent_70%)]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,hsl(24_95%_53%/0.04),transparent_60%)]" />
+    <AuthShell
+      headlineTop="Your business,"
+      headlineAccent="in one place."
+      subtitle="The AI-powered operating system built for Caribbean businesses."
+    >
+      <div className="text-center mb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[hsl(30_20%_98%)]">
+          {heading}
+        </h1>
+        <p className="text-sm mt-1.5 text-[hsl(30_12%_58%)]">
+          {subheading}
+        </p>
       </div>
 
-      <div className="hidden lg:flex flex-col justify-center flex-1 relative z-10 px-12 xl:px-20">
-        <div className="animate-kf-slide-in-left">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gradient-to-br from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)]">
-              <Layers className="w-5.5 h-5.5 text-white" />
+      <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[hsl(20_12%_7%/0.9)] backdrop-blur-2xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+        <div
+          aria-hidden="true"
+          className="h-px w-full bg-gradient-to-r from-transparent via-[hsl(24_95%_55%/0.5)] to-transparent"
+        />
+
+        {showInboxConfirmation ? (
+          <div className="p-6 flex flex-col items-center gap-5 animate-kf-slide-in-up-sm">
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-[hsl(24_95%_53%/0.12)] border border-[hsl(24_95%_53%/0.25)]">
+              <Mail className="w-7 h-7 text-[hsl(24_95%_58%)]" aria-hidden="true" />
             </div>
-            <span className="text-xl font-bold text-[hsl(30_20%_98%)]">KeyFlowOS</span>
-          </div>
-
-          <h2 className="text-4xl xl:text-5xl font-bold leading-tight mb-4">
-            <span className="text-[hsl(30_20%_98%)]">Your business,</span>
-            <br />
-            <span className="bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] bg-clip-text text-transparent">in one place.</span>
-          </h2>
-          <p className="text-[hsl(30_10%_55%)] text-lg max-w-md mb-10 leading-relaxed">
-            {/* P319 R1 (D-337, D-303): what the product is, with no autopilot claim */}
-            The AI-powered operating system built for Caribbean businesses.
-          </p>
-
-          <div className="grid grid-cols-2 gap-4 max-w-lg">
-            {FEATURES.map(({ icon: Icon, label, desc }, i) => (
-              <div
-                key={label}
-                className={`flex items-start gap-3 p-3.5 rounded-xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm animate-kf-slide-in-up-sm animate-kf-delay-${Math.min(i + 3, 6)}`}
-              >
-                <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[hsl(24_95%_53%/0.1)] flex-shrink-0">
-                  <Icon className="w-4.5 h-4.5 text-[hsl(24_95%_53%)]" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[hsl(30_20%_98%)]">{label}</p>
-                  <p className="text-xs text-[hsl(30_10%_50%)] mt-0.5">{desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="flex-1 lg:max-w-[520px] flex items-center justify-center relative z-10 px-5 py-8">
-        <div className="w-full max-w-[400px] animate-kf-slide-in-up animate-kf-delay-1">
-          <div className="lg:hidden flex items-center gap-2.5 mb-8 justify-center">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)]">
-              <Layers className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-lg font-bold text-[hsl(30_20%_98%)]">KeyFlowOS</span>
-          </div>
-
-          <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold text-[hsl(30_20%_98%)]">
-              {mode === "forgot" ? (resetSent ? "Check your inbox" : "Reset password") : "Welcome back"}
-            </h1>
-            <p className="text-sm mt-1.5 text-[hsl(30_10%_55%)]">
-              {mode === "forgot"
-                ? (resetSent ? "We sent you a password reset link" : "Enter your email to receive a reset link")
-                : "Sign in to your workspace"}
+            <p className="text-sm text-center text-[hsl(30_12%_64%)] leading-relaxed">
+              {mode === "magic" ? (
+                <>
+                  If an account exists for <span className="font-semibold text-[hsl(24_95%_58%)]">{email}</span>, you will receive a sign-in link.
+                </>
+              ) : (
+                <>
+                  If an account exists for <span className="font-semibold text-[hsl(24_95%_58%)]">{email}</span>, you will receive a password reset link.
+                </>
+              )}
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("login");
+                setResetSent(false);
+                setMagicLinkSent(false);
+                setError(null);
+              }}
+              suppressHydrationWarning
+              className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-all"
+            >
+              Back to sign in
+            </button>
           </div>
-
-          <div className="relative">
-            {mode === "forgot" && resetSent ? (
-              <div className="rounded-2xl p-6 flex flex-col items-center gap-5 border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl animate-kf-slide-in-up-sm">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center bg-[hsl(24_95%_53%/0.1)]">
-                  <Mail className="w-7 h-7 text-[hsl(24_95%_53%)]" />
-                </div>
-                <p className="text-sm text-center text-[hsl(30_10%_55%)]">
-                  If an account exists for <span className="font-semibold text-[hsl(24_95%_53%)]">{email}</span>, you will receive a password reset link.
-                </p>
+        ) : (
+          <form onSubmit={onSubmit} className="p-6 flex flex-col gap-4 animate-kf-slide-in-up-sm">
+            {/* Google / Gmail 1-tap sign-in right up front */}
+            {mode === "login" && SUPABASE_CONFIGURED && (
+              <>
                 <button
                   type="button"
-                  onClick={() => { setMode("login"); setResetSent(false); setError(null); }}
+                  onClick={signInWithGoogle}
                   suppressHydrationWarning
-                  className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 transition-colors"
+                  className="relative w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm bg-white text-gray-800 hover:bg-gray-100 transition-colors shadow-sm"
                 >
-                  Back to sign in
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={onSubmit}
-                className="rounded-2xl p-6 flex flex-col gap-4 border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl animate-kf-slide-in-up-sm"
-              >
-                <div className="flex flex-col gap-3 overflow-hidden">
-                  {banner && (
-                    <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 animate-kf-slide-in-up-sm">
-                      <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                      {banner}
-                    </div>
-                  )}
-                  {error && (
-                    <div className="flex flex-col gap-2 px-3.5 py-2.5 rounded-xl text-sm bg-red-500/10 text-red-400 border border-red-500/20 animate-kf-slide-in-up-sm">
-                      <div className="flex items-center gap-2.5">
-                        <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                        <span className="flex-1">{error}</span>
-                      </div>
-                      {error?.toLowerCase().includes("don't match") && (
-                        <div className="pl-6.5">
-                          <Link
-                            href="/auth/signup"
-                            className="text-xs font-medium text-[hsl(24_95%_63%)] hover:text-[hsl(24_95%_73%)] transition-colors"
-                          >
-                            Don&apos;t have an account? Create one →
-                          </Link>
-                        </div>
-                      )}
-                      {resetRequired && (
-                        <div className="pl-6.5">
-                          <button
-                            type="button"
-                            onClick={() => { setMode("forgot"); setError(null); setBanner(null); setResetRequired(false); }}
-                            suppressHydrationWarning
-                            className="text-xs font-medium text-[hsl(24_95%_63%)] hover:text-[hsl(24_95%_73%)] transition-colors"
-                          >
-                            Reset your password →
-                          </button>
-                        </div>
-                      )}
-                      {needsVerification && (
-                        <div className="flex flex-col gap-1 pl-6.5">
-                          <button
-                            type="button"
-                            onClick={handleResendVerification}
-                            disabled={resending}
-                            suppressHydrationWarning
-                            className="self-start text-xs font-medium text-[hsl(24_95%_63%)] hover:text-[hsl(24_95%_73%)] disabled:opacity-50 transition-colors flex items-center gap-1.5"
-                          >
-                            {resending ? <><Loader2 className="w-3 h-3 animate-spin" /> Sending...</> : "Resend verification email"}
-                          </button>
-                          {resendNote && (
-                            <span className="text-xs text-[hsl(30_10%_60%)]">{resendNote}</span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-[hsl(30_10%_55%)]">Email</label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_35%)]" />
-                    <input
-                      required type="email" value={email} autoComplete="email"
-                      onChange={(e) => setEmail(e.target.value)}
-                      suppressHydrationWarning
-                      className="w-full pl-10 pr-3 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
-                      placeholder="you@example.com"
-                    />
-                  </div>
-                </div>
-
-                {mode === "login" && (
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center justify-between">
-                      <label className="text-xs font-medium text-[hsl(30_10%_55%)]">Password</label>
-                      <button type="button" onClick={() => { setMode("forgot"); setError(null); setBanner(null); }}
-                        suppressHydrationWarning
-                        className="text-xs text-[hsl(24_95%_53%)] hover:text-[hsl(24_95%_63%)] transition-colors">
-                        Forgot password?
-                      </button>
-                    </div>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_35%)]" />
-                      <input
-                        required type={showPassword ? "text" : "password"} value={password} autoComplete="current-password"
-                        onChange={(e) => setPassword(e.target.value)}
-                        suppressHydrationWarning
-                        className="w-full pl-10 pr-12 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.08] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_30%)] focus:border-[hsl(24_95%_53%/0.5)] focus:ring-1 focus:ring-[hsl(24_95%_53%/0.25)]"
-                        placeholder="Enter your password"
-                      />
-                      <button type="button" onClick={() => setShowPassword((p) => !p)}
-                        suppressHydrationWarning
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(30_10%_50%)] hover:text-[hsl(30_10%_70%)] transition-colors">
-                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                <button
-                  type="submit" disabled={loading}
-                  suppressHydrationWarning
-                  className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
-                >
-                  {loading ? (
-                    <><Loader2 className="w-4 h-4 animate-spin" />{mode === "forgot" ? "Sending..." : "Signing in..."}</>
-                  ) : (
-                    <>{mode === "forgot" ? "Send reset link" : "Sign in"}<ArrowRight className="w-4 h-4" /></>
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                  </svg>
+                  <span>Continue with Google</span>
+                  {lastMethod === "google" && (
+                    <span className="rounded-full bg-[hsl(24_95%_53%/0.14)] px-2 py-0.5 text-[10px] font-semibold text-[hsl(21_90%_38%)]">
+                      Last used
+                    </span>
                   )}
                 </button>
 
-                {mode === "forgot" && (
-                  <button type="button" onClick={() => { setMode("login"); setError(null); }}
-                    suppressHydrationWarning
-                    className="flex items-center justify-center gap-1.5 text-sm text-[hsl(30_10%_55%)] hover:text-[hsl(30_10%_70%)] transition-colors">
-                    <ArrowLeft className="w-3.5 h-3.5" /> Back to sign in
-                  </button>
-                )}
-
-                {mode === "login" && SUPABASE_CONFIGURED && (
-                  <>
-                    <div className="flex items-center gap-3 my-1">
-                      <div className="flex-1 h-px bg-white/[0.06]" />
-                      <span className="text-xs text-[hsl(30_10%_30%)]">or</span>
-                      <div className="flex-1 h-px bg-white/[0.06]" />
-                    </div>
-
-                    <button type="button" onClick={signInWithGoogle}
-                      suppressHydrationWarning
-                      className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl font-medium text-sm bg-white text-gray-700 hover:bg-gray-50 transition-colors">
-                      <svg className="w-5 h-5" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                      </svg>
-                      Continue with Google
-                    </button>
-                  </>
-                )}
-
-                {mode === "login" && (
-                  <p className="text-center text-sm text-[hsl(30_10%_55%)]">
-                    New to KeyFlowOS?{" "}
-                    <Link href="/auth/signup" className="font-medium text-[hsl(24_95%_53%)] hover:text-[hsl(24_95%_63%)] transition-colors">
-                      Create your workspace
-                    </Link>
-                  </p>
-                )}
-              </form>
+                <div className="flex items-center gap-3 my-0.5">
+                  <div className="flex-1 h-px bg-white/[0.08]" />
+                  <span className="text-xs text-[hsl(30_10%_42%)]">or</span>
+                  <div className="flex-1 h-px bg-white/[0.08]" />
+                </div>
+              </>
             )}
-          </div>
 
-          <p className="text-center text-xs mt-6 text-[hsl(30_10%_25%)]">
-            KeyFlowOS — Your business, in one place.
-          </p>
-        </div>
+            <div className="flex flex-col gap-3 overflow-hidden">
+              {banner && (
+                <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 animate-kf-slide-in-up-sm">
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  {banner}
+                </div>
+              )}
+              {error && (
+                <div className="flex flex-col gap-2 px-3.5 py-2.5 rounded-xl text-sm bg-red-500/10 text-red-400 border border-red-500/20 animate-kf-slide-in-up-sm">
+                  <div className="flex items-center gap-2.5">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span className="flex-1">{error}</span>
+                  </div>
+                  {error.toLowerCase().includes("don't match") && (
+                    <div className="pl-6.5">
+                      <Link
+                        href="/auth/signup"
+                        className="text-xs font-medium text-[hsl(24_95%_63%)] hover:text-[hsl(24_95%_73%)] transition-colors"
+                      >
+                        Don&apos;t have an account? Create one →
+                      </Link>
+                    </div>
+                  )}
+                  {resetRequired && (
+                    <div className="pl-6.5">
+                      <button
+                        type="button"
+                        onClick={() => { setMode("forgot"); setError(null); setBanner(null); setResetRequired(false); }}
+                        suppressHydrationWarning
+                        className="text-xs font-medium text-[hsl(24_95%_63%)] hover:text-[hsl(24_95%_73%)] transition-colors"
+                      >
+                        Reset your password →
+                      </button>
+                    </div>
+                  )}
+                  {needsVerification && (
+                    <div className="flex flex-col gap-1 pl-6.5">
+                      <button
+                        type="button"
+                        onClick={handleResendVerification}
+                        disabled={resending}
+                        suppressHydrationWarning
+                        className="self-start text-xs font-medium text-[hsl(24_95%_63%)] hover:text-[hsl(24_95%_73%)] disabled:opacity-50 transition-colors flex items-center gap-1.5"
+                      >
+                        {resending ? <><Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" /> Sending...</> : "Resend verification email"}
+                      </button>
+                      {resendNote && (
+                        <span className="text-xs text-[hsl(30_10%_60%)]">{resendNote}</span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-medium text-[hsl(30_12%_62%)]">Email</label>
+                {mode === "login" && lastMethod === "email" && (
+                  <span className="rounded-full border border-[hsl(24_95%_53%/0.28)] bg-[hsl(24_95%_53%/0.1)] px-2 py-0.5 text-[10px] font-medium text-[hsl(24_95%_66%)]">
+                    Last used
+                  </span>
+                )}
+              </div>
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_42%)]" aria-hidden="true" />
+                <input
+                  required type="email" value={email} autoComplete="email"
+                  onChange={(e) => setEmail(e.target.value)}
+                  suppressHydrationWarning
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.09] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_38%)] focus:border-[hsl(24_95%_53%/0.6)] focus:ring-2 focus:ring-[hsl(24_95%_53%/0.2)]"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+
+            {mode === "login" && (
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-medium text-[hsl(30_12%_62%)]">Password</label>
+                  <button
+                    type="button"
+                    onClick={() => { setMode("forgot"); setError(null); setBanner(null); }}
+                    suppressHydrationWarning
+                    className="text-xs text-[hsl(24_95%_58%)] hover:text-[hsl(24_95%_68%)] transition-colors"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <div className="relative">
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(30_10%_42%)]" aria-hidden="true" />
+                  <input
+                    required type={showPassword ? "text" : "password"} value={password} autoComplete="current-password"
+                    onChange={(e) => setPassword(e.target.value)}
+                    suppressHydrationWarning
+                    className="w-full pl-10 pr-12 py-2.5 rounded-xl text-sm outline-none transition-colors bg-white/[0.03] border border-white/[0.09] text-[hsl(30_20%_98%)] placeholder:text-[hsl(30_10%_38%)] focus:border-[hsl(24_95%_53%/0.6)] focus:ring-2 focus:ring-[hsl(24_95%_53%/0.2)]"
+                    placeholder="Enter your password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((p) => !p)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    suppressHydrationWarning
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(30_10%_52%)] hover:text-[hsl(30_10%_78%)] transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              suppressHydrationWarning
+              className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] hover:brightness-110 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                  {mode === "login" ? "Signing in..." : "Sending..."}
+                </>
+              ) : (
+                <>
+                  {mode === "forgot"
+                    ? "Send reset link"
+                    : mode === "magic"
+                      ? "Send sign-in link"
+                      : "Sign in"}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </>
+              )}
+            </button>
+
+            {mode === "login" && SUPABASE_CONFIGURED && (
+              <button
+                type="button"
+                onClick={() => { setMode("magic"); setError(null); setBanner(null); }}
+                suppressHydrationWarning
+                className="w-full py-2.5 px-4 rounded-xl text-xs font-medium text-[hsl(30_14%_78%)] border border-white/[0.08] bg-white/[0.025] hover:bg-white/[0.05] hover:border-white/[0.15] transition-colors flex items-center justify-center gap-2"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[hsl(173_60%_52%)]" aria-hidden="true" />
+                <span>Email me a sign-in link</span>
+                {lastMethod === "magic_link" && (
+                  <span className="rounded-full border border-[hsl(173_58%_39%/0.35)] bg-[hsl(173_58%_39%/0.12)] px-2 py-0.5 text-[10px] text-[hsl(173_60%_58%)]">
+                    Last used
+                  </span>
+                )}
+              </button>
+            )}
+
+            {(mode === "forgot" || mode === "magic") && (
+              <button
+                type="button"
+                onClick={() => { setMode("login"); setError(null); }}
+                suppressHydrationWarning
+                className="flex items-center justify-center gap-1.5 text-sm text-[hsl(30_12%_58%)] hover:text-[hsl(30_14%_82%)] transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Back to sign in
+              </button>
+            )}
+
+            {mode === "login" && (
+              <p className="text-center text-sm text-[hsl(30_12%_58%)] pt-1">
+                New to KeyFlowOS?{" "}
+                <Link href="/auth/signup" className="font-medium text-[hsl(24_95%_58%)] hover:text-[hsl(24_95%_68%)] transition-colors">
+                  Create your workspace
+                </Link>
+              </p>
+            )}
+          </form>
+        )}
       </div>
-    </div>
+    </AuthShell>
   );
 }

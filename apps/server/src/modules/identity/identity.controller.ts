@@ -36,7 +36,7 @@ import { keyDisabled } from '../../core/config/env';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SignupDto, ResendVerificationDto } from './dto/signup.dto';
 import { LoginDto } from './dto/login.dto';
-import { ForgotPasswordDto, ResetPasswordDto } from './dto/password-reset.dto';
+import { ForgotPasswordDto, MagicLinkDto, ResetPasswordDto } from './dto/password-reset.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { BusinessContextService } from './business-context.service';
@@ -758,6 +758,55 @@ export class IdentityController {
     return {
       status: 'sent',
       message: 'If that email has an account, a reset link is on its way.',
+    };
+  }
+
+  /**
+   * Server-proxied passwordless sign-in link (magic link).
+   *
+   * Mirrors `forgot-password`'s Tier-2 security invariants: rate-limited per IP
+   * and per email, validated against `allowedCorsOrigins()` so it can never be
+   * abused as an open redirect, audited in `AuthAuditLog`, and strictly
+   * anti-enumeration (returns an identical response whether or not the address
+   * has an account, with `shouldCreateUser: false` upstream).
+   */
+  @Public('Passwordless email sign-in link request (anti-enumeration, rate-limited)')
+  @Post('magic-link')
+  async requestMagicLink(
+    @Body() body: MagicLinkDto,
+    @Req() req: Request,
+  ) {
+    const ip = this.clientIp(req);
+    const ua = this.clientUa(req);
+    const email = body.email.trim().toLowerCase();
+
+    try {
+      await this.authSec.enforce(AuthSecurityService.RULES.MAGIC_LINK_IP, ip);
+      await this.authSec.enforce(AuthSecurityService.RULES.MAGIC_LINK_EMAIL, email);
+    } catch (rateErr) {
+      await this.authSec.audit({
+        event: 'rate_limited', outcome: 'rate_limited', email, ip, userAgent: ua, reason: 'magic_link',
+      });
+      throw rateErr;
+    }
+
+    const allowed = allowedCorsOrigins();
+    if (allowed.length === 0) {
+      throw new BadRequestException(
+        'No allowed origin is configured; set APP_URL or NEXT_PUBLIC_SITE_URL before using sign-in links',
+      );
+    }
+    const requested = body.redirectTo ?? `${allowed[0].replace(/\/$/, '')}/auth/callback`;
+    this.passwordSvc.assertSafeRedirect(requested, allowed);
+
+    await this.passwordSvc.requestMagicLink(email, requested);
+    await this.authSec.audit({
+      event: 'magic_link_requested', outcome: 'success', email, ip, userAgent: ua,
+    });
+
+    return {
+      status: 'sent',
+      message: 'If that email has an account, a sign-in link is on its way.',
     };
   }
 

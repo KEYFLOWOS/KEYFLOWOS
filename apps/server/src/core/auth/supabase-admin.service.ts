@@ -317,6 +317,28 @@ export class SupabaseAdminService {
   }
 
   /**
+   * Ask Supabase to email a passwordless sign-in magic link to an EXISTING account.
+   *
+   * `shouldCreateUser: false` prevents login-surface magic-link requests from
+   * silently provisioning phantom accounts for typos or enumeration probes.
+   * Returns void deliberately — errors are logged, never thrown, so callers
+   * cannot tell a registered email from an unregistered one.
+   */
+  async sendMagicLinkEmail(email: string, redirectTo: string): Promise<void> {
+    const client = this.getClient();
+    const { error } = await client.auth.signInWithOtp({
+      email: email.trim().toLowerCase(),
+      options: {
+        emailRedirectTo: redirectTo,
+        shouldCreateUser: false,
+      },
+    });
+    if (error) {
+      this.logger.warn(`sendMagicLinkEmail failed: ${error.message}`);
+    }
+  }
+
+  /**
    * Set a user's password directly.
    *
    * Used to complete a recovery once the new password has cleared the server's

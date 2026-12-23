@@ -260,6 +260,23 @@ export class IdentityPasswordService {
   }
 
   /**
+   * Request a passwordless sign-in link for an existing account.
+   *
+   * ALWAYS resolves identically whether or not the address is registered, so
+   * this route cannot be used as an account-enumeration oracle.
+   */
+  async requestMagicLink(email: string, redirectTo: string): Promise<void> {
+    const normalized = email.trim().toLowerCase();
+    try {
+      await this.admin.sendMagicLinkEmail(normalized, redirectTo);
+    } catch (err) {
+      this.logger.warn(
+        `Magic link request failed for a supplied address: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  /**
    * Complete a recovery: verify the token, vet the password, then set it.
    *
    * `accessToken` is the session Supabase puts in the recovery link's fragment.
