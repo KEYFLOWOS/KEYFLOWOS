@@ -202,12 +202,12 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
     showHalos: true,
   },
   stage: {
-    pedestalEnabled: true,
+    pedestalEnabled: false,
     pedestalY: -2.18,
     hoverAmplitude: 0.09,
-    bloomIntensity: 0.46,
-    bloomThreshold: 1.12,
-    cameraDistance: 6.2,
+    bloomIntensity: 0.52,
+    bloomThreshold: 1.04,
+    cameraDistance: 5.4,
     fov: 44,
     explodeSpread: 1.0,
   },
@@ -230,8 +230,8 @@ export interface KeyAvatarPreset {
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
     id: "v4-5d-dimensional-rift",
-    name: "Version 4 — 5D Dimensional Rift",
-    tagline: "Sculpted C60 Fullerene glass dome · Inner crystal sanctum · Layered wavy iridescent 5D soul keyhole",
+    name: "Pure 5D Keyhole Rift",
+    tagline: "Zero outer clutter — only the pitch-black Keyhole Rift, undulating 5D soul waves & inner crystal core",
     config: DEFAULT_KEY_AVATAR_CONFIG,
   },
   {
