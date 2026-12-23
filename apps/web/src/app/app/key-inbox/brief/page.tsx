@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 import {
@@ -27,6 +27,7 @@ import {
   fetchLatestInboxIntelligence,
   generateInboxIntelligence,
 } from "@/lib/api/key-inbox";
+import { ChatDigestRuleProposalsPanel } from "./chat-digest-rule-proposals-panel";
 
 const SCOPE_LABELS: Record<IntelligenceScope, string> = {
   DAILY: "Daily",
@@ -184,7 +185,7 @@ export default function KeyInboxBriefPage() {
   const [loading, setLoading] = useState(() => !!businessId);
   const [generating, setGenerating] = useState(false);
 
-  const fetchReport = async (signal?: AbortSignal) => {
+  const fetchReport = useCallback(async (signal?: AbortSignal) => {
     if (!businessId) return;
     const res = await fetchLatestInboxIntelligence(businessId, scope);
     if (signal?.aborted) return;
@@ -199,7 +200,7 @@ export default function KeyInboxBriefPage() {
       setReport(res.data);
     }
     setLoading(false);
-  };
+  }, [businessId, scope]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -524,6 +525,8 @@ export default function KeyInboxBriefPage() {
           )}
         </div>
       )}
+
+      <ChatDigestRuleProposalsPanel businessId={businessId} />
     </div>
   );
 }
