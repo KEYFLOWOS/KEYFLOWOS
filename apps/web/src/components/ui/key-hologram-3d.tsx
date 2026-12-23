@@ -200,7 +200,7 @@ function createDimensionalRiftKeyholeMaterial(
         float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.3 + w3) * 42.0 - t * 2.9 + 1.5)), 6.0);
         float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.7) * 68.0 - t * 4.6 + 3.1)), 8.0);
 
-        float radialEnv = exp(-outerD * 3.4) * smoothstep(0.0, 0.03, outerD);
+        float radialEnv = exp(-outerD * 2.85) * smoothstep(0.0, 0.025, outerD);
         float flicker = 0.9 + 0.1 * sin(t * 6.4 + angle * 3.0);
 
         // Iridescent 5D palette: ivory-gold inner ripples -> ultraviolet mid -> electric teal outer aura
@@ -352,7 +352,7 @@ function GeodesicRiftAssembly({
           onClickPortal();
         }}
       >
-        <planeGeometry args={[2.35, 2.35]} />
+        <planeGeometry args={[2.75, 2.75]} />
       </mesh>
 
       {/* 2. DEDICATED INNER OPTICAL-GLASS CRYSTAL CORE */}

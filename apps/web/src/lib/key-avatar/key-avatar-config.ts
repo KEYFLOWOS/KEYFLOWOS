@@ -162,7 +162,7 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
     glassTintOpacity: 0.52,
   },
   dome: {
-    enabled: true,
+    enabled: false,
     radius: 1.96,
     petalCount: 6,
     petalRadius: 1.0,
@@ -231,7 +231,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
     id: "v4-5d-dimensional-rift",
     name: "Pure 5D Keyhole Rift",
-    tagline: "Zero outer clutter — only the pitch-black Keyhole Rift, undulating 5D soul waves & inner crystal core",
+    tagline: "Zero glass globe — only the pitch-black Keyhole Rift & spiraling glowing 5D Flower-of-Life waves in pure space",
     config: DEFAULT_KEY_AVATAR_CONFIG,
   },
   {
@@ -242,6 +242,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
       ...DEFAULT_KEY_AVATAR_CONFIG,
       presetId: "v3-magnetic-event-horizon",
       renderStyle: "singularity-door",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: true },
       useCustomPalette: true,
       palette: {
         primary: "#ff9b2e",
@@ -266,6 +267,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
       ...DEFAULT_KEY_AVATAR_CONFIG,
       presetId: "v1-direction1-gargantua",
       renderStyle: "singularity-door",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: true },
       useCustomPalette: false,
       palette: { ...MOOD_PALETTES.amber },
       singularity: {
@@ -284,6 +286,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
       ...DEFAULT_KEY_AVATAR_CONFIG,
       presetId: "electric-lotus-5d",
       renderStyle: "electric-lotus",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: true },
       useCustomPalette: false,
       palette: { ...MOOD_PALETTES.amber },
     },
