@@ -1,0 +1,421 @@
+{
+ "schema": "peopleworks.atlas.depth-reopen-scope.v1",
+ "scopeId": "CL-DEPTH-REOPEN-D69-r1",
+ "ownerDecision": "LC-D69b",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261223-D69-r1.json",
+ "decisionTimestampUtc": "2026-12-23T05:15:00Z",
+ "decisionText": "Depth stays open for the Claude lane for 14 more codes, in batches of 2 (D307-D313): the next pilot jobs (Med Domain, CHS, doctors' and dental offices, Continental HVAC) and the top-reach jobs, with at least one code for each sector the owner named; any further depth needs a new owner ruling.",
+ "ownerApproval": {
+  "list": "LC-D69e",
+  "breadthAdmissions": "LC-D69f",
+  "recorded": "owner live session 2026-12-23 (America/Port_of_Spain)"
+ },
+ "lane": "Claude",
+ "program": "LC-D36",
+ "batchPrefix": "CL-ONET-",
+ "rules": [
+  "Approved by the owner live 2026-12-23 (LC-D69e: \"Approve all 14 (Recommended)\"; LC-D69f: \"Yes, add all 9 (Recommended)\").",
+  "tools/atlas_state.py pins this file by sha256 (LC_D69_SCOPE_SHA256); any edit grants nothing until the code pin changes with a new owner ruling.",
+  "A depth entry (or an LC-D36 breadth entry) of a batch listed here counts only if: the ledger is dated at or after decisionTimestampUtc; decisionFile is on the branch; ledger workerName and entry authorWorker are Claude and program is LC-D36; every review key and the attack audit run on a claude-* model; the code is listed under that batch (LC_D69_*). Everything else stays closed (LC_D52_DEPTH_CLOSED).",
+  "Every LC-D36 check (attack audit, two PASS reviews on different models, independence, review rounds) still applies unchanged.",
+  "LC-D69b/f breadth: an admitted entry in a D69 batch is allowed only for a code in breadthAdmissions, listed under that same batch with breadthAdmit true, with its depthCertified entry of the same batch in the same ledger; none of the 9 was ever reversed, so none carries a readmission (LC_D69F_*).",
+  "No code excluded for v1 (scope/V1-SCOPE-EXCLUSIONS.json, LC-D55b/LC-D69c) may be listed.",
+  "Exactly 2 codes per batch, in the order given: pilots first (MD/CHS, clinics, HVAC), then top reach."
+ ],
+ "selection": {
+  "pilotCrosswalkExhausted": "All 27 codes of scope/CL-PILOT-DEPTH-PRIORITY-20261208-r1.json are depth-certified (13 before LC-D68, 14 under LC-D68a), so 'next pilot jobs' extends the crosswalk to the LC-D57a wave-1 businesses (Med Domain, CHS, doctors' offices) and wave 2 (Continental HVAC).",
+  "topReach": "Build list /home/user/work/buildlist (LC-D67b(1), 900 lean dossiers): reach = distinct top-100 capabilities (DWAs) among the code's missing/partial rows; reachSum = sum of occupationsUnlocked over all its gap DWAs. Candidates: relevance tier A, not depth-certified, not postsecondary teachers (25-1xxx), not v1-excluded.",
+  "sectorsRule": "LC-D69d: every sector the owner named gets at least one code here (see DEPTH-SCOPE.md)."
+ },
+ "batches": [
+  {
+   "order": 1,
+   "batch": "D307",
+   "batchName": "CL-ONET-<YYYYMMDD>-D307-r<N>",
+   "phase": "MD+CHS",
+   "codes": [
+    {
+     "onetCode": "49-9062.00",
+     "title": "Medical Equipment Repairers",
+     "sectors": [
+      "Med Domain"
+     ],
+     "pilots": [
+      "MD"
+     ],
+     "relevance": {
+      "tier": "A",
+      "score": 58.2
+     },
+     "reach": {
+      "top100Capabilities": 4,
+      "reachSum": 313
+     },
+     "lean": true,
+     "why": "Next Med Domain job after the 27-code crosswalk: Med Domain rents, services and recalls medical equipment (LC-D57 CAP-RECALL-AND-MAINTENANCE-CADENCE, CAP-LOT-EXPIRY-UOM); tier A 58.2; build-list reach 4 top-100 capabilities.",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "29-1181.00",
+     "title": "Audiologists",
+     "sectors": [
+      "CHS (Caribbean Hearing Solutions)"
+     ],
+     "pilots": [
+      "CHS"
+     ],
+     "relevance": {
+      "tier": "B",
+      "score": 47.5
+     },
+     "reach": {
+      "top100Capabilities": 11,
+      "reachSum": 525
+     },
+     "lean": true,
+     "why": "CHS is an audiology and hearing-device practice (LC-D57a wave 1, PILOT-ROLLOUT-AND-CAPABILITIES.json); no CHS job holds a depth certificate yet; reach 11 top-100 capabilities, tied for the highest of any uncertified code.",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "batch": "D308",
+   "batchName": "CL-ONET-<YYYYMMDD>-D308-r<N>",
+   "phase": "MD-W1 clinics",
+   "codes": [
+    {
+     "onetCode": "29-1215.00",
+     "title": "Family Medicine Physicians",
+     "sectors": [
+      "Medicine, doctor and dental offices"
+     ],
+     "pilots": [
+      "CLINIC"
+     ],
+     "relevance": {
+      "tier": "A",
+      "score": 62.0
+     },
+     "reach": {
+      "top100Capabilities": 11,
+      "reachSum": 473
+     },
+     "lean": true,
+     "why": "Highest build-list reach of every uncertified tier-A code (11 top-100 capabilities, reach sum 473); doctors' offices are LC-D57a wave 1 (non-PHI operational scope only, LC-D57c).",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "29-1292.00",
+     "title": "Dental Hygienists",
+     "sectors": [
+      "Medicine, doctor and dental offices"
+     ],
+     "pilots": [
+      "CLINIC"
+     ],
+     "relevance": {
+      "tier": "A",
+      "score": 58.6
+     },
+     "reach": {
+      "top100Capabilities": 4,
+      "reachSum": 256
+     },
+     "lean": true,
+     "why": "Dental offices: tier A 58.6, reach 4 (recall cadence, bookings, invoicing); no dental job holds a depth certificate.",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "batch": "D309",
+   "batchName": "CL-ONET-<YYYYMMDD>-D309-r<N>",
+   "phase": "HVAC",
+   "codes": [
+    {
+     "onetCode": "49-9071.00",
+     "title": "Maintenance and Repair Workers, General",
+     "sectors": [
+      "Continental HVAC"
+     ],
+     "pilots": [
+      "HVAC"
+     ],
+     "relevance": {
+      "tier": "A",
+      "score": 66.5
+     },
+     "reach": {
+      "top100Capabilities": 4,
+      "reachSum": 278
+     },
+     "lean": true,
+     "why": "Next HVAC field job after the 27-code crosswalk (general maintenance and repair, the HVAC firm's second trade); tier A 66.5, reach 4.",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "43-6014.00",
+     "title": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+     "sectors": [
+      "Med Domain",
+      "Continental HVAC",
+      "CHS (Caribbean Hearing Solutions)",
+      "Medicine, doctor and dental offices"
+     ],
+     "pilots": [
+      "HVAC",
+      "MD",
+      "CHS",
+      "CLINIC"
+     ],
+     "relevance": {
+      "tier": "A",
+      "score": 84.6
+     },
+     "reach": {
+      "top100Capabilities": 3,
+      "reachSum": 366
+     },
+     "lean": true,
+     "why": "Front-office admin in every pilot business; tier A 84.6 (highest relevance of the 14); reach 3, reach sum 366.",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "batch": "D310",
+   "batchName": "CL-ONET-<YYYYMMDD>-D310-r<N>",
+   "phase": "top-reach",
+   "codes": [
+    {
+     "onetCode": "11-3071.00",
+     "title": "Transportation, Storage, and Distribution Managers",
+     "sectors": [
+      "Warehouse"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "A",
+      "score": 72.9
+     },
+     "reach": {
+      "top100Capabilities": 3,
+      "reachSum": 228
+     },
+     "lean": true,
+     "why": "Warehouse: tier A 72.9, reach 3 (inventory, ordering, supervision); BASELINE breadth, so no breadth admission needed; only 2 warehouse codes are depth-certified.",
+     "breadthStatus": "BASELINE"
+    },
+    {
+     "onetCode": "33-1091.00",
+     "title": "First-Line Supervisors of Security Workers",
+     "sectors": [
+      "Security"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "B",
+      "score": 54.0
+     },
+     "reach": {
+      "top100Capabilities": 6,
+      "reachSum": 614
+     },
+     "lean": true,
+     "why": "Security: reach 6, reach sum 614 (the widest of any security code; rosters, incident records, supervision); no security job holds a depth certificate.",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "batch": "D311",
+   "batchName": "CL-ONET-<YYYYMMDD>-D311-r<N>",
+   "phase": "top-reach",
+   "codes": [
+    {
+     "onetCode": "43-3071.00",
+     "title": "Tellers",
+     "sectors": [
+      "Finance"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "A",
+      "score": 80.6
+     },
+     "reach": {
+      "top100Capabilities": 4,
+      "reachSum": 374
+     },
+     "lean": true,
+     "why": "Finance: tier A 80.6, reach 4 (cash, ledgers, customer records).",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    },
+    {
+     "onetCode": "11-3013.01",
+     "title": "Security Managers",
+     "sectors": [
+      "Security"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "A",
+      "score": 58.0
+     },
+     "reach": {
+      "top100Capabilities": 4,
+      "reachSum": 216
+     },
+     "lean": true,
+     "why": "Security management for SMB sites; tier A 58.0, reach 4; BASELINE breadth.",
+     "breadthStatus": "BASELINE"
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "batch": "D312",
+   "batchName": "CL-ONET-<YYYYMMDD>-D312-r<N>",
+   "phase": "sector",
+   "codes": [
+    {
+     "onetCode": "15-1252.00",
+     "title": "Software Developers",
+     "sectors": [
+      "Software"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "C",
+      "score": 39.0
+     },
+     "reach": {
+      "top100Capabilities": 0,
+      "reachSum": 179
+     },
+     "lean": true,
+     "why": "Software: the canonical software job; BASELINE breadth; no software code holds a depth certificate (tier C 39.0, reach 0 top-100: picked for the owner's sector list, not reach).",
+     "breadthStatus": "BASELINE"
+    },
+    {
+     "onetCode": "15-2051.00",
+     "title": "Data Scientists",
+     "sectors": [
+      "AI"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "C",
+      "score": 16.2
+     },
+     "reach": {
+      "top100Capabilities": 0,
+      "reachSum": 169
+     },
+     "lean": true,
+     "why": "AI: Data Scientists is the O*NET home of machine-learning work; ADMITTED breadth; no AI code holds depth (tier C 16.2: picked for the owner's sector list, not reach).",
+     "breadthStatus": "ADMITTED"
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "batch": "D313",
+   "batchName": "CL-ONET-<YYYYMMDD>-D313-r<N>",
+   "phase": "top-reach",
+   "codes": [
+    {
+     "onetCode": "11-3021.00",
+     "title": "Computer and Information Systems Managers",
+     "sectors": [
+      "Tech"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "A",
+      "score": 67.1
+     },
+     "reach": {
+      "top100Capabilities": 3,
+      "reachSum": 297
+     },
+     "lean": true,
+     "why": "Tech: Computer and Information Systems Managers, tier A 67.1, reach 3, the highest-reach tech code; BASELINE breadth.",
+     "breadthStatus": "BASELINE"
+    },
+    {
+     "onetCode": "43-9041.00",
+     "title": "Insurance Claims and Policy Processing Clerks",
+     "sectors": [
+      "Finance"
+     ],
+     "pilots": [],
+     "relevance": {
+      "tier": "A",
+      "score": 65.9
+     },
+     "reach": {
+      "top100Capabilities": 4,
+      "reachSum": 334
+     },
+     "lean": true,
+     "why": "Finance: insurance claims and policy processing, tier A 65.9, reach 4 (claims records, approvals, payer split, CAP-SPLIT-PAYER-AND-DUES).",
+     "breadthStatus": "NOT_ADMITTED: admitted with its depth entry in the same ledger (LC-D69f)",
+     "breadthAdmit": true
+    }
+   ]
+  }
+ ],
+ "codeCount": 14,
+ "breadthDecision": "LC-D69f",
+ "breadthAdmissions": [
+  {
+   "onetCode": "49-9062.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "29-1181.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "29-1215.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "29-1292.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "49-9071.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "43-6014.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "33-1091.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "43-3071.00",
+   "reversedIn": null
+  },
+  {
+   "onetCode": "43-9041.00",
+   "reversedIn": null
+  }
+ ]
+}

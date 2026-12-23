@@ -1,0 +1,62 @@
+{
+ "verdict": "HOLD",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "a58c00053bf2ac00d9c66c96365d3398684cc8c7dca46bb4229ce5903840f084",
+ "delta": {
+  "priorReview": "REVIEW-LC-D69-r1.json",
+  "round": 2,
+  "priorFindings": [
+   {
+    "id": "major-1 backdating",
+    "status": "PARTIALLY_FIXED",
+    "note": "appended backdated/untimestamped ledgers are refused; inserting before the pin still passes"
+   },
+   {
+    "id": "major-2 global lean at replay",
+    "status": "PARTIALLY_FIXED",
+    "note": "refused when appended; a backdated entry inserted before the pin still counts"
+   },
+   {
+    "id": "minor plastic surgeon",
+    "status": "FIXED"
+   },
+   {
+    "id": "minor breadth overlap",
+    "status": "FIXED"
+   },
+   {
+    "id": "minor alias lane",
+    "status": "FIXED"
+   },
+   {
+    "id": "minor anchors vs queue",
+    "status": "FIXED"
+   }
+  ]
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "class": "sweep (r1 major not closed)",
+   "file": "tools/atlas_state.py d69_anchor / is_d69",
+   "issue": "Only the pin's presence is checked, not what precedes it. A ledger dated 2026-12-23T05:00Z inserted before CL-ADMIT-20261223-A634-r1, or left in place with the pin moved after it, passes replay and --check (rc 0, no errors): lean cert of excluded 55-3016.00 (lean 901->902) and of unqueued PW-DISC-ffffffffffffffff (global 0->1). Admissions were caught only by A634's declared count (COUNT_DISAGREES).",
+   "fix": "Pin the historical prefix: every MANIFEST entry up to and including the anchor must be one of the 660 pinned (file, sha256) pairs, in their original order (a subsequence, so sandboxes can still drop ledgers). Add insert-before-pin and pin-moved tests."
+  },
+  {
+   "severity": "major",
+   "class": "regression (weakened older test)",
+   "file": "tests/test_orchestration.py add_ledger / t_stale",
+   "issue": "t_stale's undated ledger is now inserted before the pin, which makes replay fail with COUNT_DISAGREES on A634. It asserts only rc != 0, so with the staleness comparison in atlas_state --check disabled it still gets rc 1. The same ledger appended and dated 2026-12-24 gives rc 0, so the case no longer tests staleness. The helper also relies on the insert-before-pin hole and must change with that fix.",
+   "fix": "Date the synthetic ledgers from LC-D69 and append them (as the control does), or at least do so in t_stale; assert 'STATE_STALE' in the output."
+  }
+ ],
+ "checksRun": [
+  "patch sha256 matches; applied on fresh 19111fa clone (review2)",
+  "tools/prepush.sh: PREPUSH_OK",
+  "state diff vs 19111fa: v1 712, lean 901, depth 35, alias 74 and v2 unchanged",
+  "r1 reproductions appended: all refused",
+  "insert-before-pin and pin-moved-last probes: bypass reproduced for lean certificates",
+  "test_lc_d66.py: 36/36; diff is sandbox setup only, assertions unchanged, no weakening found",
+  "test_orchestration.py t_stale mutation: vacuous pass confirmed"
+ ]
+}

@@ -11,6 +11,8 @@ import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import atlas_state  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import d69_prefix  # noqa: E402
 
 TS = "2026-12-23T12:00:00Z"          # after LC-D68a
 TS_EARLY = "2026-12-20T12:00:00Z"    # after LC-D52d's close, before LC-D68a
@@ -58,6 +60,7 @@ class Box:
         m["order"] = [e for e in m["order"] if not d68_batch_ledger(load(self.p("ledgers", e["file"])))]
         with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
             json.dump(m, f, indent=1)
+        d69_prefix.repin(self.d)  # LC-D69: the rewound sandbox is its own pre-D69 history
         self.n = 900
         rc, out, self.base = self.replay()
         assert rc == 0, out
@@ -82,6 +85,7 @@ class Box:
         m["order"].append({"file": name, "sha256": hashlib.sha256(b).hexdigest(), "driveId": "TEST"})
         with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
             json.dump(m, f, indent=1)
+        d69_prefix.history_append(self.d, body)
         return name
 
     def record(self, entries, admitted=(), ts=TS, worker="Claude", recorder="S-recorder"):

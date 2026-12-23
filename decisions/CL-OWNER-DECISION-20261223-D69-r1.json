@@ -1,0 +1,62 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "alias": "LC-D69",
+ "decisionId": "CL-OWNER-DECISION-20261223-D69-r1",
+ "timestampUtc": "2026-12-23T05:15:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run); the LC-D69b list, the 9 breadth admissions and the global-alias rule were confirmed by the owner in that live session (LC-D69e/f/g)",
+ "channel": "live, in the Claude lane conversation",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-23 ~01:00 America/Port_of_Spain (live)",
+   "question": "(owner message)",
+   "verbatim": "I want to comtinue that work and also continue occupation work dossiers as well"
+  },
+  {
+   "time": "2026-12-23 ~01:05 America/Port_of_Spain (live)",
+   "question": "For the 19 military codes and gaming cage workers, what should happen?",
+   "verbatim": "Exclude both (Recommended)"
+  },
+  {
+   "time": "2026-12-23 ~01:05 America/Port_of_Spain (live)",
+   "question": "Which occupation dossiers should I build next? (O*NET is almost done: only the 19 military codes and gaming cage workers are left, waiting on your decisions. The other 1,195 of the 2,211 are global job titles with no exact O*NET match, and that is where the path to 2,000 is.)",
+   "verbatim": "Global job titles (Recommended), Depth: next pilot jobs, Depth: top-reach jobs"
+  },
+  {
+   "time": "2026-12-23 ~01:11 America/Port_of_Spain (live)",
+   "question": "(owner message)",
+   "verbatim": "Remembee to cover the jobs for med domain, CHS, Contonental hvac, warehouse, security, medicine and doctor/dental pffices, finance, software? Ai? Tech"
+  },
+  {
+   "time": "2026-12-23 live session (America/Port_of_Spain)",
+   "question": "Approve the 14 depth jobs (D307-D313 as in scope/CL-DEPTH-REOPEN-D69-r1.json)?",
+   "verbatim": "Approve all 14 (Recommended)"
+  },
+  {
+   "time": "2026-12-23 live session (America/Port_of_Spain)",
+   "question": "9 of the 14 have no breadth entry. Add them to breadth together with their depth entry once certified (as under LC-D68f)?",
+   "verbatim": "Yes, add all 9 (Recommended)"
+  },
+  {
+   "time": "2026-12-23 live session (America/Port_of_Spain)",
+   "question": "453 global titles equal or narrow an already-certified O*NET code. How should they count?",
+   "verbatim": "Count as aliases (Recommended)"
+  }
+ ],
+ "decisions": {
+  "LC-D69a": "Next dossiers: global job titles. A global label with its own duties gets a lean dossier (occupationId PW-DISC-...) anchored on its crosswalk O*NET codes, with label-specific duties (tools/lean_check.py LC_D69A_*), from the queue scope/CL-GLOBAL-TITLES-D69-r1.json (tools/lane_check.py LANE_GLOBAL_NOT_QUEUED), at most 2 labels per batch; once reviewed it counts in v1_leanCertified (state shows the onet/global split). A label that equals or narrows a certified code is an alias (LC-D69g), not a dossier.",
+  "LC-D69b": "Depth stays open for the Claude lane for 14 more codes in 7 batches of 2 (D307-D313), pinned in scope/CL-DEPTH-REOPEN-D69-r1.json: the next pilot jobs (Med Domain, CHS, doctors' and dental offices, Continental HVAC) first, then the top-reach jobs of the build list; the 9 of them without a breadth entry are admitted with their depth entry in the same ledger (LC-D69f), as under LC-D68f. Any further depth needs a new owner ruling.",
+  "LC-D69c": "The 19 military 55-xxxx codes and 41-2012.00 Gambling Change Persons and Booth Cashiers are out of scope for business products: listed in scope/V1-SCOPE-EXCLUSIONS.json, reported by tools/atlas_state.py as EXCLUDED with their reason (v1_scopeExclusions) and left out of the named figure v1_inScope (2,191); the recorded v1 denominator 2,211 is not rewritten. No ledger from LC-D69 may admit, certify or alias them (EXCLUDED_V1); the pre-D69 MANIFEST prefix (660 entries up to CL-ADMIT-20261223-A634-r1) is pinned in order in scope/LC-D69-MANIFEST-PREFIX.json (D69_PREFIX_MISMATCH), and every LC-D69 rule applies to each ledger listed after it, whatever its date, and such a ledger must be dated from LC-D69 (LC_D69_BACKDATED, LC_D69_NO_TIMESTAMP); they leave Claude's lane (scope/CL-LANE-ALLOCATION-20261223-r3.json). With them excluded, every in-scope O*NET code holds a lean, depth or alias certificate.",
+  "LC-D69d": "The next dossier work covers the owner's sectors: Med Domain, CHS (Caribbean Hearing Solutions, D-393 / LC-D57a), Continental HVAC, warehouse, security, medicine and doctor/dental offices, finance, software, AI and tech. Each sector has at least one code in the LC-D69b scope (sectors field per code) and the global-title queue is ordered pilot sectors first.",
+  "LC-D69e": "The owner approved the 14 depth codes of LC-D69b as listed (\"Approve all 14 (Recommended)\"): batches D307-D313, 2 codes each, pinned by sha256 in scope/CL-DEPTH-REOPEN-D69-r1.json (ownerApproval) and enforced by tools/atlas_state.py lc_d68_gate (LC_D69_*); any other code or batch stays closed (LC_D52_DEPTH_CLOSED).",
+  "LC-D69f": "The 9 of the 14 without a breadth entry are admitted to breadth (\"Yes, add all 9 (Recommended)\"), each only in its own D69 batch (listed under it with breadthAdmit), together with its depthCertified entry of the same batch in the same ledger, as under LC-D68f; none was ever reversed, so none carries a readmission. From LC-D69 an admission of one of the 9 anywhere else is refused (tools/atlas_state.py lc_d68_breadth_errors, breadth_outside_errors: LC_D69F_*).",
+  "LC-D69g": "The 453 global titles that equal or narrow an already-certified O*NET code count as aliases (\"Count as aliases (Recommended)\"), separately, like the 74 LC-D66a aliases: a ledger's globalAliasCovered block, from a REVIEWED map (author, reviewer, recorder three sessions), maps a label of the sha256-pinned queue scope/CL-GLOBAL-TITLES-D69-r1.json with method ALIAS to its anchor code; tools/atlas_state.py counts it once in v1_globalAliasCovered / globalAliasCoveredIds while that code is breadth-, lean- or depth-certified at replay, never for an excluded code, a label marked needsDossier or a label with its own lean dossier (GALIAS_*, EXCLUDED_V1). A dossier only where a title has duties of its own: the 20 needs-dossier labels (related, broader or unstated), the only global labels tools/lane_check.py admits for a lean dossier (LANE_GLOBAL_IS_ALIAS). Recording is Claude lane: ledger workerName Claude and a claude-* reviewer (GALIAS_LANE). 452 of the 453 are recordable now: Plastic surgeon (anchor 29-1249.00, itself only an LC-D66a alias) is method NEEDS_REVIEW in the queue, neither aliased nor given a dossier until reviewed (an alias of an alias needs an owner answer). The figure is not additive: most alias labels are already breadth-admitted in v1 (alsoInV1Breadth). At replay a PW-DISC lean certificate counts only for a queued needs-dossier label recorded by Claude (LC_D69A_GLOBAL_NOT_QUEUED, LC_D69G_GLOBAL_IS_ALIAS, LC_D69A_LANE). The alias batch itself is separate work with its own review."
+ },
+ "notChanged": [
+  "Every lane rule not named here",
+  "LC-D36 two-key review, attack audit and recording rules for every depth batch",
+  "One independent review per lean dossier (LC-D52a)",
+  "Breadth (v1) and the v2 paired-name rule (LC-D68b)"
+ ],
+ "workerName": "Claude"
+}

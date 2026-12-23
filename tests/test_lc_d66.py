@@ -7,8 +7,11 @@ sandbox already aliases or certifies; canonicals are synthetic codes certified i
 reruns every case with one alias already recorded."""
 import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import d69_prefix  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TS = "2026-12-22T12:00:00Z"
+TS = "2026-12-24T12:00:00Z"  # after LC-D69: a ledger appended to the MANIFEST now is judged under LC-D69 (position gate)
 MAP = "scope/CL-ONET-ALLOTHER-ALIASES-TEST-r1.json"
 FREEZE_SCHEMA = "peopleworks.atlas.depth-freeze-ledger.v1"
 
@@ -29,6 +32,13 @@ class Box:
         self.d = tempfile.mkdtemp(prefix="lcd66-")
         for sub in ("tools", "ledgers", "state", "scope", "reviews", "decisions", "research"):
             shutil.copytree(os.path.join(ROOT, sub), os.path.join(self.d, sub), symlinks=True)
+        # LC-D69: every no-task code outside the v1 exclusions is now aliased or certified on the branch, and the
+        # excluded military codes may not be aliased, so the sandbox drops the branch's own alias ledgers to free codes.
+        m = load(self.p("ledgers", "MANIFEST.json"))
+        m["order"] = [e for e in m["order"] if "aliasCovered" not in load(self.p("ledgers", e["file"]))]
+        with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
+            f.write(json.dumps(m, indent=1))
+        d69_prefix.repin(self.d)  # the rewound sandbox is its own pre-D69 history
         self.n = 0
         self.used = set()
         self.notask = [c["onetCode"] for c in load(self.p("scope", "ONET-NOTASK-CODES-31.json"))["codes"]]
@@ -73,6 +83,7 @@ class Box:
         m["order"].append(dict({"file": name, "sha256": h(b), "driveId": "TEST"}, **ent))
         with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
             f.write(json.dumps(m, indent=1))
+        d69_prefix.history_append(self.d, ledger)
         return name
 
     def state(self):
@@ -93,7 +104,8 @@ class Box:
         """A no-task code the sandbox does not alias or certify yet; one still in the lane queue if there is one."""
         s = self.state()
         taken = set(s["aliasCoveredIds"]) | set(s["leanCertifiedIds"]) | set(s["depthCertifiedIds"]) | self.used
-        free = [c for c in self.notask if c not in taken]
+        excl = set(load(self.p("scope", "V1-SCOPE-EXCLUSIONS.json"))["excludedOccupations"])  # LC-D69c: never aliased
+        free = [c for c in self.notask if c not in taken and c not in excl]
         q = set(self.queue())
         c = ([c for c in free if c in q] or free)[0]
         self.used.add(c)

@@ -7,7 +7,102 @@
   "41-2012.00": {
    "title": "Gambling Change Persons and Booth Cashiers",
    "followUp": "FU-ATLAS-GAMING-SCOPE",
-   "ruling": "Q2: Regulated gaming excluded for v1 (owner live 2026-12-13)."
+   "ruling": "Q2: Regulated gaming excluded for v1 (owner live 2026-12-13). Confirmed by LC-D69c (owner live 2026-12-23): counted as EXCLUDED, not as an open dossier."
+  },
+  "55-1011.00": {
+   "title": "Air Crew Officers",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-1012.00": {
+   "title": "Aircraft Launch and Recovery Officers",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-1013.00": {
+   "title": "Armored Assault Vehicle Officers",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-1014.00": {
+   "title": "Artillery and Missile Officers",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-1015.00": {
+   "title": "Command and Control Center Officers",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-1016.00": {
+   "title": "Infantry Officers",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-1017.00": {
+   "title": "Special Forces Officers",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-1019.00": {
+   "title": "Military Officer Special and Tactical Operations Leaders, All Other",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-2011.00": {
+   "title": "First-Line Supervisors of Air Crew Members",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-2012.00": {
+   "title": "First-Line Supervisors of Weapons Specialists/Crew Members",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-2013.00": {
+   "title": "First-Line Supervisors of All Other Tactical Operations Specialists",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3011.00": {
+   "title": "Air Crew Members",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3012.00": {
+   "title": "Aircraft Launch and Recovery Specialists",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3013.00": {
+   "title": "Armored Assault Vehicle Crew Members",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3014.00": {
+   "title": "Artillery and Missile Crew Members",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3015.00": {
+   "title": "Command and Control Center Specialists",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3016.00": {
+   "title": "Infantry",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3018.00": {
+   "title": "Special Forces",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
+  },
+  "55-3019.00": {
+   "title": "Military Enlisted Tactical Operations and Air/Weapons Specialists and Crew Members, All Other",
+   "followUp": "FU-ATLAS-MILITARY-SCOPE",
+   "ruling": "LC-D69c: military tactical occupations are out of scope for business products; excluded for v1 (owner live 2026-12-23)."
   }
  },
  "scopedOccupations": {
@@ -34,6 +129,16 @@
   "FU-ATLAS-AIR-CARRIER-SCOPE": {
    "status": "SCOPED_V1_CHARTER_ONLY",
    "ruling": "Q4: Charter and air-tour operators only for v1; full commercial airlines excluded."
+  },
+  "FU-ATLAS-MILITARY-SCOPE": {
+   "status": "EXCLUDED_V1",
+   "ruling": "LC-D69c: the 19 O*NET 55-xxxx military codes are out of scope for business products; excluded for v1."
   }
+ },
+ "amendedBy": {
+  "ownerDecision": "LC-D69c",
+  "decisionFile": "decisions/CL-OWNER-DECISION-20261223-D69-r1.json",
+  "timestampUtc": "2026-12-23T05:15:00Z",
+  "change": "adds the 19 military 55-xxxx codes; confirms 41-2012.00. tools/atlas_state.py reports them as EXCLUDED (v1_scopeExclusions) and the named in-scope figure v1_inScope; the v1 denominator 2211 is unchanged."
  }
 }

@@ -3,6 +3,9 @@ Each test copies the branch into a temp dir, breaks one thing, and asserts the g
 usage: python3 tests/test_orchestration.py   (exit 1 on any failed test)"""
 import copy, hashlib, json, os, shutil, subprocess, sys, tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import d69_prefix  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = []
 
@@ -37,6 +40,7 @@ def add_ledger(d, name, ledger):
     m = manifest(d)
     m["order"].append({"file": name, "sha256": hashlib.sha256(b).hexdigest(), "driveId": "TEST"})
     save_manifest(d, m)
+    d69_prefix.history_append(d, ledger)  # LC-D69: a ledger dated before LC-D69 (or undated) replays an old rule as history
 
 
 def replay_errors(d):
@@ -78,7 +82,8 @@ def t_rebuild(d):
 
 @case("Control: a valid two-key ledger from a non-author is accepted")
 def t_control(d):
-    add_ledger(d, "CG-ADMIT-TEST-A990-r1.json", {"workerName": "ChatGPT", "admitted": [entry("99-9999.90", "Antigravity", "ChatGPT")]})
+    add_ledger(d, "CG-ADMIT-TEST-A990-r1.json", {"workerName": "ChatGPT", "timestampUtc": "2026-12-24T12:00:00Z",
+                                                 "admitted": [entry("99-9999.90", "Antigravity", "ChatGPT")]})
     out = replay_errors(d)
     return "errors 0" in out, "valid ledger replays with 0 errors"
 
@@ -142,9 +147,13 @@ def t_count(d):
 
 @case("Stale state file (commit without replay): CI check fails")
 def t_stale(d):
-    add_ledger(d, "CG-ADMIT-TEST-A992-r1.json", {"workerName": "ChatGPT", "admitted": [entry("99-9999.92", "Antigravity", "ChatGPT")]})
+    # LC-D69 review r2: dated after LC-D69 and appended after the pinned prefix, so the ledger itself is valid
+    # (replay without --check passes) and only the stale committed state file can fail --check.
+    add_ledger(d, "CG-ADMIT-TEST-A992-r1.json", {"workerName": "ChatGPT", "timestampUtc": "2026-12-24T12:00:00Z",
+                                                 "admitted": [entry("99-9999.92", "Antigravity", "ChatGPT")]})
     rc, out = run(d, "tools/atlas_state.py", "--check")
-    return rc != 0, "--check exits non-zero"
+    ok = rc != 0 and "STATE_STALE" in out and "ERROR" not in out
+    return ok, f"--check exits non-zero with STATE_STALE only (rc {rc})"
 
 
 @case("Outbox sequence gap: rejected")
@@ -1062,6 +1071,7 @@ def prefreeze(d):
             keep.append(e)
     m["order"] = keep
     save_manifest(d, m)
+    d69_prefix.repin(d)  # LC-D69: the rewound sandbox is its own pre-D69 history
     rc, out = run(d, "tools/atlas_state.py")
     assert "errors 0" in out and not state(d)["depthFrozen"] and set(D108_IDS) <= set(state(d)["depthCertifiedIds"]), out[-200:]
     return d

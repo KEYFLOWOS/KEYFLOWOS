@@ -45,6 +45,10 @@ jobs:
           python3 tests/test_lc_d68.py
       - name: LC-D68a/f depth reopen and breadth for the pilot codes (blocking)
         run: python3 tests/test_lc_d68_depth.py
+      - name: LC-D69 global titles, v1 exclusions, depth reopen D307-D313 (blocking)
+        run: |
+          python3 tests/test_lc_d69.py
+          python3 tests/test_lc_d69_depth.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)

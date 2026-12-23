@@ -586,6 +586,132 @@
     "tests/test_lc_d68_depth.py"
    ],
    "note": "LC-D68a: atlas_state lc_d68_gate keeps depth admission closed after D117 (LC_D52_DEPTH_CLOSED: any batch D118+ found anywhere in authorBatch; in a ledger dated after CL-ADMIT-20261212-A014-r1 any D-batch, and any LC-D36 or Claude-authored entry, whose batch is not exactly <XX>-ONET-<8 digits>-D<nnn>-r<N>) except Claude-lane LC-D36 entries (recorder and author Claude, every review and the attack on a claude-* model) of the batches in the sha256-pinned scope/CL-DEPTH-REOPEN-D68-r1.json: 14 pilot codes, 7 batches of 2, D002 r14+ for the frozen 49-9098.00, whose lift lift_ok refuses if the freezer reviewed (any depthReviews entry) or recorded it (LC_D68_*, FREEZE_LIFT_BY_FREEZER). LC-D68b: paired() counts a paired name by breadth, else lean, else alias, once (tests/test_lc_d68.py). LC-D68f: lc_d68_breadth_errors lets those batches admit breadth only for the 7 listed codes, with their depth entry of the same batch in the same ledger, and a readmission naming the scope's reversal (the code's latest) and LC-D68f; no other reversal is overridden (LC_D68F_*). Tests: tests/test_lc_d68_depth.py. LC-D68c (E-packet rebase; merging stays with the owner), LC-D68d (up to 10 agents, one recorder pushing at a time) and LC-D68e (lane work order) are process rules, not checked in code."
+  },
+  "CL-OWNER-DECISION-20261223-D69-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tools/lean_check.py",
+    "tools/lane_check.py",
+    "scope/CL-DEPTH-REOPEN-D69-r1.json",
+    "scope/CL-GLOBAL-TITLES-D69-r1.json",
+    "scope/V1-SCOPE-EXCLUSIONS.json",
+    "scope/CL-LANE-ALLOCATION-20261223-r3.json",
+    "tests/test_lc_d69.py",
+    "tests/test_lc_d69_depth.py",
+    "scope/LC-D69-MANIFEST-PREFIX.json"
+   ],
+   "note": "LC-D69a: lean_check.check_global_label refuses a PW-DISC lean payload without globalLabel {id, title, source}, 1+ anchorOnetCodes (none v1-excluded), every duty anchored (an O*NET task of an anchor, checked with --onet) or labelSpecific with a source, and at least one of each (LC_D69A_*); lane_check admits a PW-DISC new dossier only if it is in scope/CL-GLOBAL-TITLES-D69-r1.json (LANE_GLOBAL_NOT_QUEUED) and --check validates that queue; atlas_state reports v1_leanCertified onet/global. LC-D69b: atlas_state reopens() lists LC-D68a and LC-D69b; lc_d68_gate refuses a D307-D313 entry unless Claude-lane LC-D36, every key and the attack on claude-*, dated at or after LC_D69_FROM, the decision file on the branch, the code listed under its batch in the sha256-pinned scope (LC_D69_*), else LC_D52_DEPTH_CLOSED; LC-D69f breadth: see below. LC-D69c: atlas_state pins scope/V1-SCOPE-EXCLUSIONS.json (LC_D69C_EXCLUSIONS_ALTERED), refuses any admitted/depth/lean/alias entry for an excluded code in a ledger dated from LC_D69_FROM (EXCLUDED_V1), and reports v1_scopeExclusions and v1_inScope (2,191) beside the unchanged v1 (2,211); lane allocation r3 drops the 19 codes and lane_check --check refuses any excluded code. LC-D69e: the owner approved the 14-code list as pinned (scope ownerApproval; tests/test_lc_d69_depth.py ScopeFile). LC-D69f: lc_d68_breadth_errors admits breadth in a D69 batch only for a breadthAdmissions code listed under that same batch with breadthAdmit, with its depthCertified entry of the batch in the same ledger and no readmission; breadth_outside_errors refuses, from LC-D69, an admission of one of the 9 in any other batch or program (LC_D69F_*). LC-D69g: atlas_state apply_galias/galias_holding count a globalAliasCovered label of the sha256-pinned queue (LC_D69G_QUEUE_SHA256, method ALIAS) once in v1_globalAliasCovered while its anchor code is breadth-, lean- or depth-certified, from a REVIEWED map (map_block_errors, shared with LC-D66a) naming the pinned queue; refused for needs-dossier labels, non-anchor or excluded codes, labels outside the queue or with their own lean dossier (GALIAS_*, EXCLUDED_V1); lane_check admits a PW-DISC dossier only for a needsDossier label (LANE_GLOBAL_IS_ALIAS) and --check verifies the queue against globals.json (GLOBAL_QUEUE_*). LC-D69d (sectors) is carried by the sectors field of every code in the pinned D69 scope and the queue order; tests check every sector has a code. Tests: tests/test_lc_d69.py, tests/test_lc_d69_depth.py (hermetic, sandboxes start from the pre-D69 state). Review r1 (HOLD) fixes: d69_prefix/is_d69/position_errors: the first 660 MANIFEST entries must equal, in order, the prefix pinned in scope/LC-D69-MANIFEST-PREFIX.json (sha256 pinned in code; D69_PREFIX_MISMATCH, D69_PREFIX_FILE_ALTERED; review r2); every ledger after it, or after the first difference, is judged under LC-D69 whatever its date and refused if backdated or untimestamped (LC_D69_BACKDATED, LC_D69_NO_TIMESTAMP); test sandboxes that rewind history re-pin their own copy (tests/d69_prefix.py); global_lean_errors refuses at replay a PW-DISC lean certificate unless queued needs-dossier and recorded by Claude; GALIAS_LANE and GALIAS_NOT_RECORDABLE (Plastic surgeon NEEDS_REVIEW, 452 recordable); v1_globalAliasCovered.alsoInV1Breadth / additive; lane_check LANE_GLOBAL_ANCHOR.",
+   "subItems": {
+    "LC-D69a": {
+     "enforcedBy": [
+      "tools/lean_check.py",
+      "tools/lane_check.py",
+      "tools/atlas_state.py",
+      "scope/CL-GLOBAL-TITLES-D69-r1.json",
+      "tests/test_lc_d69.py"
+     ],
+     "codes": [
+      "LC_D69A_*",
+      "LANE_GLOBAL_NOT_QUEUED",
+      "GLOBAL_QUEUE_*",
+      "LC_D69A_GLOBAL_NOT_QUEUED",
+      "LC_D69A_LANE",
+      "LANE_GLOBAL_ANCHOR"
+     ]
+    },
+    "LC-D69b": {
+     "enforcedBy": [
+      "tools/atlas_state.py",
+      "scope/CL-DEPTH-REOPEN-D69-r1.json",
+      "tests/test_lc_d69_depth.py"
+     ],
+     "codes": [
+      "LC_D69_*",
+      "LC_D52_DEPTH_CLOSED"
+     ]
+    },
+    "LC-D69c": {
+     "enforcedBy": [
+      "tools/atlas_state.py",
+      "tools/lane_check.py",
+      "tools/lean_check.py",
+      "scope/V1-SCOPE-EXCLUSIONS.json",
+      "scope/CL-LANE-ALLOCATION-20261223-r3.json",
+      "tests/test_lc_d69.py",
+      "tests/test_orchestration.py",
+      "scope/LC-D69-MANIFEST-PREFIX.json",
+      "tests/d69_prefix.py"
+     ],
+     "codes": [
+      "EXCLUDED_V1",
+      "LC_D69C_EXCLUSIONS_ALTERED",
+      "LC_D69A_ANCHOR_EXCLUDED",
+      "LC_D69_BACKDATED",
+      "LC_D69_NO_TIMESTAMP",
+      "D69_PREFIX_MISMATCH",
+      "D69_PREFIX_FILE_ALTERED"
+     ]
+    },
+    "LC-D69d": {
+     "enforcedBy": [
+      "scope/CL-DEPTH-REOPEN-D69-r1.json",
+      "scope/CL-GLOBAL-TITLES-D69-r1.json",
+      "tests/test_lc_d69_depth.py",
+      "tests/test_lc_d69.py"
+     ],
+     "codes": [
+      "test_every_owner_sector_has_a_code",
+      "test_queue_order"
+     ]
+    },
+    "LC-D69e": {
+     "enforcedBy": [
+      "tools/atlas_state.py",
+      "scope/CL-DEPTH-REOPEN-D69-r1.json",
+      "tests/test_lc_d69_depth.py"
+     ],
+     "codes": [
+      "LC_D69_SCOPE_ALTERED",
+      "LC_D69_NOT_IN_SCOPE"
+     ]
+    },
+    "LC-D69f": {
+     "enforcedBy": [
+      "tools/atlas_state.py",
+      "scope/CL-DEPTH-REOPEN-D69-r1.json",
+      "tests/test_lc_d69_depth.py",
+      "scope/LC-D69-MANIFEST-PREFIX.json",
+      "tests/d69_prefix.py"
+     ],
+     "codes": [
+      "LC_D69F_NOT_BREADTH",
+      "LC_D69F_BREADTH_WITHOUT_DEPTH",
+      "LC_D69F_READMISSION",
+      "LC_D69F_OUTSIDE_BATCH",
+      "LC_D69_BACKDATED",
+      "LC_D69_NO_TIMESTAMP",
+      "D69_PREFIX_MISMATCH",
+      "D69_PREFIX_FILE_ALTERED"
+     ]
+    },
+    "LC-D69g": {
+     "enforcedBy": [
+      "tools/atlas_state.py",
+      "tools/lane_check.py",
+      "scope/CL-GLOBAL-TITLES-D69-r1.json",
+      "tests/test_lc_d69.py"
+     ],
+     "codes": [
+      "GALIAS_*",
+      "EXCLUDED_V1",
+      "LANE_GLOBAL_IS_ALIAS",
+      "GLOBAL_QUEUE_METHOD",
+      "GALIAS_LANE",
+      "GALIAS_NOT_RECORDABLE",
+      "LC_D69G_GLOBAL_IS_ALIAS"
+     ]
+    }
+   }
   }
  }
 }

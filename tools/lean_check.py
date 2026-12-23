@@ -101,6 +101,58 @@ def check_v1_scope_exclusions(d, scope_path=SCOPE_EXCLUSIONS_PATH):
     return out
 
 
+ONET_CODE = re.compile(r"\d{2}-\d{4}\.\d{2}")
+
+
+def check_global_label(d, onet_dir=None, scope_path=SCOPE_EXCLUSIONS_PATH):
+    """LC-D69a (owner 2026-12-23 live): a lean dossier for a global label (occupationId PW-DISC-<16 hex>) is anchored on
+    O*NET: globalLabel {id = occupationId, title, source}; anchorOnetCodes, 1+ O*NET codes, none excluded for v1; every
+    coreDuty is anchored {anchor: one of anchorOnetCodes, id: an O*NET task id of that anchor} or label-specific
+    {labelSpecific: true, source}; at least one of each (an alias, not a dossier, fits a label with no duty of its own).
+    With onet_dir the anchored duties are checked against the anchor's Task Statements."""
+    occ = str(d.get("occupationId") or "")
+    if not occ.startswith("PW-DISC-"):
+        return []
+    out = []
+    gl = d.get("globalLabel") if isinstance(d.get("globalLabel"), dict) else {}
+    if gl.get("id") != occ or not str(gl.get("title") or "").strip() or not str(gl.get("source") or "").strip():
+        out.append("LC_D69A_GLOBAL_LABEL: globalLabel needs id (= occupationId), title and source")
+    anchors = d.get("anchorOnetCodes")
+    if not isinstance(anchors, list) or not anchors or not all(isinstance(a, str) and ONET_CODE.fullmatch(a) for a in anchors):
+        out.append("LC_D69A_ANCHORS: anchorOnetCodes needs 1+ O*NET codes")
+        anchors = []
+    excl = (json.load(open(scope_path, encoding="utf-8")).get("excludedOccupations") or {}) if os.path.exists(scope_path) else {}
+    for a in anchors:
+        if a in excl:
+            out.append(f"LC_D69A_ANCHOR_EXCLUDED {a}: excluded for v1 ({excl[a].get('followUp')})")
+    n_anch = n_lab = 0
+    tasks = {}
+    for x in d.get("coreDuties") or []:
+        did = x.get("id")
+        if x.get("labelSpecific") is True:
+            n_lab += 1
+            if not str(x.get("source") or "").strip():
+                out.append(f"LC_D69A_LABEL_DUTY_SOURCE coreDuty {did}: a label-specific duty cites its source")
+            continue
+        if x.get("anchor") not in anchors:
+            out.append(f"LC_D69A_DUTY_UNANCHORED coreDuty {did}: anchor must be one of anchorOnetCodes, or labelSpecific true")
+            continue
+        n_anch += 1
+        if onet_dir:
+            if x["anchor"] not in tasks:
+                tasks[x["anchor"]] = tasks_for(onet_dir, x["anchor"])
+            t = tasks[x["anchor"]].get(str(did))
+            if t is None:
+                out.append(f"LC_D69A_NOT_ANCHOR_TASK coreDuty {did}: not a task of {x['anchor']} in O*NET Task Statements")
+            elif t != str(x.get("duty")).strip():
+                out.append(f"LC_D69A_NOT_ANCHOR_TASK coreDuty {did}: statement differs from O*NET")
+    if not n_anch:
+        out.append("LC_D69A_NO_ANCHORED_DUTY: at least one coreDuty is an O*NET task of an anchor code")
+    if not n_lab:
+        out.append("LC_D69A_NO_LABEL_DUTY: at least one coreDuty is specific to the label (else record it as an alias)")
+    return out
+
+
 def problems(d, onet_dir=None, require_mechanisms=False):
     out = []
     req = lambda c, m: out.append(m) if not c else None
@@ -108,6 +160,7 @@ def problems(d, onet_dir=None, require_mechanisms=False):
     occ = str(d.get("occupationId") or "")
     req(re.fullmatch(r"\d{2}-\d{4}\.\d{2}|PW-DISC-[0-9a-f]{16}", occ), "occupationId must be an O*NET code or PW-DISC id")
     out.extend(check_v1_scope_exclusions(d))
+    out.extend(check_global_label(d, onet_dir))
     req(isinstance(d.get("title"), str) and d["title"].strip(), "title missing")
     rel = d.get("relevance") or {}
     req(rel.get("tier") in ("A", "B", "C"), "relevance.tier must be A, B or C")

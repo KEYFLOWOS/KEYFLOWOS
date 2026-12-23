@@ -20,6 +20,10 @@ Ledger kinds, told apart by their "schema" field:
       reviewer and recorder other than the freezing worker. PROTOCOL section 19.
   alias recording (LC-D66a)      aliasCovered {mapFile, mapSha256, review, codes[]}: a code from scope/ONET-NOTASK-CODES-31.json
       counts in aliasCoveredIds / v1_aliasCovered (never in lean or depth) while its canonical stays lean- or depth-certified.
+  global-label aliases (LC-D69g) globalAliasCovered {mapFile, mapSha256, review, labels[]}: a global label (PW-DISC id) of the
+      pinned queue scope/CL-GLOBAL-TITLES-D69-r1.json with method ALIAS counts once in globalAliasCoveredIds /
+      v1_globalAliasCovered (never in breadth, lean, depth or v1_aliasCovered) while its anchor O*NET code stays breadth-,
+      lean- or depth-certified.
   paired names (LC-D68b)         a register name counts in v2 when breadth-admitted (old rule), else when its code is in
       leanCertifiedIds, else in aliasCoveredIds; pairedNamesCoveredBy shows which rule counted it. Each name counts once.
 """
@@ -139,16 +143,144 @@ LC_D68_SCOPE = ("scope", "CL-DEPTH-REOPEN-D68-r1.json")
 LC_D68_SCOPE_SHA256 = "ffbdfd8af3e1669ad3a83707fb816ce62bb72708f80469bec93e665494c18e8a"
 
 
-def lc_d68_scope():
-    """The pinned LC-D68a scope (batches of codes), or None if the file is missing or altered."""
+# LC-D69b (owner 2026-12-23 live): depth stays open for the Claude lane for 14 more codes (D307-D313), pinned the same way.
+LC_D69_FROM = "2026-12-23T05:15:00Z"
+LC_D69_DECISION = ("decisions", "CL-OWNER-DECISION-20261223-D69-r1.json")
+LC_D69_SCOPE = ("scope", "CL-DEPTH-REOPEN-D69-r1.json")
+LC_D69_SCOPE_SHA256 = "f0f7f68cfea9b1f5c62115638a0f4fab0f7d0a7281fe7d711c329e6d6feda9ad"
+
+
+def _pinned_scope(path, want):
     try:
-        with open(P(*LC_D68_SCOPE), "rb") as f:
+        with open(P(*path), "rb") as f:
             raw = f.read()
     except OSError:
         return None
-    if sha(raw) != LC_D68_SCOPE_SHA256:
+    if sha(raw) != want:
         return None
     return json.loads(raw)
+
+
+def lc_d68_scope():
+    """The pinned LC-D68a scope (batches of codes), or None if the file is missing or altered."""
+    return _pinned_scope(LC_D68_SCOPE, LC_D68_SCOPE_SHA256)
+
+
+def lc_d69_scope():
+    """The pinned LC-D69b scope (batches of codes), or None if the file is missing or altered."""
+    return _pinned_scope(LC_D69_SCOPE, LC_D69_SCOPE_SHA256)
+
+
+def reopens():
+    """Every depth reopening after LC-D52d, oldest first: tag (error prefix), the depth and breadth decision letters,
+    decision time and file, scope path, and the pinned scope (None if missing or altered)."""
+    return (
+        {"tag": "LC_D68", "depth": "LC-D68a", "btag": "LC_D68F", "breadth": "LC-D68f", "from": LC_D68_FROM,
+         "decision": LC_D68_DECISION, "path": LC_D68_SCOPE, "scope": lc_d68_scope()},
+        {"tag": "LC_D69", "depth": "LC-D69b", "btag": "LC_D69F", "breadth": "LC-D69f", "from": LC_D69_FROM,
+         "decision": LC_D69_DECISION, "path": LC_D69_SCOPE, "scope": lc_d69_scope(), "exclusiveBreadth": True},
+    )
+
+
+# LC-D69c (owner 2026-12-23 live): the 19 military 55-xxxx codes and 41-2012.00 are out of scope for business products.
+# They stay in the recorded v1 denominator (2,211, ledgers/MANIFEST.json, never rewritten) and are reported as EXCLUDED
+# with their reason in v1_scopeExclusions; v1_inScope is the named figure without them. scope/V1-SCOPE-EXCLUSIONS.json
+# (LC-D55b, amended by LC-D69c) is pinned here; a ledger dated from LC-D69 that admits, certifies or aliases an excluded
+# code is refused (EXCLUDED_V1).
+LC_D69C_EXCLUSIONS = ("scope", "V1-SCOPE-EXCLUSIONS.json")
+LC_D69C_EXCLUSIONS_SHA256 = "7687eb80bcacecaa06368a068591db108f42154daa4d756e58933b4a8aceabe6"
+
+
+def v1_exclusions():
+    """code -> {title, followUp, ruling} from the pinned exclusions file, or None if it is missing or altered."""
+    sc = _pinned_scope(LC_D69C_EXCLUSIONS, LC_D69C_EXCLUSIONS_SHA256)
+    if not isinstance(sc, dict) or not isinstance(sc.get("excludedOccupations"), dict):
+        return None
+    return sc["excludedOccupations"]
+
+
+# LC-D69 review r1/r2 (MAJOR 1): D69 rules are judged by MANIFEST position as well as by date. The whole pre-D69
+# MANIFEST prefix (660 entries, up to and including CL-ADMIT-20261223-A634-r1) is pinned, in order, in
+# scope/LC-D69-MANIFEST-PREFIX.json, whose sha256 is pinned here. At replay the first entries of the MANIFEST must be
+# exactly that prefix (file and sha256, same order, none missing, nothing inserted), else D69_PREFIX_MISMATCH. Every
+# entry after it is a D69 ledger whatever it says about its date, and it must carry a timestampUtc at or after
+# LC_D69_FROM (LC_D69_NO_TIMESTAMP, LC_D69_BACKDATED). The prefix never changes: a later correction of an old ledger
+# (a reversal, a superseding revision) is a new ledger appended after it.
+LC_D69_PREFIX = ("scope", "LC-D69-MANIFEST-PREFIX.json")
+LC_D69_PREFIX_SHA256 = "41a4a61e207069cc08f5ad7fe99b24b48a8f1e34096374181d3d91d308f87bd0"
+LC_D69_PREFIX_SCHEMA = "peopleworks.atlas.manifest-prefix-pin.v1"
+
+
+def prefix_pairs_sha(pairs):
+    """sha256 over the ordered (file, sha256) pairs, one 'file sha256' line each."""
+    return sha("".join(f"{f} {h}\n" for f, h in pairs).encode())
+
+
+def prefix_doc(pairs):
+    """The prefix pin file for these ordered (file, sha256) pairs (also used by test sandboxes that rewind history)."""
+    return {"schema": LC_D69_PREFIX_SCHEMA, "ownerDecision": "LC-D69", "decisionFile": "/".join(LC_D69_DECISION),
+            "rule": "The first entryCount entries of ledgers/MANIFEST.json must be exactly these, in this order; every later "
+                    "entry is judged under LC-D69 and must be dated from it (tools/atlas_state.py d69_prefix). Never edited: "
+                    "corrections to old ledgers are new ledgers appended after the prefix.",
+            "entryCount": len(pairs), "lastEntry": pairs[-1][0] if pairs else None, "prefixSha256": prefix_pairs_sha(pairs),
+            "entries": [[f, h] for f, h in pairs]}
+
+
+def d69_prefix(order, errors):
+    """Index of the first MANIFEST entry judged under LC-D69 (the pin's length when the prefix matches; the first
+    differing entry when it does not; 0 if the pin file is altered). Reports D69_PREFIX_FILE_ALTERED or
+    D69_PREFIX_MISMATCH."""
+    raw, doc = load_json(P(*LC_D69_PREFIX))
+    if raw is None or sha(raw) != LC_D69_PREFIX_SHA256 or not isinstance(doc, dict) or not isinstance(doc.get("entries"), list):
+        errors.append(f"D69_PREFIX_FILE_ALTERED: {'/'.join(LC_D69_PREFIX)} is missing or differs from its pinned sha256")
+        return 0
+    pin = [tuple(x) for x in doc["entries"]]
+    if doc.get("entryCount") != len(pin) or doc.get("prefixSha256") != prefix_pairs_sha(pin):
+        errors.append(f"D69_PREFIX_FILE_ALTERED: {'/'.join(LC_D69_PREFIX)} entryCount or prefixSha256 disagrees with its entries")
+    got = [(e.get("file"), e.get("sha256")) for e in order[:len(pin)]]
+    if got != pin:
+        k = next((n for n, (a, b) in enumerate(zip(got, pin)) if a != b), min(len(got), len(pin)))
+        errors.append(f"D69_PREFIX_MISMATCH: ledgers/MANIFEST.json entry {k} differs from the pinned pre-D69 prefix "
+                      f"({len(pin)} entries, {'/'.join(LC_D69_PREFIX)}): inserted, removed, reordered or re-hashed")
+        return k  # every entry from the first difference on is judged under LC-D69
+    return len(pin)
+
+
+def is_d69(d, post):
+    """A ledger is judged under LC-D69 if it is listed after the pinned prefix (post) or dated from LC_D69_FROM."""
+    return post or (d.get("timestampUtc") or "") >= LC_D69_FROM
+
+
+def position_errors(fname, d, post):
+    if not post:
+        return []
+    ts = d.get("timestampUtc")
+    if not isinstance(ts, str) or not ts.strip():
+        return [f"LC_D69_NO_TIMESTAMP {fname}: a ledger listed after the pinned pre-D69 MANIFEST prefix needs a timestampUtc"]
+    if ts < LC_D69_FROM:
+        return [f"LC_D69_BACKDATED {fname}: listed after the pinned pre-D69 MANIFEST prefix but dated {ts[:25]}, before LC-D69 ({LC_D69_FROM})"]
+    return []
+
+
+def excluded_errors(fname, d, excl, d69=None):
+    """LC-D69c: no LC-D69 ledger (is_d69) admits, depth- or lean-certifies, or aliases a v1-excluded code."""
+    if not (is_d69(d, False) if d69 is None else d69) or not excl:
+        return []
+    ids = [x.get("id") for k in ("admitted", "depthCertified", "leanCertified") for x in (d.get(k) or []) if isinstance(x, dict)]
+    ac = d.get("aliasCovered") if isinstance(d.get("aliasCovered"), dict) else {}
+    ids += [x.get("onetCode") for x in (ac.get("codes") or []) if isinstance(x, dict)]
+    ga = d.get("globalAliasCovered") if isinstance(d.get("globalAliasCovered"), dict) else {}
+    ids += [x.get("onetCode") for x in (ga.get("labels") or []) if isinstance(x, dict)]  # LC-D69g
+    return [f"EXCLUDED_V1 {fname}: {i} is excluded for v1 ({excl[i].get('followUp')}; LC-D55b/LC-D69c)" for i in ids if isinstance(i, str) and i in excl]
+
+
+def reopen_match(batch):
+    """(reopening, scope batch) for the reopening whose pinned scope lists authorBatch, else (None, None)."""
+    for r in reopens():
+        sb = lc_d68_batch(r["scope"], batch)
+        if sb is not None:
+            return r, sb
+    return None, None
 
 
 BATCH_CANON = re.compile(r"((?:CL|CG|AG)-ONET-\d{8})-(D\d{3})-r([1-9]\d*)")  # exact form; matched with fullmatch only
@@ -189,30 +321,32 @@ def lc_d68_gate(fname, d, x):
         return []
     m = BATCH_CANON.fullmatch(bs)
     closed = f"LC_D52_DEPTH_CLOSED {fname}: {i} depth admission of occupation dossiers closed after D117; D118+ use the lean format (LC-D52a/d)"
-    scope = lc_d68_scope()
-    if scope is None:
-        return [closed, f"LC_D68_SCOPE_ALTERED {fname}: {i} {'/'.join(LC_D68_SCOPE)} is missing or differs from its pinned sha256"]
-    if not m:
-        return [closed + f"; authorBatch {b!r} is not exactly <XX>-ONET-<8 digits>-D<nnn>-r<N>"]
-    sb = lc_d68_batch(scope, bs)
+    ro, sb = reopen_match(bs) if m else (None, None)
     if sb is None:
-        return [closed + f"; {bs} is not an LC-D68a batch"]
+        # LC-D68a, LC-D69b: an altered pin grants nothing and is reported; an intact scope keeps its own batches valid
+        for r in reopens():
+            if r["scope"] is None:
+                return [closed, f"{r['tag']}_SCOPE_ALTERED {fname}: {i} {'/'.join(r['path'])} is missing or differs from its pinned sha256"]
+        if not m:
+            return [closed + f"; authorBatch {b!r} is not exactly <XX>-ONET-<8 digits>-D<nnn>-r<N>"]
+        return [closed + f"; {bs} is not an LC-D68a or LC-D69b batch"]
+    tg, dl = ro["tag"], ro["depth"]
     errs = []
-    if ts < LC_D68_FROM:
-        errs.append(f"LC_D68_BEFORE_DECISION {fname}: {i} ledger dated before LC-D68a ({LC_D68_FROM})")
-    if not os.path.isfile(P(*LC_D68_DECISION)):
-        errs.append(f"LC_D68_DECISION_MISSING {fname}: {i} {'/'.join(LC_D68_DECISION)} is not on the branch")
+    if ts < ro["from"]:
+        errs.append(f"{tg}_BEFORE_DECISION {fname}: {i} ledger dated before {dl} ({ro['from']})")
+    if not os.path.isfile(P(*ro["decision"])):
+        errs.append(f"{tg}_DECISION_MISSING {fname}: {i} {'/'.join(ro['decision'])} is not on the branch")
     if d.get("workerName") != "Claude" or x.get("program") != "LC-D36" or x.get("authorWorker") != "Claude":
-        errs.append(f"LC_D68_LANE {fname}: {i} LC-D68a reopens depth for the Claude lane only (workerName and authorWorker Claude, program LC-D36)")
+        errs.append(f"{tg}_LANE {fname}: {i} {dl} reopens depth for the Claude lane only (workerName and authorWorker Claude, program LC-D36)")
     keys = [r for r in ((x.get("keys") or {}).get("depthReviews") or []) if isinstance(r, dict)]
     atk = x.get("attackAudit") if isinstance(x.get("attackAudit"), dict) else {}
     if (x.get("keys") or {}).get("depthReview") or any(not str(r.get("model") or "").startswith("claude-")
             or r.get("worker") not in (None, "Claude") for r in keys) or not str(atk.get("auditorModel") or "").startswith("claude-"):
-        errs.append(f"LC_D68_LANE {fname}: {i} every LC-D68a review key and the attack audit run on a claude-* model, by no other worker")
+        errs.append(f"{tg}_LANE {fname}: {i} every {dl} review key and the attack audit run on a claude-* model, by no other worker")
     if i not in [c.get("onetCode") for c in sb.get("codes") or []]:
-        errs.append(f"LC_D68_NOT_IN_SCOPE {fname}: {i} is not listed under LC-D68a batch {sb.get('batch')}")
+        errs.append(f"{tg}_NOT_IN_SCOPE {fname}: {i} is not listed under {dl} batch {sb.get('batch')}")
     if sb.get("minRevision") and int(m.group(3)) < sb["minRevision"]:
-        errs.append(f"LC_D68_REVISION {fname}: {i} {sb.get('batch')} counts under LC-D68a only from r{sb['minRevision']}")
+        errs.append(f"{tg}_REVISION {fname}: {i} {sb.get('batch')} counts under {dl} only from r{sb['minRevision']}")
     return [closed] + errs if errs else []
 
 
@@ -222,25 +356,44 @@ def lc_d68_breadth_errors(fname, d, x, reversed_ever):
     ledger. A code reversed earlier carries readmission {reversedIn: the reversal the scope names, which must be its
     latest reversal, authority naming LC-D68f}; this overrides those reversals and no other. Lane, batch, code, date and
     revision are checked by lc_d68_gate. Entries outside LC-D68a batches are untouched."""
-    scope = lc_d68_scope()
-    if scope is None or lc_d68_batch(scope, x.get("authorBatch")) is None:
+    ro, sb = reopen_match(x.get("authorBatch"))  # LC-D69b/f: the same rule for the D69 batches, with LC_D69F_* codes
+    if sb is None:
         return []
+    scope, tg, dl = ro["scope"], ro["btag"], ro["breadth"]
     i = x.get("id")
     allowed = {e.get("onetCode"): e for e in scope.get("breadthAdmissions") or []}
     if i not in allowed:
-        return [f"LC_D68F_NOT_BREADTH {fname}: {i} LC-D68f admits breadth only for {sorted(allowed)}"]
+        return [f"{tg}_NOT_BREADTH {fname}: {i} {dl} admits breadth only for {sorted(allowed)}"]
+    here = [c.get("onetCode") for c in sb.get("codes") or [] if c.get("breadthAdmit") is True]
+    if i not in here:  # LC-D69f: only in the batch the scope lists the code under, flagged breadthAdmit
+        return [f"{tg}_NOT_BREADTH {fname}: {i} is admitted for breadth only in its own batch; {sb.get('batch')} admits {here}"]
     errs = []
     if not any(y.get("id") == i and y.get("authorBatch") == x.get("authorBatch") for y in d.get("depthCertified") or []):
-        errs.append(f"LC_D68F_BREADTH_WITHOUT_DEPTH {fname}: {i} is admitted only with its depthCertified entry of {x.get('authorBatch')} in the same ledger")
+        errs.append(f"{tg}_BREADTH_WITHOUT_DEPTH {fname}: {i} is admitted only with its depthCertified entry of {x.get('authorBatch')} in the same ledger")
     ra = x.get("readmission")
     if i in reversed_ever:
         last = reversed_ever[i][:-5] if reversed_ever[i].endswith(".json") else reversed_ever[i]
         if not isinstance(ra, dict) or ra.get("reversedIn") != allowed[i].get("reversedIn") or ra.get("reversedIn") != last \
-                or "LC-D68f" not in str(ra.get("authority") or ""):
-            errs.append(f"LC_D68F_READMISSION {fname}: {i} needs readmission {{reversedIn: {last}, authority naming LC-D68f}}")
+                or dl not in str(ra.get("authority") or ""):
+            errs.append(f"{tg}_READMISSION {fname}: {i} needs readmission {{reversedIn: {last}, authority naming {dl}}}")
     elif ra:
-        errs.append(f"LC_D68F_READMISSION {fname}: {i} was never reversed; it carries no readmission")
+        errs.append(f"{tg}_READMISSION {fname}: {i} was never reversed; it carries no readmission")
     return errs
+
+
+def breadth_outside_errors(fname, d, x, d69=None):
+    """LC-D69f (owner 2026-12-23 live, "Yes, add all 9"): from the decision, a code of the scope's breadthAdmissions is
+    breadth-admitted only inside its own D69 batch, together with its depth entry; an admission of it anywhere else (any
+    program, any worker) is refused (LC_D69F_OUTSIDE_BATCH). Only reopenings marked exclusiveBreadth (LC-D69b) apply."""
+    out = []
+    for r in reopens():
+        sc = r["scope"]
+        if not r.get("exclusiveBreadth") or not sc or not ((d.get("timestampUtc") or "") >= r["from"] if d69 is None else d69):
+            continue
+        if isinstance(x.get("id"), str) and x.get("id") in {e.get("onetCode") for e in sc.get("breadthAdmissions") or []} \
+                and lc_d68_batch(sc, x.get("authorBatch")) is None:
+            out.append(f"{r['btag']}_OUTSIDE_BATCH {fname}: {x.get('id')} is admitted for breadth only in its {r['depth']} batch, with its depth entry ({r['breadth']})")
+    return out
 
 
 def lc_d36_errors(fname, d, x):
@@ -370,44 +523,49 @@ def alias_block_errors(fname, d, b):
     under reviews/LEAN with that sha256, says PASS by that session and names the map sha256 as payload. Author,
     reviewer and recorder are three different sessions (strip + casefold). Returns (errors, map entries by onetCode);
     any error refuses the whole block."""
-    if (d.get("timestampUtc") or "") < LC_D66_FROM:
-        return [f"ALIAS_BEFORE_DECISION {fname}"], {}
+    return map_block_errors(fname, d, b, "ALIAS", LC_D66_FROM, ALIAS_MAP_SCHEMA, "LC-D66a", "codes", "onetCode")
+
+
+def map_block_errors(fname, d, b, tag, since, schema, decision, list_key, entry_key):
+    """The reviewed-map recording rule shared by LC-D66a (tag ALIAS) and LC-D69g (tag GALIAS); see alias_block_errors."""
+    if (d.get("timestampUtc") or "") < since:
+        return [f"{tag}_BEFORE_DECISION {fname}"], {}
     rec, mf, ms, rv = d.get("recorderSession"), b.get("mapFile"), b.get("mapSha256"), b.get("review")
-    if not _str(rec) or not _str(mf) or not _str(ms) or not isinstance(b.get("codes"), list) or not isinstance(rv, dict):
-        return [f"ALIAS_FIELDS_MISSING {fname}: needs string recorderSession, mapFile and mapSha256, a codes list and a review object"], {}
+    if not _str(rec) or not _str(mf) or not _str(ms) or not isinstance(b.get(list_key), list) or not isinstance(rv, dict):
+        return [f"{tag}_FIELDS_MISSING {fname}: needs string recorderSession, mapFile and mapSha256, a {list_key} list and a review object"], {}
     scope = os.path.realpath(P("scope"))
     p = os.path.realpath(P(mf))
     if not p.startswith(scope + os.sep) or not os.path.isfile(p):
-        return [f"ALIAS_MAP_FILE {fname}: {mf} does not resolve to a file under scope/"], {}
+        return [f"{tag}_MAP_FILE {fname}: {mf} does not resolve to a file under scope/"], {}
     raw, m = load_json(p)
     if raw is None or sha(raw) != ms:
-        return [f"ALIAS_MAP_HASH {fname}: {mf} sha256 differs or the file is not JSON"], {}
-    if not isinstance(m, dict) or m.get("schema") != ALIAS_MAP_SCHEMA or m.get("ownerDecision") != "LC-D66a" \
+        return [f"{tag}_MAP_HASH {fname}: {mf} sha256 differs or the file is not JSON"], {}
+    if not isinstance(m, dict) or m.get("schema") != schema or m.get("ownerDecision") != decision \
             or not _str(m.get("authorSession")) or not isinstance(m.get("aliases"), list):
-        return [f"ALIAS_MAP_SHAPE {fname}: map needs schema {ALIAS_MAP_SCHEMA}, ownerDecision LC-D66a, a string authorSession and aliases"], {}
+        return [f"{tag}_MAP_SHAPE {fname}: map needs schema {schema}, ownerDecision {decision}, a string authorSession and aliases"], {}
     if m.get("status") != "REVIEWED":
-        return [f"ALIAS_MAP_DRAFT {fname}: {mf} status is {str(m.get('status'))[:40]!r}; only a REVIEWED map is recorded"], {}
+        return [f"{tag}_MAP_DRAFT {fname}: {mf} status is {str(m.get('status'))[:40]!r}; only a REVIEWED map is recorded"], {}
     au = m["authorSession"]
     if rv.get("result") != "PASS" or not _str(rv.get("session")) or not _str(rv.get("model")):
-        return [f"ALIAS_REVIEW {fname}: needs a PASS review with string session and model"], {}
+        return [f"{tag}_REVIEW {fname}: needs a PASS review with string session and model"], {}
     errs = []
     if same_session(rv["session"], au):
-        errs.append(f"ALIAS_SELF_REVIEW {fname}: map author {au} reviewed it")
+        errs.append(f"{tag}_SELF_REVIEW {fname}: map author {au} reviewed it")
     if same_session(rec, au):
-        errs.append(f"ALIAS_SELF_RECORDED {fname}: map author {au} recorded it")
+        errs.append(f"{tag}_SELF_RECORDED {fname}: map author {au} recorded it")
     if same_session(rec, rv["session"]):
-        errs.append(f"ALIAS_RECORDER_IS_REVIEWER {fname}: {rec} reviewed and recorded the map")
+        errs.append(f"{tag}_RECORDER_IS_REVIEWER {fname}: {rec} reviewed and recorded the map")
     rraw, r = load_json(P("reviews", "LEAN", os.path.basename(str(rv.get("file") or "-"))))
     if rraw is None or sha(rraw) != rv.get("sha256"):
-        errs.append(f"ALIAS_REVIEW_FILE {fname}: review file missing from reviews/LEAN, not JSON, or sha256 differs")
+        errs.append(f"{tag}_REVIEW_FILE {fname}: review file missing from reviews/LEAN, not JSON, or sha256 differs")
     elif not isinstance(r, dict) or r.get("result") != "PASS" or r.get("reviewerSession") != rv["session"] \
             or not isinstance(r.get("payload"), dict) or r["payload"].get("sha256") != ms:
-        errs.append(f"ALIAS_REVIEW_MISMATCH {fname}: review file must say PASS by this session for this map sha256")
+        errs.append(f"{tag}_REVIEW_MISMATCH {fname}: review file must say PASS by this session for this map sha256")
     entries = {}
     for e in m["aliases"]:
-        if not isinstance(e, dict) or not isinstance(e.get("onetCode"), str):
-            return errs + [f"ALIAS_MAP_SHAPE {fname}: every map entry needs a string onetCode"], {}
-        entries[e["onetCode"]] = e
+        if not isinstance(e, dict) or not isinstance(e.get(entry_key), str):
+            return errs + [f"{tag}_MAP_SHAPE {fname}: every map entry needs a string {entry_key}"], {}
+        entries[e[entry_key]] = e
     return errs, entries
 
 
@@ -468,8 +626,122 @@ def alias_holding(alias, lean, depth):
                   if (a["canonical"] in lean or a["canonical"] in depth) and i not in own)
 
 
-def replay(man, alias=None):
+# LC-D69g (owner 2026-12-23 live, "Count as aliases"): a global label that equals or narrows an already-certified O*NET
+# code is counted as an alias, separately (v1_globalAliasCovered), like the LC-D66a aliases; a dossier only where the
+# title has duties of its own (needsDossier in the queue). The queue is pinned here.
+LC_D69G_QUEUE = ("scope", "CL-GLOBAL-TITLES-D69-r1.json")
+LC_D69G_QUEUE_SHA256 = "d350403d461ee4f2375862b8a134fb9158208d8f0ef1e091cc40871e48f61a52"
+GALIAS_MAP_SCHEMA = "peopleworks.atlas.global-label-alias-map.v1"
+
+
+def global_queue():
+    """PW-DISC id -> queue entry from the pinned LC-D69a/g queue, or None if it is missing or altered."""
+    q = _pinned_scope(LC_D69G_QUEUE, LC_D69G_QUEUE_SHA256)
+    if not isinstance(q, dict) or not isinstance(q.get("labels"), list):
+        return None
+    return {x.get("id"): x for x in q["labels"] if isinstance(x, dict)}
+
+
+def apply_galias(fname, d, galias, admitted, lean, depth, baseline_ids, excl, errors):
+    """LC-D69g. A ledger may carry globalAliasCovered {mapFile, mapSha256, review, labels [{globalId, onetCode,
+    canonicalLedger}]}: map and review as LC-D66a (map schema GALIAS_MAP_SCHEMA, ownerDecision LC-D69g, status REVIEWED,
+    queueFile/queueSha256 naming the pinned queue; author, reviewer and recorder three sessions). Each label is accepted
+    only if it is in the pinned queue with method ALIAS (a needsDossier label is refused), onetCode is its anchor and not
+    excluded for v1, the map gives the same onetCode and canonicalLedger, that ledger breadth-admits ("BASELINE" for a
+    baseline record), lean- or depth-certifies onetCode at this point of the replay, the label has never been
+    lean-certified itself (its own dossier wins), and it is not already alias-covered by an alias that still holds.
+    Any block-level error records nothing. galias = {"labels": id -> {onetCode, canonicalLedger, file}, "own": ids}."""
+    galias["own"].update(k for k in lean if k.startswith("PW-"))
+    b = d.get("globalAliasCovered")
+    if b is None:
+        return
+    if not isinstance(b, dict):
+        errors.append(f"GALIAS_FIELDS_MISSING {fname}: globalAliasCovered must be an object")
+        return
+    errs, entries = map_block_errors(fname, d, b, "GALIAS", LC_D69_FROM, GALIAS_MAP_SCHEMA, "LC-D69g", "labels", "globalId")
+    q = global_queue()
+    rvm = str((b.get("review") or {}).get("model") or "") if isinstance(b.get("review"), dict) else ""
+    if not errs and (d.get("workerName") != "Claude" or not rvm.startswith("claude-")):
+        errs.append(f"GALIAS_LANE {fname}: global aliases are recorded in the Claude lane: workerName Claude and a claude-* reviewer model")
+    if not errs:
+        _, m = load_json(os.path.realpath(P(b["mapFile"])))
+        if q is None:
+            errs.append(f"GALIAS_QUEUE_ALTERED {fname}: {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256; nothing is recorded")
+        elif m.get("queueFile") != "/".join(LC_D69G_QUEUE) or m.get("queueSha256") != LC_D69G_QUEUE_SHA256:
+            errs.append(f"GALIAS_MAP_QUEUE {fname}: the map must name queueFile {'/'.join(LC_D69G_QUEUE)} and its pinned sha256")
+    if errs:
+        errors.extend(errs)
+        return
+    seen, labels = set(), galias["labels"]
+    for x in b["labels"]:
+        if not isinstance(x, dict) or not all(_str(x.get(k)) for k in ("globalId", "onetCode", "canonicalLedger")):
+            errors.append(f"GALIAS_FIELDS_MISSING {fname}: {str(x)[:60]} needs string globalId, onetCode and canonicalLedger")
+            continue
+        i, c, cl = x["globalId"], x["onetCode"], x["canonicalLedger"]
+        e, ql = entries.get(i), q.get(i)
+        certified = cl in (lean.get(c), depth.get(c), admitted.get(c)) or (cl == "BASELINE" and c in baseline_ids)
+        if i in seen:
+            errors.append(f"GALIAS_DUPLICATE {fname}: {i} listed twice")
+        elif ql is None:
+            errors.append(f"GALIAS_NOT_QUEUED {fname}: {i} is not in {'/'.join(LC_D69G_QUEUE)}")
+        elif ql.get("needsDossier") is not False:
+            errors.append(f"GALIAS_NEEDS_DOSSIER {fname}: {i} is marked needs-dossier ({ql.get('semanticRelation')}); it is never an alias")
+        elif ql.get("method") != "ALIAS" or ql.get("recordable") is False:
+            errors.append(f"GALIAS_NOT_RECORDABLE {fname}: {i} has method {ql.get('method')} ({str(ql.get('reviewNote') or '')[:80]})")
+        elif c not in (ql.get("anchorOnetCodes") or []):
+            errors.append(f"GALIAS_NOT_ANCHOR {fname}: {i} maps to {c}, not its anchor {ql.get('anchorOnetCodes')}")
+        elif excl and c in excl:
+            errors.append(f"EXCLUDED_V1 {fname}: {i} maps to {c}, excluded for v1 (LC-D69c)")
+        elif e is None:
+            errors.append(f"GALIAS_NOT_IN_MAP {fname}: {i}")
+        elif e.get("onetCode") != c or e.get("canonicalLedger") != cl:
+            errors.append(f"GALIAS_CANONICAL_MISMATCH {fname}: {i} map says {e.get('onetCode')} via {e.get('canonicalLedger')}")
+        elif not certified:
+            errors.append(f"GALIAS_CANONICAL_UNCERTIFIED {fname}: {i} code {c} is not breadth-, lean- or depth-certified by {cl} at this point")
+        elif i in galias["own"]:
+            errors.append(f"GALIAS_ALREADY_CERTIFIED {fname}: {i} has its own lean dossier")
+        elif i in labels and galias_holds(labels[i], admitted, lean, depth, baseline_ids):
+            errors.append(f"GALIAS_DOUBLE {fname}: {i} already alias-covered in {labels[i]['file']}")
+        else:
+            labels[i] = {"onetCode": c, "canonicalLedger": cl, "file": fname}
+        seen.add(i)
+
+
+def global_lean_errors(fname, d, x):
+    """LC-D69a/g (review r1 MAJOR 2): in an LC-D69 ledger a lean certificate for a global label (PW-... id) counts only
+    for a label of the pinned queue marked needsDossier, recorded in the Claude lane (ledger workerName Claude)."""
+    i = str(x.get("id") or "")
+    if not i.startswith("PW-"):
+        return []
+    q = global_queue()
+    if q is None:
+        return [f"LC_D69G_QUEUE_ALTERED {fname}: {i} {'/'.join(LC_D69G_QUEUE)} is missing or differs from its pinned sha256"]
+    ql = q.get(i)
+    if ql is None:
+        return [f"LC_D69A_GLOBAL_NOT_QUEUED {fname}: {i} is not in {'/'.join(LC_D69G_QUEUE)}"]
+    if ql.get("needsDossier") is not True:
+        return [f"LC_D69G_GLOBAL_IS_ALIAS {fname}: {i} has method {ql.get('method')}; only a needs-dossier label gets a dossier"]
+    if d.get("workerName") != "Claude":
+        return [f"LC_D69A_LANE {fname}: {i} global dossiers are recorded in the Claude lane (workerName Claude)"]
+    return []
+
+
+def galias_holds(a, admitted, lean, depth, baseline_ids):
+    c = a["onetCode"]
+    return c in admitted or c in lean or c in depth or c in baseline_ids
+
+
+def galias_holding(galias, admitted, lean, depth, baseline_ids, excl):
+    """LC-D69g: a global alias holds while its code is breadth-, lean- or depth-certified by the current replay and not
+    excluded for v1; a label with its own lean dossier is never counted as an alias. Each label once."""
+    own = galias["own"] | {k for k in lean if k.startswith("PW-")}
+    return sorted(i for i, a in galias["labels"].items()
+                  if galias_holds(a, admitted, lean, depth, baseline_ids) and i not in own and a["onetCode"] not in (excl or {}))
+
+
+def replay(man, alias=None, galias=None):
     alias = {"codes": {}, "own": set()} if alias is None else alias  # LC-D66a, filled in place (see apply_alias)
+    galias = {"labels": {}, "own": set()} if galias is None else galias  # LC-D69g, filled in place (see apply_galias)
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
     lean = {}   # LC-D52a: id -> ledger that lean-certified it
@@ -484,6 +756,10 @@ def replay(man, alias=None):
     baseline_ids = set(bids.get("canonical") or []) | set(bids.get("globalResolution") or [])
     if base.get("idsAvailable") and len(baseline_ids) != base["combined"]:
         errors.append(f"BASELINE_IDS_DISAGREE: {len(baseline_ids)} ids vs combined {base['combined']}")
+    excl = v1_exclusions()  # LC-D69c
+    if excl is None:
+        errors.append(f"LC_D69C_EXCLUSIONS_ALTERED: {'/'.join(LC_D69C_EXCLUSIONS)} is missing or differs from its pinned sha256")
+    npre = d69_prefix(man["order"], errors)
     for i, ent in enumerate(man["order"]):
         raw = open(P("ledgers", ent["file"]), "rb").read()
         got = sha(raw)
@@ -491,8 +767,12 @@ def replay(man, alias=None):
             errors.append(f"HASH_MISMATCH {ent['file']} manifest={ent['sha256'][:12]} file={got[:12]}")
             continue
         d = json.loads(raw)
-        if "aliasCovered" in d and (d.get("schema") == FREEZE_SCHEMA or ent.get("duplicateOf")):
-            errors.append(f"ALIAS_UNSUPPORTED_LEDGER {ent['file']}: aliasCovered is recorded only in an ordinary ledger, not a freeze or duplicate ledger")
+        post = i >= npre
+        d69 = is_d69(d, post)
+        errors.extend(position_errors(ent["file"], d, post))
+        for k in ("aliasCovered", "globalAliasCovered"):
+            if k in d and (d.get("schema") == FREEZE_SCHEMA or ent.get("duplicateOf")):
+                errors.append(f"ALIAS_UNSUPPORTED_LEDGER {ent['file']}: {k} is recorded only in an ordinary ledger, not a freeze or duplicate ledger")
         if d.get("schema") == FREEZE_SCHEMA:
             before_depth = len(depth)
             n = apply_freeze(ent["file"], d, depth, cert, frozen, errors)
@@ -505,6 +785,7 @@ def replay(man, alias=None):
                             "declaredAfter": declared_after.get("combined"), "depthFrozen": n,
                             "depthBefore": before_depth, "depthAfter": len(depth), "admittedIds": []})
             continue
+        errors.extend(excluded_errors(ent["file"], d, excl, d69))
         adm = [x["id"] for x in d.get("admitted") or []]
         rev = [x["id"] for x in (d.get("reversed") or []) + (d.get("reversals") or [])]
         dup_in = [x for x in adm if x in admitted]
@@ -525,14 +806,15 @@ def replay(man, alias=None):
             errors.append(f"REVERSAL_OF_UNADMITTED {ent['file']}: {missing[:5]}")
         for x in d.get("admitted") or []:
             author = x.get("authorWorker")
+            errors.extend(breadth_outside_errors(ent["file"], d, x, d69))
             if x.get("program") == "LC-D36":
                 errors.extend(lc_d36_errors(ent["file"], d, x))
                 errors.extend(lc_d68_breadth_errors(ent["file"], d, x, reversed_ever))
                 if x["id"] in reversed_ever and not x.get("readmission") and x["id"] not in ratified:
                     errors.append(f"READMISSION_WITHOUT_AUTHORITY {ent['file']}: {x['id']} was reversed in {reversed_ever[x['id']]}")
                 continue
-            if lc_d68_batch(lc_d68_scope(), x.get("authorBatch")) is not None:
-                errors.extend(lc_d68_gate(ent["file"], d, x))  # LC-D68f: a non-LC-D36 entry in an LC-D68a batch is refused
+            if reopen_match(x.get("authorBatch"))[1] is not None:
+                errors.extend(lc_d68_gate(ent["file"], d, x))  # LC-D68f/LC-D69b: a non-LC-D36 entry in a reopened batch is refused
             rv = ((x.get("keys") or {}).get("independentReview") or {}).get("worker")
             if author and rv and rv == author:
                 errors.append(f"SELF_REVIEW {ent['file']}: {x['id']} authored and reviewed by {author}")
@@ -578,7 +860,7 @@ def replay(man, alias=None):
                                  "reviewer": rv.get("worker") or "LC-D36:" + ",".join(r.get("session", "") for r in (x.get("keys") or {}).get("depthReviews") or []),
                                  "recorder": d.get("workerName") if x.get("program") != "LC-D36" else "LC-D36:" + str(d.get("recorderSession"))}
         for x in d.get("leanCertified") or []:
-            le = lean_errors(ent["file"], d, x)
+            le = lean_errors(ent["file"], d, x) + (global_lean_errors(ent["file"], d, x) if d69 else [])
             sup = x.get("supersedes")
             if le:
                 errors.extend(le)
@@ -602,6 +884,7 @@ def replay(man, alias=None):
                 lean[x["id"]] = ent["file"]
                 lean_sha[x["id"]] = x["payload"]["sha256"]
         apply_alias(ent["file"], d, alias, lean, depth, errors)
+        apply_galias(ent["file"], d, galias, admitted, lean, depth, baseline_ids, excl, errors)
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}
@@ -709,11 +992,18 @@ def paired(admitted, lean=(), aliased=()):
 def build():
     man = load_manifest()
     alias = {"codes": {}, "own": set()}
-    admitted, count, history, errors, warnings, depth, frozen, lean = replay(man, alias)
+    galias = {"labels": {}, "own": set()}
+    admitted, count, history, errors, warnings, depth, frozen, lean = replay(man, alias, galias)
     aliased = alias_holding(alias, lean, depth)
     n_pairs, cov, cov_by = paired(admitted, lean, aliased)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
+    excl = v1_exclusions() or {}
+    excl_ids = sorted(excl)
+    bids = man["baseline"].get("ids") or {}
+    baseline_ids = set(bids.get("canonical") or []) | set(bids.get("globalResolution") or [])
     onet = sum(1 for k in admitted if not k.startswith("PW-DISC-"))
+    galiased = galias_holding(galias, admitted, lean, depth, baseline_ids, excl)
+    q = global_queue() or {}
     state = {
         "schema": "peopleworks.atlas.state.v1",
         "generatedBy": "tools/atlas_state.py (deterministic replay; identical output for every worker)",
@@ -731,9 +1021,24 @@ def build():
                               "admittedDepthPending": count - len(depth),
                               "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"},
         "v1_leanCertified": {"standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-                             "covered": len(lean), "denominator": v1d, "percent": round(100 * len(lean) / v1d, 4)},
+                             "covered": len(lean), "denominator": v1d, "percent": round(100 * len(lean) / v1d, 4),
+                             "onet": sum(1 for k in lean if not k.startswith("PW-")),
+                             "global": sum(1 for k in lean if k.startswith("PW-")),
+                             "globalRule": "LC-D69a: a global label (PW-DISC id) counts here once its lean dossier, anchored on O*NET codes, is reviewed"},
+        "v1_scopeExclusions": {"rule": "LC-D55b/LC-D69c: out of scope for business products; counted as EXCLUDED with a reason, never as open dossiers; the recorded v1 denominator is unchanged",
+                               "excluded": len(excl_ids), "codes": {k: {"title": excl[k].get("title"), "followUp": excl[k].get("followUp")} for k in excl_ids}},
+        "v1_inScope": {"rule": "LC-D69c: v1 without the excluded codes; a named figure beside v1, never compared with v1 without saying so",
+                       "covered": count - len(set(excl_ids) & (set(admitted) | baseline_ids)), "denominator": v1d - len(excl_ids),
+                       "percent": round(100 * (count - len(set(excl_ids) & (set(admitted) | baseline_ids))) / (v1d - len(excl_ids)), 4)},
         "v1_aliasCovered": {"standard": "LC-D66a alias of a no-task O*NET code to a certified sibling; not a dossier; separate from breadth, depth and lean",
                             "covered": len(aliased), "denominator": v1d, "percent": round(100 * len(aliased) / v1d, 4)},
+        "v1_globalAliasCovered": {"standard": "LC-D69g alias of a global label (PW-DISC id, queue method ALIAS) to the breadth-, lean- or depth-certified O*NET code it equals or narrows; not a dossier; each label once; separate from breadth, depth, lean and v1_aliasCovered",
+                                  "covered": len(galiased), "denominator": v1d, "percent": round(100 * len(galiased) / v1d, 4),
+                                  "alsoInV1Breadth": sum(1 for k in galiased if k in admitted or k in baseline_ids),
+                                  "additive": "NOT_ADDITIVE: a label already breadth-admitted counts in v1 too; never add this figure to v1, v1_inScope or any other figure (the queue's countsInV1AtScoping marks 439 such alias labels)",
+                                  "queueAliasLabels": sum(1 for x in q.values() if x.get("method") == "ALIAS"),
+                                  "queueNeedsReviewLabels": sum(1 for x in q.values() if x.get("method") == "NEEDS_REVIEW"),
+                                  "queueNeedsDossierLabels": sum(1 for x in q.values() if x.get("needsDossier") is True)},
         "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
         "checks": {"errors": errors, "warnings": warnings, "ok": not errors},
         "history": [{k: v for k, v in h.items() if k != "admittedIds"} for h in history],
@@ -744,6 +1049,7 @@ def build():
         "depthFrozen": [frozen[k] for k in sorted(frozen)],
         "leanCertifiedIds": sorted(lean),
         "aliasCoveredIds": aliased,
+        "globalAliasCoveredIds": galiased,
         "limits": man["limits"],
     }
     return state
@@ -769,6 +1075,7 @@ def main():
           f"depth {s['v1_depthCertified']['covered']}/{s['v1_depthCertified']['denominator']}  "
           f"lean {s['v1_leanCertified']['covered']}  "
           f"alias {s['v1_aliasCovered']['covered']}  "
+          f"global-alias {s['v1_globalAliasCovered']['covered']}  "
           f"errors {len(s['checks']['errors'])}")
     sys.exit(0 if s["checks"]["ok"] else 1)
 

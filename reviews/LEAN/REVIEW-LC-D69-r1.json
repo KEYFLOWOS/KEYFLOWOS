@@ -1,0 +1,54 @@
+{
+ "verdict": "HOLD",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "3464dd962b5654894b2a00e0c272b58deadc6f90d4e02f48ec3d1a646a67d24c",
+ "findings": [
+  {
+   "severity": "major",
+   "file": "tools/atlas_state.py (excluded_errors, breadth_outside_errors)",
+   "issue": "Backdated or untimestamped ledgers bypass both gates. Each skips when the self-declared timestampUtc is before LC_D69_FROM, and nothing refused the appended probe ledgers. Reproduced with rc 0 and no errors, dated 2026-12-23T05:00Z and appended to MANIFEST: (a) lean cert of 55-3016.00 (lean 901->902); (b) admission of 55-3016.00 (v1 712->713); (c) ordinary Antigravity admission of 43-3071.00, one of the 9, without depth (v1 713). Case (c) with no timestamp also passes.",
+   "fix": "Judge by MANIFEST position as well as date: pin the last pre-D69 ledger (file and sha256), and apply both gates to every later entry whatever its timestamp (or refuse a later entry dated before LC_D69_FROM). Add backdated and no-timestamp tests."
+  },
+  {
+   "severity": "major",
+   "file": "tools/atlas_state.py (lean replay); tools/lane_check.py",
+   "issue": "The queue and needs-dossier rules for global dossiers (LC-D69a/g) are not enforced at replay. A lean entry for unqueued PW-DISC-ffffffffffffffff counts in v1_leanCertified.global (rc 0); so does an ALIAS-method label with its own dossier. LANE_GLOBAL_* runs only when lane_check.py is given a payload path, and prepush runs only --check.",
+   "fix": "In replay, from LC-D69 (position-based as above), refuse a PW-DISC leanCertified id unless it is in the pinned queue with needsDossier true (and Claude lane, if intended). Add refusal tests."
+  },
+  {
+   "severity": "minor",
+   "file": "scope/CL-GLOBAL-TITLES-D69-r1.json; decision LC-D69g",
+   "issue": "Only 452 of the 453 ALIAS labels can be recorded. Plastic surgeon (PW-DISC-9d2884d68a5db49c) anchors on 29-1249.00, which is only LC-D66a alias-covered, so it gets GALIAS_CANONICAL_UNCERTIFIED and also LANE_GLOBAL_IS_ALIAS (no dossier).",
+   "fix": "State this in the queue rules and report, or mark the label for review. Accepting an alias-of-alias would need an owner answer."
+  },
+  {
+   "severity": "minor",
+   "file": "tools/atlas_state.py (v1_globalAliasCovered)",
+   "issue": "439 of the 453 alias labels are already counted in v1 breadth; the new figure does not say so, and someone could add the two.",
+   "fix": "Add an overlapWithV1Breadth field or state in 'standard' that the figure is not additive to v1."
+  },
+  {
+   "severity": "minor",
+   "file": "tools/atlas_state.py (apply_galias)",
+   "issue": "By code reading: no check of ledger workerName or reviewer model, although the queue is Claude lane (same as LC-D66a).",
+   "fix": "If alias recording is Claude-only, require workerName Claude and a claude-* reviewer."
+  },
+  {
+   "severity": "minor",
+   "file": "tools/lean_check.py / tools/lane_check.py",
+   "issue": "By code reading: a global dossier's anchorOnetCodes are not compared with the queue's anchor for that label.",
+   "fix": "In lane_check payload mode, require the queued anchor to be among anchorOnetCodes."
+  }
+ ],
+ "checksRun": [
+  "patch sha256 matches; applies cleanly on 19111fa in own clone",
+  "tools/prepush.sh: PREPUSH_OK",
+  "test_lc_d69.py 35/35 OK; test_lc_d69_depth.py 26/26 OK",
+  "hermeticity: simulated future D307 and global lean/alias ledgers; d69, d69_depth, d68, d68_depth, d66, d66b suites OK",
+  "bypass probes: backdated/no-timestamp ledgers and unqueued global lean (bypass reproduced)",
+  "state diff vs 19111fa: only new fields/figures and lean onet/global split; v1 712, lean 901, alias 74, depth 35, v2 1167 unchanged",
+  "lane allocation r3 vs r2: only the 19 military codes removed",
+  "decision file: recordedBy says live session, answers quoted; ENFORCEMENT names code, no principleOnly",
+  "changed-file list: no peer agent-specific files or product code"
+ ]
+}

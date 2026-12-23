@@ -1,13 +1,13 @@
 {
  "schema": "peopleworks.lc.policy-pack.v1",
  "ownerDecision": "LC-D40 / LC-D41",
- "ontologySha256": "1da53933cf08dbeb42637d4ce8aebc6468992f529e8c254f94b3d7f610d7c171",
+ "ontologySha256": "75f63df9d103e97daa69c2fcee01c3336f3a0bd5bf5f17c4d17d8e82a7a465f6",
  "rulesLedgerSummary": {
-  "totalExtractedClauses": 610,
-  "zeroAiDeterministicCount": 557,
+  "totalExtractedClauses": 611,
+  "zeroAiDeterministicCount": 558,
   "zeroAiDeterministicPercent": 91.3,
   "byMechanism": {
-   "MECH:M01": 200,
+   "MECH:M01": 201,
    "MECH:M02": 53,
    "MECH:M03": 26,
    "MECH:M04": 42,
@@ -21,7 +21,7 @@
    "MECH:M12": 23
   },
   "byStatus": {
-   "ENFORCED_IN_CODE": 67,
+   "ENFORCED_IN_CODE": 68,
    "HUMAN_OR_POLICY_ONLY": 17,
    "PARTIALLY_ENFORCED": 110,
    "SUPERSEDED_OR_WITHDRAWN": 19,
@@ -29,12 +29,12 @@
   },
   "byPlane": {
    "both": 32,
-   "orchestration": 72,
+   "orchestration": 73,
    "production-main": 506
   },
   "byTrack": {
    "track_a_declarative_policy": 11,
-   "track_b_code_pr": 556,
+   "track_b_code_pr": 557,
    "track_h_human_only": 43
   }
  },

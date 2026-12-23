@@ -70,6 +70,66 @@ def check_alloc(a):
     return p
 
 
+# LC-D69a (owner 2026-12-23 live): global job titles (PW-DISC ids) Claude may write lean dossiers for.
+GLOBAL_QUEUE = os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r1.json")
+
+
+def global_queue_labels():
+    """id -> queue entry (LC-D69a/g)."""
+    if not os.path.exists(GLOBAL_QUEUE):
+        return {}
+    return {x.get("id"): x for x in json.load(open(GLOBAL_QUEUE)).get("labels") or []}
+
+
+def global_queue_ids():
+    return set(global_queue_labels())
+
+
+def check_global_queue():
+    """The queue lists distinct PW-DISC ids, each anchored on 1+ O*NET codes of relevance.csv, none excluded for v1."""
+    if not os.path.exists(GLOBAL_QUEUE):
+        return []
+    q = json.load(open(GLOBAL_QUEUE))
+    rows = {r["code"]: r for r in csv.DictReader(open(os.path.join(ROOT, "research/RP-DOSSIER-PURPOSE/relevance.csv")))}
+    excl = json.load(open(os.path.join(ROOT, "scope/V1-SCOPE-EXCLUSIONS.json")))["excludedOccupations"]
+    src = {g["id"]: g for g in json.load(open(os.path.join(ROOT, "research/RP-DOSSIER-PURPOSE/globals.json")))}
+    p, ids = [], [x.get("id") for x in q.get("labels") or []]
+    if len(ids) != len(set(ids)):
+        p.append("GLOBAL_QUEUE_DUPLICATE")
+    if q.get("labelCount") != len(ids):
+        p.append(f"GLOBAL_QUEUE_COUNT labelCount {q.get('labelCount')} != {len(ids)}")
+    mc = {m: sum(x.get("method") == m for x in q.get("labels") or []) for m in ("ALIAS", "NEEDS_DOSSIER", "NEEDS_REVIEW")}
+    if q.get("methodCounts") != mc:
+        p.append(f"GLOBAL_QUEUE_COUNT methodCounts {q.get('methodCounts')} != {mc}")
+    for x in q.get("labels") or []:
+        i = str(x.get("id") or "")
+        if not re.fullmatch(r"PW-DISC-[0-9a-f]{16}", i):
+            p.append(f"GLOBAL_QUEUE_ID {i}")
+        # LC-D69g: the label, its anchor and its method follow the on-branch source; exact/narrower is an alias
+        g = src.get(i)
+        if g is None:
+            p.append(f"GLOBAL_QUEUE_NOT_IN_SOURCE {i}")
+        else:
+            rel = g.get("semanticRelation") or "UNSTATED"
+            want = "ALIAS" if rel in ("exact", "narrower") else "NEEDS_DOSSIER"
+            if x.get("title") != g.get("title") or x.get("anchorOnetCodes") != [g.get("canonicalCandidate")] \
+                    or x.get("semanticRelation") != rel:
+                p.append(f"GLOBAL_QUEUE_SOURCE_DIFFERS {i}: title, anchorOnetCodes or semanticRelation differ from globals.json")
+            review = want == "ALIAS" and x.get("method") == "NEEDS_REVIEW" and x.get("recordable") is False \
+                and str(x.get("reviewNote") or "").strip()  # LC-D69 review r1: an alias whose anchor holds no certificate
+            if (x.get("method") != want and not review) or x.get("needsDossier") is not (want == "NEEDS_DOSSIER"):
+                p.append(f"GLOBAL_QUEUE_METHOD {i}: {rel} is {want} (needsDossier {want == 'NEEDS_DOSSIER'})")
+        an = x.get("anchorOnetCodes") or []
+        if not an:
+            p.append(f"GLOBAL_QUEUE_NO_ANCHOR {i}")
+        for c in an:
+            if rows.get(c, {}).get("universe") != "ONET":
+                p.append(f"GLOBAL_QUEUE_ANCHOR_NOT_ONET {i} {c}")
+            if c in excl:
+                p.append(f"EXCLUDED_V1 {i} anchor {c}")
+    return p
+
+
 def certified_ids():
     s = json.load(open(os.path.join(ROOT, "state", "ATLAS-STATE.json")))
     return set(s.get("leanCertifiedIds") or [])
@@ -243,6 +303,16 @@ def check_payload(a, path, certified=None):
         if m.group(1) not in a["correctionItems"]["Claude"]:
             return [f"ITEM_NOT_CLAUDE_LANE ({m.group(1)})"]
         return []
+    if str(d.get("occupationId") or "").startswith("PW-DISC-"):  # LC-D69a: global labels come from the queue file
+        q = global_queue_labels().get(d.get("occupationId"))
+        if q is None:
+            return [f"LANE_GLOBAL_NOT_QUEUED {d.get('occupationId')}: not in {os.path.relpath(GLOBAL_QUEUE, ROOT)}"]
+        if q.get("needsDossier") is not True:  # LC-D69g: a label that equals or narrows a certified code is an alias
+            return [f"LANE_GLOBAL_IS_ALIAS {d.get('occupationId')}: method {q.get('method')}; an alias (LC-D69g) or held for review, no dossier"]
+        miss = [c for c in q.get("anchorOnetCodes") or [] if c not in (d.get("anchorOnetCodes") or [])]
+        if miss:  # LC-D69 review r1: the dossier is anchored on the queued crosswalk code
+            return [f"LANE_GLOBAL_ANCHOR {d.get('occupationId')}: anchorOnetCodes must include the queued anchor {miss}"]
+        return []
     nd = a["newDossiers"]["Claude"]
     if d.get("occupationId") not in set(nd["heldTierA"]) | set(nd.get("tierB", [])) | set(nd["tierC"]) | set(nd.get("tierCAll", [])):
         return [f"CODE_NOT_CLAUDE_LANE {d.get('occupationId')}"]
@@ -251,7 +321,7 @@ def check_payload(a, path, certified=None):
 
 def main(argv):
     a = load()
-    probs = check_alloc(a)
+    probs = check_alloc(a) + check_global_queue()
     if argv and argv[0] != "--check":
         for f in argv:
             probs += [f"{os.path.basename(f)}: {x}" for x in check_payload(a, f)]
