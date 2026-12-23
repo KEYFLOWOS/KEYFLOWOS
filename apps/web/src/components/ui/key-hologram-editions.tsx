@@ -12,7 +12,6 @@ import type {
 import {
   PHI,
   cuboctahedralSpherePositions,
-  fibonacciSphereOffsets,
 } from "@/lib/key-avatar/key-geometry-math";
 
 const UP_AXIS = new THREE.Vector3(0, 1, 0);
@@ -696,120 +695,117 @@ function RevolvedKeyholeCore({
 }
 
 /**
- * Ethereal Aurora Borealis Magnetic Field Curtain Shader:
- * Wraps the DNA + Seed-of-Life avatar in silky, shimmering, vertically undulating
- * aurora borealis ribbons in Electric Teal, Solar Amber, Unlock Gold & Sunlit Ivory —
- * zero hard glass-globe silhouette, pure floating ethereal luminescence.
+ * Component 2 Geometry — Sculptural Tapered 3D Toroidal Magnetic Stream:
+ * Arches cleanly out of the keyhole's south/north vortex, sweeps wide around the 3D sphere
+ * in a true golden-spiral dipole torus, and tapers smoothly directly INTO the dark nothingness
+ * of the Keyhole Singularity at (0,0,0). Thick sculptural body at the outer arch, tapering
+ * into the portal core so it reads as a solid interacting magnetic stream (not a thin wire).
  */
-function createAuroraMagneticFieldMaterial(
-  primaryColor: string,
-  secondaryColor: string,
-  coreColor: string,
-  ivoryColor: string,
-  coronaIntensity: number,
-  opacityScale = 1.0,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uPrimary: { value: new THREE.Color(primaryColor) },
-      uSecondary: { value: new THREE.Color(secondaryColor) },
-      uCore: { value: new THREE.Color(coreColor) },
-      uIvory: { value: new THREE.Color(ivoryColor) },
-      uCorona: { value: coronaIntensity },
-      uOpacity: { value: opacityScale },
-    },
-    vertexShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      void main() {
-        float t = uTime * (0.75 + uAudio * 0.6);
-        vec3 nPos = normalize(position + vec3(0.0001));
-        // Gentle magnetic-curtain undulation
-        float sway = sin(atan(nPos.z, nPos.x) * 4.0 + t * 1.3 + nPos.y * 3.5) * 0.045
-          + cos(atan(nPos.z, nPos.x) * 6.0 - t * 1.1 - nPos.y * 4.2) * 0.025;
-        vec3 displaced = position + nPos * sway;
-        vLocalPos = displaced;
-        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform vec3 uCore;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      uniform float uOpacity;
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
+function buildInfallingToroidalStreamGeometry(
+  streamIndex: number,
+  totalStreams: number,
+  archRadius: number,
+  twistRad: number,
+): THREE.BufferGeometry {
+  const basePhi = (streamIndex / totalStreams) * Math.PI * 2;
+  const tubularSegs = 84;
+  const radialSegs = 10;
 
-      void main() {
-        vec3 d = normalize(vLocalPos + vec3(0.0001));
-        float az = atan(d.z, d.x);
-        float el = asin(clamp(d.y, -1.0, 1.0));
-        float t = uTime * (0.85 + uAudio * 0.9);
+  // Parametric toroidal dipole path: u in [0, 1] starts deep inside bottom of keyhole,
+  // erupts upward & outward into a wide 3D spiral magnetic arch, and plunges directly back
+  // into the top/center void of the keyhole!
+  const spine: THREE.Vector3[] = [];
+  for (let i = 0; i <= tubularSegs; i += 1) {
+    const u = i / tubularSegs;
+    // Polar angle theta from -PI/2 (south sink inside keyhole) to +PI/2 (north sink inside keyhole)
+    const theta = (u - 0.5) * Math.PI;
+    const cosT = Math.cos(theta);
+    // True magnetic dipole equation r = R * cos^2(theta) -> guarantees smooth convergence into (0,0,0)!
+    const rRadial = archRadius * cosT * cosT;
+    const y = archRadius * 0.92 * Math.sin(theta) * (0.42 + 0.58 * cosT);
+    const phi = basePhi + (u - 0.5) * twistRad;
+    spine.push(new THREE.Vector3(rRadial * Math.cos(phi), y, rRadial * Math.sin(phi)));
+  }
 
-        // Silky vertical aurora borealis magnetic curtains drifting & rippling pole-to-pole
-        float fold1 = sin(az * 5.0 + sin(el * 3.0 + t * 0.9) * 1.6 + t * 1.2);
-        float fold2 = cos(az * 8.0 - sin(el * 4.0 - t * 1.1) * 1.3 - t * 0.85);
-        float curtainA = pow(max(0.0, 0.5 + 0.5 * sin(az * 6.0 + fold1 * 1.45 - t * 1.35)), 3.2);
-        float curtainB = pow(max(0.0, 0.5 + 0.5 * cos(az * 9.0 + fold2 * 1.2 + el * 2.5 + t * 1.05)), 4.0);
+  const curve = new THREE.CatmullRomCurve3(spine, false, "centripetal");
+  const frames = curve.computeFrenetFrames(tubularSegs, false);
 
-        // Soft polar magnetic-field arch envelope (strongest in silky mid-bands, soft fade at poles & silhouette)
-        float bandEnv = cos(el * 1.15);
-        bandEnv = smoothstep(0.0, 0.85, max(0.0, bandEnv));
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
 
-        // Soft volumetric edge falloff so there is NEVER a hard glass-globe rim
-        float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
-        float softVol = smoothstep(0.04, 0.42, ndv) * (1.0 - smoothstep(0.55, 0.98, ndv) * 0.65);
+  const P = new THREE.Vector3();
+  const N = new THREE.Vector3();
+  const B = new THREE.Vector3();
+  const vPos = new THREE.Vector3();
+  const vNorm = new THREE.Vector3();
 
-        // Ethereal Aurora Borealis brand spectrum: Electric Teal curtains + Solar Amber/Gold shimmer + Ivory crests
-        float colorPhase = clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.4 + t * 0.55 + fold1 * 0.6), 0.0, 1.0);
-        vec3 auroraCol = mix(uSecondary, uPrimary, colorPhase);
-        auroraCol = mix(auroraCol, uCore, clamp(curtainB * 0.55, 0.0, 0.7));
-        auroraCol = mix(auroraCol, uIvory, clamp(curtainA * curtainB * 0.5, 0.0, 0.55));
+  for (let i = 0; i <= tubularSegs; i += 1) {
+    const u = i / tubularSegs;
+    curve.getPointAt(u, P);
+    N.copy(frames.normals[i]);
+    B.copy(frames.binormals[i]);
 
-        float intensity = (curtainA * 0.62 + curtainB * 0.48 + 0.08) * bandEnv * softVol;
-        vec3 finalCol = auroraCol * intensity * (0.72 + uCorona * 0.28) * (1.0 + uAudio * 0.45);
-        float alpha = clamp(intensity * 0.52 * uOpacity, 0.0, 0.56);
+    // Sculptural taper: thick solid ribbon (0.036) along the outer magnetic arch,
+    // tapering smoothly down to 0.005 as it plunges into the keyhole's nothingness!
+    const archFactor = Math.sin(u * Math.PI);
+    const radius = 0.005 + 0.033 * Math.pow(archFactor, 0.85);
 
-        if (alpha < 0.003) discard;
-        gl_FragColor = vec4(finalCol, alpha);
-      }
-    `,
-  });
+    for (let j = 0; j <= radialSegs; j += 1) {
+      const v = j / radialSegs;
+      const angle = v * Math.PI * 2;
+      const sinA = Math.sin(angle);
+      const cosA = -Math.cos(angle);
+
+      vNorm.set(
+        cosA * N.x + sinA * B.x,
+        cosA * N.y + sinA * B.y,
+        cosA * N.z + sinA * B.z,
+      ).normalize();
+
+      vPos.copy(P).addScaledVector(vNorm, radius);
+      positions.push(vPos.x, vPos.y, vPos.z);
+      normals.push(vNorm.x, vNorm.y, vNorm.z);
+      uvs.push(u, v);
+    }
+  }
+
+  const stride = radialSegs + 1;
+  for (let i = 0; i < tubularSegs; i += 1) {
+    for (let j = 0; j < radialSegs; j += 1) {
+      const a = i * stride + j;
+      const b = (i + 1) * stride + j;
+      const c = (i + 1) * stride + (j + 1);
+      const d = i * stride + (j + 1);
+      indices.push(a, b, d);
+      indices.push(b, c, d);
+    }
+  }
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geom.setIndex(indices);
+  return geom;
 }
 
 /**
- * Bioluminescent Synaptic-Pulse Filament Shader for V9 DNA strands & neural arcs.
- * Sends crisp travelling synaptic light bursts racing along each 3D curve,
- * modulated live by voice/TTS amplitude and Business Genome integrity.
+ * Solid Sculptural Toroidal Magnetic Stream Shader:
+ * Renders solid 3D shaded magnetic streams with flowing energy currents that accelerate
+ * toward the keyhole event horizon and dissolve smoothly INTO the dark nothingness (#000000).
  */
-function createBioluminescentPulseMaterial(
+function createInfallingMagneticStreamMaterial(
   colorA: string,
   colorB: string,
   ivoryColor: string,
   coronaIntensity: number,
-  baseOpacity = 0.88,
+  phaseOffset: number,
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    depthWrite: true,
     uniforms: {
       uTime: { value: 0 },
       uAudio: { value: 0 },
@@ -818,15 +814,18 @@ function createBioluminescentPulseMaterial(
       uColorB: { value: new THREE.Color(colorB) },
       uIvory: { value: new THREE.Color(ivoryColor) },
       uCorona: { value: coronaIntensity },
-      uBaseOpacity: { value: baseOpacity },
+      uPhase: { value: phaseOffset },
     },
     vertexShader: `
       varying vec2 vUv;
-      varying vec3 vPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
       void main() {
         vUv = uv;
-        vPos = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: `
@@ -837,34 +836,160 @@ function createBioluminescentPulseMaterial(
       uniform vec3 uColorB;
       uniform vec3 uIvory;
       uniform float uCorona;
-      uniform float uBaseOpacity;
+      uniform float uPhase;
       varying vec2 vUv;
-      varying vec3 vPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
 
       void main() {
-        float speed = 1.0 + uAudio * 1.4 + uIntegrity * 0.35;
-        float t = uTime * speed;
-        // Travelling synaptic action-potential spikes along the DNA / neural strand
-        float spikeA = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 25.1327 - t * 3.6 + vPos.y * 2.4)), 9.0);
-        float spikeB = pow(max(0.0, 0.5 + 0.5 * cos(vUv.x * 12.5663 + t * 2.2 - vPos.x * 2.4)), 6.0);
-        float grad = clamp(0.5 + 0.5 * sin(vUv.x * 6.28318 + t * 0.7), 0.0, 1.0);
-        vec3 base = mix(uColorA, uColorB, grad);
-        vec3 col = mix(base, uIvory, clamp(spikeA * (0.75 + uAudio * 0.25), 0.0, 0.92))
-          * (0.62 + spikeA * (1.25 + uAudio * 0.8) + spikeB * 0.42)
-          * (0.65 + uCorona * 0.3);
-        float alpha = clamp((uBaseOpacity * 0.58) + spikeA * 0.45 + spikeB * 0.18, 0.0, 0.98);
-        gl_FragColor = vec4(col, alpha);
+        float t = uTime * (1.0 + uAudio * 1.15 + uIntegrity * 0.25);
+        float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
+
+        // 3D solid-tube shading: rich glowing core + bright Fresnel glassy edge
+        float fresnel = pow(1.0 - ndv, 2.2);
+        float coreShade = 0.45 + 0.55 * ndv;
+
+        // Distance from the keyhole sink at both ends (u=0 and u=1 plunge into dark nothingness!)
+        float distFromSink = sin(vUv.x * 3.14159265);
+        // Bright event-horizon flare right before merging into pure black nothingness
+        float horizonFlare = exp(-pow((distFromSink - 0.22) * 7.0, 2.0)) * 1.15;
+        // Smooth absorption into pure #000000 nothingness inside the keyhole core
+        float absorbMask = smoothstep(0.03, 0.20, distFromSink);
+
+        // Directional energy waves flowing continuously INTO the keyhole portal
+        float flowA = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 18.8495 - t * 3.4 + uPhase)), 5.0);
+        float flowB = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 12.5663 - t * 2.2 - uPhase)), 3.0);
+
+        vec3 baseCol = mix(uColorA, uColorB, clamp(0.5 + 0.5 * sin(vUv.x * 6.28318 + t * 0.65 + uPhase), 0.0, 1.0));
+        vec3 lit = baseCol * (coreShade * 0.72 + fresnel * 1.15 + flowB * 0.45)
+          + mix(baseCol, uIvory, 0.75) * (flowA * 1.15 + horizonFlare * 0.95);
+
+        // Multiply by absorbMask so the stream physically merges into the pitch-black void!
+        vec3 finalCol = lit * absorbMask * (0.68 + uCorona * 0.24);
+        float alpha = clamp(absorbMask * (0.86 + fresnel * 0.14), 0.0, 0.98);
+        if (alpha < 0.01) discard;
+        gl_FragColor = vec4(finalCol, alpha);
       }
     `,
   });
 }
 
 /**
- * V9 — Canonical Biophysical Living Genome & Neural-Endocrine Spirit Orb:
- *  - Omnidirectional dual-axis 3D pitch-black Keyhole Singularity with sunlit-ivory rim
- *  - 3 interlocking toroidal double-helix DNA rings (braided Solar Amber & Electric Teal + Unlock Gold rungs)
- *  - Fine bioluminescent spherical neural-synapse web with travelling synaptic bursts & 48 star-point nodes
- *  - Full living physiology: PHI idle breathing, voice/TTS firing spikes, & live kf:genome-integrity coupling
+ * Component 3 — Solid Glass-Like / Aurora Borealis Holo-Glow Field Shader:
+ * A tactile, translucent refractive-glass shell closely encasing the Keyhole Portal,
+ * rippling with rhythmic geometric-progression (6-fold Seed-of-Life & PHI harmonic)
+ * Aurora Borealis holo-glow waves in Electric Teal, Solar Amber, Unlock Gold & Sunlit Ivory.
+ */
+function createGlassAuroraFieldMaterial(
+  primaryColor: string,
+  secondaryColor: string,
+  coreColor: string,
+  ivoryColor: string,
+  coronaIntensity: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.FrontSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uIntegrity: { value: 0.85 },
+      uPrimary: { value: new THREE.Color(primaryColor) },
+      uSecondary: { value: new THREE.Color(secondaryColor) },
+      uCore: { value: new THREE.Color(coreColor) },
+      uIvory: { value: new THREE.Color(ivoryColor) },
+      uCorona: { value: coronaIntensity },
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        float t = uTime * (0.9 + uAudio * 0.8);
+        vec3 d = normalize(position + vec3(0.0001));
+        float az = atan(d.z, d.x);
+        float el = asin(clamp(d.y, -1.0, 1.0));
+        // Subtle rhythmic geometric-progression breathing of the glass-aurora field
+        float geoBreath = sin(az * 6.0 - t * 1.618) * cos(el * 6.0 + t * 1.0) * 0.022 * (1.0 + uAudio * 0.8);
+        vec3 displaced = position + d * geoBreath;
+        vLocalPos = displaced;
+        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform float uIntegrity;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+
+      void main() {
+        vec3 n = normalize(vNormal);
+        vec3 v = normalize(vViewDir);
+        vec3 d = normalize(vLocalPos + vec3(0.0001));
+        float az = atan(d.z, d.x);
+        float el = asin(clamp(d.y, -1.0, 1.0));
+        float t = uTime * (0.85 + uAudio * 0.95 + uIntegrity * 0.2);
+
+        // 1. Tactile Glass-Like Optical Fresnel Rim & Specular Highlight
+        float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
+        float glassFresnel = pow(1.0 - ndv, 2.8);
+        vec3 lightDir = normalize(vec3(0.45, 0.78, 0.55));
+        float spec = pow(max(0.0, dot(n, normalize(lightDir + v))), 42.0);
+
+        // 2. Rhythmic Geometric-Progression Sacred Standing Waves (6-fold Seed-of-Life + PHI cascade)
+        float prog1 = pow(max(0.0, 0.5 + 0.5 * cos(az * 6.0 - t * 1.61803 + el * 3.0)), 4.0);
+        float prog2 = pow(max(0.0, 0.5 + 0.5 * cos(el * 12.0 - t * 2.61803 + sin(az * 3.0) * 1.4)), 5.0);
+        float seedLattice = pow(
+          max(0.0, 0.5 + 0.5 * cos(az * 6.0 + sin(el * 4.0 + t * 0.8)) * cos(el * 6.0 - t * 1.0)),
+          3.5
+        );
+
+        // 3. Silky Aurora Borealis Holo-Glow Curtains
+        float curtain = pow(max(0.0, 0.5 + 0.5 * sin(az * 4.0 + sin(el * 3.0 - t * 0.95) * 1.7 + t * 1.1)), 2.4);
+        float colorShift = clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.5 + t * 0.6), 0.0, 1.0);
+        vec3 auroraCol = mix(uSecondary, uPrimary, colorShift);
+        auroraCol = mix(auroraCol, uCore, clamp(prog2 * 0.65, 0.0, 0.7));
+
+        vec3 glassBody = auroraCol * (curtain * 0.42 + prog1 * 0.36 + seedLattice * 0.34)
+          + mix(auroraCol, uIvory, 0.72) * (glassFresnel * 1.25 + prog2 * 0.45)
+          + uIvory * spec * 1.35;
+
+        // Keep center crystal-clear over the pitch-black keyhole while rim & aurora glow richly
+        float centerWindow = 0.28 + 0.72 * pow(1.0 - ndv, 1.15);
+        vec3 finalCol = glassBody * centerWindow * (0.72 + uCorona * 0.25) * (1.0 + uAudio * 0.35);
+        float alpha = clamp(
+          (glassFresnel * 0.62 + spec * 0.48 + (curtain * 0.22 + seedLattice * 0.18 + prog2 * 0.16) * centerWindow),
+          0.0,
+          0.78
+        );
+
+        if (alpha < 0.004) discard;
+        gl_FragColor = vec4(finalCol, alpha);
+      }
+    `,
+  });
+}
+
+/**
+ * V9 — Three Solid Interacting Components (Canonical KEY):
+ *  1. SOLID DARK KEYHOLE SINGULARITY: Vertically-revolved 3D rounded pitch-black void core
+ *  2. SOLID TOROIDAL MAGNETIC SPIRAL STREAMS: 12 sculptural tapered 3D magnetic streams
+ *     arching around the sphere and plunging/dissolving directly INTO the keyhole's nothingness
+ *  3. SOLID GLASS-LIKE AURORA BOREALIS HOLO-GLOW FIELD: Tactile refractive-glass aurora
+ *     field closely encasing the keyhole portal, pulsing in rhythmic geometric progression
  */
 function BiophysicalGenomeAssembly({
   palette,
@@ -876,13 +1001,9 @@ function BiophysicalGenomeAssembly({
   onClickPortal,
   onHoverPortal,
 }: Omit<ExtendedEditionProps, "style">) {
-  const dnaRing0Ref = useRef<THREE.Group | null>(null);
-  const dnaRing1Ref = useRef<THREE.Group | null>(null);
-  const dnaRing2Ref = useRef<THREE.Group | null>(null);
-  const seedFieldRef = useRef<THREE.Group | null>(null);
-  const auroraGroupRef = useRef<THREE.Group | null>(null);
-  const neuralWebRef = useRef<THREE.Group | null>(null);
-  const synapseInstRef = useRef<THREE.InstancedMesh | null>(null);
+  const streamsGroupRef = useRef<THREE.Group | null>(null);
+  const glassFieldRef = useRef<THREE.Group | null>(null);
+  const innerAuroraRef = useRef<THREE.Mesh | null>(null);
   const genomeIntegrityRef = useRef(0.85);
 
   useEffect(() => {
@@ -897,133 +1018,62 @@ function BiophysicalGenomeAssembly({
     return () => window.removeEventListener("kf:genome-integrity", onIntegrity);
   }, []);
 
-  const { strandA, strandB, rungs, neuralArcs, synapsePositions, seedRings } = useMemo(() => {
-    const R = 1.24;
-    const r = 0.21;
-    const twists = 10;
-    const segs = 180;
-    const ptsA: THREE.Vector3[] = [];
-    const ptsB: THREE.Vector3[] = [];
-    const rungEdges: [THREE.Vector3, THREE.Vector3][] = [];
-
-    for (let i = 0; i < segs; i += 1) {
-      const u = (i / segs) * Math.PI * 2;
-      const vA = u * twists;
-      const vB = vA + Math.PI;
-      const pA = new THREE.Vector3(
-        (R + r * Math.cos(vA)) * Math.cos(u),
-        (R + r * Math.cos(vA)) * Math.sin(u),
-        r * Math.sin(vA),
-      );
-      const pB = new THREE.Vector3(
-        (R + r * Math.cos(vB)) * Math.cos(u),
-        (R + r * Math.cos(vB)) * Math.sin(u),
-        r * Math.sin(vB),
-      );
-      ptsA.push(pA);
-      ptsB.push(pB);
-      if (i % 5 === 0) {
-        rungEdges.push([pA, pB]);
-      }
-    }
-
-    const curveA = new THREE.CatmullRomCurve3(ptsA, true, "centripetal");
-    const curveB = new THREE.CatmullRomCurve3(ptsB, true, "centripetal");
-
-    // 10 delicate hairline spherical neural-synapse arcs weaving around the DNA sphere
-    const arcs: THREE.TubeGeometry[] = [];
-    for (let k = 0; k < 10; k += 1) {
-      const tilt = (k / 10) * Math.PI;
-      const az = k * PHI * Math.PI;
-      const arcPts: THREE.Vector3[] = [];
-      for (let s = 0; s < 48; s += 1) {
-        const a = (s / 48) * Math.PI * 2;
-        const rad = 1.44 + Math.sin(a * 3 + k) * 0.08;
-        const v = new THREE.Vector3(Math.cos(a) * rad, Math.sin(a) * rad, 0);
-        v.applyEuler(new THREE.Euler(tilt, az, k * 0.4));
-        arcPts.push(v);
-      }
-      arcs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts, true), 64, 0.0032, 5, true));
-    }
-
-    // 12 equidistant 3D Spherical Seed-of-Life magnetic-field rings
-    const zAxis = new THREE.Vector3(0, 0, 1);
-    const seedList = cuboctahedralSpherePositions(0.74).map(([x, y, z]) => {
-      const pos = new THREE.Vector3(x, y, z);
-      const dir = pos.clone().normalize();
-      const q = new THREE.Quaternion().setFromUnitVectors(zAxis, dir);
-      return { pos, q };
-    });
-
-    // 48 sparkling Fibonacci-sphere synaptic star-nodes
-    const synPts = fibonacciSphereOffsets(48, 1.46).map(([x, y, z]) => new THREE.Vector3(x, y, z));
-
-    return {
-      strandA: new THREE.TubeGeometry(curveA, 180, 0.0082, 7, true),
-      strandB: new THREE.TubeGeometry(curveB, 180, 0.0082, 7, true),
-      rungs: rungEdges,
-      neuralArcs: arcs,
-      synapsePositions: synPts,
-      seedRings: seedList,
-    };
+  // Component 2: 12 sculptural tapered 3D toroidal magnetic streams merging INTO the dark keyhole
+  const streamGeoms = useMemo(() => {
+    const count = 12;
+    return Array.from({ length: count }, (_, idx) =>
+      buildInfallingToroidalStreamGeometry(idx, count, 1.48, Math.PI * 1.15),
+    );
   }, []);
 
-  const amberStrandMat = useMemo(
-    () => createBioluminescentPulseMaterial(palette.primary, palette.core, palette.ivory, sing.coronaIntensity, 0.94),
+  const primaryStreamMat = useMemo(
+    () =>
+      createInfallingMagneticStreamMaterial(
+        palette.primary,
+        palette.core,
+        palette.ivory,
+        sing.coronaIntensity,
+        0,
+      ),
     [palette.primary, palette.core, palette.ivory, sing.coronaIntensity],
   );
-  const tealStrandMat = useMemo(
-    () => createBioluminescentPulseMaterial(palette.secondary, palette.ivory, palette.ivory, sing.coronaIntensity, 0.94),
-    [palette.secondary, palette.ivory, sing.coronaIntensity],
-  );
-  const neuralArcMat = useMemo(
+
+  const secondaryStreamMat = useMemo(
     () =>
-      createBioluminescentPulseMaterial(
+      createInfallingMagneticStreamMaterial(
         palette.secondary,
         palette.primary,
         palette.ivory,
-        sing.coronaIntensity * 0.85,
-        0.58,
+        sing.coronaIntensity,
+        Math.PI * 0.65,
       ),
     [palette.secondary, palette.primary, palette.ivory, sing.coronaIntensity],
   );
-  const seedRingMat = useMemo(
+
+  // Component 3: Solid glass-like Aurora Borealis holo-glow field around the keyhole portal
+  const glassAuroraMat = useMemo(
     () =>
-      createBioluminescentPulseMaterial(
-        palette.secondary,
-        palette.core,
-        palette.ivory,
-        sing.coronaIntensity * 0.9,
-        0.64,
-      ),
-    [palette.secondary, palette.core, palette.ivory, sing.coronaIntensity],
-  );
-  const auroraOuterMat = useMemo(
-    () =>
-      createAuroraMagneticFieldMaterial(
+      createGlassAuroraFieldMaterial(
         palette.primary,
         palette.secondary,
         palette.core,
         palette.ivory,
         sing.coronaIntensity,
-        1.0,
       ),
     [palette.primary, palette.secondary, palette.core, palette.ivory, sing.coronaIntensity],
   );
-  const auroraInnerMat = useMemo(
+
+  const innerHaloMat = useMemo(
     () =>
-      createAuroraMagneticFieldMaterial(
+      createGlassAuroraFieldMaterial(
         palette.secondary,
         palette.core,
         palette.primary,
         palette.ivory,
-        sing.coronaIntensity,
-        0.82,
+        sing.coronaIntensity * 1.1,
       ),
     [palette.secondary, palette.core, palette.primary, palette.ivory, sing.coronaIntensity],
   );
-
-  const dummy = useMemo(() => new THREE.Object3D(), []);
 
   useFrame((clockState) => {
     const reduced = prefersReducedMotion();
@@ -1031,9 +1081,9 @@ function BiophysicalGenomeAssembly({
     const ex = explodeRef.current * explodeSpread;
     const audio = audioEnergyRef.current;
     const integrity = genomeIntegrityRef.current;
-    const breath = 1 + Math.sin(t * PHI * 0.9) * 0.022 + audio * 0.085;
+    const breath = 1 + Math.sin(t * PHI * 0.85) * 0.02 + audio * 0.075;
 
-    const updateGroupShaders = (grp: THREE.Group | null) => {
+    const updateGroupShaders = (grp: THREE.Object3D | null) => {
       if (!grp) return;
       grp.traverse((obj) => {
         if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
@@ -1043,79 +1093,32 @@ function BiophysicalGenomeAssembly({
         }
       });
     };
-    updateGroupShaders(dnaRing0Ref.current);
-    updateGroupShaders(seedFieldRef.current);
-    updateGroupShaders(neuralWebRef.current);
-    updateGroupShaders(auroraGroupRef.current);
 
-    // 3 interlocking spherical DNA helices — unfurl into concentric inspection layers on Exploded View!
-    if (dnaRing0Ref.current) {
-      dnaRing0Ref.current.rotation.z = t * 0.14;
-      dnaRing0Ref.current.rotation.y = Math.sin(t * 0.2) * 0.18;
-      dnaRing0Ref.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.22));
-    }
-    if (dnaRing1Ref.current) {
-      dnaRing1Ref.current.rotation.x = Math.PI / 3 + t * 0.11;
-      dnaRing1Ref.current.rotation.y = Math.PI / 3 - t * 0.09;
-      dnaRing1Ref.current.scale.setScalar(sing.lensingRadius * breath * (0.94 + ex * 0.42));
-    }
-    if (dnaRing2Ref.current) {
-      dnaRing2Ref.current.rotation.x = -Math.PI / 3 - t * 0.1;
-      dnaRing2Ref.current.rotation.y = -Math.PI / 3 + t * 0.12;
-      dnaRing2Ref.current.scale.setScalar(sing.lensingRadius * breath * (0.94 + ex * 0.6));
+    // Component 2: Toroidal magnetic streams smoothly orbiting & flowing into the dark keyhole
+    if (streamsGroupRef.current) {
+      streamsGroupRef.current.rotation.y = t * 0.22;
+      streamsGroupRef.current.rotation.z = Math.sin(t * 0.26) * 0.08;
+      streamsGroupRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.36));
+      updateGroupShaders(streamsGroupRef.current);
     }
 
-    // 3D Spherical Seed-of-Life magnetic lattice gently counter-rotating
-    if (seedFieldRef.current) {
-      seedFieldRef.current.rotation.y = -t * 0.1;
-      seedFieldRef.current.rotation.x = Math.sin(t * 0.16) * 0.14;
-      seedFieldRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.36));
+    // Component 3: Glass-Aurora holo-glow field pulsing in rhythmic geometric progression around the keyhole
+    if (glassFieldRef.current) {
+      glassFieldRef.current.rotation.y = -t * 0.12;
+      glassFieldRef.current.rotation.x = Math.sin(t * 0.18) * 0.1;
+      glassFieldRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.22));
+      updateGroupShaders(glassFieldRef.current);
     }
 
-    // Ethereal Aurora Borealis magnetic curtains drifting around the entire avatar
-    if (auroraGroupRef.current) {
-      auroraGroupRef.current.rotation.y = t * 0.065;
-      auroraGroupRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.48));
-    }
-
-    if (neuralWebRef.current) {
-      neuralWebRef.current.rotation.y = -t * 0.08;
-      neuralWebRef.current.rotation.z = t * 0.05;
-      neuralWebRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.52));
-    }
-
-    // Rhythmic golden-ratio firing of all 48 synaptic star-point nodes
-    if (synapseInstRef.current) {
-      for (let i = 0; i < synapsePositions.length; i += 1) {
-        const p = synapsePositions[i];
-        const fire = 0.65 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * (2.2 + audio * 3.0) + i * PHI), 4);
-        const s = (0.015 + audio * 0.014) * fire;
-        dummy.position.copy(p);
-        dummy.scale.setScalar(s);
-        dummy.updateMatrix();
-        synapseInstRef.current.setMatrixAt(i, dummy.matrix);
-      }
-      synapseInstRef.current.instanceMatrix.needsUpdate = true;
+    if (innerAuroraRef.current) {
+      innerAuroraRef.current.rotation.y = t * 0.19;
+      innerAuroraRef.current.rotation.z = -t * 0.11;
     }
   });
 
-  const renderHelixPair = (opacityScale = 1) => (
-    <>
-      <mesh geometry={strandA} material={amberStrandMat} />
-      <mesh geometry={strandB} material={tealStrandMat} />
-      <LatticeStruts
-        edges={rungs}
-        radius={0.0038}
-        color={palette.core}
-        emissiveIntensity={1.55 * opacityScale}
-        opacity={0.78 * opacityScale}
-      />
-    </>
-  );
-
   return (
     <group>
-      {/* 1. VERTICALLY-REVOLVED 3D ROUNDED KEYHOLE SINGULARITY (Smooth 360° around Y-axis!) */}
+      {/* COMPONENT 1: SOLID VERTICALLY-REVOLVED 3D DARK KEYHOLE PORTAL SINGULARITY */}
       <RevolvedKeyholeCore
         palette={palette}
         scale={sing.lensingRadius}
@@ -1124,47 +1127,26 @@ function BiophysicalGenomeAssembly({
         onHoverPortal={onHoverPortal}
       />
 
-      {/* 2. THREE INTERLOCKING SPHERICAL DOUBLE-HELIX DNA RINGS */}
-      <group ref={dnaRing0Ref}>{renderHelixPair(1)}</group>
-      <group ref={dnaRing1Ref} rotation={[Math.PI / 3, Math.PI / 3, 0]}>
-        {renderHelixPair(0.85)}
-      </group>
-      <group ref={dnaRing2Ref} rotation={[-Math.PI / 3, -Math.PI / 3, 0]}>
-        {renderHelixPair(0.85)}
-      </group>
-
-      {/* 3. 3D SPHERICAL SEED OF LIFE MAGNETIC LATTICE */}
-      <group ref={seedFieldRef}>
-        {seedRings.map(({ pos, q }, idx) => (
-          <mesh key={idx} position={[pos.x, pos.y, pos.z]} quaternion={q} material={seedRingMat}>
-            <torusGeometry args={[0.7, 0.0036, 8, 64]} />
-          </mesh>
-        ))}
-      </group>
-
-      {/* 4. FINE BIOLUMINESCENT NEURAL-SYNAPSE SPHERICAL WEB + 48 PULSING SYNAPSE STARS */}
-      <group ref={neuralWebRef}>
-        {neuralArcs.map((geom, idx) => (
-          <mesh key={idx} geometry={geom} material={neuralArcMat} />
-        ))}
-        <instancedMesh ref={synapseInstRef} args={[undefined, undefined, synapsePositions.length]}>
-          <sphereGeometry args={[1, 8, 8]} />
-          <meshStandardMaterial
-            color={palette.ivory}
-            emissive={palette.ivory}
-            emissiveIntensity={2.6}
-            toneMapped={false}
+      {/* COMPONENT 2: 12 SOLID SCULPTURAL TOROIDAL MAGNETIC STREAMS MERGING INTO THE DARK KEYHOLE */}
+      <group ref={streamsGroupRef}>
+        {streamGeoms.map((geom, idx) => (
+          <mesh
+            key={idx}
+            geometry={geom}
+            material={idx % 2 === 0 ? primaryStreamMat : secondaryStreamMat}
           />
-        </instancedMesh>
+        ))}
       </group>
 
-      {/* 5. ETHEREAL AURORA BOREALIS MAGNETIC FIELD CURTAINS (Silky shimmering glow, zero hard globe!) */}
-      <group ref={auroraGroupRef}>
-        <mesh material={auroraOuterMat}>
-          <sphereGeometry args={[1.56, 64, 64]} />
+      {/* COMPONENT 3: SOLID GLASS-LIKE / AURORA BOREALIS HOLO-GLOW FIELD IN RHYTHMIC GEOMETRIC PROGRESSION */}
+      <group ref={glassFieldRef}>
+        {/* Primary optical-glass aurora containment field closely encasing the keyhole */}
+        <mesh material={glassAuroraMat}>
+          <sphereGeometry args={[1.08, 64, 64]} />
         </mesh>
-        <mesh rotation={[0.35, 1.1, -0.25]} material={auroraInnerMat}>
-          <sphereGeometry args={[1.34, 48, 48]} />
+        {/* Inner harmonic counter-rotating aurora veil right around the event horizon */}
+        <mesh ref={innerAuroraRef} material={innerHaloMat}>
+          <sphereGeometry args={[0.84, 48, 48]} />
         </mesh>
       </group>
     </group>
