@@ -199,7 +199,7 @@ async function renderCommandCenter() {
       <Page />
     </GenomeProvider>,
   );
-  return screen.findByText(/^Command Queue \(/, {}, { timeout: 10_000 });
+  return screen.findByRole("heading", { level: 2, name: /^needs you$/i }, { timeout: 10_000 });
 }
 
 /** The card that shows `title`: the nearest ancestor that also holds the item's Dismiss button. */
@@ -242,16 +242,18 @@ afterEach(() => {
 });
 
 describe("W7-WEB-OPS-SCOPE (D-40, D-96): the command queue's actions follow the member's operations level", () => {
-  it("[WOS-C01] RED-BEFORE: a member without operations (queue read 403, you have none) is told the queue needs operations access, is offered no command action, and is never told the queue is clear; the cockpit still renders (D-96)", async () => {
+  it("[WOS-C01] RED-BEFORE: a member without operations (queue read 403, you have none) sees no Command Queue section or 'No operations access' note on Today (D-414), is offered no command action, and is never told the queue is clear; the cockpit still renders (D-96)", async () => {
     const api = serve({
       items: (path) => forbidden(path, "read", "none"),
       action: () => ({ status: 500, body: { message: "unexpected" } }),
     });
     await renderCommandCenter();
     await waitFor(() => expect(api.queueReads().length).toBeGreaterThan(0), LOAD_WAIT_OPTS);
+    await waitFor(() => expect(document.querySelector('[data-queue-read="settled"]')).toBeTruthy(), LOAD_WAIT_OPTS);
 
-    const reason = await screen.findByTestId("command-actions-withheld", {}, LOAD_WAIT_OPTS);
-    expect(reason.textContent).toMatch(/operations access/i);
+    expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
+    expect(screen.queryByText(/Command Queue/i)).toBeNull();
+    expect(screen.queryByText(/No operations access/i)).toBeNull();
     expect(screen.queryByText("Your queue is clear. Great work!")).toBeNull();
     for (const name of ["Done", "Approve", "Dismiss"]) {
       expect(screen.queryAllByRole("button", { name }).filter((b) => !(b as HTMLButtonElement).disabled)).toHaveLength(0);

@@ -488,10 +488,11 @@ test.describe("journey I: know what to do today", () => {
     await test.step("the booking (bookings scope) is on their Today", async () => {
       await expect(block(main, BLOCKS[1]).getByText(booking.service).first(), "today's booking, in the Today block").toBeVisible();
     });
-    await test.step("no invoice and no money for a member without revenue read", async () => {
+    await test.step("no invoice and no money for a member without revenue read, and no Command Queue without operations read (D-414)", async () => {
       expect.soft(text.includes(invoice.invoiceNumber), `the invoice ${invoice.invoiceNumber} on a front-desk Today`).toBe(false);
       await expect.soft(main.getByRole("heading", { name: BLOCKS[2] }), "a Pulse block for a member without revenue read").toHaveCount(0);
       expect.soft(text, "money figures on a front-desk Today").not.toMatch(/\b(TTD|TT\$|USD)\s?[\d,]+\.\d{2}/);
+      expect.soft(text, "Command Queue section on Today for a member without operations read (D-414)").not.toMatch(/Command Queue|No operations access/i);
     });
   });
 
