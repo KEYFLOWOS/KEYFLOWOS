@@ -28,6 +28,7 @@ import {
   syncBookingToCalendar,
 } from "@/lib/client";
 import { toast } from "sonner";
+import { CadencePaydayGuardPanel } from "./cadence-payday-guard-panel";
 import { moduleEvents } from "@/lib/module-events";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { PostComposer, type ComposerSubmitData } from "./social/post-composer";
@@ -444,6 +445,8 @@ export function SocialTabContent({ businessId, onPostsLoaded }: SocialTabContent
           onCreateBooking={handleCalendarBooking}
         />
       )}
+
+      <CadencePaydayGuardPanel />
 
       <ConfirmDialog
         open={confirmState.open}
