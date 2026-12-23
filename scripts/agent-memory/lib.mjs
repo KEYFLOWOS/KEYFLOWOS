@@ -347,11 +347,30 @@ export function subjectNamesPacket(subject, id) {
 }
 
 /** An alias token must look like an id: upper-case words joined by "-", at least three characters (review 1, F1). */
-const ALIAS_TOKEN_RE = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$/;
+export const ALIAS_TOKEN_RE = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$/;
 // Words that appear upper-case in ordinary subjects ("P161 FIX", "RED for ..."): never an alias (review 3, F3).
-const ALIAS_TOKEN_DENY = new Set(['RED', 'GREEN', 'FIX', 'FEAT', 'WIP', 'TEST', 'TESTS', 'DOCS', 'DOC', 'CHORE', 'REFACTOR', 'PERF', 'MERGE', 'REVERT', 'WEB', 'SERVER', 'API', 'TODO', 'DONE', 'NOTE', 'PR', 'CI', 'UI', 'BUG', 'HOTFIX', 'RELEASE', 'REVIEW', 'ROUND', 'WAVE', 'PACKET', 'GATE', 'BOTH', 'ALL', 'AND', 'THE', 'FOR', 'NEW', 'OLD', 'TDD', 'E2E']);
+export const ALIAS_TOKEN_DENY = new Set(['RED', 'GREEN', 'FIX', 'FEAT', 'WIP', 'TEST', 'TESTS', 'DOCS', 'DOC', 'CHORE', 'REFACTOR', 'PERF', 'MERGE', 'REVERT', 'WEB', 'SERVER', 'API', 'TODO', 'DONE', 'NOTE', 'PR', 'CI', 'UI', 'BUG', 'HOTFIX', 'RELEASE', 'REVIEW', 'ROUND', 'WAVE', 'PACKET', 'GATE', 'BOTH', 'ALL', 'AND', 'THE', 'FOR', 'NEW', 'OLD', 'TDD', 'E2E']);
 /** An id-shaped token in a subject: hyphenated upper-case words (FU-L-099, D-399, V1-X-ROW) or a P-number (P161). */
 const SUBJECT_ID_RE = /^(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|P\d{2,})$/;
+
+/**
+ * FU-STATUS-ALIAS-GUARDS (RND-STATUS-ID-ALIAS section 6, Option E): extract `Packet: <ID>` git trailers
+ * from a commit body. Only valid id-shaped tokens (non-denied, at least 3 chars) are returned.
+ */
+export function packetTrailers(body) {
+  if (typeof body !== 'string' || !body.includes('Packet:')) return [];
+  const out = [];
+  const seen = new Set();
+  for (const line of body.split(/\r?\n/)) {
+    const m = /^Packet:\s*([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\s*$/.exec(line);
+    if (!m) continue;
+    const tok = m[1];
+    if (tok.length < 3 || ALIAS_TOKEN_DENY.has(tok) || seen.has(tok)) continue;
+    seen.add(tok);
+    out.push(tok);
+  }
+  return out;
+}
 
 /**
  * STATUS-ID-ALIAS (RND-STATUS-ID-ALIAS section 5, option B): the other ids a plan packet's work carries, read from
@@ -466,7 +485,7 @@ export function subjectType(subject) {
   return m ?? 'other';
 }
 
-const CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf']);
+export const CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf']);
 
 /**
  * Strictly normalize a repo-relative POSIX path, rejecting leading `/` and any `..` traversal
@@ -631,7 +650,7 @@ const UNREVERT_SUBJECT_RE = /^(?:Revert|Reapply)\s+"(.+)"(?:\s*\(#\d+\))?\s*$/;
 const GH_REVERTS_PR_RE = /^Reverts\s+\S+#(\d+)\b/gim;
 const stripPrSuffix = (s) => String(s ?? '').replace(/\s*\(#\d+\)\s*$/, '');
 
-function isRevertCommit(commit) {
+export function isRevertCommit(commit) {
   if (REVERT_SUBJECT_RE.test(commit?.subject ?? '')) return true;
   REVERT_TRAILER_RE.lastIndex = 0;
   return REVERT_TRAILER_RE.test(commit?.body ?? '');
@@ -864,17 +883,26 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
   const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
   const siblingPackets = (ids) => ids.map((s) => packetById?.get(s)).filter(Boolean);
-  // STATUS-ID-ALIAS option B: a fix or feat commit naming a ledger alias of the packet. A shared token of a two-plan
-  // row counts only through a write-set path no sibling holds.
-  const aliasRoute = (c) =>
-    aliases.filter((a) => subjectNamesPacket(c.subject, a.token) && (!a.siblings.length || (packet && touchesOwnWritePath(c, packet, siblingPackets(a.siblings))))).map((a) => `ledger:${a.row}`);
+  // STATUS-ID-ALIAS option B & option E (Packet: trailer): a fix or feat commit naming a ledger alias of the packet
+  // in its subject or in a `Packet: <id>` body trailer. A shared token of a two-plan row counts only through a
+  // write-set path no sibling holds.
+  const aliasRoute = (c) => {
+    const trailers = packetTrailers(c.body);
+    return aliases
+      .filter((a) => (subjectNamesPacket(c.subject, a.token) || trailers.includes(a.token)) && (!a.siblings.length || (packet && touchesOwnWritePath(c, packet, siblingPackets(a.siblings)))))
+      .map((a) => `ledger:${a.row}`);
+  };
+  // Option E (RND-STATUS-ID-ALIAS section 6): direct `Packet: <plan id>` trailer in commit body.
+  const trailerMatchesId = (c) => packetTrailers(c.body).includes(id);
   // Option D (D-404, OQ-ALIAS-04): a reviewed commit of an admitted wave merge whose record lists the packet (or an
   // alias of it), counted only through a path of the packet's path-form write set.
   const waveRoute = (c) => {
     if (!packet) return [];
     // D-404 counts a commit that names no id: one naming another plan packet (or a token only of others) is its work,
-    // and one naming any other id-shaped token (a follow-up, a non-plan row, a P-number, a ruling) is not counted either
-    // (review 3, F1). Over-skipping only loses wave evidence, so it fails closed.
+    // and one naming any other id-shaped token (a follow-up, a non-plan row, a P-number, a ruling, or a foreign
+    // Packet: trailer) is not counted either (review 3, F1). Over-skipping only loses wave evidence, so it fails closed.
+    const trailers = packetTrailers(c.body);
+    if (trailers.some((t) => t !== id && !aliases.some((a) => a.token === t))) return [];
     if (plansNamedBy && [...plansNamedBy(c.subject)].some((x) => x !== id)) return [];
     if (plansNamedBy?.foreignIds && plansNamedBy.foreignIds(c.subject, id)) return [];
     const key = String(c.sha ?? '').toLowerCase();
@@ -884,6 +912,10 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   const allCode = commits.filter((c) => {
     if (isRevertCommit(c) || !CODE_TYPES.has(subjectType(c.subject))) return false;
     if (subjectNamesPacket(c.subject, id)) return true;
+    if (trailerMatchesId(c)) {
+      viaBySha.set(c.sha, ['trailer:Packet']);
+      return true;
+    }
     const routes = aliasRoute(c);
     const via = routes.length ? routes : waveRoute(c);
     if (via.length) viaBySha.set(c.sha, via);

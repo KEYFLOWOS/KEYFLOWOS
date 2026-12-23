@@ -8,16 +8,62 @@
 //   node scripts/agent-memory/next.mjs            write both files
 //   node scripts/agent-memory/next.mjs --stdout   print the Markdown, write nothing
 //   node scripts/agent-memory/next.mjs --check    validate the ledger (and the plan's external_ids) only; exit 1 on any error
-import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { parseYaml } from '../agent-control/lib/yaml.mjs';
+import {
+  ALIAS_TOKEN_DENY,
+  ALIAS_TOKEN_RE,
+  CODE_TYPES,
+  isRevertCommit,
+  packetTrailers,
+  planAliases,
+  subjectNamesPacket,
+  subjectType,
+} from './lib.mjs';
 
 export const LEDGER_PATH = 'docs/reconstruction/WORK-LEDGER.json';
 export const V1_STATUS_PATH = 'docs/reconstruction/handoff/V1-STATUS.json';
+export const V1_VERIFICATION_PATH = 'docs/reconstruction/handoff/V1-VERIFICATION.json';
 export const PROGRAMME_PLAN_PATH = 'docs/reconstruction/PROGRAMME-PLAN-001.json';
+export const WAVES_DIR = '.agent-control/waves';
 export const OUT_JSON = 'docs/reconstruction/handoff/NEXT.json';
 export const OUT_MD = 'docs/reconstruction/handoff/NEXT.md';
+
+/**
+ * Shrink-only baseline of pre-G-ALIAS-1 historical wave records whose packet token
+ * never appeared in a plan or ledger row (and the 14 pre-OQ-ALIAS-02 docs waves before
+ * `kind: "docs"` was introduced on v1-docs-p35; non-wave PRs may not edit `.agent-control/waves/`
+ * per WRPF-6). Entries must be removed once resolved; never add new entries.
+ */
+export const LEGACY_UNRESOLVED_WAVE_PACKETS = {
+  'v1-docs-p19.yaml': ['V1-DOCS-P19'],
+  'v1-docs-p21.yaml': ['V1-DOCS-P21'],
+  'v1-docs-p22.yaml': ['V1-DOCS-P22'],
+  'v1-docs-p23.yaml': ['V1-DOCS-P23'],
+  'v1-docs-p24.yaml': ['V1-DOCS-P24'],
+  'v1-docs-p25.yaml': ['V1-DOCS-P25'],
+  'v1-docs-p26.yaml': ['V1-DOCS-P26'],
+  'v1-docs-p27.yaml': ['V1-DOCS-P27'],
+  'v1-docs-p28.yaml': ['V1-DOCS-P28'],
+  'v1-docs-p29.yaml': ['V1-DOCS-P29'],
+  'v1-docs-p30.yaml': ['V1-DOCS-P30'],
+  'v1-docs-p32.yaml': ['V1-DOCS-P32'],
+  'v1-docs-p33.yaml': ['V1-DOCS-P33'],
+  'v1-docs-p34.yaml': ['V1-DOCS-P34'],
+  'v1-wave-m217.yaml': ['V1-DOCS-P20'],
+  'v1-fu-dompurify-advisory.yaml': ['V1-FU-DOMPURIFY-ADVISORY'],
+  'v1-p161.yaml': ['V1-P161-RR-KEY-SAFETY-POLICY'],
+};
+
+/**
+ * Shrink-only baseline of pre-G-ALIAS-2 closed in-flight rows whose v1/follow-up closure
+ * had not yet landed when FU-STATUS-ALIAS-GUARDS was added. All historical rows are now
+ * reconciled on main; never add new entries (stale entries fail G-ALIAS-2).
+ */
+export const LEGACY_UNCLOSED_CLOSED_ROWS = {};
 
 export const STAGES = ['ready', 'claimed', 'red', 'fix', 'returned', 'review', 'changes_requested', 'queued', 'merged', 'deployed', 'done'];
 export const PARTIES = ['claude', 'antigravity', 'owner', 'pc'];
@@ -33,6 +79,195 @@ const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
  */
 export function ledgerKnownIds(v1Status, plan) {
   return new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id), ...Object.keys(plan.external_ids ?? {})]);
+}
+
+/** Read all committed `.agent-control/waves/*.yaml` records as `{ file, kind, packets }`. */
+export function readWaveRecords(root) {
+  const dir = join(root, WAVES_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yaml'))
+    .sort()
+    .map((file) => {
+      const doc = parseYaml(readFileSync(join(dir, file), 'utf8')) ?? {};
+      return {
+        file,
+        kind: typeof doc.kind === 'string' ? doc.kind : 'code',
+        packets: Array.isArray(doc.packets) ? doc.packets : [],
+      };
+    });
+}
+
+/**
+ * Guard G-ALIAS-1 (RND-STATUS-ID-ALIAS section 6): every merged non-docs wave record's
+ * `packets` entries must resolve to a v1 plan id, PROGRAMME-PLAN-001 packet id, external_ids
+ * key, ledger in_flight row id/alias, or follow_ups id. Docs waves (`kind: docs`) are skipped
+ * (D-404 / OQ-ALIAS-02). Stale entries in `acknowledgedWaves` also fail so the baseline only shrinks.
+ */
+export function wavePacketErrors(waves, { knownIds = new Set(), acknowledgedWaves = {} } = {}) {
+  const errors = [];
+  const waveByFile = new Map();
+  for (const w of waves ?? []) {
+    waveByFile.set(w.file, w);
+    if (w.kind === 'docs') continue;
+    const ack = new Set(acknowledgedWaves[w.file] ?? []);
+    for (const pkt of w.packets ?? []) {
+      if (knownIds.has(pkt)) continue;
+      if (ack.has(pkt)) continue;
+      errors.push(`G-ALIAS-1: ${WAVES_DIR}/${w.file} lists unresolved packet "${pkt}" (not in plans, external_ids, or WORK-LEDGER.json, and record is not kind: docs)`);
+    }
+  }
+  for (const [file, ackList] of Object.entries(acknowledgedWaves)) {
+    const w = waveByFile.get(file);
+    for (const pkt of ackList ?? []) {
+      if (!w || w.kind === 'docs' || !(w.packets ?? []).includes(pkt) || knownIds.has(pkt)) {
+        errors.push(`G-ALIAS-1: stale acknowledgedWaves entry ${file}:${pkt} (remove it from LEGACY_UNRESOLVED_WAVE_PACKETS)`);
+      }
+    }
+  }
+  return errors;
+}
+
+/**
+ * Guard G-ALIAS-2 (RND-STATUS-ID-ALIAS section 6): for every closed (`merged`, `deployed`, `done`)
+ * `in_flight` row, every member (row id or alias) that is a v1 plan id must read `done` in
+ * V1-STATUS.json or carry a V1-VERIFICATION.json check; every PROGRAMME-PLAN-001 member must
+ * read `done` (unless in `partialCloseAllowlist`); and every follow-up member or follow-up whose
+ * `rnd.closed_by` names the row must not still be `todo` or `in-progress`.
+ */
+export function closedRowStatusErrors({
+  ledger,
+  v1Status,
+  verification = { checks: [] },
+  plan = { packets: [] },
+  partialCloseAllowlist = new Set(),
+  acknowledgedRows = {},
+} = {}) {
+  const errors = [];
+  const v1ById = new Map((v1Status?.packets ?? []).map((p) => [p.id, p]));
+  const verifIds = new Set((verification?.checks ?? []).map((c) => c.id));
+  const planById = new Map((plan?.packets ?? []).map((p) => [p.id, p]));
+  const fuById = new Map((ledger?.follow_ups ?? []).map((f) => [f.id, f]));
+  const closedById = new Map();
+  const seenHits = new Set();
+
+  for (const r of ledger?.in_flight ?? []) {
+    if (!CLOSED_STAGES.has(r.stage)) continue;
+    closedById.set(r.id, r);
+    const ack = new Set(acknowledgedRows[r.id] ?? []);
+    const members = [...new Set([r.id, ...(Array.isArray(r.aliases) ? r.aliases : [])])];
+    for (const m of members) {
+      const vp = v1ById.get(m);
+      if (vp && vp.status !== 'done' && !verifIds.has(m)) {
+        seenHits.add(`${r.id}:${m}`);
+        if (!ack.has(m)) {
+          errors.push(`G-ALIAS-2: closed row ${r.id} (${r.stage}) aliases v1 packet ${m}, which is ${vp.status} with no V1-VERIFICATION.json check`);
+        }
+      }
+      const pp = planById.get(m);
+      if (pp && pp.status !== 'done' && !partialCloseAllowlist.has(`${r.id}:${m}`) && !partialCloseAllowlist.has(m)) {
+        seenHits.add(`${r.id}:${m}`);
+        if (!ack.has(m)) {
+          errors.push(`G-ALIAS-2: closed row ${r.id} (${r.stage}) aliases PROGRAMME-PLAN-001 packet ${m}, which is ${pp.status}`);
+        }
+      }
+      const fu = fuById.get(m);
+      if (fu && (fu.status === 'todo' || fu.status === 'in-progress')) {
+        seenHits.add(`${r.id}:${m}`);
+        if (!ack.has(m)) {
+          errors.push(`G-ALIAS-2: closed row ${r.id} (${r.stage}) names follow-up ${m}, which is still ${fu.status}`);
+        }
+      }
+    }
+  }
+  for (const fu of ledger?.follow_ups ?? []) {
+    const cb = fu.rnd?.closed_by;
+    if (!cb || (fu.status !== 'todo' && fu.status !== 'in-progress')) continue;
+    const row = closedById.get(cb);
+    if (!row) continue;
+    const ack = new Set(acknowledgedRows[cb] ?? []);
+    seenHits.add(`${cb}:${fu.id}`);
+    if (!ack.has(fu.id)) {
+      errors.push(`G-ALIAS-2: follow-up ${fu.id} has rnd.closed_by=${cb} (${row.stage}), but status is still ${fu.status}`);
+    }
+  }
+  for (const [rowId, ids] of Object.entries(acknowledgedRows)) {
+    for (const targetId of ids ?? []) {
+      if (!seenHits.has(`${rowId}:${targetId}`)) {
+        errors.push(`G-ALIAS-2: stale acknowledgedRows entry ${rowId}:${targetId} (remove it from LEGACY_UNCLOSED_CLOSED_ROWS)`);
+      }
+    }
+  }
+  return errors;
+}
+
+/**
+ * Guard G-ALIAS-3 (RND-STATUS-ID-ALIAS section 6): every alias token on EVERY `in_flight` row
+ * (not only rows aliasing a v1 plan id) must be id-shaped (`ALIAS_TOKEN_RE`, >= 3 chars, not in
+ * `ALIAS_TOKEN_DENY`), and no non-plan token (row id or alias) may appear on two rows.
+ */
+export function aliasTokenErrors(ledger, { planIds = new Set() } = {}) {
+  const errors = [];
+  const rowsByToken = new Map();
+  for (const r of ledger?.in_flight ?? []) {
+    if (!r?.id) continue;
+    for (const a of Array.isArray(r.aliases) ? r.aliases : []) {
+      if (typeof a !== 'string' || !ALIAS_TOKEN_RE.test(a) || a.length < 3 || ALIAS_TOKEN_DENY.has(a)) {
+        errors.push(`G-ALIAS-3: alias token "${String(a)}" on row ${r.id} is not an id (upper-case words joined by "-", >= 3 chars, not a common word)`);
+      }
+    }
+    const members = [...new Set([r.id, ...(Array.isArray(r.aliases) ? r.aliases : [])])].filter((m) => typeof m === 'string' && m);
+    for (const m of members) {
+      if (planIds.has(m)) continue;
+      rowsByToken.set(m, [...(rowsByToken.get(m) ?? []), r.id]);
+    }
+  }
+  for (const [tok, rows] of rowsByToken) {
+    if (rows.length > 1) {
+      errors.push(`G-ALIAS-3: alias token "${tok}" appears on multiple rows (${rows.join(', ')})`);
+    }
+  }
+  return errors;
+}
+
+/**
+ * Guard G-ALIAS-4 (RND-STATUS-ID-ALIAS section 6): warning-only check for stale PARTIAL verdicts.
+ * Reports any PARTIAL check in V1-VERIFICATION.json whose `checked_at_main` precedes a later
+ * non-revert code commit naming that packet (directly in subject, via `Packet:` trailer, or via
+ * a ledger alias token). `commits` is newest-first: `[{ sha, subject, body? }]`.
+ */
+export function stalePartialWarnings({ verification = { checks: [] }, commits = [], aliasesById = new Map() } = {}) {
+  const warnings = [];
+  const shaIndex = new Map();
+  for (let i = 0; i < commits.length; i += 1) {
+    const full = String(commits[i].sha ?? '').toLowerCase();
+    if (!full) continue;
+    shaIndex.set(full, i);
+    for (const len of [7, 8, 9, 10, 12]) {
+      const pfx = full.slice(0, len);
+      if (!shaIndex.has(pfx)) shaIndex.set(pfx, i);
+    }
+  }
+  for (const check of verification?.checks ?? []) {
+    if (check?.verdict !== 'PARTIAL' || !check.checked_at_main) continue;
+    const refKey = String(check.checked_at_main).toLowerCase();
+    const idx = shaIndex.get(refKey);
+    if (idx === undefined || idx === 0) continue;
+    const aliases = aliasesById.get(check.id) ?? [];
+    const newer = commits.slice(0, idx).filter((c) => {
+      if (isRevertCommit(c) || !CODE_TYPES.has(subjectType(c.subject))) return false;
+      if (subjectNamesPacket(c.subject, check.id)) return true;
+      const trailers = packetTrailers(c.body);
+      if (trailers.includes(check.id)) return true;
+      return aliases.some((a) => subjectNamesPacket(c.subject, a.token) || trailers.includes(a.token));
+    });
+    if (newer.length) {
+      warnings.push(
+        `G-ALIAS-4 warning: ${check.id} has PARTIAL verdict at ${check.checked_at_main}, but ${newer.length} later code commit(s) name it (${newer.slice(0, 3).map((c) => c.sha.slice(0, 9)).join(', ')}); re-check`,
+      );
+    }
+  }
+  return warnings;
 }
 
 /** Every rule the ledger must satisfy. Returns a list of error strings; empty means valid. */
@@ -271,6 +506,27 @@ export function renderNextMd(n) {
   return L.join('\n');
 }
 
+function recentCommitsForPartials(root, verification) {
+  const partials = (verification?.checks ?? []).filter((c) => c?.verdict === 'PARTIAL' && c.checked_at_main);
+  if (!partials.length) return [];
+  try {
+    const raw = execFileSync('git', ['-C', root, 'log', '--format=%H%x1f%s%x1f%b%x1e', '-n', '400'], {
+      encoding: 'utf8',
+      maxBuffer: 16 * 1024 * 1024,
+    });
+    return raw
+      .split('\x1e')
+      .map((rec) => rec.trim())
+      .filter(Boolean)
+      .map((rec) => {
+        const [sha = '', subject = '', body = ''] = rec.split('\x1f');
+        return { sha: sha.trim(), subject: subject.trim(), body };
+      });
+  } catch {
+    return [];
+  }
+}
+
 function main() {
   const args = process.argv.slice(2);
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
@@ -278,14 +534,34 @@ function main() {
   const ledger = read(LEDGER_PATH);
   const v1Status = read(V1_STATUS_PATH);
   const plan = read(PROGRAMME_PLAN_PATH);
+  const verification = existsSync(join(root, V1_VERIFICATION_PATH)) ? read(V1_VERIFICATION_PATH) : { checks: [] };
   const knownIds = ledgerKnownIds(v1Status, plan);
-  const errors = validateLedger(ledger, { knownIds });
+  const planIds = new Set([...v1Status.packets.map((p) => p.id), ...plan.packets.map((p) => p.id)]);
+  const waveKnownIds = new Set([
+    ...knownIds,
+    ...(ledger.in_flight ?? []).flatMap((r) => [r.id, ...(Array.isArray(r.aliases) ? r.aliases : [])]),
+    ...(ledger.follow_ups ?? []).map((f) => f.id),
+  ]);
+  const waves = readWaveRecords(root);
   const isOnMain = createMainAncestorChecker(root);
-  for (const e of externalIdErrors(plan, { isOnMain })) errors.push(`PROGRAMME-PLAN-001.json external_ids: ${e}`);
+  const errors = [
+    ...validateLedger(ledger, { knownIds }),
+    ...externalIdErrors(plan, { isOnMain }).map((e) => `PROGRAMME-PLAN-001.json external_ids: ${e}`),
+    ...aliasTokenErrors(ledger, { planIds }),
+    ...wavePacketErrors(waves, { knownIds: waveKnownIds, acknowledgedWaves: LEGACY_UNRESOLVED_WAVE_PACKETS }),
+    ...closedRowStatusErrors({ ledger, v1Status, verification, plan, acknowledgedRows: LEGACY_UNCLOSED_CLOSED_ROWS }),
+  ];
   if (errors.length) {
     console.error(`WORK-LEDGER.json or PROGRAMME-PLAN-001.json: ${errors.length} error(s)\n${errors.map((e) => `- ${e}`).join('\n')}`);
     process.exit(1);
   }
+  const aliasesById = planAliases(ledger, new Set(v1Status.packets.map((p) => p.id)));
+  const partialWarnings = stalePartialWarnings({
+    verification,
+    commits: recentCommitsForPartials(root, verification),
+    aliasesById,
+  });
+  for (const w of partialWarnings) console.warn(w);
   if (args.includes('--check')) { console.log('WORK-LEDGER.json: valid'); return; }
   const n = buildNext({ ledger, v1Status, plan });
   const md = renderNextMd(n);

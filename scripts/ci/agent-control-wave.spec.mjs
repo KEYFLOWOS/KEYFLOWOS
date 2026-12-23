@@ -1005,3 +1005,40 @@ describe('FU-PIPE-WAVE-RECORD-PER-FILE: docs name the per-branch record', () => 
     assert.equal(fs.existsSync(path.join(ROOT, '.agent-control', 'waves', 'wave-reviews.example.yaml')), false);
   });
 });
+
+describe('FU-STATUS-ALIAS-GUARDS (D-404 / OQ-ALIAS-02): wave record kind: docs validation', () => {
+  it('accepts kind: docs, kind: code, and omitted kind, and rejects invalid kind values with WAVE_KIND_INVALID', async () => {
+    const mod = await import('./verify-agent-control-wave.mjs');
+    const okGit = { verifyFirstParentTail: () => ({ ok: true }) };
+    const recordPath = '.agent-control/waves/v1-docs-p99.yaml';
+    const check = (yamlText) =>
+      mod.validateWaveReviewRecord({
+        recordPath,
+        yamlText,
+        expectedBranch: 'wave/v1-docs-p99',
+        headSha: SHA_B,
+        baseSha: SHA_C,
+        git: okGit,
+      });
+
+    const baseYaml = validWaveYaml({ wave_branch: 'wave/v1-docs-p99', packets: ['V1-DOCS-P99'] });
+    const omitted = check(baseYaml);
+    assert.equal(omitted.ok, true, JSON.stringify(omitted));
+    assert.equal(omitted.kind, 'code');
+
+    const docsRes = check(`kind: "docs"\n${baseYaml}`);
+    assert.equal(docsRes.ok, true, JSON.stringify(docsRes));
+    assert.equal(docsRes.kind, 'docs');
+
+    const codeRes = check(`kind: "code"\n${baseYaml}`);
+    assert.equal(codeRes.ok, true, JSON.stringify(codeRes));
+    assert.equal(codeRes.kind, 'code');
+
+    for (const badLine of ['kind: "other"', 'kind: 123', 'kind: " docs "', 'kind: ""']) {
+      const badRes = check(`${badLine}\n${baseYaml}`);
+      assert.equal(badRes.ok, false, `expected failure for ${badLine}`);
+      assert.match(badRes.reason, /WAVE_KIND_INVALID/);
+    }
+  });
+});
+
