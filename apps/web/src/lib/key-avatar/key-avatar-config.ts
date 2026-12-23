@@ -192,7 +192,7 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
     voidColor: "#050302",
   },
   orbitals: {
-    enabled: true,
+    enabled: false,
     count: 3,
     radius: 1.56,
     tubeRadius: 0.0085,
@@ -231,7 +231,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
     id: "v4-5d-dimensional-rift",
     name: "Pure 5D Keyhole Rift",
-    tagline: "Brand solar-amber & electric-teal 5D Keyhole Rift with 3 orbitals & miniature sacred-geometry runes",
+    tagline: "Pure brand solar-amber & electric-teal 5D Keyhole Rift in open space — zero dome, zero orbitals",
     config: DEFAULT_KEY_AVATAR_CONFIG,
   },
   {
@@ -287,6 +287,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
       presetId: "electric-lotus-5d",
       renderStyle: "electric-lotus",
       dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: true },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: true },
       useCustomPalette: false,
       palette: { ...MOOD_PALETTES.amber },
     },
