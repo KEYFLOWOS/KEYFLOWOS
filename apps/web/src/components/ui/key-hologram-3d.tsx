@@ -115,9 +115,13 @@ function writeStrutMatrix(
 }
 
 /**
- * Version 4 ("5D Dimensional Rift") — Layered Wavy Iridescent 5D Soul Keyhole Shader.
- * Pure pitch-black keyhole void with razor-thin ivory border, radiating 6-8 concentric
- * undulating, flickering 5D dimensional waves in ivory, warm gold, ultraviolet & electric teal.
+ * True 3D Volumetric Raymarched 5D Keyhole Rift Shader (NO 2D billboarding!).
+ * Raymarches in object space through a bounding sphere (`side: THREE.BackSide`) so
+ * the user can rotate 360° around it like a true 3D sphere:
+ *  - Center: True 3D beveled pitch-black Keyhole Singularity with razor-sharp sunlit-ivory rim
+ *  - Surrounding volume: Concentric undulating 3D spherical-harmonic 5D Flower-of-Life wave shells
+ *    in KEYFLOWOS brand colours (Solar Amber, Electric Teal, Unlock Gold, Sunlit Ivory)
+ *  - Zero outer glass globe: Volumetric density smoothly reaches 0.0 inside the bounding sphere.
  */
 function createDimensionalRiftKeyholeMaterial(
   palette: KeyAvatarPaletteConfig,
@@ -126,9 +130,10 @@ function createDimensionalRiftKeyholeMaterial(
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    side: THREE.FrontSide,
+    side: THREE.BackSide,
     uniforms: {
       uTime: { value: 0 },
+      uLocalCam: { value: new THREE.Vector3(0, 0, 5.4) },
       uPrimary: { value: new THREE.Color(palette.primary) },
       uSecondary: { value: new THREE.Color(palette.secondary) },
       uCore: { value: new THREE.Color(palette.core) },
@@ -138,14 +143,15 @@ function createDimensionalRiftKeyholeMaterial(
       uAudio: { value: 0 },
     },
     vertexShader: `
-      varying vec2 vUv;
+      varying vec3 vLocalPos;
       void main() {
-        vUv = uv;
+        vLocalPos = position;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }
     `,
     fragmentShader: `
       uniform float uTime;
+      uniform vec3 uLocalCam;
       uniform vec3 uPrimary;
       uniform vec3 uSecondary;
       uniform vec3 uCore;
@@ -153,7 +159,9 @@ function createDimensionalRiftKeyholeMaterial(
       uniform float uMelt;
       uniform float uCorona;
       uniform float uAudio;
-      varying vec2 vUv;
+      varying vec3 vLocalPos;
+
+      const float BOUND_R = 1.65;
 
       float smin(float a, float b, float k) {
         float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
@@ -170,60 +178,133 @@ function createDimensionalRiftKeyholeMaterial(
         return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
       }
 
-      float sdKeyhole(vec2 p) {
-        float head = length(p - vec2(0.0, 0.16)) - 0.19;
-        float stem = sdTrapezoid(p - vec2(0.0, -0.16), 0.145, 0.078, 0.245);
-        return smin(head, stem, 0.036);
+      float sdKeyhole2D(vec2 p) {
+        float head = length(p - vec2(0.0, 0.21)) - 0.22;
+        float stem = sdTrapezoid(p - vec2(0.0, -0.19), 0.17, 0.092, 0.295);
+        return smin(head, stem, 0.044);
+      }
+
+      // True 3D sculpted beveled Keyhole Singularity with real Z depth
+      float sdKeyhole3D(vec3 p) {
+        float d2 = sdKeyhole2D(p.xy);
+        vec2 w = vec2(d2, abs(p.z) - 0.14);
+        return min(max(w.x, w.y), 0.0) + length(max(w, 0.0)) - 0.045;
+      }
+
+      vec3 calcKeyholeNormal(vec3 p) {
+        vec2 e = vec2(0.004, -0.004);
+        return normalize(
+          e.xyy * sdKeyhole3D(p + e.xyy) +
+          e.yyx * sdKeyhole3D(p + e.yyx) +
+          e.yxy * sdKeyhole3D(p + e.yxy) +
+          e.xxx * sdKeyhole3D(p + e.xxx)
+        );
       }
 
       void main() {
-        vec2 p = (vUv - 0.5) * 2.2;
-        float r = length(p);
-        float angle = atan(p.y, p.x);
-        float t = uTime * (1.0 + uAudio * 1.2);
+        vec3 ro = uLocalCam;
+        vec3 rd = normalize(vLocalPos - uLocalCam);
 
-        float baseD = sdKeyhole(p);
-        float insideMask = 1.0 - smoothstep(-0.008, 0.006, baseD);
+        // Analytical ray-sphere intersection with bounding volume
+        float b = dot(ro, rd);
+        float c = dot(ro, ro) - BOUND_R * BOUND_R;
+        float h = b * b - c;
+        if (h < 0.0) discard;
+        h = sqrt(h);
+        float tNear = max(0.0, -b - h);
+        float tFar = -b + h;
+        if (tFar <= tNear) discard;
 
-        // Razor-thin luminous ivory outline hugging the pitch-black keyhole void
-        float borderLine = exp(-abs(baseD) * 95.0) * 1.4;
+        float t = uTime * (1.0 + uAudio * 1.15);
 
-        // Concentric undulating 5D dimensional waves rippling outward from the keyhole contour
-        float outerD = max(0.0, baseD);
-        float w1 = sin(angle * 6.0 + t * 2.1 + outerD * 9.0) * 0.032 * (0.6 + uMelt);
-        float w2 = cos(angle * 10.0 - t * 2.9 - outerD * 14.0) * 0.018 * (0.6 + uMelt);
-        float w3 = sin(angle * 4.0 - t * 1.4) * 0.024 * (0.5 + uMelt);
-        float warpedD = outerD + w1 + w2 + w3;
+        const int STEPS = 36;
+        float dt = (tFar - tNear) / float(STEPS);
+        float marchT = tNear + dt * 0.5;
 
-        // Layered harmonic standing-wave ribbons (6-8 luminous undulating contours!)
-        float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 54.0 - t * 3.8)), 7.0);
-        float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.3 + w3) * 42.0 - t * 2.9 + 1.5)), 6.0);
-        float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.7) * 68.0 - t * 4.6 + 3.1)), 8.0);
+        vec3 accum = vec3(0.0);
+        float transmittance = 1.0;
+        bool hitCore = false;
+        vec3 coreColor = vec3(0.0);
 
-        float radialEnv = exp(-outerD * 2.85) * smoothstep(0.0, 0.025, outerD);
-        float flicker = 0.9 + 0.1 * sin(t * 6.4 + angle * 3.0);
+        for (int i = 0; i < STEPS; i++) {
+          vec3 p = ro + rd * marchT;
+          float dKey = sdKeyhole3D(p);
 
-        // Iridescent 5D palette: ivory-gold inner ripples -> ultraviolet mid -> electric teal outer aura
-        vec3 colA = mix(uIvory, uCore, clamp(outerD * 2.4, 0.0, 1.0));
-        vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(angle * 2.0 + t * 0.9 + outerD * 5.0), 0.0, 1.0));
-        vec3 colC = mix(uSecondary, uPrimary, clamp(outerD * 2.0, 0.0, 1.0));
+          // Check hit on the 3D sculpted pitch-black Keyhole Singularity
+          if (dKey < 0.012) {
+            // Refine surface intersection along ray for razor-sharp edge
+            float hitT = marchT + dKey * 0.85;
+            vec3 hitP = ro + rd * hitT;
+            vec3 n = calcKeyholeNormal(hitP);
+            float ndv = abs(dot(n, -rd));
+            float fresnelRim = pow(1.0 - ndv, 2.4);
+            // Crisp sunlit-ivory event-horizon rim around pitch-black void
+            coreColor = uIvory * fresnelRim * 1.85 + uCore * pow(1.0 - ndv, 5.0) * 0.85;
+            hitCore = true;
+            break;
+          }
 
-        vec3 waves = (
-          colA * ribbonA * 1.75 +
-          colB * ribbonB * 1.45 +
-          colC * ribbonC * 1.05 +
-          colB * 0.28 * exp(-outerD * 4.2)
-        ) * radialEnv * flicker * uCorona;
+          float r = length(p);
+          float rn = r / BOUND_R;
 
-        vec3 light = uIvory * borderLine * 1.35 + waves;
-        float edgeFade = 1.0 - smoothstep(0.76, 1.02, r);
-        light *= edgeFade;
+          // Zero-globe smooth radial envelope: vanishes cleanly before BOUND_R
+          float innerClear = smoothstep(0.02, 0.14, dKey);
+          float outerFade = pow(max(0.0, 1.0 - smoothstep(0.46, 0.96, rn)), 1.75);
+          float env = innerClear * outerFade;
 
-        vec3 finalCol = mix(light, vec3(0.0, 0.0, 0.0), insideMask);
-        float glowAlpha = clamp(length(light) * 0.92, 0.0, 0.98);
-        float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
+          if (env > 0.002) {
+            vec3 dir = p / max(r, 1e-4);
+            float az = atan(dir.z, dir.x);
+            float el = asin(clamp(dir.y, -1.0, 1.0));
 
-        if (finalAlpha < 0.004) discard;
+            // 3D spherical-harmonic 5D undulating warps (true 360° volumetric motion!)
+            float w1 = sin(az * 6.0 + el * 4.0 + t * 1.9 + r * 5.2) * 0.088 * (0.6 + uMelt);
+            float w2 = cos(az * 6.0 - el * 6.0 - t * 2.5 - r * 7.4) * 0.062 * (0.6 + uMelt);
+            float w3 = sin((dir.x * 5.0 + dir.y * 5.0 + dir.z * 5.0) + t * 1.5) * 0.052 * (0.5 + uMelt);
+
+            // Concentric undulating 3D spherical wave shells
+            float warpedR = r + w1 + w2;
+            float shellA = pow(max(0.0, 0.5 + 0.5 * cos(warpedR * 25.0 - t * 3.1)), 10.0);
+            float shellB = pow(max(0.0, 0.5 + 0.5 * cos((r - w1 * 1.15 + w3) * 19.0 - t * 2.4 + 1.5)), 8.0);
+            float shellC = pow(max(0.0, 0.5 + 0.5 * cos((r + w2 * 1.4) * 32.0 - t * 3.8 + 3.0)), 11.0);
+
+            // 3D Flower-of-Life spherical-harmonic filament modulation
+            float petal = 0.45 + 0.75 * pow(
+              max(0.0, 0.5 + 0.5 * cos(az * 6.0 + r * 4.0 - t * 1.4) * cos(el * 6.0 - r * 3.2 + t * 1.1)),
+              3.5
+            );
+
+            // Luminous keyhole-hugging aura right outside the 3D singularity
+            float rimAura = exp(-dKey * 9.5) * 0.85;
+
+            // Brand colour palette across 3D shells: Ivory/Gold inner -> Solar Amber <-> Electric Teal
+            vec3 colA = mix(uIvory, uCore, clamp(rn * 1.7, 0.0, 1.0));
+            vec3 colB = mix(
+              uPrimary,
+              uSecondary,
+              clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.85 + r * 3.2), 0.0, 1.0)
+            );
+            vec3 colC = mix(uSecondary, uPrimary, clamp(rn * 1.5, 0.0, 1.0));
+
+            vec3 sampleEmit = (
+              colA * shellA * 1.9 +
+              colB * shellB * 1.55 +
+              colC * shellC * 1.15
+            ) * petal + mix(uIvory, uPrimary, 0.45) * rimAura;
+
+            float density = env * dt * 1.15 * uCorona;
+            accum += transmittance * sampleEmit * density;
+            transmittance *= exp(-density * (shellA + shellB + rimAura) * 0.32);
+          }
+
+          marchT += dt;
+        }
+
+        vec3 finalCol = hitCore ? (accum + transmittance * coreColor) : accum;
+        float glowAlpha = clamp(length(finalCol) * 0.92, 0.0, 0.98);
+        float finalAlpha = hitCore ? 1.0 : glowAlpha;
+
+        if (finalAlpha < 0.005) discard;
         gl_FragColor = vec4(finalCol, finalAlpha);
       }
     `,
@@ -486,7 +567,8 @@ function GeodesicRiftAssembly({
   onHoverPortal: (hovered: boolean) => void;
 }) {
   const innerSanctumRef = useRef<THREE.Mesh | null>(null);
-  const keyholePlaneRef = useRef<THREE.Mesh | null>(null);
+  const riftVolumeRef = useRef<THREE.Mesh | null>(null);
+  const localCamScratch = useMemo(() => new THREE.Vector3(), []);
 
   const keyholeMat = useMemo(
     () => createDimensionalRiftKeyholeMaterial(palette, sing),
@@ -545,14 +627,17 @@ function GeodesicRiftAssembly({
     const ex = explodeRef.current * explodeSpread;
     const audio = audioEnergyRef.current;
 
-    if (keyholePlaneRef.current) {
-      keyholePlaneRef.current.quaternion.copy(clockState.camera.quaternion);
-      const portalScale = sing.lensingRadius * (hot ? 1.07 : 1.0) * (1 + ex * 0.22 + audio * 0.09);
-      keyholePlaneRef.current.scale.setScalar(portalScale);
-      const mat = keyholePlaneRef.current.material;
+    if (riftVolumeRef.current) {
+      const portalScale = sing.lensingRadius * (hot ? 1.06 : 1.0) * (1 + ex * 0.22 + audio * 0.08);
+      riftVolumeRef.current.scale.setScalar(portalScale);
+      // True 3D object-space raymarching: transform world camera into sphere's local space (NO billboarding!)
+      localCamScratch.copy(clockState.camera.position);
+      riftVolumeRef.current.worldToLocal(localCamScratch);
+      const mat = riftVolumeRef.current.material;
       if (mat instanceof THREE.ShaderMaterial) {
         mat.uniforms.uTime.value = t;
         mat.uniforms.uAudio.value = audio;
+        (mat.uniforms.uLocalCam.value as THREE.Vector3).copy(localCamScratch);
       }
     }
 
@@ -564,9 +649,9 @@ function GeodesicRiftAssembly({
 
   return (
     <group>
-      {/* 1. EPICENTER: Layered Wavy Iridescent 5D Dimensional-Wave Black-Hole Keyhole Rift */}
+      {/* 1. EPICENTER: True 3D Volumetric Raymarched Spherical 5D Keyhole Rift (full 360° rotatable!) */}
       <mesh
-        ref={keyholePlaneRef}
+        ref={riftVolumeRef}
         renderOrder={5}
         material={keyholeMat}
         onPointerOver={(e) => {
@@ -580,7 +665,7 @@ function GeodesicRiftAssembly({
           onClickPortal();
         }}
       >
-        <planeGeometry args={[2.75, 2.75]} />
+        <sphereGeometry args={[1.65, 48, 48]} />
       </mesh>
 
       {/* 2. DEDICATED INNER OPTICAL-GLASS CRYSTAL CORE */}
