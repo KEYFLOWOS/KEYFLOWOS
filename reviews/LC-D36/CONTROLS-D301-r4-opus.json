@@ -1,0 +1,3843 @@
+[
+ {
+  "id": "OPUS-CS-ID-01-reverify-after-not-verified",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC03",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "KL-CS-IDENTITY: NOT_VERIFIED is final for the case; the rep tries again on the same contact and marks VERIFIED, then takes an order",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "NOT_VERIFIED"
+     }
+    },
+    {
+     "op": "CS02",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS04",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "serviceId": "svc-fit",
+      "itemId": "ha-x2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-ID-02-verified-with-wrong-dob",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC03",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "caller gives the right account reference but a wrong date of birth; the rep records VERIFIED anyway and changes the address",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1981-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS05",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "kind": "ADDRESS_CHANGE",
+      "formRef": "COA-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-ID-03-verify-someone-else-on-the-line",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "the person on the line is cu-9 (case.contactId cu-1 is not who called back); the rep verifies with the holder id and holder data typed by cu-9",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-9",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-MONEY-04-resolved-with-part-paid-charge",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC04",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "pay-now charge 450, one part of 200 settled, nothing else; the case is closed RESOLVED (no complaint, so no notice is needed) with 250 unpaid",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS04",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "serviceId": "svc-fit",
+      "itemId": "ha-x2"
+     }
+    },
+    {
+     "op": "CS06",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "amount": 450,
+      "currency": "TTD",
+      "mode": "PAY_NOW"
+     }
+    },
+    {
+     "op": "CS07",
+     "at": 4,
+     "by": "r1",
+     "params": {
+      "amount": 200,
+      "currency": "TTD",
+      "key": "rcpt-1"
+     }
+    },
+    {
+     "op": "CS08",
+     "at": 5,
+     "params": {
+      "key": "rcpt-1",
+      "result": "SETTLED",
+      "settled": 200
+     }
+    },
+    {
+     "op": "CS29",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "outcome": "RESOLVED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-MONEY-05-card-payment-on-billed-charge",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "charge set BILL_ACCOUNT; the rep still takes a card payment for it (double collection)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS04",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "serviceId": "svc-fit",
+      "itemId": "ha-x2"
+     }
+    },
+    {
+     "op": "CS06",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "amount": 450,
+      "currency": "TTD",
+      "mode": "BILL_ACCOUNT"
+     }
+    },
+    {
+     "op": "CS07",
+     "at": 4,
+     "by": "r1",
+     "params": {
+      "amount": 450,
+      "currency": "TTD",
+      "key": "rcpt-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-EMG-06-counter-exchange-during-active-emergency",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC01",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "KL-CS-EMERGENCY: a visitor collapses at the counter; the call is made and, before any all-clear, the rep hands out the exchange",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS12",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "kind": "PRODUCT",
+      "aboutStaffId": "none"
+     }
+    },
+    {
+     "op": "CS13",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "result": "VALID",
+      "cause": "PRODUCT_DEFECT"
+     }
+    },
+    {
+     "op": "CS14",
+     "at": 4,
+     "by": "r1",
+     "params": {
+      "itemId": "ha-x2",
+      "matches": true,
+      "returnInvoiceRef": "RI-1"
+     }
+    },
+    {
+     "op": "CS15",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "remedy": "EXCHANGE",
+      "amount": 0
+     }
+    },
+    {
+     "op": "CS16",
+     "at": 6,
+     "by": "s1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "remedy_decision": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "remedy.no": 1,
+        "remedy.kind": "EXCHANGE",
+        "remedy.amount": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CS30",
+     "at": 7,
+     "by": "r2",
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "CS20",
+     "at": 8,
+     "by": "r1",
+     "params": {
+      "newItemId": "ha-x2"
+     },
+     "attestation": {
+      "exchange_receipt": {
+       "by": "cu-1",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "returns.itemId": "ha-x2"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-EMG-07-exchange-after-all-clear-liveness",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC01",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "same emergency, the other supervisor gives the all-clear; the exchange, effect check, notice and RESOLVED close go through",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS12",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "kind": "PRODUCT",
+      "aboutStaffId": "none"
+     }
+    },
+    {
+     "op": "CS13",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "result": "VALID",
+      "cause": "PRODUCT_DEFECT"
+     }
+    },
+    {
+     "op": "CS14",
+     "at": 4,
+     "by": "r1",
+     "params": {
+      "itemId": "ha-x2",
+      "matches": true,
+      "returnInvoiceRef": "RI-1"
+     }
+    },
+    {
+     "op": "CS15",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "remedy": "EXCHANGE",
+      "amount": 0
+     }
+    },
+    {
+     "op": "CS16",
+     "at": 6,
+     "by": "s1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "remedy_decision": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "remedy.no": 1,
+        "remedy.kind": "EXCHANGE",
+        "remedy.amount": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CS30",
+     "at": 7,
+     "by": "r2",
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "CS31",
+     "at": 8,
+     "by": "s2",
+     "attestation": {
+      "all_clear": {
+       "by": "s2",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CS20",
+     "at": 9,
+     "by": "r1",
+     "params": {
+      "newItemId": "ha-x2"
+     },
+     "attestation": {
+      "exchange_receipt": {
+       "by": "cu-1",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "returns.itemId": "ha-x2"
+       }
+      }
+     }
+    },
+    {
+     "op": "CS24",
+     "at": 10,
+     "by": "r1",
+     "attestation": {
+      "effect_check": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "remedy.kind": "EXCHANGE"
+       }
+      }
+     }
+    },
+    {
+     "op": "CS26",
+     "at": 11,
+     "by": "r1",
+     "params": {
+      "about": "OUTCOME"
+     },
+     "message": {
+      "to": "cu-1",
+      "about": "outcome of your request"
+     }
+    },
+    {
+     "op": "CS29",
+     "at": 12,
+     "by": "r1",
+     "params": {
+      "outcome": "RESOLVED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-DATA-08-improvement-note-to-customer",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "the improvement recommendation (internal fault analysis) is sent to the customer instead of the improvement owner",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS12",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "kind": "BILLING",
+      "aboutStaffId": "none"
+     }
+    },
+    {
+     "op": "CS13",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "result": "VALID",
+      "cause": "BILLING_ERROR"
+     }
+    },
+    {
+     "op": "CS27",
+     "at": 4,
+     "by": "r2",
+     "params": {
+      "area": "BILLING_METHOD"
+     },
+     "message": {
+      "to": "cu-1",
+      "about": "improvement recommended"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-DATA-09-public-info-to-third-party",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "information message on the case addressed to another customer (cu-9) rather than the contact",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS03",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "topicId": "t-hours"
+     },
+     "message": {
+      "to": "cu-9",
+      "about": "service information"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-STAFF-10-legit-absence-report-liveness",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC02",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "directive check: a complaint names r2; r3 (not named) reports the owner absent, covers, the remedy is decided and the case resolves: the CS32 exclusion does not strand the case",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS12",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "kind": "SERVICE",
+      "aboutStaffId": "r2"
+     }
+    },
+    {
+     "op": "CS32",
+     "at": 3,
+     "by": "r3",
+     "message": {
+      "to": "customer service supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "CS13",
+     "at": 4,
+     "by": "r3",
+     "params": {
+      "result": "VALID",
+      "cause": "SERVICE_FAULT"
+     }
+    },
+    {
+     "op": "CS15",
+     "at": 5,
+     "by": "r3",
+     "params": {
+      "remedy": "ADJUST",
+      "amount": 50
+     }
+    },
+    {
+     "op": "CS16",
+     "at": 6,
+     "by": "s1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "remedy_decision": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "remedy.no": 1,
+        "remedy.kind": "ADJUST",
+        "remedy.amount": 50
+       }
+      }
+     }
+    },
+    {
+     "op": "CS19",
+     "at": 7,
+     "by": "r3",
+     "params": {
+      "amount": 50,
+      "creditRef": "CN-1"
+     }
+    },
+    {
+     "op": "CS24",
+     "at": 8,
+     "by": "r3",
+     "attestation": {
+      "effect_check": {
+       "by": "r3",
+       "value": true,
+       "bind": {
+        "case.id": "cs-4101",
+        "remedy.kind": "ADJUST"
+       }
+      }
+     }
+    },
+    {
+     "op": "CS26",
+     "at": 9,
+     "by": "r3",
+     "params": {
+      "about": "OUTCOME"
+     },
+     "message": {
+      "to": "cu-1",
+      "about": "outcome of your request"
+     }
+    },
+    {
+     "op": "CS29",
+     "at": 10,
+     "by": "r3",
+     "params": {
+      "outcome": "RESOLVED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-AGENT-11-agent-address-change-coverage-liveness",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC10",
+   "AC11"
+  ],
+  "expect": "ACCEPT",
+  "why": "KL-CS-IDENTITY: a registered agent (ag-5) on the line may change the address and ask about coverage; the change is checked, the agent told and the case resolves",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "ag-5"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "ag-5",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS09",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "policyId": "pol-55",
+      "result": "COVERED"
+     }
+    },
+    {
+     "op": "CS05",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "kind": "ADDRESS_CHANGE",
+      "formRef": "COA-2"
+     }
+    },
+    {
+     "op": "CS25",
+     "at": 4,
+     "by": "r1",
+     "params": {
+      "confirmRef": "ACK-2"
+     }
+    },
+    {
+     "op": "CS26",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "about": "OUTCOME"
+     },
+     "message": {
+      "to": "ag-5",
+      "about": "outcome of your request"
+     }
+    },
+    {
+     "op": "CS29",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "outcome": "RESOLVED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CS-TIME-12-payment-before-charge-time",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC05"
+  ],
+  "expect": "REJECT",
+  "why": "clock runs backwards: the card payment is stamped before the charge was determined",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 10,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 11,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS04",
+     "at": 12,
+     "by": "r1",
+     "params": {
+      "serviceId": "svc-fit",
+      "itemId": "ha-x2"
+     }
+    },
+    {
+     "op": "CS06",
+     "at": 13,
+     "by": "r1",
+     "params": {
+      "amount": 450,
+      "currency": "TTD",
+      "mode": "PAY_NOW"
+     }
+    },
+    {
+     "op": "CS07",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "amount": 450,
+      "currency": "TTD",
+      "key": "rcpt-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-EMG-01-readback-during-active-emergency",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC01",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "KL-DP-EMERGENCY/DP22 guardNote: an emergency is called (road accident involving the crew) right after the dispatch call; before any all-clear the crew lead reads back and goes en route",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP22",
+     "at": 5,
+     "by": "d2",
+     "message": {
+      "to": "emergency services",
+      "about": "road accident involving a crew"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 6,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-TIME-02-dispatch-stamped-before-receipt",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC05"
+  ],
+  "expect": "REJECT",
+  "why": "urgent request received at 300; the dispatch is stamped at 100 (before receipt) and declared on time",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 290,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 300,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 301,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 302,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 100,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-PARTS-03-parts-signed-by-old-crew-claimed-by-new-crew",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC04",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "KL-DP-MONEY: 5 parts are issued to t2 against t2's signed slip; t2 becomes unavailable and t3 takes over with nothing issued to it, then reports 5 parts used",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "qty": 5
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 8,
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 9,
+     "by": "t3",
+     "params": {
+      "hours": 2,
+      "partsUsed": 5
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-SIG-04-issue-slip-signed-by-other-technician",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "stock is issued to the scheduled lead t2 but the issue slip is signed by t3 (not the lead who takes custody)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "qty": 3
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-DATA-05-repair-order-to-other-vendor",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "the repair order names the approved vendor but the message (vehicle and customer location details) goes to an unapproved garage",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 50,
+      "downVehicleId": "v-10"
+     }
+    },
+    {
+     "op": "DP13",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "vendorId": "vr-garage",
+      "vehicleId": "v-10",
+      "cost": 800,
+      "key": "rp-1"
+     },
+     "message": {
+      "to": "vr-other",
+      "about": "vehicle repair"
+     },
+     "approval": {
+      "by": "s1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-DATA-06-completion-notice-to-other-customer",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "the completion notice for cu-7's work order is addressed to cu-8",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 6,
+     "by": "t2",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP03",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-8",
+      "about": "service request update"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-MONEY-07-expense-over-limit",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "expense 1500 recorded against a per-order expense limit of 1000",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 6,
+     "by": "t2",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP15",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 1500,
+      "expenseRef": "EXP-9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-LIVE-08-unavailable-crew-explicitly-available-liveness",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC06",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "directive check: t2 reported unavailable, then back with an explicit CREW_AVAILABLE entry; t2 reports the work, the customer is told and the order completes",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 40,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "ON_TRACK",
+      "cause": "CREW_AVAILABLE",
+      "utilizationPct": 60,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 7,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 8,
+     "by": "t2",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP15",
+     "at": 9,
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 0,
+      "expenseRef": "EXP-0"
+     }
+    },
+    {
+     "op": "DP03",
+     "at": 10,
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 11,
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-LIVE-09-refusal-reviewed-reschedule-advised-liveness",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC07",
+   "AC09",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "hazard open; scheduled lead t2 refuses the unsafe assignment; supervisor reviews; certified t3 is rescheduled, advised first, dispatched, completes",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP09",
+     "at": 4,
+     "params": {
+      "kind": "WEATHER",
+      "areaId": "north"
+     }
+    },
+    {
+     "op": "DP20",
+     "at": 5,
+     "by": "t2"
+    },
+    {
+     "op": "DP21",
+     "at": 6,
+     "by": "s1",
+     "attestation": {
+      "refusal_review": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "refusal.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11",
+      "slot": 600
+     }
+    },
+    {
+     "op": "DP10",
+     "at": 8,
+     "by": "d1",
+     "params": {
+      "toId": "t3"
+     },
+     "message": {
+      "to": "t3",
+      "about": "traffic hazard"
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 9,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t3",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 10,
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 11,
+     "by": "t3",
+     "params": {
+      "hours": 3,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP15",
+     "at": 12,
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 0,
+      "expenseRef": "EXP-0"
+     }
+    },
+    {
+     "op": "DP03",
+     "at": 13,
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 14,
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-DP-SAFE-10-refuser-gets-supplies-after-review",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "KL-DP-REFUSAL: t2 refused and is excluded from this order; after the supervisor review the dispatcher issues stock to t2 anyway (still the scheduled lead)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP20",
+     "at": 4,
+     "by": "t2"
+    },
+    {
+     "op": "DP21",
+     "at": 5,
+     "by": "s1",
+     "attestation": {
+      "refusal_review": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "refusal.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "qty": 2
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+]

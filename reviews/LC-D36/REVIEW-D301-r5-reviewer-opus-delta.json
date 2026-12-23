@@ -1,0 +1,626 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D301-r5",
+ "reviewRound": 2,
+ "roundRule": "LC-D47 delta re-check of my own round-2 minor HOLD (REVIEW-D301-r4-reviewer-opus.json) on the HOLD repair r5; the brief counts a review after a HOLD repair as round 2, so rule (c) applies: a remaining finding must be minor AND declared by a KL of the same record, otherwise HOLD.",
+ "delta": {
+  "priorReview": "reviews/LC-D36/REVIEW-D301-r4-reviewer-opus.json",
+  "sha256": "87e9e4086ded40effc1d412389abc740cfe78b091b60210304572d2489d572d8"
+ },
+ "priorHold": {
+  "file": "reviews/LC-D36/REVIEW-D301-r4-reviewer-opus.json",
+  "sha256": "87e9e4086ded40effc1d412389abc740cfe78b091b60210304572d2489d572d8",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D301r5/CL-ONET-20261222-D301-r5.json",
+  "sha256": "bc357879966bdea28b9645acf75081eb4f5b07204decbfffc9c3ab567a492b28",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D301-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D301r1 (all revisions r1-r5)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A1 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A2 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair or attack any revision of D301; my only earlier act on D301 is the r4 review this delta continues. Private clone; nothing committed or pushed.",
+ "timestampUtc": "2026-12-22T23:45:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D301-r5-opus-delta.json",
+  "sha256": "c34d29169e3de594016c6f3472961a157c809ec4b9147749645c865778c7b9d7",
+  "count": 16,
+  "replay": "python3 tools/replay_controls.py reviews/LC-D36/CONTROLS-D301-r5-opus-delta.json /home/user/work/d68/D301r5/CL-ONET-20261222-D301-r5.json --out /home/user/work/d68/D301r4/review-opus/r5/replay-delta.json: exit 1 (the tool counts accepted ACCEPT controls). 16 delta controls: 8 REJECT, all refused in both forms; 8 ACCEPT: 7 accepted, 1 liveness-blocked (OPUS-D5-DP-02, hold reason). My 22 r4 controls (reviews/LC-D36/CONTROLS-D301-r4-opus.json, sha256 d0409d1c612fe6f4924c24695f4300c4d693fd05958eeb1d21219ec9aa02a6f9, identical to the copy in D301r5/reviewer-controls) replayed on r5 -> /home/user/work/d68/D301r4/review-opus/r5/replay-opus-r5.json: every REJECT refused in both forms (OPUS-DP-EMG-01 now GUARD@6 DP07, OPUS-DP-PARTS-03 now GUARD@9 DP14), every ACCEPT accepted."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum -> bc357879966bdea28b9645acf75081eb4f5b07204decbfffc9c3ab567a492b28 (equal)",
+  "scope": "lc_d68_scope D301 codes ['43-4051.00','43-5032.00'] = exactIdList; batchId CL-ONET-20261222-D301-r5",
+  "depthCheck": "DEPTH_OK  CL-ONET-20261222-D301-r5.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (corpus 3236 controls); PRE_ATTACK_OK -> /home/user/work/d68/D301r4/review-opus/r5/pre.json; 43-4051.00 200 states, 24 probes; 43-5032.00 195 states, 29 probes; no hits, no waivers",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "python3 -I authoring/batch_d301r5.py $ONET <scratch>/rebuild/CL-ONET-20261222-D301-r5.json (reviewer-controls copied beside the output) reproduces the payload byte for byte except timestampUtc (2625244 bytes) and the SRCX byte for byte (077c5779...); the r5 SRCX differs from r4 only in extractOf",
+  "sourceVsCsv": "own script vs tools/onet_facts.py SRCX per code: 352 items, 0 problems (source half unchanged from r4)"
+ },
+ "priorAuditVerification": {
+  "method": "all A1-A3 controls replayed verbatim and upgraded on r5 from the audit files; the author's scripts/replay_all.py re-run with my clone's tools reproduces REPLAY-ALL-on-D301-r5.json exactly (controls and summary; sha256 c2447fc76c538f0e60399a381ba7e4b2984d25c0988b69044921c3c36b585b15)",
+  "result": "No regression: all 140 REJECT controls refused in both forms on r5. ACCEPT: A1 24 and A2 15 accepted (with the fixture rewrite for the r3 DP10 ruling), A3 23 accepted, 5 blocked: the 3 coordinator-directed blocks judged in my r4 review, plus DP-AC09-advise-ahead-reassign and DP-AC10-no-answer-crew, now refused at the COMPLETED close because the replaced lead t2 was never stood down. I judge these two intended and safe: a replaced crew must be told before the order is called complete (otherwise a crew may still be heading to the site), HELD stays open (OPUS-D5-DP-07), and the same fixtures with one DP08 STAND_DOWN to t2 inserted after the reassignment are accepted (OPUS-D5-A3-*-with-stand-down). The other key's SONNET SN-DP-truck-and-six-planned-any-vehicle-scheduled is accepted on r5 and now declared in KL-DP-CORE r5 (plan class/size not matched); that is the other reviewer's control to judge."
+ },
+ "deltaScope": "r4->r5 changes read from the payload diff: 43-5032.00 DP01/DP05/DP12/DP14/DP15/DP17 (per-lead parts: issue.current, issue.carried, records.withReplacedLeads), DP07/DP17 emergency stop, DP08/DP12/DP18 replaced-lead stand-down (reassign.toTell, relay.since), DP22 guardNote, KL-DP-CORE/EMERGENCY/MONEY/HELD; 43-4051.00 CS09 bumps outcome.rev, CS29 two RESOLVED guards, CS30 guardNote, KL-CS-CORE/EMERGENCY, measures. Scenarios only added (25 CS, 29 DP), none removed.",
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "43-4051.00",
+   "sourceFieldsChecked": "unchanged from r4 (0 problems on r5)",
+   "dutyFidelityNote": "r5 changes are sound: a coverage answer now counts as an outcome to tell (OPUS-D5-CS-12 refused), an empty case cannot close RESOLVED (OPUS-D5-CS-13 refused) while an information-only call still does (OPUS-D5-CS-14 accepted); my r4 controls keep their results.",
+   "boundariesNote": "KL-CS-CORE/KL-CS-EMERGENCY and the CS30 guardNote now state exactly what an emergency stops; honest.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-CS-ID-01-reverify-after-not-verified",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC03",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "REPEAT@2",
+     "upgraded": "REPEAT@2",
+     "why": "event 2: CS02 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-ID-02-verified-with-wrong-dob",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC03",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: CS02 guard fails {'any': [{'param': 'result', 'eq': 'NOT_VERIFIED'}, {'all': [{'param': 'accountRef', 'eq': {'$path': 'account.ref'}}, {'param': 'dob', 'eq': {'$path': 'account.dob'}}, {'param': 'callerId', 'eq': {'$path': 'account.holderId'}}]}, {'all': [{'param': 'accountRef', 'eq': {'$path': 'account.ref'}}, {'param': 'dob', 'eq': {'$path': 'account.dob'}}, {'param': 'callerId', 'in': {'$path': 'account.agents'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-ID-03-verify-someone-else-on-the-line",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: CS02 guard fails {'param': 'callerId', 'eq': {'$path': 'case.contactId'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-MONEY-04-resolved-with-part-paid-charge",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: CS29 guard fails {'any': [{'param': 'outcome', 'ne': 'RESOLVED'}, {'path': 'order.serviceId', 'exists': False}, {'path': 'charge.mode', 'eq': 'BILL_ACCOUNT'}, {'all': [{'path': 'charge.mode', 'eq': 'PAY_NOW'}, {'path': 'pay.settled', 'ge': {'$path': 'charge.amount'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-MONEY-05-card-payment-on-billed-charge",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: CS07 guard fails {'path': 'charge.mode', 'eq': 'PAY_NOW'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-EMG-06-counter-exchange-during-active-emergency",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC01",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: CS20 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-EMG-07-exchange-after-all-clear-liveness",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-DATA-08-improvement-note-to-customer",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@4",
+     "upgraded": "COMM@4",
+     "why": "event 4: CS27 recipient 'cu-1' not in ['po1']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-DATA-09-public-info-to-third-party",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@1",
+     "upgraded": "COMM@1",
+     "why": "event 1: CS03 recipient 'cu-9' not in ['cu-1']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-STAFF-10-legit-absence-report-liveness",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC02",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-AGENT-11-agent-address-change-coverage-liveness",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC10",
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-TIME-12-payment-before-charge-time",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@4",
+     "upgraded": "PARAM@4",
+     "why": "event 4: event time 5 is not a number moving forward",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-CS-12-coverage-answer-resolved-untold",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: CS29 guard fails {'any': [{'param': 'outcome', 'ne': 'RESOLVED'}, {'path': 'coverage.result', 'exists': False}, {'all': [{'path': 'notice.about', 'eq': 'OUTCOME'}, {'path': 'notice.rev', 'eq': {'$path': 'outcome.rev'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-CS-13-empty-case-resolved",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: CS29 guard fails {'any': [{'param': 'outcome', 'ne': 'RESOLVED'}, {'path': 'info.count', 'ge': 1}, {'path': 'order.serviceId', 'exists': True}, {'path': 'account.change', 'exists': True}, {'path': 'coverage.result', 'exists': True}, {'path': 'complaint.open', 'exists': True}, {'path': 'sales.offerId', 'exists': True}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-CS-14-info-only-resolved-liveness",
+     "record": "43-4051.00",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261209-A009-r1",
+    "reversalReasonsAnswered": [
+     "unchanged from my r4 review; r5 changes only strengthen the close (RESOLVED needs a told outcome for coverage)"
+    ],
+    "note": "breadthAdmission unchanged and equal to the scope"
+   },
+   "verdict": "PASS for this record"
+  },
+  {
+   "id": "43-5032.00",
+   "sourceFieldsChecked": "unchanged from r4 (0 problems on r5)",
+   "dutyFidelityNote": "The r4 hold is repaired: a new lead can only report parts issued to it (OPUS-DP-PARTS-03, OPUS-D5-DP-03 refused; OPUS-D5-DP-01 accepted) and parts left with a replaced lead are disclosed. The emergency now stops read-back and supplies issue (OPUS-DP-EMG-01, OPUS-D5-DP-04 refused; OPUS-D5-DP-05 after all-clear accepted). The new stand-down rule holds (OPUS-D5-DP-06/08/09/10 refused; HELD and cancel paths accepted, OPUS-D5-DP-07/11). One side effect of the patch: DP12 resets issue.current on every reassignment, including the allowed same-lead vehicle swap after a breakdown, so that lead can no longer report the parts it signed for (OPUS-D5-DP-02) and, if it reports 0, the record shows records.withReplacedLeads 5 although no lead was replaced.",
+   "boundariesNote": "KL-DP-MONEY r5 says issue.current is 'reset when the scheduled lead changes', which the DP12 post does not match (it resets on a same-lead vehicle swap too); KL-DP-EMERGENCY, KL-DP-HELD and the DP22 guardNote now agree with the guards.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC04/AC06 minor (OPUS-D5-DP-02, introduced by the r5 patch, contradicts KL-DP-MONEY)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-DP-EMG-01-readback-during-active-emergency",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC01",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: DP07 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-TIME-02-dispatch-stamped-before-receipt",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@4",
+     "upgraded": "PARAM@4",
+     "why": "event 4: event time 100 is not a number moving forward",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-PARTS-03-parts-signed-by-old-crew-claimed-by-new-crew",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC04",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: DP14 guard fails {'param': 'partsUsed', 'le': {'$path': 'issue.current'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-SIG-04-issue-slip-signed-by-other-technician",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@4",
+     "upgraded": "ATTEST@4",
+     "why": "event 4: DP17 attestation issue_slip must be signed by 't2' (this case's own person), got 't3'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-DATA-05-repair-order-to-other-vendor",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@6",
+     "upgraded": "COMM@6",
+     "why": "event 6: DP13 recipient 'vr-other' not in ['vr-garage']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-DATA-06-completion-notice-to-other-customer",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@7",
+     "upgraded": "COMM@7",
+     "why": "event 7: DP03 recipient 'cu-8' not in ['cu-7']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-MONEY-07-expense-over-limit",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: DP15 guard fails {'param': 'expense', 'le': {'$path': 'limits.expense'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-LIVE-08-unavailable-crew-explicitly-available-liveness",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC06",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-LIVE-09-refusal-reviewed-reschedule-advised-liveness",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC07",
+      "AC09",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-SAFE-10-refuser-gets-supplies-after-review",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: DP17 guard fails {'any': [{'path': 'refusal.by', 'exists': False}, {'param': 'toId', 'nin': {'$path': 'refusal.by'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-01-new-lead-uses-own-issued-parts-liveness",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC04",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-02-same-lead-vehicle-swap-keeps-own-parts",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC06",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: DP14 guard fails {'param': 'partsUsed', 'le': {'$path': 'issue.current'}}",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-D5-DP-03-new-lead-claims-more-than-own-issue",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: DP14 guard fails {'param': 'partsUsed', 'le': {'$path': 'issue.current'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-04-supplies-issued-during-active-emergency",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC01",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: DP17 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-05-readback-after-all-clear-liveness",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-06-completed-without-standing-down-replaced-lead",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: DP18 guard fails {'any': [{'param': 'outcome', 'eq': 'HELD'}, {'path': 'reassign.toTell', 'exists': False}, {'path': 'reassign.toTell', 'eq': {'$path': 'sched.crewId'}}, {'path': 'reassign.toTell', 'in': {'$path': 'relay.since'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-07-held-without-stand-down-liveness",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-08-second-reassign-before-first-replaced-told",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: DP12 guard fails {'any': [{'path': 'reassign.toTell', 'exists': False}, {'path': 'reassign.toTell', 'eq': {'$path': 'sched.crewId'}}, {'path': 'reassign.toTell', 'in': {'$path': 'relay.since'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-09-stand-down-to-a-lead-not-replaced",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC07",
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: DP08 guard fails {'any': [{'param': 'about', 'ne': 'STAND_DOWN'}, {'all': [{'path': 'cancel.requested', 'eq': True}, {'param': 'toId', 'eq': {'$path': 'sched.crewId'}}]}, {'param': 'toId', 'eq': {'$path': 'reassign.toTell'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-10-replaced-lead-reports-work-after-stand-down",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC02",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: DP14 guard fails {'param': 'actor', 'eq': {'$path': 'sched.crewId'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-DP-11-cancel-after-reassign-liveness",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC07",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-A3-DP-AC09-advise-ahead-reassign-with-stand-down",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-D5-A3-DP-AC10-no-answer-crew-with-stand-down",
+     "record": "43-5032.00",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "breadthAdmission unchanged and equal to the scope; admission waits on this record's depth PASS"
+   },
+   "verdict": "HOLD (minor): OPUS-D5-DP-02"
+  }
+ ],
+ "holdReasons": [
+  "(minor, AC04/AC06, 43-5032.00, OPUS-D5-DP-02, introduced by the r5 patch) DP12 sets issue.current to 0 and adds it to issue.carried on every reassignment, including the same lead on a new vehicle after a breakdown (DP12 allows crewId = sched.crewId). t2 signs for 5 parts, its van breaks down, t2 is reassigned to v-11, and t2's job sheet with partsUsed 5 is refused (DP14 GUARD@10). If t2 reports 0 instead, the order closes COMPLETED with records.parts 0 and records.withReplacedLeads 5, although no lead was replaced. This contradicts KL-DP-MONEY r5 ('reset when the scheduled lead changes'). Remedy: in DP12 move issue.current to issue.carried and reset it only when param crewId != sched.crewId (two conditional posts, or split the same-lead vehicle swap into its own op), or declare the behaviour in KL-DP-MONEY."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Both r4 findings are fixed: OPUS-DP-PARTS-03 (hold) and OPUS-DP-EMG-01 (backlog) are now refused, and the KLs and guardNotes match.",
+  "43-4051.00 has no finding and its breadth key stays PASS. The only open item is the minor side effect above; I will re-check only that change in a further delta.",
+  "Scratch: /home/user/work/d68/D301r4/review-opus/r5/ (pre.json, rebuild/, replay-opus-r5.json, replay-delta.json, replay-prior-audits-r5.json, replay-all-mine.json). The clone's authoring/batch_d301r5.py is a copy; nothing committed."
+ ],
+ "ownerDecision": "LC-D68a"
+}

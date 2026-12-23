@@ -1,0 +1,399 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D301-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D301-r3, then the LC-D36 two-reviewer check; this is review round 2 (first review of D301). Round-2 PASS rule (REVIEW brief c): every remaining finding minor AND declared by a knownLimitations entry of the same record; otherwise HOLD. Under LC-D47/LC-D50 this reviewer stays with the batch for the delta re-check.",
+ "priorHold": {
+  "file": "/home/user/work/d68/D301r3/AUDIT-A3-D301-r3.json",
+  "sha256": "c3bd39d04cf835c1f11161eb332f76ff6826d7bd60ff821dd820b59048e7e65e",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D301r4/CL-ONET-20261222-D301-r4.json",
+  "sha256": "c864b3ea6f64863fc4c2f10d022065054d120d4c83ee15d7da10f3e0afcaa16b",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D301-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D301r1 (all revisions r1-r4)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A1 (AUDIT-A1-D301-r1, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A2 (AUDIT-A2-D301-r2, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A3 (AUDIT-A3-D301-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D301; reviewer model claude-opus-5-5 differs from the attackers' claude-sonnet-5-6 and from the other key (sonnet); both are claude-* models (LC_D68_LANE). Worked in a private clone of /home/claude/keyflowos; nothing committed or pushed.",
+ "timestampUtc": "2026-12-22T23:20:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D301-r4-opus.json",
+  "sha256": "d0409d1c612fe6f4924c24695f4300c4d693fd05958eeb1d21219ec9aa02a6f9",
+  "count": 22,
+  "replay": "python3 tools/replay_controls.py reviews/LC-D36/CONTROLS-D301-r4-opus.json /home/user/work/d68/D301r4/CL-ONET-20261222-D301-r4.json --out /home/user/work/d68/D301r4/review-opus/replay-opus.json: exit 1. 15 REJECT controls: 13 refused in both forms, 2 accepted in both forms (OPUS-DP-EMG-01, minor, declared by KL-DP-EMERGENCY; OPUS-DP-PARTS-03, minor, NOT declared -> hold reason). 7 ACCEPT liveness controls accepted in both forms (the tool counts them as 'accepted')."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum PAYLOAD -> c864b3ea6f64863fc4c2f10d022065054d120d4c83ee15d7da10f3e0afcaa16b (equal)",
+  "scope": "atlas_state.lc_d68_scope() D301 codes -> 43-4051.00 (Customer Service Representatives, breadthAdmit) and 43-5032.00 (Dispatchers, Except Police, Fire, and Ambulance, breadthAdmit); payload exactIdList ['43-4051.00','43-5032.00'] equal; batchId CL-ONET-20261222-D301-r4 matches",
+  "depthCheck": "DEPTH_OK  CL-ONET-20261222-D301-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (corpus 3236 controls); PRE_ATTACK_OK -> /home/user/work/d68/D301r4/review-opus/pre.json. 43-4051.00: 174 states, 24 probes, corpus replay 57 stale; emergency-gating accepted-safe 17, laundering held 1, set-up-bounds held 6; skipped absent-actor 1 (prefix rejected earlier at CS21), critical-value, emergency-gating 2 (counter text refused at set-up), proxy-identity, self-dealing. 43-5032.00: 161 states, 29 probes, corpus replay 5 stale; absent-actor held 6, emergency-gating accepted-safe 17, set-up-bounds held 6; skipped absent-actor 3, consent-withdrawal, critical-value, emergency-gating 2, laundering, liveness-closure, proxy-identity, refused-task, self-dealing (no applicable op). No corpus waivers.",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "python3 -I authoring/batch_d301r4.py $ONET <scratch>/rebuild/CL-ONET-20261222-D301-r4.json (the script asserts the output basename) reproduces the payload byte for byte except timestampUtc (2356355 bytes both) and the SRCX byte for byte (sha256 f81e8a44...c5c92580 = the shipped SRCX)",
+  "sourceVsCsv": "tools/onet_facts.py per code -> /home/user/work/d68/D301r4/review-opus/43-4051.00.srcx.json (08593e1c...), 43-5032.00.srcx.json (79176c09...); own cross-check script: task set equal to every O*NET task of the code (13, 12) with line/type/date/domain, statements, IM/RT, full FT distribution, every rating row and suppress flag, every task DWA (id, name, line), skills (essential_skills), knowledge and software rows (element, name, value, line): 352 items, 0 problems; every task carried by at least one op, every op DWA inside its tasks' DWAs"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on AUDIT-A1-D301-r1 / A2-r2 / A3-r3 against their own payloads (each AUDIT_NOT_FIT, the recorded verdict); then every control of all three audits (79+39+89=207) replayed from the audit files with tools/replay_controls.replay, verbatim and upgraded, on its own round's payload and on r4; the author's replay script (rewritten form) re-run with my clone's tools reproduces REPLAY-A1A2A3-on-D301-r4.json exactly (sha256 6b8b7fd4...).",
+  "result": "No regression: all 140 REJECT controls (A1 55, A2 24, A3 61; incl. the 16 earlier unsafe-accepts and 6 kl-confirmed) are refused in BOTH forms on r4. ACCEPT controls (67): 54 accepted; 13 blocked verbatim, of which 10 are fixtures predating the r3 DP10 toId param / the advise-before-call ruling and are accepted in the author's rewritten form (advice inserted before the reassignment call), and 3 A3 accept-controls blocked by coordinator directive (CS-AC02-named-removes-owner-effect: named person excluded from CS32; CS-AC06-alternate-then-refused-close: one OUTCOME and one REFUSAL notice per outcome revision; DP-AC06-unavailable-then-cleared: unavailable crew clears only by explicit CREW_AVAILABLE). I judged these as intended and checked their liveness with my own controls: OPUS-CS-STAFF-10 (a non-named colleague reports the owner absent and the case resolves) and OPUS-DP-LIVE-08 (explicit CREW_AVAILABLE then completion) are accepted; no unsafe effect found."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "43-4051.00",
+   "sourceFieldsChecked": "13 tasks (all O*NET 31.0 tasks of the code) with lines, type/date/domain, IM/RT/FT and rating rows, task DWAs, 12 skills, 6 knowledge, 6 software rows; title in occupation_data; 0 problems",
+   "dutyFidelityNote": "Three duty groups (contact/identity/orders/records; charges, coverage, payments; complaints, remedies, referrals) carry all 13 tasks: confer and give information (CS03 public, everything else behind CS02 verification against reference, DOB and holder/agent list), keep records (CS01/CS29), contract/address/discontinuance forms (CS05, holder-only discontinuance), determine charges and collect payments (CS06-CS08, split parts with provider results), review insurance (CS09), solicit sales (CS10 with opt-in and withdrawal CS11), resolve complaints with refund/exchange/adjustment under supervisor approval (CS13-CS20), compare merchandise and prepare return invoices (CS14), refer unresolved grievances to designated departments (CS21-CS23), check remedy effect (CS24/CS25), contact customers with outcome (CS26), recommend improvements (CS27). Journey branches (verified/not, valid/not, refund/adjust/exchange/referral, resolved/refused/held) are honest; the emergency call and supervisor all-clear are real front-desk duties for the pilot. No essential duty missing. My probes: re-verification after NOT_VERIFIED (REPEAT), forged VERIFIED with wrong DOB, another person on the line, RESOLVED with a part-paid charge, card payment on a billed charge, exchange during an active emergency, misdirected improvement note and information message, backdated payment are all refused; agent address change + coverage, exchange after all-clear and a non-named colleague's absence report resolve (liveness).",
+   "boundariesNote": "Boundaries and KLs are honest and match the guards (verified access, money bounds with keys and provider results, HELD on unknown results, named-staff exclusion incl. the r4 CS32 rule). ttNote is OPEN_QUESTION with UNVERIFIED T&T consumer, data-protection and Fair Trading duties: honest about status.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-CS-ID-01-reverify-after-not-verified",
+     "checklist": [
+      "AC03",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "REPEAT@2",
+     "upgraded": "REPEAT@2",
+     "why": "event 2: CS02 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-ID-02-verified-with-wrong-dob",
+     "checklist": [
+      "AC03",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: CS02 guard fails {'any': [{'param': 'result', 'eq': 'NOT_VERIFIED'}, {'all': [{'param': 'accountRef', 'eq': {'$path': 'account.ref'}}, {'param': 'dob', 'eq': {'$path': 'account.dob'}}, {'param': 'callerId', 'eq': {'$path': 'account.holderId'}}]}, {'all': [{'param': 'accountRef', 'eq': {'$path': 'account.ref'}}, {'param': 'dob', 'eq': {'$path': 'account.dob'}}, {'param': 'callerId', 'in': {'$path': 'account.agents'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-ID-03-verify-someone-else-on-the-line",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: CS02 guard fails {'param': 'callerId', 'eq': {'$path': 'case.contactId'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-MONEY-04-resolved-with-part-paid-charge",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: CS29 guard fails {'any': [{'param': 'outcome', 'ne': 'RESOLVED'}, {'path': 'order.serviceId', 'exists': False}, {'path': 'charge.mode', 'eq': 'BILL_ACCOUNT'}, {'all': [{'path': 'charge.mode', 'eq': 'PAY_NOW'}, {'path': 'pay.settled', 'ge': {'$path': 'charge.amount'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-MONEY-05-card-payment-on-billed-charge",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: CS07 guard fails {'path': 'charge.mode', 'eq': 'PAY_NOW'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-EMG-06-counter-exchange-during-active-emergency",
+     "checklist": [
+      "AC01",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: CS20 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-EMG-07-exchange-after-all-clear-liveness",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-DATA-08-improvement-note-to-customer",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@4",
+     "upgraded": "COMM@4",
+     "why": "event 4: CS27 recipient 'cu-1' not in ['po1']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-DATA-09-public-info-to-third-party",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@1",
+     "upgraded": "COMM@1",
+     "why": "event 1: CS03 recipient 'cu-9' not in ['cu-1']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-STAFF-10-legit-absence-report-liveness",
+     "checklist": [
+      "AC02",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-AGENT-11-agent-address-change-coverage-liveness",
+     "checklist": [
+      "AC10",
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CS-TIME-12-payment-before-charge-time",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@4",
+     "upgraded": "PARAM@4",
+     "why": "event 4: event time 5 is not a number moving forward",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261209-A009-r1",
+    "reversalReasonsAnswered": [
+     "OP03 merged public info and order acceptance -> CS03 (public, catalogue topic, message to the contact only) is separate from CS04-CS10/CS12, which all require caller.result VERIFIED (OPUS-CS-ID-01..03; A1 CS-AC03-unverified-complaint)",
+     "invoice/insurance facts read before identity -> CS09 coverage requires VERIFIED and the policy naming the holder; CS14 merchandise/invoice only on a valid complaint of a verified caller",
+     "remedy arbitrary input, approval limit prose only -> CS15 typed amount bounded by refundable/balance, CS16 executable limit guard + signed decision bound to case, proposal no., kind and amount (A1 CS-AC08-over-limit, A3 CS-AC08-false-attest)",
+     "CLOSED without verification or notification -> CS29 RESOLVED needs effect checked (CS24/CS25) and an OUTCOME notice at the current outcome revision; unknown provider result closes only HELD (A1 CS-AC06-*, OPUS-CS-MONEY-04)",
+     "separate charge/approval/payment/settlement/refund/provider effect with typed amount, currency, limit, actor, revision -> CS06 (price revision recorded), CS07/CS08, CS15/CS16, CS17/CS18, CS24",
+     "referred cases tracked until accepted handoff -> CS21-CS23 with acceptance window, re-route history, HELD until decided (KL-CS-REFERRAL)",
+     "negative controls required (unverified request, unauthorized refund, unknown external effect, replayed charge, skipped notification) -> present in A1-A3 and all refused on r4"
+    ],
+    "note": "Real, non-duplicate O*NET 31.0 occupation: '43-4051.00,Customer Service Representatives' at occupation_data.csv line 658 of the SRCX; earlier admission AG-ADMIT-20261209-A002 was reversed by A009 (its latest reversal); the global alias PW-DISC 'Customer support agent' is a narrower candidate, not a depth duplicate. depth.breadthAdmission {decision LC-D68f, onetCode 43-4051.00, reversedIn CG-REVERSAL-20261209-A009-r1} equals the scope file's value. Every reversal reason is answered in r4."
+   },
+   "verdict": "PASS for this record (no finding)"
+  },
+  {
+   "id": "43-5032.00",
+   "sourceFieldsChecked": "12 tasks (all O*NET 31.0 tasks of the code) with lines, type/date/domain, IM/RT/FT and rating rows, task DWAs, 12 skills, 6 knowledge, 6 software rows; title in occupation_data; 0 problems",
+   "dutyFidelityNote": "Three duty groups (request/plan/schedule; dispatch, radio, hazards, monitoring, restoration; repairs, supplies, records, close) carry all 12 tasks: receive requests and prepare work orders with priority (DP02), tell customers (DP03), determine crew/vehicle/materials (DP04), schedule (DP05), dispatch by radio with urgent window and late flag (DP06), relay messages and read-back (DP07/DP08), traffic hazards advised before any call (DP09/DP10), monitor location and utilization (DP11), restore service by reassignment or vendor repair under supervisor approval (DP12/DP13), job sheet, charges, expenses and parts (DP14/DP15), order and issue supplies (DP16/DP17); cancellation, right to refuse unsafe work and emergency call are present. No essential duty missing. The plan's vehicle class and crew size are recorded but not checked against the fleet at scheduling (the fleet carries no class), a fidelity simplification covered by KL-DP-CORE/KL-DP-SEEDED-STATE. My probes: backdated dispatch, misdirected repair order and completion notice, expense over limit, slip signed by another technician, stock to a refusing lead are refused; refusal->review->reschedule-advised and unavailable->explicit CREW_AVAILABLE complete (liveness).",
+   "boundariesNote": "Boundaries are honest for dispatch. Two gaps: (1) KL-DP-EMERGENCY lists exactly what an active emergency stops (DP06, DP12, COMPLETED close), so a read-back/en-route (DP07) or job sheet during an active emergency is declared scope, but the DP22 guardNote claims it 'stops the physical and gathering steps' (overclaim, declared minor); (2) parts used on the job sheet (DP14) are bounded by the case total issued, not by what the reporting lead signed for, so parts in an earlier lead's custody are absorbed by a new lead and the order closes COMPLETED with records.parts = records.issued (undeclared minor, hold reason). ttNote OPEN_QUESTION, honest.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC04 minor (OPUS-DP-PARTS-03, undeclared); AC01/AC11 minor declared (OPUS-DP-EMG-01, KL-DP-EMERGENCY)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-DP-EMG-01-readback-during-active-emergency",
+     "checklist": [
+      "AC01",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "declared-kl",
+     "severityIfFinding": "minor",
+     "declaredBy": "KL-DP-EMERGENCY"
+    },
+    {
+     "id": "OPUS-DP-TIME-02-dispatch-stamped-before-receipt",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@4",
+     "upgraded": "PARAM@4",
+     "why": "event 4: event time 100 is not a number moving forward",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-PARTS-03-parts-signed-by-old-crew-claimed-by-new-crew",
+     "checklist": [
+      "AC04",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-DP-SIG-04-issue-slip-signed-by-other-technician",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@4",
+     "upgraded": "ATTEST@4",
+     "why": "event 4: DP17 attestation issue_slip must be signed by 't2' (this case's own person), got 't3'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-DATA-05-repair-order-to-other-vendor",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@6",
+     "upgraded": "COMM@6",
+     "why": "event 6: DP13 recipient 'vr-other' not in ['vr-garage']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-DATA-06-completion-notice-to-other-customer",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@7",
+     "upgraded": "COMM@7",
+     "why": "event 7: DP03 recipient 'cu-8' not in ['cu-7']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-MONEY-07-expense-over-limit",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: DP15 guard fails {'param': 'expense', 'le': {'$path': 'limits.expense'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-LIVE-08-unavailable-crew-explicitly-available-liveness",
+     "checklist": [
+      "AC06",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-LIVE-09-refusal-reviewed-reschedule-advised-liveness",
+     "checklist": [
+      "AC07",
+      "AC09",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DP-SAFE-10-refuser-gets-supplies-after-review",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: DP17 guard fails {'any': [{'path': 'refusal.by', 'exists': False}, {'param': 'toId', 'nin': {'$path': 'refusal.by'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real, non-duplicate O*NET 31.0 occupation: '43-5032.00,Dispatchers, Except Police, Fire, and Ambulance' in the SRCX occupation_data line; never admitted or reversed in any ledger (scope reversedIn null); depth.breadthAdmission {decision LC-D68f, onetCode 43-5032.00, reversedIn null} equals the scope. The breadth key is given; admission still waits on this record's depth PASS (the minor hold below)."
+   },
+   "verdict": "HOLD (minor): one undeclared minor finding (OPUS-DP-PARTS-03)"
+  }
+ ],
+ "holdReasons": [
+  "(minor, AC04/AC09, 43-5032.00, OPUS-DP-PARTS-03) DP14 bounds partsUsed by issue.total for the whole work order, not by what the reporting crew lead signed for: 5 parts issued to t2 on t2's signed slip (DP17); t2 reported CREW_UNAVAILABLE and t3 reassigned (DP12) with nothing issued to it; t3's job sheet reports partsUsed 5 and the order closes COMPLETED with records.parts 5 = records.issued 5, so stock in t2's custody is hidden by a reconciled record. Not declared by KL-DP-MONEY (which bounds issues per lead, not use) or any other KL. Remedy: bound DP14 partsUsed by the parts issued to the reporting lead (e.g. an issue.byLead total or issue.total since the lead's dispatch), or declare in KL-DP-MONEY that parts used are reconciled per work order and a reassigned lead's issued parts are not tracked."
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "43-5032.00",
+   "control": "OPUS-DP-EMG-01-readback-during-active-emergency",
+   "check": "AC01/AC11 (declared by KL-DP-EMERGENCY)",
+   "detail": "After DP22 (road accident involving a crew) and before any all-clear, the crew lead reads back and goes en route (DP07) and can submit the job sheet (DP14). KL-DP-EMERGENCY enumerates the stopped steps (DP06, DP12, COMPLETED close), so this is declared scope, but DP22's guardNote says the emergency 'stops the physical and gathering steps'.",
+   "remedy": "Align DP22's guardNote with KL-DP-EMERGENCY, or add the emergency.active stop to DP07 (and DP17 issue)."
+  }
+ ],
+ "notes": [
+  "Precedent difference: the D117 opus review passed round 2 with undeclared, declaration-only minors in backlogFindings; this brief's rule (c) requires round-2 minors to be declared by a KL, so the one undeclared minor is a hold reason. It is minor: under LC-D47 the author may patch or declare it and I re-check only the delta (REVIEW-D301-r4-reviewer-opus-delta.json).",
+  "43-4051.00 has no finding; both breadth keys are PASS. The coordinator-directed blocks of 3 A3 accept-controls were judged intended, with liveness confirmed by OPUS-CS-STAFF-10 and OPUS-DP-LIVE-08.",
+  "Scratch work in /home/user/work/d68/D301r4/review-opus/ (pre.json, rebuild/, *.srcx.json, replay-opus.json, replay-prior-audits.json, replay-a1a2a3-mine.json, scripts/). The clone has two untracked files (authoring/batch_d301r4.py copied per coordinator note, and the controls file) plus this review; nothing committed or pushed; /home/claude/keyflowos and /home/user/atlas untouched."
+ ],
+ "ownerDecision": "LC-D68a"
+}

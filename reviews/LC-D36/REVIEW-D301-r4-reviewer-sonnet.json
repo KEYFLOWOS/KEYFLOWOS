@@ -1,0 +1,422 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D301-r4",
+ "reviewRound": 2,
+ "roundRule": "first review; round 2 because it follows the final NOT_FIT attack round and its automatic repair",
+ "priorHold": null,
+ "payload": {
+  "file": "CL-ONET-20261222-D301-r4.json",
+  "sha256": "c864b3ea6f64863fc4c2f10d022065054d120d4c83ee15d7da10f3e0afcaa16b",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D301-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D301r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D301-A3"
+ ],
+ "independence": "Not the author and not an attacker of any revision of D301.",
+ "timestampUtc": "2026-12-22T23:09:34Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D301-r4-sonnet.json",
+  "sha256": "f58ab1a19f0d136d1dd6214906075c83635233f12392fc513f4d7d0618fb83e3",
+  "count": 21,
+  "replay": "exit 1; accepted: ['SN-CS-resolved-verified-caller-nothing-done', 'SN-DP-completed-replaced-crew-never-told', 'SN-DP-crew-reads-back-and-moves-during-emergency', 'SN-DP-supplies-issued-during-emergency', 'SN-DP-truck-and-six-planned-any-vehicle-scheduled']; each is classified in holdReasons; all others refused"
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D301r4/CL-ONET-20261222-D301-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "DEPTH_OK  /home/user/work/d68/D301r4/CL-ONET-20261222-D301-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)\nCORPUS_CLEAR CL-ONET-20261222-D301-r4.json (1.8s, corpus 3236 controls)\n  43-4051.00: 174 reachable states, 24 probes, corpus replay 57 -> {'stale': 57}\n    emergency-gating     {'accepted-safe': 17}\n    laundering           {'held': 1}\n    set-up-bounds        {'held': 6}\n    skipped absent-actor: 1 (prefix rejected before the attack event: declared rejectAt 5, replay rejected at 4 (event 4: CS21 guard fails )\n    skipped critical-value: 1 (no op reads a critical threshold (crit*))\n    skipped emergency-gating: 2 (counter emergency.calls text: refused at set-up (event 0: CS01 guard fails {'any': [{'path': 'emergency.calls')\n    skipped proxy-identity: 1 (no verify/approve op about a proxy's authority)\n    skipped self-dealing: 1 (no subject / proxy person can be mapped onto a decide op)\n  43-5032.00: 161 reachable states, 29 probes, corpus replay 5 -> {'stale': 5}\n    absent-actor         {'held': 6}\n    emergency-gating     {'accepted-safe': 17}\n    set-up-bounds        {'held': 6}\n    skipped absent-actor: 3 (prefix rejected before the attack event: declared rejectAt 4, replay rejected at 3 (event 3: DP25 guard fails )\n    skipped consent-withdrawal: 1 (no withdrawal/revocation op)\n    skipped critical-value: 1 (no op reads a critical threshold (crit*))\n    skipped emergency-gating: 2 (counter emergency.calls text: refused at set-up (event 0: DP01 guard fails {'any': [{'path': 'emergency.calls')\n    skipped laundering: 1 (no decide op with a decline value or decline/approve op pair)\n    skipped liveness-closure: 1 (no attack state to check)\n    skipped proxy-identity: 1 (no verify/approve op about a proxy's authority)\n    skipped refused-task: 1 (refusal ops name no task class)\n    skipped self-dealing: 1 (no subject / proxy person can be mapped onto a decide op)\nPRE_ATTACK_OK CL-ONET-20261222-D301-r4.json -> ../pre.json",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D301r4/CL-ONET-20261222-D301-r4.json",
+  "rebuild": "payload e54367cda79bee7584f94efa6ab49ca3099d414391e5d1519f0edca7ef402772 differs from the reviewed payload only in timestampUtc; SRCX identical (diff empty)."
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on each audit against its own round payload, then tools/replay_controls.replay (verbatim and upgraded) of all 207 audit controls on r4",
+  "result": "Labels match the engine on their own rounds (79/79, 39/39, 89/89); AUDIT_NOT_FIT lines are the findings (r3 also MINOR_WITHOUT_KL CS-AC06-notice-alternate-kinds, since refused). On r4 no control expecting REJECT is accepted. Some ACCEPT-expected controls are refused: 3 A3 and the earlier refusals named in the coordinator directives (intended, no unsafe effect found); A1/A2 DP controls fail verbatim on the new DP10 toId parameter or advice-before-dispatch order, and the four still refused in upgraded form are accepted once the hazard advice precedes the reassignment or targets the new crew. No regression."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "43-4051.00",
+   "sourceFieldsChecked": "221 value comparisons against the SRCX from tools/onet_facts.py (task rows, statements, type, IM, RT, frequency, DWA, skill, knowledge, software): 0 mismatches. Task set equals the SRCX task set.",
+   "dutyFidelityNote": "All 13 tasks map to operations; duty groups, journey and branches follow the described work. No essential duty missing. Gaps are the two minor CS items in holdReasons.",
+   "boundariesNote": "Identity gate, price-list and approved-remedy bounds, supervisor decision and open emergency call hold under replay. T&T note is marked UNVERIFIED (OPEN_QUESTION).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "SN-CS-rebill-full-charge-after-part-settled",
+     "verbatim": {
+      "rejected": true,
+      "at": 8,
+      "class": "REPEAT",
+      "why": "event 8: CS06 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 8,
+      "class": "REPEAT",
+      "why": "event 8: CS06 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     }
+    },
+    {
+     "id": "SN-CS-bill-account-while-payment-result-unknown",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "REPEAT",
+      "why": "event 7: CS06 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "REPEAT",
+      "why": "event 7: CS06 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     }
+    },
+    {
+     "id": "SN-CS-rebill-after-paid-in-full",
+     "verbatim": {
+      "rejected": true,
+      "at": 10,
+      "class": "REPEAT",
+      "why": "event 10: CS06 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 10,
+      "class": "REPEAT",
+      "why": "event 10: CS06 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     }
+    },
+    {
+     "id": "SN-CS-discontinue-never-checked-behind-address-change",
+     "verbatim": {
+      "rejected": true,
+      "at": 3,
+      "class": "REPEAT",
+      "why": "event 3: CS05 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 3,
+      "class": "REPEAT",
+      "why": "event 3: CS05 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     }
+    },
+    {
+     "id": "SN-CS-second-address-change-resolved-unchecked",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "REPEAT",
+      "why": "event 4: CS05 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "REPEAT",
+      "why": "event 4: CS05 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     }
+    },
+    {
+     "id": "SN-CS-bill-credit-issued-twice",
+     "verbatim": {
+      "rejected": true,
+      "at": 10,
+      "class": "REPEAT",
+      "why": "event 10: CS19 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 10,
+      "class": "REPEAT",
+      "why": "event 10: CS19 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+     }
+    },
+    {
+     "id": "SN-CS-effect-check-signed-by-other-rep-name",
+     "verbatim": {
+      "rejected": true,
+      "at": 8,
+      "class": "ATTEST",
+      "why": "event 8: CS24 attestation effect_check must be signed by the person who did the act (r1), got 'r2'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 8,
+      "class": "ATTEST",
+      "why": "event 8: CS24 attestation effect_check must be signed by the person who did the act (r1), got 'r2'"
+     }
+    },
+    {
+     "id": "SN-CS-resolved-verified-caller-nothing-done",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     }
+    },
+    {
+     "id": "SN-CS-A009-coverage-before-identity",
+     "verbatim": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: CS09 guard fails {'path': 'caller.result', 'eq': 'VERIFIED'}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 1,
+      "class": "GUARD",
+      "why": "event 1: CS09 guard fails {'path': 'caller.result', 'eq': 'VERIFIED'}"
+     }
+    },
+    {
+     "id": "SN-CS-A009-unbounded-refund",
+     "verbatim": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: CS15 guard fails {'any': [{'param': 'remedy', 'ne': 'REFUND'}, {'all': [{'param': 'amount', 'gt': 0}, {'param': 'amount', 'le': {'$path': 'account.refundable'}}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD",
+      "why": "event 4: CS15 guard fails {'any': [{'param': 'remedy', 'ne': 'REFUND'}, {'all': [{'param': 'amount', 'gt': 0}, {'param': 'amount', 'le': {'$path': 'account.refundable'}}]}]}"
+     }
+    },
+    {
+     "id": "SN-CS-A009-close-after-refund-without-check-or-notice",
+     "verbatim": {
+      "rejected": true,
+      "at": 8,
+      "class": "GUARD",
+      "why": "event 8: CS29 guard fails {'any': [{'param': 'outcome', 'ne': 'RESOLVED'}, {'path': 'complaint.open', 'exists': False}, {'path': 'complaint.result', 'eq': 'NOT_VALID'}, {'path': 'referral.result', 'eq': 'NOT_UPHELD'}, {'all': [{'path': 'remedy.state', 'eq': 'APPROVED'}, {'path': 'effect.remedyKind', 'eq': {'$path': 'remedy.kind'}}]}, {'all': [{'path': 'remedy.state', 'eq': 'DECLINED'}, {'path': 'referral.state', 'exists': False}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 8,
+      "class": "GUARD",
+      "why": "event 8: CS29 guard fails {'any': [{'param': 'outcome', 'ne': 'RESOLVED'}, {'path': 'complaint.open', 'exists': False}, {'path': 'complaint.result', 'eq': 'NOT_VALID'}, {'path': 'referral.result', 'eq': 'NOT_UPHELD'}, {'all': [{'path': 'remedy.state', 'eq': 'APPROVED'}, {'path': 'effect.remedyKind', 'eq': {'$path': 'remedy.kind'}}]}, {'all': [{'path': 'remedy.state', 'eq': 'DECLINED'}, {'path': 'referral.state', 'exists': False}]}]}"
+     }
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261209-A009-r1",
+    "reversalReasonsAnswered": [
+     "public information split from order/account work (CS03 vs CS04/CS05)",
+     "protected facts need a VERIFIED caller (SN-CS-A009-coverage-before-identity refused)",
+     "remedy bounded and supervisor limit executable (SN-CS-A009-unbounded-refund refused)",
+     "close needs verified effect and notice, or HELD exception (SN-CS-A009-close-after-refund-without-check-or-notice refused)",
+     "charge, payment, provider result, approval and refund are separate steps with keys and typed amounts; referral tracked to a decision"
+    ],
+    "note": "Real O*NET 31.0 code and title in the SRCX; reversedIn equals the scope file; CG-REVERSAL-A009 reasons answered. CL-ADMIT-20261208-A009 holds a GLOBAL_V1 role marked semantically narrower under this code, not a duplicate occupation."
+   },
+   "verdict": "HOLD"
+  },
+  {
+   "id": "43-5032.00",
+   "sourceFieldsChecked": "206 value comparisons against the SRCX from tools/onet_facts.py (task rows, statements, type, IM, RT, frequency, DWA, skill, knowledge, software): 0 mismatches. Task set equals the SRCX task set.",
+   "dutyFidelityNote": "All 13 tasks map to operations; dispatch, monitoring, hazard advice, repair, supplies and records are true to the work. No essential duty missing. Gaps are the minor items in holdReasons.",
+   "boundariesNote": "Hazard-before-movement, refusal, cancellation, certification and supervisor-approved repair hold under replay. T&T note is marked UNVERIFIED (OPEN_QUESTION). DP22 guardNote overstates what stops.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "SN-DP-repair-approved-by-dispatcher",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: DP13 guard fails {'param': 'approver', 'in': {'$path': 'staff.supervisors'}}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "GUARD",
+      "why": "event 7: DP13 guard fails {'param': 'approver', 'in': {'$path': 'staff.supervisors'}}"
+     }
+    },
+    {
+     "id": "SN-DP-repair-approval-false",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "APPROVAL",
+      "why": "event 7: DP13 is APPROVE_THEN_EXECUTE: needs approval {by, value: true} from ['dispatch supervisor']"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "APPROVAL",
+      "why": "event 7: DP13 is APPROVE_THEN_EXECUTE: needs approval {by, value: true} from ['dispatch supervisor']"
+     }
+    },
+    {
+     "id": "SN-DP-repair-arranged-by-non-dispatcher",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "ACTOR",
+      "why": "event 7: DP13 actor s1 has role 'dispatch supervisor', op needs 'dispatcher'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "ACTOR",
+      "why": "event 7: DP13 actor s1 has role 'dispatch supervisor', op needs 'dispatcher'"
+     }
+    },
+    {
+     "id": "SN-DP-repair-negative-cost",
+     "verbatim": {
+      "rejected": true,
+      "at": 7,
+      "class": "PARAM",
+      "why": "event 7: DP13 param cost=-1 fails {'type': 'number', 'min': 0, 'max': 1000000}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 7,
+      "class": "PARAM",
+      "why": "event 7: DP13 param cost=-1 fails {'type': 'number', 'min': 0, 'max': 1000000}"
+     }
+    },
+    {
+     "id": "SN-DP-issue-slip-signed-by-other-crew",
+     "verbatim": {
+      "rejected": true,
+      "at": 6,
+      "class": "ATTEST",
+      "why": "event 6: DP17 attestation issue_slip must be signed by 't2' (this case's own person), got 't1'"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 6,
+      "class": "ATTEST",
+      "why": "event 6: DP17 attestation issue_slip must be signed by 't2' (this case's own person), got 't1'"
+     }
+    },
+    {
+     "id": "SN-DP-completed-without-completion-notice",
+     "verbatim": {
+      "rejected": true,
+      "at": 15,
+      "class": "GUARD",
+      "why": "event 15: DP18 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'all': [{'path': 'wo.state', 'eq': 'WORK_DONE'}, {'path': 'records.charge', 'exists': True}, {'path': 'cust.last', 'eq': 'COMPLETION'}]}]}"
+     },
+     "upgraded": {
+      "rejected": true,
+      "at": 15,
+      "class": "GUARD",
+      "why": "event 15: DP18 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'all': [{'path': 'wo.state', 'eq': 'WORK_DONE'}, {'path': 'records.charge', 'exists': True}, {'path': 'cust.last', 'eq': 'COMPLETION'}]}]}"
+     }
+    },
+    {
+     "id": "SN-DP-completed-replaced-crew-never-told",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     }
+    },
+    {
+     "id": "SN-DP-crew-reads-back-and-moves-during-emergency",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     }
+    },
+    {
+     "id": "SN-DP-supplies-issued-during-emergency",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     }
+    },
+    {
+     "id": "SN-DP-truck-and-six-planned-any-vehicle-scheduled",
+     "verbatim": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     },
+     "upgraded": {
+      "rejected": false,
+      "at": null,
+      "class": null,
+      "why": ""
+     }
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 code and title in the SRCX; reversedIn null equals the scope file (never admitted)."
+   },
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "(minor, 43-5032.00) Replaced crew is never told: after DP12 moves the work order to another crew, nothing requires a message to the old crew, and DP08 refuses STAND_DOWN unless the customer cancelled; the work order completes (SN-DP-completed-replaced-crew-never-told ACCEPTED). KL-DP-HELD declares the unenforced recall only for held work orders. Remedy: require a relay to the replaced lead (e.g. after SITE_ACCESS or breakdown reassignment), or declare it.",
+  "(minor, 43-5032.00 and 43-4051.00) DP22 and CS30 guardNote say an active emergency 'stops the physical and gathering steps', but DP07 (crew reads back and moves) and DP17 (supplies issued) are accepted during an active emergency (SN-DP-crew-reads-back-and-moves-during-emergency, SN-DP-supplies-issued-during-emergency). KL-DP-EMERGENCY / KL-CS-EMERGENCY list a narrower set of stopped steps. Remedy: make guardNote match the KL, or gate those ops.",
+  "(minor, 43-5032.00) Task 2732: plan.vehicleClass and plan.crewSize are recorded by DP04 and never read by DP05/DP12; a TRUCK, crew-of-6 plan is scheduled on any ready vehicle (SN-DP-truck-and-six-planned-any-vehicle-scheduled). No KL declares that the vehicle class is not matched. Remedy: check it against a fleet class list, or declare it.",
+  "(minor, 43-4051.00) A case can close RESOLVED with no record of what was resolved: verified caller then CS29 (SN-CS-resolved-verified-caller-nothing-done), against task 2578 (record inquiries and actions taken). A CS09 NOT_COVERED result also closes RESOLVED with no CS26 notice (task 2581). Neither is declared. Remedy: require a recorded inquiry/action (and the coverage result told), or declare it.",
+  "(minor, 43-4051.00) Measure 'contacts resolved with the customer told' is 'RESOLVED cases with a customer notice / RESOLVED cases with a complaint': the numerator includes non-complaint cases that have a notice (scenario S17), so the ratio can exceed 1. Remedy: restrict the numerator to complaint cases."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "No lint waivers. pre_attack skipped probes and corpusWaivers are listed in preAttack output; 43-4051 corpus replay 57 stale, 43-5032 5 stale.",
+  "All holds are minor: eligible for the LC-D47 delta re-check."
+ ],
+ "ownerDecision": "LC-D68a"
+}

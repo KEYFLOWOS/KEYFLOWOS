@@ -24,6 +24,25 @@ def load(p):
         return json.load(f)
 
 
+def d68_batch_ledger(d):
+    """True if a real ledger records an LC-D68a scope batch, judged as the gate judges it: dated at or after the
+    decision, an exact scope batch name (tools/atlas_state.lc_d68_batch), at or above minRevision. The suite tests the
+    gate from the pre-D68 starting state, so sandboxes drop such ledgers and the collision check ignores them.
+    A ledger is dropped only if EVERY entry in it is such an entry, so no unrelated entry is hidden."""
+    sc = atlas_state.lc_d68_scope()
+    if not sc or str(d.get("timestampUtc") or "") < atlas_state.LC_D68_FROM:
+        return False
+    entries = (d.get("admitted") or []) + (d.get("depthCertified") or [])
+    if not entries or d.get("reversals") or d.get("reversed"):
+        return False
+    for x in entries:
+        b = str(x.get("authorBatch") or "")
+        sb = atlas_state.lc_d68_batch(sc, b)
+        if not sb or int(b.rsplit("-r", 1)[-1]) < int(sb.get("minRevision") or 1):
+            return False
+    return True
+
+
 class Box:
     def __init__(self):
         self.d = tempfile.mkdtemp(prefix="lcd68-")
@@ -35,6 +54,10 @@ class Box:
                 json.dump({"schema": "peopleworks.atlas.owner-decision.v1", "alias": "LC-D68",
                            "decisionId": "CL-OWNER-DECISION-20261222-D68-r1", "timestampUtc": atlas_state.LC_D68_FROM,
                            "decisions": {"LC-D68a": "test stand-in"}}, f)
+        m = load(self.p("ledgers", "MANIFEST.json"))
+        m["order"] = [e for e in m["order"] if not d68_batch_ledger(load(self.p("ledgers", e["file"])))]
+        with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
+            json.dump(m, f, indent=1)
         self.n = 900
         rc, out, self.base = self.replay()
         assert rc == 0, out
@@ -102,6 +125,8 @@ class ScopeFile(unittest.TestCase):
         used = set()
         for e in load(os.path.join(ROOT, "ledgers", "MANIFEST.json"))["order"]:
             d = load(os.path.join(ROOT, "ledgers", e["file"]))
+            if d68_batch_ledger(d):
+                continue
             for x in (d.get("admitted") or []) + (d.get("depthCertified") or []):
                 b = str(x.get("authorBatch") or "")
                 if "-D" in b:
@@ -298,8 +323,7 @@ class BreadthD68f(unittest.TestCase):
         sc = atlas_state.lc_d68_scope()
         self.assertEqual(sc["breadthDecision"], "LC-D68f")
         self.assertEqual({e["onetCode"]: e["reversedIn"] for e in sc["breadthAdmissions"]}, {k: v[1] for k, v in SEVEN.items()})
-        st = atlas_state.build()
-        self.assertFalse(set(SEVEN) & set(st["admittedIds"]))
+        self.assertFalse(set(SEVEN) & set(self.b.base["admittedIds"]))
 
     def test_all_seven_admitted_with_depth(self):
         adm, dep = [], []

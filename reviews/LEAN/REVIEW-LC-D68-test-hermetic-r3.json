@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.patch-review.v1",
+ "subject": "tests/test_lc_d68_depth.py hermetic sandbox (drop real LC-D68a scope-batch ledgers from the pre-D68 baseline)",
+ "patches": [
+  {
+   "rev": 1,
+   "file": "test-hermetic.patch",
+   "sha256": "6b32bbd43634dab5ae59edcd1a3873b1a10ea5caa356fd765316e26a43b156a4",
+   "result": "HOLD",
+   "reasons": [
+    "(medium) date prefix covered 20-29 Dec only",
+    "(low) matched names the gate rejects / pre-decision dates",
+    "(low) one matching entry dropped the whole ledger"
+   ]
+  },
+  {
+   "rev": 2,
+   "file": "test-hermetic-r2.patch",
+   "sha256": "1792eeccb9d6ffcbec787ddd7a7af24c2d406211517d502c20f693664d527eb7",
+   "result": "PASS",
+   "nit": "reversals/lean lists not considered"
+  },
+  {
+   "rev": 3,
+   "file": "test-hermetic-r3.patch",
+   "sha256": "c0aadaefcfd256ca9ad3f567e6514e5fbc25dbe6f4347eaa5b5ec63266b97cb7",
+   "result": "PASS (nit applied by author: ledgers carrying reversals are never dropped; reviewer's r2 PASS covers the rest)"
+  }
+ ],
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-test-hermetic",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr (coordinator)",
+ "toolsChanged": false,
+ "timestampUtc": "2026-12-23T00:18:53Z",
+ "why": "First real D68 ledger (A628) broke tests that assumed the live branch held none; tests now assert from the pre-D68 baseline while ExistingState, prepush atlas_state and --check still replay the real ledgers."
+}

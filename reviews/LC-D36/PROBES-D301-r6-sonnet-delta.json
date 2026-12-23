@@ -1,0 +1,2923 @@
+[
+ {
+  "code": "43-5032.00",
+  "id": "SN6-cancelled-close-replaced-lead-never-told",
+  "expect": "REJECT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 75,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP19",
+     "at": 8,
+     "by": "d2",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "t3",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t3",
+      "about": "radio message"
+     },
+     "at": 9
+    },
+    {
+     "op": "DP18",
+     "by": "d1",
+     "params": {
+      "outcome": "CANCELLED",
+      "reason": "NONE"
+     },
+     "at": 10
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-cancelled-close-only-old-lead-stood-down",
+  "expect": "REJECT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 75,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP19",
+     "at": 8,
+     "by": "d2",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "t1",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t1",
+      "about": "radio message"
+     },
+     "at": 9
+    },
+    {
+     "op": "DP18",
+     "by": "d1",
+     "params": {
+      "outcome": "CANCELLED",
+      "reason": "NONE"
+     },
+     "at": 10
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-cancelled-close-both-stood-down",
+  "expect": "ACCEPT",
+  "observed": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 75,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP19",
+     "at": 8,
+     "by": "d2",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "t1",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t1",
+      "about": "radio message"
+     },
+     "at": 9
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "t3",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t3",
+      "about": "radio message"
+     },
+     "at": 10
+    },
+    {
+     "op": "DP18",
+     "by": "d1",
+     "params": {
+      "outcome": "CANCELLED",
+      "reason": "NONE"
+     },
+     "at": 11
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-stood-down-current-lead-reports-work",
+  "expect": "REJECT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 75,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "t1",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t1",
+      "about": "radio message"
+     },
+     "at": 8
+    },
+    {
+     "op": "DP07",
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     },
+     "at": 9
+    },
+    {
+     "op": "DP19",
+     "at": 10,
+     "by": "d2",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "t3",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t3",
+      "about": "radio message"
+     },
+     "at": 11
+    },
+    {
+     "op": "DP14",
+     "by": "t3",
+     "params": {
+      "hours": 2.5,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     },
+     "at": 12
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-swap-after-cancellation",
+  "expect": "REJECT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 75,
+      "downVehicleId": "v-10"
+     },
+     "at": 6
+    },
+    {
+     "op": "DP19",
+     "at": 7,
+     "by": "d2",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP26",
+     "by": "d1",
+     "params": {
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t1",
+      "about": "vehicle swap"
+     },
+     "at": 8
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-stand-down-current-lead-after-swap-no-cancel",
+  "expect": "REJECT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 75,
+      "downVehicleId": "v-10"
+     },
+     "at": 6
+    },
+    {
+     "op": "DP26",
+     "by": "d1",
+     "params": {
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t1",
+      "about": "vehicle swap"
+     },
+     "at": 7
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "t1",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t1",
+      "about": "radio message"
+     },
+     "at": 8
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-swap-then-late-cancel-jobsheet",
+  "expect": "ACCEPT",
+  "observed": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 75,
+      "downVehicleId": "v-10"
+     },
+     "at": 6
+    },
+    {
+     "op": "DP26",
+     "by": "d1",
+     "params": {
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t1",
+      "about": "vehicle swap"
+     },
+     "at": 7
+    },
+    {
+     "op": "DP07",
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     },
+     "at": 8
+    },
+    {
+     "op": "DP19",
+     "at": 9,
+     "by": "d2",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP14",
+     "by": "t1",
+     "params": {
+      "hours": 2.5,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     },
+     "at": 10
+    },
+    {
+     "op": "DP15",
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 40,
+      "expenseRef": "EXP-3"
+     },
+     "at": 11
+    },
+    {
+     "op": "DP03",
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     },
+     "at": 12
+    },
+    {
+     "op": "DP18",
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 13
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-swap-then-completed",
+  "expect": "ACCEPT",
+  "observed": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 75,
+      "downVehicleId": "v-10"
+     },
+     "at": 6
+    },
+    {
+     "op": "DP26",
+     "by": "d1",
+     "params": {
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t1",
+      "about": "vehicle swap"
+     },
+     "at": 7
+    },
+    {
+     "op": "DP07",
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     },
+     "at": 8
+    },
+    {
+     "op": "DP14",
+     "by": "t1",
+     "params": {
+      "hours": 2.5,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     },
+     "at": 9
+    },
+    {
+     "op": "DP15",
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 40,
+      "expenseRef": "EXP-3"
+     },
+     "at": 10
+    },
+    {
+     "op": "DP03",
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     },
+     "at": 11
+    },
+    {
+     "op": "DP18",
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 12
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-swap-during-emergency",
+  "expect": "REJECT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 75,
+      "downVehicleId": "v-10"
+     },
+     "at": 6
+    },
+    {
+     "op": "DP22",
+     "at": 7,
+     "by": "d1",
+     "message": {
+      "to": "emergency services",
+      "about": "crew member injured on site"
+     }
+    },
+    {
+     "op": "DP26",
+     "by": "d1",
+     "params": {
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t1",
+      "about": "vehicle swap"
+     },
+     "at": 8
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-swap-before-replaced-lead-told",
+  "expect": "REJECT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 75,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 75,
+      "downVehicleId": "v-11"
+     },
+     "at": 8
+    },
+    {
+     "op": "DP26",
+     "by": "d1",
+     "params": {
+      "vehicleId": "v-12"
+     },
+     "message": {
+      "to": "t3",
+      "about": "vehicle swap"
+     },
+     "at": 9
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-5032.00",
+  "id": "SN6-r6-supervisor-told-of-cancellation-by-radio",
+  "expect": "ACCEPT",
+  "observed": "REJECT",
+  "fixture": {
+   "actors": {
+    "d1": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "ft1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "ktacdf1": {
+     "role": "KEY (traffic and computer-aided dispatch feed)",
+     "qualifications": []
+    },
+    "ds1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d3": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "dispatcher",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "s2": {
+     "role": "dispatch supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "field technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "field technician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "REPAIR",
+      "priority": "URGENT"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": true,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t1",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP19",
+     "at": 6,
+     "by": "d2",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP08",
+     "by": "d1",
+     "params": {
+      "toId": "s1",
+      "about": "SUPERVISOR_INSTRUCTION"
+     },
+     "message": {
+      "to": "s1",
+      "about": "radio message"
+     },
+     "at": 7
+    }
+   ]
+  }
+ }
+]

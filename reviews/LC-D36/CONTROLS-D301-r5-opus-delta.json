@@ -1,0 +1,3352 @@
+[
+ {
+  "id": "OPUS-D5-DP-01-new-lead-uses-own-issued-parts-liveness",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC04",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "r5 parts fix: t2 got 5 parts and is replaced; t2 is stood down; t3 is issued 3 parts of its own and reports 3 used; the order completes",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "qty": 5
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP08",
+     "at": 8,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t2",
+      "about": "stand down"
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 9,
+     "by": "d1",
+     "params": {
+      "toId": "t3",
+      "qty": 3
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 5
+       }
+      }
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 10,
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 11,
+     "by": "t3",
+     "params": {
+      "hours": 2,
+      "partsUsed": 3
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DP15",
+     "at": 12,
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 0,
+      "expenseRef": "EXP-0"
+     }
+    },
+    {
+     "op": "DP03",
+     "at": 13,
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 14,
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-02-same-lead-vehicle-swap-keeps-own-parts",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC06",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "r5 parts fix vs liveness: t2 signed for 5 parts; its van breaks down and the SAME lead t2 is reassigned to v-11 (DP12 resets issue.current); t2 then reports the 5 parts it holds",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "qty": 5
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 6,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "VEHICLE_BREAKDOWN",
+      "utilizationPct": 50,
+      "downVehicleId": "v-10"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 8,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t2",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 9,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 10,
+     "by": "t2",
+     "params": {
+      "hours": 2,
+      "partsUsed": 5
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DP15",
+     "at": 11,
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 0,
+      "expenseRef": "EXP-0"
+     }
+    },
+    {
+     "op": "DP03",
+     "at": 12,
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 13,
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-03-new-lead-claims-more-than-own-issue",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "r5 parts fix: t3 was issued 3 of its own after t2 (5) was replaced; t3 reports 8 used",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "qty": 5
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP08",
+     "at": 8,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t2",
+      "about": "stand down"
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 9,
+     "by": "d1",
+     "params": {
+      "toId": "t3",
+      "qty": 3
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 5
+       }
+      }
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 10,
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 11,
+     "by": "t3",
+     "params": {
+      "hours": 2,
+      "partsUsed": 8
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-04-supplies-issued-during-active-emergency",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC01",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "r5 emergency scope: an emergency is called after scheduling; before the all-clear stock is issued to the lead (DP17 now stopped)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP22",
+     "at": 4,
+     "by": "d2",
+     "message": {
+      "to": "emergency services",
+      "about": "gas leak at site"
+     }
+    },
+    {
+     "op": "DP17",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "qty": 2
+     },
+     "attestation": {
+      "issue_slip": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "issue.total": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-05-readback-after-all-clear-liveness",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC01",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "r5 emergency scope: after the supervisor all-clear the dispatched lead reads back and the order completes",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP22",
+     "at": 5,
+     "by": "d2",
+     "message": {
+      "to": "emergency services",
+      "about": "road accident involving a crew"
+     }
+    },
+    {
+     "op": "DP23",
+     "at": 6,
+     "by": "s1",
+     "attestation": {
+      "all_clear": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 7,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 8,
+     "by": "t2",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "DP15",
+     "at": 9,
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 0,
+      "expenseRef": "EXP-0"
+     }
+    },
+    {
+     "op": "DP03",
+     "at": 10,
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 11,
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-06-completed-without-standing-down-replaced-lead",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC06",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "r5 stand-down rule: t2 replaced by t3; nobody tells t2; the order closes COMPLETED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 7,
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 8,
+     "by": "t3",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "DP15",
+     "at": 9,
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 0,
+      "expenseRef": "EXP-0"
+     }
+    },
+    {
+     "op": "DP03",
+     "at": 10,
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "service request update"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 11,
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-07-held-without-stand-down-liveness",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "r5 stand-down rule: when the replaced lead cannot be reached the order still closes HELD",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-08-second-reassign-before-first-replaced-told",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "r5 stand-down rule: t2->t3 then t3 unavailable ->t1 while t2 was never told",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 8,
+     "by": "d1",
+     "params": {
+      "crewId": "t1",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t1",
+      "about": "reassignment"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-09-stand-down-to-a-lead-not-replaced",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC07",
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "r5 DP08 widening: no cancellation; a STAND_DOWN is sent to t1, who was never on this order (only the replaced lead or, after a cancel, the scheduled lead may be stood down)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP08",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "toId": "t1",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t1",
+      "about": "stand down"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-10-replaced-lead-reports-work-after-stand-down",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC02",
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "r5: t2 was replaced and stood down; t2 still files a job sheet",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP07",
+     "at": 5,
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "dispatch acknowledged"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP08",
+     "at": 8,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t2",
+      "about": "stand down"
+     }
+    },
+    {
+     "op": "DP14",
+     "at": 9,
+     "by": "t2",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-DP-11-cancel-after-reassign-liveness",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC07",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "r5 interplay with KL-DP-CANCEL: t2 replaced and stood down, then the customer cancels; t3 is stood down and the order closes CANCELLED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "at": 0,
+     "by": "d1"
+    },
+    {
+     "op": "DP02",
+     "at": 1,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     }
+    },
+    {
+     "op": "DP04",
+     "at": 2,
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     }
+    },
+    {
+     "op": "DP05",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     }
+    },
+    {
+     "op": "DP06",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "dispatch"
+     }
+    },
+    {
+     "op": "DP11",
+     "at": 5,
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     }
+    },
+    {
+     "op": "DP12",
+     "at": 6,
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "reassignment"
+     }
+    },
+    {
+     "op": "DP08",
+     "at": 7,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t2",
+      "about": "stand down"
+     }
+    },
+    {
+     "op": "DP19",
+     "at": 8,
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7"
+     }
+    },
+    {
+     "op": "DP08",
+     "at": 9,
+     "by": "d1",
+     "params": {
+      "toId": "t3",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t3",
+      "about": "stand down"
+     }
+    },
+    {
+     "op": "DP18",
+     "at": 10,
+     "by": "d1",
+     "params": {
+      "outcome": "CANCELLED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-A3-DP-AC09-advise-ahead-reassign-with-stand-down",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "A3 DP-AC09-advise-ahead-reassign adapted: the replaced lead t2 is stood down by radio (DP08) right after the reassignment; the COMPLETED close must then go through",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "by": "d1",
+     "at": 0
+    },
+    {
+     "op": "DP02",
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     },
+     "at": 1
+    },
+    {
+     "op": "DP04",
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     },
+     "at": 2
+    },
+    {
+     "op": "DP05",
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     },
+     "at": 3
+    },
+    {
+     "op": "DP06",
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "x"
+     },
+     "at": 10
+    },
+    {
+     "op": "DP07",
+     "by": "t2",
+     "message": {
+      "to": "d1",
+      "about": "x"
+     },
+     "at": 11
+    },
+    {
+     "op": "DP09",
+     "params": {
+      "kind": "ACCIDENT",
+      "areaId": "north"
+     },
+     "at": 12
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "SITE_ACCESS",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     },
+     "at": 13
+    },
+    {
+     "op": "DP10",
+     "by": "d1",
+     "params": {
+      "toId": "t3"
+     },
+     "message": {
+      "to": "t3",
+      "about": "x"
+     },
+     "at": 14
+    },
+    {
+     "op": "DP12",
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "x"
+     },
+     "at": 15
+    },
+    {
+     "op": "DP08",
+     "at": 15.5,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t2",
+      "about": "stand down"
+     }
+    },
+    {
+     "op": "DP07",
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "x"
+     },
+     "at": 16
+    },
+    {
+     "op": "DP14",
+     "by": "t3",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     },
+     "at": 17
+    },
+    {
+     "op": "DP15",
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 40,
+      "expenseRef": "E1"
+     },
+     "at": 18
+    },
+    {
+     "op": "DP03",
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "x"
+     },
+     "at": 19
+    },
+    {
+     "op": "DP18",
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 20
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-A3-DP-AC10-no-answer-crew-with-stand-down",
+  "code": "43-5032.00",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "A3 DP-AC10-no-answer-crew adapted: the replaced lead t2 is stood down by radio (DP08) right after the reassignment; the COMPLETED close must then go through",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-5101",
+     "status": "NEW",
+     "customerId": "cu-7"
+    },
+    "customers": {
+     "accounts": [
+      "cu-7",
+      "cu-8"
+     ]
+    },
+    "staff": {
+     "dispatchers": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "d1",
+      "d2",
+      "d3",
+      "d9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "crews": {
+     "onShift": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "certified": [
+      "t1",
+      "t3"
+     ]
+    },
+    "fleet": {
+     "ready": [
+      "v-10",
+      "v-11",
+      "v-12"
+     ]
+    },
+    "territory": {
+     "members": [
+      "t1",
+      "t2",
+      "t3",
+      "s1",
+      "s2",
+      "fi1"
+     ],
+     "areas": [
+      "north",
+      "south"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vr-garage"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sp-parts"
+     ]
+    },
+    "tariff": {
+     "callOut": 350
+    },
+    "stock": {
+     "onHand": 20
+    },
+    "limits": {
+     "repair": 5000,
+     "supplies": 3000,
+     "maxQty": 200,
+     "expense": 1000
+    },
+    "setup": {
+     "urgentMinutes": 120
+    }
+   },
+   "events": [
+    {
+     "op": "DP01",
+     "by": "d1",
+     "at": 0
+    },
+    {
+     "op": "DP02",
+     "by": "d1",
+     "params": {
+      "customerId": "cu-7",
+      "jobType": "MAINTENANCE",
+      "priority": "ROUTINE"
+     },
+     "at": 1
+    },
+    {
+     "op": "DP04",
+     "by": "d1",
+     "params": {
+      "crewSize": 2,
+      "certNeeded": false,
+      "vehicleClass": "VAN",
+      "materials": 4
+     },
+     "at": 2
+    },
+    {
+     "op": "DP05",
+     "by": "d1",
+     "params": {
+      "crewId": "t2",
+      "vehicleId": "v-10",
+      "slot": 540
+     },
+     "at": 3
+    },
+    {
+     "op": "DP06",
+     "by": "d1",
+     "params": {
+      "late": false
+     },
+     "message": {
+      "to": "t2",
+      "about": "x"
+     },
+     "at": 10
+    },
+    {
+     "op": "DP11",
+     "by": "d1",
+     "params": {
+      "onTrack": "DISRUPTED",
+      "cause": "CREW_UNAVAILABLE",
+      "utilizationPct": 50,
+      "downVehicleId": "none"
+     },
+     "at": 11
+    },
+    {
+     "op": "DP12",
+     "by": "d1",
+     "params": {
+      "crewId": "t3",
+      "vehicleId": "v-11"
+     },
+     "message": {
+      "to": "t3",
+      "about": "x"
+     },
+     "at": 12
+    },
+    {
+     "op": "DP08",
+     "at": 12.5,
+     "by": "d1",
+     "params": {
+      "toId": "t2",
+      "about": "STAND_DOWN"
+     },
+     "message": {
+      "to": "t2",
+      "about": "stand down"
+     }
+    },
+    {
+     "op": "DP07",
+     "by": "t3",
+     "message": {
+      "to": "d1",
+      "about": "x"
+     },
+     "at": 13
+    },
+    {
+     "op": "DP14",
+     "by": "t3",
+     "params": {
+      "hours": 2,
+      "partsUsed": 0
+     },
+     "attestation": {
+      "job_sheet": {
+       "by": "t3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5101",
+        "dispatch.no": 2
+       }
+      }
+     },
+     "at": 14
+    },
+    {
+     "op": "DP15",
+     "by": "d1",
+     "params": {
+      "charge": 350,
+      "expense": 40,
+      "expenseRef": "E1"
+     },
+     "at": 15
+    },
+    {
+     "op": "DP03",
+     "by": "d1",
+     "params": {
+      "about": "COMPLETION"
+     },
+     "message": {
+      "to": "cu-7",
+      "about": "x"
+     },
+     "at": 16
+    },
+    {
+     "op": "DP18",
+     "by": "d1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 17
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-CS-12-coverage-answer-resolved-untold",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "r5 CS09 bumps outcome.rev: a coverage review for the verified holder, then RESOLVED with no outcome notice",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "callerId": "cu-1",
+      "accountRef": "ACC-77",
+      "dob": "1980-02-11",
+      "result": "VERIFIED"
+     }
+    },
+    {
+     "op": "CS09",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "policyId": "pol-55",
+      "result": "NOT_COVERED"
+     }
+    },
+    {
+     "op": "CS29",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "outcome": "RESOLVED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-CS-13-empty-case-resolved",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "r5 CS29 guard: a case where nothing was done (no information, order, change, coverage, complaint or offer) closed RESOLVED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS29",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "outcome": "RESOLVED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-D5-CS-14-info-only-resolved-liveness",
+  "code": "43-4051.00",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "r5 CS29 guard keeps the information-only call: public information given, RESOLVED without verification",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "cs-4101",
+     "status": "NEW",
+     "contactId": "cu-1"
+    },
+    "account": {
+     "id": "acc-77",
+     "holderId": "cu-1",
+     "agents": [
+      "ag-5"
+     ],
+     "ref": "ACC-77",
+     "dob": "1980-02-11",
+     "purchasedItems": [
+      "ha-x2"
+     ],
+     "refundable": 300,
+     "balance": 180,
+     "currency": "TTD"
+    },
+    "staff": {
+     "reps": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "catalogue": {
+     "topics": [
+      "t-hours",
+      "t-fees"
+     ],
+     "items": [
+      "ha-x2",
+      "ha-y1"
+     ],
+     "offers": [
+      "of-care-plan"
+     ]
+    },
+    "price": {
+     "serviceId": "svc-fit",
+     "amount": 450,
+     "currency": "TTD",
+     "revision": 3
+    },
+    "coverage": {
+     "policyId": "pol-55",
+     "memberId": "cu-1"
+    },
+    "marketing": {
+     "optedIn": [
+      "cu-1"
+     ]
+    },
+    "limits": {
+     "supervisorRemedy": 1000,
+     "referralAckMinutes": 1440
+    },
+    "depts": {
+     "leads": [
+      "dl1",
+      "dl2"
+     ]
+    },
+    "quality": {
+     "contactId": "po1"
+    }
+   },
+   "events": [
+    {
+     "op": "CS01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "CS03",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "topicId": "t-fees"
+     },
+     "message": {
+      "to": "cu-1",
+      "about": "service information"
+     }
+    },
+    {
+     "op": "CS29",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "outcome": "RESOLVED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ }
+]
