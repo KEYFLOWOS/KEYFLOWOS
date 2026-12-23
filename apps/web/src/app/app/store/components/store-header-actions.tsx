@@ -9,6 +9,7 @@ import {
   MessageCircle,
   ChevronDown,
   Download,
+  Palette,
   Power,
 } from "lucide-react";
 import { useState, useRef, useEffect, useCallback } from "react";
@@ -30,9 +31,21 @@ type Props = {
   saving: boolean;
   /** The status controls wait (useStoreData's statusLocked): the control is disabled and busy. */
   busy: boolean;
+  /** Optional 1-tap shortcut to jump directly to the Design & Appearance tab. */
+  onEditAppearance?: () => void;
+  /** Whether the Design & Appearance tab is already active. */
+  isDesignActive?: boolean;
 };
 
-export function StoreHeaderActions({ storeEnabled, publicUrl, onStoreStatusChange, saving, busy }: Props) {
+export function StoreHeaderActions({
+  storeEnabled,
+  publicUrl,
+  onStoreStatusChange,
+  saving,
+  busy,
+  onEditAppearance,
+  isDesignActive = false,
+}: Props) {
   const [linkCopied, setLinkCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
@@ -83,6 +96,16 @@ export function StoreHeaderActions({ storeEnabled, publicUrl, onStoreStatusChang
 
   return (
     <div className="flex items-center gap-3 flex-wrap">
+      {onEditAppearance && (
+        <Button
+          variant={isDesignActive ? "primary" : "soft"}
+          onClick={onEditAppearance}
+          leftIcon={<Palette className="w-4 h-4" />}
+        >
+          Edit Appearance
+        </Button>
+      )}
+
       <Button
         variant={storeEnabled ? "soft" : "primary"}
         onClick={() => void onStoreStatusChange(storeEnabled ? "paused" : "active")}
