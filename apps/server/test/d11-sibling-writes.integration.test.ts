@@ -140,6 +140,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { raceBudget } from './helpers/pg-lock-probe.js';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL.
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -879,11 +880,16 @@ describe('R0-09b presence draft and publish cannot change Business.slug for a no
     await resetPresence(ID.bizP, payload({ slug: LIVE[ID.bizP], headline: 'k09b before the rename' }));
     // Only forces the interleaving: the PATCH is held at the draft row it moves, then the save arrives.
     const lock = await holdDraftRowLock(ID.bizP);
-    const patchP = settle(patchBusiness(ID.owner, ID.bizP, { slug: slugOf('owner-patched') }));
-    await lockWaiters(1);
-    const putP = settle(putDraft(ID.staffAll, ID.bizP, payload({ slug: LIVE[ID.bizP], headline: 'k09b staff raced content' })));
-    await lockWaiters(2);
-    await lock.release();
+    let patchP!: Promise<{ status: number; body: any }>;
+    let putP!: Promise<{ status: number; body: any }>;
+    try {
+      patchP = settle(patchBusiness(ID.owner, ID.bizP, { slug: slugOf('owner-patched') }));
+      await lockWaiters(1);
+      putP = settle(putDraft(ID.staffAll, ID.bizP, payload({ slug: LIVE[ID.bizP], headline: 'k09b staff raced content' })));
+      await lockWaiters(2);
+    } finally {
+      await lock.release();
+    }
     const [patch, put] = await Promise.all([patchP, putP]);
     expect(patch.status, `PATCH ${JSON.stringify(patch.body)}`).toBe(200);
     expect(put.status, `save ${JSON.stringify(put.body)}`).toBe(200);
@@ -896,17 +902,22 @@ describe('R0-09b presence draft and publish cannot change Business.slug for a no
     expect(pub.status, JSON.stringify(pub.body)).toBe(201);
     expect((await businessRow(ID.bizP))?.slug, "the owner's publish keeps the PATCHed slug").toBe(slugOf('owner-patched'));
     expect((await publishedPayload(ID.bizP))?.slug).toBe(slugOf('owner-patched'));
-  });
+  }, raceBudget({ waits: 2, barrierMs: 5_000, maxWaitMs: 5_000 }));
 
   it("[D11-S15] W7-SLUG-PRESENCE-DRAFT repair (D-11, SEC-W7SPD-1): the OWNER's PATCH of Business.slug that reaches the server while a STAFF member's content save is in flight waits for the save and moves the slug of what it saved, so the STAFF content is not overwritten by the older draft: save 200, PATCH 200, the draft carries the STAFF content and the PATCHed slug, and the owner's next publish (201) keeps the PATCHed Business.slug with that content", async () => {
     await resetPresence(ID.bizP, payload({ slug: LIVE[ID.bizP], headline: 'k09b before the rename' }));
     // Only forces the interleaving: the save is held at the draft row it writes, then the PATCH arrives.
     const lock = await holdDraftRowLock(ID.bizP);
-    const putP = settle(putDraft(ID.staffAll, ID.bizP, payload({ slug: LIVE[ID.bizP], headline: 'k09b staff content first' })));
-    await lockWaiters(1);
-    const patchP = settle(patchBusiness(ID.owner, ID.bizP, { slug: slugOf('owner-patched') }));
-    await lockWaiters(2);
-    await lock.release();
+    let putP!: Promise<{ status: number; body: any }>;
+    let patchP!: Promise<{ status: number; body: any }>;
+    try {
+      putP = settle(putDraft(ID.staffAll, ID.bizP, payload({ slug: LIVE[ID.bizP], headline: 'k09b staff content first' })));
+      await lockWaiters(1);
+      patchP = settle(patchBusiness(ID.owner, ID.bizP, { slug: slugOf('owner-patched') }));
+      await lockWaiters(2);
+    } finally {
+      await lock.release();
+    }
     const [put, patch] = await Promise.all([putP, patchP]);
     expect(put.status, `save ${JSON.stringify(put.body)}`).toBe(200);
     expect(patch.status, `PATCH ${JSON.stringify(patch.body)}`).toBe(200);
@@ -920,7 +931,7 @@ describe('R0-09b presence draft and publish cannot change Business.slug for a no
     const page = await publishedPayload(ID.bizP);
     expect(page?.slug).toBe(slugOf('owner-patched'));
     expect(JSON.stringify(page)).toContain('k09b staff content first');
-  });
+  }, raceBudget({ waits: 2, barrierMs: 5_000, maxWaitMs: 5_000 }));
 });
 
 describe('R0-09b onboarding concierge auto-configure cannot change the business profile for a non-owner (D-11, review R09-ST-3)', () => {
