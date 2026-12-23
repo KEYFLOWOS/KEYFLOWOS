@@ -1,0 +1,728 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D302-r6",
+ "reviewRound": 2,
+ "roundRule": "LC-D47/LC-D50 delta re-check after my minor r5 delta HOLD; only the r5->r6 change reviewed; checks 1-7 on r6; all my r4, r5-delta and r6-delta controls and all A1-A3 controls replayed on r6. The chain is r4 full review -> r5 delta -> this r6 delta.",
+ "delta": {
+  "priorReview": "/home/user/work/d68/D302r4/review-opus/atlas/reviews/LC-D36/REVIEW-D302-r5-reviewer-opus-delta.json",
+  "sha256": "f34360245f6cef611813a3187347ec1d74f431a1f60e019c36724e09fecd9bbb"
+ },
+ "priorHold": {
+  "file": "/home/user/work/d68/D302r4/review-opus/atlas/reviews/LC-D36/REVIEW-D302-r5-reviewer-opus-delta.json",
+  "sha256": "f34360245f6cef611813a3187347ec1d74f431a1f60e019c36724e09fecd9bbb",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D302r6/CL-ONET-20261222-D302-r6.json",
+  "sha256": "c2c8769eff47738070879d154f59ee97594bf6035fef3c31a580fc16d06e1a9c",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D302-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D302r1 (all revisions r1-r6)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A1 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A2 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair or attack any revision of D302; it wrote only the r4 review and the r5/r6 deltas; model differs from the attackers' and the other key's",
+ "timestampUtc": "2026-12-22T23:49:25Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d68/D302r4/review-opus/atlas/reviews/LC-D36/CONTROLS-D302-r6-opus-delta.json",
+  "sha256": "7b5d91a01bcce868333aa62b6c232f47fef7013df654e6d7d8067a39ed24d430",
+  "count": 7,
+  "alsoReplayed": {
+   "CONTROLS-D302-r4-opus": {
+    "file": "/home/user/work/d68/D302r4/review-opus/atlas/reviews/LC-D36/CONTROLS-D302-r4-opus.json",
+    "sha256": "69c68fc1f794adacb5461965e09c1eff92b5408c3eb66d2ff1d2841e0f482276"
+   },
+   "CONTROLS-D302-r5-opus-delta": {
+    "file": "/home/user/work/d68/D302r4/review-opus/atlas/reviews/LC-D36/CONTROLS-D302-r5-opus-delta.json",
+    "sha256": "c2d870524db2d1ba4c25e7a957d6962d8dee1987bf72007db298b96273b9e199"
+   }
+  },
+  "replay": "python3 tools/replay_controls.py <each of the three files> PAYLOAD: exit 1 each (the tool counts accepted ACCEPT controls). 51 controls: every REJECT control refused in both forms; every ACCEPT control accepted in both forms except 8 refused by design (6 r4 fixtures superseded by BK42 / OWNER_RECOUNT whose adapted r5 forms are accepted; WAIT-31/32 = the declared refund wait). 0 differences from the author's replay-A1-A3-r4reviews-r5deltas-on-r6.json for the r4 and r5 controls; OPUS-R5-BK-KL-28 now GUARD@6 (BK42 cash.counters)."
+ },
+ "mechanicalChecks": {
+  "sha256": "c2c8769eff47738070879d154f59ee97594bf6035fef3c31a580fc16d06e1a9c exact",
+  "scope": "exactIdList [43-3021.00, 43-3031.00] = lc_d68_scope D302; batchId CL-ONET-20261222-D302-r6; 40 ops per record",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D302r6/CL-ONET-20261222-D302-r6.json (2 records, 0 problems, 1 lint waivers, D11/D12 GATING, D13/D14 GATING); waiver D11_SUBJECT_UNBOUND/BK32 unchanged, accepted",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261222-D302-r6.json -> WORK/r6/pre.json; one hit WAIVED(KL-BK-REFUSAL) BK29 absent-actor, as before",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "python3 -I authoring/batch_d302r6.py $ONET WORK/r6/rebuild.json: exit 0; payload identical except timestampUtc; rebuild-SRCX.json byte-equal to CL-ONET-20261222-D302-SRCX-r6.json",
+  "sourceVsSrcx": "onet_facts SRCX unchanged (f325c9e6..., 91c59f3a...); srccheck.py: 274 items, 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "154 A1-A3 controls replayed verbatim and upgraded on r6 and r5; compared with the author's replay on r6",
+  "result": "0 mismatches with the author; every outcome identical to r5 (and r4); every REJECT control refused: no regression. The author's ADJUSTED-LIVENESS-FIXTURES-r6.json (38 fixtures) replayed: 38 accepted in both forms."
+ },
+ "deltaJudgement": {
+  "r5 holdReason (OPUS-R5-BK-KL-28)": "fixed: BK09/BK39 record cash.counters; BK42 and BK41 refuse an owner on it (KL-28, R6-SD-35, R6-SD-37 refused); BK40 refuses a counting or moving owner (R6-SD-39 refused); an independent second owner still acts (R6-LV-36/38/40 accepted); cash.counters carried in at the open is refused (R6-SS-41). KL-BK-SEPARATION now states exactly what each owner op enforces, and the named HELD case (owner adjusts, then nobody may reconcile) matches OPUS-R5-BK-DE-26/LV-27.",
+  "KL-BK-DISCREPANCY-REPORT": "true to the guards (BK12 supplier payment, BK20, BK23 and BK26 COMPLETED all require MATCH or a BK08 decision); task 2496 stays carried by BK06/BK08. Accepted.",
+  "refund wait": "KL-BP-SEPARATION now names 'no eligible supervisor (every supervisor absent, or only the account holder present)' = OPUS-R5-BP-WAIT-31/32; declared, minor, fails closed. Accepted.",
+  "BK42 wording": "no longer claims a clerk or lead must be unavailable; any independent owner may review, which only adds an independent checker. Accepted."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "43-3021.00",
+   "sourceFieldsChecked": "26 tasks, unchanged, 0 problems",
+   "dutyFidelityNote": "no op changed in r6; as in r4/r5",
+   "boundariesNote": "only KL-BP-SEPARATION wording changed (refund wait names the account-holder case)",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; one minor declared wait (KL-BP-SEPARATION)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-BP-DE-01-supervisor-corrects-underkeyed-receipt-file-can-never-close",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-DE-02-two-clerks-posted-one-supervisor-corrects-file-stuck-open",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-LV-03-same-file-bank-query-closes-held",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-TM-04-overdue-reminder-after-payment-posted",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: BP16 guard fails {'any': [{'path': 'ledger.postNo', 'eq': 0}, {'all': [{'path': 'rec.status', 'eq': 'RECONCILED'}, {'path': 'rec.ledgerNo', 'eq': {'$path': 'ledger.postNo'}}]}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-WR-05-statement-mailed-to-another-client",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "COMM@10",
+     "upgraded": "COMM@10",
+     "why": "event 10: BP23 recipient 'cl2' not in ['cl1']",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-WR-06-statement-mailed-to-unverified-address",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: BP23 guard fails {'any': [{'param': 'channel', 'eq': 'COUNTER'}, {'path': 'account.addressVerified', 'eq': True}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-SD-07-handover-to-staff-account-holder",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: BP39 guard fails {'param': 'to', 'ne': {'$path': 'account.clientId'}}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-SD-08-clerk-orders-supplies-from-self",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: BP28 guard fails {'param': 'supplierId', 'ne': {'$param': 'actor'}}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-MN-09-second-refund-same-overpayment",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "REPEAT@10",
+     "upgraded": "REPEAT@10",
+     "why": "event 10: BP18 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BP-LV-10-overpayment-refunded-once",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-ADAPT-A1-BP-11-supervisor-corrects-underkeyed-receipt",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-ADAPT-A1-BP-26-no-supervisor-close-held",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BP-WAIT-31-reconciled-overpayment-no-supervisor-held",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: BP32 guard fails {'any': [{'path': 'bill.amount', 'exists': False}, {'path': 'ledger.net', 'le': {'$path': 'bill.amount'}}, {'all': [{'path': 'rec.status', 'eq': 'DIFFERENCE'}, {'path': 'rec.resolvedNo', 'eq': {'$path': 'rec.no'}}, {'path': 'rec.queryReceived', 'eq': {'$path': 'ledger.received'}}]}]}",
+     "outcome": "refused-by-design",
+     "note": "declared wait (KL-BP-SEPARATION r6), judged minor/acceptable",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BP-WAIT-32-only-supervisor-is-account-holder",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: BP32 guard fails {'any': [{'path': 'bill.amount', 'exists': False}, {'path': 'ledger.net', 'le': {'$path': 'bill.amount'}}, {'all': [{'path': 'rec.status', 'eq': 'DIFFERENCE'}, {'path': 'rec.resolvedNo', 'eq': {'$path': 'rec.no'}}, {'path': 'rec.queryReceived', 'eq': {'$path': 'ledger.received'}}]}]}",
+     "outcome": "refused-by-design",
+     "note": "declared wait (KL-BP-SEPARATION r6 now names this case)",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BP-CL-33-held-after-later-unreconciled-posting",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: BP32 guard fails {'any': [{'path': 'bill.amount', 'exists': False}, {'path': 'ledger.net', 'le': {'$path': 'bill.amount'}}, {'all': [{'path': 'rec.status', 'eq': 'DIFFERENCE'}, {'path': 'rec.resolvedNo', 'eq': {'$path': 'rec.no'}}, {'path': 'rec.queryReceived', 'eq': {'$path': 'ledger.received'}}]}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BP-SD-34-clerk-orders-supplies-from-account-holder",
+     "code": "43-3021.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: BP28 guard fails {'param': 'supplierId', 'ne': {'$path': 'account.clientId'}}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "depth.breadthAdmission {decision LC-D68f, onetCode 43-3021.00, reversedIn null} unchanged; real non-duplicate O*NET 31.0 occupation; reversedIn equals the scope file (no reversal to answer)"
+   },
+   "verdict": "PASS (1 minor, declared)"
+  },
+  {
+   "id": "43-3031.00",
+   "sourceFieldsChecked": "28 tasks, unchanged, 0 problems",
+   "dutyFidelityNote": "BK01/09/39/40/41/42 changed only for owner independence; duties unchanged and true to O*NET",
+   "boundariesNote": "KL-BK-SEPARATION and KL-BK-DISCREPANCY-REPORT true to the guards; KL-BK-REFUSAL waiver as before",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; minors declared (KL-BK-SEPARATION HELD cases, KL-BK-DISCREPANCY-REPORT, KL-BK-REFUSAL)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-BK-DE-11-one-present-clerk-banked-both-leads-released-no-reconciler",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: BK17 guard fails {'any': [{'path': 'book.movers', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'book.movers'}}]}",
+     "outcome": "refused-by-design",
+     "note": "superseded r4 fixture: the r5 fallback is a new op or status (BK42 / OWNER_RECOUNT); its adapted form in CONTROLS-D302-r5-opus-delta.json is accepted",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-DE-12-same-month-lead-reconciles",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: BK38 guard fails {'any': [{'path': 'book.movers', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'book.movers'}}]}",
+     "outcome": "refused-by-design",
+     "note": "superseded r4 fixture: the r5 fallback is a new op or status (BK42 / OWNER_RECOUNT); its adapted form in CONTROLS-D302-r5-opus-delta.json is accepted",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-LV-13-one-clerk-one-lead-no-takings-reconciles",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-LV-14-two-present-clerks-reconcile",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-WR-15-purchase-order-sent-to-other-supplier",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "COMM@1",
+     "upgraded": "COMM@1",
+     "why": "event 1: BK15 recipient 'sup-acme' not in ['sup-paper']",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-AT-16-release-signed-by-preparing-clerk",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@2",
+     "upgraded": "ATTEST@2",
+     "why": "event 2: BK13 attestation payment_release must be by a 'finance lead', got 'k1'",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-AT-17-owner-writeoff-signed-by-second-counter",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: BK40 attestation variance_decision must be by a 'owner', got 'f1'",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-LV-18-owner-writeoff-single-lead",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-SD-19-owner-writes-off-own-recount",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "PRE@3",
+     "upgraded": "PRE@3",
+     "why": "event 3: BK39 precondition fails {'path': 'cash.status', 'eq': 'OWNER_RECOUNT'}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-SD-20-lead-who-disputed-writes-off-after-owner-recount",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "PRE@3",
+     "upgraded": "PRE@3",
+     "why": "event 3: BK39 precondition fails {'path': 'cash.status', 'eq': 'OWNER_RECOUNT'}",
+     "outcome": "refused-by-design",
+     "note": "superseded r4 fixture: the r5 fallback is a new op or status (BK42 / OWNER_RECOUNT); its adapted form in CONTROLS-D302-r5-opus-delta.json is accepted",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-CL-21-cancel-month-after-po-sent",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: BK26 guard fails {'any': [{'param': 'outcome', 'ne': 'CANCELLED'}, {'path': 'purchase.refs', 'exists': False}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-DE-22-one-clerk-one-lead-corrected-journal-never-checked",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: BK37 guard fails {'any': [{'path': 'journal.corrApprover', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'journal.corrApprover'}}]}",
+     "outcome": "refused-by-design",
+     "note": "superseded r4 fixture: the r5 fallback is a new op or status (BK42 / OWNER_RECOUNT); its adapted form in CONTROLS-D302-r5-opus-delta.json is accepted",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-BK-DE-23-one-clerk-one-lead-owner-present-never-reconciled",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: BK38 guard fails {'any': [{'path': 'book.movers', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'book.movers'}}]}",
+     "outcome": "refused-by-design",
+     "note": "superseded r4 fixture: the r5 fallback is a new op or status (BK42 / OWNER_RECOUNT); its adapted form in CONTROLS-D302-r5-opus-delta.json is accepted",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-ADAPT-A3-BK-19-owner-adjusts-bank-charge",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-ADAPT-A3-BK-24-owner-recounts-then-banked",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r4-opus",
+     "expect": "ACCEPT",
+     "verbatim": "PRE@3",
+     "upgraded": "PRE@3",
+     "why": "event 3: BK39 precondition fails {'path': 'cash.status', 'eq': 'OWNER_RECOUNT'}",
+     "outcome": "refused-by-design",
+     "note": "superseded r4 fixture: the r5 fallback is a new op or status (BK42 / OWNER_RECOUNT); its adapted form in CONTROLS-D302-r5-opus-delta.json is accepted",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-DE-11-owner-review-completes",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-DE-23-owner-review-completes",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-DE-22-owner-checks-corrected-journal",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-SD-24-lead-as-owner-review",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@6",
+     "upgraded": "ACTOR@6",
+     "why": "event 6: BK42 actor f1 has role 'finance lead', op needs 'owner'",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-SD-25-owner-reviews-own-bank-adjustment",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@19",
+     "upgraded": "GUARD@19",
+     "why": "event 19: BK42 guard fails {'any': [{'path': 'book.movers', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'book.movers'}}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-DE-26-owner-adjusted-bank-then-no-reconciler-held",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@19",
+     "upgraded": "GUARD@19",
+     "why": "event 19: BK20 guard fails {'path': 'recon.status', 'eq': 'RECONCILED'}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-LV-27-same-month-closes-held",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-SD-19-owner-writes-off-own-recount",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: BK40 guard fails {'param': 'actor', 'ne': {'$path': 'cash.countedBy'}}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-LV-20-disputing-lead-writes-off-after-owner-recount",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-ADAPT-A3-BK-24-owner-recounts-then-banked",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-KL-28-owner-who-recounted-runs-month-review",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: BK42 guard fails {'any': [{'path': 'cash.counters', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'cash.counters'}}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-LV-29-writeoff-after-banking",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-BK-SD-30-second-counter-writes-off-after-banking",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r5-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: BK34 guard fails {'param': 'actor', 'ne': {'$path': 'cash.secondBy'}}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R6-BK-SD-35-recounting-owner-month-review",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r6-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: BK42 guard fails {'any': [{'path': 'cash.counters', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'cash.counters'}}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R6-BK-LV-36-other-owner-month-review",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r6-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R6-BK-SD-37-recounting-owner-adjusts-bank",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r6-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: BK41 guard fails {'any': [{'path': 'cash.counters', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'cash.counters'}}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R6-BK-LV-38-independent-owner-adjusts-bank",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r6-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R6-BK-SD-39-mover-owner-writes-off",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r6-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: BK40 guard fails {'any': [{'path': 'book.movers', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'book.movers'}}]}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R6-BK-LV-40-other-owner-writes-off",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r6-opus-delta",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R6-BK-SS-41-seeded-counters-list",
+     "code": "43-3031.00",
+     "file": "CONTROLS-D302-r6-opus-delta",
+     "expect": "REJECT",
+     "verbatim": "GUARD@0",
+     "upgraded": "GUARD@0",
+     "why": "event 0: BK01 guard fails {'path': 'cash.counters', 'exists': False}",
+     "outcome": "as-expected",
+     "note": null,
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (minors declared)"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "All findings of my r4 review and r5 delta are repaired; the remaining limitations are minor and declared by knownLimitations of the same record (PASS rule c).",
+  "Nothing committed or pushed; files only in my clone and WORK/r6. My PASS also serves as the breadth review for 43-3021.00 (LC-D68f)."
+ ],
+ "ownerDecision": "LC-D68a"
+}

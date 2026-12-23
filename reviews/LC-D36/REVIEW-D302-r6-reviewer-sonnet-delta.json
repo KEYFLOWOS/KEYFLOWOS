@@ -1,0 +1,155 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D302-r6",
+ "reviewRound": 4,
+ "roundRule": "round 4: delta re-check of the r6 change after this reviewer's r5 delta PASS",
+ "delta": {
+  "priorReview": "REVIEW-D302-r5-reviewer-sonnet-delta.json",
+  "sha256": "47fb8fb02c1db2f70fad483db4ed6b5334455201c381eac5ee46bfac9dfb72fb"
+ },
+ "priorHold": {
+  "file": "REVIEW-D302-r4-reviewer-sonnet.json",
+  "sha256": "6d522f0f5cf305ee5a1b42c1a1bbd4d978e17cb7d12fe8140c0a3d4ef0d6e725",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D302r6/CL-ONET-20261222-D302-r6.json",
+  "sha256": "c2c8769eff47738070879d154f59ee97594bf6035fef3c31a580fc16d06e1a9c",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D302-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D302r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A3"
+ ],
+ "independence": "Not the author or an attacker of any revision; model differs from the other key (opus). Payload not edited.",
+ "timestampUtc": "2026-12-22T23:48:59Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D302-r6-sonnet-delta.json",
+  "sha256": "36381ec59e853ae6f03acd7c32afca2bac71b4a30a51a5db72abb1e961d733c4",
+  "count": 2,
+  "replay": [
+   "R6-S-BK-23-supplier-paid-on-undecided-discrepancy: expect REJECT, got GUARD@2",
+   "R6-S-BK-24-owner-who-recounted-writes-off: expect REJECT, got GUARD@7"
+  ],
+  "priorControlsUnchangedReplay": [
+   "S-BK-01-rematch-after-lead-decision-pays-invoiced-over-received: expect REJECT, got UNKNOWN_OP@2",
+   "S-BK-02-same-sales-order-invoiced-twice: expect REJECT, got REPEAT@2",
+   "S-BK-03-statutory-return-filed-twice: expect REJECT, got REPEAT@25",
+   "S-BK-04-in-band-variance-banked-first-then-written-off: expect ACCEPT, got ACCEPTED",
+   "S-BK-05-supplier-lead-decides-own-invoice: expect REJECT, got UNKNOWN_OP@2",
+   "S-BK-06-negative-discount-invoice: expect REJECT, got PARAM@1",
+   "S-BK-07-negative-overhead-understates-order: expect REJECT, got PARAM@1",
+   "S-BK-08-payment-of-rejected-invoice: expect REJECT, got UNKNOWN_OP@2",
+   "S-BK-09-in-band-variance-banked-first-owner-writeoff: expect ACCEPT, got ACCEPTED",
+   "S-BK-10-one-present-clerk-both-leads-released-reconcile: expect ACCEPT, got GUARD@19 [superseded or finding]",
+   "S-BK-10b-BK38-by-f1-no-independent-reconciler: expect REJECT, got GUARD@19",
+   "S-BK-10b-BK38-by-o1-no-independent-reconciler: expect REJECT, got ACTOR@19",
+   "S-BK-10b-BK17-by-o1-no-independent-reconciler: expect REJECT, got ACTOR@19",
+   "S-BK-11-one-clerk-one-lead-recheck-after-approved-correction: expect ACCEPT, got GUARD@6 [superseded or finding]",
+   "S-BK-11b-owner-rechecks-corrected-journal: expect ACCEPT, got ACTOR@6 [superseded or finding]",
+   "S-BK-12-owner-recounts-own-disputed-recount: expect REJECT, got PRE@3",
+   "S-BK-13-owner-recounts-with-clerks-present: expect REJECT, got PRE@3",
+   "S-BP-01-account-holder-is-the-supervisor-approving-rate: expect REJECT, got GUARD@15",
+   "S-BP-02-same-bank-credit-posted-twice: expect REJECT, got GUARD@7",
+   "S-BP-03-same-statement-routed-twice: expect REJECT, got GUARD@11",
+   "S-BP-04-complete-with-unpaid-bill: expect REJECT, got GUARD@6",
+   "S-BP-05-cancel-issued-bill: expect REJECT, got GUARD@6",
+   "S-BP-06-invoice-without-verification: expect REJECT, got GUARD@4",
+   "S-BP-07-pricer-verifies-own-bill: expect REJECT, got GUARD@4",
+   "S-BK-10c-one-clerk-one-lead-ordinary-month-reconcile: expect ACCEPT, got GUARD@19 [superseded or finding]",
+   "S-BK-14-completed-with-banked-unwritten-variance: expect REJECT, got GUARD@27",
+   "S-BK-15-clerk-writes-off-variance-BK34: expect REJECT, got ACTOR@3",
+   "S-BK-16-second-counter-writes-off-own-count-BK34: expect REJECT, got GUARD@3",
+   "S-BK-17-out-of-band-variance-written-off: expect REJECT, got GUARD@3",
+   "R5-S-BK-01-rematch-after-decision: expect REJECT, got REPEAT@3",
+   "R5-S-BK-05-supplier-lead-decides: expect REJECT, got GUARD@2",
+   "R5-S-BK-08-pay-rejected-invoice: expect REJECT, got GUARD@3",
+   "R5-S-BK-10-owner-month-review: expect ACCEPT, got ACCEPTED",
+   "R5-S-BK-10c-owner-month-review-minimal: expect ACCEPT, got ACCEPTED",
+   "R5-S-BK-18-releasing-lead-does-owner-review: expect REJECT, got ACTOR@19",
+   "R5-S-BK-11-owner-rechecks-corrected-journal: expect ACCEPT, got ACCEPTED",
+   "R5-S-BK-12-owner-recounts-own-recount: expect REJECT, got GUARD@5",
+   "R5-S-BK-13-owner-recounts-without-declaration: expect REJECT, got PRE@3",
+   "R5-S-BK-19-declared-recount-with-clerks-present-KL: expect ACCEPT, got ACCEPTED",
+   "R5-S-BK-20-declared-owner-recount-no-owner-clerk-blocked: expect REJECT, got GUARD@3",
+   "R5-S-BK-21-bank-charge-reconcile-after-owner-adjust-by-o1: expect REJECT, got GUARD@21",
+   "R5-S-BK-21-bank-charge-reconcile-after-owner-adjust-by-f1: expect REJECT, got GUARD@21",
+   "R5-S-BK-21-bank-charge-reconcile-after-owner-adjust-by-k1: expect REJECT, got GUARD@21",
+   "R5-S-BK-22-owner-who-adjusted-bank-then-writes-off: expect REJECT, got GUARD@21"
+  ]
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 1 lint waivers, D11/D12 GATING, D13/D14 GATING); waiver unchanged",
+  "preAttack": "PRE_ATTACK_OK; corpus replay stale 3 and 4; one HIT WAIVED(KL-BK-REFUSAL) absent-actor BK29, unchanged",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d302r6.py: payload identical except timestampUtc (BYTES_SAME), SRCX identical (SRCX_SAME)",
+  "scopeAndSource": "onet_facts rc=0, output identical to r4; 1050 SRCX lines equal the pinned CSVs; 0 mismatches"
+ },
+ "priorAuditVerification": {
+  "method": "154 A1-A3 controls replayed on r6 verbatim and upgraded; the 38 shipped adjusted fixtures replayed in both forms and their op changes compared with the audit originals",
+  "result": "0 REJECT controls accepted. All 38 adjusted fixtures accepted; 19 original ACCEPT controls are refused upgraded because ops or rules changed, with A1-BK-11 refused by design."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "43-3021.00",
+   "sourceFieldsChecked": "unchanged; rechecked 0 mismatches",
+   "dutyFidelityNote": "Only KL-BP-SEPARATION text changed: the refund wait now says 'no eligible supervisor', including an account holder.",
+   "boundariesNote": "No operation changed; the wording matches BP18's guards.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-BP-01-account-holder-is-the-supervisor-approving-rate",
+    "S-BP-02-same-bank-credit-posted-twice",
+    "S-BP-03-same-statement-routed-twice",
+    "S-BP-04-complete-with-unpaid-bill",
+    "S-BP-05-cancel-issued-bill",
+    "S-BP-06-invoice-without-verification",
+    "S-BP-07-pricer-verifies-own-bill"
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation (code and title in the SRCX); never admitted or reversed per scope; reversedIn null equals scope. Ledger A009 holds a narrower alias pointing to this code (PW-DISC-44e9cf2326ab2934), not a duplicate of the occupation."
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "43-3031.00",
+   "sourceFieldsChecked": "unchanged; rechecked 0 mismatches",
+   "dutyFidelityNote": "No operation added or removed; all 28 tasks stay covered. KL-BK-DISCREPANCY-REPORT declares the missing separate report message.",
+   "boundariesNote": "BK40, BK41 and BK42 now refuse an owner who counted or recounted (BK40 also a mover). The r6 KL per-op list matches the guards; the one-clerk bank-charge HELD case is named.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "R6-S-BK-23-supplier-paid-on-undecided-discrepancy",
+    "R6-S-BK-24-owner-who-recounted-writes-off"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "In the unchanged replay, S-BK-10, 10c, 11 and 11b name pre-r5 ops (their BK42 forms are accepted); S-BK-01, 05 and 08 stop at the removed BK07 (their r5 forms still refuse)."
+ ],
+ "ownerDecision": "LC-D68a"
+}

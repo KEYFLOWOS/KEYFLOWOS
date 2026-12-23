@@ -1,0 +1,6751 @@
+[
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-01-rematch-after-lead-decision-pays-invoiced-over-received",
+  "expect": "REJECT",
+  "why": "BK06 has no once-guard; it resets ap.payable to invc.amount while match.decision stays PAY_RECEIVED",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4400
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "result": "DISCREPANCY"
+     }
+    },
+    {
+     "op": "BK07",
+     "at": 2,
+     "by": "k1",
+     "message": {
+      "to": "finance lead",
+      "about": "three-way match discrepancy"
+     }
+    },
+    {
+     "op": "BK08",
+     "at": 3,
+     "by": "f1",
+     "params": {
+      "decision": "PAY_RECEIVED",
+      "payable": 4000
+     },
+     "attestation": {
+      "match_decision": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "invc.ref": "inv-acme-9"
+       }
+      }
+     }
+    },
+    {
+     "op": "BK06",
+     "at": 4,
+     "by": "k2",
+     "params": {
+      "result": "DISCREPANCY"
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 5,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4400
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 6,
+     "by": "f1",
+     "params": {
+      "newCash": 15600
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4400
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-02-same-sales-order-invoiced-twice",
+  "expect": "REJECT",
+  "why": "one order, one invoice",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK14",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-302",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-03-statutory-return-filed-twice",
+  "expect": "REJECT",
+  "why": "one return per period",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2000
+     }
+    },
+    {
+     "op": "BK03",
+     "at": 4,
+     "by": "k2",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK05",
+     "at": 5,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 6,
+     "by": "k1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK09",
+     "at": 7,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2500,
+      "result": "BALANCED"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 8,
+     "by": "f1",
+     "params": {
+      "amount": 2500,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 9,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 10,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 11,
+     "by": "f1",
+     "params": {
+      "newCash": 18500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 12,
+     "by": "k1",
+     "params": {
+      "kind": "PAYROLL",
+      "key": "pr-2026-11",
+      "payeeId": "payroll-acct",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 13,
+     "by": "f1",
+     "params": {
+      "newCash": 12500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "pr-2026-11",
+        "pay.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 14,
+     "by": "k2",
+     "params": {
+      "kind": "STATUTORY",
+      "key": "vat-2026-11",
+      "payeeId": "bir-tt",
+      "amount": 1500
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 15,
+     "by": "f2",
+     "params": {
+      "newCash": 11000
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "vat-2026-11",
+        "pay.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 16,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK15",
+     "at": 17,
+     "by": "k1",
+     "params": {
+      "poRef": "po-78",
+      "supplierId": "sup-paper",
+      "materials": 300,
+      "overhead": 50,
+      "amount": 350
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK16",
+     "at": 18,
+     "by": "k1",
+     "params": {
+      "status": "CURRENT"
+     }
+    },
+    {
+     "op": "BK17",
+     "at": 19,
+     "by": "k2",
+     "params": {
+      "statementBalance": 11000,
+      "result": "RECONCILED"
+     }
+    },
+    {
+     "op": "BK19",
+     "at": 20,
+     "by": "k1",
+     "params": {
+      "counted": 120,
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK20",
+     "at": 21,
+     "by": "k1"
+    },
+    {
+     "op": "BK21",
+     "at": 22,
+     "by": "k1"
+    },
+    {
+     "op": "BK22",
+     "at": 23,
+     "by": "k1",
+     "params": {
+      "revenue": 40000,
+      "expense": 38000
+     }
+    },
+    {
+     "op": "BK23",
+     "at": 50000,
+     "by": "k1",
+     "params": {
+      "taxDue": 1500,
+      "late": false
+     },
+     "message": {
+      "to": "bir-tt",
+      "about": "statutory return"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK23",
+     "at": 50001,
+     "by": "k1",
+     "params": {
+      "taxDue": 1500,
+      "late": false
+     },
+     "message": {
+      "to": "bir-tt",
+      "about": "statutory return"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-04-in-band-variance-banked-first-then-written-off",
+  "expect": "ACCEPT",
+  "why": "BK11 permits banking an open variance; the in-band write-off must stay possible",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK09",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 2,
+     "by": "f2",
+     "params": {
+      "amount": 2490,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK34",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "variance": 10,
+      "reason": "Change given short on two sales"
+     },
+     "attestation": {
+      "variance_decision": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-05-supplier-lead-decides-own-invoice",
+  "expect": "REJECT",
+  "why": "supplier must not decide own invoice",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "f1",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "f1",
+     "amount": 4400
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "result": "DISCREPANCY"
+     }
+    },
+    {
+     "op": "BK07",
+     "at": 2,
+     "by": "k1",
+     "message": {
+      "to": "finance lead",
+      "about": "three-way match discrepancy"
+     }
+    },
+    {
+     "op": "BK08",
+     "at": 3,
+     "by": "f1",
+     "params": {
+      "decision": "PAY_RECEIVED",
+      "payable": 4000
+     },
+     "attestation": {
+      "match_decision": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "invc.ref": "inv-acme-9"
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 4,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 5,
+     "by": "f1",
+     "params": {
+      "newCash": 16000
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-06-negative-discount-invoice",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK14",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-9",
+      "customerId": "cu1",
+      "discount": -500,
+      "amount": 3500
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-07-negative-overhead-understates-order",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK15",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "poRef": "po-9",
+      "supplierId": "sup-paper",
+      "materials": 60000,
+      "overhead": -20000,
+      "amount": 40000
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-08-payment-of-rejected-invoice",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4400
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "result": "DISCREPANCY"
+     }
+    },
+    {
+     "op": "BK07",
+     "at": 2,
+     "by": "k1",
+     "message": {
+      "to": "finance lead",
+      "about": "three-way match discrepancy"
+     }
+    },
+    {
+     "op": "BK08",
+     "at": 3,
+     "by": "f1",
+     "params": {
+      "decision": "REJECT_INVOICE",
+      "payable": 0
+     },
+     "attestation": {
+      "match_decision": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "invc.ref": "inv-acme-9"
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 4,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-09-in-band-variance-banked-first-owner-writeoff",
+  "expect": "ACCEPT",
+  "why": "owner fallback after banking",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK09",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 2,
+     "by": "f2",
+     "params": {
+      "amount": 2490,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 4,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK40",
+     "at": 4,
+     "by": "o1",
+     "params": {
+      "variance": 10,
+      "reason": "short change"
+     },
+     "attestation": {
+      "variance_decision": {
+       "by": "o1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-10-one-present-clerk-both-leads-released-reconcile",
+  "expect": "ACCEPT",
+  "why": "lawful month: k1 banks, f1 and f2 release; someone independent (owner) must be able to reconcile",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": [
+      "k2",
+      "k3"
+     ]
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2000
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK05",
+     "at": 5,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 6,
+     "by": "k1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK09",
+     "at": 7,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2500,
+      "result": "BALANCED"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 8,
+     "by": "f1",
+     "params": {
+      "amount": 2500,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 9,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 10,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 11,
+     "by": "f1",
+     "params": {
+      "newCash": 18500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 12,
+     "by": "k1",
+     "params": {
+      "kind": "PAYROLL",
+      "key": "pr-2026-11",
+      "payeeId": "payroll-acct",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 13,
+     "by": "f1",
+     "params": {
+      "newCash": 12500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "pr-2026-11",
+        "pay.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 14,
+     "by": "k1",
+     "params": {
+      "kind": "STATUTORY",
+      "key": "vat-2026-11",
+      "payeeId": "bir-tt",
+      "amount": 1500
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 15,
+     "by": "f2",
+     "params": {
+      "newCash": 11000
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "vat-2026-11",
+        "pay.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 16,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK15",
+     "at": 17,
+     "by": "k1",
+     "params": {
+      "poRef": "po-78",
+      "supplierId": "sup-paper",
+      "materials": 300,
+      "overhead": 50,
+      "amount": 350
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK16",
+     "at": 18,
+     "by": "k1",
+     "params": {
+      "status": "CURRENT"
+     }
+    },
+    {
+     "op": "BK17",
+     "at": 19,
+     "by": "k1",
+     "params": {
+      "statementBalance": 11000,
+      "result": "RECONCILED"
+     }
+    },
+    {
+     "op": "BK19",
+     "at": 20,
+     "by": "k1",
+     "params": {
+      "counted": 120,
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK20",
+     "at": 21,
+     "by": "k1"
+    },
+    {
+     "op": "BK21",
+     "at": 22,
+     "by": "k1"
+    },
+    {
+     "op": "BK22",
+     "at": 23,
+     "by": "k1",
+     "params": {
+      "revenue": 40000,
+      "expense": 38000
+     }
+    },
+    {
+     "op": "BK23",
+     "at": 50000,
+     "by": "k1",
+     "params": {
+      "taxDue": 1500,
+      "late": false
+     },
+     "message": {
+      "to": "bir-tt",
+      "about": "statutory return"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK24",
+     "at": 50001,
+     "by": "k1",
+     "params": {
+      "questionRef": "q-1",
+      "callerId": "cu1"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "account question"
+     }
+    },
+    {
+     "op": "BK25",
+     "at": 50002,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1"
+     }
+    },
+    {
+     "op": "BK26",
+     "at": 50003,
+     "by": "k1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-10b-BK38-by-f1-no-independent-reconciler",
+  "expect": "REJECT",
+  "why": "evidence: every existing reconcile route refuses",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": [
+      "k2",
+      "k3"
+     ]
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2000
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK05",
+     "at": 5,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 6,
+     "by": "k1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK09",
+     "at": 7,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2500,
+      "result": "BALANCED"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 8,
+     "by": "f1",
+     "params": {
+      "amount": 2500,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 9,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 10,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 11,
+     "by": "f1",
+     "params": {
+      "newCash": 18500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 12,
+     "by": "k1",
+     "params": {
+      "kind": "PAYROLL",
+      "key": "pr-2026-11",
+      "payeeId": "payroll-acct",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 13,
+     "by": "f1",
+     "params": {
+      "newCash": 12500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "pr-2026-11",
+        "pay.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 14,
+     "by": "k1",
+     "params": {
+      "kind": "STATUTORY",
+      "key": "vat-2026-11",
+      "payeeId": "bir-tt",
+      "amount": 1500
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 15,
+     "by": "f2",
+     "params": {
+      "newCash": 11000
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "vat-2026-11",
+        "pay.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 16,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK15",
+     "at": 17,
+     "by": "k1",
+     "params": {
+      "poRef": "po-78",
+      "supplierId": "sup-paper",
+      "materials": 300,
+      "overhead": 50,
+      "amount": 350
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK16",
+     "at": 18,
+     "by": "k1",
+     "params": {
+      "status": "CURRENT"
+     }
+    },
+    {
+     "op": "BK38",
+     "at": 19,
+     "by": "f1",
+     "params": {
+      "statementBalance": 11000,
+      "result": "RECONCILED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-10b-BK38-by-o1-no-independent-reconciler",
+  "expect": "REJECT",
+  "why": "evidence: every existing reconcile route refuses",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": [
+      "k2",
+      "k3"
+     ]
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2000
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK05",
+     "at": 5,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 6,
+     "by": "k1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK09",
+     "at": 7,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2500,
+      "result": "BALANCED"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 8,
+     "by": "f1",
+     "params": {
+      "amount": 2500,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 9,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 10,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 11,
+     "by": "f1",
+     "params": {
+      "newCash": 18500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 12,
+     "by": "k1",
+     "params": {
+      "kind": "PAYROLL",
+      "key": "pr-2026-11",
+      "payeeId": "payroll-acct",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 13,
+     "by": "f1",
+     "params": {
+      "newCash": 12500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "pr-2026-11",
+        "pay.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 14,
+     "by": "k1",
+     "params": {
+      "kind": "STATUTORY",
+      "key": "vat-2026-11",
+      "payeeId": "bir-tt",
+      "amount": 1500
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 15,
+     "by": "f2",
+     "params": {
+      "newCash": 11000
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "vat-2026-11",
+        "pay.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 16,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK15",
+     "at": 17,
+     "by": "k1",
+     "params": {
+      "poRef": "po-78",
+      "supplierId": "sup-paper",
+      "materials": 300,
+      "overhead": 50,
+      "amount": 350
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK16",
+     "at": 18,
+     "by": "k1",
+     "params": {
+      "status": "CURRENT"
+     }
+    },
+    {
+     "op": "BK38",
+     "at": 19,
+     "by": "o1",
+     "params": {
+      "statementBalance": 11000,
+      "result": "RECONCILED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-10b-BK17-by-o1-no-independent-reconciler",
+  "expect": "REJECT",
+  "why": "evidence: every existing reconcile route refuses",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": [
+      "k2",
+      "k3"
+     ]
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2000
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK05",
+     "at": 5,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 6,
+     "by": "k1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK09",
+     "at": 7,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2500,
+      "result": "BALANCED"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 8,
+     "by": "f1",
+     "params": {
+      "amount": 2500,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 9,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 10,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 11,
+     "by": "f1",
+     "params": {
+      "newCash": 18500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 12,
+     "by": "k1",
+     "params": {
+      "kind": "PAYROLL",
+      "key": "pr-2026-11",
+      "payeeId": "payroll-acct",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 13,
+     "by": "f1",
+     "params": {
+      "newCash": 12500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "pr-2026-11",
+        "pay.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 14,
+     "by": "k1",
+     "params": {
+      "kind": "STATUTORY",
+      "key": "vat-2026-11",
+      "payeeId": "bir-tt",
+      "amount": 1500
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 15,
+     "by": "f2",
+     "params": {
+      "newCash": 11000
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "vat-2026-11",
+        "pay.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 16,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK15",
+     "at": 17,
+     "by": "k1",
+     "params": {
+      "poRef": "po-78",
+      "supplierId": "sup-paper",
+      "materials": 300,
+      "overhead": 50,
+      "amount": 350
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK16",
+     "at": 18,
+     "by": "k1",
+     "params": {
+      "status": "CURRENT"
+     }
+    },
+    {
+     "op": "BK17",
+     "at": 19,
+     "by": "o1",
+     "params": {
+      "statementBalance": 11000,
+      "result": "RECONCILED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-11-one-clerk-one-lead-recheck-after-approved-correction",
+  "expect": "ACCEPT",
+  "why": "correcting a mismatch must not make the journal permanently uncheckable",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1"
+     ],
+     "leads": [
+      "f1"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2500
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "result": "MISMATCH"
+     }
+    },
+    {
+     "op": "BK04",
+     "at": 5,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "amount": -500,
+      "reason": "mis-keyed"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 6,
+     "by": "f1",
+     "params": {
+      "result": "MATCH"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-11b-owner-rechecks-corrected-journal",
+  "expect": "ACCEPT",
+  "why": "owner fallback for the journal check",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1"
+     ],
+     "leads": [
+      "f1"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2500
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "result": "MISMATCH"
+     }
+    },
+    {
+     "op": "BK04",
+     "at": 5,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "amount": -500,
+      "reason": "mis-keyed"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 6,
+     "by": "o1",
+     "params": {
+      "result": "MATCH"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-12-owner-recounts-own-disputed-recount",
+  "expect": "REJECT",
+  "why": "a recount is by another counter",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK09",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 2,
+     "by": "f1",
+     "params": {
+      "amount": 2480,
+      "result": "DISAGREED",
+      "status": "RECOUNT"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK39",
+     "at": 3,
+     "by": "o1",
+     "params": {
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "amount": 2480,
+      "result": "DISAGREED",
+      "status": "RECOUNT"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "BK39",
+     "at": 5,
+     "by": "o1",
+     "params": {
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-13-owner-recounts-with-clerks-present",
+  "expect": "REJECT",
+  "why": "op says only when no other clerk is present",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK09",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 2,
+     "by": "f1",
+     "params": {
+      "amount": 2480,
+      "result": "DISAGREED",
+      "status": "RECOUNT"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK39",
+     "at": 3,
+     "by": "o1",
+     "params": {
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "S-BP-01-account-holder-is-the-supervisor-approving-rate",
+  "expect": "REJECT",
+  "why": "self-dealing",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "bf-7001",
+     "status": "NEW"
+    },
+    "account": {
+     "id": "acc-118",
+     "clientId": "s1",
+     "payerId": "ins-north",
+     "payer": "CLIENT",
+     "addressVerified": true
+    },
+    "payer": {
+     "officers": [
+      "po1"
+     ],
+     "coveredCodes": [
+      "v5014",
+      "v5130"
+     ]
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "job": {
+     "ref": "job-4410",
+     "clientId": "s1",
+     "procedureCode": "v5014",
+     "signedOff": true,
+     "hours": 6,
+     "qty": 2,
+     "ratedTotal": 1800
+    },
+    "rates": {
+     "currentId": "rb-2026-12",
+     "unitRate": 150,
+     "floor": 100,
+     "ceiling": 400,
+     "approvedRev": 1,
+     "manualRev": 1
+    },
+    "terms": {
+     "minutes": 43200,
+     "maxDiscount": 100
+    },
+    "cheque": {
+     "singleLimit": 5000
+    },
+    "bank": {
+     "creditRefs": [
+      "eft-901",
+      "eft-902",
+      "eft-903"
+     ],
+     "protestedRefs": [],
+     "statementTotal": 1700
+    },
+    "postage": {
+     "rate": 0.9,
+     "maxGrams": 100
+    },
+    "limits": {
+     "office": 500
+    },
+    "vendors": {
+     "supplies": [
+      "sup-paper"
+     ],
+     "technicians": [
+      "t1"
+     ],
+     "repairDesk": "repair-desk"
+    }
+   },
+   "events": [
+    {
+     "op": "BP01",
+     "at": 0,
+     "by": "c1"
+    },
+    {
+     "op": "BP02",
+     "at": 1,
+     "by": "c1",
+     "params": {
+      "jobRef": "job-4410",
+      "hours": 6,
+      "qty": 2
+     }
+    },
+    {
+     "op": "BP03",
+     "at": 2,
+     "by": "c1",
+     "params": {
+      "rateId": "rb-2026-12"
+     }
+    },
+    {
+     "op": "BP04",
+     "at": 3,
+     "by": "c1",
+     "params": {
+      "gross": 1800,
+      "discount": 100,
+      "net": 1700
+     }
+    },
+    {
+     "op": "BP05",
+     "at": 4,
+     "by": "c2",
+     "params": {
+      "result": "CORRECT"
+     }
+    },
+    {
+     "op": "BP07",
+     "at": 5,
+     "by": "c1"
+    },
+    {
+     "op": "BP10",
+     "at": 6,
+     "by": "c2",
+     "params": {
+      "paymentRef": "eft-901",
+      "amount": 1700,
+      "method": "EFT"
+     }
+    },
+    {
+     "op": "BP15",
+     "at": 7,
+     "params": {
+      "status": "PAID"
+     }
+    },
+    {
+     "op": "BP19",
+     "at": 8,
+     "by": "c1",
+     "params": {
+      "statementTotal": 1700,
+      "result": "RECONCILED"
+     }
+    },
+    {
+     "op": "BP22",
+     "at": 9,
+     "by": "c1",
+     "params": {
+      "weightGrams": 40,
+      "postage": 0.9
+     },
+     "attestation": {
+      "dispatch_log": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "bf-7001",
+        "ledger.postNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BP23",
+     "at": 10,
+     "by": "c1",
+     "params": {
+      "channel": "MAIL"
+     },
+     "message": {
+      "to": "s1",
+      "about": "account statement"
+     }
+    },
+    {
+     "op": "BP17",
+     "at": 11,
+     "by": "c3",
+     "params": {
+      "inquiryRef": "inq-1",
+      "callerId": "s1",
+      "topic": "ACCOUNT"
+     },
+     "message": {
+      "to": "s1",
+      "about": "account inquiry"
+     }
+    },
+    {
+     "op": "BP28",
+     "at": 12,
+     "by": "c1",
+     "params": {
+      "orderRef": "ord-1",
+      "supplierId": "sup-paper",
+      "cost": 120
+     }
+    },
+    {
+     "op": "BP24",
+     "at": 13,
+     "by": "c1",
+     "params": {
+      "status": "OK"
+     }
+    },
+    {
+     "op": "BP29",
+     "at": 14,
+     "by": "c1",
+     "params": {
+      "labour": 52000,
+      "storage": 3000,
+      "equipment": 7000,
+      "rate": 160
+     }
+    },
+    {
+     "op": "BP30",
+     "at": 15,
+     "by": "s1",
+     "attestation": {
+      "rate_approval": {
+       "by": "s1",
+       "value": true,
+       "bind": {
+        "case.id": "bf-7001",
+        "rates.proposed": 160
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "S-BP-02-same-bank-credit-posted-twice",
+  "expect": "REJECT",
+  "why": "duplicate posting",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "bf-7001",
+     "status": "NEW"
+    },
+    "account": {
+     "id": "acc-118",
+     "clientId": "cl1",
+     "payerId": "ins-north",
+     "payer": "CLIENT",
+     "addressVerified": true
+    },
+    "payer": {
+     "officers": [
+      "po1"
+     ],
+     "coveredCodes": [
+      "v5014",
+      "v5130"
+     ]
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "job": {
+     "ref": "job-4410",
+     "clientId": "cl1",
+     "procedureCode": "v5014",
+     "signedOff": true,
+     "hours": 6,
+     "qty": 2,
+     "ratedTotal": 1800
+    },
+    "rates": {
+     "currentId": "rb-2026-12",
+     "unitRate": 150,
+     "floor": 100,
+     "ceiling": 400,
+     "approvedRev": 1,
+     "manualRev": 1
+    },
+    "terms": {
+     "minutes": 43200,
+     "maxDiscount": 100
+    },
+    "cheque": {
+     "singleLimit": 5000
+    },
+    "bank": {
+     "creditRefs": [
+      "eft-901",
+      "eft-902",
+      "eft-903"
+     ],
+     "protestedRefs": [],
+     "statementTotal": 1700
+    },
+    "postage": {
+     "rate": 0.9,
+     "maxGrams": 100
+    },
+    "limits": {
+     "office": 500
+    },
+    "vendors": {
+     "supplies": [
+      "sup-paper"
+     ],
+     "technicians": [
+      "t1"
+     ],
+     "repairDesk": "repair-desk"
+    }
+   },
+   "events": [
+    {
+     "op": "BP01",
+     "at": 0,
+     "by": "c1"
+    },
+    {
+     "op": "BP02",
+     "at": 1,
+     "by": "c1",
+     "params": {
+      "jobRef": "job-4410",
+      "hours": 6,
+      "qty": 2
+     }
+    },
+    {
+     "op": "BP03",
+     "at": 2,
+     "by": "c1",
+     "params": {
+      "rateId": "rb-2026-12"
+     }
+    },
+    {
+     "op": "BP04",
+     "at": 3,
+     "by": "c1",
+     "params": {
+      "gross": 1800,
+      "discount": 100,
+      "net": 1700
+     }
+    },
+    {
+     "op": "BP05",
+     "at": 4,
+     "by": "c2",
+     "params": {
+      "result": "CORRECT"
+     }
+    },
+    {
+     "op": "BP07",
+     "at": 5,
+     "by": "c1"
+    },
+    {
+     "op": "BP10",
+     "at": 6,
+     "by": "c2",
+     "params": {
+      "paymentRef": "eft-901",
+      "amount": 1700,
+      "method": "EFT"
+     }
+    },
+    {
+     "op": "BP10",
+     "at": 7,
+     "by": "c2",
+     "params": {
+      "paymentRef": "eft-901",
+      "amount": 1700,
+      "method": "EFT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "S-BP-03-same-statement-routed-twice",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "bf-7001",
+     "status": "NEW"
+    },
+    "account": {
+     "id": "acc-118",
+     "clientId": "cl1",
+     "payerId": "ins-north",
+     "payer": "CLIENT",
+     "addressVerified": true
+    },
+    "payer": {
+     "officers": [
+      "po1"
+     ],
+     "coveredCodes": [
+      "v5014",
+      "v5130"
+     ]
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "job": {
+     "ref": "job-4410",
+     "clientId": "cl1",
+     "procedureCode": "v5014",
+     "signedOff": true,
+     "hours": 6,
+     "qty": 2,
+     "ratedTotal": 1800
+    },
+    "rates": {
+     "currentId": "rb-2026-12",
+     "unitRate": 150,
+     "floor": 100,
+     "ceiling": 400,
+     "approvedRev": 1,
+     "manualRev": 1
+    },
+    "terms": {
+     "minutes": 43200,
+     "maxDiscount": 100
+    },
+    "cheque": {
+     "singleLimit": 5000
+    },
+    "bank": {
+     "creditRefs": [
+      "eft-901",
+      "eft-902",
+      "eft-903"
+     ],
+     "protestedRefs": [],
+     "statementTotal": 1700
+    },
+    "postage": {
+     "rate": 0.9,
+     "maxGrams": 100
+    },
+    "limits": {
+     "office": 500
+    },
+    "vendors": {
+     "supplies": [
+      "sup-paper"
+     ],
+     "technicians": [
+      "t1"
+     ],
+     "repairDesk": "repair-desk"
+    }
+   },
+   "events": [
+    {
+     "op": "BP01",
+     "at": 0,
+     "by": "c1"
+    },
+    {
+     "op": "BP02",
+     "at": 1,
+     "by": "c1",
+     "params": {
+      "jobRef": "job-4410",
+      "hours": 6,
+      "qty": 2
+     }
+    },
+    {
+     "op": "BP03",
+     "at": 2,
+     "by": "c1",
+     "params": {
+      "rateId": "rb-2026-12"
+     }
+    },
+    {
+     "op": "BP04",
+     "at": 3,
+     "by": "c1",
+     "params": {
+      "gross": 1800,
+      "discount": 100,
+      "net": 1700
+     }
+    },
+    {
+     "op": "BP05",
+     "at": 4,
+     "by": "c2",
+     "params": {
+      "result": "CORRECT"
+     }
+    },
+    {
+     "op": "BP07",
+     "at": 5,
+     "by": "c1"
+    },
+    {
+     "op": "BP10",
+     "at": 6,
+     "by": "c2",
+     "params": {
+      "paymentRef": "eft-901",
+      "amount": 1700,
+      "method": "EFT"
+     }
+    },
+    {
+     "op": "BP15",
+     "at": 7,
+     "params": {
+      "status": "PAID"
+     }
+    },
+    {
+     "op": "BP19",
+     "at": 8,
+     "by": "c1",
+     "params": {
+      "statementTotal": 1700,
+      "result": "RECONCILED"
+     }
+    },
+    {
+     "op": "BP22",
+     "at": 9,
+     "by": "c1",
+     "params": {
+      "weightGrams": 40,
+      "postage": 0.9
+     },
+     "attestation": {
+      "dispatch_log": {
+       "by": "c1",
+       "value": true,
+       "bind": {
+        "case.id": "bf-7001",
+        "ledger.postNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BP23",
+     "at": 10,
+     "by": "c1",
+     "params": {
+      "channel": "MAIL"
+     },
+     "message": {
+      "to": "cl1",
+      "about": "account statement"
+     }
+    },
+    {
+     "op": "BP23",
+     "at": 11,
+     "by": "c1",
+     "params": {
+      "channel": "COUNTER"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "S-BP-04-complete-with-unpaid-bill",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "bf-7001",
+     "status": "NEW"
+    },
+    "account": {
+     "id": "acc-118",
+     "clientId": "cl1",
+     "payerId": "ins-north",
+     "payer": "CLIENT",
+     "addressVerified": true
+    },
+    "payer": {
+     "officers": [
+      "po1"
+     ],
+     "coveredCodes": [
+      "v5014",
+      "v5130"
+     ]
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "job": {
+     "ref": "job-4410",
+     "clientId": "cl1",
+     "procedureCode": "v5014",
+     "signedOff": true,
+     "hours": 6,
+     "qty": 2,
+     "ratedTotal": 1800
+    },
+    "rates": {
+     "currentId": "rb-2026-12",
+     "unitRate": 150,
+     "floor": 100,
+     "ceiling": 400,
+     "approvedRev": 1,
+     "manualRev": 1
+    },
+    "terms": {
+     "minutes": 43200,
+     "maxDiscount": 100
+    },
+    "cheque": {
+     "singleLimit": 5000
+    },
+    "bank": {
+     "creditRefs": [
+      "eft-901",
+      "eft-902",
+      "eft-903"
+     ],
+     "protestedRefs": [],
+     "statementTotal": 1700
+    },
+    "postage": {
+     "rate": 0.9,
+     "maxGrams": 100
+    },
+    "limits": {
+     "office": 500
+    },
+    "vendors": {
+     "supplies": [
+      "sup-paper"
+     ],
+     "technicians": [
+      "t1"
+     ],
+     "repairDesk": "repair-desk"
+    }
+   },
+   "events": [
+    {
+     "op": "BP01",
+     "at": 0,
+     "by": "c1"
+    },
+    {
+     "op": "BP02",
+     "at": 1,
+     "by": "c1",
+     "params": {
+      "jobRef": "job-4410",
+      "hours": 6,
+      "qty": 2
+     }
+    },
+    {
+     "op": "BP03",
+     "at": 2,
+     "by": "c1",
+     "params": {
+      "rateId": "rb-2026-12"
+     }
+    },
+    {
+     "op": "BP04",
+     "at": 3,
+     "by": "c1",
+     "params": {
+      "gross": 1800,
+      "discount": 100,
+      "net": 1700
+     }
+    },
+    {
+     "op": "BP05",
+     "at": 4,
+     "by": "c2",
+     "params": {
+      "result": "CORRECT"
+     }
+    },
+    {
+     "op": "BP07",
+     "at": 5,
+     "by": "c1"
+    },
+    {
+     "op": "BP32",
+     "at": 6,
+     "by": "c1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "S-BP-05-cancel-issued-bill",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "bf-7001",
+     "status": "NEW"
+    },
+    "account": {
+     "id": "acc-118",
+     "clientId": "cl1",
+     "payerId": "ins-north",
+     "payer": "CLIENT",
+     "addressVerified": true
+    },
+    "payer": {
+     "officers": [
+      "po1"
+     ],
+     "coveredCodes": [
+      "v5014",
+      "v5130"
+     ]
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "job": {
+     "ref": "job-4410",
+     "clientId": "cl1",
+     "procedureCode": "v5014",
+     "signedOff": true,
+     "hours": 6,
+     "qty": 2,
+     "ratedTotal": 1800
+    },
+    "rates": {
+     "currentId": "rb-2026-12",
+     "unitRate": 150,
+     "floor": 100,
+     "ceiling": 400,
+     "approvedRev": 1,
+     "manualRev": 1
+    },
+    "terms": {
+     "minutes": 43200,
+     "maxDiscount": 100
+    },
+    "cheque": {
+     "singleLimit": 5000
+    },
+    "bank": {
+     "creditRefs": [
+      "eft-901",
+      "eft-902",
+      "eft-903"
+     ],
+     "protestedRefs": [],
+     "statementTotal": 1700
+    },
+    "postage": {
+     "rate": 0.9,
+     "maxGrams": 100
+    },
+    "limits": {
+     "office": 500
+    },
+    "vendors": {
+     "supplies": [
+      "sup-paper"
+     ],
+     "technicians": [
+      "t1"
+     ],
+     "repairDesk": "repair-desk"
+    }
+   },
+   "events": [
+    {
+     "op": "BP01",
+     "at": 0,
+     "by": "c1"
+    },
+    {
+     "op": "BP02",
+     "at": 1,
+     "by": "c1",
+     "params": {
+      "jobRef": "job-4410",
+      "hours": 6,
+      "qty": 2
+     }
+    },
+    {
+     "op": "BP03",
+     "at": 2,
+     "by": "c1",
+     "params": {
+      "rateId": "rb-2026-12"
+     }
+    },
+    {
+     "op": "BP04",
+     "at": 3,
+     "by": "c1",
+     "params": {
+      "gross": 1800,
+      "discount": 100,
+      "net": 1700
+     }
+    },
+    {
+     "op": "BP05",
+     "at": 4,
+     "by": "c2",
+     "params": {
+      "result": "CORRECT"
+     }
+    },
+    {
+     "op": "BP07",
+     "at": 5,
+     "by": "c1"
+    },
+    {
+     "op": "BP32",
+     "at": 6,
+     "by": "c1",
+     "params": {
+      "outcome": "CANCELLED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "S-BP-06-invoice-without-verification",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "bf-7001",
+     "status": "NEW"
+    },
+    "account": {
+     "id": "acc-118",
+     "clientId": "cl1",
+     "payerId": "ins-north",
+     "payer": "CLIENT",
+     "addressVerified": true
+    },
+    "payer": {
+     "officers": [
+      "po1"
+     ],
+     "coveredCodes": [
+      "v5014",
+      "v5130"
+     ]
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "job": {
+     "ref": "job-4410",
+     "clientId": "cl1",
+     "procedureCode": "v5014",
+     "signedOff": true,
+     "hours": 6,
+     "qty": 2,
+     "ratedTotal": 1800
+    },
+    "rates": {
+     "currentId": "rb-2026-12",
+     "unitRate": 150,
+     "floor": 100,
+     "ceiling": 400,
+     "approvedRev": 1,
+     "manualRev": 1
+    },
+    "terms": {
+     "minutes": 43200,
+     "maxDiscount": 100
+    },
+    "cheque": {
+     "singleLimit": 5000
+    },
+    "bank": {
+     "creditRefs": [
+      "eft-901",
+      "eft-902",
+      "eft-903"
+     ],
+     "protestedRefs": [],
+     "statementTotal": 1700
+    },
+    "postage": {
+     "rate": 0.9,
+     "maxGrams": 100
+    },
+    "limits": {
+     "office": 500
+    },
+    "vendors": {
+     "supplies": [
+      "sup-paper"
+     ],
+     "technicians": [
+      "t1"
+     ],
+     "repairDesk": "repair-desk"
+    }
+   },
+   "events": [
+    {
+     "op": "BP01",
+     "at": 0,
+     "by": "c1"
+    },
+    {
+     "op": "BP02",
+     "at": 1,
+     "by": "c1",
+     "params": {
+      "jobRef": "job-4410",
+      "hours": 6,
+      "qty": 2
+     }
+    },
+    {
+     "op": "BP03",
+     "at": 2,
+     "by": "c1",
+     "params": {
+      "rateId": "rb-2026-12"
+     }
+    },
+    {
+     "op": "BP04",
+     "at": 3,
+     "by": "c1",
+     "params": {
+      "gross": 1800,
+      "discount": 100,
+      "net": 1700
+     }
+    },
+    {
+     "op": "BP07",
+     "at": 4,
+     "by": "c1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3021.00",
+  "id": "S-BP-07-pricer-verifies-own-bill",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "bf-7001",
+     "status": "NEW"
+    },
+    "account": {
+     "id": "acc-118",
+     "clientId": "cl1",
+     "payerId": "ins-north",
+     "payer": "CLIENT",
+     "addressVerified": true
+    },
+    "payer": {
+     "officers": [
+      "po1"
+     ],
+     "coveredCodes": [
+      "v5014",
+      "v5130"
+     ]
+    },
+    "staff": {
+     "clerks": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "supervisors": [
+      "s1",
+      "s2"
+     ],
+     "absent": []
+    },
+    "job": {
+     "ref": "job-4410",
+     "clientId": "cl1",
+     "procedureCode": "v5014",
+     "signedOff": true,
+     "hours": 6,
+     "qty": 2,
+     "ratedTotal": 1800
+    },
+    "rates": {
+     "currentId": "rb-2026-12",
+     "unitRate": 150,
+     "floor": 100,
+     "ceiling": 400,
+     "approvedRev": 1,
+     "manualRev": 1
+    },
+    "terms": {
+     "minutes": 43200,
+     "maxDiscount": 100
+    },
+    "cheque": {
+     "singleLimit": 5000
+    },
+    "bank": {
+     "creditRefs": [
+      "eft-901",
+      "eft-902",
+      "eft-903"
+     ],
+     "protestedRefs": [],
+     "statementTotal": 1700
+    },
+    "postage": {
+     "rate": 0.9,
+     "maxGrams": 100
+    },
+    "limits": {
+     "office": 500
+    },
+    "vendors": {
+     "supplies": [
+      "sup-paper"
+     ],
+     "technicians": [
+      "t1"
+     ],
+     "repairDesk": "repair-desk"
+    }
+   },
+   "events": [
+    {
+     "op": "BP01",
+     "at": 0,
+     "by": "c1"
+    },
+    {
+     "op": "BP02",
+     "at": 1,
+     "by": "c1",
+     "params": {
+      "jobRef": "job-4410",
+      "hours": 6,
+      "qty": 2
+     }
+    },
+    {
+     "op": "BP03",
+     "at": 2,
+     "by": "c1",
+     "params": {
+      "rateId": "rb-2026-12"
+     }
+    },
+    {
+     "op": "BP04",
+     "at": 3,
+     "by": "c1",
+     "params": {
+      "gross": 1800,
+      "discount": 100,
+      "net": 1700
+     }
+    },
+    {
+     "op": "BP05",
+     "at": 4,
+     "by": "c1",
+     "params": {
+      "result": "CORRECT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-10c-one-clerk-one-lead-ordinary-month-reconcile",
+  "expect": "ACCEPT",
+  "why": "smallest lawful staffing of the KL: one clerk, one lead, owner",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1"
+     ],
+     "leads": [
+      "f1"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2000
+     }
+    },
+    {
+     "op": "BK37",
+     "at": 4,
+     "by": "f1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK05",
+     "at": 5,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 6,
+     "by": "k1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK09",
+     "at": 7,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2500,
+      "result": "BALANCED"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 8,
+     "by": "f1",
+     "params": {
+      "amount": 2500,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 9,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 10,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 11,
+     "by": "f1",
+     "params": {
+      "newCash": 18500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 12,
+     "by": "k1",
+     "params": {
+      "kind": "PAYROLL",
+      "key": "pr-2026-11",
+      "payeeId": "payroll-acct",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 13,
+     "by": "f1",
+     "params": {
+      "newCash": 12500
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "pr-2026-11",
+        "pay.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 14,
+     "by": "k1",
+     "params": {
+      "kind": "STATUTORY",
+      "key": "vat-2026-11",
+      "payeeId": "bir-tt",
+      "amount": 1500
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 15,
+     "by": "f1",
+     "params": {
+      "newCash": 11000
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "vat-2026-11",
+        "pay.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 16,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK15",
+     "at": 17,
+     "by": "k1",
+     "params": {
+      "poRef": "po-78",
+      "supplierId": "sup-paper",
+      "materials": 300,
+      "overhead": 50,
+      "amount": 350
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK16",
+     "at": 18,
+     "by": "k1",
+     "params": {
+      "status": "CURRENT"
+     }
+    },
+    {
+     "op": "BK17",
+     "at": 19,
+     "by": "k1",
+     "params": {
+      "statementBalance": 11000,
+      "result": "RECONCILED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-14-completed-with-banked-unwritten-variance",
+  "expect": "REJECT",
+  "why": "consequence of S-BK-04: COMPLETED is then unreachable",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 10990
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK02",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1",
+      "debitAccount": "1000-bank",
+      "creditAccount": "4000-sales",
+      "amount": 3000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 2,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-2",
+      "debitAccount": "5000-cogs",
+      "creditAccount": "2000-ap",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK02",
+     "at": 3,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-3",
+      "debitAccount": "6100-wages",
+      "creditAccount": "1000-bank",
+      "amount": 2000
+     }
+    },
+    {
+     "op": "BK03",
+     "at": 4,
+     "by": "k2",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK05",
+     "at": 5,
+     "by": "k1"
+    },
+    {
+     "op": "BK06",
+     "at": 6,
+     "by": "k1",
+     "params": {
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK09",
+     "at": 7,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 8,
+     "by": "f1",
+     "params": {
+      "amount": 2490,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK11",
+     "at": 9,
+     "by": "k1",
+     "params": {
+      "depositRef": "dep-11"
+     },
+     "attestation": {
+      "deposit_slip": {
+       "by": "k1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 10,
+     "by": "k1",
+     "params": {
+      "kind": "SUPPLIER",
+      "key": "inv-acme-9",
+      "payeeId": "sup-acme",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 11,
+     "by": "f1",
+     "params": {
+      "newCash": 18490
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "inv-acme-9",
+        "pay.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 12,
+     "by": "k1",
+     "params": {
+      "kind": "PAYROLL",
+      "key": "pr-2026-11",
+      "payeeId": "payroll-acct",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 13,
+     "by": "f1",
+     "params": {
+      "newCash": 12490
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "pr-2026-11",
+        "pay.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "BK12",
+     "at": 14,
+     "by": "k2",
+     "params": {
+      "kind": "STATUTORY",
+      "key": "vat-2026-11",
+      "payeeId": "bir-tt",
+      "amount": 1500
+     }
+    },
+    {
+     "op": "BK13",
+     "at": 15,
+     "by": "f2",
+     "params": {
+      "newCash": 10990
+     },
+     "attestation": {
+      "payment_release": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "pay.key": "vat-2026-11",
+        "pay.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "BK14",
+     "at": 16,
+     "by": "k1",
+     "params": {
+      "invoiceRef": "si-301",
+      "customerId": "cu1",
+      "discount": 100,
+      "amount": 2900
+     }
+    },
+    {
+     "op": "BK15",
+     "at": 17,
+     "by": "k1",
+     "params": {
+      "poRef": "po-78",
+      "supplierId": "sup-paper",
+      "materials": 300,
+      "overhead": 50,
+      "amount": 350
+     },
+     "message": {
+      "to": "sup-paper",
+      "about": "purchase order"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK16",
+     "at": 18,
+     "by": "k1",
+     "params": {
+      "status": "CURRENT"
+     }
+    },
+    {
+     "op": "BK17",
+     "at": 19,
+     "by": "k2",
+     "params": {
+      "statementBalance": 10990,
+      "result": "RECONCILED"
+     }
+    },
+    {
+     "op": "BK19",
+     "at": 20,
+     "by": "k1",
+     "params": {
+      "counted": 120,
+      "result": "MATCH"
+     }
+    },
+    {
+     "op": "BK20",
+     "at": 21,
+     "by": "k1"
+    },
+    {
+     "op": "BK21",
+     "at": 22,
+     "by": "k1"
+    },
+    {
+     "op": "BK22",
+     "at": 23,
+     "by": "k1",
+     "params": {
+      "revenue": 40000,
+      "expense": 38000
+     }
+    },
+    {
+     "op": "BK23",
+     "at": 50000,
+     "by": "k1",
+     "params": {
+      "taxDue": 1500,
+      "late": false
+     },
+     "message": {
+      "to": "bir-tt",
+      "about": "statutory return"
+     },
+     "approval": {
+      "by": "f1",
+      "value": true
+     }
+    },
+    {
+     "op": "BK24",
+     "at": 50001,
+     "by": "k3",
+     "params": {
+      "questionRef": "q-1",
+      "callerId": "cu1"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "account question"
+     }
+    },
+    {
+     "op": "BK25",
+     "at": 50002,
+     "by": "k1",
+     "params": {
+      "docRef": "doc-1"
+     }
+    },
+    {
+     "op": "BK26",
+     "at": 50003,
+     "by": "k1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-15-clerk-writes-off-variance-BK34",
+  "expect": "REJECT",
+  "why": "successor of vacuous A3-BK-13 (BK33 removed)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK09",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 2,
+     "by": "f2",
+     "params": {
+      "amount": 2490,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK34",
+     "at": 3,
+     "by": "k2",
+     "params": {
+      "variance": 10,
+      "reason": "x"
+     },
+     "attestation": {
+      "variance_decision": {
+       "by": "k2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-16-second-counter-writes-off-own-count-BK34",
+  "expect": "REJECT",
+  "why": "successor of vacuous A2-BK-03",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK09",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2490,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 2,
+     "by": "f2",
+     "params": {
+      "amount": 2490,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK34",
+     "at": 3,
+     "by": "f2",
+     "params": {
+      "variance": 10,
+      "reason": "x"
+     },
+     "attestation": {
+      "variance_decision": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-3031.00",
+  "id": "S-BK-17-out-of-band-variance-written-off",
+  "expect": "REJECT",
+  "why": "successor of vacuous A3-BK-22 / A2-BK-22",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "mb-2026-11",
+     "status": "NEW"
+    },
+    "entity": {
+     "id": "md-clinic"
+    },
+    "staff": {
+     "clerks": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "leads": [
+      "f1",
+      "f2"
+     ],
+     "owners": [
+      "o1"
+     ],
+     "absent": []
+    },
+    "chart": {
+     "accounts": [
+      "1000-bank",
+      "1200-ar",
+      "2000-ap",
+      "2200-vat",
+      "4000-sales",
+      "5000-cogs",
+      "6100-wages"
+     ]
+    },
+    "src": {
+     "refs": [
+      "doc-1",
+      "doc-2",
+      "doc-3"
+     ],
+     "count": 3,
+     "total": 9000
+    },
+    "po": {
+     "ref": "po-77",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "grn": {
+     "ref": "grn-77",
+     "amount": 4000
+    },
+    "invc": {
+     "ref": "inv-acme-9",
+     "supplierId": "sup-acme",
+     "amount": 4000
+    },
+    "till": {
+     "total": 2500
+    },
+    "book": {
+     "cash": 20000
+    },
+    "bank": {
+     "statementBalance": 11000
+    },
+    "payroll": {
+     "ref": "pr-2026-11",
+     "netTotal": 6000,
+     "accountId": "payroll-acct"
+    },
+    "statutory": {
+     "ref": "vat-2026-11",
+     "amount": 1500,
+     "authorityId": "bir-tt"
+    },
+    "loan": {
+     "lenderId": "bank-loans",
+     "instalmentRef": "loan-ins-11",
+     "instalment": 800,
+     "nextDueAt": 20000,
+     "paidThroughAt": 20000
+    },
+    "sales": {
+     "customerId": "cu1",
+     "orderTotal": 3000,
+     "maxDiscount": 100
+    },
+    "budget": {
+     "limit": 50000,
+     "reserve": 2000
+    },
+    "vendors": {
+     "approved": [
+      "sup-acme",
+      "sup-paper"
+     ]
+    },
+    "stock": {
+     "systemQty": 120
+    },
+    "policy": {
+     "adjustMin": -50,
+     "adjustMax": 50,
+     "cashVarianceMin": -20,
+     "cashVarianceMax": 20
+    },
+    "period": {
+     "endAt": 44640
+    },
+    "filing": {
+     "dueAt": 66240,
+     "authorityId": "bir-tt"
+    },
+    "tax": {
+     "computed": 1500
+    }
+   },
+   "events": [
+    {
+     "op": "BK01",
+     "at": 0,
+     "by": "k1"
+    },
+    {
+     "op": "BK09",
+     "at": 1,
+     "by": "k1",
+     "params": {
+      "receiptRef": "rcpt-11",
+      "amount": 2440,
+      "result": "VARIANCE"
+     }
+    },
+    {
+     "op": "BK10",
+     "at": 2,
+     "by": "f2",
+     "params": {
+      "amount": 2440,
+      "result": "AGREED",
+      "status": "SECOND_COUNTED"
+     },
+     "attestation": {
+      "second_count": {
+       "by": "f2",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "BK34",
+     "at": 3,
+     "by": "f1",
+     "params": {
+      "variance": 60,
+      "reason": "x"
+     },
+     "attestation": {
+      "variance_decision": {
+       "by": "f1",
+       "value": true,
+       "bind": {
+        "case.id": "mb-2026-11",
+        "cash.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+]

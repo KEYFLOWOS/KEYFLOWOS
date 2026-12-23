@@ -655,7 +655,8 @@
   "CL-LEAN-20261222-A625-r1.json",
   "CL-LEAN-20261222-A626-r1.json",
   "CL-LEAN-20261222-A627-r1.json",
-  "CL-ADMIT-20261222-A628-r1.json"
+  "CL-ADMIT-20261222-A628-r1.json",
+  "CL-ADMIT-20261223-A629-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -815,34 +816,34 @@
   }
  },
  "admittedSinceBaseline": {
-  "total": 573,
-  "onet": 114,
+  "total": 574,
+  "onet": 115,
   "global": 459
  },
  "v1": {
-  "covered": 707,
+  "covered": 708,
   "denominator": 2211,
-  "percent": 31.9765
+  "percent": 32.0217
  },
  "v2_withPairedNames": {
-  "covered": 1162,
+  "covered": 1163,
   "denominator": 2666,
-  "percent": 43.5859,
+  "percent": 43.6234,
   "pairedNamesCovered": 455,
   "pairedNamesPending": 0,
   "pairedNamesCoveredBy": {
-   "byBreadth": 114,
-   "byLean": 325,
+   "byBreadth": 115,
+   "byLean": 324,
    "byAlias": 16
   },
   "coverageRule": "LC-D68b: breadth admission, else lean-certified code (LC-D52a), else LC-D66a alias; each name once"
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 23,
+  "covered": 25,
   "denominator": 2211,
-  "percent": 1.0403,
-  "admittedDepthPending": 684,
+  "percent": 1.1307,
+  "admittedDepthPending": 683,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v1_leanCertified": {
@@ -6097,6 +6098,14 @@
    "admitted": 2,
    "reversed": 0,
    "declaredAfter": 707
+  },
+  {
+   "file": "CL-ADMIT-20261223-A629-r1.json",
+   "before": 707,
+   "after": 708,
+   "admitted": 1,
+   "reversed": 0,
+   "declaredAfter": 708
   }
  ],
  "admittedIds": [
@@ -6121,6 +6130,7 @@
   "29-2061.00",
   "29-2072.00",
   "31-9092.00",
+  "43-3021.00",
   "43-4051.00",
   "43-4161.00",
   "43-5032.00",
@@ -7195,6 +7205,7 @@
    "PW-DISC-762b346f1138ce40",
    "PW-DISC-7b8df44e6e0b7b81",
    "PW-DISC-7ca9dd7316ae2b50",
+   "PW-DISC-7f3229429fc458ca",
    "PW-DISC-81ee952b0bcf0a5a",
    "PW-DISC-85723aadfd1e6b45",
    "PW-DISC-8842c5c5e22730a5",
@@ -7408,7 +7419,6 @@
    "PW-DISC-7e6247773c77e9fd",
    "PW-DISC-7f009e7652b6c110",
    "PW-DISC-7f1d4af234d948fe",
-   "PW-DISC-7f3229429fc458ca",
    "PW-DISC-7f546896c807acdb",
    "PW-DISC-7f6c826b0053bb68",
    "PW-DISC-8076d5b249a64d74",
@@ -7611,6 +7621,8 @@
   "29-2061.00",
   "29-2072.00",
   "31-9092.00",
+  "43-3021.00",
+  "43-3031.00",
   "43-4051.00",
   "43-4161.00",
   "43-4171.00",

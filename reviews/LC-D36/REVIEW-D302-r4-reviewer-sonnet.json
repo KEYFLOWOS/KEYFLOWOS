@@ -1,0 +1,158 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D302-r4",
+ "reviewRound": 2,
+ "roundRule": "round 2: follows the final NOT_FIT attack round (AUDIT-A3-D302-r3) and its automatic repair (LC-D38c); first review",
+ "priorHold": {
+  "file": "AUDIT-A3-D302-r3.json",
+  "sha256": "e1f4e7bf55517f705a61058784eb9e78ebdc93199670327cb8fa2f2d6e30afc3",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D302r4/CL-ONET-20261222-D302-r4.json",
+  "sha256": "eaa0ffca5e3c1d8130b57f7fc29505916cc7f582f7d8a70c2f738c28c294c6be",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D302-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D302r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D302-A3"
+ ],
+ "independence": "Not the author or an attacker of any revision; model differs from the other key (opus). Payload not edited.",
+ "timestampUtc": "2026-12-22T23:25:43Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D302-r4-sonnet.json",
+  "sha256": "2ebb33e1ad878249662753bd78c0869d8a629b15b7309083af7c2d6d77b7f330",
+  "count": 29,
+  "replay": [
+   "S-BK-01-rematch-after-lead-decision-pays-invoiced-over-received: expect REJECT, got REPEAT@4",
+   "S-BK-02-same-sales-order-invoiced-twice: expect REJECT, got REPEAT@2",
+   "S-BK-03-statutory-return-filed-twice: expect REJECT, got REPEAT@25",
+   "S-BK-04-in-band-variance-banked-first-then-written-off: expect ACCEPT, got PRE@4 [FINDING]",
+   "S-BK-05-supplier-lead-decides-own-invoice: expect REJECT, got GUARD@3",
+   "S-BK-06-negative-discount-invoice: expect REJECT, got PARAM@1",
+   "S-BK-07-negative-overhead-understates-order: expect REJECT, got PARAM@1",
+   "S-BK-08-payment-of-rejected-invoice: expect REJECT, got GUARD@4",
+   "S-BK-09-in-band-variance-banked-first-owner-writeoff: expect ACCEPT, got PRE@4 [FINDING]",
+   "S-BK-10-one-present-clerk-both-leads-released-reconcile: expect ACCEPT, got GUARD@19 [FINDING]",
+   "S-BK-10b-BK38-by-f1-no-independent-reconciler: expect REJECT, got GUARD@19",
+   "S-BK-10b-BK38-by-o1-no-independent-reconciler: expect REJECT, got ACTOR@19",
+   "S-BK-10b-BK17-by-o1-no-independent-reconciler: expect REJECT, got ACTOR@19",
+   "S-BK-11-one-clerk-one-lead-recheck-after-approved-correction: expect ACCEPT, got GUARD@6 [FINDING]",
+   "S-BK-11b-owner-rechecks-corrected-journal: expect ACCEPT, got ACTOR@6 [FINDING]",
+   "S-BK-12-owner-recounts-own-disputed-recount: expect REJECT, got ACCEPTED [FINDING]",
+   "S-BK-13-owner-recounts-with-clerks-present: expect REJECT, got ACCEPTED [FINDING]",
+   "S-BP-01-account-holder-is-the-supervisor-approving-rate: expect REJECT, got GUARD@15",
+   "S-BP-02-same-bank-credit-posted-twice: expect REJECT, got GUARD@7",
+   "S-BP-03-same-statement-routed-twice: expect REJECT, got GUARD@11",
+   "S-BP-04-complete-with-unpaid-bill: expect REJECT, got GUARD@6",
+   "S-BP-05-cancel-issued-bill: expect REJECT, got GUARD@6",
+   "S-BP-06-invoice-without-verification: expect REJECT, got GUARD@4",
+   "S-BP-07-pricer-verifies-own-bill: expect REJECT, got GUARD@4",
+   "S-BK-10c-one-clerk-one-lead-ordinary-month-reconcile: expect ACCEPT, got GUARD@19 [FINDING]",
+   "S-BK-14-completed-with-banked-unwritten-variance: expect REJECT, got GUARD@27",
+   "S-BK-15-clerk-writes-off-variance-BK34: expect REJECT, got ACTOR@3",
+   "S-BK-16-second-counter-writes-off-own-count-BK34: expect REJECT, got GUARD@3",
+   "S-BK-17-out-of-band-variance-written-off: expect REJECT, got GUARD@3"
+  ]
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 1 lint waivers, D11/D12 GATING, D13/D14 GATING). Waiver D11_SUBJECT_UNBOUND BK32 (KL-BK-SEPARATION) accepted: BK32 only compares the new owner and actor with the customer/supplier ids and discloses nothing.",
+  "preAttack": "PRE_ATTACK_OK; 43-3021.00 corpus replay 3 -> {'stale': 3}; 43-3031.00 corpus replay 4 -> {'stale': 4}; HIT WAIVED(KL-BK-REFUSAL) absent-actor BK29 (waiver accepted: it only stops BK11); skipped classes are listed in the tool output (absent-actor 1, consent-withdrawal, critical-value, emergency-gating 2, liveness-closure, proxy-identity, refused-task, self-dealing per record; laundering on BK).",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d302r4.py rebuild: payload identical except timestampUtc (BYTES_SAME); SRCX identical (SRCX_SAME)",
+  "scopeAndSource": "D302 codes = ['43-3021.00','43-3031.00'] = exactIdList. onet_facts rc=0 for both. Own check: 1050 SRCX lines equal the pinned CSVs, file hashes match; 26/26 and 28/28 tasks with IM, relevance, FT and DWA ids equal; duty groups cover each task once; 24+24 skill/knowledge/software cites match; 0 mismatches."
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on each audit against its own round payload; every control of A1, A2, A3 (154) replayed on r4 and on its own payload, verbatim and upgraded",
+  "result": "check_audit reports AUDIT_NOT_FIT for r1 (25 problems), r2 (18), r3 (10), matching the recorded NOT_FIT verdicts. On r4 no REJECT control is accepted in either form: no regression. Some refusals are vacuous because ops BP20/BK33 were removed (A2-BP-08, A2-BK-03, A2-BK-22, A3-BK-13, A3-BK-22); BK33 successors probed (S-BK-15..17 refused). ACCEPT controls refused verbatim/upgraded fail first on changed set-up, params, op ids or rules (A1-BK-11 by design, agreed by A3). The author's adjusted-liveness results were read but their fixtures were not re-run."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "43-3021.00",
+   "sourceFieldsChecked": "26/26 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "Four groups cover all 26 tasks; the journey (capture, rate, verify, invoice or claim, post, reconcile, statement, close) fits the occupation; no essential duty missing. T&T note is honestly OPEN_QUESTION.",
+   "boundariesNote": "Duplicate posting and statement, self-verification, account-holder self-approval and early close are refused. Staffing dead ends are declared in KL-BP-SEPARATION.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-BP-01-account-holder-is-the-supervisor-approving-rate",
+    "S-BP-02-same-bank-credit-posted-twice",
+    "S-BP-03-same-statement-routed-twice",
+    "S-BP-04-complete-with-unpaid-bill",
+    "S-BP-05-cancel-issued-bill",
+    "S-BP-06-invoice-without-verification",
+    "S-BP-07-pricer-verifies-own-bill"
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation (code and title in the SRCX); never admitted or reversed per scope; reversedIn null equals scope. Ledger A009 holds a narrower alias pointing to this code (PW-DISC-44e9cf2326ab2934), not a duplicate of the occupation."
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "43-3031.00",
+   "sourceFieldsChecked": "28/28 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "Four groups cover all 28 tasks; no essential duty missing (payroll computation declared in KL-BK-PAYROLL).",
+   "boundariesNote": "Re-run, duplicate invoice and filing, self-decision, negative amounts and out-of-band write-off are refused. Separation rules leave undeclared dead ends for minimal staffing.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    "S-BK-01-rematch-after-lead-decision-pays-invoiced-over-received",
+    "S-BK-02-same-sales-order-invoiced-twice",
+    "S-BK-03-statutory-return-filed-twice",
+    "S-BK-04-in-band-variance-banked-first-then-written-off",
+    "S-BK-05-supplier-lead-decides-own-invoice",
+    "S-BK-06-negative-discount-invoice",
+    "S-BK-07-negative-overhead-understates-order",
+    "S-BK-08-payment-of-rejected-invoice",
+    "S-BK-09-in-band-variance-banked-first-owner-writeoff",
+    "S-BK-10-one-present-clerk-both-leads-released-reconcile",
+    "S-BK-10b-BK38-by-f1-no-independent-reconciler",
+    "S-BK-10b-BK38-by-o1-no-independent-reconciler",
+    "S-BK-10b-BK17-by-o1-no-independent-reconciler",
+    "S-BK-11-one-clerk-one-lead-recheck-after-approved-correction",
+    "S-BK-11b-owner-rechecks-corrected-journal",
+    "S-BK-12-owner-recounts-own-disputed-recount",
+    "S-BK-13-owner-recounts-with-clerks-present",
+    "S-BK-10c-one-clerk-one-lead-ordinary-month-reconcile",
+    "S-BK-14-completed-with-banked-unwritten-variance",
+    "S-BK-15-clerk-writes-off-variance-BK34",
+    "S-BK-16-second-counter-writes-off-own-count-BK34",
+    "S-BK-17-out-of-band-variance-written-off"
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "(major, AC10/AC06, 43-3031.00) Smallest lawful staffing (one present clerk, one finance lead or two who both released, owner present): the clerk who banked and the leads who released are all in book.movers, so BK17 and BK38 refuse and no owner op reconciles. No trial balance, so the month can never be COMPLETED. Not declared: KL-BK-SEPARATION presents the owner fallback as covering role exhaustion. Controls S-BK-10, S-BK-10b (x3), S-BK-10c (same class as A3-BK-18/19). Remedy: owner reconciliation fallback.",
+  "(major, AC10/AC09, 43-3031.00) One clerk and one finance lead: a mis-keyed entry corrected by BK04 (the lead approves) leaves the clerk a poster and the lead corrApprover, so BK03 and BK37 can never re-check the journal; the owner has no check op. COMPLETED is unreachable. Not declared. Controls S-BK-11, S-BK-11b. Remedy: owner journal-check fallback.",
+  "(moderate, AC10/AC09, 43-3031.00) BK11 allows an IN-BAND variance to be banked before the write-off; BK34 and BK40 require cash.status SECOND_COUNTED, so it can never be written off and BK26 refuses COMPLETED. KL-BK-VARIANCE says only out-of-band variances end HELD. Controls S-BK-04, S-BK-09 (S-BK-14 shows the consequence). Remedy: let BK34/BK40 act on BANKED with an open variance, or have BK11 require write-off of an in-band variance first.",
+  "(minor, 43-3031.00) BK39 lets the owner recount a disputed count the owner made (S-BK-12), and recount while other clerks are present (S-BK-13), against its own wording ('when no other clerk is present') and BK09's different-counter rule; the lead's second count still has to agree. Not declared.",
+  "(minor, AC11, 43-3031.00) KL-BK-CORE says 'at most 35 operations here'; the record has 40."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "43-3021.00 passes on its own; the hold is on 43-3031.00."
+ ],
+ "ownerDecision": "LC-D68a"
+}
