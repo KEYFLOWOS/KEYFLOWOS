@@ -35,6 +35,7 @@ import { ReadFailureNote } from "./components/read-failure-note";
 import type { BlockRead } from "./components/use-expenses-data";
 import { ExpenseCategoriesTab } from "./components/expense-categories-tab";
 import RecurringExpensesPanel from "./components/recurring-expenses-panel";
+import { ExpenseIntelligencePanel } from "./components/expense-intelligence-panel";
 import { PERIODS, formatCurrency, formatDate, expenseExportFileName, startRefusal, canStartFor, BUSINESS_CHANGED_ELSEWHERE } from "./components/expense-utils";
 import { NoAccessState } from "@/components/ui/no-access-state";
 import { readStateLabel } from "@/lib/failure-kit";
@@ -911,6 +912,8 @@ export default function ExpensesInboxPage() {
               </div>
               <p className="text-[10px] text-muted-foreground mt-3 italic">Tip: review exceptions first, not every row.</p>
             </div>
+
+            <ExpenseIntelligencePanel expenses={d.expenses} />
           </div>
         </div>
         </div>
