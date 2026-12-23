@@ -300,7 +300,7 @@ function createDimensionalRiftKeyholeMaterial(
           marchT += dt;
         }
 
-        vec3 finalCol = hitCore ? (accum + transmittance * coreColor) : accum;
+        vec3 finalCol = hitCore ? (accum * 0.16 + coreColor) : accum;
         float glowAlpha = clamp(length(finalCol) * 0.92, 0.0, 0.98);
         float finalAlpha = hitCore ? 1.0 : glowAlpha;
 
