@@ -131,13 +131,6 @@ export function autoConfigureFromTemplate(
   );
 }
 
-export function seedDemoData(businessId: string) {
-  return apiPost<DemoSeedResult>(
-    `/onboarding-concierge/businesses/${businessId}/seed-demo`,
-    {},
-  );
-}
-
 export interface NudgeItem {
   id: string;
   type: string;

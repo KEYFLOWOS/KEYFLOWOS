@@ -2006,7 +2006,6 @@ Every other route is applied (above).
 | `OnboardingConciergeController.markComplete` | POST | `/onboarding-concierge/businesses/:businessId/complete` | applied | settings:write — SWP-CENSUS-V1-B (P90, owner ruling A1) |
 | `OnboardingConciergeController.resume` | POST | `/onboarding-concierge/businesses/:businessId/resume` | applied | settings:write — SWP-CENSUS-V1-B (P90, owner ruling A1) |
 | `OnboardingConciergeController.saveOnboardingStep` | POST | `/onboarding-concierge/businesses/:businessId/onboarding-step` | applied | settings:write — SWP-CENSUS-V1-B (P90, owner ruling A1) |
-| `OnboardingConciergeController.seedDemoData` | POST | `/onboarding-concierge/businesses/:businessId/seed-demo` | exempt-check | check:seedDemoDataAsOwner (OWNER only, D-84) |
 | `OnboardingConciergeController.snoozeNudge` | POST | `/onboarding-concierge/businesses/:businessId/nudges/:nudgeId/snooze` | applied | settings:write — SWP-CENSUS-V1-B (P90, owner ruling A1) |
 
 ### PhoneVoiceController (`phone-voice/phone-voice.controller.ts`)
