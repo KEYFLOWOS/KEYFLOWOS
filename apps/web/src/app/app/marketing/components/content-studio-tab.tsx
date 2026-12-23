@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { B08GrowthOpsPanel } from "./b08-growth-ops-panel";
 import {
   Wifi,
   WifiOff,
@@ -944,6 +945,7 @@ export function ContentStudioTab({ businessId, sharedHealth }: ContentStudioTabP
           </p>
         </div>
       )}
+      <B08GrowthOpsPanel businessId={businessId} />
     </div>
   );
 }
