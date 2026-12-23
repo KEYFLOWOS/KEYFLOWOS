@@ -156,15 +156,15 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "crystal-geodesic-rift",
-  renderStyle: "crystal-geodesic-rift",
+  presetId: "v1-pure-5d-rift",
+  renderStyle: "pure-wave-rift",
   useCustomPalette: true,
   palette: {
-    primary: "#c084fc",
-    secondary: "#22e6dc",
-    core: "#ffe89e",
-    ivory: "#f8fafc",
-    dome: "#cbd5e1",
+    primary: "#ff7a1a",
+    secondary: "#14e6cc",
+    core: "#ffe074",
+    ivory: "#fff8eb",
+    dome: "#ffb870",
   },
   singularity: {
     meltAmount: 0.68,
@@ -240,10 +240,28 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
+    id: "v1-pure-5d-rift",
+    name: "V1 — Pure 5D Keyhole Rift (Brand)",
+    tagline: "Pitch-black Keyhole Singularity with 7–8 concentric brand 5D harmonic standing waves — zero dome, zero orbitals",
+    config: DEFAULT_KEY_AVATAR_CONFIG,
+  },
+  {
     id: "crystal-geodesic-rift",
     name: "Crystal Geodesic 5D Rift",
-    tagline: "Pitch-black Keyhole + flickering 5D waves inside central crystal spheroid & translucent geodesic glass dome",
-    config: DEFAULT_KEY_AVATAR_CONFIG,
+    tagline: "Revolved 3D Keyhole + flickering 5D wave shells inside central crystal spheroid & 90-edge fullerene liquid-glass dome",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "crystal-geodesic-rift",
+      renderStyle: "crystal-geodesic-rift",
+      useCustomPalette: true,
+      palette: {
+        primary: "#c084fc",
+        secondary: "#22e6dc",
+        core: "#ffe89e",
+        ivory: "#f8fafc",
+        dome: "#cbd5e1",
+      },
+    },
   },
   {
     id: "sigil-diamond-seal",
@@ -289,18 +307,6 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
       ...DEFAULT_KEY_AVATAR_CONFIG,
       presetId: "v2-lotus-spiral-sphere",
       renderStyle: "geodesic-rift",
-      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
-      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
-    },
-  },
-  {
-    id: "v1-pure-5d-rift",
-    name: "V1 — Pure 5D Keyhole Rift",
-    tagline: "Minimalist pitch-black Keyhole Singularity with 7–8 concentric brand 5D harmonic standing waves",
-    config: {
-      ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "v1-pure-5d-rift",
-      renderStyle: "pure-wave-rift",
       dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
       orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
     },
@@ -407,7 +413,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   },
 ];
 
-const STORAGE_KEY = "kf.key-avatar-config.v3";
+const STORAGE_KEY = "kf.key-avatar-config.v4";
 const CHANGE_EVENT = "kf:key-avatar-config";
 
 let cachedRaw: string | null | undefined;
