@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   Sparkles,
   Settings,
+  Palette,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useNavigationContext } from "@/lib/navigation-context";
@@ -305,6 +306,17 @@ export function BillingPanel({
           </button>
         )}
 
+        <Link
+          href="/app/commerce/templates"
+          data-testid="billing-document-look-link"
+          aria-label="Customize invoice document look"
+          title="Customize invoice & quote appearance"
+          className="ml-auto inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-border/50 bg-white/[0.03] hover:bg-white/[0.06] text-muted-foreground hover:text-foreground text-sm transition-colors duration-200 shrink-0"
+        >
+          <Palette className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-[10px] hidden sm:inline">Document Look</span>
+        </Link>
+
         <button
           onClick={() => {
             if (gmailStatus?.connected) return;
@@ -312,7 +324,7 @@ export function BillingPanel({
             pushContext({ taskIntent: "connect-email", workspace: "Revenue" });
             router.push("/app/key-connect");
           }}
-          className={`ml-auto inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-sm transition-colors duration-200 shrink-0 ${
+          className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-sm transition-colors duration-200 shrink-0 ${
             gmailStatus?.connected
               ? "border-green-500/30 bg-green-500/[0.06]"
               : "border-amber-500/30 bg-amber-500/[0.06] hover:bg-amber-500/10 cursor-pointer"
