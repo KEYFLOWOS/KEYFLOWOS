@@ -569,12 +569,60 @@ function MetatronPlatonicAssembly({
 }
 
 /**
- * Omnidirectional Dual-Axis 3D Keyhole Singularity Core:
- * Two orthogonally crossed 3D beveled pitch-black (#000000) keyholes (0° & 90° around Y)
- * with razor-sharp sunlit-ivory event-horizon rims so rotating 360° around the sphere
- * keeps the iconic Keyhole silhouette readable from front, back, left, and right.
+ * Builds a perfectly smooth 3D Keyhole Singularity revolved 360° around the vertical Y-axis
+ * (`THREE.LatheGeometry`). Every horizontal viewing angle (0°..360°) displays the exact same
+ * smooth, sculptural, rounded keyhole silhouette with zero flat seams or boxy intersections.
  */
-function OmnidirectionalKeyholeCore({
+function buildRevolvedKeyholeGeometry(): THREE.LatheGeometry {
+  const pts: THREE.Vector2[] = [];
+  const headY = 0.21;
+  const headR = 0.235;
+  const neckR = 0.086;
+  const baseR = 0.19;
+  const baseY = -0.44;
+
+  // 1. Bottom center -> smoothly rounded base bevel
+  pts.push(new THREE.Vector2(0.0, baseY));
+  pts.push(new THREE.Vector2(baseR * 0.78, baseY));
+  pts.push(new THREE.Vector2(baseR * 0.94, baseY + 0.012));
+  pts.push(new THREE.Vector2(baseR, baseY + 0.036));
+  pts.push(new THREE.Vector2(baseR * 0.985, baseY + 0.07));
+
+  // 2. Smoothly tapered conical stem up toward the spherical head
+  const neckY = headY - Math.sqrt(headR * headR - neckR * neckR);
+  const stemSteps = 10;
+  for (let i = 1; i <= stemSteps; i += 1) {
+    const f = i / stemSteps;
+    const y = baseY + 0.07 + (neckY - 0.035 - (baseY + 0.07)) * f;
+    const r = baseR * 0.985 + (neckR * 1.06 - baseR * 0.985) * f;
+    pts.push(new THREE.Vector2(r, y));
+  }
+
+  // 3. Smooth organic neck fillet into the upper sphere
+  pts.push(new THREE.Vector2(neckR, neckY - 0.01));
+  pts.push(new THREE.Vector2(neckR * 1.03, neckY + 0.012));
+
+  // 4. Spherical upper keyhole head sweeping smoothly over the north pole
+  const startTheta = Math.asin(Math.max(-1, Math.min(1, (neckY + 0.018 - headY) / headR)));
+  const headSteps = 28;
+  for (let i = 0; i <= headSteps; i += 1) {
+    const theta = startTheta + (Math.PI / 2 - startTheta) * (i / headSteps);
+    const r = Math.max(0, Math.cos(theta) * headR);
+    const y = headY + Math.sin(theta) * headR;
+    pts.push(new THREE.Vector2(r, y));
+  }
+
+  const geom = new THREE.LatheGeometry(pts, 64);
+  geom.computeVertexNormals();
+  return geom;
+}
+
+/**
+ * Vertically-Revolved 3D Pitch-Black Keyhole Singularity Core with Fresnel Event-Horizon Rim:
+ * 100% rounded in 3 dimensions around the vertical Y-axis so every 360° orbit angle shows
+ * a smooth pitch-black keyhole void edged in razor-sharp sunlit ivory & warm brand gold.
+ */
+function RevolvedKeyholeCore({
   palette,
   scale,
   hot,
@@ -587,7 +635,47 @@ function OmnidirectionalKeyholeCore({
   onClickPortal: () => void;
   onHoverPortal: (hovered: boolean) => void;
 }) {
-  const geom = useMemo(() => buildSculptedKeyholeGeometry(), []);
+  const geom = useMemo(() => buildRevolvedKeyholeGeometry(), []);
+  const rimMat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        uniforms: {
+          uIvory: { value: new THREE.Color(palette.ivory) },
+          uPrimary: { value: new THREE.Color(palette.primary) },
+          uSecondary: { value: new THREE.Color(palette.secondary) },
+          uBoost: { value: hot ? 1.35 : 1.0 },
+        },
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          void main() {
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vNormal = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uIvory;
+          uniform vec3 uPrimary;
+          uniform vec3 uSecondary;
+          uniform float uBoost;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          void main() {
+            float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
+            // Pitch-black #000000 interior + razor-sharp sunlit-ivory/aurora event-horizon rim
+            float sharpRim = pow(1.0 - ndv, 3.2);
+            float outerRim = pow(1.0 - ndv, 6.0);
+            vec3 rimCol = mix(uPrimary, uIvory, clamp(sharpRim * 1.2, 0.0, 1.0)) * sharpRim * 1.65
+              + mix(uSecondary, uIvory, 0.55) * outerRim * 1.35;
+            gl_FragColor = vec4(rimCol * uBoost, 1.0);
+          }
+        `,
+      }),
+    [palette.ivory, palette.primary, palette.secondary, hot],
+  );
+
   return (
     <group
       scale={scale * (hot ? 1.07 : 1.0)}
@@ -602,37 +690,108 @@ function OmnidirectionalKeyholeCore({
         onClickPortal();
       }}
     >
-      {/* Axis 1 (Front / Back Keyhole) */}
-      <mesh geometry={geom}>
-        <meshBasicMaterial color="#000000" />
-      </mesh>
-      <mesh geometry={geom} scale={[1.055, 1.04, 1.08]}>
-        <meshStandardMaterial
-          color={palette.ivory}
-          emissive={palette.ivory}
-          emissiveIntensity={hot ? 2.85 : 2.05}
-          side={THREE.BackSide}
-          toneMapped={false}
-        />
-      </mesh>
-
-      {/* Axis 2 (Orthogonal 90° Left / Right Keyhole) */}
-      <group rotation={[0, Math.PI / 2, 0]}>
-        <mesh geometry={geom}>
-          <meshBasicMaterial color="#000000" />
-        </mesh>
-        <mesh geometry={geom} scale={[1.055, 1.04, 1.08]}>
-          <meshStandardMaterial
-            color={palette.ivory}
-            emissive={palette.ivory}
-            emissiveIntensity={hot ? 2.85 : 2.05}
-            side={THREE.BackSide}
-            toneMapped={false}
-          />
-        </mesh>
-      </group>
+      <mesh geometry={geom} material={rimMat} />
     </group>
   );
+}
+
+/**
+ * Ethereal Aurora Borealis Magnetic Field Curtain Shader:
+ * Wraps the DNA + Seed-of-Life avatar in silky, shimmering, vertically undulating
+ * aurora borealis ribbons in Electric Teal, Solar Amber, Unlock Gold & Sunlit Ivory —
+ * zero hard glass-globe silhouette, pure floating ethereal luminescence.
+ */
+function createAuroraMagneticFieldMaterial(
+  primaryColor: string,
+  secondaryColor: string,
+  coreColor: string,
+  ivoryColor: string,
+  coronaIntensity: number,
+  opacityScale = 1.0,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uPrimary: { value: new THREE.Color(primaryColor) },
+      uSecondary: { value: new THREE.Color(secondaryColor) },
+      uCore: { value: new THREE.Color(coreColor) },
+      uIvory: { value: new THREE.Color(ivoryColor) },
+      uCorona: { value: coronaIntensity },
+      uOpacity: { value: opacityScale },
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        float t = uTime * (0.75 + uAudio * 0.6);
+        vec3 nPos = normalize(position + vec3(0.0001));
+        // Gentle magnetic-curtain undulation
+        float sway = sin(atan(nPos.z, nPos.x) * 4.0 + t * 1.3 + nPos.y * 3.5) * 0.045
+          + cos(atan(nPos.z, nPos.x) * 6.0 - t * 1.1 - nPos.y * 4.2) * 0.025;
+        vec3 displaced = position + nPos * sway;
+        vLocalPos = displaced;
+        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      uniform float uOpacity;
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+
+      void main() {
+        vec3 d = normalize(vLocalPos + vec3(0.0001));
+        float az = atan(d.z, d.x);
+        float el = asin(clamp(d.y, -1.0, 1.0));
+        float t = uTime * (0.85 + uAudio * 0.9);
+
+        // Silky vertical aurora borealis magnetic curtains drifting & rippling pole-to-pole
+        float fold1 = sin(az * 5.0 + sin(el * 3.0 + t * 0.9) * 1.6 + t * 1.2);
+        float fold2 = cos(az * 8.0 - sin(el * 4.0 - t * 1.1) * 1.3 - t * 0.85);
+        float curtainA = pow(max(0.0, 0.5 + 0.5 * sin(az * 6.0 + fold1 * 1.45 - t * 1.35)), 3.2);
+        float curtainB = pow(max(0.0, 0.5 + 0.5 * cos(az * 9.0 + fold2 * 1.2 + el * 2.5 + t * 1.05)), 4.0);
+
+        // Soft polar magnetic-field arch envelope (strongest in silky mid-bands, soft fade at poles & silhouette)
+        float bandEnv = cos(el * 1.15);
+        bandEnv = smoothstep(0.0, 0.85, max(0.0, bandEnv));
+
+        // Soft volumetric edge falloff so there is NEVER a hard glass-globe rim
+        float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
+        float softVol = smoothstep(0.04, 0.42, ndv) * (1.0 - smoothstep(0.55, 0.98, ndv) * 0.65);
+
+        // Ethereal Aurora Borealis brand spectrum: Electric Teal curtains + Solar Amber/Gold shimmer + Ivory crests
+        float colorPhase = clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.4 + t * 0.55 + fold1 * 0.6), 0.0, 1.0);
+        vec3 auroraCol = mix(uSecondary, uPrimary, colorPhase);
+        auroraCol = mix(auroraCol, uCore, clamp(curtainB * 0.55, 0.0, 0.7));
+        auroraCol = mix(auroraCol, uIvory, clamp(curtainA * curtainB * 0.5, 0.0, 0.55));
+
+        float intensity = (curtainA * 0.62 + curtainB * 0.48 + 0.08) * bandEnv * softVol;
+        vec3 finalCol = auroraCol * intensity * (0.72 + uCorona * 0.28) * (1.0 + uAudio * 0.45);
+        float alpha = clamp(intensity * 0.52 * uOpacity, 0.0, 0.56);
+
+        if (alpha < 0.003) discard;
+        gl_FragColor = vec4(finalCol, alpha);
+      }
+    `,
+  });
 }
 
 /**
@@ -720,6 +879,8 @@ function BiophysicalGenomeAssembly({
   const dnaRing0Ref = useRef<THREE.Group | null>(null);
   const dnaRing1Ref = useRef<THREE.Group | null>(null);
   const dnaRing2Ref = useRef<THREE.Group | null>(null);
+  const seedFieldRef = useRef<THREE.Group | null>(null);
+  const auroraGroupRef = useRef<THREE.Group | null>(null);
   const neuralWebRef = useRef<THREE.Group | null>(null);
   const synapseInstRef = useRef<THREE.InstancedMesh | null>(null);
   const genomeIntegrityRef = useRef(0.85);
@@ -736,7 +897,7 @@ function BiophysicalGenomeAssembly({
     return () => window.removeEventListener("kf:genome-integrity", onIntegrity);
   }, []);
 
-  const { strandA, strandB, rungs, neuralArcs, synapsePositions } = useMemo(() => {
+  const { strandA, strandB, rungs, neuralArcs, synapsePositions, seedRings } = useMemo(() => {
     const R = 1.24;
     const r = 0.21;
     const twists = 10;
@@ -785,6 +946,15 @@ function BiophysicalGenomeAssembly({
       arcs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts, true), 64, 0.0032, 5, true));
     }
 
+    // 12 equidistant 3D Spherical Seed-of-Life magnetic-field rings
+    const zAxis = new THREE.Vector3(0, 0, 1);
+    const seedList = cuboctahedralSpherePositions(0.74).map(([x, y, z]) => {
+      const pos = new THREE.Vector3(x, y, z);
+      const dir = pos.clone().normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(zAxis, dir);
+      return { pos, q };
+    });
+
     // 48 sparkling Fibonacci-sphere synaptic star-nodes
     const synPts = fibonacciSphereOffsets(48, 1.46).map(([x, y, z]) => new THREE.Vector3(x, y, z));
 
@@ -794,6 +964,7 @@ function BiophysicalGenomeAssembly({
       rungs: rungEdges,
       neuralArcs: arcs,
       synapsePositions: synPts,
+      seedRings: seedList,
     };
   }, []);
 
@@ -815,6 +986,41 @@ function BiophysicalGenomeAssembly({
         0.58,
       ),
     [palette.secondary, palette.primary, palette.ivory, sing.coronaIntensity],
+  );
+  const seedRingMat = useMemo(
+    () =>
+      createBioluminescentPulseMaterial(
+        palette.secondary,
+        palette.core,
+        palette.ivory,
+        sing.coronaIntensity * 0.9,
+        0.64,
+      ),
+    [palette.secondary, palette.core, palette.ivory, sing.coronaIntensity],
+  );
+  const auroraOuterMat = useMemo(
+    () =>
+      createAuroraMagneticFieldMaterial(
+        palette.primary,
+        palette.secondary,
+        palette.core,
+        palette.ivory,
+        sing.coronaIntensity,
+        1.0,
+      ),
+    [palette.primary, palette.secondary, palette.core, palette.ivory, sing.coronaIntensity],
+  );
+  const auroraInnerMat = useMemo(
+    () =>
+      createAuroraMagneticFieldMaterial(
+        palette.secondary,
+        palette.core,
+        palette.primary,
+        palette.ivory,
+        sing.coronaIntensity,
+        0.82,
+      ),
+    [palette.secondary, palette.core, palette.primary, palette.ivory, sing.coronaIntensity],
   );
 
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -838,7 +1044,9 @@ function BiophysicalGenomeAssembly({
       });
     };
     updateGroupShaders(dnaRing0Ref.current);
+    updateGroupShaders(seedFieldRef.current);
     updateGroupShaders(neuralWebRef.current);
+    updateGroupShaders(auroraGroupRef.current);
 
     // 3 interlocking spherical DNA helices — unfurl into concentric inspection layers on Exploded View!
     if (dnaRing0Ref.current) {
@@ -855,6 +1063,19 @@ function BiophysicalGenomeAssembly({
       dnaRing2Ref.current.rotation.x = -Math.PI / 3 - t * 0.1;
       dnaRing2Ref.current.rotation.y = -Math.PI / 3 + t * 0.12;
       dnaRing2Ref.current.scale.setScalar(sing.lensingRadius * breath * (0.94 + ex * 0.6));
+    }
+
+    // 3D Spherical Seed-of-Life magnetic lattice gently counter-rotating
+    if (seedFieldRef.current) {
+      seedFieldRef.current.rotation.y = -t * 0.1;
+      seedFieldRef.current.rotation.x = Math.sin(t * 0.16) * 0.14;
+      seedFieldRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.36));
+    }
+
+    // Ethereal Aurora Borealis magnetic curtains drifting around the entire avatar
+    if (auroraGroupRef.current) {
+      auroraGroupRef.current.rotation.y = t * 0.065;
+      auroraGroupRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.48));
     }
 
     if (neuralWebRef.current) {
@@ -894,8 +1115,8 @@ function BiophysicalGenomeAssembly({
 
   return (
     <group>
-      {/* 1. OMNIDIRECTIONAL DUAL-AXIS 3D KEYHOLE SINGULARITY */}
-      <OmnidirectionalKeyholeCore
+      {/* 1. VERTICALLY-REVOLVED 3D ROUNDED KEYHOLE SINGULARITY (Smooth 360° around Y-axis!) */}
+      <RevolvedKeyholeCore
         palette={palette}
         scale={sing.lensingRadius}
         hot={hot}
@@ -912,7 +1133,16 @@ function BiophysicalGenomeAssembly({
         {renderHelixPair(0.85)}
       </group>
 
-      {/* 3. FINE BIOLUMINESCENT NEURAL-SYNAPSE SPHERICAL WEB + 48 PULSING SYNAPSE STARS */}
+      {/* 3. 3D SPHERICAL SEED OF LIFE MAGNETIC LATTICE */}
+      <group ref={seedFieldRef}>
+        {seedRings.map(({ pos, q }, idx) => (
+          <mesh key={idx} position={[pos.x, pos.y, pos.z]} quaternion={q} material={seedRingMat}>
+            <torusGeometry args={[0.7, 0.0036, 8, 64]} />
+          </mesh>
+        ))}
+      </group>
+
+      {/* 4. FINE BIOLUMINESCENT NEURAL-SYNAPSE SPHERICAL WEB + 48 PULSING SYNAPSE STARS */}
       <group ref={neuralWebRef}>
         {neuralArcs.map((geom, idx) => (
           <mesh key={idx} geometry={geom} material={neuralArcMat} />
@@ -926,6 +1156,16 @@ function BiophysicalGenomeAssembly({
             toneMapped={false}
           />
         </instancedMesh>
+      </group>
+
+      {/* 5. ETHEREAL AURORA BOREALIS MAGNETIC FIELD CURTAINS (Silky shimmering glow, zero hard globe!) */}
+      <group ref={auroraGroupRef}>
+        <mesh material={auroraOuterMat}>
+          <sphereGeometry args={[1.56, 64, 64]} />
+        </mesh>
+        <mesh rotation={[0.35, 1.1, -0.25]} material={auroraInnerMat}>
+          <sphereGeometry args={[1.34, 48, 48]} />
+        </mesh>
       </group>
     </group>
   );
