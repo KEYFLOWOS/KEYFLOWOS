@@ -309,11 +309,11 @@ function KeyholePortalEpicenter({
     >
       {/* Radiant portal aura halo */}
       <mesh ref={portalRingRef}>
-        <torusGeometry args={[0.32, 0.014, 16, 72]} />
+        <torusGeometry args={[0.36, 0.012, 16, 72]} />
         <meshStandardMaterial
           color={ivory}
           emissive={core}
-          emissiveIntensity={hot ? 3.4 : 2.3}
+          emissiveIntensity={hot ? 2.1 : 1.45}
           toneMapped={false}
         />
       </mesh>
@@ -323,22 +323,16 @@ function KeyholePortalEpicenter({
         <meshStandardMaterial
           color={ivory}
           emissive={primary}
-          emissiveIntensity={hot ? 3.6 : 2.4}
-          metalness={0.3}
-          roughness={0.14}
+          emissiveIntensity={hot ? 2.2 : 1.5}
+          metalness={0.35}
+          roughness={0.18}
           toneMapped={false}
         />
       </mesh>
 
       {/* Deep obsidian dimensional portal aperture inside the keyhole */}
-      <mesh geometry={innerGeo} position={[0, 0.03, -0.042]}>
-        <meshStandardMaterial
-          color="#0a0705"
-          emissive={core}
-          emissiveIntensity={hot ? 1.15 : 0.45}
-          roughness={0.1}
-          metalness={0.85}
-        />
+      <mesh geometry={innerGeo} position={[0, 0.03, -0.045]}>
+        <meshBasicMaterial color="#050302" />
       </mesh>
     </group>
   );
@@ -429,10 +423,10 @@ function VolumetricPenteract5D({
       [z, v] = [z * cZV - v * sZV, z * sZV + v * cZV];
       [w, v] = [w * cWV - v * sWV, w * sWV + v * cWV];
 
-      // Double stereographic/perspective projection: 5D -> 4D -> 3D
+      // Double stereographic/perspective projection: 5D -> 4D -> 3D (expanded cleanly around the Keyhole Portal)
       const p5 = 2.65 / (3.85 - v * 0.62);
       const p4 = (1.58 * scale) / (3.15 - w * 0.56);
-      const factor = p5 * p4 * 0.56;
+      const factor = p5 * p4 * 0.72;
 
       scratch.pts[i].set(x * factor, y * factor, z * factor);
 
@@ -491,7 +485,7 @@ function VolumetricPenteract5D({
         <meshStandardMaterial
           color={core}
           emissive={primary}
-          emissiveIntensity={2.05}
+          emissiveIntensity={1.35}
           toneMapped={false}
         />
       </instancedMesh>
@@ -500,9 +494,9 @@ function VolumetricPenteract5D({
         <meshStandardMaterial
           color={secondary}
           emissive={secondary}
-          emissiveIntensity={1.55}
+          emissiveIntensity={1.15}
           transparent
-          opacity={0.78}
+          opacity={0.72}
           toneMapped={false}
         />
       </instancedMesh>
@@ -511,7 +505,7 @@ function VolumetricPenteract5D({
         <meshStandardMaterial
           color="#fffbeb"
           emissive={core}
-          emissiveIntensity={2.6}
+          emissiveIntensity={1.65}
           toneMapped={false}
         />
       </instancedMesh>
@@ -842,8 +836,14 @@ export function KeyHologram3D({
   return (
     <div
       aria-hidden="true"
-      style={{ width: `${size}px`, height: `${size}px`, touchAction: "none" }}
-      className={`relative shrink-0 select-none overflow-hidden rounded-3xl cursor-grab active:cursor-grabbing ${className}`}
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        touchAction: "none",
+        WebkitMaskImage: "radial-gradient(circle, black 64%, transparent 98%)",
+        maskImage: "radial-gradient(circle, black 64%, transparent 98%)",
+      }}
+      className={`relative shrink-0 select-none overflow-hidden cursor-grab active:cursor-grabbing ${className}`}
     >
       <Canvas
         dpr={[1, 2]}
@@ -872,9 +872,9 @@ export function KeyHologram3D({
         <EffectComposer>
           <Bloom
             mipmapBlur
-            intensity={0.75}
-            luminanceThreshold={0.95}
-            luminanceSmoothing={0.22}
+            intensity={0.46}
+            luminanceThreshold={1.12}
+            luminanceSmoothing={0.25}
           />
         </EffectComposer>
       </Canvas>
