@@ -27,6 +27,7 @@ import { GraphInsightsPanel } from "@/components/ai/graph-insights-panel";
 import { AutomationCoverageIndicator } from "@/components/ai/automation-coverage-indicator";
 import { AutopilotLoops } from "./components/autopilot-loops";
 import { VisualWorkflowCanvas } from "./components/visual-workflow-canvas";
+import { PolicyGuardrailSimulator } from "./components/policy-guardrail-simulator";
 
 
 const TABS = [
@@ -311,7 +312,9 @@ export default function FlowsPage() {
         )}
       </div>
 
-
+      <div className="mt-4">
+        <PolicyGuardrailSimulator />
+      </div>
 
     </WorkspaceShell>
   );
