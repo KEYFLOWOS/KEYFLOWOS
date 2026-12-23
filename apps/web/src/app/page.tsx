@@ -15,7 +15,7 @@ import { HttpsTrustBadge } from "@/components/home/https-trust-badge";
 import { KeyCommandPreview } from "@/components/home/key-command-preview";
 import { EngineBento } from "@/components/home/engine-bento";
 import { KeyHomepageExperience } from "@/components/home/key-homepage-experience";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 const STATS = [
@@ -225,7 +225,7 @@ export default function Home() {
       <nav className="sticky top-0 z-[var(--kf-z-header)] border-b border-white/[0.06] bg-[hsl(20_14%_4%/0.82)] backdrop-blur-2xl">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <KeySigilSeal size={36} mood="amber" className="group-hover:scale-105 transition-transform" />
+            <KeyHologramEntity size={36} state="idle" mood="amber" interactive={false} className="group-hover:scale-105 transition-transform" />
             <span className="text-lg font-bold tracking-tight">KeyFlowOS</span>
           </Link>
           <div className="flex items-center gap-2.5 sm:gap-5">

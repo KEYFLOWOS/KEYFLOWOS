@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, UserPlus } from "lucide-react";
 import { AuthShell } from "../auth-shell";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
 import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 export default function AuthStartPage() {
@@ -12,8 +12,8 @@ export default function AuthStartPage() {
       subtitle="The AI-powered operating system built for Caribbean businesses."
     >
       <div className="text-center mb-6">
-        <div className="flex justify-center mb-3">
-          <KeySigilSeal size={48} mood="amber" />
+        <div className="flex justify-center mb-2">
+          <KeyHologram3DLazy size={124} state="idle" mood="amber" enableZoom={false} />
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[hsl(30_20%_98%)]">
           Begin Flow

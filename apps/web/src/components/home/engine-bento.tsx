@@ -7,7 +7,7 @@ import {
   Users,
 } from "lucide-react";
 import { MagneticSurface } from "@/components/ui/magnetic-surface";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 
 const MODULES = [
   {
@@ -97,7 +97,7 @@ export function EngineBento() {
               <Icon className={`h-5 w-5 ${iconColor}`} aria-hidden="true" />
             </div>
             {featured ? (
-              <KeySigilSeal size={28} mood={mood} />
+              <KeyHologramEntity size={28} state="idle" mood={mood} interactive={false} />
             ) : (
               <span
                 aria-hidden="true"

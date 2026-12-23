@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BarChart3, Bot, ShieldCheck, Users } from "lucide-react";
 import { KeyLatticeField } from "@/components/ui/key-lattice-field";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 
 // P319 (D-330, D-303) & FU-L-085: strictly factual workspace summary, zero unbacked claims.
 const WORKSPACE_PILLARS = [
@@ -45,7 +45,7 @@ export function AuthShell({
       {/* Left architectural OS showcase (desktop) */}
       <div className="hidden lg:flex flex-col justify-between flex-1 relative z-10 px-12 xl:px-20 py-12 border-r border-white/[0.06] bg-gradient-to-br from-white/[0.015] via-transparent to-[hsl(173_58%_39%/0.03)]">
         <Link href="/" className="inline-flex items-center gap-3 self-start group">
-          <KeySigilSeal size={40} mood="amber" className="group-hover:scale-105 transition-transform" />
+          <KeyHologramEntity size={40} state="idle" mood="amber" interactive={false} className="group-hover:scale-105 transition-transform" />
           <span className="text-xl font-bold tracking-tight text-[hsl(30_20%_98%)]">KeyFlowOS</span>
         </Link>
 
@@ -89,7 +89,7 @@ export function AuthShell({
         <div className="w-full max-w-[420px] animate-kf-slide-in-up animate-kf-delay-1">
           <div className="lg:hidden flex items-center gap-2.5 mb-7 justify-center">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <KeySigilSeal size={36} mood="amber" />
+              <KeyHologramEntity size={36} state="idle" mood="amber" interactive={false} />
               <span className="text-lg font-bold tracking-tight text-[hsl(30_20%_98%)]">KeyFlowOS</span>
             </Link>
           </div>

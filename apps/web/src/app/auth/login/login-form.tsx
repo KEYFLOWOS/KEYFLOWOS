@@ -35,7 +35,7 @@ import { AuthShell } from "../auth-shell";
 import { setLastAuthMethod, useLastAuthMethod } from "../last-auth-method";
 import { buildGoogleOAuthUrl, normalizeSupabaseUrl } from "../supabase-url";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
 import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 const SUPABASE_URL = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
@@ -290,12 +290,12 @@ export default function LoginForm() {
       subtitle="The AI-powered operating system built for Caribbean businesses."
     >
       <div className="text-center mb-6">
-        <div className="flex justify-center mb-3">
-          <KeySigilSeal
-            size={48}
+        <div className="flex justify-center mb-2">
+          <KeyHologram3DLazy
+            size={124}
+            state={showInboxConfirmation ? "confirmed" : mode === "magic" ? "listening" : "idle"}
             mood={showInboxConfirmation ? "emerald" : mode === "magic" ? "teal" : "amber"}
-            unlockedCount={showInboxConfirmation ? 1 : 0}
-            totalLocks={showInboxConfirmation ? 1 : 0}
+            enableZoom={false}
           />
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[hsl(30_20%_98%)]">

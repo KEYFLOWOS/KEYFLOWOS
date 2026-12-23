@@ -635,16 +635,16 @@ function KeySpiritScene({
 
         {/* 5. Three Symmetrical Inclined Bioluminescent Teal Atomic Orbitals */}
         <mesh ref={atomicARef} rotation={[Math.PI / 4, Math.PI / 4, 0]}>
-          <torusGeometry args={[1.6, 0.015, 14, 108]} />
-          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.85} toneMapped={false} />
+          <torusGeometry args={[1.6, 0.016, 20, 144]} />
+          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.95} toneMapped={false} />
         </mesh>
         <mesh ref={atomicBRef} rotation={[Math.PI / 4, -Math.PI / 4, 0]}>
-          <torusGeometry args={[1.6, 0.015, 14, 108]} />
-          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.85} toneMapped={false} />
+          <torusGeometry args={[1.6, 0.016, 20, 144]} />
+          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.95} toneMapped={false} />
         </mesh>
         <mesh ref={atomicCRef} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.6, 0.012, 12, 108]} />
-          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.3} transparent opacity={0.7} toneMapped={false} />
+          <torusGeometry args={[1.6, 0.013, 18, 144]} />
+          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.35} transparent opacity={0.74} toneMapped={false} />
         </mesh>
 
         {/* 6. Precision 72-Tick Degree-Graduated Molten-Amber Astrolabe Outer Ring */}
@@ -738,11 +738,11 @@ export function KeyHologram3D({
     <div
       aria-hidden="true"
       style={{ width: `${size}px`, height: `${size}px`, touchAction: "none" }}
-      className={`relative shrink-0 select-none overflow-hidden rounded-full cursor-grab active:cursor-grabbing ${className}`}
+      className={`relative shrink-0 select-none overflow-hidden rounded-3xl cursor-grab active:cursor-grabbing ${className}`}
     >
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 0.25, 5.6], fov: 44 }}
+        camera={{ position: [0, 0.25, 6.05], fov: 44 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <KeySpiritScene

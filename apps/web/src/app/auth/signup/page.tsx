@@ -33,7 +33,7 @@ import { AuthShell } from "../auth-shell";
 import { setLastAuthMethod } from "../last-auth-method";
 import { buildGoogleOAuthUrl, normalizeSupabaseUrl } from "../supabase-url";
 import { fireSensory, playRuneChime } from "@/lib/sensory/sensory-engine";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
 import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 const SUPABASE_URL = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
@@ -301,12 +301,13 @@ export default function AuthSignup() {
       subtitle="Bookings, invoices, payments and customers in one place, with a guided setup."
     >
       <div className="text-center mb-6">
-        <div className="flex justify-center mb-3">
-          <KeySigilSeal
-            size={48}
+        <div className="flex justify-center mb-2">
+          <KeyHologram3DLazy
+            size={124}
+            state={pendingVerification || runeLocksUnlocked === 4 ? "confirmed" : runeLocksUnlocked > 0 ? "thinking" : "idle"}
             mood={pendingVerification || runeLocksUnlocked === 4 ? "emerald" : "amber"}
-            unlockedCount={pendingVerification ? 4 : runeLocksUnlocked}
-            totalLocks={4}
+            enableZoom={false}
+            exploded={runeLocksUnlocked >= 3 && !pendingVerification}
           />
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[hsl(30_20%_98%)]">

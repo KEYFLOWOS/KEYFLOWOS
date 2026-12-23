@@ -178,7 +178,7 @@ export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) 
   };
 
   return (
-    <div className="fixed top-3 left-1/2 z-50 -translate-x-1/2 flex flex-col items-center w-[min(92vw,390px)] pointer-events-none">
+    <div className="fixed top-3 left-1/2 z-50 -translate-x-1/2 flex flex-col items-center w-[min(calc(100vw-24px),390px)] pointer-events-none">
       {/* Floating KEY Pill grabber */}
       <motion.div
         onPointerDown={handlePointerDown}
@@ -253,12 +253,12 @@ export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) 
               </button>
 
               <motion.div
-                animate={{ y: [0, -4, 0] }}
+                animate={{ y: [0, -3, 0] }}
                 transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                className="mb-2 flex h-48 w-48 items-center justify-center rounded-full border border-[hsl(24_95%_55%/0.25)] bg-[radial-gradient(circle,hsl(20_14%_6%/0.96),hsl(20_14%_3%/0.99))] shadow-[0_0_48px_-8px_rgba(249,115,22,0.5)]"
+                className="mb-1.5 flex h-52 w-52 items-center justify-center rounded-3xl bg-[radial-gradient(circle,hsl(24_95%_55%/0.12)_0%,hsl(20_14%_5%/0.6)_58%,transparent_80%)]"
               >
                 <KeyHologram3DLazy
-                  size={188}
+                  size={208}
                   state={exploded ? "thinking" : "listening"}
                   mood="amber"
                   enableZoom

@@ -535,6 +535,8 @@ export const NO_COPY_MODULES: Record<string, string> = {
   "components/ui/page-skeleton.tsx": "the loading placeholder: grey blocks, no text",
   "components/ui/key-lattice-field.tsx": "purely decorative geometric canvas (aria-hidden): no text",
   "components/ui/key-sigil-seal.tsx": "purely decorative sacred geometry SVG sigil (aria-hidden): no text",
+  "components/ui/key-hologram-entity.tsx": "purely decorative 4D holographic entity canvas (aria-hidden): no text",
+  "components/ui/key-hologram-3d-lazy.tsx": "purely decorative lazy 3D holographic spirit orb (aria-hidden): no text",
   "components/ui/magnetic-surface.tsx": "3D magnetic specular glass wrapper: no text",
   "lib/sensory/sensory-engine.ts": "haptic and Web Audio feedback primitives: no text a page shows",
 };
