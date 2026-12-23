@@ -93,6 +93,48 @@ export function projectVec5To3D(
 }
 
 /**
+ * Exact 32 canonical C60 Fullerene (Truncated Icosahedron) dual face centers on the unit sphere:
+ *  - 12 icosahedral pentagon centers: cyclic permutations of (0, ±1, ±φ)
+ *  - 20 dodecahedral hexagon centers: (±1, ±1, ±1) + cyclic permutations of (0, ±1/φ, ±φ)
+ * Used by the Geodesic Rift Dome GLSL shader to sculpt mathematically exact hexagonal &
+ * pentagonal liquid-glass Fullerene ribs in 360° 3D space.
+ */
+export function fullerene32FaceCenters(): readonly Vec3[] {
+  const norm = (x: number, y: number, z: number): Vec3 => {
+    const l = Math.hypot(x, y, z) || 1;
+    return [x / l, y / l, z / l];
+  };
+  const pts: Vec3[] = [];
+  const invPhi = 1 / PHI;
+
+  // 12 icosahedron vertices (pentagon centers)
+  for (const s1 of [-1, 1]) {
+    for (const s2 of [-1, 1]) {
+      pts.push(norm(0, s1, s2 * PHI));
+      pts.push(norm(s1, s2 * PHI, 0));
+      pts.push(norm(s2 * PHI, 0, s1));
+    }
+  }
+  // 8 cube vertices (part of 20 dodecahedron hexagon centers)
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        pts.push(norm(sx, sy, sz));
+      }
+    }
+  }
+  // 12 golden rectangle vertices (remaining 12 dodecahedron hexagon centers)
+  for (const s1 of [-1, 1]) {
+    for (const s2 of [-1, 1]) {
+      pts.push(norm(0, s1 * invPhi, s2 * PHI));
+      pts.push(norm(s1 * invPhi, s2 * PHI, 0));
+      pts.push(norm(s2 * PHI, 0, s1 * invPhi));
+    }
+  }
+  return pts;
+}
+
+/**
  * Exact 12 equidistant 3D Cuboctahedron (Vector Equilibrium / D3 root lattice) vertices:
  * all permutations of (0, ±1, ±1) normalized to exact radius R.
  * This is the true 3D generalization of the 2D Seed of Life — 12 spheres kissing/intersecting

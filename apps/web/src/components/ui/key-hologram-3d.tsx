@@ -26,6 +26,7 @@ import {
   PENTERACT_VERTS,
   PHI,
   cuboctahedralSpherePositions,
+  fullerene32FaceCenters,
   projectVec5To3D,
   rotateVec5,
 } from "@/lib/key-avatar/key-geometry-math";
@@ -112,6 +113,420 @@ function writeStrutMatrix(
   dummy.quaternion.copy(quat);
   dummy.scale.set(radius, len, radius);
   dummy.updateMatrix();
+}
+
+/**
+ * Version 4 ("5D Dimensional Rift") — Layered Wavy Iridescent 5D Soul Keyhole Shader.
+ * Pure pitch-black keyhole void with razor-thin ivory border, radiating 6-8 concentric
+ * undulating, flickering 5D dimensional waves in ivory, warm gold, ultraviolet & electric teal.
+ */
+function createDimensionalRiftKeyholeMaterial(
+  palette: KeyAvatarPaletteConfig,
+  sing: KeyAvatarSingularityConfig,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+      uCore: { value: new THREE.Color(palette.core) },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uMelt: { value: sing.meltAmount },
+      uCorona: { value: sing.coronaIntensity },
+      uAudio: { value: 0 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uMelt;
+      uniform float uCorona;
+      uniform float uAudio;
+      varying vec2 vUv;
+
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      float sdTrapezoid(vec2 p, float r1, float r2, float he) {
+        vec2 k1 = vec2(r2, he);
+        vec2 k2 = vec2(r2 - r1, 2.0 * he);
+        p.x = abs(p.x);
+        vec2 ca = vec2(p.x - min(p.x, (p.y < 0.0) ? r1 : r2), abs(p.y) - he);
+        vec2 cb = p - k1 + k2 * clamp(dot(k1 - p, k2) / dot(k2, k2), 0.0, 1.0);
+        float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
+        return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
+      }
+
+      float sdKeyhole(vec2 p) {
+        float head = length(p - vec2(0.0, 0.16)) - 0.19;
+        float stem = sdTrapezoid(p - vec2(0.0, -0.16), 0.145, 0.078, 0.245);
+        return smin(head, stem, 0.036);
+      }
+
+      void main() {
+        vec2 p = (vUv - 0.5) * 2.2;
+        float r = length(p);
+        float angle = atan(p.y, p.x);
+        float t = uTime * (1.0 + uAudio * 1.2);
+
+        float baseD = sdKeyhole(p);
+        float insideMask = 1.0 - smoothstep(-0.008, 0.006, baseD);
+
+        // Razor-thin luminous ivory outline hugging the pitch-black keyhole void
+        float borderLine = exp(-abs(baseD) * 95.0) * 1.4;
+
+        // Concentric undulating 5D dimensional waves rippling outward from the keyhole contour
+        float outerD = max(0.0, baseD);
+        float w1 = sin(angle * 6.0 + t * 2.1 + outerD * 9.0) * 0.032 * (0.6 + uMelt);
+        float w2 = cos(angle * 10.0 - t * 2.9 - outerD * 14.0) * 0.018 * (0.6 + uMelt);
+        float w3 = sin(angle * 4.0 - t * 1.4) * 0.024 * (0.5 + uMelt);
+        float warpedD = outerD + w1 + w2 + w3;
+
+        // Layered harmonic standing-wave ribbons (6-8 luminous undulating contours!)
+        float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 54.0 - t * 3.8)), 7.0);
+        float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.3 + w3) * 42.0 - t * 2.9 + 1.5)), 6.0);
+        float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.7) * 68.0 - t * 4.6 + 3.1)), 8.0);
+
+        float radialEnv = exp(-outerD * 3.4) * smoothstep(0.0, 0.03, outerD);
+        float flicker = 0.9 + 0.1 * sin(t * 6.4 + angle * 3.0);
+
+        // Iridescent 5D palette: ivory-gold inner ripples -> ultraviolet mid -> electric teal outer aura
+        vec3 colA = mix(uIvory, uCore, clamp(outerD * 2.4, 0.0, 1.0));
+        vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(angle * 2.0 + t * 0.9 + outerD * 5.0), 0.0, 1.0));
+        vec3 colC = mix(uSecondary, uPrimary, clamp(outerD * 2.0, 0.0, 1.0));
+
+        vec3 waves = (
+          colA * ribbonA * 1.35 +
+          colB * ribbonB * 1.15 +
+          colC * ribbonC * 0.85 +
+          colB * 0.24 * exp(-outerD * 4.2)
+        ) * radialEnv * flicker * uCorona;
+
+        vec3 light = uIvory * borderLine + waves;
+        float edgeFade = 1.0 - smoothstep(0.72, 1.02, r);
+        light *= edgeFade;
+
+        vec3 finalCol = mix(light, vec3(0.0, 0.0, 0.0), insideMask);
+        float glowAlpha = clamp(length(light) * 0.88, 0.0, 0.96);
+        float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
+
+        if (finalAlpha < 0.004) discard;
+        gl_FragColor = vec4(finalCol, finalAlpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Sculpted Liquid-Obsidian C60 Fullerene Geodesic Glass Shell Shader.
+ * Evaluates exact spherical Voronoi distance against all 32 canonical truncated-icosahedron
+ * face centers (12 pentagons + 20 hexagons) to render smooth, glossy, unbroken dark-silver
+ * crystal ribs with transparent glass windows & zero Z-fighting!
+ */
+function createFullereneGlassDomeMaterial(
+  palette: KeyAvatarPaletteConfig,
+  tintOpacity: number,
+): THREE.ShaderMaterial {
+  const centers = fullerene32FaceCenters().map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uDomeTint: { value: new THREE.Color(palette.dome) },
+      uOpacity: { value: tintOpacity },
+      uCenters: { value: centers },
+    },
+    vertexShader: `
+      varying vec3 vLocalDir;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        vLocalDir = normalize(position);
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mvPos.xyz);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uIvory;
+      uniform vec3 uDomeTint;
+      uniform float uOpacity;
+      uniform vec3 uCenters[32];
+      varying vec3 vLocalDir;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+
+      void main() {
+        vec3 p = normalize(vLocalDir);
+        vec3 n = normalize(vNormal);
+        vec3 v = normalize(vViewDir);
+        float ndv = abs(dot(n, v));
+
+        // Exact spherical Voronoi over all 32 C60 Fullerene centers
+        float max1 = -2.0;
+        float max2 = -2.0;
+        for (int i = 0; i < 32; i++) {
+          float d = dot(p, uCenters[i]);
+          if (d > max1) {
+            max2 = max1;
+            max1 = d;
+          } else if (d > max2) {
+            max2 = d;
+          }
+        }
+
+        // Exact distance to hexagonal/pentagonal cell border (smoothly rounded liquid-glass rib!)
+        float borderGap = max1 - max2;
+        float ribMask = 1.0 - smoothstep(0.018, 0.068, borderGap);
+        float ribBevel = exp(-pow((borderGap - 0.022) * 58.0, 2.0));
+
+        // Glossy studio glass reflections & outer Fresnel rim
+        vec3 keyLightDir = normalize(vec3(0.45, 0.78, 0.55));
+        vec3 rimLightDir = normalize(vec3(-0.6, -0.3, 0.7));
+        vec3 h1 = normalize(keyLightDir + v);
+        vec3 h2 = normalize(rimLightDir + v);
+        float spec1 = pow(max(0.0, dot(n, h1)), 28.0);
+        float spec2 = pow(max(0.0, dot(n, h2)), 18.0);
+        float fresnel = pow(1.0 - ndv, 3.2);
+
+        // Subtle iridescent sheen from the 5D core reflecting along the glass ribs
+        float shimmer = 0.5 + 0.5 * sin(p.y * 4.0 - uTime * 1.1 + atan(p.z, p.x) * 3.0);
+        vec3 coreReflect = mix(uPrimary, uSecondary, shimmer);
+
+        // Obsidian-silver glass rib body + crisp chrome/crystal specular highlights
+        vec3 ribColor = mix(vec3(0.14, 0.16, 0.2), uDomeTint * 0.78, fresnel * 0.65)
+          + uIvory * (spec1 * 0.95 + ribBevel * 0.55)
+          + coreReflect * (spec2 * 0.45 + fresnel * 0.35);
+
+        // Crystal-clear cell window with subtle glossy glass reflection
+        vec3 windowColor = mix(vec3(0.03, 0.035, 0.045), uDomeTint * 0.45, fresnel)
+          + uIvory * spec1 * 0.38
+          + coreReflect * fresnel * 0.22;
+
+        vec3 finalCol = mix(windowColor, ribColor, ribMask);
+        float windowAlpha = clamp(0.04 + fresnel * 0.28 + spec1 * 0.25, 0.0, 0.42);
+        float ribAlpha = clamp(0.55 + uOpacity * 0.42 + fresnel * 0.2, 0.0, 0.94);
+        float finalAlpha = mix(windowAlpha, ribAlpha, ribMask);
+
+        gl_FragColor = vec4(finalCol, finalAlpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Version 4 ("5D Dimensional Rift") True 3D Interactive Assembly:
+ *  - Outer Sculpted C60 Fullerene Liquid-Obsidian Geodesic Glass Dome
+ *  - Dedicated Inner Pristine Optical-Glass Spheroid Sanctum
+ *  - Continuously Animated Layered Wavy Iridescent 5D Soul Black-Hole Keyhole at (0,0,0)
+ *  - 6 Quiet Pinpoint Deep-Space Sentinel Stars
+ */
+function GeodesicRiftAssembly({
+  palette,
+  sing,
+  domeCfg,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+  onClickSentinel,
+}: {
+  palette: KeyAvatarPaletteConfig;
+  sing: KeyAvatarSingularityConfig;
+  domeCfg: KeyAvatarDomeConfig;
+  explodeSpread: number;
+  explodeRef: React.MutableRefObject<number>;
+  audioEnergyRef: React.MutableRefObject<number>;
+  hot: boolean;
+  onClickPortal: () => void;
+  onHoverPortal: (hovered: boolean) => void;
+  onClickSentinel: (organ: KeyOrganId) => void;
+}) {
+  const outerDomeRef = useRef<THREE.Mesh | null>(null);
+  const innerSanctumRef = useRef<THREE.Mesh | null>(null);
+  const keyholePlaneRef = useRef<THREE.Mesh | null>(null);
+  const sentinelHaloRef = useRef<THREE.Group | null>(null);
+
+  const keyholeMat = useMemo(
+    () => createDimensionalRiftKeyholeMaterial(palette, sing),
+    [palette, sing],
+  );
+  const fullereneMat = useMemo(
+    () => createFullereneGlassDomeMaterial(palette, sing.glassTintOpacity),
+    [palette, sing.glassTintOpacity],
+  );
+  const innerGlassMat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.FrontSide,
+        uniforms: {
+          uIvory: { value: new THREE.Color(palette.ivory) },
+          uSecondary: { value: new THREE.Color(palette.secondary) },
+          uPrimary: { value: new THREE.Color(palette.primary) },
+        },
+        vertexShader: `
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          void main() {
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vNormal = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mvPos.xyz);
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uIvory;
+          uniform vec3 uSecondary;
+          uniform vec3 uPrimary;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          void main() {
+            vec3 n = normalize(vNormal);
+            vec3 v = normalize(vViewDir);
+            float ndv = abs(dot(n, v));
+            float rim = pow(1.0 - ndv, 3.6);
+            vec3 lDir = normalize(vec3(0.35, 0.85, 0.5));
+            float spec = pow(max(0.0, dot(n, normalize(lDir + v))), 32.0);
+            vec3 col = mix(uSecondary, uIvory, clamp(rim * 0.8 + spec, 0.0, 1.0)) + uPrimary * rim * 0.25;
+            float alpha = clamp(rim * 0.65 + spec * 0.55 + 0.04, 0.0, 0.78);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `,
+      }),
+    [palette.ivory, palette.secondary, palette.primary],
+  );
+
+  const outerR = domeCfg.radius * 0.98;
+  const innerR = domeCfg.radius * 0.6;
+
+  useFrame((clockState) => {
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (keyholePlaneRef.current) {
+      keyholePlaneRef.current.quaternion.copy(clockState.camera.quaternion);
+      const portalScale = sing.lensingRadius * (hot ? 1.06 : 1.0) * (1 + ex * 0.14 + audio * 0.08);
+      keyholePlaneRef.current.scale.setScalar(portalScale);
+      const mat = keyholePlaneRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial) {
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uAudio.value = audio;
+      }
+    }
+
+    if (outerDomeRef.current) {
+      outerDomeRef.current.rotation.y = t * domeCfg.rotationSpeed * 1.15;
+      outerDomeRef.current.rotation.x = Math.sin(t * 0.22) * 0.18;
+      outerDomeRef.current.scale.setScalar(1 + ex * 0.34);
+      const mat = outerDomeRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial) {
+        mat.uniforms.uTime.value = t;
+      }
+    }
+
+    if (innerSanctumRef.current) {
+      innerSanctumRef.current.rotation.y = -t * domeCfg.rotationSpeed * 0.65;
+      innerSanctumRef.current.scale.setScalar(1 + ex * 0.16);
+    }
+
+    if (sentinelHaloRef.current) {
+      sentinelHaloRef.current.rotation.y = -t * 0.09;
+      sentinelHaloRef.current.scale.setScalar(1 + ex * 0.22);
+    }
+  });
+
+  return (
+    <group>
+      {/* 1. EPICENTER: Layered Wavy Iridescent 5D Dimensional-Wave Black-Hole Keyhole */}
+      <mesh
+        ref={keyholePlaneRef}
+        material={keyholeMat}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          onHoverPortal(true);
+          fireSensory("detent");
+        }}
+        onPointerOut={() => onHoverPortal(false)}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClickPortal();
+        }}
+      >
+        <planeGeometry args={[1.9, 1.9]} />
+      </mesh>
+
+      {/* 2. DEDICATED INNER OPTICAL-GLASS SPHEROID SANCTUM */}
+      {domeCfg.enabled && (
+        <mesh ref={innerSanctumRef} material={innerGlassMat}>
+          <sphereGeometry args={[innerR, 48, 48]} />
+        </mesh>
+      )}
+
+      {/* 3. OUTER SCULPTED C60 FULLERENE OBSIDIAN-GLASS GEODESIC DOME */}
+      {domeCfg.enabled && (
+        <mesh ref={outerDomeRef} material={fullereneMat}>
+          <sphereGeometry args={[outerR, 64, 64]} />
+        </mesh>
+      )}
+
+      {/* 4. SIX QUIET DEEP-SPACE PINPOINT SENTINEL STARS */}
+      <group ref={sentinelHaloRef}>
+        {ORGAN_CYCLE.map((organ, idx) => {
+          const a = (idx * Math.PI) / 3 + Math.PI / 6;
+          const sr = domeCfg.radius * 1.24;
+          return (
+            <group
+              key={organ}
+              position={[Math.cos(a) * sr, Math.sin(a) * sr, (idx % 2 === 0 ? 1 : -1) * 0.22]}
+              onClick={(e) => {
+                e.stopPropagation();
+                onClickSentinel(organ);
+              }}
+            >
+              <mesh>
+                <sphereGeometry args={[0.04, 14, 14]} />
+                <meshStandardMaterial
+                  color={palette.ivory}
+                  emissive={palette.core}
+                  emissiveIntensity={2.5}
+                  toneMapped={false}
+                />
+              </mesh>
+            </group>
+          );
+        })}
+      </group>
+    </group>
+  );
 }
 
 /**
@@ -1168,7 +1583,20 @@ export function KeySpiritCoreGroup({
       )}
 
       <group ref={hoverRootRef}>
-        {config.renderStyle === "singularity-door" ? (
+        {config.renderStyle === "geodesic-rift" ? (
+          <GeodesicRiftAssembly
+            palette={palette}
+            sing={config.singularity}
+            domeCfg={config.dome}
+            explodeSpread={config.stage.explodeSpread}
+            explodeRef={explodeRef}
+            audioEnergyRef={audioEnergyRef}
+            hot={hovered === "nucleus"}
+            onClickPortal={() => handleOrganClick("nucleus")}
+            onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
+            onClickSentinel={(organ) => handleOrganClick(organ)}
+          />
+        ) : config.renderStyle === "singularity-door" ? (
           <SingularityVaultDoorAssembly
             palette={palette}
             sing={config.singularity}

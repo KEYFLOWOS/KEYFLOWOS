@@ -670,20 +670,34 @@ export function KeyAvatarStudio() {
 
             {tab === "portal" && (
               <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-1.5 pb-1">
+                <div className="grid grid-cols-3 gap-1.5 pb-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      fireSensory("rune");
+                      patch((c) => ({ ...c, renderStyle: "geodesic-rift" }));
+                    }}
+                    className={`rounded-xl px-2 py-2 text-[10px] font-semibold transition-all ${
+                      config.renderStyle === "geodesic-rift"
+                        ? "bg-violet-500 text-white shadow-sm"
+                        : "border border-white/[0.08] bg-white/[0.03] text-white/70 hover:text-white"
+                    }`}
+                  >
+                    5D Rift Dome
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
                       fireSensory("rune");
                       patch((c) => ({ ...c, renderStyle: "singularity-door" }));
                     }}
-                    className={`rounded-xl px-2.5 py-2 text-[11px] font-semibold transition-all ${
+                    className={`rounded-xl px-2 py-2 text-[10px] font-semibold transition-all ${
                       config.renderStyle === "singularity-door"
                         ? "bg-[hsl(24_95%_53%)] text-white shadow-sm"
                         : "border border-white/[0.08] bg-white/[0.03] text-white/70 hover:text-white"
                     }`}
                   >
-                    Black-Hole Door
+                    13-Sphere
                   </button>
                   <button
                     type="button"
@@ -691,17 +705,17 @@ export function KeyAvatarStudio() {
                       fireSensory("rune");
                       patch((c) => ({ ...c, renderStyle: "electric-lotus" }));
                     }}
-                    className={`rounded-xl px-2.5 py-2 text-[11px] font-semibold transition-all ${
+                    className={`rounded-xl px-2 py-2 text-[10px] font-semibold transition-all ${
                       config.renderStyle === "electric-lotus"
                         ? "bg-[hsl(173_60%_42%)] text-white shadow-sm"
                         : "border border-white/[0.08] bg-white/[0.03] text-white/70 hover:text-white"
                     }`}
                   >
-                    Electric Lotus 5D
+                    Lotus 5D
                   </button>
                 </div>
 
-                {config.renderStyle === "singularity-door" ? (
+                {config.renderStyle === "geodesic-rift" || config.renderStyle === "singularity-door" ? (
                   <>
                     <SliderRow
                       label="Keyhole Molten Warp"

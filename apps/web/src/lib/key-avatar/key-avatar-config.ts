@@ -81,7 +81,7 @@ export interface KeyAvatarConstellationConfig {
   wireframeOpacity: number;
 }
 
-export type KeyAvatarRenderStyle = "singularity-door" | "electric-lotus";
+export type KeyAvatarRenderStyle = "geodesic-rift" | "singularity-door" | "electric-lotus";
 
 export interface KeyAvatarSingularityConfig {
   meltAmount: number;
@@ -145,21 +145,21 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "v3-magnetic-event-horizon",
-  renderStyle: "singularity-door",
+  presetId: "v4-5d-dimensional-rift",
+  renderStyle: "geodesic-rift",
   useCustomPalette: true,
   palette: {
-    primary: "#ff9b2e",
-    secondary: "#14f0dc",
-    core: "#fff099",
-    ivory: "#f5feff",
-    dome: "#ffd899",
+    primary: "#c084fc",
+    secondary: "#22e6dc",
+    core: "#ffe89e",
+    ivory: "#f8fafc",
+    dome: "#cbd5e1",
   },
   singularity: {
-    meltAmount: 0.62,
-    coronaIntensity: 1.75,
-    lensingRadius: 1.22,
-    glassTintOpacity: 0.44,
+    meltAmount: 0.68,
+    coronaIntensity: 1.55,
+    lensingRadius: 1.24,
+    glassTintOpacity: 0.52,
   },
   dome: {
     enabled: true,
@@ -229,37 +229,32 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
-    id: "v3-magnetic-event-horizon",
-    name: "Version 3 — Magnetic Event Horizon",
-    tagline: "Swirling electric-cyan & molten-gold ferrofluid soul keyhole inside ray-traced 13-sphere crystal dome",
+    id: "v4-5d-dimensional-rift",
+    name: "Version 4 — 5D Dimensional Rift",
+    tagline: "Sculpted C60 Fullerene glass dome · Inner crystal sanctum · Layered wavy iridescent 5D soul keyhole",
     config: DEFAULT_KEY_AVATAR_CONFIG,
   },
   {
-    id: "v4-5d-dimensional-rift",
-    name: "Version 4 — 5D Dimensional Rift",
-    tagline: "Ultraviolet-gold, ivory & electric-teal flickering 5D phase-echo keyhole inside obsidian crystal dome",
+    id: "v3-magnetic-event-horizon",
+    name: "Version 3 — Magnetic Event Horizon",
+    tagline: "Swirling electric-cyan & molten-gold ferrofluid soul keyhole inside ray-traced 13-sphere crystal dome",
     config: {
       ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "v4-5d-dimensional-rift",
+      presetId: "v3-magnetic-event-horizon",
       renderStyle: "singularity-door",
       useCustomPalette: true,
       palette: {
-        primary: "#c084fc",
+        primary: "#ff9b2e",
         secondary: "#14f0dc",
-        core: "#fde047",
-        ivory: "#faf5ff",
-        dome: "#ddd6fe",
+        core: "#fff099",
+        ivory: "#f5feff",
+        dome: "#ffd899",
       },
       singularity: {
-        meltAmount: 0.72,
-        coronaIntensity: 1.88,
-        lensingRadius: 1.26,
-        glassTintOpacity: 0.48,
-      },
-      stage: {
-        ...DEFAULT_KEY_AVATAR_CONFIG.stage,
-        bloomIntensity: 0.56,
-        bloomThreshold: 1.02,
+        meltAmount: 0.62,
+        coronaIntensity: 1.75,
+        lensingRadius: 1.22,
+        glassTintOpacity: 0.44,
       },
     },
   },
@@ -331,7 +326,9 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
         ? partial.presetId.slice(0, 64)
         : d.presetId,
     renderStyle:
-      partial.renderStyle === "electric-lotus" || partial.renderStyle === "singularity-door"
+      partial.renderStyle === "geodesic-rift" ||
+      partial.renderStyle === "electric-lotus" ||
+      partial.renderStyle === "singularity-door"
         ? partial.renderStyle
         : d.renderStyle,
     useCustomPalette: Boolean(partial.useCustomPalette),
