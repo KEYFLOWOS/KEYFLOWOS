@@ -24,6 +24,8 @@ const VALID_PROVIDERS = new Set([
   'kimi',
   'google',
   'native',
+  'ollama',
+  'openrouter',
   'opensource',
 ]);
 

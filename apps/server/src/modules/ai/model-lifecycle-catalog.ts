@@ -78,6 +78,8 @@ export const MODEL_LIFECYCLE_CATALOG: readonly ModelLifecycleEntry[] = Object.fr
 
   // Infrastructure / self-hosted routes
   unverified('native', 'native-llm'),
+  unverified('ollama', 'llama-3.1-70b'),
+  unverified('openrouter', 'llama-3.1-70b'),
   unverified('opensource', 'llama-3.1-70b'),
 ]);
 
