@@ -229,7 +229,7 @@ function DomainClusterNode({
               fireSensory("rune");
               onSelectDomain(domain.id);
             }}
-            className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide backdrop-blur-xl transition-all ${
+            className={`pointer-events-auto whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide backdrop-blur-xl transition-all ${
               isFocused
                 ? "border-white/40 bg-black/80 text-white shadow-lg"
                 : isDimmed
@@ -288,7 +288,7 @@ function DomainClusterNode({
                       fireSensory("confirm");
                       onSelectSub(sub);
                     }}
-                    className={`whitespace-nowrap rounded-lg border px-2 py-0.5 text-[10px] font-medium backdrop-blur-xl transition-all ${
+                    className={`pointer-events-auto whitespace-nowrap rounded-lg border px-2 py-0.5 text-[10px] font-medium backdrop-blur-xl transition-all ${
                       isSelected
                         ? "border-white/50 bg-[hsl(24_95%_53%/0.92)] text-white shadow-md"
                         : "border-white/20 bg-black/80 text-white/90 hover:border-white/45"
