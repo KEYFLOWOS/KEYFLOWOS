@@ -46,6 +46,7 @@ import {
   type CreateContractInput,
   type ExtractContractTermsInput,
 } from "@/lib/api/contracts";
+import { ContractRiskScreenerPanel } from "./contract-risk-screener-panel";
 
 const STATUS_OPTIONS = [
   { value: "", label: "All statuses" },
@@ -428,6 +429,8 @@ export default function ContractsPage() {
           </>
         )}
       </div>
+
+      <ContractRiskScreenerPanel />
 
       <SideSheet
         open={sheetMode !== null}
