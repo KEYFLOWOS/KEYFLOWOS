@@ -573,4 +573,52 @@ export class GenomeRecommendationOutcomeService {
       checkedAt: new Date().toISOString(),
     };
   }
+
+  /**
+   * Wave D3 — Automated outcome learning window sweep.
+   * Finds accepted/applied recommendation outcomes whose observation window has elapsed
+   * (`observedAt === null` and `decidedAt <= now - windowDays`), closes each via
+   * `closeObservationWindow()` (which feeds `impactScore` into `GenomeOutcomeLearningService`),
+   * and returns bounded counts without throwing on individual window failures.
+   */
+  async closeDueObservationWindows(
+    businessId: string,
+    defaultWindowDays = 7,
+    maxPerRun = 20,
+  ): Promise<{ checked: number; closed: number; failed: number }> {
+    const windowDays = Math.max(1, Math.min(90, Math.trunc(defaultWindowDays)));
+    const cutoff = new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000);
+
+    const dueOutcomes = await this.prisma.client.genomeRecommendationOutcome.findMany({
+      where: {
+        businessId,
+        decision: { in: ['ACCEPTED', 'APPLIED'] },
+        observedAt: null,
+        decidedAt: { lte: cutoff },
+      },
+      orderBy: { decidedAt: 'asc' },
+      take: Math.max(1, Math.min(50, maxPerRun)),
+      select: { id: true },
+    });
+
+    let closed = 0;
+    let failed = 0;
+    for (const row of dueOutcomes) {
+      try {
+        await this.closeObservationWindow({
+          businessId,
+          outcomeId: row.id,
+        });
+        closed += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+
+    return {
+      checked: dueOutcomes.length,
+      closed,
+      failed,
+    };
+  }
 }

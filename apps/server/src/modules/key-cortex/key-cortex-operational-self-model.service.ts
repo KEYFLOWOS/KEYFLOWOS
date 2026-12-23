@@ -282,4 +282,45 @@ export class KeyCortexOperationalSelfModelService {
       generatedAt: new Date().toISOString(),
     };
   }
+
+  /**
+   * Wave D3 — Compact, bounded, request-safe text summary of KEY's live Operational
+   * Self-Model plus top matched `.agents/skills` entries for a turn query.
+   */
+  async renderCompactSummary(
+    businessId: string,
+    userId?: string,
+    query?: string,
+  ): Promise<string> {
+    const model = await this.build(businessId, userId);
+    const { matchSkillsForQuery, formatSkillsVaultSummary } = await import(
+      '../../core/ai/skills-vault.loader'
+    );
+    const lines: string[] = [
+      `KEY Self-Model: ${model.capabilities.total} registered capabilities.`,
+    ];
+    if (model.goals && model.goals.length > 0) {
+      lines.push(
+        `Active goals (${model.goals.length}): ${model.goals.slice(0, 3).map((g) => g.title).join('; ')}.`,
+      );
+    }
+    if (model.pendingDecisions && model.pendingDecisions.length > 0) {
+      lines.push(`Pending approval decisions: ${model.pendingDecisions.length}.`);
+    }
+    if (model.metacognition) {
+      lines.push(
+        `Metacognition: actionSuccess=${Math.round(model.metacognition.actionSuccessRate * 100)}%, userApproval=${Math.round(model.metacognition.userApprovalRate * 100)}%.`,
+      );
+    }
+    const matchedSkills = query ? matchSkillsForQuery(query, 3) : [];
+    if (matchedSkills.length > 0) {
+      lines.push(
+        `Matched skills: ${matchedSkills.map((s) => `${s.name} (${s.description.slice(0, 80)})`).join(' | ')}.`,
+      );
+    } else {
+      const vaultSummary = formatSkillsVaultSummary();
+      if (vaultSummary) lines.push(`${vaultSummary}.`);
+    }
+    return lines.join('\n');
+  }
 }
