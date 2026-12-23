@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency } from "./report-types";
 import { MetricCard, DataTable, NarrativeSection, StatusBadge, ProgressBar, CollapsibleSection } from "./shared-components";
 import { RevenueProjectionChart } from "./revenue-projection-chart";
+import { SeasonalForecastPanel } from "./seasonal-forecast-panel";
 
 export function RevenueView({ report, businessId }: { report: GeneratedReport; businessId?: string | null }) {
   const router = useRouter();
@@ -109,6 +110,8 @@ export function RevenueView({ report, businessId }: { report: GeneratedReport; b
           />
         </CollapsibleSection>
       </div>
+
+      <SeasonalForecastPanel currency={m.currency} />
     </div>
   );
 }
