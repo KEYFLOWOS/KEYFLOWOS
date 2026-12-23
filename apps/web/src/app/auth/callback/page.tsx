@@ -15,6 +15,7 @@ import {
 import { apiPatch } from "@/lib/api";
 import { clearOAuthState } from "@/lib/oauth-state";
 import { getCodeVerifier, clearCodeVerifier } from "@/lib/oauth-pkce";
+import { normalizeSupabaseUrl } from "../supabase-url";
 
 /**
  * Derive (firstName, lastName) from a Supabase OAuth user_metadata payload.
@@ -99,13 +100,17 @@ function AuthCallbackInner() {
           if (!codeVerifier) {
             throw new Error("Missing PKCE verifier. Please try signing in again.");
           }
+          const supabaseBase = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
+          if (!supabaseBase) {
+            throw new Error("Failed to exchange OAuth code");
+          }
           const tokenRes = await fetch(
-            `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/token?grant_type=pkce`,
+            `${supabaseBase}/auth/v1/token?grant_type=pkce`,
             {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+                apikey: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim(),
               },
               body: JSON.stringify({ auth_code: authCode, code_verifier: codeVerifier }),
             },

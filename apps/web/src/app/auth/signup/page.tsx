@@ -31,15 +31,19 @@ import { useUsernameAvailability } from "@/hooks/use-username-availability";
 import { checkUsernameAvailability } from "@/lib/username-availability";
 import { AuthShell } from "../auth-shell";
 import { setLastAuthMethod } from "../last-auth-method";
+import { buildGoogleOAuthUrl, normalizeSupabaseUrl } from "../supabase-url";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SUPABASE_URL = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
-/** Placeholder env values (your-project.supabase.co) would navigate the user into a dead end. */
-const SUPABASE_CONFIGURED = !!SUPABASE_URL && !SUPABASE_URL.includes("your-project");
+/** Validated Supabase URL required before enabling OAuth UI. */
+const SUPABASE_CONFIGURED = Boolean(SUPABASE_URL);
 
-async function signUpWithGoogle() {
-  if (!SUPABASE_CONFIGURED || !SUPABASE_URL) return;
+async function signUpWithGoogle(onError?: (msg: string) => void) {
+  if (!SUPABASE_CONFIGURED || !SUPABASE_URL) {
+    onError?.("Sign up failed. Please try again.");
+    return;
+  }
   fireSensory("tap");
   setLastAuthMethod("google");
   const origin = typeof window !== "undefined" ? window.location.origin : SITE_URL;
@@ -54,12 +58,17 @@ async function signUpWithGoogle() {
   storeCodeVerifier(codeVerifier);
   const codeChallenge = await generateCodeChallenge(codeVerifier);
 
-  const url = new URL(`${SUPABASE_URL.replace(/\/$/, "")}/auth/v1/authorize`);
-  url.searchParams.set("provider", "google");
-  url.searchParams.set("redirect_to", redirectTo);
-  url.searchParams.set("code_challenge", codeChallenge);
-  url.searchParams.set("code_challenge_method", "S256");
-  window.location.href = url.toString();
+  const authUrl = buildGoogleOAuthUrl({
+    supabaseUrl: SUPABASE_URL,
+    redirectTo,
+    codeChallenge,
+  });
+  if (!authUrl) {
+    fireSensory("warning");
+    onError?.("Sign up failed. Please try again.");
+    return;
+  }
+  window.location.href = authUrl;
 }
 
 // P319 R3: matches server PasswordPolicyService (12+ chars, a letter, and a number).
@@ -364,7 +373,7 @@ export default function AuthSignup() {
               <>
                 <button
                   type="button"
-                  onClick={signUpWithGoogle}
+                  onClick={() => void signUpWithGoogle(setError)}
                   suppressHydrationWarning
                   className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm bg-white text-gray-800 hover:bg-gray-100 transition-colors shadow-sm"
                 >
