@@ -43,8 +43,17 @@ export class SupabaseAdminService {
   }
 
   private getUrl(): string | null {
-    const v = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-    return v.length > 0 ? v : null;
+    const raw = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+    if (!raw) return null;
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Preserve trimmed value if a non-URL test stub is supplied.
+    }
+    return raw.replace(/\/+$/, '');
   }
 
   private getServiceRoleKey(): string | null {

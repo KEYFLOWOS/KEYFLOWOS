@@ -330,7 +330,13 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   //                    limited per IP, and every FAILED exchange is audited
   //                    (successes are once-an-hour routine and would bury the
   //                    ledger; a failure is what a replayed token looks like).
-  'modules/identity/identity.controller.ts': 12,
+  //   magic-link       12 -> 13 (PR #1074): POST /identity/magic-link, server-
+  //                    proxied passwordless sign-in link. Necessarily
+  //                    unauthenticated (the user is signing in). Rate limited per
+  //                    IP and per email, validates redirectTo against
+  //                    allowedCorsOrigins(), and returns an identical body for
+  //                    known and unknown addresses so it cannot enumerate accounts.
+  'modules/identity/identity.controller.ts': 13,
   'modules/lead-forms/lead-forms.controller.ts': 1,
   'modules/livekit/livekit.controller.ts': 1,
   'modules/marketplace/marketplace-public.controller.ts': 1,

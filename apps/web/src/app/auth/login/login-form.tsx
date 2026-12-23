@@ -35,6 +35,8 @@ import { AuthShell } from "../auth-shell";
 import { setLastAuthMethod, useLastAuthMethod } from "../last-auth-method";
 import { buildGoogleOAuthUrl, normalizeSupabaseUrl } from "../supabase-url";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
+import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 const SUPABASE_URL = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
@@ -288,6 +290,14 @@ export default function LoginForm() {
       subtitle="The AI-powered operating system built for Caribbean businesses."
     >
       <div className="text-center mb-6">
+        <div className="flex justify-center mb-3">
+          <KeySigilSeal
+            size={48}
+            mood={showInboxConfirmation ? "emerald" : mode === "magic" ? "teal" : "amber"}
+            unlockedCount={showInboxConfirmation ? 1 : 0}
+            totalLocks={showInboxConfirmation ? 1 : 0}
+          />
+        </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[hsl(30_20%_98%)]">
           {heading}
         </h1>
@@ -296,7 +306,10 @@ export default function LoginForm() {
         </p>
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[hsl(20_12%_7%/0.9)] backdrop-blur-2xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+      <MagneticSurface
+        maxTilt={2.5}
+        className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[hsl(20_12%_7%/0.9)] backdrop-blur-2xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]"
+      >
         <div
           aria-hidden="true"
           className="h-px w-full bg-gradient-to-r from-transparent via-[hsl(24_95%_55%/0.5)] to-transparent"
@@ -537,7 +550,7 @@ export default function LoginForm() {
             )}
           </form>
         )}
-      </div>
+      </MagneticSurface>
     </AuthShell>
   );
 }

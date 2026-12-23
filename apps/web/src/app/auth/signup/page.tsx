@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
   Mail,
   Lock,
@@ -32,7 +32,9 @@ import { checkUsernameAvailability } from "@/lib/username-availability";
 import { AuthShell } from "../auth-shell";
 import { setLastAuthMethod } from "../last-auth-method";
 import { buildGoogleOAuthUrl, normalizeSupabaseUrl } from "../supabase-url";
-import { fireSensory } from "@/lib/sensory/sensory-engine";
+import { fireSensory, playRuneChime } from "@/lib/sensory/sensory-engine";
+import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 const SUPABASE_URL = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
@@ -119,6 +121,16 @@ export default function AuthSignup() {
   const passwordChecks = useMemo(() => PW_RULES.map((r) => r.test(password)), [password]);
   const passwordStrength = passwordChecks.filter(Boolean).length;
   const passwordValid = passwordChecks.every(Boolean);
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const runeLocksUnlocked = (emailValid ? 1 : 0) + passwordStrength;
+  const prevRuneLocksRef = useRef(0);
+
+  useEffect(() => {
+    if (runeLocksUnlocked > prevRuneLocksRef.current) {
+      playRuneChime(runeLocksUnlocked - 1);
+    }
+    prevRuneLocksRef.current = runeLocksUnlocked;
+  }, [runeLocksUnlocked]);
 
   useEffect(() => {
     if (resendCooldownSec <= 0) return;
@@ -289,6 +301,14 @@ export default function AuthSignup() {
       subtitle="Bookings, invoices, payments and customers in one place, with a guided setup."
     >
       <div className="text-center mb-6">
+        <div className="flex justify-center mb-3">
+          <KeySigilSeal
+            size={48}
+            mood={pendingVerification || runeLocksUnlocked === 4 ? "emerald" : "amber"}
+            unlockedCount={pendingVerification ? 4 : runeLocksUnlocked}
+            totalLocks={4}
+          />
+        </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[hsl(30_20%_98%)]">
           {pendingVerification ? "Check your inbox" : "Create your account"}
         </h1>
@@ -304,7 +324,10 @@ export default function AuthSignup() {
         )}
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[hsl(20_12%_7%/0.9)] backdrop-blur-2xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+      <MagneticSurface
+        maxTilt={2.5}
+        className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[hsl(20_12%_7%/0.9)] backdrop-blur-2xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]"
+      >
         <div
           aria-hidden="true"
           className="h-px w-full bg-gradient-to-r from-transparent via-[hsl(24_95%_55%/0.5)] to-transparent"
@@ -604,7 +627,7 @@ export default function AuthSignup() {
             </p>
           </form>
         )}
-      </div>
+      </MagneticSurface>
     </AuthShell>
   );
 }

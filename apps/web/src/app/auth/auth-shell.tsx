@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BarChart3, Bot, Layers, ShieldCheck, Users } from "lucide-react";
+import { BarChart3, Bot, ShieldCheck, Users } from "lucide-react";
 import { KeyLatticeField } from "@/components/ui/key-lattice-field";
+import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
 
 // P319 (D-330, D-303) & FU-L-085: strictly factual workspace summary, zero unbacked claims.
 const WORKSPACE_PILLARS = [
@@ -44,9 +45,7 @@ export function AuthShell({
       {/* Left architectural OS showcase (desktop) */}
       <div className="hidden lg:flex flex-col justify-between flex-1 relative z-10 px-12 xl:px-20 py-12 border-r border-white/[0.06] bg-gradient-to-br from-white/[0.015] via-transparent to-[hsl(173_58%_39%/0.03)]">
         <Link href="/" className="inline-flex items-center gap-3 self-start group">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] shadow-md shadow-orange-500/20 group-hover:scale-[1.03] transition-transform">
-            <Layers className="w-5 h-5 text-white" aria-hidden="true" />
-          </div>
+          <KeySigilSeal size={40} mood="amber" className="group-hover:scale-105 transition-transform" />
           <span className="text-xl font-bold tracking-tight text-[hsl(30_20%_98%)]">KeyFlowOS</span>
         </Link>
 
@@ -90,9 +89,7 @@ export function AuthShell({
         <div className="w-full max-w-[420px] animate-kf-slide-in-up animate-kf-delay-1">
           <div className="lg:hidden flex items-center gap-2.5 mb-7 justify-center">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] shadow-md shadow-orange-500/20">
-                <Layers className="w-4.5 h-4.5 text-white" aria-hidden="true" />
-              </div>
+              <KeySigilSeal size={36} mood="amber" />
               <span className="text-lg font-bold tracking-tight text-[hsl(30_20%_98%)]">KeyFlowOS</span>
             </Link>
           </div>

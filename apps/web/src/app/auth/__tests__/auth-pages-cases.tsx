@@ -534,6 +534,8 @@ export const NO_COPY_MODULES: Record<string, string> = {
   "lib/safe-redirect.ts": "where to go after sign-in: a path, never shown",
   "components/ui/page-skeleton.tsx": "the loading placeholder: grey blocks, no text",
   "components/ui/key-lattice-field.tsx": "purely decorative geometric canvas (aria-hidden): no text",
+  "components/ui/key-sigil-seal.tsx": "purely decorative sacred geometry SVG sigil (aria-hidden): no text",
+  "components/ui/magnetic-surface.tsx": "3D magnetic specular glass wrapper: no text",
   "lib/sensory/sensory-engine.ts": "haptic and Web Audio feedback primitives: no text a page shows",
 };
 /** The module an import specifier names ("@/lib/x" or a relative path), as a path under src, or null (a package). */
@@ -541,7 +543,7 @@ export function importedModule(fromFile: string, spec: string): string | null {
   const base = spec.startsWith("@/") ? join(SRC, spec.slice(2)) : spec.startsWith(".") ? join(fromFile, "..", spec) : null;
   if (!base) return null;
   for (const candidate of [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts"), join(base, "index.tsx")]) {
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return relative(SRC, candidate);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return relative(SRC, candidate).replace(/\\/g, "/");
   }
   return null;
 }

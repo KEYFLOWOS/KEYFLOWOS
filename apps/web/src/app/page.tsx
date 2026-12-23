@@ -14,6 +14,8 @@ import { HeroTypingWord } from "@/components/home/hero-typing-word";
 import { HttpsTrustBadge } from "@/components/home/https-trust-badge";
 import { KeyCommandPreview } from "@/components/home/key-command-preview";
 import { EngineBento } from "@/components/home/engine-bento";
+import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 const STATS = [
   { value: "6", label: "Core Engines" },
@@ -43,12 +45,16 @@ export default function Home() {
         />
       </div>
 
+      {/* 2026 Baseline CSS scroll-driven progress filament */}
+      <div
+        aria-hidden="true"
+        className="kf-scroll-filament fixed top-0 left-0 right-0 z-50 h-[2px] pointer-events-none bg-gradient-to-r from-[hsl(24_95%_55%)] via-[hsl(38_92%_58%)] to-[hsl(173_60%_52%)]"
+      />
+
       <nav className="sticky top-0 z-[var(--kf-z-header)] border-b border-white/[0.06] bg-[hsl(20_14%_4%/0.82)] backdrop-blur-2xl">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] shadow-md shadow-orange-500/20 group-hover:scale-[1.03] transition-transform">
-              <Layers className="w-4.5 h-4.5 text-white" aria-hidden="true" />
-            </div>
+            <KeySigilSeal size={36} mood="amber" className="group-hover:scale-105 transition-transform" />
             <span className="text-lg font-bold tracking-tight">KeyFlowOS</span>
           </Link>
           <div className="flex items-center gap-2.5 sm:gap-5">
@@ -182,9 +188,10 @@ export default function Home() {
 
         <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
           {STEPS.map(({ num, title, desc }, i) => (
-            <div
+            <MagneticSurface
               key={num}
-              className="relative overflow-hidden p-6 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.03] to-white/[0.01]"
+              maxTilt={3}
+              className="kf-scroll-unfurl relative overflow-hidden p-6 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.03] to-white/[0.01]"
             >
               <span className="font-mono text-4xl font-black bg-gradient-to-b from-[hsl(24_95%_53%/0.35)] to-transparent bg-clip-text text-transparent absolute top-4 right-5">
                 {num}
@@ -196,7 +203,7 @@ export default function Home() {
               </div>
               <h3 className="text-lg font-semibold mb-2">{title}</h3>
               <p className="text-sm text-[hsl(30_12%_58%)] leading-relaxed">{desc}</p>
-            </div>
+            </MagneticSurface>
           ))}
         </div>
       </section>

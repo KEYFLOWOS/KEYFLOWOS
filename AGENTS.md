@@ -235,3 +235,11 @@ Every session of the server lane starts the same way, without waiting for the ow
 
 This section grants nothing beyond the rest of this file: no deploy, no production access, no merge.
 If `gh` cannot read or write #273, stop and tell the owner: that is a control-channel failure.
+
+## Cross-Environment Continuity & Checkpoint Push (Anti-Lost-Work Rule)
+
+Cloud/remote agent VMs have daily time allowances and ephemeral disks; local and cloud sessions cannot read each other's unpushed working trees. To guarantee zero wasted or duplicated work:
+
+1. **Sync before editing:** Before starting or resuming work on any PR or feature branch, run `node scripts/dev/checkpoint-push.mjs --check` (or `git fetch origin <branch>`) to verify you are at the latest remote head and check for any `origin/wip/<branch>` checkpoint branch. Never re-author work that is already pushed.
+2. **Push incremental milestones:** On any multi-file or multi-step task (especially on cloud VMs), push a checkpoint after every completed vertical slice or green test milestone (`node scripts/dev/checkpoint-push.mjs --push "<milestone>"`, or `--wip-branch` if mid-refactor). Never accumulate more than ~15 minutes or ~5 modified files of unpushed work on disk.
+3. **Always push before pausing:** Before ending a turn when environment time/quota is low or handing off between cloud and local sessions, push the current state to the feature branch (or `wip/<branch>`) so the next session resumes immediately with zero lost work.

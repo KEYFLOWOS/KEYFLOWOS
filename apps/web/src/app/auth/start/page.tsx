@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, UserPlus } from "lucide-react";
 import { AuthShell } from "../auth-shell";
+import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 export default function AuthStartPage() {
   return (
@@ -10,6 +12,9 @@ export default function AuthStartPage() {
       subtitle="The AI-powered operating system built for Caribbean businesses."
     >
       <div className="text-center mb-6">
+        <div className="flex justify-center mb-3">
+          <KeySigilSeal size={48} mood="amber" />
+        </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[hsl(30_20%_98%)]">
           Begin Flow
         </h1>
@@ -18,7 +23,10 @@ export default function AuthStartPage() {
         </p>
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[hsl(20_12%_7%/0.9)] backdrop-blur-2xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+      <MagneticSurface
+        maxTilt={2.5}
+        className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[hsl(20_12%_7%/0.9)] backdrop-blur-2xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]"
+      >
         <div
           aria-hidden="true"
           className="h-px w-full bg-gradient-to-r from-transparent via-[hsl(24_95%_55%/0.5)] to-transparent"
@@ -42,7 +50,7 @@ export default function AuthStartPage() {
             New here? Create an account.
           </p>
         </div>
-      </div>
+      </MagneticSurface>
     </AuthShell>
   );
 }

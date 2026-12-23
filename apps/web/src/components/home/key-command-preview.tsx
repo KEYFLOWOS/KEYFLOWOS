@@ -2,7 +2,6 @@
 
 import { useState, type PointerEvent } from "react";
 import {
-  Bot,
   Calendar,
   Check,
   Dna,
@@ -15,6 +14,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { KeyLatticeField, type LatticeMood } from "@/components/ui/key-lattice-field";
+import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
 import {
   fireSensory,
   playSensoryTone,
@@ -184,9 +184,13 @@ export function KeyCommandPreview() {
         {/* Console top chrome */}
         <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(24_95%_53%)] to-[hsl(173_58%_39%)] shadow-md shadow-orange-500/20">
-              <Bot className="h-4 w-4 text-white" aria-hidden="true" />
-            </div>
+            <KeySigilSeal
+              size={30}
+              mood={latticeMood}
+              unlockedCount={isApproved ? 1 : 0}
+              totalLocks={1}
+              onPulse={() => setPulseCount((c) => c + 1)}
+            />
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold tracking-tight text-[hsl(30_20%_96%)]">
                 KEY Command Console
