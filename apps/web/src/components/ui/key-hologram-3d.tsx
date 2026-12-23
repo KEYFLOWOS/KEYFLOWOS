@@ -1,76 +1,100 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
-import { armSensoryOnFirstGesture, fireSensory } from "@/lib/sensory/sensory-engine";
+import { fireSensory } from "@/lib/sensory/sensory-engine";
 
-export type KeyOrganId = "nucleus" | "commerce" | "genome" | "bookings" | "reports";
+export type KeyOrganId = "nucleus" | "finance" | "crm" | "operations" | "autonomy";
 
 export interface KeyHologram3DProps {
-  /** Pixel size of the square 3D WebGL viewport. */
+  /** Pixel size of the square 3D holographic viewport. */
   size?: number;
-  /** Living AI-NPC behavioral state. */
+  /** Living AI-NPC state (modulates 5D penteract fold speed, orbital velocity & portal pulse). */
   state?: KeyNpcState;
   /** Harmonic palette mood. */
   mood?: LatticeMood;
-  /** Enable pinch-to-zoom and scroll zoom (dive into the nucleus). */
+  /** Allow pinch/scroll zoom in addition to full 360° 3D orbit rotation. */
   enableZoom?: boolean;
-  /** Live user voice / mic input amplitude [0, 1] driving listening orbital expansion. */
+  /** Live user voice / microphone input amplitude (0..1) for biophysical reactivity. */
   voiceLevel?: number;
-  /** Live KEY TTS / audio output amplitude [0, 1] driving nucleus bloom & 4D fold resonance. */
+  /** Live KEY TTS / audio output amplitude (0..1) for speaking resonance. */
   outputLevel?: number;
-  /** Exploded architectural inspection view (separates all concentric organs smoothly). */
+  /** Smoothly expands the Seed of Life dome, 3 orbitals, sentinels & 5D penteract into Exploded View. */
   exploded?: boolean;
-  /** Called when the user clicks the Keyhole Bindu or one of the cardinal sentinel orbs. */
+  /** Callback when a user clicks the Keyhole Portal epicenter or an orbital sentinel node. */
   onSelectOrgan?: (organ: KeyOrganId) => void;
-  /** Additional classes. */
+  /** Additional container classes. */
   className?: string;
 }
-
-type Vec4 = [number, number, number, number];
-type Vec3 = [number, number, number];
 
 const PHI = 1.61803398875;
 const UP_AXIS = new THREE.Vector3(0, 1, 0);
 
-const MOOD_HEX: Record<LatticeMood, { primary: string; secondary: string; core: string; ivory: string }> = {
-  amber: { primary: "#f97316", secondary: "#14b8a6", core: "#fbbf24", ivory: "#fff7dc" },
-  teal: { primary: "#14b8a6", secondary: "#38bdf8", core: "#5eead4", ivory: "#ecfeff" },
-  violet: { primary: "#a78bfa", secondary: "#f97316", core: "#ddd6fe", ivory: "#faf5ff" },
-  emerald: { primary: "#34d399", secondary: "#14b8a6", core: "#a7f3d0", ivory: "#ecfdf5" },
-  rose: { primary: "#fb7185", secondary: "#f97316", core: "#fecdd3", ivory: "#fff1f2" },
+const PALETTES: Record<
+  LatticeMood,
+  { primary: string; secondary: string; core: string; ivory: string; dome: string }
+> = {
+  amber: {
+    primary: "#ff8c24",
+    secondary: "#14e6cc",
+    core: "#ffe27a",
+    ivory: "#fff9e6",
+    dome: "#ffd899",
+  },
+  teal: {
+    primary: "#14e6cc",
+    secondary: "#38bdf8",
+    core: "#a5f3fc",
+    ivory: "#ecfeff",
+    dome: "#99f6e4",
+  },
+  violet: {
+    primary: "#a78bfa",
+    secondary: "#ff8c24",
+    core: "#e9d5ff",
+    ivory: "#faf5ff",
+    dome: "#ddd6fe",
+  },
+  emerald: {
+    primary: "#34d399",
+    secondary: "#14e6cc",
+    core: "#a7f3d0",
+    ivory: "#ecfdf5",
+    dome: "#bbf7d0",
+  },
+  rose: {
+    primary: "#fb7185",
+    secondary: "#ff8c24",
+    core: "#fecdd3",
+    ivory: "#fff1f2",
+    dome: "#ffe4e6",
+  },
 };
 
-// 1. Exact 3D Equidistant Star Tetrahedron (Merkaba / 3D Meru Chakra):
-//    Two dual regular tetrahedra whose 8 vertices lie equidistant on the unit sphere (r = 1).
-const INV_SQRT3 = 1 / Math.sqrt(3);
-const TETRA_UP_VERTS: readonly Vec3[] = [
-  [INV_SQRT3, INV_SQRT3, INV_SQRT3],
-  [INV_SQRT3, -INV_SQRT3, -INV_SQRT3],
-  [-INV_SQRT3, INV_SQRT3, -INV_SQRT3],
-  [-INV_SQRT3, -INV_SQRT3, INV_SQRT3],
-];
-const TETRA_DOWN_VERTS: readonly Vec3[] = TETRA_UP_VERTS.map(([x, y, z]) => [-x, -y, -z]);
-const TETRA_EDGES: readonly [number, number][] = [
-  [0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3],
-];
+/**
+ * Exact 5D Hypercube (Penteract / 5-cube):
+ *  - 2^5 = 32 vertices at (±1, ±1, ±1, ±1, ±1)
+ *  - 5 * 2^4 = 80 edges connecting vertices differing in exactly 1 of the 5 dimensions.
+ */
+type Vec5 = [number, number, number, number, number];
 
-// 2. Exact 4D Tesseract (8-cell): 16 equidistant vertices on the 4-sphere, 32 edges
-const TESSERACT_VERTS: readonly Vec4[] = Array.from({ length: 16 }, (_, i): Vec4 => [
+const PENTERACT_VERTS: readonly Vec5[] = Array.from({ length: 32 }, (_, i): Vec5 => [
   i & 1 ? 1 : -1,
   i & 2 ? 1 : -1,
   i & 4 ? 1 : -1,
   i & 8 ? 1 : -1,
+  i & 16 ? 1 : -1,
 ]);
-const TESSERACT_EDGES: readonly [number, number][] = (() => {
+
+const PENTERACT_EDGES: readonly [number, number][] = (() => {
   const edges: [number, number][] = [];
-  for (let i = 0; i < 16; i += 1) {
-    for (let bit = 0; bit < 4; bit += 1) {
+  for (let i = 0; i < 32; i += 1) {
+    for (let bit = 0; bit < 5; bit += 1) {
       const j = i ^ (1 << bit);
       if (j > i) edges.push([i, j]);
     }
@@ -78,196 +102,292 @@ const TESSERACT_EDGES: readonly [number, number][] = (() => {
   return edges;
 })();
 
-// 3. Exact 3D Equidistant Octahedral Axes (±X, ±Y, ±Z) — 100% symmetrical from EVERY 3D angle
-const EQUIDISTANT_6_AXES: readonly Vec3[] = [
-  [0, 1, 0],
-  [0, -1, 0],
-  [1, 0, 0],
-  [-1, 0, 0],
-  [0, 0, 1],
-  [0, 0, -1],
+/**
+ * 3 Equidistant Symmetrical 3D Orbital Planes (mutually inclined at exact 60° / 120° azimuths).
+ * Each orbital carries 2 antipodal Sentinel Nodes (6 equidistant sentinels in 3D space).
+ */
+interface OrbitalConfig {
+  id: string;
+  euler: [number, number, number];
+  speed: number;
+  sentinels: readonly [
+    { id: KeyOrganId; angle: number; isPrimary: boolean },
+    { id: KeyOrganId; angle: number; isPrimary: boolean },
+  ];
+}
+
+const THREE_ORBITALS: readonly OrbitalConfig[] = [
+  {
+    id: "orbital-1",
+    euler: [Math.PI / 3, 0, 0],
+    speed: 0.34,
+    sentinels: [
+      { id: "finance", angle: 0, isPrimary: true },
+      { id: "crm", angle: Math.PI, isPrimary: true },
+    ],
+  },
+  {
+    id: "orbital-2",
+    euler: [Math.PI / 3, (2 * Math.PI) / 3, 0],
+    speed: -0.29,
+    sentinels: [
+      { id: "operations", angle: Math.PI / 3, isPrimary: true },
+      { id: "autonomy", angle: (4 * Math.PI) / 3, isPrimary: true },
+    ],
+  },
+  {
+    id: "orbital-3",
+    euler: [Math.PI / 3, (4 * Math.PI) / 3, 0],
+    speed: 0.24,
+    sentinels: [
+      { id: "finance", angle: (2 * Math.PI) / 3, isPrimary: false },
+      { id: "autonomy", angle: (5 * Math.PI) / 3, isPrimary: false },
+    ],
+  },
 ];
 
-const CARDINAL_SENTINELS: readonly { id: KeyOrganId; axis: Vec3 }[] = [
-  { id: "commerce", axis: [0, 1, 0] },
-  { id: "genome", axis: [1, 0, 0] },
-  { id: "bookings", axis: [0, -1, 0] },
-  { id: "reports", axis: [-1, 0, 0] },
+/**
+ * Volumetric Seed of Life Outer Dome — 6 equidistant petal centers around the sphere
+ * (hexagonal equatorial ring + polar dome rings) so the overlapping spherical petals
+ * form a translucent sacred-geometry crystal dome around KEY.
+ */
+const SEED_DOME_PETALS: readonly [number, number, number][] = Array.from({ length: 6 }, (_, i) => {
+  const a = (i * Math.PI) / 3;
+  return [Math.cos(a), 0, Math.sin(a)];
+});
+
+const SEED_DOME_MERIDIANS: readonly [number, number, number][] = [
+  [0, 0, 0],
+  [0, Math.PI / 3, 0],
+  [0, (2 * Math.PI) / 3, 0],
+  [Math.PI / 2, 0, 0],
+  [Math.PI / 3, Math.PI / 6, Math.PI / 4],
+  [-Math.PI / 3, Math.PI / 6, -Math.PI / 4],
 ];
 
-const POLAR_SENTINELS: readonly Vec3[] = [
-  [0, 0, 1],
-  [0, 0, -1],
-];
-
-/** Helper: orient an instanced cylinder strut between two 3D points. */
+/** Writes a cylinder strut transform connecting 3D points a and b with radius r. */
 function writeStrutMatrix(
-  dummyObj: THREE.Object3D,
+  dummy: THREE.Object3D,
   a: THREE.Vector3,
   b: THREE.Vector3,
   radius: number,
-  tmpMid: THREE.Vector3,
-  tmpDir: THREE.Vector3,
-  tmpQuat: THREE.Quaternion,
+  mid: THREE.Vector3,
+  dir: THREE.Vector3,
+  quat: THREE.Quaternion,
 ) {
-  tmpMid.addVectors(a, b).multiplyScalar(0.5);
-  tmpDir.subVectors(b, a);
-  const len = tmpDir.length();
-  if (len < 0.0001) {
-    dummyObj.scale.set(0, 0, 0);
-  } else {
-    tmpDir.divideScalar(len);
-    tmpQuat.setFromUnitVectors(UP_AXIS, tmpDir);
-    dummyObj.position.copy(tmpMid);
-    dummyObj.quaternion.copy(tmpQuat);
-    dummyObj.scale.set(radius, len, radius);
+  mid.addVectors(a, b).multiplyScalar(0.5);
+  dir.subVectors(b, a);
+  const len = dir.length();
+  if (len < 1e-5) {
+    dummy.scale.set(0, 0, 0);
+    dummy.updateMatrix();
+    return;
   }
-  dummyObj.updateMatrix();
+  dir.divideScalar(len);
+  quat.setFromUnitVectors(UP_AXIS, dir);
+  dummy.position.copy(mid);
+  dummy.quaternion.copy(quat);
+  dummy.scale.set(radius, len, radius);
+  dummy.updateMatrix();
 }
 
-/** Sculpted 3D Keyhole Bindu Nucleus geometry centered at (0, 0, 0). */
-function buildKeyholeGeometry(): THREE.ExtrudeGeometry {
-  const shape = new THREE.Shape();
-  const r = 0.18;
-  const headY = 0.1;
-  const stemTop = headY - r * 0.65;
-  const stemBot = -0.3;
-  const wTop = 0.08;
-  const wBot = 0.14;
-
-  shape.absarc(0, headY, r, -Math.PI * 0.28, Math.PI * 1.28, false);
-  shape.lineTo(-wTop, stemTop);
-  shape.lineTo(-wBot, stemBot);
-  shape.lineTo(wBot, stemBot);
-  shape.lineTo(wTop, stemTop);
-  shape.closePath();
-
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.09,
-    bevelEnabled: true,
-    bevelThickness: 0.025,
-    bevelSize: 0.018,
-    bevelSegments: 3,
-    curveSegments: 28,
+/** Custom Fresnel crystal-glass dome shader — razor-clear center, luminous sacred rim. */
+function createFresnelDomeMaterial(colorHex: string, rimHex: string, baseOpacity: number): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uColor: { value: new THREE.Color(colorHex) },
+      uRimColor: { value: new THREE.Color(rimHex) },
+      uOpacity: { value: baseOpacity },
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mvPos.xyz);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform vec3 uRimColor;
+      uniform float uOpacity;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
+        float fresnel = pow(1.0 - ndv, 3.2);
+        vec3 col = mix(uColor, uRimColor, fresnel);
+        float alpha = clamp(fresnel * uOpacity + 0.015, 0.0, 0.72);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
   });
-  geo.center();
-  return geo;
 }
 
-/** Volumetric 3D Dual Star Tetrahedron (Merkaba / 3D Meru Chakra) using real glowing crystal struts. */
-function VolumetricMerkaba({
+/**
+ * Epicenter Keyhole Portal — glowing dimensional aperture at exact (0,0,0).
+ */
+function KeyholePortalEpicenter({
   primary,
+  core,
   ivory,
-  speedMult,
-  explodeRef,
+  hot,
+  onClick,
+  onHoverChange,
 }: {
   primary: string;
+  core: string;
   ivory: string;
-  speedMult: number;
-  explodeRef: React.MutableRefObject<number>;
+  hot: boolean;
+  onClick: () => void;
+  onHoverChange: (hovered: boolean) => void;
 }) {
-  const upRef = useRef<THREE.InstancedMesh | null>(null);
-  const downRef = useRef<THREE.InstancedMesh | null>(null);
-  const groupUpRef = useRef<THREE.Group | null>(null);
-  const groupDownRef = useRef<THREE.Group | null>(null);
-
-  const cylGeo = useMemo(() => new THREE.CylinderGeometry(1, 1, 1, 8, 1), []);
-
-  useEffect(() => {
-    const dummy = new THREE.Object3D();
-    const a = new THREE.Vector3();
-    const b = new THREE.Vector3();
-    const mid = new THREE.Vector3();
-    const dir = new THREE.Vector3();
-    const quat = new THREE.Quaternion();
-    const radius = 0.96;
-
-    if (upRef.current) {
-      TETRA_EDGES.forEach(([i, j], idx) => {
-        a.set(...TETRA_UP_VERTS[i]).multiplyScalar(radius);
-        b.set(...TETRA_UP_VERTS[j]).multiplyScalar(radius);
-        writeStrutMatrix(dummy, a, b, 0.014, mid, dir, quat);
-        upRef.current!.setMatrixAt(idx, dummy.matrix);
-      });
-      upRef.current.instanceMatrix.needsUpdate = true;
-    }
-    if (downRef.current) {
-      TETRA_EDGES.forEach(([i, j], idx) => {
-        a.set(...TETRA_DOWN_VERTS[i]).multiplyScalar(radius);
-        b.set(...TETRA_DOWN_VERTS[j]).multiplyScalar(radius);
-        writeStrutMatrix(dummy, a, b, 0.014, mid, dir, quat);
-        downRef.current!.setMatrixAt(idx, dummy.matrix);
-      });
-      downRef.current.instanceMatrix.needsUpdate = true;
-    }
+  const keyholeOuterShape = useMemo(() => {
+    const s = new THREE.Shape();
+    s.absarc(0, 0.105, 0.135, -Math.PI * 0.34, Math.PI * 1.34, false);
+    s.lineTo(-0.088, -0.255);
+    s.lineTo(0.088, -0.255);
+    s.closePath();
+    return s;
   }, []);
 
+  const keyholeInnerVoid = useMemo(() => {
+    const s = new THREE.Shape();
+    s.absarc(0, 0.105, 0.092, -Math.PI * 0.34, Math.PI * 1.34, false);
+    s.lineTo(-0.056, -0.215);
+    s.lineTo(0.056, -0.215);
+    s.closePath();
+    return s;
+  }, []);
+
+  const outerGeo = useMemo(
+    () =>
+      new THREE.ExtrudeGeometry(keyholeOuterShape, {
+        depth: 0.06,
+        bevelEnabled: true,
+        bevelSegments: 4,
+        bevelSize: 0.014,
+        bevelThickness: 0.014,
+      }),
+    [keyholeOuterShape],
+  );
+
+  const innerGeo = useMemo(
+    () =>
+      new THREE.ExtrudeGeometry(keyholeInnerVoid, {
+        depth: 0.085,
+        bevelEnabled: false,
+      }),
+    [keyholeInnerVoid],
+  );
+
+  const portalRingRef = useRef<THREE.Mesh | null>(null);
   useFrame((clockState) => {
-    const t = clockState.clock.getElapsedTime() * speedMult;
-    const ex = explodeRef.current;
-    // Exact mirror-symmetrical counter-rotation around Y
-    if (groupUpRef.current) {
-      groupUpRef.current.rotation.y = t * 0.24;
-      groupUpRef.current.position.y = ex * 0.36;
-    }
-    if (groupDownRef.current) {
-      groupDownRef.current.rotation.y = -t * 0.24;
-      groupDownRef.current.position.y = -ex * 0.36;
+    if (portalRingRef.current) {
+      portalRingRef.current.rotation.z = clockState.clock.getElapsedTime() * 0.7;
     }
   });
 
   return (
-    <group>
-      <group ref={groupUpRef}>
-        <instancedMesh ref={upRef} args={[cylGeo, undefined, TETRA_EDGES.length]}>
-          <meshStandardMaterial
-            color={ivory}
-            emissive={ivory}
-            emissiveIntensity={1.7}
-            roughness={0.2}
-            metalness={0.4}
-            toneMapped={false}
-          />
-        </instancedMesh>
-      </group>
-      <group ref={groupDownRef}>
-        <instancedMesh ref={downRef} args={[cylGeo, undefined, TETRA_EDGES.length]}>
-          <meshStandardMaterial
-            color={primary}
-            emissive={primary}
-            emissiveIntensity={1.65}
-            roughness={0.2}
-            metalness={0.4}
-            toneMapped={false}
-          />
-        </instancedMesh>
-      </group>
+    <group
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        onHoverChange(true);
+        fireSensory("detent");
+      }}
+      onPointerOut={() => onHoverChange(false)}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+    >
+      {/* Radiant portal aura halo */}
+      <mesh ref={portalRingRef}>
+        <torusGeometry args={[0.32, 0.014, 16, 72]} />
+        <meshStandardMaterial
+          color={ivory}
+          emissive={core}
+          emissiveIntensity={hot ? 3.4 : 2.3}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Luminous golden-ivory sculpted keyhole rim */}
+      <mesh geometry={outerGeo} position={[0, 0.03, -0.03]}>
+        <meshStandardMaterial
+          color={ivory}
+          emissive={primary}
+          emissiveIntensity={hot ? 3.6 : 2.4}
+          metalness={0.3}
+          roughness={0.14}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Deep obsidian dimensional portal aperture inside the keyhole */}
+      <mesh geometry={innerGeo} position={[0, 0.03, -0.042]}>
+        <meshStandardMaterial
+          color="#0a0705"
+          emissive={core}
+          emissiveIntensity={hot ? 1.15 : 0.45}
+          roughness={0.1}
+          metalness={0.85}
+        />
+      </mesh>
     </group>
   );
 }
 
-/** True 4D Tesseract (8-cell) rendered with 32 volumetric 3D crystal struts + 16 glowing vertex orbs. */
-function VolumetricTesseract4D({
-  color,
-  coreColor,
+/**
+ * True 5D Tesseract (Penteract / 5-Cube) Nucleus:
+ * 32 vertices, 80 volumetric cylinder struts, double-perspective projected 5D -> 4D -> 3D
+ * around the Keyhole Portal epicenter.
+ */
+function VolumetricPenteract5D({
+  primary,
+  secondary,
+  core,
   speedMult,
   explodeRef,
 }: {
-  color: string;
-  coreColor: string;
+  primary: string;
+  secondary: string;
+  core: string;
   speedMult: number;
   explodeRef: React.MutableRefObject<number>;
 }) {
-  const strutsRef = useRef<THREE.InstancedMesh | null>(null);
+  const innerStrutsRef = useRef<THREE.InstancedMesh | null>(null);
+  const outerStrutsRef = useRef<THREE.InstancedMesh | null>(null);
   const nodesRef = useRef<THREE.InstancedMesh | null>(null);
 
   const cylGeo = useMemo(() => new THREE.CylinderGeometry(1, 1, 1, 6, 1), []);
-  const nodeGeo = useMemo(() => new THREE.SphereGeometry(0.026, 10, 10), []);
+  const nodeGeo = useMemo(() => new THREE.SphereGeometry(0.022, 10, 10), []);
+
+  // Split 80 edges into 40 inner-4D (v-coord same) and 40 5th-dimension bridges for luminous 2-tone depth
+  const { innerEdges, bridgeEdges } = useMemo(() => {
+    const inner: [number, number][] = [];
+    const bridge: [number, number][] = [];
+    for (const edge of PENTERACT_EDGES) {
+      const [i, j] = edge;
+      if ((i ^ j) === 16 || (i ^ j) === 8) {
+        bridge.push(edge);
+      } else {
+        inner.push(edge);
+      }
+    }
+    return { innerEdges: inner, bridgeEdges: bridge };
+  }, []);
 
   const scratch = useMemo(
     () => ({
       dummy: new THREE.Object3D(),
-      pts: Array.from({ length: 16 }, () => new THREE.Vector3()),
+      pts: Array.from({ length: 32 }, () => new THREE.Vector3()),
       mid: new THREE.Vector3(),
       dir: new THREE.Vector3(),
       quat: new THREE.Quaternion(),
@@ -278,31 +398,48 @@ function VolumetricTesseract4D({
   useFrame((clockState) => {
     const t = clockState.clock.getElapsedTime() * speedMult;
     const ex = explodeRef.current;
-    const scale = 1 + ex * 0.36;
+    const scale = 1 + ex * 0.42;
 
-    // Symmetrical coupled golden-ratio 4D hyperplane fold
-    const aXW = Math.sin(t * 0.48) * 0.85 + t * 0.22;
-    const aYW = Math.cos((t * 0.48) / PHI) * 0.6;
+    // Coupled golden-ratio 5D rotations across XW, YV, ZV, and WV hyperplanes
+    const aXW = t * 0.34;
+    const aYV = t * (0.34 / PHI);
+    const aZV = Math.sin(t * 0.42) * 0.55;
+    const aWV = t * (0.34 / (PHI * PHI));
+
     const cXW = Math.cos(aXW);
     const sXW = Math.sin(aXW);
-    const cYW = Math.cos(aYW);
-    const sYW = Math.sin(aYW);
+    const cYV = Math.cos(aYV);
+    const sYV = Math.sin(aYV);
+    const cZV = Math.cos(aZV);
+    const sZV = Math.sin(aZV);
+    const cWV = Math.cos(aWV);
+    const sWV = Math.sin(aWV);
 
-    for (let i = 0; i < 16; i += 1) {
-      const v = TESSERACT_VERTS[i];
-      const z = v[2];
-      let x = v[0];
-      let y = v[1];
-      let w = v[3];
+    for (let i = 0; i < 32; i += 1) {
+      const [vx, vy, vz, vw, vv] = PENTERACT_VERTS[i];
+      let x = vx;
+      let y = vy;
+      let z = vz;
+      let w = vw;
+      let v = vv;
+
+      // 5D rotations
       [x, w] = [x * cXW - w * sXW, x * sXW + w * cXW];
-      [y, w] = [y * cYW - w * sYW, y * sYW + w * cYW];
-      const wf = (1.62 * scale) / (2.8 - w * 0.58);
-      scratch.pts[i].set(x * wf, y * wf, z * wf);
+      [y, v] = [y * cYV - v * sYV, y * sYV + v * cYV];
+      [z, v] = [z * cZV - v * sZV, z * sZV + v * cZV];
+      [w, v] = [w * cWV - v * sWV, w * sWV + v * cWV];
+
+      // Double stereographic/perspective projection: 5D -> 4D -> 3D
+      const p5 = 2.65 / (3.85 - v * 0.62);
+      const p4 = (1.58 * scale) / (3.15 - w * 0.56);
+      const factor = p5 * p4 * 0.56;
+
+      scratch.pts[i].set(x * factor, y * factor, z * factor);
 
       if (nodesRef.current) {
         scratch.dummy.position.copy(scratch.pts[i]);
         scratch.dummy.quaternion.identity();
-        scratch.dummy.scale.setScalar(1);
+        scratch.dummy.scale.setScalar(0.85 + 0.3 * ((v + 1) * 0.5));
         scratch.dummy.updateMatrix();
         nodesRef.current.setMatrixAt(i, scratch.dummy.matrix);
       }
@@ -312,41 +449,69 @@ function VolumetricTesseract4D({
       nodesRef.current.instanceMatrix.needsUpdate = true;
     }
 
-    if (strutsRef.current) {
-      for (let e = 0; e < TESSERACT_EDGES.length; e += 1) {
-        const [i, j] = TESSERACT_EDGES[e];
+    if (innerStrutsRef.current) {
+      for (let e = 0; e < innerEdges.length; e += 1) {
+        const [i, j] = innerEdges[e];
         writeStrutMatrix(
           scratch.dummy,
           scratch.pts[i],
           scratch.pts[j],
-          0.011,
+          0.01,
           scratch.mid,
           scratch.dir,
           scratch.quat,
         );
-        strutsRef.current.setMatrixAt(e, scratch.dummy.matrix);
+        innerStrutsRef.current.setMatrixAt(e, scratch.dummy.matrix);
       }
-      strutsRef.current.instanceMatrix.needsUpdate = true;
+      innerStrutsRef.current.instanceMatrix.needsUpdate = true;
+    }
+
+    if (outerStrutsRef.current) {
+      for (let e = 0; e < bridgeEdges.length; e += 1) {
+        const [i, j] = bridgeEdges[e];
+        writeStrutMatrix(
+          scratch.dummy,
+          scratch.pts[i],
+          scratch.pts[j],
+          0.0075,
+          scratch.mid,
+          scratch.dir,
+          scratch.quat,
+        );
+        outerStrutsRef.current.setMatrixAt(e, scratch.dummy.matrix);
+      }
+      outerStrutsRef.current.instanceMatrix.needsUpdate = true;
     }
   });
 
   return (
     <group>
-      <instancedMesh ref={strutsRef} args={[cylGeo, undefined, TESSERACT_EDGES.length]}>
+      {/* Primary 4D/5D structural crystal struts (molten gold-amber) */}
+      <instancedMesh ref={innerStrutsRef} args={[cylGeo, undefined, innerEdges.length]}>
         <meshStandardMaterial
-          color={color}
-          emissive={color}
+          color={core}
+          emissive={primary}
+          emissiveIntensity={2.05}
+          toneMapped={false}
+        />
+      </instancedMesh>
+      {/* 5th-dimension hyper-bridges (bioluminescent teal) */}
+      <instancedMesh ref={outerStrutsRef} args={[cylGeo, undefined, bridgeEdges.length]}>
+        <meshStandardMaterial
+          color={secondary}
+          emissive={secondary}
           emissiveIntensity={1.55}
           transparent
-          opacity={0.86}
+          opacity={0.78}
           toneMapped={false}
         />
       </instancedMesh>
-      <instancedMesh ref={nodesRef} args={[nodeGeo, undefined, 16]}>
+      {/* 32 equidistant 5D vertex star-nodes */}
+      <instancedMesh ref={nodesRef} args={[nodeGeo, undefined, 32]}>
         <meshStandardMaterial
-          color={coreColor}
-          emissive={coreColor}
-          emissiveIntensity={2.0}
+          color="#fffbeb"
+          emissive={core}
+          emissiveIntensity={2.6}
           toneMapped={false}
         />
       </instancedMesh>
@@ -354,374 +519,314 @@ function VolumetricTesseract4D({
   );
 }
 
-/** Precision 72-tick degree-graduated astrolabe outer ring (Concept 1 mathematical linework). */
-function AstrolabeGraduatedRing({ color, radius }: { color: string; radius: number }) {
-  const ticksRef = useRef<THREE.InstancedMesh | null>(null);
-  const tickGeo = useMemo(() => new THREE.BoxGeometry(0.01, 0.08, 0.01), []);
+/**
+ * Volumetric Seed of Life Outer Dome:
+ * Encapsulates the 5D Penteract & 3 Orbitals inside a translucent Fresnel sacred-geometry dome
+ * with 6 equidistant volumetric Seed-of-Life petal spheres + interlocking sacred dome rings.
+ */
+function VolumetricSeedOfLifeOuterDome({
+  domeColor,
+  primary,
+  secondary,
+  explodeRef,
+}: {
+  domeColor: string;
+  primary: string;
+  secondary: string;
+  explodeRef: React.MutableRefObject<number>;
+}) {
+  const domeGroupRef = useRef<THREE.Group | null>(null);
+  const petalRefs = useRef<(THREE.Mesh | null)[]>([]);
 
-  useEffect(() => {
-    if (!ticksRef.current) return;
-    const dummy = new THREE.Object3D();
-    for (let i = 0; i < 72; i += 1) {
-      const ang = (i / 72) * Math.PI * 2;
-      const isMajor = i % 6 === 0;
-      const r = radius - (isMajor ? 0.08 : 0.05);
-      dummy.position.set(Math.cos(ang) * r, Math.sin(ang) * r, 0);
-      dummy.rotation.set(0, 0, ang - Math.PI / 2);
-      dummy.scale.set(isMajor ? 1.4 : 0.85, isMajor ? 1.35 : 0.72, 1);
-      dummy.updateMatrix();
-      ticksRef.current.setMatrixAt(i, dummy.matrix);
+  const outerDomeMat = useMemo(
+    () => createFresnelDomeMaterial(domeColor, primary, 0.56),
+    [domeColor, primary],
+  );
+  const petalGlassMat = useMemo(
+    () => createFresnelDomeMaterial(secondary, domeColor, 0.34),
+    [secondary, domeColor],
+  );
+
+  useFrame((clockState) => {
+    const t = clockState.clock.getElapsedTime();
+    const ex = explodeRef.current;
+
+    if (domeGroupRef.current) {
+      domeGroupRef.current.rotation.y = t * 0.08;
+      domeGroupRef.current.scale.setScalar(1 + ex * 0.24);
     }
-    ticksRef.current.instanceMatrix.needsUpdate = true;
-  }, [radius]);
+
+    // In Exploded View, the 6 Seed of Life dome petals blossom gently outward along their exact 60° axes
+    const petalRadiusOffset = 0.96 + ex * 0.34;
+    for (let i = 0; i < SEED_DOME_PETALS.length; i += 1) {
+      const m = petalRefs.current[i];
+      if (!m) continue;
+      const [px, py, pz] = SEED_DOME_PETALS[i];
+      m.position.set(px * petalRadiusOffset, py, pz * petalRadiusOffset);
+    }
+  });
 
   return (
-    <group>
-      <mesh>
-        <torusGeometry args={[radius, 0.016, 14, 128]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.35} toneMapped={false} />
+    <group ref={domeGroupRef}>
+      {/* Main translucent Fresnel Outer Containment Dome */}
+      <mesh material={outerDomeMat}>
+        <sphereGeometry args={[1.96, 48, 48]} />
       </mesh>
-      <mesh>
-        <torusGeometry args={[radius - 0.11, 0.008, 10, 128]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.95} transparent opacity={0.65} toneMapped={false} />
-      </mesh>
-      <instancedMesh ref={ticksRef} args={[tickGeo, undefined, 72]}>
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.15} toneMapped={false} />
-      </instancedMesh>
+
+      {/* 6 Equidistant Volumetric Seed-of-Life Petal Spheres forming the outer sacred dome lattice */}
+      {SEED_DOME_PETALS.map(([px, py, pz], idx) => (
+        <mesh
+          key={idx}
+          ref={(el) => {
+            petalRefs.current[idx] = el;
+          }}
+          position={[px * 0.96, py, pz * 0.96]}
+          material={petalGlassMat}
+        >
+          <sphereGeometry args={[1.0, 32, 32]} />
+        </mesh>
+      ))}
+
+      {/* Precision Sacred Dome Meridian & Vesica Piscis Framing Rings */}
+      {SEED_DOME_MERIDIANS.map(([rx, ry, rz], idx) => (
+        <mesh key={idx} rotation={[rx, ry, rz]}>
+          <torusGeometry args={[1.96, idx === 3 ? 0.015 : 0.008, 16, 128]} />
+          <meshStandardMaterial
+            color={idx === 3 ? primary : domeColor}
+            emissive={idx === 3 ? primary : secondary}
+            emissiveIntensity={idx === 3 ? 1.85 : 0.95}
+            transparent
+            opacity={idx === 3 ? 0.92 : 0.34}
+            toneMapped={false}
+          />
+        </mesh>
+      ))}
     </group>
   );
 }
 
-/** Complete 3D Equidistant Symmetrical Biophysical KEY Spirit Orb scene. */
+/**
+ * Sacred Projection Pedestal underneath the hovering KEY orb.
+ */
+function SacredPedestal({ primary, secondary }: { primary: string; secondary: string }) {
+  const ringRef = useRef<THREE.Group | null>(null);
+  useFrame((clockState) => {
+    if (ringRef.current) {
+      ringRef.current.rotation.z = clockState.clock.getElapsedTime() * 0.16;
+    }
+  });
+
+  return (
+    <group position={[0, -2.18, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <group ref={ringRef}>
+        <mesh>
+          <ringGeometry args={[1.28, 1.33, 72]} />
+          <meshBasicMaterial color={primary} transparent opacity={0.3} side={THREE.DoubleSide} />
+        </mesh>
+        <mesh>
+          <ringGeometry args={[0.8, 0.84, 6]} />
+          <meshBasicMaterial color={secondary} transparent opacity={0.36} side={THREE.DoubleSide} />
+        </mesh>
+        <mesh>
+          <ringGeometry args={[0.38, 0.42, 36]} />
+          <meshBasicMaterial color={primary} transparent opacity={0.25} side={THREE.DoubleSide} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
 function KeySpiritScene({
   state,
   mood,
-  voiceLevel = 0,
-  outputLevel = 0,
-  exploded = false,
+  voiceLevel,
+  outputLevel,
+  exploded,
   onSelectOrgan,
 }: {
   state: KeyNpcState;
   mood: LatticeMood;
-  voiceLevel?: number;
-  outputLevel?: number;
-  exploded?: boolean;
+  voiceLevel: number;
+  outputLevel: number;
+  exploded: boolean;
   onSelectOrgan?: (organ: KeyOrganId) => void;
 }) {
-  const palette = MOOD_HEX[mood] ?? MOOD_HEX.amber;
-  const hoverGroupRef = useRef<THREE.Group | null>(null);
-  const plinthRef = useRef<THREE.Group | null>(null);
-  const nucleusRef = useRef<THREE.Group | null>(null);
-  const nucleusMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
-  const seedRef = useRef<THREE.Group | null>(null);
-  const seedSphereRefs = useRef<Array<THREE.Mesh | null>>([]);
-  const atomicARef = useRef<THREE.Mesh | null>(null);
-  const atomicBRef = useRef<THREE.Mesh | null>(null);
-  const atomicCRef = useRef<THREE.Mesh | null>(null);
-  const outerRingRef = useRef<THREE.Group | null>(null);
-  const sentinelGroupRefs = useRef<Array<THREE.Group | null>>([]);
-  const polarGroupRefs = useRef<Array<THREE.Group | null>>([]);
-  const vocalRingRef = useRef<THREE.Mesh | null>(null);
-  const explodeRef = useRef(0);
+  const palette = PALETTES[mood] ?? PALETTES.amber;
+  const hoverRootRef = useRef<THREE.Group | null>(null);
+  const orbitalGroupRefs = useRef<(THREE.Group | null)[]>([]);
   const [hovered, setHovered] = useState<KeyOrganId | null>(null);
+  const explodeRef = useRef(0);
+  const pulseRef = useRef(0);
 
-  const keyholeGeo = useMemo(() => buildKeyholeGeometry(), []);
-
-  const clampedVoice = Math.max(0, Math.min(1, voiceLevel));
-  const clampedOutput = Math.max(0, Math.min(1, outputLevel));
   const speedMult =
-    (state === "thinking"
-      ? 1.8
+    state === "thinking"
+      ? 1.75
       : state === "speaking"
         ? 1.4
         : state === "listening"
-          ? 1.18
-          : 1.0) +
-    clampedVoice * 0.5 +
-    clampedOutput * 0.9;
+          ? 1.2
+          : state === "confirmed"
+            ? 1.6
+            : 1.0;
 
-  useFrame((clockState) => {
+  useFrame((clockState, delta) => {
     const t = clockState.clock.getElapsedTime() * speedMult;
-    explodeRef.current = THREE.MathUtils.lerp(explodeRef.current, exploded ? 1 : 0, 0.08);
+    const dt = Math.min(delta, 0.05);
+
+    // Smooth 60fps Exploded <-> Compact interpolation
+    const targetExplode = exploded ? 1 : 0;
+    explodeRef.current += (targetExplode - explodeRef.current) * Math.min(1, dt * 6.5);
     const ex = explodeRef.current;
 
-    const cycle = (t * 0.42) % 1;
-    const systole = Math.exp(-Math.pow((cycle - 0.18) / 0.08, 2));
-    const diastole = 0.55 * Math.exp(-Math.pow((cycle - 0.35) / 0.09, 2));
-    const heartbeat = (systole + diastole) * (state === "speaking" ? 1.5 : 1.0);
-    const bioScale = 1 + Math.sin(t / PHI) * 0.024 + heartbeat * 0.045 + clampedOutput * 0.15;
-
-    // Bounded Golden-Ratio Lissajous hover progression over predetermined pedestal
-    if (hoverGroupRef.current) {
-      hoverGroupRef.current.position.x = Math.sin(t / PHI) * 0.06;
-      hoverGroupRef.current.position.y = 0.14 + Math.sin(t * 0.9) * 0.1 + Math.sin(t * PHI) * 0.03 + clampedOutput * 0.07;
-      hoverGroupRef.current.position.z = Math.cos(t / PHI) * 0.04;
+    if (pulseRef.current > 0.001) {
+      pulseRef.current *= Math.pow(0.08, dt);
     }
 
-    if (plinthRef.current) {
-      plinthRef.current.rotation.z = -t * 0.11;
-      const plinthPulse = 1 + heartbeat * 0.05 + (clampedVoice + clampedOutput) * 0.1 + ex * 0.22;
-      plinthRef.current.scale.set(plinthPulse, plinthPulse, 1);
+    const audioEnergy = Math.max(voiceLevel, outputLevel);
+    const dynamicScale = 1 + audioEnergy * 0.08 + pulseRef.current * 0.07;
+
+    // Bounded golden-ratio Lissajous hover above the sacred pedestal
+    if (hoverRootRef.current) {
+      hoverRootRef.current.position.x = Math.sin(t * 0.48) * 0.07;
+      hoverRootRef.current.position.y = Math.sin(t * 0.48 * PHI) * 0.09 + 0.08;
+      hoverRootRef.current.position.z = Math.cos(t * 0.31) * 0.05;
+      hoverRootRef.current.scale.setScalar(dynamicScale);
     }
 
-    if (nucleusRef.current) {
-      nucleusRef.current.scale.setScalar(bioScale);
-      nucleusRef.current.rotation.y = Math.sin(t * 0.35) * 0.16;
-    }
-    if (nucleusMatRef.current) {
-      nucleusMatRef.current.emissiveIntensity =
-        (hovered === "nucleus" ? 3.2 : 2.3) + heartbeat * 0.6 + clampedOutput * 2.2;
-    }
-
-    // True 3D Equidistant 6-axis Seed-of-Life spheres (±X, ±Y, ±Z)
-    if (seedRef.current) {
-      seedRef.current.rotation.y = t * 0.12;
-      seedRef.current.scale.setScalar(1 + Math.sin(t / PHI) * 0.02 + clampedVoice * 0.1);
-    }
-    for (let k = 0; k < EQUIDISTANT_6_AXES.length; k += 1) {
-      const m = seedSphereRefs.current[k];
-      if (!m) continue;
-      const [ax, ay, az] = EQUIDISTANT_6_AXES[k];
-      const r = 0.62 + ex * 0.56;
-      m.position.set(ax * r, ay * r, az * r);
-    }
-
-    // 3 Mirrored Symmetrical Atomic / Ophanim Teal Orbitals
-    const atomicScale = 1 + clampedVoice * 0.16 + clampedOutput * 0.08 + ex * 0.28;
-    if (atomicARef.current) {
-      atomicARef.current.rotation.z = t * 0.34;
-      atomicARef.current.scale.setScalar(atomicScale);
-    }
-    if (atomicBRef.current) {
-      atomicBRef.current.rotation.z = -t * 0.34;
-      atomicBRef.current.scale.setScalar(atomicScale);
-    }
-    if (atomicCRef.current) {
-      atomicCRef.current.rotation.y = t * 0.28;
-      atomicCRef.current.scale.setScalar(atomicScale);
-    }
-
-    if (outerRingRef.current) {
-      outerRingRef.current.rotation.z = t * 0.08;
-      outerRingRef.current.scale.setScalar(1 + ex * 0.26);
-    }
-
-    const sentinelRadius = 1.92 * (1 + ex * 0.26);
-    for (let k = 0; k < CARDINAL_SENTINELS.length; k += 1) {
-      const sg = sentinelGroupRefs.current[k];
-      if (!sg) continue;
-      const [ax, ay, az] = CARDINAL_SENTINELS[k].axis;
-      sg.position.set(ax * sentinelRadius, ay * sentinelRadius, az * sentinelRadius);
-    }
-    for (let k = 0; k < POLAR_SENTINELS.length; k += 1) {
-      const pg = polarGroupRefs.current[k];
-      if (!pg) continue;
-      const [ax, ay, az] = POLAR_SENTINELS[k];
-      pg.position.set(ax * sentinelRadius, ay * sentinelRadius, az * sentinelRadius);
-    }
-
-    if (vocalRingRef.current) {
-      const voiceEnergy = Math.max(clampedOutput, state === "speaking" ? 0.45 : clampedVoice * 0.6);
-      const ringPhase = (t * 0.9) % 1;
-      vocalRingRef.current.visible = voiceEnergy > 0.04;
-      vocalRingRef.current.scale.setScalar(0.55 + ringPhase * (1.25 + voiceEnergy * 0.6));
-      const mat = vocalRingRef.current.material as THREE.MeshBasicMaterial;
-      mat.opacity = Math.max(0, (1 - ringPhase) * voiceEnergy * 0.72);
+    // Rotate the 3 Orbitals smoothly around their own tilted planes + expand in Exploded View
+    const orbitalScale = 1 + ex * 0.28;
+    for (let i = 0; i < THREE_ORBITALS.length; i += 1) {
+      const grp = orbitalGroupRefs.current[i];
+      if (!grp) continue;
+      grp.scale.setScalar(orbitalScale);
+      grp.rotation.z = t * THREE_ORBITALS[i].speed * (1 + audioEnergy * 0.9);
     }
   });
 
-  const handleOrganClick = (id: KeyOrganId) => {
-    armSensoryOnFirstGesture();
-    fireSensory(id === "nucleus" ? "confirm" : "rune");
-    onSelectOrgan?.(id);
+  const handleOrganClick = (organ: KeyOrganId) => {
+    pulseRef.current = 1;
+    fireSensory(organ === "nucleus" ? "confirm" : "rune");
+    onSelectOrgan?.(organ);
   };
+
+  const ORBITAL_RADIUS = 1.46;
 
   return (
     <group>
-      <ambientLight intensity={0.45} />
-      <pointLight position={[0, 0.2, 0]} color={palette.core} intensity={3.4} distance={6.5} />
-      <pointLight position={[3, 3, 4]} color={palette.primary} intensity={1.8} />
-      <pointLight position={[-3, -2, 3]} color={palette.secondary} intensity={1.6} />
+      <ambientLight intensity={0.4} />
+      <pointLight position={[0, 0, 0]} intensity={3.2} color={palette.core} distance={7} />
+      <pointLight position={[3.6, 3.2, 4.2]} intensity={1.15} color={palette.primary} />
+      <pointLight position={[-3.6, -2.2, -3.2]} intensity={0.9} color={palette.secondary} />
 
-      {/* Predetermined Sacred-Geometry Projection Pedestal */}
-      <group ref={plinthRef} position={[0, -2.08, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        {[0.58, 0.94, 1.52].map((rad, idx) => (
-          <mesh key={rad}>
-            <ringGeometry args={[rad - 0.015, rad, 72]} />
-            <meshBasicMaterial
-              color={idx === 1 ? palette.secondary : palette.primary}
-              transparent
-              opacity={idx === 0 ? 0.5 : idx === 1 ? 0.34 : 0.2}
-              side={THREE.DoubleSide}
-              toneMapped={false}
-            />
-          </mesh>
-        ))}
-      </group>
+      {/* Predetermined Sacred Projection Pedestal */}
+      <SacredPedestal primary={palette.primary} secondary={palette.secondary} />
 
-      {/* Levitating 3D/4D KEY Spirit Orb */}
-      <group ref={hoverGroupRef}>
-        {/* 1. Sculpted 3D Keyhole Bindu Nucleus */}
-        <group
-          ref={nucleusRef}
-          onPointerOver={() => setHovered("nucleus")}
-          onPointerOut={() => setHovered(null)}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleOrganClick("nucleus");
-          }}
-        >
-          <mesh geometry={keyholeGeo}>
-            <meshStandardMaterial
-              ref={nucleusMatRef}
-              color={palette.ivory}
-              emissive={palette.primary}
-              emissiveIntensity={hovered === "nucleus" ? 3.2 : 2.3}
-              roughness={0.16}
-              metalness={0.45}
-              toneMapped={false}
-            />
-          </mesh>
-        </group>
-
-        {/* Voice / Output Reactive Harmonic Wave Ring */}
-        <mesh ref={vocalRingRef} visible={false}>
-          <torusGeometry args={[0.92, 0.013, 12, 72]} />
-          <meshBasicMaterial color={palette.ivory} transparent opacity={0} toneMapped={false} />
-        </mesh>
-
-        {/* 2. True 3D Equidistant Dual Star Tetrahedron (Merkaba / 3D Meru Chakra) */}
-        <VolumetricMerkaba
+      {/* Living Hovering KEY Entity */}
+      <group ref={hoverRootRef}>
+        {/* 1. EPICENTER: Sculpted 3D Keyhole Portal */}
+        <KeyholePortalEpicenter
           primary={palette.primary}
+          core={palette.core}
           ivory={palette.ivory}
+          hot={hovered === "nucleus"}
+          onClick={() => handleOrganClick("nucleus")}
+          onHoverChange={(h) => setHovered(h ? "nucleus" : null)}
+        />
+
+        {/* 2. NUCLEUS: True 5D Tesseract (Penteract — 32 vertices, 80 volumetric struts) */}
+        <VolumetricPenteract5D
+          primary={palette.primary}
+          secondary={palette.secondary}
+          core={palette.core}
           speedMult={speedMult}
           explodeRef={explodeRef}
         />
 
-        {/* 3. True 4D Volumetric Tesseract (32 crystal struts + 16 vertex orbs) */}
-        <VolumetricTesseract4D
-          color={palette.secondary}
-          coreColor={palette.core}
-          speedMult={speedMult}
-          explodeRef={explodeRef}
-        />
-
-        {/* 4. True 3D Equidistant Volumetric Seed of Life (6 exact ±X/±Y/±Z Fresnel glass spheres) */}
-        <group ref={seedRef}>
-          {EQUIDISTANT_6_AXES.map(([ax, ay, az], k) => (
-            <mesh
-              key={k}
-              ref={(el) => {
-                seedSphereRefs.current[k] = el;
-              }}
-              position={[ax * 0.62, ay * 0.62, az * 0.62]}
-            >
-              <sphereGeometry args={[0.56, 28, 28]} />
-              <meshPhysicalMaterial
-                color="#fff7ed"
-                emissive={palette.primary}
-                emissiveIntensity={0.07}
-                transparent
-                opacity={0.12}
-                roughness={0.06}
-                metalness={0.1}
-                clearcoat={1}
-                clearcoatRoughness={0.06}
-                depthWrite={false}
-              />
-            </mesh>
-          ))}
-        </group>
-
-        {/* 5. Three Symmetrical Inclined Bioluminescent Teal Atomic Orbitals */}
-        <mesh ref={atomicARef} rotation={[Math.PI / 4, Math.PI / 4, 0]}>
-          <torusGeometry args={[1.6, 0.016, 20, 144]} />
-          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.95} toneMapped={false} />
-        </mesh>
-        <mesh ref={atomicBRef} rotation={[Math.PI / 4, -Math.PI / 4, 0]}>
-          <torusGeometry args={[1.6, 0.016, 20, 144]} />
-          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.95} toneMapped={false} />
-        </mesh>
-        <mesh ref={atomicCRef} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.6, 0.013, 18, 144]} />
-          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.35} transparent opacity={0.74} toneMapped={false} />
-        </mesh>
-
-        {/* 6. Precision 72-Tick Degree-Graduated Molten-Amber Astrolabe Outer Ring */}
-        <group ref={outerRingRef}>
-          <AstrolabeGraduatedRing color={palette.primary} radius={1.92} />
-        </group>
-
-        {/* 7. Six Equidistant 3D Sentinel Orbs (4 Interactive Cardinal + 2 Polar for full 3D symmetry) */}
-        {CARDINAL_SENTINELS.map((s, idx) => {
-          const isHot = hovered === s.id;
-          return (
+        {/* 3. THREE SYMMETRICAL 3D ORBITALS + 6 EQUIDISTANT SENTINEL NODES */}
+        {THREE_ORBITALS.map((orb, orbIdx) => (
+          <group key={orb.id} rotation={orb.euler}>
             <group
-              key={s.id}
               ref={(el) => {
-                sentinelGroupRefs.current[idx] = el;
-              }}
-              position={[s.axis[0] * 1.92, s.axis[1] * 1.92, s.axis[2] * 1.92]}
-              scale={isHot ? 1.28 : 1}
-              onPointerOver={(e) => {
-                e.stopPropagation();
-                setHovered(s.id);
-                fireSensory("detent");
-              }}
-              onPointerOut={() => setHovered(null)}
-              onClick={(e) => {
-                e.stopPropagation();
-                handleOrganClick(s.id);
+                orbitalGroupRefs.current[orbIdx] = el;
               }}
             >
+              {/* Luminous orbital ring */}
               <mesh>
-                <sphereGeometry args={[0.095, 20, 20]} />
+                <torusGeometry args={[ORBITAL_RADIUS, 0.016, 20, 144]} />
                 <meshStandardMaterial
-                  color={palette.ivory}
-                  emissive={palette.primary}
-                  emissiveIntensity={isHot ? 3.2 : 2.1}
+                  color={orbIdx === 0 ? palette.primary : palette.secondary}
+                  emissive={orbIdx === 0 ? palette.primary : palette.secondary}
+                  emissiveIntensity={1.95}
                   toneMapped={false}
                 />
               </mesh>
-              <mesh rotation={[Math.PI / 3, idx % 2 === 0 ? 0.45 : -0.45, 0]}>
-                <torusGeometry args={[0.165, 0.011, 10, 36]} />
-                <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.45} toneMapped={false} />
-              </mesh>
-            </group>
-          );
-        })}
 
-        {POLAR_SENTINELS.map((axis, idx) => (
-          <group
-            key={idx}
-            ref={(el) => {
-              polarGroupRefs.current[idx] = el;
-            }}
-            position={[axis[0] * 1.92, axis[1] * 1.92, axis[2] * 1.92]}
-          >
-            <mesh>
-              <sphereGeometry args={[0.075, 16, 16]} />
-              <meshStandardMaterial color={palette.core} emissive={palette.secondary} emissiveIntensity={1.8} toneMapped={false} />
-            </mesh>
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[0.14, 0.009, 10, 32]} />
-              <meshStandardMaterial color={palette.primary} emissive={palette.primary} emissiveIntensity={1.3} toneMapped={false} />
-            </mesh>
+              {/* Two antipodal Sentinel Nodes riding this orbital */}
+              {orb.sentinels.map((sentinel, sIdx) => {
+                const sx = Math.cos(sentinel.angle) * ORBITAL_RADIUS;
+                const sy = Math.sin(sentinel.angle) * ORBITAL_RADIUS;
+                const isHot = hovered === sentinel.id && sentinel.isPrimary;
+                return (
+                  <group
+                    key={`${orb.id}-${sIdx}`}
+                    position={[sx, sy, 0]}
+                    scale={isHot ? 1.32 : 1}
+                    onPointerOver={(e) => {
+                      e.stopPropagation();
+                      setHovered(sentinel.id);
+                      fireSensory("detent");
+                    }}
+                    onPointerOut={() => setHovered(null)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOrganClick(sentinel.id);
+                    }}
+                  >
+                    {/* Glowing Sentinel Core Orb */}
+                    <mesh>
+                      <sphereGeometry args={[sentinel.isPrimary ? 0.095 : 0.075, 20, 20]} />
+                      <meshStandardMaterial
+                        color={palette.ivory}
+                        emissive={sentinel.isPrimary ? palette.primary : palette.secondary}
+                        emissiveIntensity={isHot ? 3.4 : 2.25}
+                        toneMapped={false}
+                      />
+                    </mesh>
+                    {/* Miniature Gyroscopic Sentinel Halo */}
+                    <mesh rotation={[Math.PI / 3, sIdx === 0 ? 0.5 : -0.5, 0]}>
+                      <torusGeometry args={[sentinel.isPrimary ? 0.165 : 0.135, 0.011, 12, 36]} />
+                      <meshStandardMaterial
+                        color={sentinel.isPrimary ? palette.secondary : palette.primary}
+                        emissive={sentinel.isPrimary ? palette.secondary : palette.primary}
+                        emissiveIntensity={1.55}
+                        toneMapped={false}
+                      />
+                    </mesh>
+                  </group>
+                );
+              })}
+            </group>
           </group>
         ))}
+
+        {/* 4. OUTER DOME: Volumetric Seed of Life Sacred Geometry Crystal Dome */}
+        <VolumetricSeedOfLifeOuterDome
+          domeColor={palette.dome}
+          primary={palette.primary}
+          secondary={palette.secondary}
+          explodeRef={explodeRef}
+        />
       </group>
     </group>
   );
 }
 
 /**
- * True Game-Engine 3D/4D Equidistant KEY Spirit Orb (Three.js + R3F + Drei + HDR Bloom).
- *
- * - Mathematically equidistant in all 3D dimensions: Dual Star Tetrahedron (Merkaba / 3D Meru),
- *   Volumetric 32-strut 4D Tesseract, 6-axis (±X/±Y/±Z) Fresnel Seed-of-Life spheres,
- *   3 symmetrical atomic orbitals, 72-tick graduated astrolabe ring & 6 equidistant sentinel orbs.
- * - Hovering in bounded golden-ratio Lissajous progression above its sacred projection plinth.
- * - Smooth 60fps Exploded View <-> Compact View + live voice/output reactivity + pinch-to-zoom.
+ * Canonical 3D/5D Holographic KEY Spirit Orb (Three.js + R3F + Drei + HDR Bloom):
+ *  1. Outer Dome: Volumetric Seed of Life translucent Fresnel crystal dome.
+ *  2. Nucleus: True 5D Tesseract (Penteract — 32 vertices, 80 volumetric struts).
+ *  3. Epicenter: Sculpted glowing 3D Keyhole Portal at exact (0,0,0).
+ *  4. 3 Symmetrical 3D Orbitals carrying 6 equidistant interactive Sentinel Nodes.
  */
 export function KeyHologram3D({
   size = 240,
@@ -742,7 +847,7 @@ export function KeyHologram3D({
     >
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 0.25, 6.05], fov: 44 }}
+        camera={{ position: [0, 0.35, 6.2], fov: 44 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <KeySpiritScene
@@ -759,15 +864,15 @@ export function KeyHologram3D({
           enableRotate
           enableDamping
           dampingFactor={0.06}
-          minDistance={2.1}
-          maxDistance={7.6}
+          minDistance={2.2}
+          maxDistance={8.0}
           rotateSpeed={0.85}
           zoomSpeed={0.75}
         />
         <EffectComposer>
           <Bloom
             mipmapBlur
-            intensity={0.72}
+            intensity={0.75}
             luminanceThreshold={0.95}
             luminanceSmoothing={0.22}
           />
