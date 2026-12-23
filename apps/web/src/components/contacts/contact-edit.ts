@@ -22,7 +22,7 @@ type ContactRecord = NonNullable<ContactDetail["contact"]>;
 type TypedCustomFieldValues = ContactDetail["customFieldValues"];
 
 /** The keys of Contact.custom the form shows as fields of their own, not as free custom fields. */
-const RESERVED_CUSTOM_KEYS = ["linkedinUrl", "instagramUrl", "twitterUrl", "referredBy", "nextScheduledInteraction"] as const;
+const RESERVED_CUSTOM_KEYS = ["linkedinUrl", "instagramUrl", "twitterUrl", "referredBy", "nextScheduledInteraction", "birthday"] as const;
 
 /** One open edit: whose it is and what the form was filled with. */
 export interface ContactEdit {
@@ -152,6 +152,7 @@ export function openContactEdit(c: ContactRecord, customFieldValues?: TypedCusto
       doNotContact: c.doNotContact ?? false,
       notesInternal: c.notesInternal || "",
       ageGroup: c.ageGroup || "",
+      birthday: textOf(customObj.birthday),
       relationshipType: c.relationshipType || "",
       priority: c.priority || "",
       linkedinUrl: textOf(customObj.linkedinUrl),

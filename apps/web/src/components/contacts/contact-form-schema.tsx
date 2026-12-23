@@ -43,6 +43,7 @@ export const contactFormSchema = z.object({
   doNotContact: z.boolean(),
   notesInternal: z.string(),
   ageGroup: z.string(),
+  birthday: z.string(),
   relationshipType: z.string(),
   priority: z.string(),
   linkedinUrl: z.string(),
