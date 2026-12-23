@@ -82,6 +82,8 @@ export interface KeyAvatarConstellationConfig {
 }
 
 export type KeyAvatarRenderStyle =
+  | "crystal-geodesic-rift"
+  | "sigil-diamond-seal"
   | "geodesic-rift"
   | "pure-wave-rift"
   | "singularity-door"
@@ -154,15 +156,15 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "v9-biophysical-genome",
-  renderStyle: "biophysical-genome",
+  presetId: "crystal-geodesic-rift",
+  renderStyle: "crystal-geodesic-rift",
   useCustomPalette: true,
   palette: {
-    primary: "#ff7a1a",
-    secondary: "#14e6cc",
-    core: "#ffe074",
-    ivory: "#fff8eb",
-    dome: "#ffb870",
+    primary: "#c084fc",
+    secondary: "#22e6dc",
+    core: "#ffe89e",
+    ivory: "#f8fafc",
+    dome: "#cbd5e1",
   },
   singularity: {
     meltAmount: 0.68,
@@ -238,10 +240,46 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
-    id: "v9-biophysical-genome",
-    name: "V9 — Biophysical Living Genome Spirit",
-    tagline: "Canonical KEY · Omnidirectional dual-axis 3D Keyhole · 3-axis braided DNA helices · live synaptic neural web",
+    id: "crystal-geodesic-rift",
+    name: "Crystal Geodesic 5D Rift",
+    tagline: "Pitch-black Keyhole + flickering 5D waves inside central crystal spheroid & translucent geodesic glass dome",
     config: DEFAULT_KEY_AVATAR_CONFIG,
+  },
+  {
+    id: "sigil-diamond-seal",
+    name: "KEYFLOWOS Diamond Sigil 3D",
+    tagline: "3D Solar-Amber Keyhole + Diamond Octahedron + Seed of Life + Electric Teal ring + dashed orbital & 4 nodes",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "sigil-diamond-seal",
+      renderStyle: "sigil-diamond-seal",
+      useCustomPalette: true,
+      palette: {
+        primary: "#ff7a1a",
+        secondary: "#14e6cc",
+        core: "#ffe074",
+        ivory: "#fff8eb",
+        dome: "#ffb870",
+      },
+    },
+  },
+  {
+    id: "v9-biophysical-genome",
+    name: "V9 — 3 Solid Interacting Components",
+    tagline: "Revolved 3D Keyhole Void · 12 infalling toroidal magnetic streams · Glass-Aurora geometric field",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v9-biophysical-genome",
+      renderStyle: "biophysical-genome",
+      useCustomPalette: true,
+      palette: {
+        primary: "#ff7a1a",
+        secondary: "#14e6cc",
+        core: "#ffe074",
+        ivory: "#fff8eb",
+        dome: "#ffb870",
+      },
+    },
   },
   {
     id: "v2-lotus-spiral-sphere",
@@ -369,7 +407,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   },
 ];
 
-const STORAGE_KEY = "kf.key-avatar-config.v2";
+const STORAGE_KEY = "kf.key-avatar-config.v3";
 const CHANGE_EVENT = "kf:key-avatar-config";
 
 let cachedRaw: string | null | undefined;
@@ -405,6 +443,8 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
         ? partial.presetId.slice(0, 64)
         : d.presetId,
     renderStyle:
+      partial.renderStyle === "crystal-geodesic-rift" ||
+      partial.renderStyle === "sigil-diamond-seal" ||
       partial.renderStyle === "geodesic-rift" ||
       partial.renderStyle === "pure-wave-rift" ||
       partial.renderStyle === "electric-lotus" ||
