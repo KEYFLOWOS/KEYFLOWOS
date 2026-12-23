@@ -127,7 +127,7 @@ function createDimensionalRiftKeyholeMaterial(
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
     uniforms: {
       uTime: { value: 0 },
       uPrimary: { value: new THREE.Color(palette.primary) },
@@ -210,18 +210,18 @@ function createDimensionalRiftKeyholeMaterial(
         vec3 colC = mix(uSecondary, uPrimary, clamp(outerD * 2.0, 0.0, 1.0));
 
         vec3 waves = (
-          colA * ribbonA * 1.35 +
-          colB * ribbonB * 1.15 +
-          colC * ribbonC * 0.85 +
-          colB * 0.24 * exp(-outerD * 4.2)
+          colA * ribbonA * 1.75 +
+          colB * ribbonB * 1.45 +
+          colC * ribbonC * 1.05 +
+          colB * 0.28 * exp(-outerD * 4.2)
         ) * radialEnv * flicker * uCorona;
 
-        vec3 light = uIvory * borderLine + waves;
-        float edgeFade = 1.0 - smoothstep(0.72, 1.02, r);
+        vec3 light = uIvory * borderLine * 1.35 + waves;
+        float edgeFade = 1.0 - smoothstep(0.76, 1.02, r);
         light *= edgeFade;
 
         vec3 finalCol = mix(light, vec3(0.0, 0.0, 0.0), insideMask);
-        float glowAlpha = clamp(length(light) * 0.88, 0.0, 0.96);
+        float glowAlpha = clamp(length(light) * 0.92, 0.0, 0.98);
         float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
 
         if (finalAlpha < 0.004) discard;
@@ -245,7 +245,7 @@ function createFullereneGlassDomeMaterial(
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
     uniforms: {
       uTime: { value: 0 },
       uPrimary: { value: new THREE.Color(palette.primary) },
@@ -298,37 +298,37 @@ function createFullereneGlassDomeMaterial(
           }
         }
 
-        // Exact distance to hexagonal/pentagonal cell border (smoothly rounded liquid-glass rib!)
+        // Crisp, sleek obsidian-glass hexagonal/pentagonal ribs (zero bulky fog)
         float borderGap = max1 - max2;
-        float ribMask = 1.0 - smoothstep(0.018, 0.068, borderGap);
-        float ribBevel = exp(-pow((borderGap - 0.022) * 58.0, 2.0));
+        float ribMask = 1.0 - smoothstep(0.009, 0.032, borderGap);
+        float ribBevel = exp(-pow((borderGap - 0.011) * 95.0, 2.0));
 
-        // Glossy studio glass reflections & outer Fresnel rim
-        vec3 keyLightDir = normalize(vec3(0.45, 0.78, 0.55));
-        vec3 rimLightDir = normalize(vec3(-0.6, -0.3, 0.7));
+        // Glossy studio glass reflections & crisp outer Fresnel rim
+        vec3 keyLightDir = normalize(vec3(0.45, 0.82, 0.52));
+        vec3 rimLightDir = normalize(vec3(-0.6, -0.35, 0.7));
         vec3 h1 = normalize(keyLightDir + v);
         vec3 h2 = normalize(rimLightDir + v);
-        float spec1 = pow(max(0.0, dot(n, h1)), 28.0);
-        float spec2 = pow(max(0.0, dot(n, h2)), 18.0);
-        float fresnel = pow(1.0 - ndv, 3.2);
+        float spec1 = pow(max(0.0, dot(n, h1)), 42.0);
+        float spec2 = pow(max(0.0, dot(n, h2)), 24.0);
+        float fresnel = pow(1.0 - ndv, 3.8);
 
-        // Subtle iridescent sheen from the 5D core reflecting along the glass ribs
+        // Subtle iridescent sheen from the 5D core reflecting along the obsidian glass ribs
         float shimmer = 0.5 + 0.5 * sin(p.y * 4.0 - uTime * 1.1 + atan(p.z, p.x) * 3.0);
         vec3 coreReflect = mix(uPrimary, uSecondary, shimmer);
 
-        // Obsidian-silver glass rib body + crisp chrome/crystal specular highlights
-        vec3 ribColor = mix(vec3(0.14, 0.16, 0.2), uDomeTint * 0.78, fresnel * 0.65)
-          + uIvory * (spec1 * 0.95 + ribBevel * 0.55)
-          + coreReflect * (spec2 * 0.45 + fresnel * 0.35);
+        // Sleek smoked obsidian-silver glass rib + crisp chrome bevel highlights
+        vec3 ribColor = mix(vec3(0.09, 0.10, 0.13), uDomeTint * 0.55, fresnel * 0.65)
+          + uIvory * (spec1 * 0.9 + ribBevel * 0.52)
+          + coreReflect * (spec2 * 0.35 + fresnel * 0.28);
 
-        // Crystal-clear cell window with subtle glossy glass reflection
-        vec3 windowColor = mix(vec3(0.03, 0.035, 0.045), uDomeTint * 0.45, fresnel)
-          + uIvory * spec1 * 0.38
-          + coreReflect * fresnel * 0.22;
+        // Ultra-clear optical crystal cell windows so the inner sanctum & 5D keyhole shine sharply
+        vec3 windowColor = mix(vec3(0.015, 0.018, 0.024), uDomeTint * 0.38, fresnel)
+          + uIvory * spec1 * 0.35
+          + coreReflect * fresnel * 0.18;
 
         vec3 finalCol = mix(windowColor, ribColor, ribMask);
-        float windowAlpha = clamp(0.04 + fresnel * 0.28 + spec1 * 0.25, 0.0, 0.42);
-        float ribAlpha = clamp(0.55 + uOpacity * 0.42 + fresnel * 0.2, 0.0, 0.94);
+        float windowAlpha = clamp(0.015 + fresnel * 0.22 + spec1 * 0.18, 0.0, 0.32);
+        float ribAlpha = clamp(0.42 + uOpacity * 0.34 + fresnel * 0.22, 0.0, 0.82);
         float finalAlpha = mix(windowAlpha, ribAlpha, ribMask);
 
         gl_FragColor = vec4(finalCol, finalAlpha);
@@ -411,11 +411,11 @@ function GeodesicRiftAssembly({
             vec3 n = normalize(vNormal);
             vec3 v = normalize(vViewDir);
             float ndv = abs(dot(n, v));
-            float rim = pow(1.0 - ndv, 3.6);
+            float rim = pow(1.0 - ndv, 4.4);
             vec3 lDir = normalize(vec3(0.35, 0.85, 0.5));
-            float spec = pow(max(0.0, dot(n, normalize(lDir + v))), 32.0);
-            vec3 col = mix(uSecondary, uIvory, clamp(rim * 0.8 + spec, 0.0, 1.0)) + uPrimary * rim * 0.25;
-            float alpha = clamp(rim * 0.65 + spec * 0.55 + 0.04, 0.0, 0.78);
+            float spec = pow(max(0.0, dot(n, normalize(lDir + v))), 48.0);
+            vec3 col = mix(uSecondary, uIvory, clamp(rim * 0.8 + spec, 0.0, 1.0)) + uPrimary * rim * 0.22;
+            float alpha = clamp(rim * 0.52 + spec * 0.42 + 0.015, 0.0, 0.62);
             gl_FragColor = vec4(col, alpha);
           }
         `,
@@ -469,6 +469,7 @@ function GeodesicRiftAssembly({
       {/* 1. EPICENTER: Layered Wavy Iridescent 5D Dimensional-Wave Black-Hole Keyhole */}
       <mesh
         ref={keyholePlaneRef}
+        renderOrder={5}
         material={keyholeMat}
         onPointerOver={(e) => {
           e.stopPropagation();
@@ -541,7 +542,7 @@ function createBlackHoleKeyholeMaterial(
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
     uniforms: {
       uTime: { value: 0 },
       uPrimary: { value: new THREE.Color(palette.primary) },
