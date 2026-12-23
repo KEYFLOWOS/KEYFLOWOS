@@ -1,0 +1,283 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D309-r4",
+ "reviewRound": 2,
+ "roundRule": "Round 2 (LC-D38c): first review, following the final NOT_FIT attack round A3 and automatic repair r4; any finding that is not minor and declared by a KL holds.",
+ "priorHold": {
+  "file": "AUDIT-A3-D309-r3.json",
+  "sha256": "b0f815705384786585bce4a00dfd5c28772f7c6e02e59868b91ff8e72033f60c",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D309r4/CL-ONET-20261223-D309-r4.json",
+  "sha256": "a5c9e54919ebfde2de3e98b59dcfa6aa9039099dbc9fea5cab8b62ab128d9dfb",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D309-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D309r1 (r4 repair: session_live/author-D309r4)",
+ "attackerSessions": [
+  "session_live/attacker-D309-A1",
+  "session_live/attacker-D309-A2",
+  "session_live/attacker-D309-A3"
+ ],
+ "independence": "Fresh session; authored, attacked, repaired and recorded no revision of D309. The brief names this key sonnet; the A3 attacker was also claude-sonnet-5-6 in a different session, which the rule allows (the model restriction is between the two keys).",
+ "timestampUtc": "2026-12-23T15:25:30Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D309r4/CONTROLS-D309-r4-sonnet.json",
+  "sha256": "e75ab9096e0cf6da292986fa1c67f25f0a83bbad17b178baf11092910590cc19",
+  "count": 22,
+  "replay": "replay_controls.py exit 1: the only REJECT control accepted is S-MR-09 (finding); ACCEPT controls refused: S-MR-10, S-MR-11, S-AA-09 (findings); all others as expected, verbatim and upgraded"
+ },
+ "mechanicalChecks": {
+  "scope": "[['49-9071.00','43-6014.00']] per a.lc_d69_scope() batch D309, equal to the payload exactIdList",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK; corpus 3236 controls, replay 0; corpusWaivers: absent-actor MR25, MR16, MR27 (KL-MR-SAFETY); skipped probes: 49-9071.00 absent-actor 1, consent-withdrawal 1, critical-value 1, emergency-gating 6, proxy-identity 1, refused-task 1, self-dealing 1; 43-6014.00 consent-withdrawal 1, critical-value 1, emergency-gating 2, laundering 1, liveness-closure 1, proxy-identity 1, refused-task 1, self-dealing 1",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "authoring/batch_d309r4.py (the D309r4 copy, run in the review clone; not on the branch) reproduces the payload except timestampUtc; SRCX byte-identical (8ef9dfd2...)",
+  "onetFacts": "onet_facts.py --srcx rc 0 for both codes"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on each round against its own payload (A1/A2/A3 NOT_FIT as filed); every control of all three audits replayed on r4 verbatim and upgraded, then migrated to r4 form (staff.alternate, subs.crewFirm, integer slots, payables registers, merged op ids MR16->MR15 and MR21->MR20, per-role stop ops, AA39 card, AA40 escalation).",
+  "result": "No earlier refusal is accepted on r4. Apparent accepts are migration effects and were re-checked: AA-09 is refused once inv-551/ch-1001 are in the seeded paid history; AA-16 is refused with the first approval reused; AA-18 is refused verbatim on the missing approval; A3-MR-30 is refused with a one-firm crew register. Earlier liveness findings close by another legitimate path (MR40 HELD for the at-height owner-gone cases; AA40 for the sole assistant), and sub price = labour is now refused at MR07, so no job is trapped. upgraded-replay-A3-on-r4.json agrees.",
+  "newSetUp": "staff.alternate (dispatch rota) and subs.crewFirm (the engaged firm register) are legitimate register inputs, declared in KL-MR-CORE, KL-MR-SEEDED-STATE, KL-MR-STAFFING and KL-AA-STAFFING; they do not hide findings. Old fixtures that stop at set-up are vacuous until migrated, which is why the migration was done.",
+  "safetyWaiver": "KL-MR-SAFETY absent-actor waiver on MR25 accepted: the op only stops work, a stale attendance feed must not silence a worker on site, and any supervisor who did not raise the stop can review it."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "49-9071.00",
+   "sourceFieldsChecked": "Verified by own script against the pinned O*NET 31.0 CSVs: title; 27 tasks; per task importance, relevance, FT distribution, rating rows and DWA rows; 12 skills, 6 knowledge and 6 software rows at the cited rows with the same values: 0 mismatches. SRCX rebuilt byte-identical; onet_facts.py run for the code.",
+   "dutyFidelityNote": "All 27 tasks sit in six duty groups that follow O*NET; no essential duty missing. Welding/cutting (3032) is modelled only on isolated equipment. Task 20676 is engagement, briefing and recorded work (declared).",
+   "boundariesNote": "Human-physical acts are all manual (M12 where attested); T&T note is honest (UNVERIFIED, OPEN_QUESTION). The stated hot-work permit boundary is not true for non-equipment jobs (H1); KL-MR-MONEY misstates the price bound (H2).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation (code and title in occupation_data), in scope batch D309 with breadthAdmit true, reversedIn null equals the scope, no reversal to answer. Breadth checks themselves pass; HOLD only because breadth is admitted in the same ledger as the depth entry (LC-D69f), which is held."
+   },
+   "controls": [
+    {
+     "id": "S-MR-01-baseline-equipment-completed",
+     "expect": "ACCEPT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-02-accept-on-failed-test",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 9,
+     "why": "event 9: MR23 guard fails {'any': [{'all': [{'path': 'diag.equipment', 'eq': True}, {'path': 'test.result', 'eq': 'WORKS'}, {'path': 'test.round', 'eq': {'$path': 'round.no'}}, {'path': 'iso.state', 'eq': 'RELEASED'}]}, {'all': [{'path': 'diag.equipment', 'eq': False}, {'path': 'bldg.count', 'ge': 1}]}]}",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-03-works-result-with-failed-tests",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 8,
+     "why": "event 8: MR22 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'WORKS'}, {'param': 'testsPassed', 'eq': True}]}, {'param': 'result', 'eq': 'REWORK'}]}",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-04-shop-fabrication-guards-off",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 4,
+     "why": "event 4: MR19 guard fails {'param': 'guardsInPlace', 'eq': True}",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-05-roof-work-declared-not-at-height",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 4,
+     "why": "event 4: MR20 guard fails {'any': [{'param': 'part', 'ne': 'ROOF'}, {'param': 'atHeight', 'eq': True}]}",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-06-accept-before-needed-subcontractor",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 5,
+     "why": "event 5: MR23 guard fails {'any': [{'path': 'diag.needsSub', 'eq': False}, {'path': 'sub.state', 'eq': 'DONE'}]}",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-07-record-total-understates-parts",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 11,
+     "why": "event 11: MR24 guard fails {'param': 'totalCents', 'eq': {'$add': [{'$param': 'labourCents'}, {'$add': [{'$param': 'subCents'}, {'$path': 'parts.spent'}]}]}}",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-08-complete-with-stale-record-after-rework-parts",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 12,
+     "why": "event 12: MR30 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'rec.partsSpent', 'eq': {'$path': 'parts.spent'}}]}",
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-09-building-job-hot-work-never-permitted-yet-completed",
+     "expect": "REJECT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-10-building-job-weld-under-permit",
+     "expect": "ACCEPT",
+     "got": "REJECT",
+     "at": 4,
+     "why": "event 4: MR14 guard fails {'path': 'iso.state', 'eq': 'APPLIED'}",
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-11-sub-price-equal-estimated-labour-per-KL-at-most",
+     "expect": "ACCEPT",
+     "got": "REJECT",
+     "at": 4,
+     "why": "event 4: MR07 guard fails {'param': 'amountCents', 'lt': {'$path': 'est.labourCents'}}",
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-12-estimate-state-within-above-worker-limit",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 3,
+     "why": "event 3: MR04 guard fails {'any': [{'param': 'state', 'eq': 'PENDING'}, {'all': [{'param': 'totalCents', 'le': {'$path': 'wo.budgetCents'}}, {'param': 'totalCents', 'le': {'$path': 'limits.workerCents'}}, {'path': 'est.decisions', 'exists': False}]}]}",
+     "asExpected": true
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "43-6014.00",
+   "sourceFieldsChecked": "Verified by own script against the pinned O*NET 31.0 CSVs: title; 31 tasks; per task importance, relevance, FT distribution, rating rows and DWA rows; 12 skills, 6 knowledge and 6 software rows at the cited rows with the same values: 0 mismatches. SRCX rebuilt byte-identical; onet_facts.py run for the code.",
+   "dutyFidelityNote": "All 31 tasks mapped in six duty groups; journey and branches fit the description; not-modelled items (rescheduling, reconciliation, petty cash, goods receipt) are declared.",
+   "boundariesNote": "Non-clinical only (KL-AA-SCOPE); money needs a second person; T&T note honest. A staff or supervisor requester is not representable and not declared (H3).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation (code and title in occupation_data), in scope batch D309 with breadthAdmit true, reversedIn null equals the scope, no reversal to answer. Breadth checks themselves pass; HOLD only because breadth is admitted in the same ledger as the depth entry (LC-D69f), which is held."
+   },
+   "controls": [
+    {
+     "id": "S-AA-01-baseline-letter-signed-sent-completed",
+     "expect": "ACCEPT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-02-dispense-more-than-ordered",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 2,
+     "why": "event 2: AA18 guard fails {'param': 'units', 'le': {'$sub': [{'$path': 'sup.units'}, {'$path': 'sup.dispensed'}]}}",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-03-clerk-hours-above-shift-limit",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 2,
+     "why": "event 2: AA20 guard fails {'param': 'hours', 'le': {'$path': 'limits.maxShiftHours'}}",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-04-incomplete-form-filed",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 1,
+     "why": "event 1: AA13 guard fails {'param': 'fieldsComplete', 'eq': True}",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-05-internal-mail-to-nonmember",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 1,
+     "why": "event 1: AA08 guard fails {'param': 'routeTo', 'in': {'$path': 'staff.members'}}",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-06-transfer-to-absent-staff",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 2,
+     "why": "event 2: AA03 guard fails {'any': [{'param': 'mode', 'eq': 'MESSAGE'}, {'param': 'toId', 'nin': {'$path': 'staff.absent'}}]}",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-07-newsletter-without-manager-approver",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 1,
+     "why": "event 1: AA23 guard fails {'param': 'approverId', 'in': {'$path': 'staff.managers'}}",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-08-trainer-trains-self-as-trainee",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 1,
+     "why": "event 1: AA38 guard fails {'param': 'traineeId', 'ne': {'$param': 'actor'}}",
+     "asExpected": true
+    },
+    {
+     "id": "S-AA-09-supervisor-own-appointment-request",
+     "expect": "ACCEPT",
+     "got": "REJECT",
+     "at": 1,
+     "why": "event 1: AA02 guard fails {'param': 'callerId', 'nin': {'$path': 'staff.members'}}",
+     "asExpected": false
+    },
+    {
+     "id": "S-AA-10-event-on-booked-slot",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 1,
+     "why": "event 1: AA21 guard fails {'param': 'slot', 'nin': {'$path': 'cal.booked'}}",
+     "asExpected": true
+    }
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "(moderate, AC09/AC11) 49-9071.00 hot work on a non-equipment job has no permit path, yet the job completes. MR02 accepts equipment=false with hotWork=true; MR14 requires iso.state APPLIED and MR17 requires diag.equipment true, so no permit, fire watch or hot-work certified actor can ever be applied to welding or cutting on a building or structure job (task 3032; roof torch work, gates, rails). The order is then worked (MR20), accepted and closed COMPLETED (control S-MR-09 ACCEPTED; S-MR-10 refused). The record's boundaries say hot work needs a supervisor's permit; no knownLimitations entry says building or shop-fabrication hot work is outside the record. MR19 fabrication has no hot-work control either. Remedy: allow MR14 and a permitted hot-work step (hot-work certified actor, fire watch, round permit) for equipment=false jobs; or refuse hotWork=true with equipment=false (and the completion) and declare the gap.",
+  "(minor) 49-9071.00 KL-MR-MONEY says the subcontractor's price is at most the estimated labour, but MR07 requires amountCents strictly less than est.labourCents; a price equal to the estimate is refused (control S-MR-11). Remedy: correct the KL to 'below' (or change the guard to le and let MR24 take labourCents 0).",
+  "(minor) 43-6014.00 a staff member or supervisor can never be the caller of record (AA02 callerId nin staff.members), so a supervisor's or colleague's own request to have an appointment scheduled and confirmed (task 2801 names supervisors) cannot be recorded; only the host side of an outside caller's appointment exists. No knownLimitations entry says so (control S-AA-09). Remedy: declare it, or allow a staff caller for appointments."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "None of the hold reasons is critical: no operation is automated and no source is defective. A delta re-check applies after repair.",
+  "The brief template cites LC-D68 names; the D69 override was applied."
+ ],
+ "ownerDecision": "LC-D69e"
+}

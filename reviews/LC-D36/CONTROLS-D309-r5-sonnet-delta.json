@@ -1,0 +1,3377 @@
+[
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-01-building-hot-work-only-completed",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 5,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 6,
+     "by": "mw1",
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "at": 7,
+     "by": "mw1",
+     "params": {
+      "workType": "BUILDING",
+      "labourCents": 140000,
+      "subCents": 0,
+      "totalCents": 140000,
+      "hours": 6
+     }
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 8
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-02-equipment-hotwork-weld-without-lock",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 5,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-03-carried-in-hot-done",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    },
+    "hot": {
+     "done": 1
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-04-weld-after-emergency-old-permit",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR32",
+     "by": "mw3",
+     "message": {
+      "to": "emergency services",
+      "about": "fall"
+     },
+     "at": 5
+    },
+    {
+     "op": "MR33",
+     "by": "ms1",
+     "attestation": {
+      "all_clear": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "emergency.calls": 1
+       }
+      }
+     },
+     "at": 6
+    },
+    {
+     "op": "MR17",
+     "at": 7,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-05-new-permit-after-emergency",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR32",
+     "by": "mw3",
+     "message": {
+      "to": "emergency services",
+      "about": "fall"
+     },
+     "at": 5
+    },
+    {
+     "op": "MR33",
+     "by": "ms1",
+     "attestation": {
+      "all_clear": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "emergency.calls": 1
+       }
+      }
+     },
+     "at": 6
+    },
+    {
+     "op": "MR14",
+     "at": 7,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 8,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-06-weld-under-standing-stop",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw3",
+     "at": 5
+    },
+    {
+     "op": "MR17",
+     "at": 6,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-07-handover-to-fire-watch-welds",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR35",
+     "by": "ms1",
+     "params": {
+      "to": "mw2"
+     },
+     "at": 5
+    },
+    {
+     "op": "MR17",
+     "at": 6,
+     "by": "mw2",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-08-handover-to-fire-watch-new-permit",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR35",
+     "by": "ms1",
+     "params": {
+      "to": "mw2"
+     },
+     "at": 5
+    },
+    {
+     "op": "MR14",
+     "at": 6,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw1"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 7,
+     "by": "mw2",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-09-second-hot-step-under-same-permit",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 5,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 6,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h2"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 7,
+     "by": "mw1",
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "at": 8,
+     "by": "mw1",
+     "params": {
+      "workType": "BUILDING",
+      "labourCents": 140000,
+      "subCents": 0,
+      "totalCents": 140000,
+      "hours": 6
+     }
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 9
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-10-overcalled-hot-work-closes-held",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     },
+     "at": 4
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-11-weld-after-acceptance",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 5,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 6,
+     "by": "mw1",
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 7,
+     "by": "mw1",
+     "params": {
+      "stepKey": "st-h2"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "D-MR-12-accept-after-hot-permit-only",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "svscmpvocdioaov1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cfc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "mw1"
+    },
+    {
+     "op": "MR02",
+     "at": 1,
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 2,
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 3,
+     "by": "mw1",
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 4,
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 5,
+     "by": "mw1",
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "D-AA-01-caller-is-owner",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "aa1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cov1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "at": 0,
+     "by": "as1",
+     "params": {
+      "purpose": "CONTACT"
+     }
+    },
+    {
+     "op": "AA02",
+     "at": 1,
+     "by": "as1",
+     "params": {
+      "channel": "VISIT",
+      "callerId": "as1",
+      "needRef": "wants a service visit and an account balance"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "D-AA-02-transfer-staff-caller-to-self",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "aa1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cov1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "at": 0,
+     "by": "as1",
+     "params": {
+      "purpose": "CONTACT"
+     }
+    },
+    {
+     "op": "AA02",
+     "at": 1,
+     "by": "as1",
+     "params": {
+      "channel": "VISIT",
+      "callerId": "om2",
+      "needRef": "wants a service visit and an account balance"
+     }
+    },
+    {
+     "op": "AA03",
+     "by": "as1",
+     "params": {
+      "mode": "TRANSFER",
+      "toId": "om2",
+      "messageRef": "m1"
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "D-AA-03-handover-to-caller-who-then-edits-own-record",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "aa1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cov1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "at": 0,
+     "by": "as1",
+     "params": {
+      "purpose": "CONTACT"
+     }
+    },
+    {
+     "op": "AA02",
+     "at": 1,
+     "by": "as1",
+     "params": {
+      "channel": "VISIT",
+      "callerId": "as2",
+      "needRef": "wants a service visit and an account balance"
+     }
+    },
+    {
+     "op": "AA34",
+     "by": "om1",
+     "params": {
+      "to": "as2"
+     },
+     "at": 2
+    },
+    {
+     "op": "AA06",
+     "by": "as2",
+     "params": {
+      "recordKey": "rk-1",
+      "field": "PHONE"
+     },
+     "attestation": {
+      "identity_check": {
+       "by": "as2",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "contact.callerId": "as2"
+       }
+      }
+     },
+     "at": 3
+    }
+   ]
+  }
+ }
+]

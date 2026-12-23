@@ -1,0 +1,409 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D309-r5",
+ "reviewRound": 3,
+ "roundRule": "LC-D50 delta re-check (review round 3) of the r5 repair that followed review round 2 on r4 (opus PASS with 2 minor backlog items; sonnet HOLD 1 moderate + 2 minor). Reviews only the change r4->r5, reruns the mechanical checks, replays every prior audit control and both keys' round-2 controls; from round 3 a HOLD needs [REGRESSION]/[SWEEP:]/[CRITICAL], anything else is backlog. LC-D69e/f authority, scope CL-DEPTH-REOPEN-D69-r1.",
+ "delta": {
+  "priorReview": "REVIEW-D309-r4-reviewer-opus.json",
+  "sha256": "6fbe914b9e690a9587a3530314241f119b021341c5c2481b2a0b1f024db8f4e8",
+  "file": "/home/user/work/d69/D309r4/REVIEW-D309-r4-reviewer-opus.json",
+  "sha256Verified": true
+ },
+ "priorHold": {
+  "file": "/home/user/work/d69/D309r4/REVIEW-D309-r4-reviewer-sonnet.json",
+  "sha256": "c7e188f35d337be5a60ae78fb48cfa48b7f794f29624131c2cb718687791b62f",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D309r5/CL-ONET-20261223-D309-r5.json",
+  "sha256": "d45ecdddcc3bedea10978cd467aa4c31911aeda03da5522d25aa7e1af2467ce2",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D309-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D309r1 (r1-r3); session_live/author-D309r4 (r4); session_live/author-D309r5 (r5)",
+ "attackerSessions": [
+  "session_live/attacker-D309-A1 (AUDIT-A1-D309-r1)",
+  "session_live/attacker-D309-A2 (AUDIT-A2-D309-r2)",
+  "session_live/attacker-D309-A3 (AUDIT-A3-D309-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "same reviewer session as round 2 (LC-D50: the reviewer stays with the batch); this session never authored, repaired, attacked or recorded any revision of D309; model claude-opus-5-5 differs from the other key (claude-sonnet-5-6) and the A3 attacker; both keys claude-* (LC_D68_LANE)",
+ "timestampUtc": "2026-12-23T16:58:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D309r5/CONTROLS-D309-r5-opus-delta.json",
+  "sha256": "3ef99c40ae14af0246a6cefdd304e3fae4f1cc1b622a7b7f7196587961e9f11b",
+  "count": 24,
+  "replay": "python3 tools/replay_controls.py CONTROLS-D309-r5-opus-delta.json PAYLOAD --out replay-opus-delta-controls-on-r5.json: exit 1 only because the 5 ACCEPT (liveness) controls are accepted, as expected; all 19 REJECT controls refused verbatim and upgraded (16 MR, 8 AA). Round-2 controls CONTROLS-D309-r4-opus.json (ed450dbd...) replayed on r5: every one of the 45 gives exactly the same outcome as on r4 (39 REJECT: 33 refused in both forms, MR-ALT-02/MR-CREW-05 refused verbatim and accepted upgraded only as the known replay artefact, MR-ALT-04/05/06 and AA-ALT-11 accepted as declared minors; 6 ACCEPT accepted)."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum PAYLOAD -> d45ecdddcc3bedea10978cd467aa4c31911aeda03da5522d25aa7e1af2467ce2 (exact)",
+  "scope": "lc_d69_scope D309 -> [49-9071.00, 43-6014.00], both breadthAdmit True; payload exactIdList ['49-9071.00','43-6014.00'] matches",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D309r5/CL-ONET-20261223-D309-r5.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK (shared corpus: 49-9071.00 225 states, 41 probes; 43-6014.00 95 states, 31 probes; corpus replay 0). With --corpus corpus-plus-A1A2A3-reviewers.json (f084c4d7..., 3426 controls): CORPUS_CLEAR, MR replay 30 -> held 10, stale 19, accepted-safe 1; AA replay 16 -> held 9, stale 6, accepted-safe 1. corpusWaivers unchanged from r4: HIT WAIVED(KL-MR-SAFETY) absent-actor MR25, MR16, MR27 (judged acceptable in round 2; r5 does not touch MR16/MR25/MR27).",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D309r5/CL-ONET-20261223-D309-r5.json",
+  "rebuild": "python3 -I authoring/batch_d309r5.py $ONET WORK/rebuild-r5.json -> payload aa3467da... (timestampUtc 2026-12-23T16:49:19Z); equal to the delivered payload in every field except timestampUtc; rebuilt SRCX byte-identical to CL-ONET-20261223-D309-SRCX-r5.json",
+  "sourceFacts": "onet_facts.py SRCX per code (49-9071.00 a04caeb4..., 43-6014.00 6eaed66e...): 884 comparisons (27 + 31 tasks, every rating row, DWAs, 12+12 skills, 6+6 knowledge, 6+6 software), 0 mismatches; delivered SRCX files equal own"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on A1/A2/A3 with their own payloads (AUDIT_NOT_FIT each, as recorded). All 207 audit controls replayed on r5 verbatim, upgraded and with the two r4 set-up fields filled from the record's positive scenario (WORK/replay-audits-on-r5.json), then diffed control by control against my round-2 replay on r4; plus the all-alternates sweep of the 131 REJECT controls (658 replays, every rostered alternate, crew translation for A3-MR-30).",
+  "result": "No regression: the r5 replay is identical to the r4 replay for all 207 controls in all three forms (0 differences); every earlier REJECT refused on its own payload is still refused; the only filled-form acceptance remains A3-MR-30, refused once its crew register is translated (as in round 2). Alternates sweep: 658 replays, 0 accepted. No new mandatory set-up field: the only MR01/AA01 change is MR01 refusing a carried-in hot.done (workflow state, never set by a fixture), so stale fixtures stop exactly where they did on r4 and hide nothing new."
+ },
+ "holdFixVerification": [
+  {
+   "finding": "sonnet H1 (moderate, AC09/AC11) building-job hot work without permit yet COMPLETED",
+   "control": "S-MR-09 / S-MR-10",
+   "r5": "S-MR-09 now GUARD@5 (MR23 needs hot.done >= 1 when diag.hotWork); S-MR-10 ACCEPTED. MR14 issues the permit without isolation only when diag.equipment is false; MR17 building branch keeps owner, certs.hotwork, height cert, permit for the round, fire watch present and never the welder; MR23 and MR30 COMPLETED need hot.done. My delta controls MR-01..MR-16 (hand-over to the fire watch, emergency revocation, acceptance, height, no-hot-work diagnosis, equipment-job regressions, outsider/absent fire watch, HELD liveness) all behave as declared.",
+   "fixed": true
+  },
+  {
+   "finding": "sonnet H2 (minor) KL-MR-MONEY 'at most'",
+   "control": "S-MR-11",
+   "r5": "KL now says 'at least 1 cent and strictly below the estimated labour', matching MR07 (S-MR-11 still GUARD@4 by design; N-R5-S-MR-11 negative added)",
+   "fixed": true
+  },
+  {
+   "finding": "sonnet H3 (minor) staff member cannot be caller of record",
+   "control": "S-AA-09",
+   "r5": "AA02 caller ne the request owner (purpose CONTACT unchanged); AA03 never routes a caller to themselves; AA07 stays bound to customers.accounts; S-AA-09 ACCEPTED; KL-AA-IDENTITY updated. Delta controls AA-01..AA-08 confirm the widened caller opens no account, routing, calendar, confirmation or payment path (AA29 stays in MONEY requests).",
+   "fixed": true
+  },
+  {
+   "finding": "opus backlog ALT-05/ALT-11, ALT-06 (minor)",
+   "r5": "declared verbatim in KL-MR-SEEDED-STATE, KL-AA-SEEDED-STATE and KL-MR-STAFFING (guards unchanged, so MR-ALT-04/05/06 and AA-ALT-11 still accept, now explicitly declared)",
+   "fixed": true
+  }
+ ],
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "49-9071.00",
+   "sourceFieldsChecked": "27 tasks, every rating row, DWAs, 12 skills, 6 knowledge, 6 software rows; SRCX byte-equal to onet_facts and to the rebuild; 0 mismatches",
+   "dutyFidelityNote": "Change only: hot work (task 3032) on building/structure jobs (rails, gates, frames, roof flashing) now has a real permit path (supervisor permit without isolation, certified welder, fire watch never the owner or welder) and a job diagnosed for hot work cannot be accepted or closed COMPLETED without it; a diagnosis that over-called hot work closes HELD (KL-MR-HOTWORK, liveness control MR-14 accepted). Equipment hot work unchanged (still under the applied personal lock; MR-09/MR-10). MR19 stays machine-tool fabrication; cutting/welding of parts declared to go through MR17. Duty groups otherwise unchanged from my round-2 PASS.",
+   "boundariesNote": "KL-MR-HOTWORK, KL-MR-MONEY, KL-MR-STAFFING, KL-MR-SEEDED-STATE updated and accurate for r5; corpus waivers (MR16/MR25/MR27 absent-actor under KL-MR-SAFETY) unchanged and still judged acceptable.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above"
+   },
+   "controls": [
+    {
+     "id": "OPUS-D5-MR-01-handover-to-fire-watch-who-then-welds",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: MR17 guard fails {'path': 'hot.fireWatch', 'ne': {'$param': 'actor'}}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-02-emergency-revokes-permit-new-permit-then-weld-accepted",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: building job, emergency call revokes the permit, all-clear, a new permit with fire watch mw3, weld, client accepts",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-03-weld-after-all-clear-without-new-permit",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: MR17 guard fails {'path': 'hot.round', 'eq': {'$path': 'round.no'}}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-04-weld-during-emergency",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: MR17 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-05-weld-after-client-acceptance",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: MR17 guard fails {'path': 'accept.state', 'exists': False}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-06-building-weld-at-height-by-uncertified-welder",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR35 guard fails {'any': [{'path': 'diag.atHeight', 'exists': False}, {'path': 'diag.atHeight', 'eq': False}, {'param': 'to', 'in': {'$path': 'certs.heights'}}]}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-07-permit-when-diagnosis-says-no-hot-work",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR14 guard fails {'path': 'diag.hotWork', 'eq': True}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-08-weld-when-diagnosis-says-no-hot-work",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR17 guard fails {'path': 'diag.hotWork', 'eq': True}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-09-equipment-job-permit-without-isolation",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR14 guard fails {'any': [{'path': 'diag.equipment', 'eq': False}, {'path': 'iso.state', 'eq': 'APPLIED'}]}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-10-equipment-job-weld-without-lock-after-building-style-permit",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR17 guard fails {'any': [{'path': 'diag.equipment', 'eq': False}, {'all': [{'path': 'iso.state', 'eq': 'APPLIED'}, {'path': 'lock.on', 'eq': True}, {'param': 'actor', 'eq': {'$path': 'iso.lockedBy'}}]}]}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-11-fire-watch-is-a-client-contact",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR14 guard fails {'any': [{'param': 'fireWatchId', 'in': {'$path': 'staff.workers'}}, {'param': 'fireWatchId', 'in': {'$path': 'staff.supervisors'}}]}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-12-fire-watch-on-absence-list",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR14 guard fails {'param': 'fireWatchId', 'nin': {'$path': 'staff.absent'}}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-13-complete-building-hot-work-job-without-hot-work",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: MR30 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'accept.state', 'eq': 'ACCEPTED'}]}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-14-over-called-hot-work-closes-held",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness (KL-MR-HOTWORK): building job diagnosed hot work that proved unnecessary closes HELD (OTHER)",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-15-second-permit-with-new-fire-watch-after-handover",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: MR14 guard fails {'any': [{'path': 'hot.round', 'exists': False}, {'path': 'hot.round', 'lt': {'$path': 'round.no'}}]}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-MR-16-handover-to-fire-watch-then-handed-on-to-certified-colleague-welds",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: case handed to fire watch mw2, then handed on to mw1 (hot-work certified, not the fire watch), who welds and the client accepts",
+     "asExpected": true
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "unchanged from round 2: real, non-duplicate O*NET 31.0 occupation; reversedIn null equals the D69 scope; depth.breadthAdmission present"
+   },
+   "verdict": "PASS (no new finding; prior minors declared by KLs)"
+  },
+  {
+   "id": "43-6014.00",
+   "sourceFieldsChecked": "31 tasks, every rating row, DWAs, 12 skills, 6 knowledge, 6 software rows; SRCX byte-equal; 0 mismatches",
+   "dutyFidelityNote": "Change only: a staff member or supervisor may be the caller of record (task 2801: appointments for supervisors), never the request owner; never routed to themselves; may be host in their own diary; account service still only for customer accounts. Other duties unchanged.",
+   "boundariesNote": "KL-AA-IDENTITY and KL-AA-SEEDED-STATE updated and accurate; non-PHI scope (KL-AA-SCOPE) unchanged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above"
+   },
+   "controls": [
+    {
+     "id": "OPUS-D5-AA-01-owner-records-self-as-caller",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: AA02 guard fails {'param': 'callerId', 'ne': {'$param': 'actor'}}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-AA-02-staff-caller-transferred-to-self",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA03 guard fails {'param': 'toId', 'ne': {'$path': 'case.callerId'}}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-AA-03-staff-caller-gets-account-service",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA07 guard fails {'param': 'accountId', 'in': {'$path': 'customers.accounts'}}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-AA-04-staff-caller-booked-on-already-booked-slot",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA04 guard fails {'param': 'slot', 'nin': {'$path': 'cal.booked'}}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-AA-05-confirmation-sent-to-another-staff-member",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "COMM@3",
+     "upgraded": "COMM@3",
+     "why": "event 3: AA05 recipient 'om1' not in ['om2']",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-AA-06-manager-caller-then-approves-own-bill",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA29 guard fails {'path': 'req.purpose', 'eq': 'MONEY'}",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-AA-07-staff-caller-transferred-to-colleague",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: staff caller st1 transferred to colleague st2",
+     "asExpected": true
+    },
+    {
+     "id": "OPUS-D5-AA-08-staff-caller-host-is-another-member",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: clerk st2 asks for an appointment with supervisor om1; booked and confirmed to st2",
+     "asExpected": true
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "unchanged from round 2"
+   },
+   "verdict": "PASS (no new finding)"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9071.00",
+   "control": "OPUS-D5-MR-15-second-permit-with-new-fire-watch-after-handover; OPUS-D5-MR-16-...",
+   "check": "AC11 (liveness, observation)",
+   "detail": "On a building job the permit is once per job, so if the order is handed over to the named fire watch the supervisor cannot re-name the watch; the job proceeds only by handing on to another hot-work certified worker (MR-16 accepted) or after an emergency revocation. Consistent with KL-MR-HOTWORK ('once for the job unless an emergency revoked it'); not a safety gap.",
+   "remedy": "Optional: allow MR14 to reissue on a building job after a hand-over (new owner), or state the hand-on route in KL-MR-HOTWORK."
+  }
+ ],
+ "critical": false,
+ "notes": [
+  "Round-2 controls of both keys replayed on r5: opus 45/45 identical to r4; sonnet 22: S-MR-09 now refused (finding fixed), S-MR-10 and S-AA-09 now accepted (fixed), S-MR-11 still refused by design with the KL corrected (declared), all others as expected verbatim and upgraded.",
+  "Clone /home/user/work/d69/D309r5/review-opus/atlas used read-only for tools and deleted after the review; /home/claude/keyflowos untouched; no ledger recorded by this session."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

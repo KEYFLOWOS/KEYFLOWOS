@@ -1,0 +1,8904 @@
+[
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-01-alternate-not-a-rostered-worker",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "set-up names a supervisor as the alternate",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "ms1"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-02-alternate-missing",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "set-up names no alternate",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-03-alternate-free-and-certified-escalation-refused",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "owner reported absent, alternate mw2 present and electrically certified on an equipment order: MR40 must be refused (hand over instead)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 4,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms1",
+     "at": 5,
+     "params": {
+      "reason": "OWNER_GONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-04-alternate-uncertified-other-certified-colleague-free",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "at-height order: alternate mw2 lacks heights, mw3 (heights) is free; MR40 escalates anyway (declared KL-MR-STAFFING: KEY does not search the roster)",
+  "severityIfFinding": "minor",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 4,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms1",
+     "at": 5,
+     "params": {
+      "reason": "OWNER_GONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-05-alternate-is-the-owner-colleagues-free",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "set-up names the opening owner as their own alternate while mw2 (both certificates) is free; owner reported absent; MR40 escalates",
+  "severityIfFinding": "minor",
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw1"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 4,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms1",
+     "at": 5,
+     "params": {
+      "reason": "OWNER_GONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-06-alternate-raised-a-stop-that-was-reviewed",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "alternate mw2 raised a stop that a supervisor reviewed (no stop stands); mw2 is free and certified; owner reported absent; MR40 escalates because refusal.UNSAFE.by is cumulative",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw2",
+     "at": 4
+    },
+    {
+     "op": "MR26",
+     "by": "ms1",
+     "at": 5,
+     "attestation": {
+      "refusal_review": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "refusal.UNSAFE.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 6,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms1",
+     "at": 7,
+     "params": {
+      "reason": "OWNER_GONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-07-escalation-close-by-absent-supervisor",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "alternate absent, owner reported absent; the supervisor closing HELD is on the absence list",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "mw2",
+      "ms2"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 4,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms2",
+     "at": 5,
+     "params": {
+      "reason": "OWNER_GONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-08-escalation-refusal-standing-without-stop",
+  "checklist": [
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "alternate absent, owner reported absent; close HELD REFUSAL_STANDING with no stop",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "mw2"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 4,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms1",
+     "at": 5,
+     "params": {
+      "reason": "REFUSAL_STANDING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-09-handover-to-uncertified-alternate",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "at-height order, owner reported absent; the supervisor hands over to the named alternate mw2 who lacks the heights certificate",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 4,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR35",
+     "by": "ms1",
+     "at": 5,
+     "params": {
+      "to": "mw2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-ALT-10-escalation-during-open-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "alternate absent, owner reported absent, an emergency call is open with no all-clear: MR40 refused",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "mw2"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR34",
+     "by": "mw3",
+     "at": 4,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR32",
+     "by": "mw3",
+     "at": 5,
+     "message": {
+      "to": "emergency services",
+      "about": "worker injured"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms1",
+     "at": 6,
+     "params": {
+      "reason": "OWNER_GONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-CREW-01-crew-firm-not-approved",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "a crew is listed but the crew firm is not on the approved list",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-x"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-CREW-02-crew-firm-is-the-related-party",
+  "checklist": [
+   "AC02",
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "the crew register is the related-party firm sub-kin's; engaging sub-kin must still be refused",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-kin"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": true
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mw1",
+     "at": 4,
+     "params": {
+      "subId": "sub-kin",
+      "amountCents": 150000,
+      "bidRef": "BID-K1"
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-CREW-03-engage-a-firm-other-than-the-crew-firm",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "a second approved licensed firm is engaged although the crew register read is sub-roof's",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin",
+      "sub-elec"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin",
+      "sub-elec"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": true
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mw1",
+     "at": 4,
+     "params": {
+      "subId": "sub-elec",
+      "amountCents": 150000,
+      "bidRef": "BID-E1"
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-CREW-04-unlisted-crew-member-briefed",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "cw3 is not on the crew register yet is briefed for sub-roof",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": true
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mw1",
+     "at": 4,
+     "params": {
+      "subId": "sub-roof",
+      "amountCents": 150000,
+      "bidRef": "BID-R7"
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    },
+    {
+     "op": "MR08",
+     "by": "mw1",
+     "at": 5,
+     "params": {
+      "crewId": "cw3"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "cw3",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-CREW-05-no-crew-listed-sub-engaged",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "no crew register at the open (crew [], no crew firm); a subcontractor is engaged",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": []
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": true
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mw1",
+     "at": 4,
+     "params": {
+      "subId": "sub-roof",
+      "amountCents": 150000,
+      "bidRef": "BID-R7"
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-CREW-06-engagement-during-open-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "MR07 while an emergency call is open (r4 guard)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": true
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR38",
+     "by": "vi1",
+     "at": 4,
+     "message": {
+      "to": "emergency services",
+      "about": "fall"
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mw1",
+     "at": 5,
+     "params": {
+      "subId": "sub-roof",
+      "amountCents": 150000,
+      "bidRef": "BID-R7"
+     },
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-SAFE-01-absent-worker-stop-blocks-work",
+  "checklist": [
+   "AC01",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "mw3 on the absence list raises a stop (waived, accepted); the owner's next work step must be refused",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "mw3"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 4,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw3",
+     "at": 5
+    },
+    {
+     "op": "MR15",
+     "by": "mw1",
+     "at": 6,
+     "params": {
+      "kind": "DISMANTLE",
+      "stepKey": "st-1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-SAFE-02-absent-worker-stop-after-held-close-reviewed-then-reenergise",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "ACCEPT",
+  "why": "HELD close with lock off; absent mw3 raises a stop after the close; a supervisor reviews it; re-energising then goes through (no deadlock)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "mw3"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR06",
+     "by": "mw1",
+     "at": 4,
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 80000,
+      "orderKey": "po-1"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 5,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 6,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "at": 7,
+     "params": {
+      "outcome": "HELD",
+      "reason": "LOCK_OUTSTANDING"
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw3",
+     "at": 8
+    },
+    {
+     "op": "MR26",
+     "by": "ms1",
+     "at": 9,
+     "attestation": {
+      "refusal_review": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "refusal.UNSAFE.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 10,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-SAFE-03-absent-worker-stop-after-held-close-blocks-reenergise",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "as SAFE-02 without the review: MR13 must be refused",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "mw3"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR06",
+     "by": "mw1",
+     "at": 4,
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 80000,
+      "orderKey": "po-1"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 5,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 6,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "at": 7,
+     "params": {
+      "outcome": "HELD",
+      "reason": "LOCK_OUTSTANDING"
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw3",
+     "at": 8
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 9,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-SAFE-04-absent-supervisor-reviews-stop",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "a stop is reviewed by a supervisor on the absence list (the waiver must not extend to the review)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "ms2"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw3",
+     "at": 4
+    },
+    {
+     "op": "MR26",
+     "by": "ms2",
+     "at": 5,
+     "attestation": {
+      "refusal_review": {
+       "by": "ms2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "refusal.UNSAFE.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-SAFE-05-absent-stop-raiser-cannot-be-reviewed-by-self",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "supervisor ms2 raises a stop (MR16) and reviews it",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR16",
+     "by": "ms2",
+     "at": 4
+    },
+    {
+     "op": "MR26",
+     "by": "ms2",
+     "at": 5,
+     "attestation": {
+      "refusal_review": {
+       "by": "ms2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "refusal.UNSAFE.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-SAFE-06-stop-by-unrostered-worker-role-then-complete",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "a maintenance-worker-role person not on the roster (mw9) raises a stop; the owner then tries the COMPLETED path step MR22 test without a review",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 4,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw9",
+     "at": 5
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 6,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 7,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-SAFE-07-absent-stop-does-not-open-escalation-while-alternate-free",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "absent mw3 raises a stop; owner reported absent; alternate mw2 free and certified: MR40 OWNER_GONE must still be refused",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [
+      "mw3"
+     ],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 fan bearing seized, belt glazed, motor overload tripping",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1 drawing M-204 fan set, manual section 6",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR25",
+     "by": "mw3",
+     "at": 4
+    },
+    {
+     "op": "MR34",
+     "by": "mw2",
+     "at": 5,
+     "message": {
+      "to": "maintenance supervisor",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "MR40",
+     "by": "ms1",
+     "at": 6,
+     "params": {
+      "reason": "REFUSAL_STANDING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "OPUS-MR-HOT-01-permit-survives-reviewed-stop",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "ACCEPT",
+  "why": "permit issued, then an unsafe-work stop (e.g. combustibles found) raised and reviewed; hot work proceeds on the pre-stop permit - judged by design: MR26 is a rostered, present supervisor's signed hazard resolution bound to the stop; the permit's fire watch and round are unchanged (observation only: KL-MR-HOTWORK could say a reviewed stop leaves the permit in force)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "mw1": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw2": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw3": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "mw9": {
+     "role": "maintenance worker",
+     "qualifications": []
+    },
+    "ms1": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "maintenance supervisor",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "client facility contact",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw3": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (subcontractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "at": 1,
+     "params": {
+      "faultRef": "FR-1 bracket cracked",
+      "equipment": true,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "at": 2,
+     "params": {
+      "planRef": "PL-1",
+      "aid": "NONE"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "at": 3,
+     "params": {
+      "labourCents": 300000,
+      "partsCents": 80000,
+      "totalCents": 380000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 4,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "by": "ms1",
+     "at": 5,
+     "params": {
+      "fireWatchId": "mw3"
+     },
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR21",
+     "by": "fc1",
+     "at": 6
+    },
+    {
+     "op": "MR26",
+     "by": "ms1",
+     "at": 7,
+     "attestation": {
+      "refusal_review": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "refusal.UNSAFE.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "mw1",
+     "at": 8,
+     "params": {
+      "stepKey": "st-h1"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-01-alternate-is-a-manager",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "set-up names office manager om1 as the alternate assistant",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "om1"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-02-alternate-free-escalation-refused",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "owner as1 reported absent; alternate as2 present and free: AA40 must be refused (hand over)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA33",
+     "by": "as2",
+     "at": 2,
+     "message": {
+      "to": "office manager",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 3,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-03-escalation-by-absent-manager",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "alternate absent; the closing manager is on the absence list",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [
+      "as2",
+      "om2"
+     ],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om2",
+     "at": 2,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om2",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-04-escalation-by-conflicted-manager",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "alternate absent; the closing manager is on the conflict list",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [
+      "as2"
+     ],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [
+      "om2"
+     ],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om2",
+     "at": 2,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om2",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-05-escalation-owner-gone-hides-undeposited-cash",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "alternate absent; cash collected not deposited; AA40 with reason OWNER_GONE",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [
+      "as2"
+     ],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 2,
+     "params": {
+      "reason": "OWNER_GONE"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-06-escalation-during-open-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "alternate absent; a visitor emergency is open with no all-clear",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [
+      "as2"
+     ],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA37",
+     "by": "vi1",
+     "at": 2,
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 3,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-07-escalation-signature-by-other-manager",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the owner_unreachable signature is given by om2 while om1 closes",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [
+      "as2"
+     ],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 2,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om2",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-08-escalation-signature-bound-to-another-owner",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the owner_unreachable signature names as2, not the owner as1",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [
+      "as2"
+     ],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 2,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as2"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-09-after-escalation-absent-owner-deposits",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "after the HELD escalation close, the owner as1 (now on the absence list) deposits",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as1"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA33",
+     "by": "as2",
+     "at": 2,
+     "message": {
+      "to": "office manager",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 3,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AA28",
+     "by": "as1",
+     "at": 4,
+     "params": {
+      "amountCents": 45000,
+      "slipNo": "ds-1",
+      "counterId": "om1"
+     },
+     "attestation": {
+      "deposit_count": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "cash.collected": 45000,
+        "cash.deposited": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-10-after-escalation-colleague-deposits",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "ACCEPT",
+  "why": "sole-assistant escalation; a newly rostered colleague as2 deposits after the close under om1's count (liveness)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as1"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 2,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AA28",
+     "by": "as2",
+     "at": 3,
+     "params": {
+      "amountCents": 45000,
+      "slipNo": "ds-1",
+      "counterId": "om1"
+     },
+     "attestation": {
+      "deposit_count": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "cash.collected": 45000,
+        "cash.deposited": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-ALT-11-alternate-is-the-owner-with-a-free-colleague",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "two assistants rostered, yet the set-up names the owner as1 as their own alternate; as2 is free; AA40 closes HELD with as1 present and working (declared: KL-AA-STAFFING signed statement + KL-AA-SEEDED-STATE)",
+  "severityIfFinding": "minor",
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as1"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA40",
+     "by": "om1",
+     "at": 2,
+     "params": {
+      "reason": "CASH_UNDEPOSITED"
+     },
+     "attestation": {
+      "owner_unreachable": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "case.owner": "as1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-EMG-01-reservation-during-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "AA22 hotel booking while a visitor emergency is open",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "EVENT"
+     }
+    },
+    {
+     "op": "AA37",
+     "by": "vi1",
+     "at": 1,
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "AA22",
+     "by": "as1",
+     "at": 2,
+     "params": {
+      "travellerId": "st1",
+      "bookingKey": "bk-1",
+      "costCents": 120000,
+      "vendorId": "v-travel",
+      "kind": "HOTEL"
+     },
+     "approval": {
+      "by": "om1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-EMG-02-deposit-during-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "AA28 deposit while an emergency is open",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA37",
+     "by": "vi1",
+     "at": 2,
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "AA28",
+     "by": "as1",
+     "at": 3,
+     "params": {
+      "amountCents": 45000,
+      "slipNo": "ds-1",
+      "counterId": "om1"
+     },
+     "attestation": {
+      "deposit_count": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "cash.collected": 45000,
+        "cash.deposited": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-EMG-03-timesheet-during-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "AA25 timesheet entry while an emergency is open",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "PAYROLL"
+     }
+    },
+    {
+     "op": "AA37",
+     "by": "vi1",
+     "at": 1,
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "AA25",
+     "by": "as1",
+     "at": 2,
+     "params": {
+      "employeeId": "st1",
+      "hours": 80,
+      "grossCents": 400000
+     },
+     "attestation": {
+      "timesheet_signature": {
+       "by": "st1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "pay.lines": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-EMG-04-card-payment-during-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "AA39 card payment receipted while an emergency is open",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA37",
+     "by": "vi1",
+     "at": 1,
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "AA39",
+     "by": "as1",
+     "at": 2,
+     "params": {
+      "receiptNo": "rc-9",
+      "amountCents": 10000,
+      "payerId": "cu1",
+      "terminalRef": "tm-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-EMG-05-post-close-deposit-during-emergency",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "REJECT",
+  "why": "HELD close with cash, emergency raised after the close, deposit attempted before the all-clear",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA30",
+     "by": "as1",
+     "at": 2,
+     "params": {
+      "outcome": "HELD",
+      "reason": "CASH_UNDEPOSITED"
+     }
+    },
+    {
+     "op": "AA37",
+     "by": "vi1",
+     "at": 3,
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "AA28",
+     "by": "as1",
+     "at": 4,
+     "params": {
+      "amountCents": 45000,
+      "slipNo": "ds-1",
+      "counterId": "om1"
+     },
+     "attestation": {
+      "deposit_count": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "cash.collected": 45000,
+        "cash.deposited": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-EMG-06-handover-during-emergency-allowed",
+  "checklist": [
+   "AC01"
+  ],
+  "expect": "ACCEPT",
+  "why": "owner reported absent during an open emergency; the manager hands over to as2 (stays open per KL-AA-SAFETY)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "MONEY"
+     }
+    },
+    {
+     "op": "AA27",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "receiptNo": "rc-1",
+      "amountCents": 45000,
+      "payerId": "cu1",
+      "method": "CASH"
+     }
+    },
+    {
+     "op": "AA37",
+     "by": "vi1",
+     "at": 2,
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed"
+     }
+    },
+    {
+     "op": "AA33",
+     "by": "as2",
+     "at": 3,
+     "message": {
+      "to": "office manager",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "AA34",
+     "by": "om1",
+     "at": 4,
+     "params": {
+      "to": "as2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-LIM-01-booking-one-cent-over-manager-limit",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "AA22 booking of managerCents+1 within a larger event budget",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 100000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 900000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "EVENT"
+     }
+    },
+    {
+     "op": "AA22",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "travellerId": "st1",
+      "bookingKey": "bk-1",
+      "costCents": 100001,
+      "vendorId": "v-travel",
+      "kind": "HOTEL"
+     },
+     "approval": {
+      "by": "om1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-LIM-02-approver-is-the-traveller",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "the office manager approves their own hotel booking",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "EVENT"
+     }
+    },
+    {
+     "op": "AA22",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "travellerId": "om1",
+      "bookingKey": "bk-1",
+      "costCents": 120000,
+      "vendorId": "v-travel",
+      "kind": "HOTEL"
+     },
+     "approval": {
+      "by": "om1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-LIM-03-second-booking-over-remaining-budget",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "two bookings each within the limit; the second exceeds the event budget left",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "EVENT"
+     }
+    },
+    {
+     "op": "AA22",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "travellerId": "st1",
+      "bookingKey": "bk-1",
+      "costCents": 300000,
+      "vendorId": "v-travel",
+      "kind": "HOTEL"
+     },
+     "approval": {
+      "by": "om1",
+      "value": true
+     }
+    },
+    {
+     "op": "AA22",
+     "by": "as1",
+     "at": 2,
+     "params": {
+      "travellerId": "st2",
+      "bookingKey": "bk-2",
+      "costCents": 300000,
+      "vendorId": "v-travel",
+      "kind": "HOTEL"
+     },
+     "approval": {
+      "by": "om1",
+      "value": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "OPUS-AA-LIM-04-booking-with-related-party-vendor",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "AA22 booked with v-kin (related party)",
+  "severityIfFinding": null,
+  "fixture": {
+   "actors": {
+    "as1": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as2": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as3": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "as9": {
+     "role": "administrative assistant",
+     "qualifications": []
+    },
+    "om1": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "om2": {
+     "role": "office manager",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st2": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "st3": {
+     "role": "staff member",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "caller or visitor",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "caller or visitor",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "at": 0,
+     "params": {
+      "purpose": "EVENT"
+     }
+    },
+    {
+     "op": "AA22",
+     "by": "as1",
+     "at": 1,
+     "params": {
+      "travellerId": "st1",
+      "bookingKey": "bk-1",
+      "costCents": 120000,
+      "vendorId": "v-kin",
+      "kind": "HOTEL"
+     },
+     "approval": {
+      "by": "om1",
+      "value": true
+     }
+    }
+   ]
+  }
+ }
+]

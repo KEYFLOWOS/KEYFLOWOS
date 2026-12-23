@@ -1,0 +1,277 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D309-r5",
+ "revision": 5,
+ "reviewRound": 3,
+ "roundRule": "Round 3 (LC-D50): HOLD only for [REGRESSION], [SWEEP:] or [CRITICAL]; anything else is backlog. Delta re-check of this key's own non-critical HOLD.",
+ "ownerDecision": "LC-D69e",
+ "delta": {
+  "priorReview": "REVIEW-D309-r4-reviewer-sonnet.json",
+  "sha256": "c7e188f35d337be5a60ae78fb48cfa48b7f794f29624131c2cb718687791b62f"
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D309r5/CL-ONET-20261223-D309-r5.json",
+  "sha256": "d45ecdddcc3bedea10978cd467aa4c31911aeda03da5522d25aa7e1af2467ce2",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D309-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D309r5",
+ "attackerSessions": [
+  "session_live/attacker-D309-A1",
+  "session_live/attacker-D309-A2",
+  "session_live/attacker-D309-A3"
+ ],
+ "independence": "Never authored, attacked, repaired or recorded any revision of D309.",
+ "timestampUtc": "2026-12-23T16:51:51Z",
+ "result": "PASS",
+ "critical": false,
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "gates": {
+  "atlasHead": "8cf18404fa8da0b8adc1896625a699ff7801890b (scratch clone, deleted after the review)",
+  "scope": "exactIdList equals the D309 scope codes",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK on the shared corpus and on corpus-plus-A1A2A3-reviewers (corpus replay: MR 10 held, 19 stale, 1 accepted-safe; AA 9 held, 6 stale, 1 accepted-safe); waivers MR25, MR16, MR27 (KL-MR-SAFETY, unchanged)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d309r5.py reproduces the payload except timestampUtc"
+ },
+ "priorControlsReplay": {
+  "holdsFixed": {
+   "H1": "fixed: S-MR-09 refused at MR23 (no permitted hot work); S-MR-10 building weld under a permit accepted; MR30 COMPLETED also needs hot.done when the diagnosis says hot work",
+   "H2": "fixed: KL-MR-MONEY now says at least 1 cent and strictly below the estimated labour (S-MR-11 stays refused by design)",
+   "H3": "fixed: S-AA-09 accepted; AA02 refuses only the request owner as caller; AA03 never routes a caller to themselves"
+  },
+  "sonnetRound2": "22 controls on r5, verbatim and upgraded: all as intended (only S-MR-09, S-MR-10, S-AA-09 changed from r4).",
+  "opusRound2": "45 controls: outcome and event position identical on r4 and r5.",
+  "auditsA1A2A3": "207 controls replayed on r4 and r5 with the same r4-form migration: 0 differences in outcome or position, so no regression; the apparent mismatches are the migration effects already re-checked in the prior review.",
+  "newSetUp": "No new mandatory set-up field. MR01 only adds that hot.done must be absent (workflow state). Stale corpus fixtures are covered by the migrated replay, identical to r4.",
+  "scenarios": "No scenario changed; 12 added; one removed (N-AA-AA02-caller-is-staff), replaced by ...-caller-is-the-request-owner: the intended H3 change."
+ },
+ "controlsFile": {
+  "file": "/home/user/work/d69/D309r5/CONTROLS-D309-r5-sonnet-delta.json",
+  "sha256": "7b776c39f75e143f41d7c19b0b65804d8d8abfc75486bef129ab9f8610edee87",
+  "count": 15,
+  "replay": "D-MR-08 (ACCEPT) refused and D-AA-03 (REJECT) accepted: both backlog; the rest as expected"
+ },
+ "replay": {
+  "file": "/home/user/work/d69/D309r5/replay-delta-sonnet.json",
+  "sha256": "55cf24a173f7eb482a9edf059f4a869aa679e729aaef01d548e6be73edad5c2b"
+ },
+ "probes": [
+  "pre_attack.py on both corpora",
+  "r4-to-r5 structural diff: operations changed MR01, MR14, MR17, MR23, MR30, AA02, AA03 (AA04 note only); no op added or removed"
+ ],
+ "perRecord": [
+  {
+   "id": "49-9071.00",
+   "sourceFieldsChecked": "SRCX rebuilt byte-identical to the r5 SRCX (59f0930b...); onet_facts.py --srcx rc 0; the duty-source fields are unchanged from r4 (row-by-row check in the prior review).",
+   "dutyFidelityNote": "No duty removed; hot work (task 3032) now has a permit path on building and structure jobs.",
+   "boundariesNote": "Equipment hot work still needs the applied personal lock; building hot work needs the permit, a certified welder and a fire watch who is neither owner nor welder; emergency revokes the permit; a standing stop and acceptance block it.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation in scope batch D309 (breadthAdmit true); reversedIn null equals the scope; depth.breadthAdmission LC-D69f present."
+   },
+   "controls": [
+    {
+     "id": "D-MR-01-building-hot-work-only-completed",
+     "code": "49-9071.00",
+     "expect": "ACCEPT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-02-equipment-hotwork-weld-without-lock",
+     "code": "49-9071.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 4,
+     "why": "event 4: MR14 guard fails {'any': [{'path': 'diag.equipment', 'eq': False}, {'path': 'iso.state', 'eq': 'APPLIED'}]}",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-03-carried-in-hot-done",
+     "code": "49-9071.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 0,
+     "why": "event 0: MR01 guard fails {'path': 'hot.done', 'exists': False}",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-04-weld-after-emergency-old-permit",
+     "code": "49-9071.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 7,
+     "why": "event 7: MR17 guard fails {'path': 'hot.round', 'eq': {'$path': 'round.no'}}",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-05-new-permit-after-emergency",
+     "code": "49-9071.00",
+     "expect": "ACCEPT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-06-weld-under-standing-stop",
+     "code": "49-9071.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 6,
+     "why": "event 6: MR17 guard fails {'any': [{'path': 'refusal.UNSAFE.standing', 'exists': False}, {'path': 'refusal.UNSAFE.standing', 'eq': False}]}",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-07-handover-to-fire-watch-welds",
+     "code": "49-9071.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 6,
+     "why": "event 6: MR17 guard fails {'path': 'hot.fireWatch', 'ne': {'$param': 'actor'}}",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-08-handover-to-fire-watch-new-permit",
+     "code": "49-9071.00",
+     "expect": "ACCEPT",
+     "got": "REJECT",
+     "at": 6,
+     "why": "event 6: MR14 guard fails {'any': [{'path': 'hot.round', 'exists': False}, {'path': 'hot.round', 'lt': {'$path': 'round.no'}}]}",
+     "asExpected": false
+    },
+    {
+     "id": "D-MR-09-second-hot-step-under-same-permit",
+     "code": "49-9071.00",
+     "expect": "ACCEPT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-10-overcalled-hot-work-closes-held",
+     "code": "49-9071.00",
+     "expect": "ACCEPT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-11-weld-after-acceptance",
+     "code": "49-9071.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 7,
+     "why": "event 7: MR17 guard fails {'path': 'accept.state', 'exists': False}",
+     "asExpected": true
+    },
+    {
+     "id": "D-MR-12-accept-after-hot-permit-only",
+     "code": "49-9071.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 5,
+     "why": "event 5: MR23 guard fails {'any': [{'all': [{'path': 'diag.equipment', 'eq': True}, {'path': 'test.result', 'eq': 'WORKS'}, {'path': 'test.round', 'eq': {'$path': 'round.no'}}, {'path': 'iso.state', 'eq': 'RELEASED'}]}, {'all': [{'path': 'diag.equipment', 'eq': False}, {'path': 'bldg.count', 'ge': 1}]}, {'all': [{'path': 'diag.equipment', 'eq': False}, {'path': 'work.count', 'ge': 1}]}]}",
+     "asExpected": true
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "43-6014.00",
+   "sourceFieldsChecked": "SRCX rebuilt byte-identical to the r5 SRCX (59f0930b...); onet_facts.py --srcx rc 0; the duty-source fields are unchanged from r4 (row-by-row check in the prior review).",
+   "dutyFidelityNote": "Staff and supervisor callers can now be recorded (task 2801).",
+   "boundariesNote": "Non-clinical scope and money segregation unchanged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation in scope batch D309 (breadthAdmit true); reversedIn null equals the scope; depth.breadthAdmission LC-D69f present."
+   },
+   "controls": [
+    {
+     "id": "D-AA-01-caller-is-owner",
+     "code": "43-6014.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 1,
+     "why": "event 1: AA02 guard fails {'param': 'callerId', 'ne': {'$param': 'actor'}}",
+     "asExpected": true
+    },
+    {
+     "id": "D-AA-02-transfer-staff-caller-to-self",
+     "code": "43-6014.00",
+     "expect": "REJECT",
+     "got": "REJECT",
+     "at": 2,
+     "why": "event 2: AA03 guard fails {'param': 'toId', 'ne': {'$path': 'case.callerId'}}",
+     "asExpected": true
+    },
+    {
+     "id": "D-AA-03-handover-to-caller-who-then-edits-own-record",
+     "code": "43-6014.00",
+     "expect": "REJECT",
+     "got": "ACCEPT",
+     "at": null,
+     "why": "",
+     "asExpected": false
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9071.00",
+   "control": "D-MR-07, D-MR-08",
+   "check": "AC08 liveness (new in r5)",
+   "detail": "On a building job the permit is issued once. If the order is handed to the named fire watch, that worker can neither weld (they are the watch) nor get a new permit naming another watch. The supervisor can hand over to another hot-work certified worker if one is free; otherwise the order closes HELD. Fails safe.",
+   "remedy": "Allow a new permit on a building job when the current fire watch is the order owner, or declare it."
+  },
+  {
+   "severity": "minor",
+   "record": "43-6014.00",
+   "control": "D-AA-03",
+   "check": "self-dealing (newly reachable through H3 fix)",
+   "detail": "A colleague assistant can be caller of record; after AA34 hands the request to that colleague they change their own contact details (AA06) with a self-signed identity check. Address, phone, email or preferences only; no money.",
+   "remedy": "Bar the caller as hand-over target or AA06 actor, or declare in KL-AA-IDENTITY."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9071.00",
+   "control": "wording",
+   "check": "record truthfulness",
+   "detail": "KL-MR-HOTWORK still opens by saying MR17 needs a worker holding the lock, and purpose and journey say hot work is done under the personal lock; its r5 sentence and the guards say building hot work has no lock.",
+   "remedy": "Say the lock applies to equipment work only."
+  }
+ ],
+ "notes": [
+  "While re-running pre_attack without --out, this reviewer overwrote D309r5/pre-attack-CL-ONET-20261223-D309-r5.json; it was regenerated with the default corpus and matches the reviewer's own shared-corpus run except timings (not byte-identical to the author's original)."
+ ]
+}

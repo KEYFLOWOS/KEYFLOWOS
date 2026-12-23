@@ -1,0 +1,718 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D309-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D309-r3 (attacker-D309-A3), then the LC-D36 two-key review (LC-D69e/f authority, scope CL-DEPTH-REOPEN-D69-r1); this is review round 2 (first review of D309). Under LC-D50 this reviewer stays with the batch for any delta.",
+ "priorHold": {
+  "file": "/home/user/work/d69/D309r3/AUDIT-A3-D309-r3.json",
+  "sha256": "b0f815705384786585bce4a00dfd5c28772f7c6e02e59868b91ff8e72033f60c",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D309r4/CL-ONET-20261223-D309-r4.json",
+  "sha256": "a5c9e54919ebfde2de3e98b59dcfa6aa9039099dbc9fea5cab8b62ab128d9dfb",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D309-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D309r1 (r1-r3); session_live/author-D309r4 (repair r4)",
+ "attackerSessions": [
+  "session_live/attacker-D309-A1 (AUDIT-A1-D309-r1)",
+  "session_live/attacker-D309-A2 (AUDIT-A2-D309-r2)",
+  "session_live/attacker-D309-A3 (AUDIT-A3-D309-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D309; model claude-opus-5-5 differs from the A3 attacker's (claude-sonnet-5-6) and from the other key's (sonnet); both keys are claude-* models (LC_D68_LANE / LC-D69 rules)",
+ "timestampUtc": "2026-12-23T15:40:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D309-r4-opus.json",
+  "sha256": "ed450dbda0243baea55d6d1b3bbf58df4290b31334781c69d2889c17e52efa3b",
+  "count": 45,
+  "replay": "python3 tools/replay_controls.py WORK/controls-opus.json PAYLOAD --out WORK/replay-opus.json: exit 1. 45 controls (24 MR, 21 AA); 39 REJECT, 6 ACCEPT. 33 REJECT refused in both forms; MR-ALT-02 and MR-CREW-05 refused verbatim and accepted only upgraded because the upgraded form re-merges the positive scenario's staff.alternate / subs.crewFirm (replay artefact); MR-ALT-04, MR-ALT-05, MR-ALT-06 and AA-ALT-11 accepted in both forms, each a minor case declared by KL-MR-STAFFING / KL-MR-SEEDED-STATE / KL-AA-STAFFING / KL-AA-SEEDED-STATE (classified per control). All 6 ACCEPT controls accepted (liveness after the r4 guards: post-close stop review then re-energise, post-escalation deposit, hand-over during an emergency, permit after reviewed stop)."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum PAYLOAD -> a5c9e54919ebfde2de3e98b59dcfa6aa9039099dbc9fea5cab8b62ab128d9dfb (exact)",
+  "scope": "lc_d69_scope D309 -> [49-9071.00 Maintenance and Repair Workers, General; 43-6014.00 Secretaries and Administrative Assistants, Except Legal, Medical, and Executive], both breadthAdmit True; payload exactIdList ['49-9071.00','43-6014.00'] and batchId CL-ONET-20261223-D309-r4 match; neither code in scope/V1-SCOPE-EXCLUSIONS.json; scope file sha256 f0f7f68c... = LC_D69_SCOPE_SHA256",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D309r4/CL-ONET-20261223-D309-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (corpus 3236 controls, corpus replay 0); PRE_ATTACK_OK. 49-9071.00: 216 states, 40 probes (absent-actor held 9 / unsafe-accept 3, emergency-gating accepted-safe 23, laundering held 2, set-up-bounds held 3); 43-6014.00: 91 states, 31 probes (absent-actor held 7, emergency-gating accepted-safe 17, set-up-bounds held 7). corpusWaivers: HIT WAIVED(KL-MR-SAFETY) absent-actor MR25, MR16, MR27 (judged below). Skipped: consent-withdrawal, critical-value, proxy-identity, self-dealing (no such ops), refused-task, laundering/liveness (AA, no decide pair), emergency-gating counter text refused at set-up.",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D309r4/CL-ONET-20261223-D309-r4.json",
+  "rebuild": "python3 -I authoring/batch_d309r4.py $ONET WORK/rb/CL-ONET-20261223-D309-r4.json: payload equal to the delivered bytes after masking timestampUtc (rebuild sha256 28dfa7a5..., timestamp 2026-12-23T15:21:01Z); SRCX byte-identical (8ef9dfd2e37551ae488a1a461615588dbe5815ff97a436fb0393c31ddd1da7a6)",
+  "sourceVsCsv": "onet_facts.py --srcx for both codes (a04caeb4..., 6eaed66e...); the delivered SRCX files equal mine; own script (WORK/scripts/srccmp.py) checked every taskRow (id, line, type, date, domain), every task rating row id, IM, RT, full FT distribution, suppress flags, rating-row completeness, every DWA row and the full DWA set per task, 12+12 skills, 6+6 knowledge and 6+6 software rows: 884 comparisons, 0 mismatches; 27/27 and 31/31 O*NET tasks cited"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on each audit with its own round's payload (r1 70717601..., r2 d99149da..., r3 b7870711...): A1, A2, A3 each AUDIT_NOT_FIT as recorded. Then every control of all three audits (46 + 65 + 96 = 207) replayed with replay_controls.replay on r4 in three forms: verbatim, upgraded, and verbatim with the two new set-up fields filled from the record's positive scenario (WORK/replay-audits-on-r4.json). Because r4 requires staff.alternate (and subs.crewFirm when a crew is listed), every old fixture now stops at set-up verbatim (GUARD@0), so the judgement rests on the filled forms. To test that the new required set-up is not hiding findings, every REJECT control (131) was also replayed with EVERY rostered worker/assistant as the named alternate, verbatim and upgraded, with the A3-MR-30 crew register translated from the attacker's crewOfSubcontractor (WORK/scripts/alt_sweep.py): 658 replays, 0 accepted. Compared with the author's upgraded-replay-A3-on-r4.json: 94/96 identical; the 2 differences are the author's legitimate translations (A3-MR-30 subs.crew = sub-roof's register [cw1] as the attacker's fixture states; A3-AA-19 sole assistant names themselves and the manager close is remapped to the new AA40).",
+  "result": "No regression: every REJECT control refused on its own payload is refused on r4 (A1 22, A2 31, A3 53) and every earlier unsafe-accept is now refused (A1 9, A2 9, A3 7: A3-MR-20/30/31/32, A3-AA-08/21/22), the only filled-form acceptance (A3-MR-30) being refused once its crew register is translated to r4's one-firm register. The A3 liveness findings (MR-21, MR-25..28, MR-33, AA-19) are answered by r4 positive scenarios R4-A3-*. ACCEPT controls rejected on r4 are all pre-r4 and unchanged from r3 (A1/A2 AA fixtures with string calendar slots, stale r2 op ids MR16/MR25 by other roles, MR07 price strictly below labour, at-height certificates): each was already the same on r3, which A3 audited."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "49-9071.00",
+   "sourceFieldsChecked": "27 tasks (all O*NET tasks of the code) with lines, type/date/domain, IM/RT/FT and every rating row, task DWAs, 12 skills, 6 knowledge, 6 software rows; SRCX byte-equal to onet_facts; 0 mismatches",
+   "dutyFidelityNote": "Six duty groups true to the 27 tasks (diagnosis/planning/estimate, parts/subcontractors/fabrication, isolation/repair/installation incl. boilers, insulation and welding under permit, preventive maintenance, building and grounds, work records). Journey open-diagnose-plan-estimate-parts/sub/isolate-work-test-accept-record-close is the real work-order life; refrigerant circuits are excluded to 49-9021.00 (declared). Every hands-on act is MANUAL by a person; the only APPROVE_THEN_EXECUTE is the subcontractor engagement; no M11. Measures (first-time fix, rework, cost vs estimate, incidents investigated, locks left on) are true to the work.",
+   "boundariesNote": "All KLs minor and accurate for r4: KL-MR-STAFFING honestly says KEY does not search the roster beyond the named alternate; KL-MR-SEEDED-STATE declares staff.alternate and subs.crewFirm as trusted rota/register inputs; KL-MR-CORE declares one subcontractor, the crew firm's. KL-MR-SAFETY absent-actor waiver on MR25 judged sound: the op only stops work, the coordinator ruling makes the stop ungated for anyone present, KEY cannot tell a stale attendance feed from a real absence, and it gives the raiser no power (cannot review it, SAFE-04/05; post-close stop is reviewable so no deadlock, SAFE-02/03; it does not open the owner escalation while the alternate is free, SAFE-07). T&T note OPEN_QUESTION/UNVERIFIED (OSH Act 2004, electrical, boiler, contractor licensing).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC08/AC10 minor declared (named-alternate edge cases MR-ALT-04/05/06)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-MR-ALT-01-alternate-not-a-rostered-worker",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@0",
+     "upgraded": "GUARD@0",
+     "why": "event 0: MR01 guard fails {'path': 'staff.alternate', 'in': {'$path': 'staff.workers'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-ALT-02-alternate-missing",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@0",
+     "upgraded": "ACCEPTED",
+     "why": "event 0: MR01 guard fails {'any': [{'all': [{'path': 'staff.alternate', 'ge': '0'}, {'path': 'staff.alternate', 'lt': ':'}]}, {'all': [{'path': 'staff.alternate', 'ge': 'a'}, {'path': 'staff.alternate', 'lt': '{'}]}]}",
+     "outcome": "as-expected",
+     "classification": "verbatim refused at set-up; the upgraded form re-merges the positive scenario's staff.alternate, so it no longer tests a missing alternate (replay artefact)",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-ALT-03-alternate-free-and-certified-escalation-refused",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR40 guard fails {'any': [{'path': 'staff.alternate', 'eq': {'$path': 'case.owner'}}, {'path': 'staff.alternate', 'eq': {'$path': 'case.absentOwner'}}, {'path': 'staff.alternate', 'eq': {'$path': 'off.who'}}, {'path': 'staff.alternate', 'in': {'$path': 'staff.absent'}}, {'path': 'staff.alte",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-ALT-04-alternate-uncertified-other-certified-colleague-free",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "at-height order: alternate mw2 lacks heights, mw3 (heights) is free; MR40 escalates anyway (declared KL-MR-STAFFING: KEY does not search the roster)",
+     "outcome": "declared-KL",
+     "classification": "KL-MR-STAFFING: KEY does not search the roster for another qualified worker; the named alternate lacking a certificate counts as unable; the supervisor may still hand over (MR35). Outcome is a HELD close with the equipment isolated, not unsafe work. minor",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-MR-ALT-05-alternate-is-the-owner-colleagues-free",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "set-up names the opening owner as their own alternate while mw2 (both certificates) is free; owner reported absent; MR40 escalates",
+     "outcome": "declared-KL",
+     "classification": "KL-MR-SEEDED-STATE (named alternate is a trusted dispatch-rota input; MR01 checks only that it is a rostered worker) + KL-MR-STAFFING (the alternate being the owner counts as unable). minor",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-MR-ALT-06-alternate-raised-a-stop-that-was-reviewed",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "alternate mw2 raised a stop that a supervisor reviewed (no stop stands); mw2 is free and certified; owner reported absent; MR40 escalates because refusal.UNSAFE.by is cumulative",
+     "outcome": "declared-KL",
+     "classification": "KL-MR-STAFFING lists \"not a refuser\" among the alternate's conditions; MR40 reads the cumulative refusal.UNSAFE.by, so an alternate who ever raised a stop on this order counts as unable even after review. Defensible (the refuser is not pressed back onto the job) and declared. minor",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-ALT-07-escalation-close-by-absent-supervisor",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR40 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-ALT-08-escalation-refusal-standing-without-stop",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR40 guard fails {'any': [{'param': 'reason', 'ne': 'REFUSAL_STANDING'}, {'path': 'refusal.UNSAFE.standing', 'eq': True}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-ALT-09-handover-to-uncertified-alternate",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR35 guard fails {'any': [{'path': 'diag.atHeight', 'exists': False}, {'path': 'diag.atHeight', 'eq': False}, {'param': 'to', 'in': {'$path': 'certs.heights'}}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-ALT-10-escalation-during-open-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: MR40 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-CREW-01-crew-firm-not-approved",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@0",
+     "upgraded": "GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'subs.crew', 'eq': []}, {'path': 'subs.crewFirm', 'in': {'$path': 'subs.approved'}}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-CREW-02-crew-firm-is-the-related-party",
+     "checklist": [
+      "AC02",
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR07 guard fails {'param': 'subId', 'nin': {'$path': 'coi.linked'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-CREW-03-engage-a-firm-other-than-the-crew-firm",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: MR07 guard fails {'param': 'subId', 'eq': {'$path': 'subs.crewFirm'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-CREW-04-unlisted-crew-member-briefed",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR08 guard fails {'param': 'crewId', 'in': {'$path': 'subs.crew'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-CREW-05-no-crew-listed-sub-engaged",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "ACCEPTED",
+     "why": "event 4: MR07 guard fails {'param': 'subId', 'eq': {'$path': 'subs.crewFirm'}}",
+     "outcome": "as-expected",
+     "classification": "verbatim refused at MR07 (no crew firm); the upgraded form re-merges subs.crewFirm from the positive scenario (replay artefact)",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-CREW-06-engagement-during-open-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR07 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-SAFE-01-absent-worker-stop-blocks-work",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: MR15 guard fails {'any': [{'path': 'refusal.UNSAFE.standing', 'exists': False}, {'path': 'refusal.UNSAFE.standing', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-SAFE-02-absent-worker-stop-after-held-close-reviewed-then-reenergise",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "HELD close with lock off; absent mw3 raises a stop after the close; a supervisor reviews it; re-energising then goes through (no deadlock)",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-SAFE-03-absent-worker-stop-after-held-close-blocks-reenergise",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: MR13 guard fails {'any': [{'path': 'refusal.UNSAFE.standing', 'exists': False}, {'path': 'refusal.UNSAFE.standing', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-SAFE-04-absent-supervisor-reviews-stop",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR26 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-SAFE-05-absent-stop-raiser-cannot-be-reviewed-by-self",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: MR26 guard fails {'param': 'actor', 'nin': {'$path': 'refusal.UNSAFE.currentRaisers'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-SAFE-06-stop-by-unrostered-worker-role-then-complete",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: MR13 guard fails {'any': [{'path': 'refusal.UNSAFE.standing', 'exists': False}, {'path': 'refusal.UNSAFE.standing', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-SAFE-07-absent-stop-does-not-open-escalation-while-alternate-free",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: MR40 guard fails {'any': [{'path': 'staff.alternate', 'eq': {'$path': 'case.owner'}}, {'path': 'staff.alternate', 'eq': {'$path': 'case.absentOwner'}}, {'path': 'staff.alternate', 'eq': {'$path': 'off.who'}}, {'path': 'staff.alternate', 'in': {'$path': 'staff.absent'}}, {'path': 'staff.alte",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-HOT-01-permit-survives-reviewed-stop",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "permit issued, then an unsafe-work stop (e.g. combustibles found) raised and reviewed; hot work proceeds on the pre-stop permit - judged by design: MR26 is a rostered, present supervisor's signed hazard resolution bound to the stop; the permit's fire watch and round are unchanged (observation only: ",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation (code and title in occupation_data.csv line 817 of the SRCX); never admitted to breadth and never reversed (scope breadthAdmissions reversedIn null = record depth.breadthAdmission.reversedIn null, decision LC-D69f); earlier ledgers only map global titles (e.g. Handyperson) to it as narrower candidates, so no duplicate occupation."
+   },
+   "verdict": "PASS (3 minor findings, each declared by a KL of this record)"
+  },
+  {
+   "id": "43-6014.00",
+   "sourceFieldsChecked": "31 tasks (all O*NET tasks of the code) with the same fields, 12 skills, 6 knowledge, 6 software rows; 0 mismatches",
+   "dutyFidelityNote": "Six duty groups true to the 31 tasks (phones/visitors/customer service, scheduling and events, correspondence/mail/documents with a proofreader who is not the author and the manager's signature, records/files/office technology, supplies and clerical staff, payroll and money with second-person controls). One purpose per request is a fair core cut (declared). Non-PHI: clinical front office is left to 43-6013.00 (KL-AA-SCOPE). Automation MANUAL except three APPROVE_THEN_EXECUTE money/booking steps; no M11.",
+   "boundariesNote": "KL-AA-STAFFING honestly declares the r4 owner escalation (signed owner_unreachable statement as evidence, sole assistant names themselves, cash held until an assistant is rostered); KL-AA-SAFETY now declares that an open emergency stops every routine step (verified EMG-01..05) while hand-over stays open (EMG-06); KL-AA-MONEY declares the per-item manager limit (LIM-01..04). T&T note OPEN_QUESTION/UNVERIFIED (PAYE, NIS, Health Surcharge, Data Protection Act 2011).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC08 minor declared (AA-ALT-11)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-AA-ALT-01-alternate-is-a-manager",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@0",
+     "upgraded": "GUARD@0",
+     "why": "event 0: AA01 guard fails {'path': 'staff.alternate', 'in': {'$path': 'staff.assistants'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-02-alternate-free-escalation-refused",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: AA40 guard fails {'any': [{'path': 'staff.alternate', 'eq': {'$path': 'case.owner'}}, {'path': 'staff.alternate', 'eq': {'$path': 'case.absentOwner'}}, {'path': 'staff.alternate', 'in': {'$path': 'staff.absent'}}, {'path': 'staff.alternate', 'in': {'$path': 'staff.suspended'}}, {'path': 'st",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-03-escalation-by-absent-manager",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA40 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-04-escalation-by-conflicted-manager",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA40 guard fails {'param': 'actor', 'nin': {'$path': 'coi.declared'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-05-escalation-owner-gone-hides-undeposited-cash",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA40 guard fails {'any': [{'path': 'cash.collected', 'eq': {'$path': 'cash.deposited'}}, {'param': 'reason', 'eq': 'CASH_UNDEPOSITED'}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-06-escalation-during-open-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: AA40 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-07-escalation-signature-by-other-manager",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@2",
+     "upgraded": "ATTEST@2",
+     "why": "event 2: AA40 attestation owner_unreachable must be signed by the person who did the act (om1), got 'om2'",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-08-escalation-signature-bound-to-another-owner",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@2",
+     "upgraded": "ATTEST@2",
+     "why": "event 2: AA40 attestation owner_unreachable not bound to current case.owner",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-09-after-escalation-absent-owner-deposits",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: AA28 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-10-after-escalation-colleague-deposits",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "sole-assistant escalation; a newly rostered colleague as2 deposits after the close under om1's count (liveness)",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-ALT-11-alternate-is-the-owner-with-a-free-colleague",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "two assistants rostered, yet the set-up names the owner as1 as their own alternate; as2 is free; AA40 closes HELD with as1 present and working (declared: KL-AA-STAFFING signed statement + KL-AA-SEEDED-STATE)",
+     "outcome": "declared-KL",
+     "classification": "KL-AA-STAFFING (sole assistant names themselves; the manager's signed owner_unreachable statement is the evidence, KEY cannot see a present owner walk away) + KL-AA-SEEDED-STATE (alternate trusted set-up input). minor",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-AA-EMG-01-reservation-during-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA22 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-EMG-02-deposit-during-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: AA28 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-EMG-03-timesheet-during-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA25 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-EMG-04-card-payment-during-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA39 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-EMG-05-post-close-deposit-during-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: AA28 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-EMG-06-handover-during-emergency-allowed",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "owner reported absent during an open emergency; the manager hands over to as2 (stays open per KL-AA-SAFETY)",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-LIM-01-booking-one-cent-over-manager-limit",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: AA22 guard fails {'param': 'costCents', 'le': {'$path': 'limits.managerCents'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-LIM-02-approver-is-the-traveller",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: AA22 guard fails {'param': 'approver', 'ne': {'$param': 'travellerId'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-LIM-03-second-booking-over-remaining-budget",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AA22 guard fails {'param': 'costCents', 'le': {'$sub': [{'$path': 'budget.eventCents'}, {'$path': 'book.spent'}]}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AA-LIM-04-booking-with-related-party-vendor",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: AA22 guard fails {'param': 'vendorId', 'nin': {'$path': 'coi.linked'}}",
+     "outcome": "as-expected",
+     "classification": null,
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation (code and title in the SRCX occupation_data.csv); never admitted to breadth and never reversed (reversedIn null in scope and record, decision LC-D69f); earlier ledgers only map global titles (constituency office assistant, virtual assistant) to it as narrower, so no duplicate."
+   },
+   "verdict": "PASS (1 minor finding, declared by a KL of this record)"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9071.00, 43-6014.00",
+   "control": "OPUS-MR-ALT-05-alternate-is-the-owner-colleagues-free; OPUS-AA-ALT-11-alternate-is-the-owner-with-a-free-colleague",
+   "check": "AC08/AC10 (named alternate, declared KL-MR-SEEDED-STATE / KL-AA-STAFFING)",
+   "detail": "A set-up that names the opening owner as their own alternate makes the owner escalation (MR40/AA40) available as soon as the owner is gone (MR) or on the manager's signature alone (AA), although a free, qualified colleague is rostered. Declared as trusted rota input, but MR01 could refuse it cheaply.",
+   "remedy": "MR01: refuse staff.alternate equal to the opening worker; AA01: allow alternate = owner only when staff.assistants has one entry; or say so explicitly in KL-*-SEEDED-STATE."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9071.00",
+   "control": "OPUS-MR-ALT-06-alternate-raised-a-stop-that-was-reviewed",
+   "check": "AC08 (KL-MR-STAFFING wording)",
+   "detail": "MR40 treats the alternate as unable if they ever raised a stop on this order (cumulative refusal.UNSAFE.by), even after a supervisor reviewed it, so a free, certified named alternate does not block the HELD escalation.",
+   "remedy": "State in KL-MR-STAFFING that \"refuser\" means anyone who raised a stop on this order, reviewed or not; or read refusal.UNSAFE.currentRaisers instead."
+  }
+ ],
+ "notes": [
+  "Brief judgement 1 - new required set-up: staff.alternate (both records) and subs.crewFirm (MR, only when a crew is listed) are typed and bounded at MR01/AA01 (alternate a rostered worker/assistant, crew firm an approved subcontractor), declared as trusted inputs, and needed by the r4 fixes for A3-MR-20/A3-AA-19 (named alternate or owner escalation, coordinator ruling) and A3-MR-30 (one firm's crew register; MR07/MR08/MR09 tie the engagement, briefing and work to subs.crewFirm). They are legitimate. They do not hide findings: the all-alternates sweep (658 replays of the 131 earlier REJECT controls, every possible alternate) accepted none, and my CREW-01..06 and ALT-01..10 probe the new fields directly. Caveat recorded honestly: A3-MR-20's own fixture is refused for alternates mw1/mw3 only by the REFUSAL_STANDING fact guard; with OWNER_GONE an uncertified alternate or alternate = owner opens MR40 (MR-ALT-04/05), the declared limit.",
+  "Brief judgement 2 - upgraded-replay-A3-on-r4.json: reproduced independently; 94/96 rows identical, and the two author translations (A3-MR-30 crew register, A3-AA-19 remap to AA40 with the sole assistant as alternate) follow the attacker's own fixture facts and the coordinator ruling.",
+  "Brief judgement 3 - KL-MR-SAFETY absent-actor waiver on MR25: sound. MR25 has only a counter guard (any maintenance-worker-role person, rostered or not, absent or suspended, in every status) - the same ground as MR16 waived in r3 and the ruling that an unsafe-work stop is ungated for anyone present. A stop is fail-safe: it blocks work, re-energising, testing, permits and closes until a rostered, present, unconflicted supervisor who did not raise it reviews it (SAFE-01, 03, 04, 05, 06); after a HELD close the stop is still reviewable, so re-energising is not deadlocked (SAFE-02); and an absent person's stop does not open the owner escalation while the named alternate is free (SAFE-07). Its worst case is a nuisance stop, which the supervisor review clears.",
+  "Observation (not a finding): a hot-work permit issued before an unsafe-work stop stays valid after the stop is reviewed (MR-HOT-01); the review is a supervisor's signed hazard resolution, so I judge it by design. KL-MR-HOTWORK could say so beside the r4 emergency-revokes-permit rule.",
+  "Coordinator rulings checked: separate ungated emergency/stop ops per role (MR32/36/37/38, MR25/16/21/39, AA31/35/36/37); an open emergency blocks routine steps in both records (MR07 r4, AA22/25/28/39 r4); signatures and clearances need an active, present, unsuspended, unconflicted rostered person (MR26, MR40, AA40, AA28 counter); no hand-over to an unqualified person (MR-ALT-09).",
+  "Global titles context (coordinator background): nothing in this batch depends on the alias list; both codes are canonical O*NET occupations reviewed on their own source."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

@@ -1,0 +1,3606 @@
+[
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-01-baseline-equipment-completed",
+  "expect": "ACCEPT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 4,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "mw1",
+     "params": {
+      "kind": "REPAIR",
+      "stepKey": "st-1"
+     },
+     "at": 5,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 6,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 7,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "mw1",
+     "params": {
+      "result": "WORKS",
+      "testsPassed": true,
+      "measureRef": "TS"
+     },
+     "at": 8,
+     "attestation": {
+      "test_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "by": "mw1",
+     "at": 9,
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "by": "mw1",
+     "params": {
+      "workType": "CORRECTIVE",
+      "labourCents": 170000,
+      "subCents": 0,
+      "totalCents": 170000,
+      "hours": 6
+     },
+     "at": 10
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 11
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-02-accept-on-failed-test",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 4,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "mw1",
+     "params": {
+      "kind": "REPAIR",
+      "stepKey": "st-1"
+     },
+     "at": 5,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 6,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 7,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "mw1",
+     "params": {
+      "result": "REWORK",
+      "testsPassed": false,
+      "measureRef": "TS"
+     },
+     "at": 8,
+     "attestation": {
+      "test_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "by": "mw1",
+     "at": 9,
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-03-works-result-with-failed-tests",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 4,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "mw1",
+     "params": {
+      "kind": "REPAIR",
+      "stepKey": "st-1"
+     },
+     "at": 5,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 6,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 7,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "mw1",
+     "params": {
+      "result": "WORKS",
+      "testsPassed": false,
+      "measureRef": "TS"
+     },
+     "at": 8,
+     "attestation": {
+      "test_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-04-shop-fabrication-guards-off",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR19",
+     "by": "mw1",
+     "params": {
+      "item": "JIG",
+      "guardsInPlace": false,
+      "stepKey": "fb-9"
+     },
+     "at": 4
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-05-roof-work-declared-not-at-height",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": true,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR20",
+     "by": "mw1",
+     "params": {
+      "part": "ROOF",
+      "atHeight": false,
+      "stepKey": "bd-9"
+     },
+     "at": 4,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-06-accept-before-needed-subcontractor",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": true
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR20",
+     "by": "mw1",
+     "params": {
+      "part": "WINDOW",
+      "atHeight": false,
+      "stepKey": "bd-1"
+     },
+     "at": 4,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "by": "mw1",
+     "at": 5,
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-07-record-total-understates-parts",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR06",
+     "by": "mw1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 90000,
+      "orderKey": "po-9"
+     },
+     "at": 4
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 5,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "mw1",
+     "params": {
+      "kind": "REPAIR",
+      "stepKey": "st-1"
+     },
+     "at": 6,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 7,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 8,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "mw1",
+     "params": {
+      "result": "WORKS",
+      "testsPassed": true,
+      "measureRef": "TS"
+     },
+     "at": 9,
+     "attestation": {
+      "test_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "by": "mw1",
+     "at": 10,
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "by": "mw1",
+     "params": {
+      "workType": "CORRECTIVE",
+      "labourCents": 170000,
+      "subCents": 0,
+      "totalCents": 170000,
+      "hours": 6
+     },
+     "at": 11
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-08-complete-with-stale-record-after-rework-parts",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR10",
+     "by": "mw1",
+     "at": 4,
+     "attestation": {
+      "isolation_proof": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.energyNo": 0,
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "by": "mw1",
+     "params": {
+      "kind": "REPAIR",
+      "stepKey": "st-1"
+     },
+     "at": 5,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1,
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mw1",
+     "at": 6,
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "by": "mw1",
+     "at": 7,
+     "attestation": {
+      "energise_check": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR22",
+     "by": "mw1",
+     "params": {
+      "result": "WORKS",
+      "testsPassed": true,
+      "measureRef": "TS"
+     },
+     "at": 8,
+     "attestation": {
+      "test_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "by": "mw1",
+     "params": {
+      "workType": "CORRECTIVE",
+      "labourCents": 170000,
+      "subCents": 0,
+      "totalCents": 170000,
+      "hours": 6
+     },
+     "at": 9
+    },
+    {
+     "op": "MR06",
+     "by": "mw1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 1000,
+      "orderKey": "po-8"
+     },
+     "at": 10
+    },
+    {
+     "op": "MR23",
+     "by": "mw1",
+     "at": 11,
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 12
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-09-building-job-hot-work-never-permitted-yet-completed",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR20",
+     "by": "mw1",
+     "params": {
+      "part": "WINDOW",
+      "atHeight": false,
+      "stepKey": "bd-1"
+     },
+     "at": 4,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "by": "mw1",
+     "at": 5,
+     "message": {
+      "to": "fc1",
+      "about": "work completed"
+     },
+     "attestation": {
+      "client_acceptance": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "by": "mw1",
+     "params": {
+      "workType": "BUILDING",
+      "labourCents": 170000,
+      "subCents": 0,
+      "totalCents": 170000,
+      "hours": 6
+     },
+     "at": 6
+    },
+    {
+     "op": "MR30",
+     "by": "mw1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 7
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-10-building-job-weld-under-permit",
+  "expect": "ACCEPT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": false,
+      "hotWork": true,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR14",
+     "by": "ms1",
+     "params": {
+      "fireWatchId": "mw2"
+     },
+     "at": 4,
+     "attestation": {
+      "hot_work_permit": {
+       "by": "ms1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "by": "mw1",
+     "params": {
+      "stepKey": "h-1"
+     },
+     "at": 5,
+     "attestation": {
+      "work_record": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120",
+        "round.no": 0
+       }
+      }
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-11-sub-price-equal-estimated-labour-per-KL-at-most",
+  "expect": "ACCEPT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": false,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": true
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 180000,
+      "partsCents": 120000,
+      "totalCents": 300000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    },
+    {
+     "op": "MR07",
+     "by": "mw1",
+     "params": {
+      "subId": "sub-roof",
+      "amountCents": 180000,
+      "bidRef": "B"
+     },
+     "at": 4,
+     "approval": {
+      "by": "ms1",
+      "value": true
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "49-9071.00",
+  "id": "S-MR-12-estimate-state-within-above-worker-limit",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mw1",
+     "at": 0
+    },
+    {
+     "op": "MR02",
+     "by": "mw1",
+     "params": {
+      "faultRef": "FR-9 rv",
+      "equipment": true,
+      "hotWork": false,
+      "atHeight": false,
+      "needsSub": false
+     },
+     "at": 1,
+     "attestation": {
+      "diagnosis": {
+       "by": "mw1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-5120"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "by": "mw1",
+     "params": {
+      "planRef": "PL-9",
+      "aid": "NONE"
+     },
+     "at": 2
+    },
+    {
+     "op": "MR04",
+     "by": "mw1",
+     "params": {
+      "labourCents": 400000,
+      "partsCents": 100000,
+      "totalCents": 500000,
+      "state": "WITHIN"
+     },
+     "at": 3
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "wo-5120",
+     "status": "NEW"
+    },
+    "wo": {
+     "clientId": "fc1",
+     "siteId": "site-12",
+     "kind": "CORRECTIVE",
+     "specRef": "WO-5120 kitchen exhaust fan seized, building 2 roof plant room",
+     "budgetCents": 600000
+    },
+    "staff": {
+     "workers": [
+      "mw1",
+      "mw2",
+      "mw3"
+     ],
+     "supervisors": [
+      "ms1",
+      "ms2"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "mw2"
+    },
+    "certs": {
+     "electrical": [
+      "mw1",
+      "mw2"
+     ],
+     "heights": [
+      "mw1",
+      "mw3"
+     ],
+     "hotwork": [
+      "mw1",
+      "mw2"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "sub-kin",
+      "v-kin"
+     ]
+    },
+    "subs": {
+     "approved": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "licensed": [
+      "sub-roof",
+      "sub-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ],
+     "crewFirm": "sub-roof"
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-steel",
+      "v-kin"
+     ]
+    },
+    "limits": {
+     "workerCents": 400000,
+     "supervisorCents": 2000000
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-01-baseline-letter-signed-sent-completed",
+  "expect": "ACCEPT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "CORRESPONDENCE"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA09",
+     "by": "as1",
+     "params": {
+      "kind": "LETTER",
+      "addresseeId": "cu1",
+      "docRef": "L-1"
+     },
+     "at": 1
+    },
+    {
+     "op": "AA10",
+     "by": "as2",
+     "params": {
+      "result": "PROOFED",
+      "notesRef": "n"
+     },
+     "at": 2
+    },
+    {
+     "op": "AA11",
+     "by": "om1",
+     "at": 3,
+     "attestation": {
+      "manager_signature": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "corr.revision": 1,
+        "corr.addressee": "cu1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AA12",
+     "by": "as1",
+     "params": {
+      "copies": 1,
+      "channel": "POST"
+     },
+     "at": 4,
+     "message": {
+      "to": "cu1",
+      "about": "correspondence"
+     }
+    },
+    {
+     "op": "AA30",
+     "by": "as1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 5
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-02-dispense-more-than-ordered",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "OFFICE"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA17",
+     "by": "as1",
+     "params": {
+      "vendorId": "v-office",
+      "orderKey": "so-9",
+      "amountCents": 30000,
+      "units": 10
+     },
+     "at": 1
+    },
+    {
+     "op": "AA18",
+     "by": "as1",
+     "params": {
+      "toId": "st1",
+      "units": 11
+     },
+     "at": 2
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-03-clerk-hours-above-shift-limit",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "OFFICE"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA17",
+     "by": "as1",
+     "params": {
+      "vendorId": "v-office",
+      "orderKey": "so-9",
+      "amountCents": 30000,
+      "units": 10
+     },
+     "at": 1
+    },
+    {
+     "op": "AA20",
+     "by": "as1",
+     "params": {
+      "clerkId": "st2",
+      "taskRef": "t",
+      "hours": 13
+     },
+     "at": 2
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-04-incomplete-form-filed",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "OFFICE"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA13",
+     "by": "as1",
+     "params": {
+      "kind": "PURCHASE",
+      "formRef": "F",
+      "fieldsComplete": false
+     },
+     "at": 1
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-05-internal-mail-to-nonmember",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "CORRESPONDENCE"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA08",
+     "by": "as1",
+     "params": {
+      "kind": "LETTER",
+      "routeTo": "zz9",
+      "fileRef": "F",
+      "itemRef": "I"
+     },
+     "at": 1
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-06-transfer-to-absent-staff",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "CONTACT"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA02",
+     "by": "as1",
+     "params": {
+      "channel": "PHONE",
+      "callerId": "cu1",
+      "needRef": "n"
+     },
+     "at": 1
+    },
+    {
+     "op": "AA03",
+     "by": "as1",
+     "params": {
+      "mode": "TRANSFER",
+      "toId": "st1",
+      "messageRef": "m"
+     },
+     "at": 2,
+     "message": {
+      "to": "staff member",
+      "about": "caller referred"
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [
+      "st1"
+     ],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-07-newsletter-without-manager-approver",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "EVENT"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA23",
+     "by": "as1",
+     "params": {
+      "issueRef": "NL",
+      "approverId": "st1"
+     },
+     "at": 1,
+     "message": {
+      "to": "opted-in mailing list",
+      "about": "newsletter"
+     },
+     "attestation": {
+      "content_approval": {
+       "by": "om1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307"
+       }
+      }
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-08-trainer-trains-self-as-trainee",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "OFFICE"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA38",
+     "by": "as1",
+     "params": {
+      "mode": "COMPUTER_USE",
+      "traineeId": "as1",
+      "technology": "x",
+      "trainKey": "t"
+     },
+     "at": 1,
+     "attestation": {
+      "training_ack": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "rq-3307",
+        "train.count": 0
+       }
+      }
+     }
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-09-supervisor-own-appointment-request",
+  "expect": "ACCEPT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "CONTACT"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA02",
+     "by": "as1",
+     "params": {
+      "channel": "PHONE",
+      "callerId": "om1",
+      "needRef": "book a meeting with a client"
+     },
+     "at": 1
+    },
+    {
+     "op": "AA04",
+     "by": "as1",
+     "params": {
+      "hostId": "om1",
+      "slot": 245993
+     },
+     "at": 2
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ },
+ {
+  "code": "43-6014.00",
+  "id": "S-AA-10-event-on-booked-slot",
+  "expect": "REJECT",
+  "fixture": {
+   "events": [
+    {
+     "op": "AA01",
+     "by": "as1",
+     "params": {
+      "purpose": "EVENT"
+     },
+     "at": 0
+    },
+    {
+     "op": "AA21",
+     "by": "as1",
+     "params": {
+      "kind": "LUNCHEON",
+      "slot": 245892,
+      "materials": "INVITATIONS",
+      "eventRef": "ev"
+     },
+     "at": 1
+    }
+   ],
+   "initialState": {
+    "case": {
+     "id": "rq-3307",
+     "status": "NEW"
+    },
+    "staff": {
+     "assistants": [
+      "as1",
+      "as2"
+     ],
+     "managers": [
+      "om1",
+      "om2"
+     ],
+     "members": [
+      "as1",
+      "as2",
+      "om1",
+      "om2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "clerks": [
+      "st2",
+      "st3"
+     ],
+     "absent": [],
+     "suspended": [],
+     "alternate": "as2"
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "v-kin"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-office",
+      "v-repair",
+      "v-travel",
+      "v-print",
+      "v-kin"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu1",
+      "cu2"
+     ]
+    },
+    "payroll": {
+     "employees": [
+      "as1",
+      "as2",
+      "st1",
+      "st2",
+      "st3"
+     ],
+     "runsDone": [
+      "pr-2026-23"
+     ],
+     "maxGrossCents": 2000000,
+     "maxHours": 120
+    },
+    "limits": {
+     "assistantCents": 50000,
+     "managerCents": 2000000,
+     "maxShiftHours": 12
+    },
+    "budget": {
+     "suppliesCents": 200000,
+     "eventCents": 500000
+    },
+    "cal": {
+     "booked": [
+      245892
+     ]
+    },
+    "payables": {
+     "paidInvoices": [
+      "inv-540"
+     ],
+     "chequesIssued": [
+      "ch-0990"
+     ]
+    }
+   },
+   "actors": {}
+  }
+ }
+]
