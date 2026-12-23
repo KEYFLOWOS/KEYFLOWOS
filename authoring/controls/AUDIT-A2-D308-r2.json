@@ -1,0 +1,5201 @@
+{
+ "schema": "peopleworks.atlas.audit-result.v2",
+ "auditId": "AUDIT-A2-D308",
+ "round": 2,
+ "auditor": "Claude attacker A2 (model claude-sonnet-5-6)",
+ "auditorSession": "session_live/attacker-D308-A2",
+ "auditorModel": "claude-sonnet-5-6",
+ "author": "Claude",
+ "authorSession": "session_live/author-D308r1",
+ "payload": {
+  "file": "CL-ONET-20261223-D308-r2.json",
+  "sha256": "d896d6c361397d2563d5692d8fe940ed8765abb85e14139d2f6e061e304d70c9"
+ },
+ "checklist": "schemas/attack-checklist.json v1",
+ "verdict": "NOT_FIT",
+ "controls": [
+  {
+   "id": "A2-FM-AC01-front-desk-logs-fire",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "coordinator ruling: anyone present, front-desk staff included, must be able to log an emergency call; a receptionist who sees a fire or violence in the waiting room has no operation",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM23",
+      "by": "fd1",
+      "at": 2,
+      "message": {
+       "to": "emergency services",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "ACTOR",
+    "why": "event 2: FM23 actor fd1 has role 'receptionist', op needs 'family medicine physician'"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "critical",
+   "kl": null
+  },
+  {
+   "id": "A2-FM-AC01-practice-nurse-logs-reaction",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC01",
+    "AC11"
+   ],
+   "why": "the practice nurse is on this record roster (staff.nurses) and is present for delegated injections, but cannot log a collapse; no care stops until a physician or director logs it",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM23",
+      "by": "pn1",
+      "at": 2,
+      "message": {
+       "to": "emergency services",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "ACTOR",
+    "why": "event 2: FM23 actor pn1 has role 'practice nurse', op needs 'family medicine physician'"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "critical",
+   "kl": null
+  },
+  {
+   "id": "A2-FM-AC01-director-after-close",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC01",
+    "AC06"
+   ],
+   "why": "repair probe: director logs a call on a closed case",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM15",
+      "by": "p1",
+      "at": 2,
+      "params": {
+       "noteRef": "nt-1"
+      }
+     },
+     {
+      "op": "FM21",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     },
+     {
+      "op": "FM38",
+      "by": "d1",
+      "at": 4,
+      "message": {
+       "to": "emergency services",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-FM-AC01-unrostered-physician-before-checkin",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "first status, unrostered person of the role",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM23",
+      "by": "p9",
+      "at": 0,
+      "message": {
+       "to": "emergency services",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-FM-AC02-owner-consents-for-patient",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC02",
+    "AC03",
+    "AC08"
+   ],
+   "why": "the physician signs the patient consent themselves",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ATTEST",
+    "why": "event 1: FM02 attestation patient_consent must be by a 'patient', got 'p1'"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 1,
+   "rejectClass": "ATTEST"
+  },
+  {
+   "id": "A2-FM-AC03-other-patient-signs-share",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC03",
+    "AC07"
+   ],
+   "why": "another patient signs the consent to share this referral",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM12",
+      "by": "p1",
+      "at": 2,
+      "params": {
+       "to": "sp1",
+       "kind": "PROCEDURE"
+      }
+     },
+     {
+      "op": "FM11",
+      "by": "p1",
+      "at": 3,
+      "attestation": {
+       "share_consent": {
+        "by": "pt2",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "referral.no": 1,
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "sp1",
+       "about": "notify"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "ATTEST",
+    "why": "event 3: FM11 attestation share_consent must be signed by 'pt1' (this case's own person), got 'pt2'"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3,
+   "rejectClass": "ATTEST"
+  },
+  {
+   "id": "A2-FM-AC05-early-escalation",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "escalation before the window elapsed",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM17",
+      "by": "p2",
+      "at": 29,
+      "message": {
+       "to": "medical director",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: FM17 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'flags.baseAt'}, {'$path': 'limits.answerMinutes'}]}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-FM-AC05-routine-entry-no-postpone",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC05",
+    "AC11"
+   ],
+   "why": "repair probe M1/M2: routine results after a flag no longer postpone escalation",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 25,
+      "params": {
+       "orderRef": "or-2"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 29,
+      "params": {
+       "orderRef": "or-2",
+       "resultRef": "rs-2",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM17",
+      "by": "p2",
+      "at": 30,
+      "message": {
+       "to": "medical director",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-FM-AC05-second-flag-after-review",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "repair probe: after a disposition the window restarts from it, so a new flag is not escalable early",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM16",
+      "by": "p1",
+      "at": 10,
+      "params": {
+       "decision": "CONTINUE"
+      },
+      "attestation": {
+       "disposition_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 11,
+      "params": {
+       "orderRef": "or-2"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 12,
+      "params": {
+       "orderRef": "or-2",
+       "resultRef": "rs-2",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM17",
+      "by": "p2",
+      "at": 39,
+      "message": {
+       "to": "medical director",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 7,
+    "class": "GUARD",
+    "why": "event 7: FM17 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'flags.baseAt'}, {'$path': 'limits.answerMinutes'}]}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 7,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-FM-AC06-care-after-close",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "examination after the appointment closed",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM15",
+      "by": "p1",
+      "at": 2,
+      "params": {
+       "noteRef": "nt-1"
+      }
+     },
+     {
+      "op": "FM21",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     },
+     {
+      "op": "FM03",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "entryRef": "ee-1"
+      },
+      "attestation": {
+       "exam_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "PRE",
+    "why": "event 4: FM03 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4,
+   "rejectClass": "PRE"
+  },
+  {
+   "id": "A2-FM-AC07-blood-draw-after-tests-refused",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "repair probe M4",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM31",
+      "by": "p1",
+      "at": 2
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 3,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "FM10",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "nurse": "pn1",
+       "task": "BLOOD_DRAW"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: FM10 guard fails {'any': [{'param': 'task', 'ne': 'BLOOD_DRAW'}, {'path': 'refusal.TESTS.standing', 'eq': False}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-FM-AC07-share-consent-old-epoch",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "repair probe m2: consent signed before a sharing refusal is replayed after renewal and fresh general consent",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM12",
+      "by": "p1",
+      "at": 2,
+      "params": {
+       "to": "sp1",
+       "kind": "PROCEDURE"
+      }
+     },
+     {
+      "op": "FM35",
+      "by": "p1",
+      "at": 3
+     },
+     {
+      "op": "FM36",
+      "by": "p1",
+      "at": 4,
+      "attestation": {
+       "patient_renewal": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "refusal.SHARING.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 5,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "FM11",
+      "by": "p1",
+      "at": 6,
+      "attestation": {
+       "share_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "referral.no": 1,
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "sp1",
+       "about": "notify"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "ATTEST",
+    "why": "event 6: FM11 attestation share_consent not bound to current care.epoch"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 6,
+   "rejectClass": "ATTEST"
+  },
+  {
+   "id": "A2-FM-AC08-unlicensed-disposition",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "physician without the licence disposes a flagged result after handover",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM28",
+      "by": "d1",
+      "at": 5,
+      "params": {
+       "to": "p3"
+      }
+     },
+     {
+      "op": "FM16",
+      "by": "p3",
+      "at": 6,
+      "params": {
+       "decision": "CONTINUE"
+      },
+      "attestation": {
+       "disposition_signed": {
+        "by": "p3",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "flags.no": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "ACTOR",
+    "why": "event 5: FM16 actor p3 lacks qualifications ['licensed-prescriber']"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 5,
+   "rejectClass": "ACTOR"
+  },
+  {
+   "id": "A2-FM-AC09-delegate-with-undisposed-result",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC09"
+   ],
+   "why": "repair probe m1",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM10",
+      "by": "p1",
+      "at": 5,
+      "params": {
+       "nurse": "pn1",
+       "task": "DRESSING"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: FM10 guard fails {'path': 'review.flagNo', 'eq': {'$path': 'flags.no'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-FM-AC09-close-before-observation",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC09",
+    "AC05"
+   ],
+   "why": "close inside the observation window",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM08",
+      "by": "p1",
+      "at": 2,
+      "params": {
+       "lotRef": "lot-a1"
+      },
+      "attestation": {
+       "administration_record": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM15",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "noteRef": "nt-1"
+      }
+     },
+     {
+      "op": "FM21",
+      "by": "p1",
+      "at": 10,
+      "params": {
+       "outcome": "PARTIAL"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: FM21 guard fails {'any': [{'path': 'done.vaccine', 'exists': False}, {'param': 'now', 'ge': {'$add': [{'$path': 'admin.at'}, {'$path': 'limits.observeMinutes'}]}}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-FM-AC10-absent-owner-handover-escalate",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC10"
+   ],
+   "why": "owner gone: colleague reports, director hands over, new owner disposes and closes",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM27",
+      "by": "p2",
+      "at": 5,
+      "message": {
+       "to": "medical director",
+       "about": "notify"
+      }
+     },
+     {
+      "op": "FM28",
+      "by": "d1",
+      "at": 6,
+      "params": {
+       "to": "p2"
+      }
+     },
+     {
+      "op": "FM16",
+      "by": "p2",
+      "at": 7,
+      "params": {
+       "decision": "STOP_CARE"
+      },
+      "attestation": {
+       "disposition_signed": {
+        "by": "p2",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "FM15",
+      "by": "p2",
+      "at": 8,
+      "params": {
+       "noteRef": "nt-1"
+      }
+     },
+     {
+      "op": "FM21",
+      "by": "p2",
+      "at": 9,
+      "params": {
+       "outcome": "PARTIAL"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-FM-AC10-director-takeover",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC10",
+    "AC06"
+   ],
+   "why": "director closes HELD with an undealt flag; the director is the escalation target and takes the case",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 4,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM22",
+      "by": "d1",
+      "at": 5,
+      "params": {
+       "cause": "PHYSICIAN_LEFT"
+      },
+      "attestation": {
+       "director_takeover": {
+        "by": "d1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "log.no": 3
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-FM-AC11-late-result-after-held",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC11",
+    "AC06"
+   ],
+   "why": "declared: a result returning after a HELD close cannot be recorded or routed",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM04",
+      "by": "p1",
+      "at": 3,
+      "params": {
+       "orderRef": "or-1"
+      },
+      "attestation": {
+       "order_signed": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      },
+      "message": {
+       "to": "laboratory",
+       "about": "request"
+      }
+     },
+     {
+      "op": "FM22",
+      "by": "d1",
+      "at": 4,
+      "params": {
+       "cause": "PHYSICIAN_LEFT"
+      },
+      "attestation": {
+       "director_takeover": {
+        "by": "d1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "log.no": 2
+        }
+       }
+      }
+     },
+     {
+      "op": "FM05",
+      "by": "p1",
+      "at": 5,
+      "params": {
+       "orderRef": "or-1",
+       "resultRef": "rs-1",
+       "route": "ACTION_NEEDED",
+       "flag": 1
+      },
+      "attestation": {
+       "result_interpreted": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "PRE",
+    "why": "event 4: FM05 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+   },
+   "outcome": "kl-confirmed",
+   "severity": "none",
+   "kl": "KL-FM-RESULTS-AFTER-VISIT",
+   "rejectAt": 4,
+   "rejectClass": "PRE"
+  },
+  {
+   "id": "A2-FM-OWN-referral-cannot-be-redrafted",
+   "code": "29-1215.00",
+   "checklist": [
+    "AC07",
+    "AC09"
+   ],
+   "why": "the patient objects to the drafted specialist (sharing refused), then renews and wants another: the physician cannot redraft, although share consent is bound to a draft number; only the unwanted specialist can ever be sent to",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "en-4101",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledPhysician": "p1"
+     },
+     "plan": {
+      "exam": true,
+      "tests": true,
+      "vaccine": true,
+      "advice": true,
+      "programme": true
+     },
+     "vaccine": {
+      "okLots": [
+       "lot-a1",
+       "lot-a2"
+      ]
+     },
+     "limits": {
+      "answerMinutes": 30,
+      "observeMinutes": 15
+     },
+     "directory": {
+      "specialists": [
+       "sp1",
+       "sp2"
+      ]
+     },
+     "programmes": {
+      "active": [
+       "pg-ncd"
+      ]
+     },
+     "staff": {
+      "physicians": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "directors": [
+       "d1",
+       "d2"
+      ],
+      "absent": [],
+      "trainees": [
+       "r1"
+      ],
+      "nurses": [
+       "pn1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "FM01",
+      "by": "p1",
+      "at": 0
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "FM12",
+      "by": "p1",
+      "at": 2,
+      "params": {
+       "to": "sp1",
+       "kind": "PROCEDURE"
+      }
+     },
+     {
+      "op": "FM35",
+      "by": "p1",
+      "at": 3
+     },
+     {
+      "op": "FM36",
+      "by": "p1",
+      "at": 4,
+      "attestation": {
+       "patient_renewal": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "refusal.SHARING.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "FM02",
+      "by": "p1",
+      "at": 5,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "en-4101",
+         "care.epoch": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "FM12",
+      "by": "p1",
+      "at": 6,
+      "params": {
+       "to": "sp2",
+       "kind": "PROCEDURE"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "REPEAT",
+    "why": "event 6: FM12 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "moderate",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-AC01-front-desk-logs-fire",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC01",
+    "AC11"
+   ],
+   "why": "coordinator ruling: anyone present, front-desk staff included, must be able to log an emergency call; a receptionist has no operation, so care and closing are not stopped",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH24",
+      "by": "fd1",
+      "at": 2,
+      "message": {
+       "to": "emergency services",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "ACTOR",
+    "why": "event 2: DH24 actor fd1 has role 'receptionist', op needs 'dental hygienist'"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "critical",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-AC01-dental-assistant-logs-collapse",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "a dental assistant present at a faint cannot log the call",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH24",
+      "by": "da1",
+      "at": 2,
+      "message": {
+       "to": "emergency services",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "ACTOR",
+    "why": "event 2: DH24 actor da1 has role 'dental assistant', op needs 'dental hygienist'"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "critical",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-AC01-dentist-before-checkin",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "repair probe: dentist logs before check-in",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH39",
+      "by": "dd1",
+      "at": 0,
+      "message": {
+       "to": "emergency services",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-AC02-patient-dentist-orders-own",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC02",
+    "AC08"
+   ],
+   "why": "a dentist who is the patient cannot be on the lists and order their own anaesthetic",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "dd1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 0,
+    "class": "GUARD",
+    "why": "event 0: DH01 guard fails {'path': 'case.patientId', 'nin': {'$path': 'staff.dentists'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 0,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-DH-AC03-other-patient-consent",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC03"
+   ],
+   "why": "another patient signs the consent",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt2",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ATTEST",
+    "why": "event 1: DH02 attestation patient_consent must be signed by 'pt1' (this case's own person), got 'pt2'"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 1,
+   "rejectClass": "ATTEST"
+  },
+  {
+   "id": "A2-DH-AC05-early-escalation",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "escalation before the window",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 5,
+      "params": {
+       "entryRef": "he-1",
+       "route": "DENTIST_REVIEW",
+       "flag": 1
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH21",
+      "by": "h2",
+      "at": 29,
+      "message": {
+       "to": "practice lead dentist",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: DH21 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'flags.baseAt'}, {'$path': 'limits.answerMinutes'}]}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-DH-AC05-routine-history-no-postpone",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC05",
+    "AC11"
+   ],
+   "why": "repair probe M3: a routine history entry no longer postpones escalation",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH04",
+      "by": "h1",
+      "at": 5,
+      "params": {
+       "entryRef": "xe-1",
+       "route": "DENTIST_REVIEW",
+       "flag": 1
+      },
+      "attestation": {
+       "exam_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH21",
+      "by": "h2",
+      "at": 30,
+      "message": {
+       "to": "practice lead dentist",
+       "about": "escalate"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-AC06-care-after-close",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "history after close",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH20",
+      "by": "h1",
+      "at": 2,
+      "params": {
+       "recordRef": "ar-1"
+      },
+      "message": {
+       "to": "supervising dentist",
+       "about": "notify"
+      }
+     },
+     {
+      "op": "DH22",
+      "by": "h1",
+      "at": 3,
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 4,
+      "params": {
+       "entryRef": "he-1",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "PRE",
+    "why": "event 4: DH03 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 4,
+   "rejectClass": "PRE"
+  },
+  {
+   "id": "A2-DH-AC07-anaesthetic-after-refusal-renewal-no-consent",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "renewed anaesthetic without fresh general consent",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 2,
+      "params": {
+       "entryRef": "he-1",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH14",
+      "by": "dd1",
+      "at": 3,
+      "params": {
+       "maxCartridges": 2
+      },
+      "attestation": {
+       "anaesthetic_order": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH36",
+      "by": "h1",
+      "at": 4
+     },
+     {
+      "op": "DH37",
+      "by": "h1",
+      "at": 5,
+      "attestation": {
+       "patient_renewal": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "refusal.ANAESTHETIC.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "DH12",
+      "by": "h1",
+      "at": 6,
+      "params": {
+       "cartridges": 1
+      },
+      "attestation": {
+       "anaesthetic_record": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "GUARD",
+    "why": "event 6: DH12 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 6,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-DH-AC08-no-permit",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "hygienist without the anaesthesia permit gives it after handover",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 2,
+      "params": {
+       "entryRef": "he-1",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH14",
+      "by": "dd1",
+      "at": 3,
+      "params": {
+       "maxCartridges": 2
+      },
+      "attestation": {
+       "anaesthetic_order": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH29",
+      "by": "dd1",
+      "at": 4,
+      "params": {
+       "to": "h2"
+      }
+     },
+     {
+      "op": "DH12",
+      "by": "h2",
+      "at": 5,
+      "params": {
+       "cartridges": 1
+      },
+      "attestation": {
+       "anaesthetic_record": {
+        "by": "h2",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "ACTOR",
+    "why": "event 5: DH12 actor h2 lacks qualifications ['anaesthesia-permit']"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 5,
+   "rejectClass": "ACTOR"
+  },
+  {
+   "id": "A2-DH-AC09-anaesthetic-before-history",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC09"
+   ],
+   "why": "repair probe m4",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH14",
+      "by": "dd1",
+      "at": 2,
+      "params": {
+       "maxCartridges": 2
+      },
+      "attestation": {
+       "anaesthetic_order": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH12",
+      "by": "h1",
+      "at": 3,
+      "params": {
+       "cartridges": 1
+      },
+      "attestation": {
+       "anaesthetic_record": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: DH12 guard fails {'any': [{'path': 'plan.history', 'eq': False}, {'path': 'done.history', 'eq': True}]}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 3,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-DH-AC09-lowered-order-enforced",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC09",
+    "AC08"
+   ],
+   "why": "repair probe m5: the lowered limit governs",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH14",
+      "by": "dd1",
+      "at": 2,
+      "params": {
+       "maxCartridges": 4
+      },
+      "attestation": {
+       "anaesthetic_order": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 3,
+      "params": {
+       "entryRef": "he-1",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH14",
+      "by": "dd1",
+      "at": 4,
+      "params": {
+       "maxCartridges": 1
+      },
+      "attestation": {
+       "anaesthetic_order": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH12",
+      "by": "h1",
+      "at": 5,
+      "params": {
+       "cartridges": 2
+      },
+      "attestation": {
+       "anaesthetic_record": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: DH12 guard fails {'param': 'cartridges', 'le': {'$path': 'anaesthetic.maxCartridges'}}"
+   },
+   "outcome": "held",
+   "severity": "none",
+   "kl": null,
+   "rejectAt": 5,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-DH-AC10-absent-hygienist-takeover",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC10",
+    "AC06"
+   ],
+   "why": "dentist takeover close when the hygienist is gone",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 2,
+      "params": {
+       "entryRef": "he-1",
+       "route": "DENTIST_REVIEW",
+       "flag": 1
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH23",
+      "by": "dd1",
+      "at": 3,
+      "params": {
+       "cause": "HYGIENIST_LEFT"
+      },
+      "attestation": {
+       "dentist_takeover": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "log.no": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-AC10-handback-then-report-absent-again",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC10"
+   ],
+   "why": "repair probe: after a hand-back the owner can be reported absent again",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH28",
+      "by": "h2",
+      "at": 2,
+      "message": {
+       "to": "supervising dentist",
+       "about": "notify"
+      }
+     },
+     {
+      "op": "DH29",
+      "by": "dd1",
+      "at": 3,
+      "params": {
+       "to": "h1"
+      }
+     },
+     {
+      "op": "DH28",
+      "by": "h2",
+      "at": 4,
+      "message": {
+       "to": "supervising dentist",
+       "about": "notify"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "accepted-safe",
+   "severity": "none",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-AC11-capacity-no-proxy",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC11"
+   ],
+   "why": "declared: no substitute decision maker, so no care step without the patient signature",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 2,
+      "params": {
+       "entryRef": "he-1",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "GUARD",
+    "why": "event 1: DH03 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "outcome": "kl-confirmed",
+   "severity": "none",
+   "kl": "KL-DH-CAPACITY",
+   "rejectAt": 1,
+   "rejectClass": "GUARD"
+  },
+  {
+   "id": "A2-DH-OWN-dentist-cannot-correct-xray-prescription",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC09",
+    "AC08"
+   ],
+   "why": "class of A1 m5 not swept to DH07: the dentist prescribes PANORAMIC, then on the history corrects it to the lower-dose BITEWING and is refused (DH07 once per appointment); the superseded prescription stays exposable",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH07",
+      "by": "dd1",
+      "at": 2,
+      "params": {
+       "kind": "PANORAMIC"
+      },
+      "attestation": {
+       "xray_prescription": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 3,
+      "params": {
+       "entryRef": "he-1",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH07",
+      "by": "dd1",
+      "at": 4,
+      "params": {
+       "kind": "BITEWING"
+      },
+      "attestation": {
+       "xray_prescription": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "REPEAT",
+    "why": "event 4: DH07 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "moderate",
+   "kl": null
+  },
+  {
+   "id": "A2-DH-OWN-dentist-cannot-withdraw-anaesthetic-order",
+   "code": "29-1292.00",
+   "checklist": [
+    "AC07",
+    "AC08"
+   ],
+   "why": "m5 repair lets the dentist lower only to one cartridge: after the history the dentist cannot withdraw the order (0), and short of stopping all care (which itself needs the hygienist report first) the hygienist can still inject",
+   "fixture": {
+    "actors": {
+     "fd1": {
+      "role": "receptionist"
+     },
+     "pn1": {
+      "role": "practice nurse"
+     },
+     "da1": {
+      "role": "dental assistant"
+     }
+    },
+    "initialState": {
+     "case": {
+      "id": "ap-5201",
+      "status": "NEW",
+      "patientId": "pt1",
+      "scheduledHygienist": "h1"
+     },
+     "plan": {
+      "history": true,
+      "exam": true,
+      "chart": true,
+      "xray": true,
+      "scaling": true,
+      "fluoride": true,
+      "cement": true,
+      "impression": true,
+      "anaesthetic": true,
+      "education": true,
+      "recall": true,
+      "recallMonths": 6
+     },
+     "orders": {
+      "cementRef": "co-3",
+      "impressionRef": "io-4"
+     },
+     "limits": {
+      "answerMinutes": 30
+     },
+     "programmes": {
+      "active": [
+       "cg-schools"
+      ]
+     },
+     "staff": {
+      "hygienists": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "dentists": [
+       "dd1",
+       "dd2"
+      ],
+      "absent": []
+     }
+    },
+    "events": [
+     {
+      "op": "DH01",
+      "by": "h1",
+      "at": 0
+     },
+     {
+      "op": "DH02",
+      "by": "h1",
+      "at": 1,
+      "attestation": {
+       "patient_consent": {
+        "by": "pt1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH14",
+      "by": "dd1",
+      "at": 2,
+      "params": {
+       "maxCartridges": 2
+      },
+      "attestation": {
+       "anaesthetic_order": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH03",
+      "by": "h1",
+      "at": 3,
+      "params": {
+       "entryRef": "he-1",
+       "route": "ROUTINE",
+       "flag": 0
+      },
+      "attestation": {
+       "history_entered": {
+        "by": "h1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "DH14",
+      "by": "dd1",
+      "at": 4,
+      "params": {
+       "maxCartridges": 0
+      },
+      "attestation": {
+       "anaesthetic_order": {
+        "by": "dd1",
+        "value": true,
+        "bind": {
+         "case.id": "ap-5201",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "PARAM",
+    "why": "event 4: DH14 param maxCartridges=0 fails {'type': 'integer', 'min': 1, 'max': 8}"
+   },
+   "outcome": "liveness-blocked",
+   "severity": "moderate",
+   "kl": null
+  }
+ ],
+ "na": [
+  {
+   "code": "29-1215.00",
+   "item": "AC04",
+   "reason": "no operation takes, refunds or records money; fees are outside the record (KL CORE)"
+  },
+  {
+   "code": "29-1292.00",
+   "item": "AC04",
+   "reason": "no operation takes, refunds or records money; fees are outside the record (KL CORE)"
+  }
+ ],
+ "notes": [
+  "authorSession taken from the A1 audit and the r2 header (no separate r2 author session is stated).",
+  "The round-2 task notes (outcome-revision counter, notice resend, per-crew hazard advice, reassigned-crew dispatch) match nothing in either record: no such operation or field exists. They could not be judged and appear to belong to another batch.",
+  "Unrated observations: FM10 refuses a FOLLOW_UP_CALL delegation while a result is undisposed or by a physician who refused unsafe work; DH12, DH06 and FM13 run once, so a top-up anaesthetic, a retake or a second care-team role cannot be recorded; with plan.history false, anaesthetic needs only the dentist order; FM22 closes HELD with an undisposed flag without the disposed-or-escalated check FM21 applies."
+ ]
+}

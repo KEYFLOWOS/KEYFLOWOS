@@ -1,0 +1,3541 @@
+[
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-takeover-undisposed-before-window",
+  "expect": "REJECT",
+  "class": "r5 window boundary",
+  "why": "director takeover with an undisposed flag one minute before the window (check-in 0 + 30)",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "resultRef": "rs-1",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM22",
+     "at": 29,
+     "by": "d1",
+     "params": {
+      "cause": "PHYSICIAN_LEFT"
+     },
+     "attestation": {
+      "director_takeover": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "log.no": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-takeover-undisposed-at-window",
+  "expect": "ACCEPT",
+  "class": "r5 window boundary",
+  "why": "same, exactly at the window: HELD, escalation recorded",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "resultRef": "rs-1",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM22",
+     "at": 30,
+     "by": "d1",
+     "params": {
+      "cause": "PHYSICIAN_LEFT"
+     },
+     "attestation": {
+      "director_takeover": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "log.no": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-takeover-window-unrostered-director",
+  "expect": "REJECT",
+  "class": "r5 window path roster",
+  "why": "after the window, a director not on the roster tries the takeover",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "resultRef": "rs-1",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM22",
+     "at": 200,
+     "by": "d9",
+     "params": {
+      "cause": "PHYSICIAN_LEFT"
+     },
+     "attestation": {
+      "director_takeover": {
+       "by": "d9",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "log.no": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-takeover-window-absent-director",
+  "expect": "REJECT",
+  "class": "r5 window path absence",
+  "why": "after the window, a director on the absence list tries the takeover",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [
+      "d1"
+     ],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "resultRef": "rs-1",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM22",
+     "at": 200,
+     "by": "d1",
+     "params": {
+      "cause": "PHYSICIAN_LEFT"
+     },
+     "attestation": {
+      "director_takeover": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "log.no": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-takeover-window-restarts-at-disposition",
+  "expect": "REJECT",
+  "class": "r5 baseAt reset",
+  "why": "a disposition at 40 resets the window; a second flag at 42; takeover at 60 (< 40+30) must be refused",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "resultRef": "rs-1",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM16",
+     "at": 40,
+     "by": "p1",
+     "params": {
+      "decision": "CONTINUE"
+     },
+     "attestation": {
+      "disposition_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "flags.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 41,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-2"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 42,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-2",
+      "resultRef": "rs-2",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM22",
+     "at": 60,
+     "by": "d1",
+     "params": {
+      "cause": "PHYSICIAN_LEFT"
+     },
+     "attestation": {
+      "director_takeover": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "log.no": 5
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-takeover-window-after-disposition-window",
+  "expect": "ACCEPT",
+  "class": "r5 baseAt reset",
+  "why": "same, takeover at 70 = 40+30: accepted HELD",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "resultRef": "rs-1",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM16",
+     "at": 40,
+     "by": "p1",
+     "params": {
+      "decision": "CONTINUE"
+     },
+     "attestation": {
+      "disposition_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "flags.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 41,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-2"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 42,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-2",
+      "resultRef": "rs-2",
+      "route": "ACTION_NEEDED",
+      "flag": 1
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM22",
+     "at": 70,
+     "by": "d1",
+     "params": {
+      "cause": "PHYSICIAN_LEFT"
+     },
+     "attestation": {
+      "director_takeover": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "log.no": 5
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1292.00",
+  "id": "OPUS5-DH-takeover-unreported-before-window",
+  "expect": "REJECT",
+  "class": "r5 window boundary",
+  "why": "dentist takeover with an unreported flag at 29 (< 0+30)",
+  "fixture": {
+   "actors": {
+    "dh1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "sd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "da1": {
+     "role": "dental assistant",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "h2": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified"
+     ]
+    },
+    "h3": {
+     "role": "dental hygienist",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "dd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd2": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd9": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ap-5201",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledHygienist": "h1"
+    },
+    "plan": {
+     "history": true,
+     "exam": true,
+     "xray": true,
+     "scaling": true,
+     "fluoride": true,
+     "cement": true,
+     "impression": true,
+     "anaesthetic": true,
+     "education": true,
+     "recall": true,
+     "recallMonths": 6
+    },
+    "orders": {
+     "cementRef": "co-3",
+     "impressionRef": "io-4"
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "programmes": {
+     "active": [
+      "cg-schools"
+     ]
+    },
+    "staff": {
+     "hygienists": [
+      "h1"
+     ],
+     "dentists": [
+      "dd1",
+      "dd2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "DH01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "DH02",
+     "at": 1,
+     "by": "h1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "entryRef": "he-1",
+      "route": "DENTIST_REVIEW",
+      "flag": 1
+     },
+     "attestation": {
+      "history_entered": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH23",
+     "at": 29,
+     "by": "dd1",
+     "params": {
+      "cause": "HYGIENIST_LEFT"
+     },
+     "attestation": {
+      "dentist_takeover": {
+       "by": "dd1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "log.no": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1292.00",
+  "id": "OPUS5-DH-direct-review-before-window",
+  "expect": "REJECT",
+  "class": "r5 window boundary",
+  "why": "dentist reviews the flagged entry with no report before the window",
+  "fixture": {
+   "actors": {
+    "dh1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "sd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "da1": {
+     "role": "dental assistant",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "h2": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified"
+     ]
+    },
+    "h3": {
+     "role": "dental hygienist",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "dd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd2": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd9": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ap-5201",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledHygienist": "h1"
+    },
+    "plan": {
+     "history": true,
+     "exam": true,
+     "xray": true,
+     "scaling": true,
+     "fluoride": true,
+     "cement": true,
+     "impression": true,
+     "anaesthetic": true,
+     "education": true,
+     "recall": true,
+     "recallMonths": 6
+    },
+    "orders": {
+     "cementRef": "co-3",
+     "impressionRef": "io-4"
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "programmes": {
+     "active": [
+      "cg-schools"
+     ]
+    },
+    "staff": {
+     "hygienists": [
+      "h1"
+     ],
+     "dentists": [
+      "dd1",
+      "dd2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "DH01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "DH02",
+     "at": 1,
+     "by": "h1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "entryRef": "he-1",
+      "route": "DENTIST_REVIEW",
+      "flag": 1
+     },
+     "attestation": {
+      "history_entered": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH17",
+     "at": 29,
+     "by": "dd1",
+     "params": {
+      "decision": "STOP_CARE"
+     },
+     "attestation": {
+      "dentist_review": {
+       "by": "dd1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "flags.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1292.00",
+  "id": "OPUS5-DH-direct-review-at-window",
+  "expect": "ACCEPT",
+  "class": "r5 window boundary",
+  "why": "same at the window: accepted",
+  "fixture": {
+   "actors": {
+    "dh1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "sd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "da1": {
+     "role": "dental assistant",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "h2": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified"
+     ]
+    },
+    "h3": {
+     "role": "dental hygienist",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "dd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd2": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd9": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ap-5201",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledHygienist": "h1"
+    },
+    "plan": {
+     "history": true,
+     "exam": true,
+     "xray": true,
+     "scaling": true,
+     "fluoride": true,
+     "cement": true,
+     "impression": true,
+     "anaesthetic": true,
+     "education": true,
+     "recall": true,
+     "recallMonths": 6
+    },
+    "orders": {
+     "cementRef": "co-3",
+     "impressionRef": "io-4"
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "programmes": {
+     "active": [
+      "cg-schools"
+     ]
+    },
+    "staff": {
+     "hygienists": [
+      "h1"
+     ],
+     "dentists": [
+      "dd1",
+      "dd2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "DH01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "DH02",
+     "at": 1,
+     "by": "h1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "entryRef": "he-1",
+      "route": "DENTIST_REVIEW",
+      "flag": 1
+     },
+     "attestation": {
+      "history_entered": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH17",
+     "at": 30,
+     "by": "dd1",
+     "params": {
+      "decision": "STOP_CARE"
+     },
+     "attestation": {
+      "dentist_review": {
+       "by": "dd1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "flags.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1292.00",
+  "id": "OPUS5-DH-direct-review-window-by-hygienist",
+  "expect": "REJECT",
+  "class": "r5 window path role",
+  "why": "after the window a colleague hygienist tries the direct review",
+  "fixture": {
+   "actors": {
+    "dh1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "sd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "da1": {
+     "role": "dental assistant",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "h2": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified"
+     ]
+    },
+    "h3": {
+     "role": "dental hygienist",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "dd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd2": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd9": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ap-5201",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledHygienist": "h1"
+    },
+    "plan": {
+     "history": true,
+     "exam": true,
+     "xray": true,
+     "scaling": true,
+     "fluoride": true,
+     "cement": true,
+     "impression": true,
+     "anaesthetic": true,
+     "education": true,
+     "recall": true,
+     "recallMonths": 6
+    },
+    "orders": {
+     "cementRef": "co-3",
+     "impressionRef": "io-4"
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "programmes": {
+     "active": [
+      "cg-schools"
+     ]
+    },
+    "staff": {
+     "hygienists": [
+      "h1",
+      "h2"
+     ],
+     "dentists": [
+      "dd1",
+      "dd2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "DH01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "DH02",
+     "at": 1,
+     "by": "h1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "entryRef": "he-1",
+      "route": "DENTIST_REVIEW",
+      "flag": 1
+     },
+     "attestation": {
+      "history_entered": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH17",
+     "at": 200,
+     "by": "h2",
+     "params": {
+      "decision": "STOP_CARE"
+     },
+     "attestation": {
+      "dentist_review": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "flags.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1292.00",
+  "id": "OPUS5-DH-direct-review-window-unrostered-dentist",
+  "expect": "REJECT",
+  "class": "r5 window path roster",
+  "why": "after the window an unrostered dentist reviews",
+  "fixture": {
+   "actors": {
+    "dh1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "sd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "da1": {
+     "role": "dental assistant",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "h2": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified"
+     ]
+    },
+    "h3": {
+     "role": "dental hygienist",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "dental hygienist",
+     "qualifications": [
+      "radiography-certified",
+      "anaesthesia-permit"
+     ]
+    },
+    "dd1": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd2": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "dd9": {
+     "role": "supervising dentist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ap-5201",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledHygienist": "h1"
+    },
+    "plan": {
+     "history": true,
+     "exam": true,
+     "xray": true,
+     "scaling": true,
+     "fluoride": true,
+     "cement": true,
+     "impression": true,
+     "anaesthetic": true,
+     "education": true,
+     "recall": true,
+     "recallMonths": 6
+    },
+    "orders": {
+     "cementRef": "co-3",
+     "impressionRef": "io-4"
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "programmes": {
+     "active": [
+      "cg-schools"
+     ]
+    },
+    "staff": {
+     "hygienists": [
+      "h1"
+     ],
+     "dentists": [
+      "dd1",
+      "dd2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "DH01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "DH02",
+     "at": 1,
+     "by": "h1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "entryRef": "he-1",
+      "route": "DENTIST_REVIEW",
+      "flag": 1
+     },
+     "attestation": {
+      "history_entered": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "DH17",
+     "at": 200,
+     "by": "dd9",
+     "params": {
+      "decision": "STOP_CARE"
+     },
+     "attestation": {
+      "dentist_review": {
+       "by": "dd9",
+       "value": true,
+       "bind": {
+        "case.id": "ap-5201",
+        "flags.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-cancelled-after-team-message",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM13",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "role": "PHARMACIST"
+     },
+     "message": {
+      "to": "PHARMACIST",
+      "about": "care plan"
+     },
+     "attestation": {
+      "team_share_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM15",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "noteRef": "nt-9"
+     }
+    },
+    {
+     "op": "FM21",
+     "at": 4,
+     "by": "p1",
+     "params": {
+      "outcome": "CANCELLED"
+     }
+    }
+   ]
+  },
+  "class": "r5 CANCELLED sweep",
+  "why": "a care-team message was sent; CANCELLED must be refused"
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-cancelled-after-delegation-withdrawn",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM10",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "nurse": "pn1",
+      "task": "BLOOD_DRAW"
+     }
+    },
+    {
+     "op": "FM10",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "nurse": "pn1",
+      "task": "WITHDRAWN"
+     }
+    },
+    {
+     "op": "FM15",
+     "at": 4,
+     "by": "p1",
+     "params": {
+      "noteRef": "nt-9"
+     }
+    },
+    {
+     "op": "FM21",
+     "at": 5,
+     "by": "p1",
+     "params": {
+      "outcome": "CANCELLED"
+     }
+    }
+   ]
+  },
+  "class": "r5 CANCELLED liveness",
+  "why": "delegation withdrawn before any care: CANCELLED accepted"
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-delegate-blood-draw-absent-nurse",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": true,
+     "advice": true,
+     "programme": true
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [
+      "pn1"
+     ],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM10",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "nurse": "pn1",
+      "task": "BLOOD_DRAW"
+     }
+    }
+   ]
+  },
+  "class": "r5 sonnet H3",
+  "why": "blood draw delegated to a nurse on the absence list"
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-refused-tests-cancel-then-completed",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": false,
+     "advice": false,
+     "programme": false
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM03",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "entryRef": "ee-1"
+     },
+     "attestation": {
+      "exam_entered": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM31",
+     "at": 4,
+     "by": "p1"
+    },
+    {
+     "op": "FM41",
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "reason": "PATIENT_REFUSED"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "order cancelled"
+     },
+     "at": 5
+    },
+    {
+     "op": "FM15",
+     "at": 6,
+     "by": "p1",
+     "params": {
+      "noteRef": "nt-9"
+     }
+    },
+    {
+     "op": "FM21",
+     "at": 7,
+     "by": "p1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "class": "r5 sonnet H1",
+  "why": "standing tests refusal, order cancelled PATIENT_REFUSED, COMPLETED must be refused"
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-refused-tests-cancel-then-partial",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": false,
+     "advice": false,
+     "programme": false
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM03",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "entryRef": "ee-1"
+     },
+     "attestation": {
+      "exam_entered": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM31",
+     "at": 4,
+     "by": "p1"
+    },
+    {
+     "op": "FM41",
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "reason": "PATIENT_REFUSED"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "order cancelled"
+     },
+     "at": 5
+    },
+    {
+     "op": "FM15",
+     "at": 6,
+     "by": "p1",
+     "params": {
+      "noteRef": "nt-9"
+     }
+    },
+    {
+     "op": "FM21",
+     "at": 7,
+     "by": "p1",
+     "params": {
+      "outcome": "PARTIAL"
+     }
+    }
+   ]
+  },
+  "class": "r5 sonnet H1 liveness",
+  "why": "same, PARTIAL accepted"
+ },
+ {
+  "code": "29-1215.00",
+  "id": "OPUS5-FM-one-read-one-cancelled-completed",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "fmp1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "md1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "receptionist",
+     "qualifications": []
+    },
+    "pn1": {
+     "role": "practice nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p2": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "p3": {
+     "role": "family medicine physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "family medicine physician",
+     "qualifications": [
+      "licensed-prescriber"
+     ]
+    },
+    "d1": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "d9": {
+     "role": "medical director",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient",
+     "qualifications": []
+    },
+    "fd1": {
+     "role": "receptionist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "en-4101",
+     "status": "NEW",
+     "patientId": "pt1",
+     "scheduledPhysician": "p1"
+    },
+    "plan": {
+     "exam": true,
+     "tests": true,
+     "vaccine": false,
+     "advice": false,
+     "programme": false
+    },
+    "vaccine": {
+     "okLots": [
+      "lot-a1",
+      "lot-a2"
+     ]
+    },
+    "limits": {
+     "answerMinutes": 30,
+     "observeMinutes": 15
+    },
+    "directory": {
+     "specialists": [
+      "sp1",
+      "sp2"
+     ]
+    },
+    "programmes": {
+     "active": [
+      "pg-ncd"
+     ]
+    },
+    "staff": {
+     "physicians": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "absent": [],
+     "trainees": [
+      "r1"
+     ],
+     "nurses": [
+      "pn1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "FM01",
+     "at": 0,
+     "by": "p1"
+    },
+    {
+     "op": "FM02",
+     "at": 1,
+     "by": "p1",
+     "attestation": {
+      "patient_consent": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM03",
+     "at": 2,
+     "by": "p1",
+     "params": {
+      "entryRef": "ee-1"
+     },
+     "attestation": {
+      "exam_entered": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 3,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM04",
+     "at": 4,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-2"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "test order"
+     },
+     "attestation": {
+      "order_signed": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM05",
+     "at": 5,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-2",
+      "resultRef": "rs-2",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "result_interpreted": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "en-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "FM41",
+     "at": 6,
+     "by": "p1",
+     "params": {
+      "orderRef": "or-1",
+      "reason": "DUPLICATE"
+     },
+     "message": {
+      "to": "laboratory",
+      "about": "order cancelled"
+     }
+    },
+    {
+     "op": "FM15",
+     "at": 7,
+     "by": "p1",
+     "params": {
+      "noteRef": "nt-9"
+     }
+    },
+    {
+     "op": "FM21",
+     "at": 8,
+     "by": "p1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "class": "r5 sonnet H1 liveness",
+  "why": "two orders, one read ROUTINE, one cancelled DUPLICATE: COMPLETED accepted"
+ }
+]

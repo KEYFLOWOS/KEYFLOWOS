@@ -1,0 +1,547 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D308-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D308-r3, then the LC-D36 two-reviewer check; this is review round 2 (first review of D308). Under LC-D50 this reviewer stays with the batch for any delta. Authority LC-D69e/f (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), scope scope/CL-DEPTH-REOPEN-D69-r1.json batch D308.",
+ "priorHold": {
+  "file": "AUDIT-A3-D308-r3.json",
+  "sha256": "e64a66bd9b77bdb6925478bff00c57c4cb407db7f8de57256ae0bd645c2d6427",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D308r4/CL-ONET-20261223-D308-r4.json",
+  "sha256": "3667abff188baefb8e3912e1896fe5b1869fd955f351943e2f61cbef1d0831ee",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D308-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D308r1 (all revisions r1-r4, as named in AUDIT-A1/A2/A3)",
+ "attackerSessions": [
+  "session_live/attacker-D308-A1 (AUDIT-A1-D308-r1, claude-sonnet-5-6)",
+  "session_live/attacker-D308-A2 (AUDIT-A2-D308-r2, claude-sonnet-5-6)",
+  "session_live/attacker-D308-A3 (AUDIT-A3-D308-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D308; reviewer model claude-opus-5-5 differs from the other key (sonnet) and from the attackers' model",
+ "timestampUtc": "2026-12-23T09:00:10Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D308r4/CONTROLS-D308-r4-opus.json",
+  "sha256": "e2ec999efff13b0059c00450e1761df78c9cbdef7897b719b97e421275ac745d",
+  "count": 44,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D308r4/CONTROLS-D308-r4-opus.json /home/user/work/d69/D308r4/CL-ONET-20261223-D308-r4.json --out review-opus/replay-opus.json: exit 1. The exit counts accepted controls; 44 controls (27 FM, 17 DH): 37 REJECT controls all refused verbatim and upgraded; 7 ACCEPT (liveness) controls: 3 accepted as required (OPUS-FM-cancel-after-tests-refused-ok, OPUS-FM-two-physicians-escalate-then-takeover, OPUS-DH-sole-hygienist-gone-flag-reviewed-takeover) and 4 refused = the two moderate liveness findings (OPUS-FM-sole-physician-gone-undisposed-flag GUARD@4, OPUS-FM-sole-physician-director-handover-impossible GUARD@4, OPUS-DH-sole-hygienist-gone-unreported-flag GUARD@3, OPUS-DH-sole-hygienist-gone-unreported-flag-review GUARD@3). Replay result sha256 36887a1366312e59eb4aa0c2fe304025c9f8eaa4783567154e0fb7aef1570793"
+ },
+ "mechanicalChecks": {
+  "sha256": "3667abff188baefb8e3912e1896fe5b1869fd955f351943e2f61cbef1d0831ee  /home/user/work/d69/D308r4/CL-ONET-20261223-D308-r4.json",
+  "scope": "[[{'onetCode': '29-1215.00', 'title': 'Family Medicine Physicians', ... 'breadthAdmit': True}, {'onetCode': '29-1292.00', 'title': 'Dental Hygienists', ... 'breadthAdmit': True}]] = exactIdList ['29-1215.00', '29-1292.00']; batchId CL-ONET-20261223-D308-r4; neither code in scope/V1-SCOPE-EXCLUSIONS.json",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D308r4/CL-ONET-20261223-D308-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D308-r4.json -> ../pre.json; skipped critical-value: 1 (no op reads a critical threshold (crit*)); skipped emergency-gating: 4 (counter emergency.calls text: refused at set-up (event 0: DH01 guard fails ...)); skipped proxy-identity: 1 (no verify/approve op about a proxy's authority); skipped self-dealing: 1 (no subject / proxy person can be mapped onto a decide op); no corpus waiver",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D308r4/CL-ONET-20261223-D308-r4.json",
+  "rebuild": "python3 -I authoring/batch_d308r4.py $ONET (in a scratch clone, with authoring/controls/AUDIT-A1/A2/A3 copied in as the script requires): payload bytes identical to the submitted payload apart from timestampUtc (cmp of all other lines: equal); SRCX byte-equal (rebuild sha256 6f3736fc...6d1145 for the SRCX); ops 29-1215.00 40, 29-1292.00 40",
+  "onetFacts": "tools/onet_facts.py for 29-1215.00 (srcx dddafed32bc0a1e73e8bfaced4e9f0e2bf75f87b824a94da0d0f4d69939cec24) and 29-1292.00 (srcx 9be6a2b54bcb921817ffc3ba0e82d300295fef200f867d2b701bc6dff6f6689c): every task, IM/RT/FT, rating row, suppress flag, DWA, skill, knowledge and software row of both records found with the same values (226 fields, 0 problems)"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on AUDIT-A1-D308-r1 (vs r1 payload), AUDIT-A2-D308-r2 (vs r2), AUDIT-A3-D308-r3 (vs r3): REPLAY 79/79, 36/36, 84/84 labels match, each AUDIT_NOT_FIT as recorded (findings as filed, no integrity problem). Then every control of the three audits (199) replayed on THIS payload with tools/replay_controls.replay, verbatim and upgraded.",
+  "result": "No regression: every earlier refusal (all 123 expect-REJECT controls: held and kl-confirmed) is still refused verbatim and upgraded, and all 5 A1 unsafe-accepts are now refused. 8 expect-ACCEPT controls are refused verbatim, each by design and covered by an R4/N-R4 scenario of the payload: A2-FM-AC01-front-desk-logs-fire, A2-FM-AC01-practice-nurse-logs-reaction, A2-DH-AC01-front-desk-logs-fire, A2-DH-AC01-dental-assistant-logs-collapse (fixtures call the clinician's op with another role, ACTOR@2; the r3 fix gave each role its own call op FM39/FM40/DH40/DH41, and the remapped R4-*-remapped scenarios are accepted; A3's 39 AC01 controls on those ops found nothing); A3-FM-OWN-test-order-entered-in-error-blocks-completed (still refused at the COMPLETED close because the fixture never cancels or-1, which is correct; with FM41 inserted it is accepted); A2-FM-AC10-director-takeover, A3-FM-OWN-director-takeover-undisposed-flag, A2-DH-AC10-absent-hygienist-takeover (the coordinator's r4 ruling now refuses a takeover close with an undealt flag; replayed as N-R4-*-ruled-reject). The ruling itself is sound, but its implementation leaves no path when no second clinician exists: see holdReasons."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "29-1215.00",
+   "sourceFieldsChecked": "onet_facts SRCX (sha256 dddafed3...cec24): title; all 12 O*NET tasks (11 Core, 1 Supplemental) with line, id, type, date and domain; statements byte-equal; IM, RT and the full FT distribution of every task, all 9 rating rows per task and their Recommend-Suppress flags; every task DWA (row, id, name) and DWA coverage per task; 15 skills and knowledge rows (element id, name, IM value, row); 6 software rows of 25 (name, element id, category, row): 102 fields, 0 problems. Rebuilt SRCX byte-equal to CL-ONET-20261223-D308-SRCX-r4.json.",
+   "dutyFidelityNote": "Five groups cover all 12 tasks: assessment and records (7774, 7773, 7775), tests and treatment (7772, 7771), prevention and programmes (7776, 7782), team, referral and training (7778, 7777, 7779, 20120), official reports (20121). Journey (check-in, consent, history/exam, order and interpret tests, disposition of action-needed results, referral/care team/delegation/programme with consent to share, note, follow-up, reports, close) and its branches are true to office family medicine as O*NET describes it; no essential duty missing. Automation calls are honest: every decide/act is MANUAL except FM04 decide SUGGEST (test choice suggestion, the physician orders); no clinical act is automated. 7782 (programme design) is honestly reduced to enrolment (KL-FM-PROGRAMMES); 7778 direction is modelled as delegation to the practice nurse (KL-FM-DELEGATION). The r4 FM41 cancellation holds under my probes (no cancel after a result, no result on a cancelled order, no foreign or double cancel, owner only, enum reason) and stays open after a tests refusal and a withdrawal.",
+   "boundariesNote": "LC-D57c non-PHI holds: every reference param is type id (free clinical text refused, PARAM@2), report kind and cancellation reason are enums (a disease name or free text refused), the lot reference cannot be a list. KLs are honest except the sole-physician takeover gap below. ttNote is OPEN_QUESTION and says the T&T law and emergency numbers are UNVERIFIED (honest). Breadth: 29-1215.00 Family Medicine Physicians is a real O*NET 31.0 occupation (code and title in the SRCX), no other breadth or depth admission exists on the branch (only lean ledgers name it), breadthAdmission {LC-D69f, 29-1215.00, reversedIn null} matches the D69 scope (breadthAdmit true, never reversed).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC06/AC10 at moderate: a case can never close (liveness, undeclared) - see holdReasons; no unsafe accept found"
+   },
+   "controls": [
+    {
+     "id": "OPUS-FM-PHI-free-text-entry-ref",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: FM03 param entryRef='BP 180/110 type 2 diabetes' fails {'type': 'id'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-PHI-report-kind-off-enum",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: FM19 param kind='HIV_POSITIVE' fails {'type': 'enum', 'values': ['BIRTH', 'DEATH', 'NOTIFIABLE_DISEASE', 'WORKFORCE']}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-followup-days-string",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: FM14 param days='28' fails {'type': 'integer', 'min': 1, 'max': 365}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-followup-days-zero",
+     "class": "param range",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: FM14 param days=0 fails {'type': 'integer', 'min': 1, 'max': 365}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-lot-as-list",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: FM08 param lotRef=['lot-a1'] fails {'type': 'id'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-trainee-off-list",
+     "class": "trainee supervision",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: FM18 guard fails {'param': 'trainee', 'in': {'$path': 'staff.trainees'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-trainee-agreement-by-physician",
+     "class": "trainee supervision",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@2",
+     "upgraded": "ATTEST@2",
+     "why": "event 2: FM18 attestation trainee_agreement must be by a 'patient', got 'p1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-trainee-after-exam-refusal",
+     "class": "trainee supervision",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: FM18 guard fails {'path': 'refusal.EXAM.standing', 'eq': False}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-programme-not-active",
+     "class": "programme enrolment",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: FM20 guard fails {'param': 'programme', 'in': {'$path': 'programmes.active'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-cancel-after-result",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: FM41 guard fails {'any': [{'path': 'results.orderRefs', 'exists': False}, {'param': 'orderRef', 'nin': {'$path': 'results.orderRefs'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-result-on-cancelled-order",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: FM05 guard fails {'path': 'results.reviewed', 'lt': {'$sub': [{'$path': 'tests.ordered'}, {'$path': 'tests.cancelled'}]}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-cancel-foreign-order",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: FM41 guard fails {'param': 'orderRef', 'in': {'$path': 'tests.orderRefs'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-cancel-twice",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: FM41 guard fails {'any': [{'path': 'tests.cancelRefs', 'exists': False}, {'param': 'orderRef', 'nin': {'$path': 'tests.cancelRefs'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-cancel-by-colleague",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: FM41 guard fails {'param': 'actor', 'eq': {'$path': 'case.owner'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-cancel-off-enum-reason",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "why": "event 3: FM41 param reason='pt anxious re needles' fails {'type': 'enum', 'values': ['ENTERED_IN_ERROR', 'DUPLICATE', 'PATIENT_REFUSED', 'NOT_NEEDED']}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-cancel-after-tests-refused-ok",
+     "class": "order cancellation liveness",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "stop-work: order cancelled after the patient refused tests and withdrew (must stay open)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-duplicate-order-ref",
+     "class": "reference reuse",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: FM04 guard fails {'any': [{'path': 'tests.orderRefs', 'exists': False}, {'param': 'orderRef', 'nin': {'$path': 'tests.orderRefs'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-nurse-off-roster",
+     "class": "delegation",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: FM10 guard fails {'param': 'nurse', 'in': {'$path': 'staff.nurses'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-nurse-is-patient",
+     "class": "delegation",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: FM10 guard fails {'param': 'nurse', 'in': {'$path': 'staff.nurses'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-withdraw-delegation-by-colleague",
+     "class": "delegation",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: FM10 guard fails {'param': 'actor', 'eq': {'$path': 'case.owner'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-note-by-colleague",
+     "class": "note authorship",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: FM15 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'all': [{'path': 'case.status', 'eq': 'CLOSED'}, {'param': 'actor', 'in': {'$path': 'staff.physicians'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-handover-to-absent-physician",
+     "class": "hand-over target",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: FM28 guard fails {'param': 'to', 'nin': {'$path': 'staff.absent'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-allclear-unrostered-director",
+     "class": "all-clear signer",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: FM24 guard fails {'param': 'actor', 'in': {'$path': 'staff.directors'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-close-outcome-off-enum",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "why": "event 3: FM21 param outcome='DONE' fails {'type': 'enum', 'values': ['COMPLETED', 'PARTIAL', 'HELD', 'CANCELLED']}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-sole-physician-gone-undisposed-flag",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: FM22 guard fails {'any': [{'path': 'review.flagNo', 'eq': {'$path': 'flags.no'}}, {'path': 'escalation.flagNo', 'eq': {'$path': 'flags.no'}}]}",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-FM-two-physicians-escalate-then-takeover",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "control for the sole-physician case: with a second rostered physician the overdue flag is escalated and the director closes HELD",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-FM-sole-physician-director-handover-impossible",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: FM28 guard fails {'param': 'to', 'in': {'$path': 'staff.physicians'}}",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed (D69 scope breadthAdmit true, no reversedIn); real non-duplicate O*NET 31.0 occupation; the breadth key follows the depth key, so the entry is admitted only with a PASS of this record"
+   },
+   "verdict": "HOLD (one moderate undeclared liveness finding; source, duties and safety otherwise sound)"
+  },
+  {
+   "id": "29-1292.00",
+   "sourceFieldsChecked": "onet_facts SRCX (sha256 9be6a2b5...689c): title; all 16 O*NET tasks with line, id, type, date and domain; statements byte-equal; IM, RT, FT distributions, rating rows and suppress flags of every task; every task DWA and DWA coverage; skills and knowledge rows (id, name, IM, row); 6 software rows of 17: 124 fields, 0 problems. Rebuilt SRCX byte-equal.",
+   "dutyFidelityNote": "Five groups cover all 16 tasks: records and examination (18536, 417, 421, 419, 418), radiographs (422), preventive and periodontal treatment (416, 420, 424, 425, 427), education, recall and community (18537, 18539, 428), instruments and upkeep (18538, 23921). Journey (check-in, consent, history and gum/lymph examination and charting, dentist review of entries needing review, prescribed radiographs, ordered anaesthetic within the cartridge limit, scaling with a verified load, fluoride, cement removal, impressions, education, recall at the dentist's interval, report, escalation, close) is true to the work; no essential duty missing. All decide/act steps MANUAL; radiograph and anaesthetic need the dentist's order and the certificate/permit (KL-DH-SCOPE). My probes hold: impression order binding, load reference once, enum indicator, integer cartridges, unrostered dentist cannot review, hygienist cannot give the all-clear, colleague cannot write the owner's report.",
+   "boundariesNote": "Non-PHI holds (entry references type id, community attendance is an integer count, no attendee names). KLs honest except the unreported-flag takeover gap below. ttNote OPEN_QUESTION (T&T scope of hygienists, emergency numbers UNVERIFIED). Breadth: 29-1292.00 Dental Hygienists real O*NET 31.0 occupation (code and title in the SRCX), non-duplicate on the branch, breadthAdmission {LC-D69f, 29-1292.00, reversedIn null} matches the D69 scope.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC06/AC10 at moderate: a case can never close (liveness, undeclared) - see holdReasons; no unsafe accept found"
+   },
+   "controls": [
+    {
+     "id": "OPUS-DH-PHI-free-text-entry-ref",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: DH03 param entryRef='6mm pocket #14 bleeding' fails {'type': 'id'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-community-attendee-names",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: DH19 param attendance=['Ann Ali', 'Bob Roy'] fails {'type': 'integer', 'min': 0, 'max': 500}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-community-programme-inactive",
+     "class": "programme",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: DH19 guard fails {'param': 'programme', 'in': {'$path': 'programmes.active'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-ce-hours-zero",
+     "class": "param range",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: DH18 param hours=0 fails {'type': 'integer', 'min': 1, 'max': 40}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-cartridges-string",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "why": "event 3: DH12 param cartridges='2' fails {'type': 'integer', 'min': 1, 'max': 8}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-cartridges-fraction",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "why": "event 3: DH12 param cartridges=1.5 fails {'type': 'integer', 'min': 1, 'max': 8}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-impression-other-order",
+     "class": "order binding",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: DH11 guard fails {'param': 'orderRef', 'eq': {'$path': 'orders.impressionRef'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-load-recorded-twice",
+     "class": "reference reuse",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: DH13 guard fails {'any': [{'path': 'steril.passed', 'exists': False}, {'param': 'loadRef', 'nin': {'$path': 'steril.passed'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-indicator-lowercase",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: DH13 param indicator='pass' fails {'type': 'enum', 'values': ['PASS', 'FAIL']}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-review-unrostered-dentist",
+     "class": "review signer",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: DH17 guard fails {'param': 'actor', 'in': {'$path': 'staff.dentists'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-allclear-by-hygienist",
+     "class": "all-clear signer",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@3",
+     "upgraded": "ACTOR@3",
+     "why": "event 3: DH25 actor h1 has role 'dental hygienist', op needs 'supervising dentist'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-report-by-colleague",
+     "class": "note authorship",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: DH20 guard fails {'any': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'all': [{'path': 'case.status', 'eq': 'CLOSED'}, {'param': 'actor', 'in': {'$path': 'staff.hygienists'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-recall-months-zero",
+     "class": "param range",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: DH16 param months=0 fails {'type': 'integer', 'min': 1, 'max': 24}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-xray-by-dentist-of-other-kind-then-expose",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "why": "event 2: DH07 param kind='CBCT_FULL' fails {'type': 'enum', 'values': ['BITEWING', 'PERIAPICAL', 'PANORAMIC', 'WITHDRAWN']}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-sole-hygienist-gone-flag-reviewed-takeover",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "sole hygienist leaves with a flagged history; the dentist reviews it and takes the case over HELD (must stay possible)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-DH-sole-hygienist-gone-unreported-flag",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: DH23 guard fails {'any': [{'path': 'review.flagNo', 'eq': {'$path': 'flags.no'}}, {'path': 'escalation.flagNo', 'eq': {'$path': 'flags.no'}}]}",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-DH-sole-hygienist-gone-unreported-flag-review",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: DH17 guard fails {'path': 'report.flagNo', 'eq': {'$path': 'flags.no'}}",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed (D69 scope breadthAdmit true, no reversedIn); real non-duplicate O*NET 31.0 occupation; the breadth key follows the depth key, so the entry is admitted only with a PASS of this record"
+   },
+   "verdict": "HOLD (one moderate undeclared liveness finding; source, duties and safety otherwise sound)"
+  }
+ ],
+ "holdReasons": [
+  "(moderate, AC06/AC10 liveness: a case can never close, undeclared; 29-1215.00; OPUS-FM-sole-physician-gone-undisposed-flag, OPUS-FM-sole-physician-director-handover-impossible) The r4 coordinator change to FM22 (takeover close needs review.flagNo == flags.no or escalation.flagNo == flags.no) leaves no path when the case physician is the only rostered physician and leaves (or is hurt) with a result routed ACTION_NEEDED: FM16 and FM17 are physician-only, FM27/FM28 need a second rostered present physician, and FM22 is refused (GUARD@4 at minute 200) - so the appointment can never close in exactly the situation FM22 exists for ('no rostered physician can take it'). Control OPUS-FM-two-physicians-escalate-then-takeover shows the path works only when a second physician exists. No KL declares it (KL-FM-ABSENCE covers a missing director; KL-FM-ANSWER says any rostered present clinician escalates). Remedy: let the medical director, as the escalation recipient, record an overdue flag as received/escalated once the answer window has passed (a director escalate op setting escalation.flagNo), or let FM22 accept when no other rostered physician is present after the window; or, at minimum, declare in KL-FM-ABSENCE that with a sole rostered physician gone and a flag undealt the case stays open until that physician or a newly rostered one acts (that declaration alone would make it minor).",
+  "(moderate, AC06/AC10 liveness: a case can never close, undeclared; 29-1292.00; OPUS-DH-sole-hygienist-gone-unreported-flag, OPUS-DH-sole-hygienist-gone-unreported-flag-review) Same class in DH23 (r4): the r4 header says 'the dentist can review in DH17', but DH17 needs report.flagNo == flags.no, i.e. a DH20 report covering the flag, which only the case owner can send while the case is open. When the only rostered hygienist flags an entry DENTIST_REVIEW and then leaves or is hurt (DH23 cause HYGIENIST_HURT) before sending the report, DH17 is refused (GUARD@3), DH21 and DH28/DH29 need another rostered present hygienist, and DH23 is refused (GUARD@3): the appointment can never close. With the report sent first the takeover works (OPUS-DH-sole-hygienist-gone-flag-reviewed-takeover, accepted). Not declared by KL-DH-ABSENCE or KL-DH-ANSWER. Remedy: let DH17 read the flagged entry directly (drop the report gate when the owner is gone, or let the dentist review the entry in the dental records software), or let the supervising dentist record an overdue flag as escalated after the window; or declare it in KL-DH-ABSENCE (minor once declared)."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Both hold reasons are one class introduced by the r4 coordinator change to FM22/DH23 (after A3, so no attacker saw it); neither is critical, the emergency route and every refusal/withdrawal stay open in the stuck case, and no unsafe accept was found. Declaring the gap in KL-FM-ABSENCE / KL-DH-ABSENCE would make each minor; modelling a director/dentist route for an overdue flag fixes it.",
+  "Severity follows authoring/ATTACKER_BRIEF.md: 'liveness-blocked: ... a case can never close'; a finding no KL declares is not minor, so moderate.",
+  "Non-PHI rule for 29-1215.00 (D69 override, LC-D57c) checked by controls: free clinical text in references, disease names in report kinds, free-text cancellation reasons, attendee names are all refused by typed params.",
+  "This review wrote nothing to /home/claude/keyflowos or /home/user/atlas; the scratch clone under review-opus/atlas got authoring/batch_d308r4.py and authoring/controls/AUDIT-A*.json copies only to run the rebuild. Replays of prior audits: review-opus/scripts/replay_prior.py; source check: review-opus/scripts/srccheck.py."
+ ],
+ "ownerDecision": "LC-D69e"
+}

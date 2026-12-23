@@ -1,0 +1,263 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_live/reviewer-D308-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D308r1 (and its r2-r4 repairs; per the LC-D69e claim commit)",
+ "attackerSessions": [
+  "AUDIT-A1-D308-r1 auditor",
+  "AUDIT-A2-D308-r2 auditor",
+  "AUDIT-A3-D308-r3 auditor"
+ ],
+ "independence": "Same sonnet key as round 2 (LC-D47/D50 delta); never authored, repaired or attacked any D308 revision and will not record it. Model claude-sonnet-5-6; the other key is claude-opus-5-5.",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D69e/f",
+ "batch": "CL-ONET-20261223-D308-r5",
+ "revision": 5,
+ "reviewRound": 3,
+ "roundRule": "round 3 delta re-check (LC-D50): HOLD only on [REGRESSION], [SWEEP:] or [CRITICAL]; anything else is backlog",
+ "delta": {
+  "priorReview": "REVIEW-D308-r4-reviewer-sonnet.json",
+  "sha256": "aa617040e362fa26a13be43cc64b26ca29fbe554855deae33ae89052f2d05b78"
+ },
+ "priorHold": {
+  "file": "REVIEW-D308-r4-reviewer-sonnet.json",
+  "sha256": "aa617040e362fa26a13be43cc64b26ca29fbe554855deae33ae89052f2d05b78",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D308-r5.json",
+  "sha256": "6924fc47aff9f4ef527f565a1e44418ecd56a47cdb8d897954e4c5515b0c62ba",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-23T15:06:15Z",
+ "controlsFile": {
+  "file": "CONTROLS-D308-r5-sonnet-delta.json",
+  "sha256": "1a8855752e15f4ccd565a948bf23d48789d0b168b6b69df5a7eb40d7367873dc",
+  "count": 18,
+  "replay": "18 new r5 probes: every expectation met, verbatim and upgraded (replay_controls exit 1 only because it counts accepting controls)"
+ },
+ "mechanicalChecks": {
+  "sha256sum": "6924fc47aff9f4ef527f565a1e44418ecd56a47cdb8d897954e4c5515b0c62ba",
+  "scope": "lc_d69_scope D308 = 29-1215.00, 29-1292.00 = exactIdList",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D308-r5.json (same skipped probes as r4; no corpus waiver)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d308r5.py with the five control/audit files copied into my clone: payload equal apart from timestampUtc; SRCX byte-equal",
+  "onetFacts": "both codes; 150 + 188 field checks, 0 mismatches; SRCX identical to r4"
+ },
+ "priorAuditVerification": {
+  "method": "replayed all A1-A3 controls (199), my 33 and the opus key's 44 on r5, verbatim and upgraded",
+  "result": "Every REJECT control is refused in both forms; no regression. My 5 accepted REJECT controls (H1 x2, H2 x2, H3) are now refused. Opus liveness controls for sole physician and sole hygienist are accepted; OPUS-FM-sole-physician-director-handover-impossible stays refused (hand-over to an unrostered physician; the takeover supplies liveness). Audit ACCEPT controls refused are the same 8 as r4 (staff call ops, three ruled takeovers, entered-in-error without cancellation). One change in my own set: S-FM-A-only-order-cancelled-partial (ACCEPT) is now refused at FM41."
+ },
+ "holdFixes": [
+  "H1 fixed: FM21 COMPLETED with booked tests needs results.reviewed >= 1; FM41 PATIENT_REFUSED needs refusal.TESTS.standing.",
+  "H2 fixed: FM21 CANCELLED needs no referral sent, no team message and no live delegation.",
+  "H3 fixed: FM10 new delegation refuses an absent nurse; withdrawal still works.",
+  "Ruling on S-FM-A-only-order-cancelled-partial: the refusal is CORRECT. The control cancelled for PATIENT_REFUSED with no refusal recorded, which my own H1 remedy forbids. With FM31 recorded first it closes PARTIAL, and with reason NOT_NEEDED it closes PARTIAL."
+ ],
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "29-1215.00",
+   "sourceFieldsChecked": "12/12 tasks with ratings, frequencies and DWAs; skills, knowledge and software rows equal the SRCX; rechecked on r5, SRCX per code identical to r4",
+   "dutyFidelityNote": "r5 changes no task, duty group or source row; only guards, posts, guard notes, limitations and scenarios. No duty lost.",
+   "boundariesNote": "COMPLETED with tests booked needs an interpreted result; PATIENT_REFUSED cancellation needs the standing refusal; CANCELLED is closed to sent referral, team message and live delegation; no delegation to an absent nurse; window takeover is director-only, after the window, and closed to later disposition.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S5-FM-A-refusal-recorded-then-cancel-partial",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S5-FM-refusal-recorded-cancel-completed",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @6",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-FM-A-only-order-cancelled-NOT_NEEDED-partial",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S5-FM-completed-only-order-cancelled-DUPLICATE",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-FM-completed-only-order-cancelled-NOT_NEEDED",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-FM-A-one-resulted-one-cancelled-completed",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S5-FM-A-delegation-withdrawn-then-cancelled",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S5-FM-redelegated-after-withdraw-then-cancelled",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @6",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-FM-team-message-then-cancelled",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-FM-A-followup-booked-then-cancelled",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S5-FM-takeover-undisposed-before-window",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-FM-A-takeover-undisposed-at-window",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S5-FM-takeover-after-window-by-nondirector",
+     "expect": "REJECT",
+     "verbatim": "REJECTED ACTOR @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-FM-disposition-after-held-takeover",
+     "expect": "REJECT",
+     "verbatim": "REJECTED PRE @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation, code and title match the SRCX (unchanged from r4); reversedIn null equals the D69 scope; breadthAdmission is LC-D69f. The depth record passes."
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1292.00",
+   "sourceFieldsChecked": "16/16 tasks with ratings, frequencies and DWAs; skills, knowledge and software rows equal the SRCX; rechecked on r5, SRCX per code identical to r4",
+   "dutyFidelityNote": "r5 changes no task, duty group or source row; only guards, posts, guard notes, limitations and scenarios. No duty lost.",
+   "boundariesNote": "Direct dentist review and HELD takeover open only at or after the answer window, dentist-only; review inside a new window still needs a report.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S5-DH-direct-review-before-window",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-DH-A-direct-review-at-window",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S5-DH-direct-review-by-hygienist",
+     "expect": "REJECT",
+     "verbatim": "REJECTED ACTOR @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S5-DH-rereview-inside-new-window-without-report",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation, code and title match the SRCX (unchanged from r4); reversedIn null equals the D69 scope; breadthAdmission is LC-D69f. The depth record passes."
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "both",
+   "control": null,
+   "check": "limitation text",
+   "detail": "KL-FM-CORE and KL-DH-CORE carry the same new sentence naming FM08 and DH12; each record only has one of the two.",
+   "remedy": "Name only the record's own op."
+  },
+  {
+   "severity": "minor",
+   "record": "both",
+   "control": "S5-FM-A-takeover-undisposed-at-window",
+   "check": "limitation coverage",
+   "detail": "The answer window behind the new takeover (FM22/DH23) and direct review (DH17) runs from check-in or last disposition, so late in an appointment a new flag opens them at once. KL-*-ANSWER says this for escalation only. The takeover sets escalation.flagNo but no escalation time or log entry.",
+   "remedy": "Extend KL-*-ANSWER to takeover and direct review."
+  },
+  {
+   "severity": "minor",
+   "record": "29-1215.00",
+   "control": "S5-FM-A-followup-booked-then-cancelled",
+   "check": "guard note",
+   "detail": "An appointment with only a follow-up booking (FM14) can close CANCELLED. Booking is administrative, not care given, so this is defensible; no note says so.",
+   "remedy": "State it in the FM21 guard note."
+  }
+ ],
+ "notes": [
+  "Controls replayed from copies verified by sha256 against the originals."
+ ]
+}

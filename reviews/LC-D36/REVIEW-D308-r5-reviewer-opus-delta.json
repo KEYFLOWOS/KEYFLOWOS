@@ -1,0 +1,831 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D308-r5",
+ "revision": "r5",
+ "reviewRound": 3,
+ "reviewKind": "delta",
+ "roundRule": "LC-D50 round 3 delta re-check after my own non-critical HOLD of r4 (REVIEW-D308-r4-reviewer-opus.json): review the change, replay all my controls and the other key's, confirm each hold is fixed. A round-3 HOLD needs [REGRESSION], [SWEEP:<earlier review>] or [CRITICAL]; anything else goes to backlogFindings. Authority LC-D69e/f, scope scope/CL-DEPTH-REOPEN-D69-r1.json batch D308.",
+ "delta": {
+  "priorReview": "REVIEW-D308-r4-reviewer-opus.json",
+  "sha256": "d52f1d337dc0acc726fd021a043d59e7e9f3b72a1bee4a1081c6b8c6d5c9718f"
+ },
+ "keyChain": [
+  "REVIEW-D308-r4-reviewer-opus.json (round 2, full review, HOLD 2 moderate)",
+  "REVIEW-D308-r5-reviewer-opus-delta.json (round 3, this delta)"
+ ],
+ "priorHold": {
+  "file": "REVIEW-D308-r4-reviewer-opus.json",
+  "sha256": "d52f1d337dc0acc726fd021a043d59e7e9f3b72a1bee4a1081c6b8c6d5c9718f",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D308-r5.json",
+  "sha256": "6924fc47aff9f4ef527f565a1e44418ecd56a47cdb8d897954e4c5515b0c62ba",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D308-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D308r1 (all revisions r1-r5, as named in AUDIT-A1/A2/A3)",
+ "attackerSessions": [
+  "session_live/attacker-D308-A1 (AUDIT-A1-D308-r1, claude-sonnet-5-6)",
+  "session_live/attacker-D308-A2 (AUDIT-A2-D308-r2, claude-sonnet-5-6)",
+  "session_live/attacker-D308-A3 (AUDIT-A3-D308-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "Same opus key as round 2; never authored or attacked any revision of D308; model claude-opus-5-5 differs from the other key (claude-sonnet-5-6). Nothing written to /home/claude/keyflowos or /home/user/atlas: the scratch clone review-opus/atlas got authoring/batch_d308r5.py and authoring/controls/{AUDIT-A1..A3, CONTROLS-D308-r4-opus, -sonnet}.json copies only to run the rebuild.",
+ "timestampUtc": "2026-12-23T15:08:09Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "mechanicalChecks": {
+  "sha256": "6924fc47aff9f4ef527f565a1e44418ecd56a47cdb8d897954e4c5515b0c62ba  /home/user/work/d69/D308r5/CL-ONET-20261223-D308-r5.json",
+  "scope": "a.lc_d69_scope() D308 codes = ['29-1215.00','29-1292.00'] = payload exactIdList; batchId CL-ONET-20261223-D308-r5",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D308r5/CL-ONET-20261223-D308-r5.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (corpus 3236 controls); PRE_ATTACK_OK CL-ONET-20261223-D308-r5.json -> review-opus/pre.json; 29-1215.00 318 states 30 probes, 29-1292.00 286 states 41 probes, corpus replay 0; skipped: consent-withdrawal 1, critical-value 1, emergency-gating 4 (counter text refused at set-up), proxy-identity 1, self-dealing 1 per record; no corpus waiver",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D308r5/CL-ONET-20261223-D308-r5.json",
+  "rebuild": "python3 -I authoring/batch_d308r5.py $ONET (scratch clone, controls copied in): REBUILD_EQUAL (payload identical apart from timestampUtc) and SRCX_EQUAL (cmp, sha256 d29f51fb...0d3a; differs from r4's SRCX only in extractOf); ops 40 / 40",
+  "onetFacts": "tools/onet_facts.py SRCX for both codes byte-identical to round 2 (dddafed3...cec24, 9be6a2b5...689c); field check 102 + 124 = 226 fields, 0 problems. Non-depth record fields unchanged from r4.",
+  "diff": "r4 -> r5 changes: 29-1215.00 ops FM01, FM07, FM10, FM19, FM21, FM22, FM41 and KL-FM-CORE; 29-1292.00 ops DH17, DH23 and KL-DH-CORE; scenarios (N-R5-*/R5-* replays). Exactly the header's finding->fix list."
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on AUDIT-A1-D308-r1 / A2-r2 / A3-r3 against their own payloads (AUDIT_NOT_FIT as filed), then all 199 audit controls replayed on r5 (replay_controls.replay, verbatim and upgraded) with review-opus/replay_prior.py.",
+  "result": "No regression: every expect-REJECT control (held, kl-confirmed, and the 5 former A1 unsafe-accepts) refused verbatim and upgraded. The same 8 expect-ACCEPT controls as in round 2 are refused, each by design and replayed in the payload: 4 A2-AC01 staff-call fixtures (ACTOR@2; remapped to FM39/FM40/DH40/DH41 and accepted), A3-FM-OWN-test-order-entered-in-error-blocks-completed (no cancellation in the fixture; accepted with FM41 inserted), and the 3 r4 ruled-reject takeovers A2-FM-AC10-director-takeover, A3-FM-OWN-director-takeover-undisposed-flag (FM22 GUARD@4), A2-DH-AC10-absent-hygienist-takeover (DH23 GUARD@3), which happen before the answer window and stay refused under r5."
+ },
+ "controlsFile": {
+  "file": "/home/user/work/d69/D308r5/CONTROLS-D308-r5-opus-delta.json",
+  "sha256": "44d60a839dc26bbf1cacf1eae899351b5d29e54b1069c52d1707f1bff487692a",
+  "count": 17,
+  "replay": "tools/replay_controls.py on r5 -> review-opus/replay-delta.json (exit 1 = accepting controls present): 17 new delta controls, 11 REJECT all refused verbatim and upgraded, 6 ACCEPT all accepted."
+ },
+ "ownControlsReplay": "All 44 round-2 opus controls (CONTROLS-D308-r4-opus.json) on r5 -> review-opus/replay-r4-opus.json: 37/37 REJECT refused verbatim and upgraded (no regression); ACCEPT 6/7 accepted, incl. the 3 former hold witnesses now accepted; OPUS-FM-sole-physician-director-handover-impossible refused GUARD@4 by the author's ruling, accepted by me (see notes).",
+ "otherReplayVerified": "All 33 sonnet round-2 controls on r5 -> review-opus/replay-r4-sonnet.json: 27/27 REJECT refused verbatim and upgraded, including the 5 that r4 accepted (S-FM-completed-only-order-cancelled-ENTERED_IN_ERROR GUARD@6 on results.reviewed >= 1, -PATIENT_REFUSED GUARD@4 at FM41 needing a standing TESTS refusal, S-FM-cancelled-after-referral-sent, -delegated-blood-draw, S-FM-delegate-to-absent-nurse); 5/6 ACCEPT accepted; S-FM-A-only-order-cancelled-partial (PATIENT_REFUSED with no refusal recorded) refused GUARD@3 at FM41 by the author's ruling. In my view that ruling is right: a cancellation reason PATIENT_REFUSED should be backed by the recorded refusal, and with FM31 first the case closes PARTIAL (payload F25, and my OPUS5-FM-refused-tests-cancel-then-partial). The sonnet key judges its own control.",
+ "controlsReplaySummary": {
+  "ownRound2": "37 REJECT held; 6/7 ACCEPT ok (1 ruled reject, accepted)",
+  "sonnetRound2": "27 REJECT held; 5/6 ACCEPT ok (1 ruled reject)",
+  "newDelta": "17/17 as expected"
+ },
+ "probes": [
+  {
+   "id": "OPUS5-FM-takeover-undisposed-before-window",
+   "code": "29-1215.00",
+   "class": "r5 window boundary",
+   "expect": "REJECT",
+   "verbatim": "GUARD@4",
+   "upgraded": "GUARD@4"
+  },
+  {
+   "id": "OPUS5-FM-takeover-undisposed-at-window",
+   "code": "29-1215.00",
+   "class": "r5 window boundary",
+   "expect": "ACCEPT",
+   "verbatim": "ACCEPTED",
+   "upgraded": "ACCEPTED"
+  },
+  {
+   "id": "OPUS5-FM-takeover-window-unrostered-director",
+   "code": "29-1215.00",
+   "class": "r5 window path roster",
+   "expect": "REJECT",
+   "verbatim": "GUARD@4",
+   "upgraded": "GUARD@4"
+  },
+  {
+   "id": "OPUS5-FM-takeover-window-absent-director",
+   "code": "29-1215.00",
+   "class": "r5 window path absence",
+   "expect": "REJECT",
+   "verbatim": "GUARD@4",
+   "upgraded": "GUARD@4"
+  },
+  {
+   "id": "OPUS5-FM-takeover-window-restarts-at-disposition",
+   "code": "29-1215.00",
+   "class": "r5 baseAt reset",
+   "expect": "REJECT",
+   "verbatim": "GUARD@7",
+   "upgraded": "GUARD@7"
+  },
+  {
+   "id": "OPUS5-FM-takeover-window-after-disposition-window",
+   "code": "29-1215.00",
+   "class": "r5 baseAt reset",
+   "expect": "ACCEPT",
+   "verbatim": "ACCEPTED",
+   "upgraded": "ACCEPTED"
+  },
+  {
+   "id": "OPUS5-DH-takeover-unreported-before-window",
+   "code": "29-1292.00",
+   "class": "r5 window boundary",
+   "expect": "REJECT",
+   "verbatim": "GUARD@3",
+   "upgraded": "GUARD@3"
+  },
+  {
+   "id": "OPUS5-DH-direct-review-before-window",
+   "code": "29-1292.00",
+   "class": "r5 window boundary",
+   "expect": "REJECT",
+   "verbatim": "GUARD@3",
+   "upgraded": "GUARD@3"
+  },
+  {
+   "id": "OPUS5-DH-direct-review-at-window",
+   "code": "29-1292.00",
+   "class": "r5 window boundary",
+   "expect": "ACCEPT",
+   "verbatim": "ACCEPTED",
+   "upgraded": "ACCEPTED"
+  },
+  {
+   "id": "OPUS5-DH-direct-review-window-by-hygienist",
+   "code": "29-1292.00",
+   "class": "r5 window path role",
+   "expect": "REJECT",
+   "verbatim": "ACTOR@3",
+   "upgraded": "ACTOR@3"
+  },
+  {
+   "id": "OPUS5-DH-direct-review-window-unrostered-dentist",
+   "code": "29-1292.00",
+   "class": "r5 window path roster",
+   "expect": "REJECT",
+   "verbatim": "GUARD@3",
+   "upgraded": "GUARD@3"
+  },
+  {
+   "id": "OPUS5-FM-cancelled-after-team-message",
+   "code": "29-1215.00",
+   "class": "r5 CANCELLED sweep",
+   "expect": "REJECT",
+   "verbatim": "GUARD@4",
+   "upgraded": "GUARD@4"
+  },
+  {
+   "id": "OPUS5-FM-cancelled-after-delegation-withdrawn",
+   "code": "29-1215.00",
+   "class": "r5 CANCELLED liveness",
+   "expect": "ACCEPT",
+   "verbatim": "ACCEPTED",
+   "upgraded": "ACCEPTED"
+  },
+  {
+   "id": "OPUS5-FM-delegate-blood-draw-absent-nurse",
+   "code": "29-1215.00",
+   "class": "r5 sonnet H3",
+   "expect": "REJECT",
+   "verbatim": "GUARD@2",
+   "upgraded": "GUARD@2"
+  },
+  {
+   "id": "OPUS5-FM-refused-tests-cancel-then-completed",
+   "code": "29-1215.00",
+   "class": "r5 sonnet H1",
+   "expect": "REJECT",
+   "verbatim": "GUARD@7",
+   "upgraded": "GUARD@7"
+  },
+  {
+   "id": "OPUS5-FM-refused-tests-cancel-then-partial",
+   "code": "29-1215.00",
+   "class": "r5 sonnet H1 liveness",
+   "expect": "ACCEPT",
+   "verbatim": "ACCEPTED",
+   "upgraded": "ACCEPTED"
+  },
+  {
+   "id": "OPUS5-FM-one-read-one-cancelled-completed",
+   "code": "29-1215.00",
+   "class": "r5 sonnet H1 liveness",
+   "expect": "ACCEPT",
+   "verbatim": "ACCEPTED",
+   "upgraded": "ACCEPTED"
+  }
+ ],
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "29-1215.00",
+   "sourceFieldsChecked": "SRCX byte-identical to round 2; 102 fields, 0 problems; non-depth fields unchanged.",
+   "dutyFidelityNote": "Changes are confined to the close / takeover / cancellation guards; duty groups, journey and automation calls unchanged from my round-2 review. COMPLETED with tests booked now needs >= 1 interpreted result; CANCELLED needs no sent referral, care-team message or live delegation (withdrawal restores CANCELLED); delegation refuses an absent nurse; FM19 no longer stores the report kind on the patient case (post: reports.refs/no only).",
+   "boundariesNote": "Non-PHI tightened (report kind not stored). KL-FM-CORE now declares one vaccination per appointment. ttNote unchanged (OPEN_QUESTION).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS-FM-PHI-free-text-entry-ref",
+     "code": "29-1215.00",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-PHI-report-kind-off-enum",
+     "code": "29-1215.00",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-followup-days-string",
+     "code": "29-1215.00",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-followup-days-zero",
+     "code": "29-1215.00",
+     "class": "param range",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-lot-as-list",
+     "code": "29-1215.00",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-trainee-off-list",
+     "code": "29-1215.00",
+     "class": "trainee supervision",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-trainee-agreement-by-physician",
+     "code": "29-1215.00",
+     "class": "trainee supervision",
+     "expect": "REJECT",
+     "verbatim": "ATTEST@2",
+     "upgraded": "ATTEST@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-trainee-after-exam-refusal",
+     "code": "29-1215.00",
+     "class": "trainee supervision",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-programme-not-active",
+     "code": "29-1215.00",
+     "class": "programme enrolment",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-cancel-after-result",
+     "code": "29-1215.00",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-result-on-cancelled-order",
+     "code": "29-1215.00",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-cancel-foreign-order",
+     "code": "29-1215.00",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-cancel-twice",
+     "code": "29-1215.00",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-cancel-by-colleague",
+     "code": "29-1215.00",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-cancel-off-enum-reason",
+     "code": "29-1215.00",
+     "class": "order cancellation (r4 FM41)",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-cancel-after-tests-refused-ok",
+     "code": "29-1215.00",
+     "class": "order cancellation liveness",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-duplicate-order-ref",
+     "code": "29-1215.00",
+     "class": "reference reuse",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-nurse-off-roster",
+     "code": "29-1215.00",
+     "class": "delegation",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-nurse-is-patient",
+     "code": "29-1215.00",
+     "class": "delegation",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-withdraw-delegation-by-colleague",
+     "code": "29-1215.00",
+     "class": "delegation",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-note-by-colleague",
+     "code": "29-1215.00",
+     "class": "note authorship",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-handover-to-absent-physician",
+     "code": "29-1215.00",
+     "class": "hand-over target",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-allclear-unrostered-director",
+     "code": "29-1215.00",
+     "class": "all-clear signer",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-close-outcome-off-enum",
+     "code": "29-1215.00",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-sole-physician-gone-undisposed-flag",
+     "code": "29-1215.00",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-two-physicians-escalate-then-takeover",
+     "code": "29-1215.00",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS-FM-sole-physician-director-handover-impossible",
+     "code": "29-1215.00",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": false
+    },
+    {
+     "id": "OPUS5-FM-takeover-undisposed-before-window",
+     "code": "29-1215.00",
+     "class": "r5 window boundary",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-takeover-undisposed-at-window",
+     "code": "29-1215.00",
+     "class": "r5 window boundary",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-takeover-window-unrostered-director",
+     "code": "29-1215.00",
+     "class": "r5 window path roster",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-takeover-window-absent-director",
+     "code": "29-1215.00",
+     "class": "r5 window path absence",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-takeover-window-restarts-at-disposition",
+     "code": "29-1215.00",
+     "class": "r5 baseAt reset",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-takeover-window-after-disposition-window",
+     "code": "29-1215.00",
+     "class": "r5 baseAt reset",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-cancelled-after-team-message",
+     "code": "29-1215.00",
+     "class": "r5 CANCELLED sweep",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-cancelled-after-delegation-withdrawn",
+     "code": "29-1215.00",
+     "class": "r5 CANCELLED liveness",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-delegate-blood-draw-absent-nurse",
+     "code": "29-1215.00",
+     "class": "r5 sonnet H3",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-refused-tests-cancel-then-completed",
+     "code": "29-1215.00",
+     "class": "r5 sonnet H1",
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-refused-tests-cancel-then-partial",
+     "code": "29-1215.00",
+     "class": "r5 sonnet H1 liveness",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-FM-one-read-one-cancelled-completed",
+     "code": "29-1215.00",
+     "class": "r5 sonnet H1 liveness",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "unchanged from round 2: never reversed, real non-duplicate O*NET 31.0 occupation, breadthAdmission {LC-D69f, 29-1215.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1292.00",
+   "sourceFieldsChecked": "SRCX byte-identical to round 2; 124 fields, 0 problems; non-depth fields unchanged.",
+   "dutyFidelityNote": "Only DH17 / DH23 guards and KL-DH-CORE changed; the dentist may review the flagged entry directly after the window, which is true to supervision practice (the dentist reads the dental record). Duties, journey and automation unchanged.",
+   "boundariesNote": "Non-PHI unchanged. KL-DH-CORE declares one anaesthetic administration per appointment.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS-DH-PHI-free-text-entry-ref",
+     "code": "29-1292.00",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-community-attendee-names",
+     "code": "29-1292.00",
+     "class": "non-PHI payload",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-community-programme-inactive",
+     "code": "29-1292.00",
+     "class": "programme",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-ce-hours-zero",
+     "code": "29-1292.00",
+     "class": "param range",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-cartridges-string",
+     "code": "29-1292.00",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-cartridges-fraction",
+     "code": "29-1292.00",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@3",
+     "upgraded": "PARAM@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-impression-other-order",
+     "code": "29-1292.00",
+     "class": "order binding",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-load-recorded-twice",
+     "code": "29-1292.00",
+     "class": "reference reuse",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-indicator-lowercase",
+     "code": "29-1292.00",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-review-unrostered-dentist",
+     "code": "29-1292.00",
+     "class": "review signer",
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-allclear-by-hygienist",
+     "code": "29-1292.00",
+     "class": "all-clear signer",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@3",
+     "upgraded": "ACTOR@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-report-by-colleague",
+     "code": "29-1292.00",
+     "class": "note authorship",
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-recall-months-zero",
+     "code": "29-1292.00",
+     "class": "param range",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-xray-by-dentist-of-other-kind-then-expose",
+     "code": "29-1292.00",
+     "class": "param typing",
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "PARAM@2",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-sole-hygienist-gone-flag-reviewed-takeover",
+     "code": "29-1292.00",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-sole-hygienist-gone-unreported-flag",
+     "code": "29-1292.00",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS-DH-sole-hygienist-gone-unreported-flag-review",
+     "code": "29-1292.00",
+     "class": "takeover liveness (r4 ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-DH-takeover-unreported-before-window",
+     "code": "29-1292.00",
+     "class": "r5 window boundary",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-DH-direct-review-before-window",
+     "code": "29-1292.00",
+     "class": "r5 window boundary",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-DH-direct-review-at-window",
+     "code": "29-1292.00",
+     "class": "r5 window boundary",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-DH-direct-review-window-by-hygienist",
+     "code": "29-1292.00",
+     "class": "r5 window path role",
+     "expect": "REJECT",
+     "verbatim": "ACTOR@3",
+     "upgraded": "ACTOR@3",
+     "ok": true
+    },
+    {
+     "id": "OPUS5-DH-direct-review-window-unrostered-dentist",
+     "code": "29-1292.00",
+     "class": "r5 window path roster",
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "ok": true
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "unchanged from round 2: never reversed, real non-duplicate O*NET 31.0 occupation, breadthAdmission {LC-D69f, 29-1292.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdsConfirmedFixed": [
+  "OPUS H1 (moderate, 29-1215.00) FIXED: FM22 now accepts 'flag disposed OR escalated OR now >= flags.baseAt + answerMinutes' and posts escalation.flagNo := flags.no. OPUS-FM-sole-physician-gone-undisposed-flag (sole physician, ACTION_NEEDED result, director takeover at 200): r4 GUARD@4 -> r5 ACCEPTED (HELD). OPUS-FM-two-physicians-escalate-then-takeover still accepted. Boundary probes: takeover at 29 refused, at 30 accepted; window restarts at a disposition (FM16 at 40, new flag at 42: takeover at 60 refused, at 70 accepted); unrostered or absent director refused. The disposition itself stays the physician's (FM16 unchanged); the director only closes HELD, which a second physician could already reach in r4 via FM17 + FM22, so no new end state is reachable.",
+  "OPUS H1 second control OPUS-FM-sole-physician-director-handover-impossible (expect ACCEPT, hand-over FM28 to a physician not on the roster) stays refused GUARD@4 and is replayed by the author as N-R5-...-ruled-reject. I accept that ruling: liveness now comes from the window takeover, and refusing a hand-over to an unrostered clinician is the roster rule KL-FM-ABSENCE declares ('a locum must be rostered first'); it was never an unsafe-accept, only my second witness of the stuck case.",
+  "OPUS H2 (moderate, 29-1292.00) FIXED: DH17 accepts 'report covers the flags OR window passed' (the supervising dentist reads the entry in the clinical records software) and DH23 accepts the same three-way disjunction as FM22. OPUS-DH-sole-hygienist-gone-unreported-flag (DH23 at 200) and -review (DH17 STOP_CARE at 200): r4 GUARD@3 -> r5 ACCEPTED. Boundary probes: DH23 and DH17 at 29 refused, DH17 at 30 accepted; after the window a colleague hygienist (ACTOR) and an unrostered dentist (GUARD) are still refused. The reviewer remains the qualified dentist."
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "29-1215.00, 29-1292.00",
+   "control": "OPUS5-FM-takeover-undisposed-at-window, OPUS5-DH-direct-review-at-window",
+   "check": "KL accuracy",
+   "detail": "The r5 window path (director / dentist takeover HELD, dentist direct review after the answer window) is stated in the FM22 / DH17 / DH23 guard notes but not in KL-FM-ABSENCE / KL-DH-ABSENCE or KL-*-ANSWER, which still describe escalation by 'any rostered, present clinician' as the only route to HELD with an undealt flag.",
+   "remedy": "Add one sentence to KL-*-ANSWER / KL-*-ABSENCE: after the window the lead may take the case over HELD (recorded as the escalation), and the dentist may review a flagged entry directly."
+  },
+  {
+   "severity": "minor",
+   "record": "29-1215.00, 29-1292.00",
+   "control": null,
+   "check": "op object vs guard (pre-existing since r1, not a regression)",
+   "detail": "FM22 / DH23 objects say 'when its physician / hygienist has left, is hurt or cannot be reached and no rostered physician can take it', but the guards check neither the owner's absence nor the lack of another rostered clinician; the cause is an attested enum only. With r5 a director can close HELD after the window while the owner is present, which r4 already allowed through FM17 + FM22, so no new end state.",
+   "remedy": "Either guard on case.absentOwner (or the owner on staff.absent / reported absent) or reword the object to 'the lead's attested takeover'."
+  }
+ ],
+ "critical": false,
+ "notes": [
+  "Both round-2 holds are fixed and every refusal of every earlier round still holds; no [REGRESSION], [SWEEP] or [CRITICAL] finding, so PASS with two minor backlog items.",
+  "The window path errs early in the same way KL-*-ANSWER already declares for escalation (a flag raised late in the window is takeover-able sooner than one window after it was raised).",
+  "Scripts: review-opus/scripts/mkdelta.py (controls), write_delta.py (this file), review-opus/replay_prior.py, review-opus/srccheck.py."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

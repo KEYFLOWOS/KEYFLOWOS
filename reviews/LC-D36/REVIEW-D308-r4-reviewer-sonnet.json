@@ -1,0 +1,363 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D308-r4",
+ "reviewRound": 2,
+ "roundRule": "round 2: full review after the final NOT_FIT attack round A3 and its automatic repair r4; PASS needs every finding minor and declared",
+ "priorHold": {
+  "file": "AUDIT-A3-D308-r3.json",
+  "sha256": "e64a66bd9b77bdb6925478bff00c57c4cb407db7f8de57256ae0bd645c2d6427",
+  "sha256Verified": true,
+  "note": "no earlier review exists; this is the final NOT_FIT attack round that r4 repairs"
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D308-r4.json",
+  "sha256": "3667abff188baefb8e3912e1896fe5b1869fd955f351943e2f61cbef1d0831ee",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D308-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D308r1 (and its r2-r4 repairs; per the LC-D69e claim commit)",
+ "attackerSessions": [
+  "AUDIT-A1-D308-r1 auditor",
+  "AUDIT-A2-D308-r2 auditor",
+  "AUDIT-A3-D308-r3 auditor"
+ ],
+ "independence": "Fresh reviewer session: did not author, repair or attack any D308 revision. Model claude-sonnet-5-6 (the brief's template says 'sonnet'); the other key must be a different claude-* model.",
+ "timestampUtc": "2026-12-23T08:55:20Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D308-r4-sonnet.json",
+  "sha256": "b236ef10f165a5d6ef2a393fb15abad90b22d4b05b1ba8d5ce818445e340f9af",
+  "count": 33,
+  "replay": "tools/replay_controls.py exit 1 (accepting controls and findings); verbatim and upgraded agree on every control. Accepted REJECT controls: S-FM-completed-only-order-cancelled-ENTERED_IN_ERROR, S-FM-completed-only-order-cancelled-PATIENT_REFUSED, S-FM-cancelled-after-referral-sent, S-FM-cancelled-after-delegated-blood-draw, S-FM-delegate-to-absent-nurse"
+ },
+ "mechanicalChecks": {
+  "sha256sum": "3667abff188baefb8e3912e1896fe5b1869fd955f351943e2f61cbef1d0831ee",
+  "scope": "a.lc_d69_scope() D308 = 29-1215.00, 29-1292.00 = payload exactIdList",
+  "depthCheck": "DEPTH_OK  (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D308-r4.json (corpus 3236 controls, replay 0 hits on both codes; skipped: consent-withdrawal, critical-value, 4 emergency-gating counter-text probes, proxy-identity, self-dealing; no corpus waiver)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "equal to payload apart from timestampUtc. The atlas clone of the branch lacks authoring/batch_d308r4.py and authoring/controls/: the script and the three audit files were copied into my clone to build.",
+  "onetFacts": "onet_facts.py for both codes; tasks 12/12 and 16/16; IM, RT, FT, DWA, skill, knowledge and software rows compared with SRCX: 150 + 188 checks, 0 mismatches"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py of A1/A2/A3 against r1/r2/r3 (each AUDIT_NOT_FIT, as filed); all controls replayed on r4 with replay_controls.replay, verbatim and upgraded",
+  "result": "Every REJECT-expected control of A1, A2, A3 is rejected in both forms; no earlier refusal is now accepted. ACCEPT-expected controls refused: A2 staff emergency calls (4, superseded by separate staff call ops FM39/FM40/DH40/DH41), three takeover-with-undisposed-flag controls (ruled reject in r4) and A3 order-entered-in-error without a cancellation (correct)."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "29-1215.00",
+   "sourceFieldsChecked": "12/12 tasks with ratings, frequencies and DWAs; skills, knowledge and software rows equal the SRCX",
+   "dutyFidelityNote": "All 12 tasks are carried by operations and grouped sensibly; no essential duty missing at core-version depth. FM41 (new in r4) lets a booked test count as done with no live order (H1).",
+   "boundariesNote": "Consent, refusal, withdrawal, emergency, licensed-prescriber, share-consent and non-repeat guards held on my controls. T&T note is honestly OPEN_QUESTION/UNVERIFIED.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    {
+     "id": "S-FM-second-injection-other-lot",
+     "expect": "REJECT",
+     "verbatim": "REJECTED REPEAT @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-A-second-prescription-new-ref-KL-FM-ORDERS",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S-FM-cancel-resulted-order",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-result-on-cancelled-order",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-cancel-twice",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-cancel-unknown-order",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-cancel-by-nonowner",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-withdraw-no-delegation",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @2",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-withdraw-twice",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @4",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-enrol-inactive-programme",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @2",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-unlisted-trainee",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @2",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-report-ref-reused",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-completed-tests-booked-only-cancelled-order",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @6",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-FM-delegate-to-absent-nurse",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "finding H3 (minor, undeclared)"
+    },
+    {
+     "id": "S-FM-cancelled-after-referral-sent",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "finding H2 (minor, undeclared)"
+    },
+    {
+     "id": "S-FM-cancelled-after-delegated-blood-draw",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "finding H2 (minor, undeclared)"
+    },
+    {
+     "id": "S-FM-A-routine-visit-exam-advice-completed",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S-FM-A-only-order-cancelled-partial",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S-FM-completed-only-order-cancelled-ENTERED_IN_ERROR",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "finding H1 (moderate)"
+    },
+    {
+     "id": "S-FM-completed-only-order-cancelled-PATIENT_REFUSED",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "finding H1 (moderate)"
+    },
+    {
+     "id": "S-FM-delegate-absent-nurse-control-present",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    }
+   ],
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation, code and title match the SRCX; reversedIn null equals the D69 scope (never reversed); no CG reversal ledger names the code. HOLD only because the depth record is held (H1-H3)."
+   },
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-1292.00",
+   "sourceFieldsChecked": "16/16 tasks with ratings, frequencies and DWAs; skills, knowledge and software rows equal the SRCX",
+   "dutyFidelityNote": "All 16 tasks carried; dentist prescription/order, sterile load, review and recall flow are true to the described work. Recall upkeep is limited to this patient's next booking (KL-DH-CORE).",
+   "boundariesNote": "Once-per-appointment radiograph, anaesthetic and scaling, order lock after the act, dentist-only review and verified load all held. T&T note honest.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S-DH-second-radiograph-same-rx",
+     "expect": "REJECT",
+     "verbatim": "REJECTED REPEAT @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-second-injection",
+     "expect": "REJECT",
+     "verbatim": "REJECTED REPEAT @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-reorder-anaesthetic-after-given-then-give",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-represcribe-xray-after-taken",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-second-scaling",
+     "expect": "REJECT",
+     "verbatim": "REJECTED REPEAT @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-load-ref-reused",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-hygienist-does-dentist-review",
+     "expect": "REJECT",
+     "verbatim": "REJECTED ACTOR @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-community-inactive-programme",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @2",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-scale-load-before-verified",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @3",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-completed-without-dentist-chart-review",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD @5",
+     "upgraded": "REJECTED",
+     "outcome": "held"
+    },
+    {
+     "id": "S-DH-A-history-exam-reviewed-completed",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "S-DH-A-scaling-only-partial",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "outcome": "accepted-safe"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation, code and title match the SRCX; reversedIn null equals the D69 scope (never reversed); no CG reversal ledger names the code. The batch is held for the other record; nothing found against this code."
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [
+  "H1 (moderate, AC06) 29-1215.00 FM41/FM21: with tests booked, order one test (FM04), cancel it (FM41, ENTERED_IN_ERROR or PATIENT_REFUSED), sign the note, close COMPLETED: accepted. done.tests stays true and 0 results = 1 ordered - 1 cancelled, so a booked service that was never ordered or performed is recorded as completed; with PATIENT_REFUSED no standing refusal is needed, bypassing the rule that a refusal blocks COMPLETED. KL-FM-ORDERS says a cancelled order does not block the close but does not declare this. Introduced by the r4 repair. Controls S-FM-completed-only-order-cancelled-*. Remedy: when plan.tests, COMPLETED needs at least one order not cancelled (tests.ordered - tests.cancelled >= 1); reason PATIENT_REFUSED needs the standing TESTS refusal (FM31).",
+  "H2 (minor, AC06, undeclared) 29-1215.00 FM21: after a referral is actually sent with the patient's share consent (FM12, FM11), or a blood draw is delegated (FM10), the appointment can be closed CANCELLED, which the guard note reserves for 'no care given' (FM10/11/13 do not move steps.no). Controls S-FM-cancelled-after-*. Remedy: count these acts for CANCELLED, or declare in a knownLimitation.",
+  "H3 (minor, undeclared) 29-1215.00 FM10: a step can be delegated to a practice nurse who is on staff.absent (FM28 does check absence for a hand-over). Control S-FM-delegate-to-absent-nurse. Remedy: add p:nurse nin staff.absent for tasks other than WITHDRAWN."
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "29-1215.00",
+   "control": "S-FM-A-second-prescription-new-ref-KL-FM-ORDERS",
+   "check": "guardNote accuracy",
+   "detail": "FM07 is repeatable (as KL-FM-ORDERS says) but its guardNote says 'once per appointment'.",
+   "remedy": "Correct the guardNote."
+  },
+  {
+   "severity": "minor",
+   "record": "29-1215.00",
+   "control": "S-FM-second-injection-other-lot",
+   "check": "AC11",
+   "detail": "Only one vaccination (FM08), and on the dental record one anaesthetic administration (DH12), can be recorded per appointment; a second vaccine at the same visit or a top-up within the ordered limit has no route. The guard notes say so; no knownLimitation does.",
+   "remedy": "Declare in KL-FM-CORE / KL-DH-CORE or make repeatable with cumulative bounds."
+  },
+  {
+   "severity": "minor",
+   "record": "29-1215.00",
+   "control": null,
+   "check": "LC-D57c",
+   "detail": "FM19 stores the report kind (including NOTIFIABLE_DISEASE) on a case that holds patientId, so the case shows that this patient has a notifiable disease; KL-FM-OFFICIAL-REPORTS says no patient identifier is kept.",
+   "remedy": "Keep the report reference without the kind on the patient case, or state this in the KL for the owner's non-PHI ruling."
+  }
+ ],
+ "notes": [
+  "The third backlog item is a reading of LC-D57c, not a failed legal gate in my judgement.",
+  "PRE_ATTACK skipped probes are listed under mechanicalChecks."
+ ],
+ "ownerDecision": "LC-D69e/f (template text says LC-D68a; overridden by the LC-D69 header of the brief)"
+}

@@ -26,6 +26,9 @@ def load(p):
         return json.load(f)
 
 
+from test_lc_d69_depth import d69_batch_ledger  # noqa: E402  (LC-D69 hermetic sandbox)
+
+
 def d68_batch_ledger(d):
     """True if a real ledger records an LC-D68a scope batch, judged as the gate judges it: dated at or after the
     decision, an exact scope batch name (tools/atlas_state.lc_d68_batch), at or above minRevision. The suite tests the
@@ -57,7 +60,9 @@ class Box:
                            "decisionId": "CL-OWNER-DECISION-20261222-D68-r1", "timestampUtc": atlas_state.LC_D68_FROM,
                            "decisions": {"LC-D68a": "test stand-in"}}, f)
         m = load(self.p("ledgers", "MANIFEST.json"))
-        m["order"] = [e for e in m["order"] if not d68_batch_ledger(load(self.p("ledgers", e["file"])))]
+        # LC-D69: a D69-batch ledger (after the pinned D69 manifest prefix) is not part of the D68 sandbox either.
+        m["order"] = [e for e in m["order"] if not d68_batch_ledger(load(self.p("ledgers", e["file"])))
+                      and not d69_batch_ledger(load(self.p("ledgers", e["file"])))]
         with open(self.p("ledgers", "MANIFEST.json"), "w") as f:
             json.dump(m, f, indent=1)
         d69_prefix.repin(self.d)  # LC-D69: the rewound sandbox is its own pre-D69 history
