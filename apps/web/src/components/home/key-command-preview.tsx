@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { motion } from "framer-motion";
 import {
   Calendar,
   Check,
@@ -16,11 +17,21 @@ import {
 import { KeyLatticeField, type LatticeMood } from "@/components/ui/key-lattice-field";
 import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
 import {
+  SPRING_PRESETS,
+  normalizedPanFromClientX,
+  projectVelocity,
+  rubberBand,
+  velocityGain,
+} from "@/lib/motion/fluid-physics";
+import {
+  armSensoryOnFirstGesture,
   fireSensory,
   playSensoryTone,
   setSensorySoundEnabled,
+  startHoldCharge,
   triggerSensoryHaptic,
   useSensorySoundEnabled,
+  type HoldChargeHandle,
 } from "@/lib/sensory/sensory-engine";
 
 interface PreviewScenario {
@@ -37,8 +48,11 @@ interface PreviewScenario {
 }
 
 /**
- * Deterministic, zero-API-cost interactive walkthrough of real shipped KEY capabilities.
- * Every string is strictly factual and free of unbacked metrics, time claims, or autonomy claims (D-303 / D-330).
+ * Deterministic, zero-API-cost interactive tactile KEY Instrument Stage.
+ * Supports 1:1 horizontal swipe across scenarios (with stereo-panned detents)
+ * and a 450ms Press-and-Hold governance approval ritual (with radial tension ring
+ * and continuous rising harmonic pitch), while remaining 100% click/keyboard accessible.
+ * Every string is strictly factual and free of unbacked claims (D-303 / D-330).
  */
 export const KEY_PREVIEW_SCENARIOS: readonly PreviewScenario[] = [
   {
@@ -98,10 +112,15 @@ const SCENARIO_ICONS = {
   reports: FileText,
 } as const;
 
+const HOLD_DURATION_MS = 450;
+const SWIPE_SNAP_PX = 58;
+
 export function KeyCommandPreview() {
   const [activeId, setActiveId] = useState<string>(KEY_PREVIEW_SCENARIOS[0].id);
   const [approvedIds, setApprovedIds] = useState<Record<string, boolean>>({});
   const [pulseCount, setPulseCount] = useState(0);
+  const [dragX, setDragX] = useState(0);
+  const [holdProgress, setHoldProgress] = useState(0);
   const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({
     x: 50,
     y: 25,
@@ -109,47 +128,204 @@ export function KeyCommandPreview() {
   });
   const soundEnabled = useSensorySoundEnabled();
 
-  const active =
-    KEY_PREVIEW_SCENARIOS.find((s) => s.id === activeId) ?? KEY_PREVIEW_SCENARIOS[0];
+  const swipeRef = useRef<{
+    active: boolean;
+    pointerId: number;
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastTime: number;
+    velocityX: number;
+    lockedAxis: "x" | "y" | null;
+  } | null>(null);
+
+  const holdRef = useRef<{
+    rafId: number;
+    startAt: number;
+    committed: boolean;
+    synth: HoldChargeHandle;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
+
+  const activeIdx = Math.max(
+    0,
+    KEY_PREVIEW_SCENARIOS.findIndex((s) => s.id === activeId),
+  );
+  const active = KEY_PREVIEW_SCENARIOS[activeIdx] ?? KEY_PREVIEW_SCENARIOS[0];
   const isApproved = Boolean(approvedIds[active.id]);
   const latticeMood: LatticeMood = isApproved ? "emerald" : active.mood;
 
-  const handleSelectScenario = (id: string) => {
-    setActiveId(id);
+  useEffect(() => {
+    return () => {
+      if (holdRef.current) {
+        window.cancelAnimationFrame(holdRef.current.rafId);
+        holdRef.current.synth.cancel();
+        holdRef.current = null;
+      }
+    };
+  }, []);
+
+  const selectByIndex = (nextIdx: number, clientX?: number, velocity = 0) => {
+    const clamped = Math.max(0, Math.min(KEY_PREVIEW_SCENARIOS.length - 1, nextIdx));
+    const target = KEY_PREVIEW_SCENARIOS[clamped];
+    if (!target) return;
+    armSensoryOnFirstGesture();
+    setActiveId(target.id);
     setPulseCount((c) => c + 1);
-    fireSensory("tick");
+    const pan =
+      typeof clientX === "number" && typeof window !== "undefined"
+        ? normalizedPanFromClientX(clientX, window.innerWidth || 1000)
+        : ((clamped / Math.max(1, KEY_PREVIEW_SCENARIOS.length - 1)) * 2 - 1) * 0.55;
+    fireSensory("detent", { pan, gainScale: velocityGain(velocity) });
   };
 
-  const handleApproveToggle = () => {
+  const handleSelectScenario = (id: string, clientX?: number) => {
+    const idx = KEY_PREVIEW_SCENARIOS.findIndex((s) => s.id === id);
+    if (idx >= 0) selectByIndex(idx, clientX);
+  };
+
+  const commitApprovalToggle = (fromHold = false, clientX?: number) => {
+    armSensoryOnFirstGesture();
     const nextApproved = !isApproved;
     setApprovedIds((prev) => ({ ...prev, [active.id]: nextApproved }));
     setPulseCount((c) => c + 1);
-    fireSensory(nextApproved ? "confirm" : "tap");
+    if (!fromHold) {
+      const pan =
+        typeof clientX === "number" && typeof window !== "undefined"
+          ? normalizedPanFromClientX(clientX, window.innerWidth || 1000)
+          : 0;
+      fireSensory(nextApproved ? "confirm" : "tap", { pan });
+    }
+  };
+
+  const handleHoldStart = (e: PointerEvent<HTMLButtonElement>) => {
+    armSensoryOnFirstGesture();
+    if (isApproved) return; // Already approved; normal click resets cleanly
+    if (holdRef.current) return;
+
+    const pan = normalizedPanFromClientX(e.clientX, window.innerWidth || 1000);
+    const synth = startHoldCharge({ pan });
+    triggerSensoryHaptic("detent");
+    const startAt = performance.now();
+
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startAt) / HOLD_DURATION_MS);
+      setHoldProgress(progress);
+      synth.update(progress);
+      if (progress >= 1) {
+        if (holdRef.current) {
+          holdRef.current.committed = true;
+          holdRef.current = null;
+        }
+        suppressClickRef.current = true;
+        synth.commit();
+        setHoldProgress(0);
+        commitApprovalToggle(true, e.clientX);
+        return;
+      }
+      if (holdRef.current) {
+        holdRef.current.rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(step);
+    holdRef.current = { rafId, startAt, committed: false, synth };
+  };
+
+  const handleHoldCancel = () => {
+    const current = holdRef.current;
+    if (!current) return;
+    window.cancelAnimationFrame(current.rafId);
+    if (!current.committed) current.synth.cancel();
+    holdRef.current = null;
+    setHoldProgress(0);
+  };
+
+  const handleApproveClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    handleHoldCancel();
+    commitApprovalToggle(false, e.clientX);
   };
 
   const handleToggleSound = () => {
     const next = !soundEnabled;
     setSensorySoundEnabled(next);
-    triggerSensoryHaptic("tick");
+    triggerSensoryHaptic("detent");
     if (next) playSensoryTone("confirm", { force: true });
   };
 
-  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
+  // 1:1 Horizontal Swipe Tracking on the live stage body
+  const handleStagePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button, a, input")) return;
+    swipeRef.current = {
       active: true,
-    });
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      lastTime: performance.now(),
+      velocityX: 0,
+      lockedAxis: null,
+    };
+  };
+
+  const handleStagePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      setSpot({
+        x: ((e.clientX - rect.left) / rect.width) * 100,
+        y: ((e.clientY - rect.top) / rect.height) * 100,
+        active: true,
+      });
+    }
+
+    const st = swipeRef.current;
+    if (!st || !st.active || st.pointerId !== e.pointerId) return;
+    const dx = e.clientX - st.startX;
+    const dy = e.clientY - st.startY;
+    if (!st.lockedAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      st.lockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+    }
+    if (st.lockedAxis !== "x") return;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - st.lastTime);
+    st.velocityX = ((e.clientX - st.lastX) / dt) * 1000;
+    st.lastX = e.clientX;
+    st.lastTime = now;
+
+    const atLeftEdge = activeIdx === 0 && dx > 0;
+    const atRightEdge = activeIdx === KEY_PREVIEW_SCENARIOS.length - 1 && dx < 0;
+    setDragX(atLeftEdge || atRightEdge ? rubberBand(dx, 140, 0.45) : dx * 0.65);
+  };
+
+  const handleStagePointerEnd = (e: PointerEvent<HTMLDivElement>) => {
+    const st = swipeRef.current;
+    if (!st || !st.active || st.pointerId !== e.pointerId) return;
+    swipeRef.current = null;
+    const dx = e.clientX - st.startX;
+    const projected = dx + projectVelocity(st.velocityX, 0.99);
+    setDragX(0);
+
+    if (st.lockedAxis === "x") {
+      if (projected < -SWIPE_SNAP_PX && activeIdx < KEY_PREVIEW_SCENARIOS.length - 1) {
+        selectByIndex(activeIdx + 1, e.clientX, st.velocityX);
+      } else if (projected > SWIPE_SNAP_PX && activeIdx > 0) {
+        selectByIndex(activeIdx - 1, e.clientX, st.velocityX);
+      }
+    }
   };
 
   return (
     <div className="relative mx-auto max-w-4xl">
-      {/* Live interactive golden-angle Fibonacci geometric progression behind the console */}
+      {/* Foreground-coupled dual-layer WebGL2 + Sacred Geometry field */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-10 -top-12 -bottom-10 overflow-hidden rounded-[2.5rem] opacity-85"
+        className="pointer-events-none absolute -inset-x-10 -top-12 -bottom-10 overflow-hidden rounded-[2.5rem] opacity-90"
       >
         <KeyLatticeField mood={latticeMood} pulse={pulseCount} className="h-full w-full" />
       </div>
@@ -157,13 +333,17 @@ export function KeyCommandPreview() {
       {/* Warm Obsidian atmospheric aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-6 -top-6 -bottom-4 rounded-[2rem] bg-[radial-gradient(ellipse_at_top,hsl(24_95%_53%/0.16),transparent_62%),radial-gradient(ellipse_at_bottom_right,hsl(173_58%_39%/0.12),transparent_60%)] blur-2xl"
+        className="pointer-events-none absolute -inset-x-6 -top-6 -bottom-4 rounded-[2rem] bg-[radial-gradient(ellipse_at_top,hsl(24_95%_53%/0.18),transparent_62%),radial-gradient(ellipse_at_bottom_right,hsl(173_58%_39%/0.13),transparent_60%)] blur-2xl"
       />
 
       <div
-        onPointerMove={handlePointerMove}
+        onPointerDown={handleStagePointerDown}
+        onPointerMove={handleStagePointerMove}
+        onPointerUp={handleStagePointerEnd}
+        onPointerCancel={handleStagePointerEnd}
         onPointerLeave={() => setSpot((s) => ({ ...s, active: false }))}
-        className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-[hsl(20_12%_7%/0.88)] shadow-[0_28px_80px_-20px_rgba(0,0,0,0.88)] backdrop-blur-2xl transition-colors duration-300"
+        style={{ touchAction: "pan-y" }}
+        className="relative overflow-hidden rounded-3xl border border-white/[0.11] bg-[hsl(20_12%_7%/0.88)] shadow-[0_28px_80px_-20px_rgba(0,0,0,0.88)] backdrop-blur-2xl transition-colors duration-300"
       >
         {/* Pointer-tracked specular glass sheen */}
         <div
@@ -171,14 +351,14 @@ export function KeyCommandPreview() {
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: spot.active ? 1 : 0,
-            background: `radial-gradient(420px circle at ${spot.x}% ${spot.y}%, hsl(24 95% 55% / 0.11), transparent 65%)`,
+            background: `radial-gradient(420px circle at ${spot.x}% ${spot.y}%, hsl(24 95% 55% / 0.12), transparent 65%)`,
           }}
         />
 
         {/* Top specular hairline */}
         <div
           aria-hidden="true"
-          className="relative h-px w-full bg-gradient-to-r from-transparent via-[hsl(24_95%_55%/0.6)] to-transparent"
+          className="relative h-px w-full bg-gradient-to-r from-transparent via-[hsl(24_95%_55%/0.65)] to-transparent"
         />
 
         {/* Console top chrome */}
@@ -189,7 +369,10 @@ export function KeyCommandPreview() {
               mood={latticeMood}
               unlockedCount={isApproved ? 1 : 0}
               totalLocks={1}
-              onPulse={() => setPulseCount((c) => c + 1)}
+              onPulse={() => {
+                armSensoryOnFirstGesture();
+                setPulseCount((c) => c + 1);
+              }}
             />
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold tracking-tight text-[hsl(30_20%_96%)]">
@@ -234,7 +417,7 @@ export function KeyCommandPreview() {
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => handleSelectScenario(scenario.id)}
+                onClick={(e) => handleSelectScenario(scenario.id, e.clientX)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium active:scale-[0.96] transition-all duration-150 ${
                   selected
                     ? "border border-[hsl(24_95%_53%/0.45)] bg-[hsl(24_95%_53%/0.16)] text-[hsl(30_20%_98%)] shadow-sm shadow-orange-500/15"
@@ -248,8 +431,12 @@ export function KeyCommandPreview() {
           })}
         </div>
 
-        {/* Live walkthrough body */}
-        <div className="relative grid gap-4 p-4 sm:p-6 md:grid-cols-12">
+        {/* 1:1 Swipeable Live Instrument Body */}
+        <motion.div
+          animate={{ x: dragX }}
+          transition={dragX === 0 ? SPRING_PRESETS.tactile : { duration: 0 }}
+          className="relative grid gap-4 p-4 sm:p-6 md:grid-cols-12 select-none"
+        >
           {/* Left: Prompt + KEY response */}
           <div className="flex flex-col gap-3.5 md:col-span-7 text-left">
             <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] px-4 py-3">
@@ -277,7 +464,7 @@ export function KeyCommandPreview() {
             </div>
           </div>
 
-          {/* Right: Interactive Governance Approval Card */}
+          {/* Right: Press-and-Hold Governance Approval Card */}
           <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-black/35 p-4 md:col-span-5 text-left">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-[hsl(24_95%_60%)] mb-1.5">
@@ -296,19 +483,42 @@ export function KeyCommandPreview() {
             <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center gap-2">
               <button
                 type="button"
-                onClick={handleApproveToggle}
-                className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold active:scale-[0.97] transition-all duration-150 ${
+                onPointerDown={handleHoldStart}
+                onPointerUp={handleHoldCancel}
+                onPointerLeave={handleHoldCancel}
+                onPointerCancel={handleHoldCancel}
+                onClick={handleApproveClick}
+                className={`relative overflow-hidden flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold active:scale-[0.97] transition-all duration-150 ${
                   isApproved
                     ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 shadow-[0_0_24px_-6px_rgba(16,185,129,0.5)]"
                     : "bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] text-white hover:brightness-110 shadow-md shadow-orange-500/25"
                 }`}
               >
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                {isApproved ? "Preview confirmed" : "Try approval step"}
+                {/* Live pressure charge fill */}
+                {holdProgress > 0 && !isApproved && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      transform: `scaleX(${holdProgress.toFixed(3)})`,
+                      transformOrigin: "left center",
+                    }}
+                    className="pointer-events-none absolute inset-0 bg-emerald-400/35"
+                  />
+                )}
+                <span className="relative inline-flex items-center gap-1.5">
+                  {isApproved ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Preview confirmed</span>
+                    </>
+                  ) : (
+                    <span>Try approval step</span>
+                  )}
+                </span>
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -15,6 +15,7 @@ import { HttpsTrustBadge } from "@/components/home/https-trust-badge";
 import { KeyCommandPreview } from "@/components/home/key-command-preview";
 import { EngineBento } from "@/components/home/engine-bento";
 import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyPillShade } from "@/components/ui/key-pill-shade";
 import { MagneticSurface } from "@/components/ui/magnetic-surface";
 
 const STATS = [
@@ -50,6 +51,9 @@ export default function Home() {
         aria-hidden="true"
         className="kf-scroll-filament fixed top-0 left-0 right-0 z-50 h-[2px] pointer-events-none bg-gradient-to-r from-[hsl(24_95%_55%)] via-[hsl(38_92%_58%)] to-[hsl(173_60%_52%)]"
       />
+
+      {/* Floating Dynamic KEY Pill + 1:1 Pull-Down Control Shade */}
+      <KeyPillShade />
 
       <nav className="sticky top-0 z-[var(--kf-z-header)] border-b border-white/[0.06] bg-[hsl(20_14%_4%/0.82)] backdrop-blur-2xl">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
@@ -87,8 +91,8 @@ export default function Home() {
       </nav>
 
       {/* Hero + Interactive KEY Command Console */}
-      <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-24 pb-20">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+      <section className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[hsl(24_95%_53%/0.09)] border border-[hsl(24_95%_53%/0.22)] text-xs sm:text-sm font-medium text-[hsl(24_95%_66%)] mb-6 backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             AI-Powered Business Operating System

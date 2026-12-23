@@ -75,6 +75,35 @@
     { "lane": "Stage 3 Wave D Global Code Ceiling (D01-D05)", "prs": [673, 674, 675, 676], "status": "All 4 PRs 36/36 CI green & MERGEABLE/CLEAN; awaiting convergence go-ahead" },
     { "lane": "KEY-GENESIS-001 Self-Evolving Cognition (KG-01..KG-09)", "prs": [656, 657, 658, 660, 663, 664, 671], "status": "#656 CLEAN; #657/#658/#660/#663/#664/#671 need update-branch from main (#665 override fix)" },
     { "lane": "Wave 3 Core Hardening & Observability", "prs": [661, 662, 670, 672], "status": "#668 and #669 MERGED on main; #661/#670 running CI; #662/#672 need branch refresh" },
-    { "lane": "Legacy / Superseded Cleanup Candidates", "prs": [310, 353, 354, 355, 356, 357, 379], "status": "#310 conflicting (Nov 28); #353-#357 superseded by Dependabot group #379" }
-  ]
+    { "lane": "Legacy / Superseded Cleanup Candidates", "prs": [310, 353, 354, 355, 356, 357, 379], "status": "#310 conflicting (Nov 28); #353-#357 superseded by Dependabot group #379" },
+    { "lane": "Wave E1-E3 KEY Sensory OS & End-to-End UI Constitution", "prs": [1074], "status": "Ratified via /grill-me: Full 6-stage lifecycle UI Constitution (Mobile-Flagship Dual-Native, Layered Spatial OS + embedded Infinite Canvas, Adaptive 3-Tier Sensory Profile, Zero-Bloat D-403 physics/audio kernel, mandatory >=8/10 real-device thumb-test gate)" }
+  ],
+  "uiConstitutionRd": {
+    "status": "ACTIVE_WAVE_E3",
+    "pr": 1074,
+    "scope": "Full 6-stage lifecycle (Entry /, Auth, Onboarding/Genesis, Daily OS /app/*, KEY Chat/Voice, Client-Facing Storefront/Booking/Pay)",
+    "ergonomics": "Dual-Native with Mobile Flagship priority (Hoober thumb arc + desktop keyboard/pointer Command OS)",
+    "spatialParadigm": "Layered Spatial OS (Floating Dynamic KEY Pill + 1:1 Direct-Manipulation Stage + Bottom Thumb Dock + Hold-to-Commit) with embedded Infinite Spatial Canvas for Genome/Workflow/Blueprint modes",
+    "sensoryPolicy": "Adaptive 3-Tier Sensory Profile (Quiet-First Hardware Acoustics auto-armed ~30% on first gesture, psychoacoustic iOS clicks, silent during typing/scroll, live volume in KEY Pill)",
+    "computationalKernel": [
+      "apps/web/src/lib/motion/fluid-physics.ts",
+      "apps/web/src/lib/sensory/sensory-engine.ts",
+      "apps/web/src/components/ui/key-pill-shade.tsx",
+      "apps/web/src/components/home/key-instrument-stage.tsx"
+    ],
+    "researchFoundations": [
+      "WWDC 2018 Session 803: Designing Fluid Interfaces (spring ODE, projection velocity, rubber-banding)",
+      "Oulasvirta et al. (2018): Computational Interaction (ergonomic objective functions)",
+      "Fitts (1954) & Hoober (2013-2017): Mobile Thumb Zone & Edge-Pinning",
+      "Spence / Ernst & Banks (2002): Cross-Modal Audio-Haptic Congruence (<30ms temporal binding)",
+      "Fogg (2009): Behavior Model B=MAP & Csikszentmihalyi (1990): Flow State",
+      "Borning et al. (1997): Cassowary Constraints & Figma/GPUI GPU-paced rendering"
+    ],
+    "qualityGates": [
+      "Vitest physics/sensory/component proofs",
+      "D-303 true-only copy ratchets (homepage + auth)",
+      "D-403 zero unapproved dependencies",
+      "Real-device phone + desktop thumb-test >= 8/10 across Touch, Sound, Visuals, Utility"
+    ]
+  }
 }

@@ -18,6 +18,8 @@
 export const APPROVED_TEXT: readonly string[] = [
   // the layout's offline banner (hidden off screen while online; the offline sync it promises is the service worker's)
   // SWP-SHELL-MINOR: the offline banner is unmounted while online, so no offline copy renders on `/` when online.
+  // floating KEY Control Pill (pull-down/tap control shade)
+  "KEY Control",
   // header
   "KeyFlowOS", "Directory", "Pricing", "Log in", "Start Free",
   // hero (the typed word is read from APPROVED_HERO_WORDS)
