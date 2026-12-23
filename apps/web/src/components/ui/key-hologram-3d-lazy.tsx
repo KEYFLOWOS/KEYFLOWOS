@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
+import { Safe3DBoundary } from "@/components/ui/safe-3d-boundary";
 import type { KeyHologram3DProps } from "@/components/ui/key-hologram-3d";
 
 /**
@@ -20,16 +21,22 @@ const DynamicKeyHologram3D = dynamic(
 );
 
 export function KeyHologram3DLazy(props: KeyHologram3DProps) {
+  const fallback = (
+    <KeyHologramEntity
+      size={props.size ?? 180}
+      state={props.state ?? "idle"}
+      mood={props.mood ?? "amber"}
+      interactive={false}
+      className={props.className}
+    />
+  );
+
   if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent)) {
-    return (
-      <KeyHologramEntity
-        size={props.size ?? 180}
-        state={props.state ?? "idle"}
-        mood={props.mood ?? "amber"}
-        interactive={false}
-        className={props.className}
-      />
-    );
+    return fallback;
   }
-  return <DynamicKeyHologram3D {...props} />;
+  return (
+    <Safe3DBoundary fallback={fallback}>
+      <DynamicKeyHologram3D {...props} />
+    </Safe3DBoundary>
+  );
 }
