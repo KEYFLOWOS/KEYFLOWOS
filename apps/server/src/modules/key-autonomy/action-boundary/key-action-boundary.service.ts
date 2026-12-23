@@ -30,14 +30,18 @@ import {
 } from '../proposal-money-tag';
 import {
   ActionEnvelopeError,
+  COMMERCE_SEND_INVOICE,
   HELPDESK_CREATE_TICKET,
   buildCapabilityEnvelope,
+  buildCommerceSendInvoiceEnvelope,
   fingerprintEnvelope,
   isBoundaryCapability,
   parseStoredEnvelope,
   type ActionEnvelope,
+  type CommerceSendInvoiceMaterial,
   type HelpdeskCreateTicketMaterial,
 } from './action-envelope';
+import { memberModuleLevel, rankOf } from '../../../core/authority/module-vocabulary';
 import {
   CONFIRMATION_TTL_MS,
   computeClearance,
@@ -495,7 +499,11 @@ export class KeyActionBoundaryService {
       throw new ActionNotClearedError('NOT_AVAILABLE_IN_VERSION', sightRefusal, null, 'DENIED');
     }
 
-    const envelope = this.buildEnvelope(businessId, capability, rawArgs);
+    const resolvedRawArgs =
+      capability.name === COMMERCE_SEND_INVOICE
+        ? await this.resolveCommerceSendInvoiceArgs(this.prisma.client, businessId, rawArgs)
+        : rawArgs;
+    const envelope = this.buildEnvelope(businessId, capability, resolvedRawArgs);
     const fingerprint = fingerprintEnvelope(envelope);
 
     const principal = ctx.principalUserId
@@ -504,7 +512,19 @@ export class KeyActionBoundaryService {
     const crew = ctx.crew?.length ? [...ctx.crew] : [];
     const autonomy = await this.oversight.evaluate(businessId, capability.name, undefined, crew.length ? crew : undefined);
     const health = await this.readBusinessHealth(businessId);
-    const requirement = deriveControlRequirement({ capability, surface, principal, autonomy, health });
+    let requirement = deriveControlRequirement({ capability, surface, principal, autonomy, health });
+    if (
+      capability.name === COMMERCE_SEND_INVOICE &&
+      principal &&
+      requirement.kind !== 'DENY' &&
+      !(await this.principalHasRevenueWrite(this.prisma.client, businessId, principal.userId))
+    ) {
+      requirement = {
+        kind: 'DENY',
+        code: 'PRINCIPAL_NOT_AUTHORIZED',
+        reason: 'Sending an invoice requires revenue write authority in this business (D-98)',
+      };
+    }
     const shadow = compareWithLegacy(surface, autonomy, requirement);
     if (shadow.parity !== 'SAME') {
       this.logger.log(
@@ -708,6 +728,12 @@ export class KeyActionBoundaryService {
         capabilityTier: fresh.capability.riskTier,
       });
       if ('refused' in admissible) throw new ForbiddenException(admissible.refused);
+      if (
+        fresh.capability.name === COMMERCE_SEND_INVOICE &&
+        !(await this.principalHasRevenueWrite(tx, businessId, principalUserId))
+      ) {
+        throw new ForbiddenException('Confirming or approving an invoice send requires revenue write authority (D-98)');
+      }
 
       const now = new Date();
       const ttlMs =
@@ -869,7 +895,11 @@ export class KeyActionBoundaryService {
         const evidencePrincipal = evidence ? (fresh.principals.get(evidence.principalUserId) ?? null) : null;
 
         if (opts.expectedArgs !== undefined) {
-          const presented = fingerprintEnvelope(this.buildEnvelope(businessId, fresh.capability, opts.expectedArgs));
+          const presentedArgs =
+            fresh.capability.name === COMMERCE_SEND_INVOICE
+              ? await this.resolveCommerceSendInvoiceArgs(tx, businessId, opts.expectedArgs)
+              : opts.expectedArgs;
+          const presented = fingerprintEnvelope(this.buildEnvelope(businessId, fresh.capability, presentedArgs));
           if (presented !== fresh.recomputedFingerprint) {
             throw new AdmissionRefused(
               'ACTION_ARGUMENTS_MISMATCH',
@@ -977,6 +1007,50 @@ export class KeyActionBoundaryService {
           };
         }
 
+        // RR-ACTION-BOUNDARY-NEXT-CAPABILITY: for commerce_send_invoice, enforce
+        // D-73/D-93 (authenticated member principal required) + D-98 (revenue:write)
+        // and re-read live invoice recipient/total/pay-link state under FOR SHARE
+        // so post-confirmation mutation is refused (ACTION_ARGUMENTS_MISMATCH) before any mail.
+        if (fresh.capability.name === COMMERCE_SEND_INVOICE) {
+          const authoritativeUserId = clearance.approvedBy ?? record.requestedBy;
+          if (!authoritativeUserId) {
+            throw new AdmissionRefused(
+              'PRINCIPAL_NOT_AUTHORIZED',
+              'Sending an invoice requires an authenticated business member principal (D-73 / D-93)',
+              false,
+              fresh.requirement,
+            );
+          }
+          if (!(await this.principalHasRevenueWrite(tx, businessId, authoritativeUserId))) {
+            throw new AdmissionRefused(
+              'PRINCIPAL_NOT_AUTHORIZED',
+              'Sending an invoice requires revenue write authority in this business (D-98)',
+              false,
+              fresh.requirement,
+            );
+          }
+          const invoiceMaterial = fresh.envelope.material as CommerceSendInvoiceMaterial;
+          await tx.$queryRaw`SELECT id FROM invoices WHERE id = ${invoiceMaterial.invoiceId} AND business_id = ${businessId} FOR SHARE`;
+          const liveArgs = await this.resolveCommerceSendInvoiceArgs(tx, businessId, {
+            invoiceId: invoiceMaterial.invoiceId,
+          });
+          const liveFingerprint = fingerprintEnvelope(
+            buildCommerceSendInvoiceEnvelope({
+              businessId,
+              capabilityVersion: fresh.capability.version,
+              rawArgs: liveArgs,
+            }),
+          );
+          if (liveFingerprint !== fresh.recomputedFingerprint) {
+            throw new AdmissionRefused(
+              'ACTION_ARGUMENTS_MISMATCH',
+              'Invoice recipient, total, or payment-link state changed after confirmation',
+              false,
+              fresh.requirement,
+            );
+          }
+        }
+
         // Generalized adopted capability (LC-D53a / EG-020): execute strictly
         // with the server-verified frozen material under the atomic claim.
         const clonedMaterial = structuredClone(fresh.envelope.material as Record<string, unknown>);
@@ -1025,6 +1099,11 @@ export class KeyActionBoundaryService {
             return { id: entityId, capability: fresh.capability.name } as Prisma.InputJsonValue;
           }
         })();
+        const isInvoiceSend = fresh.capability.name === COMMERCE_SEND_INVOICE;
+        const deliveryRaw = typeof resultObj?.delivery === 'string' ? resultObj.delivery : null;
+        const deliveryStatus = deliveryRaw === 'SENT' ? 'SENT' : 'OUTCOME_UNKNOWN';
+        const providerMessageId =
+          typeof resultObj?.providerMessageId === 'string' ? resultObj.providerMessageId : null;
         const outcomeEvidence = {
           v: 1,
           status: 'SUCCEEDED',
@@ -1032,7 +1111,24 @@ export class KeyActionBoundaryService {
           fingerprint: fresh.recomputedFingerprint,
           claimKey,
           clearance: clearance.basis,
-          entity: { type: fresh.capability.ownerModule, id: entityId },
+          entity: isInvoiceSend
+            ? {
+                type: 'invoice',
+                id:
+                  typeof resultObj?.id === 'string'
+                    ? resultObj.id
+                    : ((fresh.envelope.material as CommerceSendInvoiceMaterial).invoiceId ?? entityId),
+              }
+            : { type: fresh.capability.ownerModule, id: entityId },
+          ...(isInvoiceSend
+            ? {
+                delivery: {
+                  status: deliveryStatus,
+                  providerMessageId,
+                  emailedTo: typeof resultObj?.emailedTo === 'string' ? resultObj.emailedTo : null,
+                },
+              }
+            : {}),
           principalChain,
           committedAt: now.toISOString(),
         };
@@ -1379,6 +1475,86 @@ export class KeyActionBoundaryService {
         carriesMoney,
       },
     });
+  }
+
+  /**
+   * D-98 (RR-ACTION-BOUNDARY-NEXT-CAPABILITY): sending an invoice is a revenue
+   * write. Active SUPER_ADMIN or a business Membership whose canonical revenue
+   * scope is at least 'write' satisfies this check.
+   */
+  private async principalHasRevenueWrite(
+    client: Pick<BoundaryTx, 'user' | 'business' | 'membership'>,
+    businessId: string,
+    userId: string,
+  ): Promise<boolean> {
+    const [user, business, membership] = await Promise.all([
+      client.user.findUnique({ where: { id: userId }, select: { role: true, deletedAt: true, bannedAt: true } }),
+      client.business.findFirst({ where: { id: businessId, deletedAt: null }, select: { id: true } }),
+      client.membership.findUnique({
+        where: { userId_businessId: { userId, businessId } },
+        select: { role: true, permissionScopes: true },
+      }),
+    ]);
+    if (!user || user.deletedAt || user.bannedAt || !business) return false;
+    if (user.role === 'SUPER_ADMIN') return true;
+    if (!membership) return false;
+    return rankOf(memberModuleLevel(membership, 'revenue')) >= rankOf('write');
+  }
+
+  /**
+   * RR-ACTION-BOUNDARY-NEXT-CAPABILITY: bind commerce_send_invoice's envelope
+   * to server-authoritative invoice fields (recipient email from same-business
+   * non-deleted contact, total, currency, and D-248 pay-link presence).
+   */
+  private async resolveCommerceSendInvoiceArgs(
+    client: Pick<BoundaryTx, 'invoice'>,
+    businessId: string,
+    rawArgs: unknown,
+  ): Promise<Record<string, unknown>> {
+    const args =
+      rawArgs && typeof rawArgs === 'object' && !Array.isArray(rawArgs)
+        ? (rawArgs as Record<string, unknown>)
+        : {};
+    const invoiceId = typeof args.invoiceId === 'string' ? args.invoiceId.trim() : '';
+    if (!invoiceId) return args;
+
+    const invoice = await client.invoice.findFirst({
+      where: { id: invoiceId, businessId, deletedAt: null },
+      select: {
+        id: true,
+        status: true,
+        total: true,
+        currency: true,
+        contact: { select: { businessId: true, email: true, deletedAt: true } },
+        paymentLinks: { where: { active: true }, select: { id: true }, take: 1 },
+      },
+    });
+    if (!invoice) {
+      return {
+        invoiceId,
+        recipientEmail: null,
+        total: null,
+        currency: null,
+        hasPayLink: false,
+      };
+    }
+
+    const validContact =
+      invoice.contact &&
+      invoice.contact.businessId === businessId &&
+      !invoice.contact.deletedAt
+        ? invoice.contact
+        : null;
+    const payLinkEligibleStatus =
+      invoice.status === 'DRAFT' || invoice.status === 'SENT' || invoice.status === 'OVERDUE';
+
+    return {
+      invoiceId: invoice.id,
+      recipientEmail: validContact?.email ?? null,
+      total: Number(invoice.total).toFixed(2),
+      currency: invoice.currency ?? 'TTD',
+      hasPayLink: (invoice.paymentLinks?.length ?? 0) > 0 || payLinkEligibleStatus,
+    };
   }
 
   private async readPrincipal(
