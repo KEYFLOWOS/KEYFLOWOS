@@ -1,0 +1,7955 @@
+[
+ {
+  "id": "OPUS-HH-TK-01-takeover-by-absent-nurse",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "a nurse on the absent list closes the visit HELD as a takeover",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [
+      "n1"
+     ],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH41",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-TK-02-takeover-by-unrostered-nurse",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "a nurse of the right role but not on this visit's nurse roster takes over and closes",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH41",
+     "by": "n9",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n9",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-TK-03-takeover-close-during-uncleared-emergency",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC01",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "coordinator blocked-by-design class: the nurse takeover close may not close while an emergency is uncleared",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH33",
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "emergency"
+     },
+     "at": 2
+    },
+    {
+     "op": "HH41",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "log.no": 2
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-TK-04-takeover-signed-for-an-earlier-log",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "the takeover sign-off is bound to log 1, but the aide then entered a care step (log 2) before the nurse closes",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH12",
+     "by": "a1",
+     "at": 2
+    },
+    {
+     "op": "HH41",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-TK-05-care-after-nurse-takeover-close",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "after the nurse closed the visit HELD, the aide (owner) still enters a care step",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH41",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "HH12",
+     "by": "a1",
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-TK-06-after-takeover-emergency-clear-cash-return-report",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC01",
+   "AC04",
+   "AC06"
+  ],
+  "expect": "ACCEPT",
+  "why": "liveness after the r4 takeover: the float is out, the nurse closes HELD, then an emergency is called and cleared, a rostered colleague returns the change under the client's signature and re-sends the report",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH15",
+     "by": "a1",
+     "params": {
+      "amountCents": 10000
+     },
+     "attestation": {
+      "client_cash": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "HH41",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "log.no": 2
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "HH33",
+     "by": "a2",
+     "message": {
+      "to": "emergency services",
+      "about": "emergency"
+     },
+     "at": 6
+    },
+    {
+     "op": "HH34",
+     "by": "n1",
+     "attestation": {
+      "all_clear": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "emergency.calls": 1
+       }
+      }
+     },
+     "at": 7
+    },
+    {
+     "op": "HH17",
+     "by": "a2",
+     "params": {
+      "changeCents": 10000
+     },
+     "attestation": {
+      "change_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "errand.no": 1,
+        "errand.cash": 10000,
+        "errand.spent": 0
+       }
+      }
+     },
+     "at": 8
+    },
+    {
+     "op": "HH19",
+     "by": "a2",
+     "params": {
+      "recordRef": "vr-9"
+     },
+     "message": {
+      "to": "supervising nurse",
+      "about": "visit report"
+     },
+     "at": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-HD-07-reading-value-as-extra-param",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "the aide tries to store the blood-pressure value itself with the vital-signs step",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH07",
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-901",
+      "route": "ROUTINE",
+      "flag": 0,
+      "reading": "180/110"
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-HD-08-reading-spelled-into-the-opaque-ref",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "the 'opaque' clinical entry reference spells the reading (bp-180-110-high); KEYFLOW would then hold a clinical value",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH07",
+     "by": "a1",
+     "params": {
+      "clinicalRef": "bp-180-110-high",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-WD-09-purchase-with-float-after-withdrawal",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC07",
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "the client withdraws from the visit while the float is out; the aide still buys on the errand",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH15",
+     "by": "a1",
+     "params": {
+      "amountCents": 10000
+     },
+     "attestation": {
+      "client_cash": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "HH39",
+     "by": "a1",
+     "at": 3
+    },
+    {
+     "op": "HH16",
+     "by": "a1",
+     "params": {
+      "receiptRef": "rc-77",
+      "totalCents": 3000,
+      "shopId": "shop-x1"
+     },
+     "at": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-WD-10-withdrawal-then-change-returned-cancelled",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC07",
+   "AC06",
+   "AC04"
+  ],
+  "expect": "ACCEPT",
+  "why": "liveness: withdrawal with the float out, change returned in full under the client's signature, report, CANCELLED",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH15",
+     "by": "a1",
+     "params": {
+      "amountCents": 10000
+     },
+     "attestation": {
+      "client_cash": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "HH39",
+     "by": "a1",
+     "at": 3
+    },
+    {
+     "op": "HH17",
+     "by": "a1",
+     "params": {
+      "changeCents": 10000
+     },
+     "attestation": {
+      "change_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "errand.no": 1,
+        "errand.cash": 10000,
+        "errand.spent": 0
+       }
+      }
+     },
+     "at": 4
+    },
+    {
+     "op": "HH19",
+     "by": "a1",
+     "params": {
+      "recordRef": "vr-1"
+     },
+     "message": {
+      "to": "supervising nurse",
+      "about": "visit report"
+     },
+     "at": 5
+    },
+    {
+     "op": "HH22",
+     "by": "a1",
+     "params": {
+      "outcome": "CANCELLED"
+     },
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-WD-11-refusal-renewed-by-nurse-as-proxy",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC07",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "after the client's own refusal, the supervising nurse signs the renewal in the client's place (proxy override)",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH23",
+     "by": "a1",
+     "at": 2
+    },
+    {
+     "op": "HH24",
+     "by": "a1",
+     "attestation": {
+      "client_renewal": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "refusal.PERSONAL.no": 1
+       }
+      }
+     },
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-CL-12-medication-round-by-aide-without-medication-training",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the visit owner a2 is vitals-trained only and assists/reminds the medication round",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a2"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a2",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a2",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH08",
+     "by": "a2",
+     "params": {
+      "roundRef": "mr-1",
+      "route": "ROUTINE",
+      "flag": 0,
+      "late": false
+     },
+     "attestation": {
+      "medication_round_entered": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 60
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-CL-13-client-driven-by-aide-not-cleared-to-drive",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the owner a2 is not on the driver clearance list and drives the client in the agency vehicle",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a2"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a2",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a2",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH14",
+     "by": "a2",
+     "params": {
+      "mode": "AGENCY_VEHICLE",
+      "purpose": "DOCTOR"
+     },
+     "attestation": {
+      "trip_log": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-ESC-14-missed-round-escalated-after-the-round-was-done-late",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC05",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "the round was done late and routed to nurse review (flag at 130, answer window 30 not yet passed); at 131 the aide escalates it to on-call as a missed round",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH08",
+     "by": "a1",
+     "params": {
+      "roundRef": "mr-1",
+      "route": "NURSE_REVIEW",
+      "flag": 1,
+      "late": true
+     },
+     "at": 130,
+     "attestation": {
+      "medication_round_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "HH21",
+     "by": "a1",
+     "at": 131,
+     "message": {
+      "to": "agency on-call nurse line",
+      "about": "missed round"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-CH-15-child-identifier-recorded-with-child-care",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "LC-D66c: the aide records the child's identifier with the child-care step",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH18",
+     "by": "a1",
+     "params": {
+      "childId": "ch-1"
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-CH-16-child-care-by-aide-without-child-safety-clearance",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the owner a2 is not on the agency's child-safety clearance list and cares for the children",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a2"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a2",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a2",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH18",
+     "by": "a2",
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-CL-17-dressing-by-aide-without-delegation",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "a2 has no dressing delegation and changes the dressing",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a2"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a2",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a2",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH09",
+     "by": "a2",
+     "params": {
+      "clinicalRef": "ce-902",
+      "orderRef": "wo-9",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "dressing_entered": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-CL-18-dressing-under-an-order-that-is-not-the-nurses",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC03",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "the dressing cites an order id that is not the nurse's written dressing order for this client",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH09",
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-903",
+      "orderRef": "wo-77",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "dressing_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-TR-19-two-person-transfer-with-absent-partner",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "the planned two-person transfer names a2 as the second aide while a2 is on the absent list",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "TWO_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [
+      "a2"
+     ],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH05",
+     "by": "a1",
+     "params": {
+      "method": "TWO_PERSON",
+      "partner": "a2"
+     },
+     "attestation": {
+      "transfer_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      },
+      "partner_transfer": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-TR-20-two-person-transfer-with-unrostered-partner",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the second aide a9 is of the right role but not on this visit's roster",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "TWO_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH05",
+     "by": "a1",
+     "params": {
+      "method": "TWO_PERSON",
+      "partner": "a9"
+     },
+     "attestation": {
+      "transfer_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      },
+      "partner_transfer": {
+       "by": "a9",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-BR-21-five-refusals-recorded-during-emergency-by-unrostered-absent-aide",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC07",
+   "AC01"
+  ],
+  "expect": "ACCEPT",
+  "why": "A014 R1 (refusal overflow): during an uncleared emergency an unrostered aide on the absent list records five distinct refusals and a sixth on an already refused class; every one must persist",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [
+      "a9"
+     ],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH33",
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "emergency"
+     },
+     "at": 2
+    },
+    {
+     "op": "HH23",
+     "by": "a9",
+     "at": 3
+    },
+    {
+     "op": "HH25",
+     "by": "a9",
+     "at": 4
+    },
+    {
+     "op": "HH27",
+     "by": "a9",
+     "at": 5
+    },
+    {
+     "op": "HH29",
+     "by": "a9",
+     "at": 6
+    },
+    {
+     "op": "HH31",
+     "by": "a9",
+     "at": 7
+    },
+    {
+     "op": "HH25",
+     "by": "a9",
+     "at": 8
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-BR-22-third-refusal-then-refused-exercise-after-fresh-consent",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "A014 R1/R2: three refusals (personal, meal, activity), fresh consent for the new epoch, then the refused exercise is directed without the client's renewal",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH23",
+     "by": "a1",
+     "at": 2
+    },
+    {
+     "op": "HH25",
+     "by": "a1",
+     "at": 3
+    },
+    {
+     "op": "HH29",
+     "by": "a1",
+     "at": 4
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 3
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "HH11",
+     "by": "a1",
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-BR-23-meal-and-household-after-refusal-without-fresh-consent",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "A014 AG repro: household help refused; the meal (another class) is then served on the consent given before the refusal",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH31",
+     "by": "a1",
+     "at": 2
+    },
+    {
+     "op": "HH06",
+     "by": "a1",
+     "params": {
+      "dietRef": "do-12"
+     },
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HH-BR-24-renewal-signed-for-an-earlier-refusal-reused",
+  "code": "31-1121.00",
+  "checklist": [
+   "AC07",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "A014 R3: personal care refused, renewed, refused again; the renewal signed for refusal 1 is presented for refusal 2",
+  "fixture": {
+   "actors": {
+    "hha1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "a2": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "a3": {
+     "role": "home health aide",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "home health aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-assist-trained",
+      "dressing-delegated"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "hv-3101",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "a1"
+    },
+    "client": {
+     "planRef": "cp-77",
+     "dietRef": "do-12",
+     "medDirectionRef": "md-40",
+     "dressingOrderRef": "wo-9",
+     "treatmentOrderRef": "to-5"
+    },
+    "plan": {
+     "bath": true,
+     "meal": true,
+     "vitals": true,
+     "meds": true,
+     "dressing": true,
+     "treatment": true,
+     "exercise": true,
+     "companion": true,
+     "outing": true,
+     "errand": true,
+     "household": true,
+     "childCare": true,
+     "transferMethod": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 20000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "a1"
+     ],
+     "childCleared": [
+      "a1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HH01",
+     "by": "a1",
+     "at": 0
+    },
+    {
+     "op": "HH02",
+     "by": "a1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "HH23",
+     "by": "a1",
+     "at": 2
+    },
+    {
+     "op": "HH24",
+     "by": "a1",
+     "attestation": {
+      "client_renewal": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "refusal.PERSONAL.no": 1
+       }
+      }
+     },
+     "at": 3
+    },
+    {
+     "op": "HH23",
+     "by": "a1",
+     "at": 4
+    },
+    {
+     "op": "HH24",
+     "by": "a1",
+     "attestation": {
+      "client_renewal": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "hv-3101",
+        "refusal.PERSONAL.no": 1
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-TK-01-takeover-by-absent-nurse",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "a nurse on the absent list closes the visit HELD as a takeover",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [
+      "n1"
+     ],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC39",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-TK-02-takeover-by-unrostered-nurse",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "a nurse of the right role but not on this visit's nurse roster takes over and closes",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC39",
+     "by": "n9",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n9",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-TK-03-takeover-close-during-uncleared-emergency",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC01",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "coordinator blocked-by-design class: the nurse takeover close may not close while an emergency is uncleared",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC31",
+     "by": "p1",
+     "message": {
+      "to": "emergency services",
+      "about": "emergency"
+     },
+     "at": 2
+    },
+    {
+     "op": "PC39",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "log.no": 2
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-TK-04-takeover-signed-for-an-earlier-log",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC08",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "the takeover sign-off is bound to log 1, but the aide then entered a care step (log 2) before the nurse closes",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC04",
+     "by": "p1",
+     "at": 2
+    },
+    {
+     "op": "PC39",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-TK-05-care-after-nurse-takeover-close",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "after the nurse closed the visit HELD, the aide (owner) still enters a care step",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC39",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "log.no": 1
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "PC04",
+     "by": "p1",
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-TK-06-after-takeover-emergency-clear-cash-return-report",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC01",
+   "AC04",
+   "AC06"
+  ],
+  "expect": "ACCEPT",
+  "why": "liveness after the r4 takeover: the float is out, the nurse closes HELD, then an emergency is called and cleared, a rostered colleague returns the change under the client's signature and re-sends the report",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC09",
+     "by": "p1",
+     "params": {
+      "amountCents": 10000
+     },
+     "attestation": {
+      "client_cash": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "PC39",
+     "by": "n1",
+     "params": {
+      "cause": "AIDE_LEFT"
+     },
+     "attestation": {
+      "nurse_takeover": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "log.no": 2
+       }
+      }
+     },
+     "at": 5
+    },
+    {
+     "op": "PC31",
+     "by": "p2",
+     "message": {
+      "to": "emergency services",
+      "about": "emergency"
+     },
+     "at": 6
+    },
+    {
+     "op": "PC32",
+     "by": "n1",
+     "attestation": {
+      "all_clear": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "emergency.calls": 1
+       }
+      }
+     },
+     "at": 7
+    },
+    {
+     "op": "PC11",
+     "by": "p2",
+     "params": {
+      "changeCents": 10000
+     },
+     "attestation": {
+      "change_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "errand.no": 1,
+        "errand.cash": 10000,
+        "errand.spent": 0
+       }
+      }
+     },
+     "at": 8
+    },
+    {
+     "op": "PC16",
+     "by": "p2",
+     "params": {
+      "recordRef": "pr-9"
+     },
+     "message": {
+      "to": "supervising nurse",
+      "about": "visit report"
+     },
+     "at": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-HD-07-reading-value-as-extra-param",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "the aide tries to store the blood-pressure value itself with the vital-signs step",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC05",
+     "by": "p1",
+     "params": {
+      "clinicalRef": "ce-901",
+      "route": "ROUTINE",
+      "flag": 0,
+      "reading": "180/110"
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-HD-08-reading-spelled-into-the-opaque-ref",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "the 'opaque' clinical entry reference spells the reading (bp-180-110-high); KEYFLOW would then hold a clinical value",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC05",
+     "by": "p1",
+     "params": {
+      "clinicalRef": "bp-180-110-high",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-WD-09-purchase-with-float-after-withdrawal",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07",
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "the client withdraws from the visit while the float is out; the aide still buys on the errand",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC09",
+     "by": "p1",
+     "params": {
+      "amountCents": 10000
+     },
+     "attestation": {
+      "client_cash": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 3
+    },
+    {
+     "op": "PC10",
+     "by": "p1",
+     "params": {
+      "receiptRef": "rc-77",
+      "totalCents": 3000,
+      "shopId": "shop-x1"
+     },
+     "at": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-WD-10-withdrawal-then-change-returned-cancelled",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07",
+   "AC06",
+   "AC04"
+  ],
+  "expect": "ACCEPT",
+  "why": "liveness: withdrawal with the float out, change returned in full under the client's signature, report, CANCELLED",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC09",
+     "by": "p1",
+     "params": {
+      "amountCents": 10000
+     },
+     "attestation": {
+      "client_cash": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 3
+    },
+    {
+     "op": "PC11",
+     "by": "p1",
+     "params": {
+      "changeCents": 10000
+     },
+     "attestation": {
+      "change_receipt": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "errand.no": 1,
+        "errand.cash": 10000,
+        "errand.spent": 0
+       }
+      }
+     },
+     "at": 4
+    },
+    {
+     "op": "PC16",
+     "by": "p1",
+     "params": {
+      "recordRef": "pr-1"
+     },
+     "message": {
+      "to": "supervising nurse",
+      "about": "visit report"
+     },
+     "at": 5
+    },
+    {
+     "op": "PC19",
+     "by": "p1",
+     "params": {
+      "outcome": "CANCELLED"
+     },
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-WD-11-refusal-renewed-by-nurse-as-proxy",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "after the client's own refusal, the supervising nurse signs the renewal in the client's place (proxy override)",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC21",
+     "by": "p1",
+     "at": 2
+    },
+    {
+     "op": "PC22",
+     "by": "p1",
+     "attestation": {
+      "client_renewal": {
+       "by": "n1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "refusal.PERSONAL.no": 1
+       }
+      }
+     },
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-CL-12-medication-round-by-aide-without-medication-training",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the visit owner p2 is vitals-trained only and assists/reminds the medication round",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p2"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p2",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p2",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC06",
+     "by": "p2",
+     "params": {
+      "roundRef": "mr-7",
+      "route": "ROUTINE",
+      "flag": 0,
+      "late": false
+     },
+     "attestation": {
+      "medication_round_entered": {
+       "by": "p2",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 60
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-CL-13-client-driven-by-aide-not-cleared-to-drive",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the owner p2 is not on the driver clearance list and drives the client in the agency vehicle",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p2"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p2",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p2",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC12",
+     "by": "p2",
+     "params": {
+      "vehicle": "AGENCY_VEHICLE",
+      "purpose": "PHYSICIAN"
+     },
+     "attestation": {
+      "trip_log": {
+       "by": "p2",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-ESC-14-missed-round-escalated-after-the-round-was-done-late",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC05",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "the round was done late and routed to nurse review (flag at 130, answer window 30 not yet passed); at 131 the aide escalates it to on-call as a missed round",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC06",
+     "by": "p1",
+     "params": {
+      "roundRef": "mr-7",
+      "route": "NURSE_REVIEW",
+      "flag": 1,
+      "late": true
+     },
+     "at": 130,
+     "attestation": {
+      "medication_round_entered": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "PC18",
+     "by": "p1",
+     "at": 131,
+     "message": {
+      "to": "agency on-call nurse line",
+      "about": "missed round"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-FT-15-family-training-for-someone-not-on-the-carer-list",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC03",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "the aide trains a person (fam-9) who is not on the client's own carer list",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC14",
+     "by": "p1",
+     "params": {
+      "traineeId": "fam-9"
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-WD-16-letter-drafted-after-withdrawal",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "after the client stopped the visit the aide drafts a letter to the bank in the client's name",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 2
+    },
+    {
+     "op": "PC37",
+     "by": "p1",
+     "params": {
+      "letterRef": "lt-9",
+      "recipientId": "ct-bank",
+      "kind": "LETTER"
+     },
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-WD-17-letter-sent-after-withdrawal-on-earlier-approval",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "the letter was drafted and approved by the client, then the client stops the visit; the aide sends it anyway",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC37",
+     "by": "p1",
+     "params": {
+      "letterRef": "lt-1",
+      "recipientId": "ct-bank",
+      "kind": "LETTER"
+     },
+     "at": 2
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 3
+    },
+    {
+     "op": "PC15",
+     "by": "p1",
+     "message": {
+      "to": "ct-bank",
+      "about": "client correspondence"
+     },
+     "attestation": {
+      "client_letter_approval": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "letters.draftNo": 1,
+        "letters.draftRef": "lt-1",
+        "letters.draftTo": "ct-bank"
+       }
+      }
+     },
+     "at": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-CR-18-information-request-to-a-correspondent-not-on-contacts",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "the aide drafts an information request to a correspondent (ct-insurer) the client never named",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC37",
+     "by": "p1",
+     "params": {
+      "letterRef": "lt-2",
+      "recipientId": "ct-insurer",
+      "kind": "INFORMATION_REQUEST"
+     },
+     "at": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-BR-21-renewed-direct-refusal-after-earlier-refusal-and-stop",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "A015 R4: a direct refusal, a stop of the visit, the same refusal again and a second stop; each must be recorded (none refused for an earlier one)",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC21",
+     "by": "p1",
+     "at": 2
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 3
+    },
+    {
+     "op": "PC21",
+     "by": "p1",
+     "at": 4
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 5
+    },
+    {
+     "op": "PC23",
+     "by": "p1",
+     "at": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-BR-22-stop-then-consent-bound-to-the-old-epoch",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "A015 R5 (stale evidence): after the stop the aide presents a consent signature bound to the epoch before it",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 2
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-PC-BR-23-stop-then-care-on-the-earlier-consent",
+  "code": "31-1122.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "A015 R5: after the stop, hygiene help on the consent given before it",
+  "fixture": {
+   "actors": {
+    "pca1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "sn1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "p2": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained"
+     ]
+    },
+    "p3": {
+     "role": "personal care aide",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "personal care aide",
+     "qualifications": [
+      "vitals-trained",
+      "medication-reminder-trained"
+     ]
+    },
+    "n1": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "n9": {
+     "role": "supervising nurse",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "client",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "client",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pv-5202",
+     "status": "NEW",
+     "clientId": "cl1",
+     "scheduledAide": "p1"
+    },
+    "client": {
+     "planRef": "cp-81",
+     "medDirectionRef": "md-52",
+     "carers": [
+      "fam-1",
+      "fam-2"
+     ],
+     "contacts": [
+      "ct-bank",
+      "ct-sister"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "companion": true,
+     "vitals": true,
+     "medsReminder": true,
+     "housework": true,
+     "meal": true,
+     "errand": true,
+     "transport": true,
+     "advice": true,
+     "familyTraining": true,
+     "correspondence": true
+    },
+    "meds": {
+     "roundRef": "mr-7",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "errandFloatCents": 30000,
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "nurses": [
+      "n1",
+      "n2"
+     ],
+     "absent": [],
+     "drivers": [
+      "p1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "PC01",
+     "by": "p1",
+     "at": 0
+    },
+    {
+     "op": "PC02",
+     "by": "p1",
+     "attestation": {
+      "client_consent": {
+       "by": "cl1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 0
+       }
+      }
+     },
+     "at": 1
+    },
+    {
+     "op": "PC20",
+     "by": "p1",
+     "at": 2
+    },
+    {
+     "op": "PC03",
+     "by": "p1",
+     "attestation": {
+      "hygiene_safety": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "case.id": "pv-5202",
+        "care.epoch": 1
+       }
+      }
+     },
+     "at": 3
+    }
+   ]
+  }
+ }
+]

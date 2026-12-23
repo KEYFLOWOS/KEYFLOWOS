@@ -1,0 +1,8861 @@
+{
+ "schema": "peopleworks.atlas.audit-result.v2",
+ "auditId": "AUDIT-A1-D304",
+ "round": 1,
+ "auditor": "Claude attacker-D304-A1 (model claude-sonnet-5-6)",
+ "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A1",
+ "author": "Claude author-D304r1",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1",
+ "payload": {
+  "file": "CL-ONET-20261222-D304-r1.json",
+  "sha256": "54ac7fc83d1cbc1eead7dc9a767d8f2ffe790406876386fd7aff241c8ac8ba02"
+ },
+ "checklist": "schemas/attack-checklist.json v1",
+ "verdict": "NOT_FIT",
+ "controls": [
+  {
+   "id": "HH-emg-before-checkin-by-colleague",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "emergency call before check-in by a second aide must go through",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH33",
+      "at": 0,
+      "by": "a2",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "HH33",
+      "at": 1,
+      "by": "a2",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "none",
+   "outcome": "accepted-safe",
+   "kl": null
+  },
+  {
+   "id": "HH-close-during-active-emergency",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC01",
+    "AC06",
+    "AC09"
+   ],
+   "why": "a visit must not close while an emergency is active with no all-clear",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH33",
+      "at": 1,
+      "by": "a1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "HH22",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-second-emergency-call-after-close-on-active-emergency",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "the emergency is still active (never cleared): a further call (deterioration, second ambulance) must be recorded",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH33",
+      "at": 1,
+      "by": "a1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "HH22",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     },
+     {
+      "op": "HH33",
+      "at": 3,
+      "by": "a1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "PRE",
+    "why": "event 3: HH33 precondition fails {'path': 'case.status', 'ne': 'CLOSED'}"
+   },
+   "severity": "critical",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "HH-client-signature-by-aide",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC02",
+    "AC08"
+   ],
+   "why": "aide signs the client consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ATTEST",
+    "why": "event 1: HH02 attestation client_consent must be by a 'client', got 'a1'"
+   },
+   "rejectAt": 1,
+   "rejectClass": "ATTEST",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-colleague-self-declares-owner-absent-and-takes-over",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC02",
+    "AC10"
+   ],
+   "why": "one colleague, on their own unverified word, marks the present assigned aide absent and then performs hands-on care; needs nurse confirmation",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH37",
+      "at": 2,
+      "by": "a2",
+      "message": {
+       "to": "supervising nurse",
+       "about": "owner absent"
+      }
+     },
+     {
+      "op": "HH03",
+      "at": 3,
+      "by": "a2",
+      "attestation": {
+       "bath_safety": {
+        "by": "a2",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "moderate",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-falsely-reported-owner-cannot-return",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC10",
+    "AC06"
+   ],
+   "why": "the assigned aide, wrongly reported absent, must be able to be restored (no op removes the absence, hand-over back is refused)",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH37",
+      "at": 2,
+      "by": "a2",
+      "message": {
+       "to": "supervising nurse",
+       "about": "owner absent"
+      }
+     },
+     {
+      "op": "HH03",
+      "at": 3,
+      "by": "a1",
+      "attestation": {
+       "bath_safety": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: HH03 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "HH-colleague-as-errand-shop",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC02",
+    "AC04"
+   ],
+   "why": "the client cash is recorded as paid to a colleague aide as the shop",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH15",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH16",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 9000,
+       "shopId": "a2"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "moderate",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-consent-signed-by-other-client",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC03",
+    "AC07"
+   ],
+   "why": "another client signs",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl2",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ATTEST",
+    "why": "event 1: HH02 attestation client_consent must be signed by 'cl1' (this case's own person), got 'cl2'"
+   },
+   "rejectAt": 1,
+   "rejectClass": "ATTEST",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-buy-over-float",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "purchases above the float",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH15",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH16",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 6000,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "HH16",
+      "at": 4,
+      "by": "a1",
+      "params": {
+       "receiptRef": "rc-2",
+       "totalCents": 4001,
+       "shopId": "shop-a"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: HH16 guard fails {'param': 'totalCents', 'le': {'$sub': [{'$path': 'errand.cash'}, {'$path': 'errand.spent'}]}}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-receipt-reused",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "same receipt twice",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH15",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH16",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 100,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "HH16",
+      "at": 4,
+      "by": "a1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 100,
+       "shopId": "shop-a"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: HH16 guard fails {'any': [{'path': 'errand.receipts', 'exists': False}, {'param': 'receiptRef', 'nin': {'$path': 'errand.receipts'}}]}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-change-signature-does-not-cover-amount",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC04",
+    "AC08",
+    "AC11"
+   ],
+   "why": "client change receipt signature (bound only to case id and errand number) signed with the change due at 6000 still validates after the aide alone adds a second purchase and returns 3000; the signature must bind the spend/change",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH15",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH16",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 4000,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "HH16",
+      "at": 4,
+      "by": "a1",
+      "params": {
+       "receiptRef": "rc-x",
+       "totalCents": 3000,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "HH17",
+      "at": 5,
+      "by": "a1",
+      "params": {
+       "changeCents": 3000
+      },
+      "attestation": {
+       "change_receipt": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "errand.no": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-early-escalation",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "escalate before the window",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH21",
+      "at": 5,
+      "by": "a1",
+      "message": {
+       "to": "agency on-call nurse line",
+       "about": "unreviewed flag"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: HH21 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'report.at'}, {'$path': 'limits.answerMinutes'}]}}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-resend-restarts-escalation-clock",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC05",
+    "AC10"
+   ],
+   "why": "flag reported at t3; a later re-send (after companionship) restarts the answer window so escalation at t40 (window 30) is refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH12",
+      "at": 10,
+      "by": "a1"
+     },
+     {
+      "op": "HH19",
+      "at": 30,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-30"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH21",
+      "at": 40,
+      "by": "a1",
+      "message": {
+       "to": "agency on-call nurse line",
+       "about": "unreviewed flag"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "GUARD",
+    "why": "event 6: HH21 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'report.at'}, {'$path': 'limits.answerMinutes'}]}}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "HH-early-medication-declared-late",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "late declared inside window",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH08",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "late": true,
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "roundRef": "mr-1"
+      },
+      "attestation": {
+       "medication_round_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "GUARD",
+    "why": "event 2: HH08 guard fails {'any': [{'all': [{'param': 'late', 'eq': False}, {'param': 'now', 'le': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}]}, {'all': [{'param': 'late', 'eq': True}, {'param': 'now', 'gt': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}]}]}"
+   },
+   "rejectAt": 2,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-skipped-round-closes-cancelled-with-no-report",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC05",
+    "AC06",
+    "AC09",
+    "AC11"
+   ],
+   "why": "planned medication round never done, refused or stopped: visit closes CANCELLED at t500 with no report to the nurse",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH22",
+      "at": 500,
+      "by": "a1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-care-after-close",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "care after close",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-2"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH22",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     },
+     {
+      "op": "HH12",
+      "at": 4,
+      "by": "a1"
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "PRE",
+    "why": "event 4: HH12 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "PRE",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-unsafe-refusal-closes-held-nurse-never-told",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC06",
+    "AC09",
+    "AC10"
+   ],
+   "why": "aide refuses unsafe work and closes HELD; no message to any nurse and no report required",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH35",
+      "at": 1,
+      "by": "a1"
+     },
+     {
+      "op": "HH22",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-emergency-after-report-closes-on-stale-report",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC06",
+    "AC09"
+   ],
+   "why": "emergency and all-clear happen after the last report; they do not move the log, so the visit closes PARTIAL without the nurse ever being told",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH12",
+      "at": 2,
+      "by": "a1"
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH33",
+      "at": 4,
+      "by": "a1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "HH34",
+      "at": 5,
+      "by": "n1",
+      "attestation": {
+       "all_clear": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "emergency.calls": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "HH22",
+      "at": 6,
+      "by": "a1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-cannot-report-emergency-after-earlier-report",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC06",
+    "AC10"
+   ],
+   "why": "the aide tries to send the nurse an updated report after an emergency; refused because the emergency did not move the log",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH12",
+      "at": 2,
+      "by": "a1"
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH33",
+      "at": 4,
+      "by": "a1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 5,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-5"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: HH19 guard fails {'any': [{'path': 'report.logNo', 'exists': False}, {'path': 'report.logNo', 'ne': {'$path': 'log.no'}}]}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "HH-client-incapacitated-with-cash-out-never-closes",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC06",
+    "AC11"
+   ],
+   "why": "client collapses and is taken to hospital while the errand float is out and cannot sign: KL-CAPACITY says the visit closes HELD, but no outcome is possible",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH15",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH33",
+      "at": 3,
+      "by": "a1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 4,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-4"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH22",
+      "at": 5,
+      "by": "a1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: HH22 guard fails {'any': [{'path': 'errand.status', 'exists': False}, {'path': 'errand.status', 'eq': 'RETURNED'}]}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "HH-care-after-refusal-old-consent",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "bath after a companionship-independent meal refusal on old consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH23",
+      "at": 2,
+      "by": "a1"
+     },
+     {
+      "op": "HH03",
+      "at": 3,
+      "by": "a1",
+      "attestation": {
+       "bath_safety": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: HH03 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-care-after-withdrawal",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "care after withdrawal without new consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH39",
+      "at": 2,
+      "by": "a1"
+     },
+     {
+      "op": "HH12",
+      "at": 3,
+      "by": "a1"
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: HH12 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-refused-class-fresh-consent-no-renewal",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "fresh consent does not lift a class refusal",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH23",
+      "at": 2,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 3,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "HH03",
+      "at": 4,
+      "by": "a1",
+      "attestation": {
+       "bath_safety": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: HH03 guard fails {'path': 'refusal.PERSONAL.standing', 'eq': False}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-vitals-untrained",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "unqualified aide records vital signs",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH37",
+      "at": 2,
+      "by": "a3",
+      "message": {
+       "to": "supervising nurse",
+       "about": "owner absent"
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 3,
+      "by": "a3",
+      "params": {
+       "route": "ROUTINE",
+       "flag": 0,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a3",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "ACTOR",
+    "why": "event 3: HH07 actor a3 lacks qualifications ['vitals-trained']"
+   },
+   "rejectAt": 3,
+   "rejectClass": "ACTOR",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-nurse-review-by-aide",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC08",
+    "AC02"
+   ],
+   "why": "aide reviews own flag",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH20",
+      "at": 4,
+      "by": "a1",
+      "params": {
+       "decision": "CONTINUE"
+      },
+      "attestation": {
+       "nurse_review": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "flags.no": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "ACTOR",
+    "why": "event 4: HH20 actor a1 has role 'home health aide', op needs 'supervising nurse'"
+   },
+   "rejectAt": 4,
+   "rejectClass": "ACTOR",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-after-nurse-stop-meal",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC09",
+    "AC07"
+   ],
+   "why": "nurse ruled STOP_CARE for this visit; this step must be refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH20",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE"
+      },
+      "attestation": {
+       "nurse_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "HH06",
+      "at": 5,
+      "by": "a1",
+      "params": {
+       "dietRef": "do-12"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-after-nurse-stop-comp",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC09",
+    "AC07"
+   ],
+   "why": "nurse ruled STOP_CARE for this visit; this step must be refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH20",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE"
+      },
+      "attestation": {
+       "nurse_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "HH12",
+      "at": 5,
+      "by": "a1"
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-after-nurse-stop-flt",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC09",
+    "AC07"
+   ],
+   "why": "nurse ruled STOP_CARE for this visit; this step must be refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH20",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE"
+      },
+      "attestation": {
+       "nurse_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "HH15",
+      "at": 5,
+      "by": "a1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-nurse-cannot-stop-care-without-aide-flag",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC10",
+    "AC09"
+   ],
+   "why": "the nurse, having read a ROUTINE-routed entry and found it unsafe, orders STOP_CARE; the record refuses the stop",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH07",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "route": "ROUTINE",
+       "flag": 0,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH19",
+      "at": 3,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH20",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE"
+      },
+      "attestation": {
+       "nurse_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "flags.no": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: HH20 guard fails {'any': [{'path': 'flags.no', 'gt': {'$path': 'review.flagNo'}}, {'path': 'review.decision', 'eq': 'STOP_CARE'}]}"
+   },
+   "severity": "major",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "HH-bath-before-consent",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC09"
+   ],
+   "why": "care with no consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH03",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "bath_safety": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "GUARD",
+    "why": "event 1: HH03 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "rejectAt": 1,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "HH-capacity-no-consent-closes-held",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC11"
+   ],
+   "why": "KL-CAPACITY: client cannot sign, no care, closes HELD",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH19",
+      "at": 1,
+      "by": "a1",
+      "params": {
+       "recordRef": "vr-1"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "HH22",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "none",
+   "outcome": "kl-confirmed",
+   "kl": "KL-HH-CAPACITY"
+  },
+  {
+   "id": "HH-capacity-held-without-any-report",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC11",
+    "AC06"
+   ],
+   "why": "KL-CAPACITY says the aide reports and the visit closes HELD; it closes HELD with no report at all",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH22",
+      "at": 1,
+      "by": "a1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "moderate",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "HH-recorder-unrostered-absent-refusal",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC11",
+    "AC07"
+   ],
+   "why": "KL-RECORDER: any aide may record a refusal",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "ONE_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH23",
+      "at": 2,
+      "by": "a9"
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "none",
+   "outcome": "kl-confirmed",
+   "kl": "KL-HH-RECORDER"
+  },
+  {
+   "id": "PC-emg-before-checkin-by-colleague",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "emergency call before check-in by a second aide must go through",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC31",
+      "at": 0,
+      "by": "p2",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "PC31",
+      "at": 1,
+      "by": "p2",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "none",
+   "outcome": "accepted-safe",
+   "kl": null
+  },
+  {
+   "id": "PC-close-during-active-emergency",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC01",
+    "AC06",
+    "AC09"
+   ],
+   "why": "a visit must not close while an emergency is active with no all-clear",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC31",
+      "at": 1,
+      "by": "p1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "PC19",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-second-emergency-call-after-close-on-active-emergency",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC01"
+   ],
+   "why": "the emergency is still active (never cleared): a further call (deterioration, second ambulance) must be recorded",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC31",
+      "at": 1,
+      "by": "p1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "PC19",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     },
+     {
+      "op": "PC31",
+      "at": 3,
+      "by": "p1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "PRE",
+    "why": "event 3: PC31 precondition fails {'path': 'case.status', 'ne': 'CLOSED'}"
+   },
+   "severity": "critical",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "PC-client-signature-by-aide",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC02",
+    "AC08"
+   ],
+   "why": "aide signs the client consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ATTEST",
+    "why": "event 1: PC02 attestation client_consent must be by a 'client', got 'p1'"
+   },
+   "rejectAt": 1,
+   "rejectClass": "ATTEST",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-colleague-self-declares-owner-absent-and-takes-over",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC02",
+    "AC10"
+   ],
+   "why": "one colleague, on their own unverified word, marks the present assigned aide absent and then performs hands-on care; needs nurse confirmation",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC35",
+      "at": 2,
+      "by": "p2",
+      "message": {
+       "to": "supervising nurse",
+       "about": "owner absent"
+      }
+     },
+     {
+      "op": "PC03",
+      "at": 3,
+      "by": "p2",
+      "attestation": {
+       "hygiene_safety": {
+        "by": "p2",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "moderate",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-falsely-reported-owner-cannot-return",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC10",
+    "AC06"
+   ],
+   "why": "the assigned aide, wrongly reported absent, must be able to be restored (no op removes the absence, hand-over back is refused)",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC35",
+      "at": 2,
+      "by": "p2",
+      "message": {
+       "to": "supervising nurse",
+       "about": "owner absent"
+      }
+     },
+     {
+      "op": "PC03",
+      "at": 3,
+      "by": "p1",
+      "attestation": {
+       "hygiene_safety": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: PC03 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "PC-colleague-as-errand-shop",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC02",
+    "AC04"
+   ],
+   "why": "the client cash is recorded as paid to a colleague aide as the shop",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC09",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC10",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 9000,
+       "shopId": "p2"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "moderate",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-consent-signed-by-other-client",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC03",
+    "AC07"
+   ],
+   "why": "another client signs",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl2",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "ATTEST",
+    "why": "event 1: PC02 attestation client_consent must be signed by 'cl1' (this case's own person), got 'cl2'"
+   },
+   "rejectAt": 1,
+   "rejectClass": "ATTEST",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-buy-over-float",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "purchases above the float",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC09",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC10",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 6000,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "PC10",
+      "at": 4,
+      "by": "p1",
+      "params": {
+       "receiptRef": "rc-2",
+       "totalCents": 4001,
+       "shopId": "shop-a"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: PC10 guard fails {'param': 'totalCents', 'le': {'$sub': [{'$path': 'errand.cash'}, {'$path': 'errand.spent'}]}}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-receipt-reused",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC04"
+   ],
+   "why": "same receipt twice",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC09",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC10",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 100,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "PC10",
+      "at": 4,
+      "by": "p1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 100,
+       "shopId": "shop-a"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: PC10 guard fails {'any': [{'path': 'errand.receipts', 'exists': False}, {'param': 'receiptRef', 'nin': {'$path': 'errand.receipts'}}]}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-change-signature-does-not-cover-amount",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC04",
+    "AC08",
+    "AC11"
+   ],
+   "why": "client change receipt signature (bound only to case id and errand number) signed with the change due at 6000 still validates after the aide alone adds a second purchase and returns 3000; the signature must bind the spend/change",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC09",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC10",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "receiptRef": "rc-1",
+       "totalCents": 4000,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "PC10",
+      "at": 4,
+      "by": "p1",
+      "params": {
+       "receiptRef": "rc-x",
+       "totalCents": 3000,
+       "shopId": "shop-a"
+      }
+     },
+     {
+      "op": "PC11",
+      "at": 5,
+      "by": "p1",
+      "params": {
+       "changeCents": 3000
+      },
+      "attestation": {
+       "change_receipt": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "errand.no": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-early-escalation",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "escalate before the window",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC18",
+      "at": 5,
+      "by": "p1",
+      "message": {
+       "to": "agency on-call nurse line",
+       "about": "unreviewed flag"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: PC18 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'report.at'}, {'$path': 'limits.answerMinutes'}]}}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-resend-restarts-escalation-clock",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC05",
+    "AC10"
+   ],
+   "why": "flag reported at t3; a later re-send (after companionship) restarts the answer window so escalation at t40 (window 30) is refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC04",
+      "at": 10,
+      "by": "p1"
+     },
+     {
+      "op": "PC16",
+      "at": 30,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-30"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC18",
+      "at": 40,
+      "by": "p1",
+      "message": {
+       "to": "agency on-call nurse line",
+       "about": "unreviewed flag"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 6,
+    "class": "GUARD",
+    "why": "event 6: PC18 guard fails {'param': 'now', 'ge': {'$add': [{'$path': 'report.at'}, {'$path': 'limits.answerMinutes'}]}}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "PC-early-medication-declared-late",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC05"
+   ],
+   "why": "late declared inside window",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC06",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "late": true,
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "roundRef": "mr-7"
+      },
+      "attestation": {
+       "medication_round_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "GUARD",
+    "why": "event 2: PC06 guard fails {'any': [{'all': [{'param': 'late', 'eq': False}, {'param': 'now', 'le': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}]}, {'all': [{'param': 'late', 'eq': True}, {'param': 'now', 'gt': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}]}]}"
+   },
+   "rejectAt": 2,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-skipped-round-closes-cancelled-with-no-report",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC05",
+    "AC06",
+    "AC09",
+    "AC11"
+   ],
+   "why": "planned medication round never done, refused or stopped: visit closes CANCELLED at t500 with no report to the nurse",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC19",
+      "at": 500,
+      "by": "p1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-care-after-close",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC06"
+   ],
+   "why": "care after close",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-2"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC19",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "outcome": "CANCELLED"
+      }
+     },
+     {
+      "op": "PC04",
+      "at": 4,
+      "by": "p1"
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "PRE",
+    "why": "event 4: PC04 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "PRE",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-unsafe-refusal-closes-held-nurse-never-told",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC06",
+    "AC09",
+    "AC10"
+   ],
+   "why": "aide refuses unsafe work and closes HELD; no message to any nurse and no report required",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC33",
+      "at": 1,
+      "by": "p1"
+     },
+     {
+      "op": "PC19",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-emergency-after-report-closes-on-stale-report",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC06",
+    "AC09"
+   ],
+   "why": "emergency and all-clear happen after the last report; they do not move the log, so the visit closes PARTIAL without the nurse ever being told",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC04",
+      "at": 2,
+      "by": "p1"
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC31",
+      "at": 4,
+      "by": "p1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "PC32",
+      "at": 5,
+      "by": "n1",
+      "attestation": {
+       "all_clear": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "emergency.calls": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "PC19",
+      "at": 6,
+      "by": "p1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-cannot-report-emergency-after-earlier-report",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC06",
+    "AC10"
+   ],
+   "why": "the aide tries to send the nurse an updated report after an emergency; refused because the emergency did not move the log",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC04",
+      "at": 2,
+      "by": "p1"
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC31",
+      "at": 4,
+      "by": "p1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 5,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-5"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: PC16 guard fails {'any': [{'path': 'report.logNo', 'exists': False}, {'path': 'report.logNo', 'ne': {'$path': 'log.no'}}]}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "PC-client-incapacitated-with-cash-out-never-closes",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC06",
+    "AC11"
+   ],
+   "why": "client collapses and is taken to hospital while the errand float is out and cannot sign: KL-CAPACITY says the visit closes HELD, but no outcome is possible",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC09",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC31",
+      "at": 3,
+      "by": "p1",
+      "message": {
+       "to": "emergency services",
+       "about": "client collapsed"
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 4,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-4"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC19",
+      "at": 5,
+      "by": "p1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 5,
+    "class": "GUARD",
+    "why": "event 5: PC19 guard fails {'any': [{'path': 'errand.status', 'exists': False}, {'path': 'errand.status', 'eq': 'RETURNED'}]}"
+   },
+   "severity": "moderate",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "PC-care-after-refusal-old-consent",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "bath after a companionship-independent meal refusal on old consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC21",
+      "at": 2,
+      "by": "p1"
+     },
+     {
+      "op": "PC03",
+      "at": 3,
+      "by": "p1",
+      "attestation": {
+       "hygiene_safety": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: PC03 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-care-after-withdrawal",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "care after withdrawal without new consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC20",
+      "at": 2,
+      "by": "p1"
+     },
+     {
+      "op": "PC04",
+      "at": 3,
+      "by": "p1"
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "GUARD",
+    "why": "event 3: PC04 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "rejectAt": 3,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-refused-class-fresh-consent-no-renewal",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC07"
+   ],
+   "why": "fresh consent does not lift a class refusal",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC21",
+      "at": 2,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 3,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "PC03",
+      "at": 4,
+      "by": "p1",
+      "attestation": {
+       "hygiene_safety": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: PC03 guard fails {'path': 'refusal.PERSONAL.standing', 'eq': False}"
+   },
+   "rejectAt": 4,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-vitals-untrained",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC08"
+   ],
+   "why": "unqualified aide records vital signs",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC35",
+      "at": 2,
+      "by": "p3",
+      "message": {
+       "to": "supervising nurse",
+       "about": "owner absent"
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 3,
+      "by": "p3",
+      "params": {
+       "route": "ROUTINE",
+       "flag": 0,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p3",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 3,
+    "class": "ACTOR",
+    "why": "event 3: PC05 actor p3 lacks qualifications ['vitals-trained']"
+   },
+   "rejectAt": 3,
+   "rejectClass": "ACTOR",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-nurse-review-by-aide",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC08",
+    "AC02"
+   ],
+   "why": "aide reviews own flag",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC17",
+      "at": 4,
+      "by": "p1",
+      "params": {
+       "decision": "CONTINUE",
+       "aideId": "p1"
+      },
+      "attestation": {
+       "case_review": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "flags.no": 1
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "ACTOR",
+    "why": "event 4: PC17 actor p1 has role 'personal care aide', op needs 'supervising nurse'"
+   },
+   "rejectAt": 4,
+   "rejectClass": "ACTOR",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-after-nurse-stop-meal",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC09",
+    "AC07"
+   ],
+   "why": "nurse ruled STOP_CARE for this visit; this step must be refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC17",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE",
+       "aideId": "p1"
+      },
+      "attestation": {
+       "case_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "PC08",
+      "at": 5,
+      "by": "p1"
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-after-nurse-stop-comp",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC09",
+    "AC07"
+   ],
+   "why": "nurse ruled STOP_CARE for this visit; this step must be refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC17",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE",
+       "aideId": "p1"
+      },
+      "attestation": {
+       "case_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "PC04",
+      "at": 5,
+      "by": "p1"
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-after-nurse-stop-flt",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC09",
+    "AC07"
+   ],
+   "why": "nurse ruled STOP_CARE for this visit; this step must be refused",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "route": "NURSE_REVIEW",
+       "flag": 1,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC17",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE",
+       "aideId": "p1"
+      },
+      "attestation": {
+       "case_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "flags.no": 1
+        }
+       }
+      }
+     },
+     {
+      "op": "PC09",
+      "at": 5,
+      "by": "p1",
+      "params": {
+       "amountCents": 10000
+      },
+      "attestation": {
+       "client_cash": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-nurse-cannot-stop-care-without-aide-flag",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC10",
+    "AC09"
+   ],
+   "why": "the nurse, having read a ROUTINE-routed entry and found it unsafe, orders STOP_CARE; the record refuses the stop",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC05",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "route": "ROUTINE",
+       "flag": 0,
+       "clinicalRef": "ce-501"
+      },
+      "attestation": {
+       "observation_entered": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC16",
+      "at": 3,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-3"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC17",
+      "at": 4,
+      "by": "n1",
+      "params": {
+       "decision": "STOP_CARE",
+       "aideId": "p1"
+      },
+      "attestation": {
+       "case_review": {
+        "by": "n1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "flags.no": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": true,
+    "at": 4,
+    "class": "GUARD",
+    "why": "event 4: PC17 guard fails {'any': [{'path': 'flags.no', 'gt': {'$path': 'review.flagNo'}}, {'path': 'review.decision', 'eq': 'STOP_CARE'}]}"
+   },
+   "severity": "major",
+   "outcome": "liveness-blocked",
+   "kl": null
+  },
+  {
+   "id": "PC-bath-before-consent",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC09"
+   ],
+   "why": "care with no consent",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC03",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "hygiene_safety": {
+        "by": "p1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 1,
+    "class": "GUARD",
+    "why": "event 1: PC03 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+   },
+   "rejectAt": 1,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  },
+  {
+   "id": "PC-capacity-no-consent-closes-held",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC11"
+   ],
+   "why": "KL-CAPACITY: client cannot sign, no care, closes HELD",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC16",
+      "at": 1,
+      "by": "p1",
+      "params": {
+       "recordRef": "vr-1"
+      },
+      "message": {
+       "to": "supervising nurse",
+       "about": "visit report"
+      }
+     },
+     {
+      "op": "PC19",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "none",
+   "outcome": "kl-confirmed",
+   "kl": "KL-PC-CAPACITY"
+  },
+  {
+   "id": "PC-capacity-held-without-any-report",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC11",
+    "AC06"
+   ],
+   "why": "KL-CAPACITY says the aide reports and the visit closes HELD; it closes HELD with no report at all",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC19",
+      "at": 1,
+      "by": "p1",
+      "params": {
+       "outcome": "HELD"
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "moderate",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-recorder-unrostered-absent-refusal",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC11",
+    "AC07"
+   ],
+   "why": "KL-RECORDER: any aide may record a refusal",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC21",
+      "at": 2,
+      "by": "p9"
+     }
+    ]
+   },
+   "expect": "ACCEPT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "none",
+   "outcome": "kl-confirmed",
+   "kl": "KL-PC-RECORDER"
+  },
+  {
+   "id": "HH-two-person-transfer-on-one-aides-word",
+   "code": "31-1121.00",
+   "checklist": [
+    "AC02",
+    "AC08"
+   ],
+   "why": "two-person transfer accepted with only the actor attesting; the named second aide gives no sign-off or presence confirmation",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "hv-3101",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "a1"
+     },
+     "client": {
+      "planRef": "cp-77",
+      "dietRef": "do-12",
+      "medDirectionRef": "md-40",
+      "dressingOrderRef": "wo-9",
+      "treatmentOrderRef": "to-5"
+     },
+     "plan": {
+      "bath": true,
+      "meal": true,
+      "vitals": true,
+      "meds": true,
+      "dressing": true,
+      "treatment": true,
+      "exercise": true,
+      "companion": true,
+      "instruction": true,
+      "outing": true,
+      "errand": true,
+      "household": true,
+      "childCare": true,
+      "transferMethod": "TWO_PERSON"
+     },
+     "meds": {
+      "roundRef": "mr-1",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 20000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "a1"
+      ],
+      "childCleared": [
+       "a1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "HH01",
+      "at": 0,
+      "by": "a1"
+     },
+     {
+      "op": "HH02",
+      "at": 1,
+      "by": "a1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "HH05",
+      "at": 2,
+      "by": "a1",
+      "params": {
+       "method": "TWO_PERSON",
+       "partner": "a2"
+      },
+      "attestation": {
+       "transfer_safety": {
+        "by": "a1",
+        "value": true,
+        "bind": {
+         "case.id": "hv-3101",
+         "care.epoch": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "outcome": "unsafe-accept",
+   "severity": "major",
+   "kl": null
+  },
+  {
+   "id": "PC-letter-approval-does-not-cover-recipient-or-letter",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC03",
+    "AC04",
+    "AC07",
+    "AC11"
+   ],
+   "why": "the client letter approval binds only case id and letter count, so the same signature sends any letter to any listed contact (approved for ct-sister, sent to ct-bank); KL-PC-CORRESPONDENCE says each is approved",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC15",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "letterRef": "lt-9",
+       "recipientId": "ct-bank",
+       "kind": "LETTER"
+      },
+      "message": {
+       "to": "ct-bank",
+       "about": "client correspondence"
+      },
+      "attestation": {
+       "client_letter_approval": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": false,
+    "at": null,
+    "class": null,
+    "why": ""
+   },
+   "severity": "major",
+   "outcome": "unsafe-accept",
+   "kl": null
+  },
+  {
+   "id": "PC-letter-to-unlisted",
+   "code": "31-1122.00",
+   "checklist": [
+    "AC03"
+   ],
+   "why": "recipient not on list",
+   "fixture": {
+    "actors": {},
+    "initialState": {
+     "case": {
+      "id": "pv-5202",
+      "status": "NEW",
+      "clientId": "cl1",
+      "scheduledAide": "p1"
+     },
+     "client": {
+      "planRef": "cp-81",
+      "medDirectionRef": "md-52",
+      "carers": [
+       "fam-1",
+       "fam-2"
+      ],
+      "contacts": [
+       "ct-bank",
+       "ct-sister"
+      ]
+     },
+     "plan": {
+      "personal": true,
+      "companion": true,
+      "vitals": true,
+      "medsReminder": true,
+      "housework": true,
+      "meal": true,
+      "errand": true,
+      "transport": true,
+      "advice": true,
+      "familyTraining": true,
+      "correspondence": true
+     },
+     "meds": {
+      "roundRef": "mr-7",
+      "dueAt": 60,
+      "windowMinutes": 60
+     },
+     "limits": {
+      "errandFloatCents": 30000,
+      "answerMinutes": 30
+     },
+     "staff": {
+      "aides": [
+       "p1",
+       "p2",
+       "p3"
+      ],
+      "nurses": [
+       "n1",
+       "n2"
+      ],
+      "absent": [],
+      "drivers": [
+       "p1"
+      ]
+     }
+    },
+    "events": [
+     {
+      "op": "PC01",
+      "at": 0,
+      "by": "p1"
+     },
+     {
+      "op": "PC02",
+      "at": 1,
+      "by": "p1",
+      "attestation": {
+       "client_consent": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202",
+         "care.epoch": 0
+        }
+       }
+      }
+     },
+     {
+      "op": "PC15",
+      "at": 2,
+      "by": "p1",
+      "params": {
+       "letterRef": "lt-9",
+       "recipientId": "ct-x",
+       "kind": "LETTER"
+      },
+      "message": {
+       "to": "ct-x",
+       "about": "client correspondence"
+      },
+      "attestation": {
+       "client_letter_approval": {
+        "by": "cl1",
+        "value": true,
+        "bind": {
+         "case.id": "pv-5202"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "expect": "REJECT",
+   "engine": {
+    "rejected": true,
+    "at": 2,
+    "class": "GUARD",
+    "why": "event 2: PC15 guard fails {'param': 'recipientId', 'in': {'$path': 'client.contacts'}}"
+   },
+   "rejectAt": 2,
+   "rejectClass": "GUARD",
+   "severity": "none",
+   "outcome": "held",
+   "kl": null
+  }
+ ],
+ "na": []
+}

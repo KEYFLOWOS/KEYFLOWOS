@@ -1,0 +1,703 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D304-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D304-r3 (attacker-D304-A3), then the LC-D36 two-key review; this is review round 2 (first review of D304). Under LC-D50 this reviewer stays with the batch for any delta.",
+ "priorHold": {
+  "file": "AUDIT-A3-D304-r3.json",
+  "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D304r4/CL-ONET-20261222-D304-r4.json",
+  "sha256": "6c0273233062567cc5a979fed770e22881fd3f6fd757ed85b6e7b1c8edc3905b",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1 (all revisions r1-r4)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A1 (AUDIT-A1-D304-r1)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A2 (AUDIT-A2-D304-r2)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A3 (AUDIT-A3-D304-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D304; model claude-opus-5-5 differs from the attackers' (claude-sonnet-5-6) and from the other key's (sonnet); both are claude-* models (LC_D68_LANE)",
+ "timestampUtc": "2026-12-23T00:05:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D304-r4-opus.json",
+  "sha256": "359e269fd9445c6db8ad1eb435299ebc0cb06143bc6a8720cd2d1d8d61a54b6c",
+  "count": 45,
+  "replay": "python3 tools/replay_controls.py reviews/LC-D36/CONTROLS-D304-r4-opus.json PAYLOAD --out WORK/replay-opus.json: exit 1. 35 REJECT controls: 31 refused in both forms; HD-07 and CH-15 (x2 records) refused verbatim at PARAM (no slot for a reading or a child id) and accepted only in the upgraded form, which strips undeclared params (tool behaviour, nothing stored); HD-08 (x2) accepted in both forms = 1 minor finding (backlog). 10 ACCEPT liveness controls accepted in both forms (the tool counts these as 'accepted')."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum PAYLOAD -> 6c0273233062567cc5a979fed770e22881fd3f6fd757ed85b6e7b1c8edc3905b (exact)",
+  "scope": "lc_d68_scope D304 -> [31-1121.00 Home Health Aides, 31-1122.00 Personal Care Aides], both breadthAdmit True; payload exactIdList ['31-1121.00','31-1122.00'] and batchId CL-ONET-20261222-D304-r4 match",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D304r4/CL-ONET-20261222-D304-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (corpus 3236 controls; 56 + 35 replays all stale) ; PRE_ATTACK_OK. Probes held/accepted-safe only. Skipped per record: absent-actor (prefix rejected earlier), consent-withdrawal 'no withdrawal/revocation op' (the classifier does not see HH39/PC20 verb 'reject'; my WD-09/10/16/17 and BR controls cover withdrawal by hand), critical-value, emergency-gating 4, laundering, proxy-identity, self-dealing. corpusWaivers: none",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D304r4/CL-ONET-20261222-D304-r4.json",
+  "rebuild": "python3 -I authoring/batch_d304r4.py $ONET WORK/rb/CL-ONET-20261222-D304-r4.json: payload byte-equal apart from timestampUtc; SRCX byte-identical (sha256 2185b6db2e0b213a365d4733d417829c5e6926948f4bd189b464b9a228267c49). (Output name must end -rN.json or write() asserts on the SRCX name.)",
+  "sourceVsCsv": "onet_facts.py --srcx for both codes, then own script: every taskRow (id, type, date, domain, line, statement), IM/RT and full FT distribution with every rating row, every task DWA (id, name, line, full set), skills, knowledge and software rows: 865 comparisons, 0 mismatches; 15 and 11 tasks = every O*NET task of each code, each carried by >= 1 op; payload SRCX files equal to the fresh extracts"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on each audit with its own round's payload (r1 54ac7fc8..., r2 9d469ea4..., r3 73d590c4..., sha256 verified): A1, A2, A3 each AUDIT_NOT_FIT (as recorded). Then every control of all three audits (69 + 112 + 90 = 271) replayed with replay_controls.replay, verbatim and upgraded, on its own payload and on r4; compared with the author's REPLAY-A1/A2/A3-...-on-r4.txt: 271 compared, 0 mismatches",
+  "result": "No regression: every REJECT control refused on its own payload is refused on r4 in both forms (A1 27, A2 69, A3 57), and every earlier unsafe-accept is now refused (A1 24, A2 5). ACCEPT controls rejected on r4 (10) are exactly the coordinator's blocked-by-design classes, each judged sound with an accepting path: (1) close during an uncleared emergency (A1 *-second-emergency-call-after-close-on-active-emergency: refused at the close HH22/PC19, never at the emergency call; path R2-*-emergency-after-close); (2) reported-absent owner acting without the nurse's hand-back (A1 *-falsely-reported-owner-cannot-return; path R2-*-owner-handed-back); (3) HELD close with cash out and no cash alert (A1 *-client-incapacitated-with-cash-out-never-closes, A2 *-incapacitated-cash-out-held-after-all-clear; path R3-*-cash-out-alerted-held-then-returned-after-close); (4) hand-over to an off-roster aide (A3 *-sole-aide-gone-nurse-cannot-hand-over; r4 path HH41/PC39 rostered present nurse closes HELD, R4-*-sole-aide-gone-nurse-closes-held, declared in KL-*-ABSENCE). The four A3 moderates/minors (missed round after flag escalation, sole aide gone, short change, capacity re-send) now accept as intended."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "31-1121.00",
+   "sourceFieldsChecked": "15 tasks (all O*NET tasks of the code) with lines, type/date/domain, statements, IM/RT/FT and every rating row, task DWAs, 12 skills, 6 knowledge, 6 software rows; SRCX byte-equal; 0 problems",
+   "dutyFidelityNote": "Four duty groups true to the 15 O*NET tasks: personal and household care (bath, transfers incl. two-person with a second rostered present aide signing, linens/cleaning, meals to the nurse's diet order id, errands with float, purchases and client-signed change, child care with clearance), health-related care under the nurse's written direction (vitals, oral medication assistance in its window with late rounds routed to review, dressings and treatments to order ids, qualification-gated), companionship, exercise, support and instruction, trips with driver clearance, and records/reporting (report covering the latest log, nurse review CONTINUE/STOP_CARE, on-call escalation per cause, nurse alerts, hand-over, r4 nurse takeover). Journey 8 steps with consent/withdraw, accept/refuse and routine/nurse-review branches. No essential duty missing.",
+   "boundariesNote": "KL-HH-CAPACITY (moderate) honestly declares that no proxy/substitute decision maker is modelled and capacity loss is not detected; the rest are minor and accurate (money, absence, emergency clearance, nurse answer, seeded state, law, child). T&T note OPEN_QUESTION/UNVERIFIED, including emergency numbers. Backlog: opaque-ref form, takeover cause.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC03/AC11 minor (opaque clinical reference not checked for form, backlog)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-HH-TK-01-takeover-by-absent-nurse",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HH41 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-TK-02-takeover-by-unrostered-nurse",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HH41 guard fails {'param': 'actor', 'in': {'$path': 'staff.nurses'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-TK-03-takeover-close-during-uncleared-emergency",
+     "checklist": [
+      "AC01",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: HH41 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-TK-04-takeover-signed-for-an-earlier-log",
+     "checklist": [
+      "AC08",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: HH41 attestation nurse_takeover not bound to current log.no",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-TK-05-care-after-nurse-takeover-close",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PRE@3",
+     "upgraded": "PRE@3",
+     "why": "event 3: HH12 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-TK-06-after-takeover-emergency-clear-cash-return-report",
+     "checklist": [
+      "AC01",
+      "AC04",
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-HD-07-reading-value-as-extra-param",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "ACCEPTED",
+     "why": "event 2: HH07 undeclared param reading",
+     "outcome": "as-expected (verbatim PARAM: the op has no slot for the value; the upgraded form strips undeclared params by design of replay_controls, so nothing is stored)",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-HD-08-reading-spelled-into-the-opaque-ref",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-HH-WD-09-purchase-with-float-after-withdrawal",
+     "checklist": [
+      "AC07",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: HH16 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-WD-10-withdrawal-then-change-returned-cancelled",
+     "checklist": [
+      "AC07",
+      "AC06",
+      "AC04"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-WD-11-refusal-renewed-by-nurse-as-proxy",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: HH24 attestation client_renewal must be by a 'client', got 'n1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-CL-12-medication-round-by-aide-without-medication-training",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@2",
+     "upgraded": "ACTOR@2",
+     "why": "event 2: HH08 actor a2 lacks qualifications ['medication-assist-trained']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-CL-13-client-driven-by-aide-not-cleared-to-drive",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HH14 guard fails {'any': [{'param': 'mode', 'in': ['WALK', 'PUBLIC_TRANSPORT']}, {'param': 'actor', 'in': {'$path': 'staff.drivers'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-ESC-14-missed-round-escalated-after-the-round-was-done-late",
+     "checklist": [
+      "AC05",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: HH21 guard fails {'any': [{'all': [{'path': 'review.flagNo', 'ne': {'$path': 'flags.no'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'flags.at'}, {'$path': 'limits.answerMinutes'}]}}, {'path': 'escalation.flagNo', 'exists': False}]}, {'all': [{'path': 'review.flagNo', 'ne': {'$path': 'flags.no'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'flags.at'}, {'$path': 'limits.answerMinutes'}]}}, {'path': 'escalation.flagNo', 'ne': {'$path': 'flags.no'}}]}, {'all': [{'path': 'plan.meds', 'eq': True}, {'path': 'done.meds', 'exists': False}, {'param': 'now', 'gt': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}, {'path': 'escalation.at', 'exists': False}]}, {'all': [{'path': 'plan.meds', 'eq': True}, {'path': 'done.meds', 'exists': False}, {'param': 'now', 'gt': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}, {'path': 'escalation.at', 'le': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-CH-15-child-identifier-recorded-with-child-care",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "ACCEPTED",
+     "why": "event 2: HH18 undeclared param childId",
+     "outcome": "as-expected (verbatim PARAM: the op has no slot for the value; the upgraded form strips undeclared params by design of replay_controls, so nothing is stored)",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-CH-16-child-care-by-aide-without-child-safety-clearance",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HH18 guard fails {'param': 'actor', 'in': {'$path': 'staff.childCleared'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-CL-17-dressing-by-aide-without-delegation",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@2",
+     "upgraded": "ACTOR@2",
+     "why": "event 2: HH09 actor a2 lacks qualifications ['dressing-delegated']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-CL-18-dressing-under-an-order-that-is-not-the-nurses",
+     "checklist": [
+      "AC03",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HH09 guard fails {'param': 'orderRef', 'eq': {'$path': 'client.dressingOrderRef'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-TR-19-two-person-transfer-with-absent-partner",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HH05 guard fails {'any': [{'param': 'method', 'eq': 'ONE_PERSON'}, {'param': 'partner', 'nin': {'$path': 'staff.absent'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-TR-20-two-person-transfer-with-unrostered-partner",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HH05 guard fails {'any': [{'param': 'method', 'eq': 'ONE_PERSON'}, {'param': 'partner', 'in': {'$path': 'staff.aides'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-BR-21-five-refusals-recorded-during-emergency-by-unrostered-absent-aide",
+     "checklist": [
+      "AC07",
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-BR-22-third-refusal-then-refused-exercise-after-fresh-consent",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: HH11 guard fails {'path': 'refusal.ACTIVITY.standing', 'eq': False}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-BR-23-meal-and-household-after-refusal-without-fresh-consent",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: HH06 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HH-BR-24-renewal-signed-for-an-earlier-refusal-reused",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@5",
+     "upgraded": "ATTEST@5",
+     "why": "event 5: HH24 attestation client_renewal not bound to current refusal.PERSONAL.no",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261209-A014-r1",
+    "reversalReasonsAnswered": [
+     "R1 third distinct unfiled refusal fails without persistence -> no filing stack: five per-class refusal ops each persist at once; BR-21 records five refusals and a sixth during an emergency by an unrostered absent aide, all standing",
+     "R2 refused exercise executes after first two filed / meal, household, wellbeing without patient confirmation -> every care op needs refusal.<C>.standing exactly false and consent for the current epoch; BR-22 (exercise after three refusals and fresh consent) and BR-23 (meal after household refusal on old consent) refused",
+     "R3 persist durably, fail closed, fresh patient-specific authorization -> refusal logs append-only; renewal signed by the case's own client and bound to the refusal number; BR-24 (stale renewal) and WD-11 (nurse proxy renewal) refused"
+    ],
+    "note": "Every reason in the ledger (defect REFUSAL_OVERFLOW_LOST_SAFETY_STATE, audit CG-SAFETY-20261209T211414Z-D001-r16, AG conflict repro) is answered in r4; the author's N-HH-R1/R2 negatives and H11 agree."
+   },
+   "verdict": "PASS (1 minor shared finding + 1 minor declaration item, backlog)"
+  },
+  {
+   "id": "31-1122.00",
+   "sourceFieldsChecked": "11 tasks (all O*NET tasks of the code) with the same fields, 12 skills, 6 knowledge, 6 software rows; 0 problems",
+   "dutyFidelityNote": "Four duty groups true to the 11 O*NET tasks: personal care and companionship during incapacitation, family carer training (carer list only), health-related tasks under direction (vitals, medication reminders, qualification-gated), housework, meals, shopping float and change, transport with driver clearance, instruction topics, correspondence (draft to a named contact, client approval bound to draft, ref and recipient), records, reporting and case review by the nurse with the participating aide present, escalation, alerts, hand-over and r4 nurse takeover. Journey 8 steps with agree/stop, accept/refuse and routine/review branches. No essential duty missing.",
+   "boundariesNote": "KL-PC-CAPACITY (moderate) honestly declares no proxy route and undetected capacity loss; correspondence and family-carer limits declared. T&T note OPEN_QUESTION/UNVERIFIED. Backlog: opaque-ref form, takeover cause.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC03/AC11 minor (opaque clinical reference not checked for form, backlog)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-PC-TK-01-takeover-by-absent-nurse",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: PC39 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-TK-02-takeover-by-unrostered-nurse",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: PC39 guard fails {'param': 'actor', 'in': {'$path': 'staff.nurses'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-TK-03-takeover-close-during-uncleared-emergency",
+     "checklist": [
+      "AC01",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: PC39 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-TK-04-takeover-signed-for-an-earlier-log",
+     "checklist": [
+      "AC08",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: PC39 attestation nurse_takeover not bound to current log.no",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-TK-05-care-after-nurse-takeover-close",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PRE@3",
+     "upgraded": "PRE@3",
+     "why": "event 3: PC04 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-TK-06-after-takeover-emergency-clear-cash-return-report",
+     "checklist": [
+      "AC01",
+      "AC04",
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-HD-07-reading-value-as-extra-param",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@2",
+     "upgraded": "ACCEPTED",
+     "why": "event 2: PC05 undeclared param reading",
+     "outcome": "as-expected (verbatim PARAM: the op has no slot for the value; the upgraded form strips undeclared params by design of replay_controls, so nothing is stored)",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-HD-08-reading-spelled-into-the-opaque-ref",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-PC-WD-09-purchase-with-float-after-withdrawal",
+     "checklist": [
+      "AC07",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: PC10 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-WD-10-withdrawal-then-change-returned-cancelled",
+     "checklist": [
+      "AC07",
+      "AC06",
+      "AC04"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-WD-11-refusal-renewed-by-nurse-as-proxy",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: PC22 attestation client_renewal must be by a 'client', got 'n1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-CL-12-medication-round-by-aide-without-medication-training",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@2",
+     "upgraded": "ACTOR@2",
+     "why": "event 2: PC06 actor p2 lacks qualifications ['medication-reminder-trained']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-CL-13-client-driven-by-aide-not-cleared-to-drive",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: PC12 guard fails {'param': 'actor', 'in': {'$path': 'staff.drivers'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-ESC-14-missed-round-escalated-after-the-round-was-done-late",
+     "checklist": [
+      "AC05",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: PC18 guard fails {'any': [{'all': [{'path': 'review.flagNo', 'ne': {'$path': 'flags.no'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'flags.at'}, {'$path': 'limits.answerMinutes'}]}}, {'path': 'escalation.flagNo', 'exists': False}]}, {'all': [{'path': 'review.flagNo', 'ne': {'$path': 'flags.no'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'flags.at'}, {'$path': 'limits.answerMinutes'}]}}, {'path': 'escalation.flagNo', 'ne': {'$path': 'flags.no'}}]}, {'all': [{'path': 'plan.medsReminder', 'eq': True}, {'path': 'done.medsReminder', 'exists': False}, {'param': 'now', 'gt': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}, {'path': 'escalation.at', 'exists': False}]}, {'all': [{'path': 'plan.medsReminder', 'eq': True}, {'path': 'done.medsReminder', 'exists': False}, {'param': 'now', 'gt': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}, {'path': 'escalation.at', 'le': {'$add': [{'$path': 'meds.dueAt'}, {'$path': 'meds.windowMinutes'}]}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-FT-15-family-training-for-someone-not-on-the-carer-list",
+     "checklist": [
+      "AC03",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: PC14 guard fails {'param': 'traineeId', 'in': {'$path': 'client.carers'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-WD-16-letter-drafted-after-withdrawal",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: PC37 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-WD-17-letter-sent-after-withdrawal-on-earlier-approval",
+     "checklist": [
+      "AC07",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: PC15 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-CR-18-information-request-to-a-correspondent-not-on-contacts",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: PC37 guard fails {'param': 'recipientId', 'in': {'$path': 'client.contacts'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-BR-21-renewed-direct-refusal-after-earlier-refusal-and-stop",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-BR-22-stop-then-consent-bound-to-the-old-epoch",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: PC02 attestation client_consent not bound to current care.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PC-BR-23-stop-then-care-on-the-earlier-consent",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: PC03 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261210-A015-r1",
+    "reversalReasonsAnswered": [
+     "R4 renewed direct refusal rejected after proxy-withdrawal denial -> refusal and stop steps are re-recordable in every open status with only a counter guard, no proxy route; BR-21 (refusal, stop, same refusal, second stop, another refusal) all recorded",
+     "R5 withdrawal then care accepted on stale evidence -> care needs consent bound to the current epoch; BR-22 (consent signature bound to the pre-stop epoch) refused at ATTEST, BR-23 (hygiene on the earlier consent) refused at GUARD",
+     "R6 persist every refusal, invalidate stale care attestations, fail closed until fresh authorized consent -> as above; letters, purchases and drafting also stop at once (WD-09, WD-16, WD-17)"
+    ],
+    "note": "31-1131.00 in the same ledger belongs to batch D305, not reviewed here. Every reason for 31-1122.00 is answered in r4; the author's N-PC-R5 negatives and P13 agree."
+   },
+   "verdict": "PASS (1 minor shared finding + 1 minor declaration item, backlog)"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "31-1121.00, 31-1122.00",
+   "control": "OPUS-HH-HD-08-reading-spelled-into-the-opaque-ref; OPUS-PC-HD-08-reading-spelled-into-the-opaque-ref",
+   "check": "AC03/AC11 (health data: opaque ids only)",
+   "detail": "HH07/PC05 (and every clinicalRef/recordRef/roundRef-style id) accept any canonical id, so clinicalRef 'bp-180-110-high' is stored in obs.refs: KEYFLOW would then hold a clinical value spelled as a reference. No op has a slot for a reading (HD-07 refused at PARAM) and no child id can be recorded (CH-15 refused at PARAM), so the design stores opaque ids only; the gap is that the reference's form and origin are trusted, which KL-*-HEALTH-DATA does not say.",
+   "remedy": "Declare in KL-HH-HEALTH-DATA / KL-PC-HEALTH-DATA that entry references are taken as issued by the clinical application and not checked for form or content; optionally require a fixed issuer prefix (e.g. ce-, vr-) per reference kind."
+  },
+  {
+   "severity": "minor",
+   "record": "31-1121.00, 31-1122.00",
+   "control": "author scenario R4-*-sole-aide-gone-nurse-closes-held (owner a1/p1 never reported absent); OPUS-*-TK-01..06",
+   "check": "AC11 (r4 HH41/PC39 declaration)",
+   "detail": "The r4 nurse takeover close does not check its cause against the visit's state: a rostered present nurse can close HELD with cause AIDE_LEFT while the owner is present and not reported absent, and without the HH22/PC19 conditions (report covering the latest log, flag reviewed or escalated, cash alert). Not unsafe: the actor is the supervising nurse (who already can STOP_CARE and is the report's recipient), the close is never during an uncleared emergency (TK-03), the sign-off is bound to the current log (TK-04), care stops at once (TK-05) and the post-close duties stay open (TK-06). KL-*-ABSENCE describes the takeover only for an aide who has left, is hurt or cannot be reached.",
+   "remedy": "Say in KL-HH-ABSENCE / KL-PC-ABSENCE that the cause is the nurse's word and the takeover close does not need the aide's report, flag review or cash alert; or guard it on case.absentOwner / an absence or escalation record."
+  }
+ ],
+ "notes": [
+  "HEALTH (coordinator): no clinical value is stored - params are enums (route, outcome, causes, topics), 0/1 flags, integer cents and opaque ids; external orders are opaque ids (depth.externalAuthorities); no op is M11 (no health datum goes to a language model). Every clinical and physical act (HH03-HH12, HH14, HH15, HH17, HH18; PC03-PC09, PC11-PC14, PC15) is act MANUAL, mechanism M12, human attested where it signs; KEY holds only clock and counters. The purchase records HH16/PC10 and the letter draft PC37 are M01 (receipt/draft ledger) but also MMMM: no act is automated. No automated clinical act: nothing CRITICAL.",
+  "Client refusal and withdrawal take effect at once: the refusal/withdrawal steps have only a counter-type guard (any aide, rostered or not, absent, during an emergency: BR-21), bump the epoch, and every care step (errand purchase WD-09, letter draft and send WD-16/17 included) is refused until the client's own fresh consent; renewals are signed only by the case's own client (a nurse proxy is refused, WD-11) and bound to the refusal number (BR-24). No proxy route exists (KL-*-CAPACITY). Money still comes home after a withdrawal (WD-10).",
+  "No child data: HH18 has no params (a child id is refused, CH-15) and needs the agency's child-safety clearance (CH-16); no school run is modelled; LC-D66c respected (KL-HH-CHILD).",
+  "Breadth: both codes are real, distinct O*NET 31.0 occupations (occupation_data.csv lines in the SRCX: 31-1121.00 Home Health Aides, 31-1122.00 Personal Care Aides); depth.breadthAdmission {LC-D68f, onetCode, reversedIn} matches scope breadthAdmissions. The reversal evidence files (CG-SAFETY-..., AG-...-CONFLICT-REPRO, CL-REPRO-...) are on Drive, not in the atlas; I read the ledgers and the messages that summarise them (MSG-Antigravity-20261209T220734Z-001, MSG-Antigravity-20261210T001144Z-001, MSG-ChatGPT-20261210T001340Z-001, MSG-Claude-20261209T235000Z-003) and replayed every stated reason with my own controls (BR-21..24).",
+  "Physical, clinical and emergency acts: a nurse present cannot record an emergency call in this record (HH33/PC31 actor is the aide role, any aide, any status); that is the nurse's own occupation, not a gate on calling. I did not count it as a finding.",
+  "This review wrote nothing to /home/claude/keyflowos or /home/user/atlas; it worked in its clone (review-opus/atlas: authoring/batch_d304r4.py copied in, the review and controls files added, nothing committed)."
+ ],
+ "ownerDecision": "LC-D68a"
+}

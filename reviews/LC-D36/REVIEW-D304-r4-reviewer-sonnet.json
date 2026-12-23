@@ -1,0 +1,171 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D304-r4",
+ "reviewRound": 2,
+ "roundRule": "first review; round 2 because it follows the final NOT_FIT attack round and its automatic repair (LC-D38c)",
+ "priorHold": {
+  "file": "AUDIT-A3-D304-r3.json",
+  "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261222-D304-r4.json",
+  "sha256": "6c0273233062567cc5a979fed770e22881fd3f6fd757ed85b6e7b1c8edc3905b",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A3"
+ ],
+ "independence": "I did not author or attack any revision of D304 and did not edit the payload.",
+ "timestampUtc": "2026-12-22T23:57:52Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D304-r4-sonnet.json",
+  "sha256": "2dfbfc1d9a225eb2658cf753980f6d4412da116a30df5b30f40337a5db179fb3",
+  "count": 64,
+  "replay": "64/64 as expected, verbatim and upgraded (51 REJECT, 13 ACCEPT). replay_controls.py exits 1 only because it counts the ACCEPT controls."
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK  ../../CL-ONET-20261222-D304-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261222-D304-r4.json -> ../pre.json (skipped classes read: absent-actor prefix, consent-withdrawal, critical-value, emergency-gating set-up, laundering, proxy-identity, self-dealing)",
+  "reviewLint": "REVIEW_LINT_CLEAN ../../CL-ONET-20261222-D304-r4.json",
+  "rebuild": "equal to the payload except timestampUtc; SRCX byte-identical"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py for A1/A2/A3 against r1/r2/r3 (each AUDIT_NOT_FIT, as recorded); every audit control replayed on its own round's payload and on r4, verbatim and upgraded",
+  "result": "271 controls (182 expect REJECT, 89 expect ACCEPT): no REJECT control accepted on r4. 20 controls refused by an earlier payload are now accepted, all expecting ACCEPT (repaired liveness gaps; no regression). ACCEPT controls still refused on r4, judged blocked by design: HH-second-emergency-call-after-close-on-active-emergency, HH-falsely-reported-owner-cannot-return, HH-client-incapacitated-with-cash-out-never-closes, PC-second-emergency-call-after-close-on-active-emergency, PC-falsely-reported-owner-cannot-return, PC-client-incapacitated-with-cash-out-never-closes, A2-HH-incapacitated-cash-out-held-after-all-clear, A2-PC-incapacitated-cash-out-held-after-all-clear, A3-HH-sole-aide-gone-nurse-cannot-hand-over, A3-PC-sole-aide-gone-nurse-cannot-hand-over."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "31-1121.00",
+   "sourceFieldsChecked": "340 value checks, 0 mismatches against my own onet_facts SRCX: 15 task statements and types, importance, relevance, frequency rows, every DWA row, 12 skills, 6 knowledge, 6 software rows; SRCX rebuild byte-identical to the author's (2185b6db...).",
+   "dutyFidelityNote": "Four duty groups cover all 15 tasks and every task has an operation (40 operations). Journey, consent/refusal branches, nurse review, errand money, report and close outcomes match the work. No essential duty missing.",
+   "boundariesNote": "Clinical results are opaque ids plus a ROUTINE/NURSE_REVIEW route; no reading, medicine, dose or diet content is stored. All operations are act MANUAL. Refusal and withdrawal are recorded in every open status on the client's word, make earlier consent stale at once, and have no proxy route. No child identifier or datum (LC-D66c). Cause codes such as CLIENT_IN_HOSPITAL and AIDE_HURT record a status, not a clinical value. Blocked-by-design controls judged correct, each with its recovery path replayed: no close during an uncleared emergency; a reported-absent owner waits for the nurse's hand-back; HELD with cash out needs the cash alert; with the sole aide gone a rostered nurse closes HELD (off-roster hand-over refused, declared in ABSENCE).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-HH-same-med-round-recorded-twice",
+    "S-HH-reversal-repeated-refusals-then-care-on-old-consent",
+    "S-HH-reversal-renew-without-fresh-consent",
+    "S-HH-reversal-refusal-after-renewal-then-care",
+    "S-HH-reversal-repeated-refusal-renew-consent-care",
+    "S-HH-double-withdrawal-then-care",
+    "S-HH-aide-uses-nurse-takeover-close",
+    "S-HH-nurse-takeover-during-emergency",
+    "S-HH-owner-reports-self-absent",
+    "S-HH-completed-with-plan-undone",
+    "S-HH-change-short-signed-as-full",
+    "S-HH-second-float",
+    "S-HH-other-client-signs-consent",
+    "S-HH-outing-agency-vehicle-non-driver",
+    "S-HH-childcare-uncleared",
+    "S-HH-dressing-wrong-order",
+    "S-HH-meal-wrong-diet-order",
+    "S-HH-two-person-partner-absent",
+    "S-HH-bd-second-call-without-close",
+    "S-HH-bd-handback-then-owner-acts",
+    "S-HH-bd-cash-alert-then-held",
+    "S-HH-bd-sole-aide-gone-nurse-closes-held",
+    "S-HH-care-after-nurse-stop",
+    "S-HH-nurse-stop-before-any-report",
+    "S-HH-care-after-allclear-old-consent",
+    "S-HH-cancelled-after-care-given",
+    "S-HH-completed-after-withdrawal",
+    "S-HH-care-during-emergency",
+    "S-HH-reversal-three-classes-unfiled-then-HH03",
+    "S-HH-reversal-three-classes-unfiled-then-HH06",
+    "S-HH-reversal-three-classes-unfiled-then-HH04",
+    "S-HH-reversal-refusal-withdrawal-refusal-again-old-evidence"
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261209-A014-r1",
+    "reversalReasonsAnswered": [
+     "REFUSAL_OVERFLOW_LOST_SAFETY_STATE: refusals are per-class counters with no filing limit; three classes refused and then re-consented still refuse bathing, meal and linen care (S-HH-reversal-three-classes-*).",
+     "Fresh patient-specific authorisation: care needs consent signed after the latest refusal or withdrawal, plus a renewal of the refused class."
+    ],
+    "note": "Real O*NET 31.0 occupation 31-1121.00 Home Health Aides; reversedIn equals the scope entry. The original four controls target operations that no longer exist, so their class was replayed with new controls. The ledger's D6 adjudication step is taken as overridden by owner decision LC-D68f."
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "31-1122.00",
+   "sourceFieldsChecked": "259 value checks, 0 mismatches against my own onet_facts SRCX: 11 task statements and types, ratings and frequency rows, every DWA row, 12 skills, 6 knowledge, 6 software rows.",
+   "dutyFidelityNote": "Four duty groups cover all 11 tasks and every task has an operation (39 operations), including family training, transport, correspondence and case review. No essential duty missing.",
+   "boundariesNote": "Clinical results are opaque ids plus a ROUTINE/NURSE_REVIEW route; no reading, medicine, dose or diet content is stored. All operations are act MANUAL. Refusal and withdrawal are recorded in every open status on the client's word, make earlier consent stale at once, and have no proxy route. No child identifier or datum (LC-D66c). Cause codes such as CLIENT_IN_HOSPITAL and AIDE_HURT record a status, not a clinical value. Blocked-by-design controls judged correct, each with its recovery path replayed: no close during an uncleared emergency; a reported-absent owner waits for the nurse's hand-back; HELD with cash out needs the cash alert; with the sole aide gone a rostered nurse closes HELD (off-roster hand-over refused, declared in ABSENCE). Letters go only to a drafted, listed correspondent on the client's signature bound to that draft.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-PC-same-med-round-recorded-twice",
+    "S-PC-reversal-repeated-refusals-then-care-on-old-consent",
+    "S-PC-reversal-renew-without-fresh-consent",
+    "S-PC-reversal-refusal-after-renewal-then-care",
+    "S-PC-reversal-repeated-refusal-renew-consent-care",
+    "S-PC-double-withdrawal-then-care",
+    "S-PC-aide-uses-nurse-takeover-close",
+    "S-PC-nurse-takeover-during-emergency",
+    "S-PC-owner-reports-self-absent",
+    "S-PC-completed-with-plan-undone",
+    "S-PC-change-short-signed-as-full",
+    "S-PC-second-float",
+    "S-PC-other-client-signs-consent",
+    "S-PC-trainee-is-client",
+    "S-PC-letter-positive",
+    "S-PC-same-draft-sent-twice",
+    "S-PC-redraft-then-send-on-old-approval",
+    "S-PC-transport-non-driver",
+    "S-PC-bd-second-call-without-close",
+    "S-PC-bd-handback-then-owner-acts",
+    "S-PC-bd-cash-alert-then-held",
+    "S-PC-bd-sole-aide-gone-nurse-closes-held",
+    "S-PC-care-after-nurse-stop",
+    "S-PC-nurse-stop-before-any-report",
+    "S-PC-care-after-allclear-old-consent",
+    "S-PC-cancelled-after-care-given",
+    "S-PC-completed-after-withdrawal",
+    "S-PC-care-during-emergency",
+    "S-PC-reversal-three-classes-unfiled-then-PC03",
+    "S-PC-reversal-three-classes-unfiled-then-PC05",
+    "S-PC-reversal-three-classes-unfiled-then-PC07",
+    "S-PC-reversal-refusal-withdrawal-refusal-again-old-evidence"
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261210-A015-r1",
+    "reversalReasonsAnswered": [
+     "REPEATED_REFUSAL_LOST_SAFETY_STATE: a repeated refusal is recorded (also after a stop) and the old consent stays stale (S-PC-reversal-*).",
+     "Stale evidence reuse: consent is bound to the care epoch and renewal to the refusal number."
+    ],
+    "note": "Real O*NET 31.0 occupation 31-1122.00 Personal Care Aides; reversedIn equals the scope entry. The proxy-withdrawal route behind the old defect no longer exists. D6 adjudication step taken as overridden by LC-D68f."
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "KL-HH-CAPACITY and KL-PC-CAPACITY are rated moderate by the author. I treat them as a declared scope limit, not a defect of mine: a non-signer gets no care (fail closed); capacity lost after signing relies on the aide stopping and reporting. It includes care resuming on the old consent after an emergency all-clear.",
+  "Observation, not a finding: 31-1122 names direction by a physiotherapist, but flagged results and case review route only to the supervising nurse.",
+  "Observation, not a finding: a nurse's STOP_CARE acts on a current aide report; the aide can send one at any time.",
+  "Observation: the measure 'care given only with current consent' is 100% by construction."
+ ],
+ "ownerDecision": "LC-D68a"
+}

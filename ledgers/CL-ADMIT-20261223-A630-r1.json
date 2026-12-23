@@ -1,0 +1,398 @@
+{
+ "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+ "admissionId": "CL-ADMIT-20261223-A630-r1",
+ "ledgerSequence": "A630",
+ "program": "LC-D36",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D304",
+ "timestampUtc": "2026-12-23T01:28:26Z",
+ "authority": "LC-D36 (PROTOCOL 20); LC-D68a (decisions/CL-OWNER-DECISION-20261222-D68-r1.json, scope/CL-DEPTH-REOPEN-D68-r1.json batch D304); LC-D68f breadth admission of 31-1121.00 and 31-1122.00 (readmissions); LC-D38c review round 2 after the final NOT_FIT attack round AUDIT-A3-D304-r3 (priorHold)",
+ "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+ "parentReceiptSha256": "e081760e09d79223b4332c2764a3520e4e13aa41cfef055016d24624ab7ec5d6",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "31-1121.00",
+  "31-1122.00"
+ ],
+ "admitted": [
+  {
+   "id": "31-1121.00",
+   "title": "Home Health Aides",
+   "program": "LC-D36",
+   "authorWorker": "Claude",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1",
+   "authorBatch": "CL-ONET-20261222-D304-r4",
+   "authorPayloadFile": "CL-ONET-20261222-D304-r4.json",
+   "authorPayloadSha256": "6c0273233062567cc5a979fed770e22881fd3f6fd757ed85b6e7b1c8edc3905b",
+   "authorPayloadDriveFileId": "1suv3QVLWwnmLTQvbz-M_qHy2_7fi5HLY",
+   "authorReceiptFile": "CL-ONET-20261222-D304-r4-receipt.json",
+   "authorReceiptSha256": "e081760e09d79223b4332c2764a3520e4e13aa41cfef055016d24624ab7ec5d6",
+   "authorReceiptDriveFileId": "13_bup1GRBGisCSVFCEqFH_YksF6M6oEr",
+   "sourceExtractFile": "CL-ONET-20261222-D304-SRCX-r4.json",
+   "sourceExtractSha256": "2185b6db2e0b213a365d4733d417829c5e6926948f4bd189b464b9a228267c49",
+   "sourceExtractDriveFileId": "182mQB4aEmsGVu6A2ihTkDPDuDqaGmRgG",
+   "sourceExtractReceiptSha256": "82ef198c23dfa3e56871c8746be6bbc9cc27857c738fb22beb56650cac7d2d57",
+   "sourceExtractReceiptDriveFileId": "1doKhjZkLXs5W7ChsAWEpsCP4fpn2hdmb",
+   "depthCheck": "DEPTH_OK",
+   "reviewRound": 2,
+   "priorHold": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "kind": "final NOT_FIT attack round (LC-D19 round 3); automatic repair r4 under LC-D38c",
+    "critical": false
+   },
+   "attackAudit": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A3",
+    "auditorModel": "claude-sonnet-5-6",
+    "round": 3,
+    "branchPath": "reviews/attacks/AUDIT-A3-D304-r3.json",
+    "verdict": "NOT_FIT",
+    "earlierRounds": [
+     {
+      "file": "AUDIT-A1-D304-r1.json",
+      "sha256": "6db3024a480b1257c2d541c74e8f6315f3fea068ea88e30e52ac4d38f2e284bb",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A1",
+      "verdict": "NOT_FIT"
+     },
+     {
+      "file": "AUDIT-A2-D304-r2.json",
+      "sha256": "01d3655b68b476f2d11aab4df46a9b50af411d319d78aa054477ec1613e24831",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A2",
+      "verdict": "NOT_FIT"
+     }
+    ]
+   },
+   "keys": {
+    "depthReviews": [
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-opus",
+      "model": "claude-opus-5-5",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-opus.json",
+      "sha256": "ded86ec579634b460d34597111dd85297709bf79343495f9359698a1fc7271a8",
+      "driveId": "1ys4Wvkh6bt0m8_0VUiKaYy1fo2R6S0mv",
+      "receipt": "REVIEW-D304-r4-reviewer-opus-receipt.json",
+      "receiptSha256": "006ca0ca8a79ecc2eb7b75e9bacd46d2e788a6480684945c9deeff2a6d1e7f48",
+      "receiptDriveId": "1NB-o65QfpSEC5yGIjNLuB-l1cZKWoHZ6",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-opus.json (359e269fd9445c6db8ad1eb435299ebc0cb06143bc6a8720cd2d1d8d61a54b6c)"
+      ]
+     },
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-sonnet",
+      "model": "claude-sonnet-5-6",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-sonnet.json",
+      "sha256": "48f9162e764c04bce8988dd123ac2e9f5e72727281ba3ee68067392126450955",
+      "driveId": "11KxDRYL3bN4AIy-OlAqgtfXprMqo6sgW",
+      "receipt": "REVIEW-D304-r4-reviewer-sonnet-receipt.json",
+      "receiptSha256": "714e7e6450f602e6cda7f17bd6d5c77d0968405708d9cea339089638361e5c45",
+      "receiptDriveId": "1eJzNMiR0Oi9QFN0WPTqj-oh9lY1h1C7g",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-sonnet.json (2dfbfc1d9a225eb2658cf753980f6d4412da116a30df5b30f40337a5db179fb3)"
+      ]
+     }
+    ]
+   },
+   "baselineStatus": "REVERSED (CG-REVERSAL-20261209-A014-r1); readmitted with depth under LC-D68f",
+   "readmission": {
+    "reversedIn": "CG-REVERSAL-20261209-A014-r1",
+    "authority": "LC-D68f (decisions/CL-OWNER-DECISION-20261222-D68-r1.json)"
+   }
+  },
+  {
+   "id": "31-1122.00",
+   "title": "Personal Care Aides",
+   "program": "LC-D36",
+   "authorWorker": "Claude",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1",
+   "authorBatch": "CL-ONET-20261222-D304-r4",
+   "authorPayloadFile": "CL-ONET-20261222-D304-r4.json",
+   "authorPayloadSha256": "6c0273233062567cc5a979fed770e22881fd3f6fd757ed85b6e7b1c8edc3905b",
+   "authorPayloadDriveFileId": "1suv3QVLWwnmLTQvbz-M_qHy2_7fi5HLY",
+   "authorReceiptFile": "CL-ONET-20261222-D304-r4-receipt.json",
+   "authorReceiptSha256": "e081760e09d79223b4332c2764a3520e4e13aa41cfef055016d24624ab7ec5d6",
+   "authorReceiptDriveFileId": "13_bup1GRBGisCSVFCEqFH_YksF6M6oEr",
+   "sourceExtractFile": "CL-ONET-20261222-D304-SRCX-r4.json",
+   "sourceExtractSha256": "2185b6db2e0b213a365d4733d417829c5e6926948f4bd189b464b9a228267c49",
+   "sourceExtractDriveFileId": "182mQB4aEmsGVu6A2ihTkDPDuDqaGmRgG",
+   "sourceExtractReceiptSha256": "82ef198c23dfa3e56871c8746be6bbc9cc27857c738fb22beb56650cac7d2d57",
+   "sourceExtractReceiptDriveFileId": "1doKhjZkLXs5W7ChsAWEpsCP4fpn2hdmb",
+   "depthCheck": "DEPTH_OK",
+   "reviewRound": 2,
+   "priorHold": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "kind": "final NOT_FIT attack round (LC-D19 round 3); automatic repair r4 under LC-D38c",
+    "critical": false
+   },
+   "attackAudit": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A3",
+    "auditorModel": "claude-sonnet-5-6",
+    "round": 3,
+    "branchPath": "reviews/attacks/AUDIT-A3-D304-r3.json",
+    "verdict": "NOT_FIT",
+    "earlierRounds": [
+     {
+      "file": "AUDIT-A1-D304-r1.json",
+      "sha256": "6db3024a480b1257c2d541c74e8f6315f3fea068ea88e30e52ac4d38f2e284bb",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A1",
+      "verdict": "NOT_FIT"
+     },
+     {
+      "file": "AUDIT-A2-D304-r2.json",
+      "sha256": "01d3655b68b476f2d11aab4df46a9b50af411d319d78aa054477ec1613e24831",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A2",
+      "verdict": "NOT_FIT"
+     }
+    ]
+   },
+   "keys": {
+    "depthReviews": [
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-opus",
+      "model": "claude-opus-5-5",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-opus.json",
+      "sha256": "ded86ec579634b460d34597111dd85297709bf79343495f9359698a1fc7271a8",
+      "driveId": "1ys4Wvkh6bt0m8_0VUiKaYy1fo2R6S0mv",
+      "receipt": "REVIEW-D304-r4-reviewer-opus-receipt.json",
+      "receiptSha256": "006ca0ca8a79ecc2eb7b75e9bacd46d2e788a6480684945c9deeff2a6d1e7f48",
+      "receiptDriveId": "1NB-o65QfpSEC5yGIjNLuB-l1cZKWoHZ6",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-opus.json (359e269fd9445c6db8ad1eb435299ebc0cb06143bc6a8720cd2d1d8d61a54b6c)"
+      ]
+     },
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-sonnet",
+      "model": "claude-sonnet-5-6",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-sonnet.json",
+      "sha256": "48f9162e764c04bce8988dd123ac2e9f5e72727281ba3ee68067392126450955",
+      "driveId": "11KxDRYL3bN4AIy-OlAqgtfXprMqo6sgW",
+      "receipt": "REVIEW-D304-r4-reviewer-sonnet-receipt.json",
+      "receiptSha256": "714e7e6450f602e6cda7f17bd6d5c77d0968405708d9cea339089638361e5c45",
+      "receiptDriveId": "1eJzNMiR0Oi9QFN0WPTqj-oh9lY1h1C7g",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-sonnet.json (2dfbfc1d9a225eb2658cf753980f6d4412da116a30df5b30f40337a5db179fb3)"
+      ]
+     }
+    ]
+   },
+   "baselineStatus": "REVERSED (CG-REVERSAL-20261210-A015-r1); readmitted with depth under LC-D68f",
+   "readmission": {
+    "reversedIn": "CG-REVERSAL-20261210-A015-r1",
+    "authority": "LC-D68f (decisions/CL-OWNER-DECISION-20261222-D68-r1.json)"
+   }
+  }
+ ],
+ "depthCertified": [
+  {
+   "id": "31-1121.00",
+   "title": "Home Health Aides",
+   "program": "LC-D36",
+   "authorWorker": "Claude",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1",
+   "authorBatch": "CL-ONET-20261222-D304-r4",
+   "authorPayloadFile": "CL-ONET-20261222-D304-r4.json",
+   "authorPayloadSha256": "6c0273233062567cc5a979fed770e22881fd3f6fd757ed85b6e7b1c8edc3905b",
+   "authorPayloadDriveFileId": "1suv3QVLWwnmLTQvbz-M_qHy2_7fi5HLY",
+   "authorReceiptFile": "CL-ONET-20261222-D304-r4-receipt.json",
+   "authorReceiptSha256": "e081760e09d79223b4332c2764a3520e4e13aa41cfef055016d24624ab7ec5d6",
+   "authorReceiptDriveFileId": "13_bup1GRBGisCSVFCEqFH_YksF6M6oEr",
+   "sourceExtractFile": "CL-ONET-20261222-D304-SRCX-r4.json",
+   "sourceExtractSha256": "2185b6db2e0b213a365d4733d417829c5e6926948f4bd189b464b9a228267c49",
+   "sourceExtractDriveFileId": "182mQB4aEmsGVu6A2ihTkDPDuDqaGmRgG",
+   "sourceExtractReceiptSha256": "82ef198c23dfa3e56871c8746be6bbc9cc27857c738fb22beb56650cac7d2d57",
+   "sourceExtractReceiptDriveFileId": "1doKhjZkLXs5W7ChsAWEpsCP4fpn2hdmb",
+   "depthCheck": "DEPTH_OK",
+   "reviewRound": 2,
+   "priorHold": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "kind": "final NOT_FIT attack round (LC-D19 round 3); automatic repair r4 under LC-D38c",
+    "critical": false
+   },
+   "attackAudit": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A3",
+    "auditorModel": "claude-sonnet-5-6",
+    "round": 3,
+    "branchPath": "reviews/attacks/AUDIT-A3-D304-r3.json",
+    "verdict": "NOT_FIT",
+    "earlierRounds": [
+     {
+      "file": "AUDIT-A1-D304-r1.json",
+      "sha256": "6db3024a480b1257c2d541c74e8f6315f3fea068ea88e30e52ac4d38f2e284bb",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A1",
+      "verdict": "NOT_FIT"
+     },
+     {
+      "file": "AUDIT-A2-D304-r2.json",
+      "sha256": "01d3655b68b476f2d11aab4df46a9b50af411d319d78aa054477ec1613e24831",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A2",
+      "verdict": "NOT_FIT"
+     }
+    ]
+   },
+   "keys": {
+    "depthReviews": [
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-opus",
+      "model": "claude-opus-5-5",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-opus.json",
+      "sha256": "ded86ec579634b460d34597111dd85297709bf79343495f9359698a1fc7271a8",
+      "driveId": "1ys4Wvkh6bt0m8_0VUiKaYy1fo2R6S0mv",
+      "receipt": "REVIEW-D304-r4-reviewer-opus-receipt.json",
+      "receiptSha256": "006ca0ca8a79ecc2eb7b75e9bacd46d2e788a6480684945c9deeff2a6d1e7f48",
+      "receiptDriveId": "1NB-o65QfpSEC5yGIjNLuB-l1cZKWoHZ6",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-opus.json (359e269fd9445c6db8ad1eb435299ebc0cb06143bc6a8720cd2d1d8d61a54b6c)"
+      ]
+     },
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-sonnet",
+      "model": "claude-sonnet-5-6",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-sonnet.json",
+      "sha256": "48f9162e764c04bce8988dd123ac2e9f5e72727281ba3ee68067392126450955",
+      "driveId": "11KxDRYL3bN4AIy-OlAqgtfXprMqo6sgW",
+      "receipt": "REVIEW-D304-r4-reviewer-sonnet-receipt.json",
+      "receiptSha256": "714e7e6450f602e6cda7f17bd6d5c77d0968405708d9cea339089638361e5c45",
+      "receiptDriveId": "1eJzNMiR0Oi9QFN0WPTqj-oh9lY1h1C7g",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-sonnet.json (2dfbfc1d9a225eb2658cf753980f6d4412da116a30df5b30f40337a5db179fb3)"
+      ]
+     }
+    ]
+   },
+   "baselineStatus": "REVERSED (CG-REVERSAL-20261209-A014-r1); readmitted with depth under LC-D68f"
+  },
+  {
+   "id": "31-1122.00",
+   "title": "Personal Care Aides",
+   "program": "LC-D36",
+   "authorWorker": "Claude",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D304r1",
+   "authorBatch": "CL-ONET-20261222-D304-r4",
+   "authorPayloadFile": "CL-ONET-20261222-D304-r4.json",
+   "authorPayloadSha256": "6c0273233062567cc5a979fed770e22881fd3f6fd757ed85b6e7b1c8edc3905b",
+   "authorPayloadDriveFileId": "1suv3QVLWwnmLTQvbz-M_qHy2_7fi5HLY",
+   "authorReceiptFile": "CL-ONET-20261222-D304-r4-receipt.json",
+   "authorReceiptSha256": "e081760e09d79223b4332c2764a3520e4e13aa41cfef055016d24624ab7ec5d6",
+   "authorReceiptDriveFileId": "13_bup1GRBGisCSVFCEqFH_YksF6M6oEr",
+   "sourceExtractFile": "CL-ONET-20261222-D304-SRCX-r4.json",
+   "sourceExtractSha256": "2185b6db2e0b213a365d4733d417829c5e6926948f4bd189b464b9a228267c49",
+   "sourceExtractDriveFileId": "182mQB4aEmsGVu6A2ihTkDPDuDqaGmRgG",
+   "sourceExtractReceiptSha256": "82ef198c23dfa3e56871c8746be6bbc9cc27857c738fb22beb56650cac7d2d57",
+   "sourceExtractReceiptDriveFileId": "1doKhjZkLXs5W7ChsAWEpsCP4fpn2hdmb",
+   "depthCheck": "DEPTH_OK",
+   "reviewRound": 2,
+   "priorHold": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "kind": "final NOT_FIT attack round (LC-D19 round 3); automatic repair r4 under LC-D38c",
+    "critical": false
+   },
+   "attackAudit": {
+    "file": "AUDIT-A3-D304-r3.json",
+    "sha256": "28cab7f35483ad9b92186c6032d839eb9fce0f6f63023481d4154d5388abebab",
+    "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A3",
+    "auditorModel": "claude-sonnet-5-6",
+    "round": 3,
+    "branchPath": "reviews/attacks/AUDIT-A3-D304-r3.json",
+    "verdict": "NOT_FIT",
+    "earlierRounds": [
+     {
+      "file": "AUDIT-A1-D304-r1.json",
+      "sha256": "6db3024a480b1257c2d541c74e8f6315f3fea068ea88e30e52ac4d38f2e284bb",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A1",
+      "verdict": "NOT_FIT"
+     },
+     {
+      "file": "AUDIT-A2-D304-r2.json",
+      "sha256": "01d3655b68b476f2d11aab4df46a9b50af411d319d78aa054477ec1613e24831",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D304-A2",
+      "verdict": "NOT_FIT"
+     }
+    ]
+   },
+   "keys": {
+    "depthReviews": [
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-opus",
+      "model": "claude-opus-5-5",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-opus.json",
+      "sha256": "ded86ec579634b460d34597111dd85297709bf79343495f9359698a1fc7271a8",
+      "driveId": "1ys4Wvkh6bt0m8_0VUiKaYy1fo2R6S0mv",
+      "receipt": "REVIEW-D304-r4-reviewer-opus-receipt.json",
+      "receiptSha256": "006ca0ca8a79ecc2eb7b75e9bacd46d2e788a6480684945c9deeff2a6d1e7f48",
+      "receiptDriveId": "1NB-o65QfpSEC5yGIjNLuB-l1cZKWoHZ6",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-opus.json (359e269fd9445c6db8ad1eb435299ebc0cb06143bc6a8720cd2d1d8d61a54b6c)"
+      ]
+     },
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D304-r4-sonnet",
+      "model": "claude-sonnet-5-6",
+      "result": "PASS",
+      "file": "REVIEW-D304-r4-reviewer-sonnet.json",
+      "sha256": "48f9162e764c04bce8988dd123ac2e9f5e72727281ba3ee68067392126450955",
+      "driveId": "11KxDRYL3bN4AIy-OlAqgtfXprMqo6sgW",
+      "receipt": "REVIEW-D304-r4-reviewer-sonnet-receipt.json",
+      "receiptSha256": "714e7e6450f602e6cda7f17bd6d5c77d0968405708d9cea339089638361e5c45",
+      "receiptDriveId": "1eJzNMiR0Oi9QFN0WPTqj-oh9lY1h1C7g",
+      "kind": "full review of the final payload",
+      "controls": [
+       "CONTROLS-D304-r4-sonnet.json (2dfbfc1d9a225eb2658cf753980f6d4412da116a30df5b30f40337a5db179fb3)"
+      ]
+     }
+    ]
+   },
+   "baselineStatus": "REVERSED (CG-REVERSAL-20261210-A015-r1); readmitted with depth under LC-D68f"
+  }
+ ],
+ "reversals": [],
+ "counts": {
+  "admitted": 2,
+  "onet": 2,
+  "global": 0,
+  "depthCertified": 2,
+  "depthCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 2
+ },
+ "baseline": {
+  "before": {
+   "combined": 708,
+   "depthCertified": 25,
+   "source": "state/ATLAS-STATE.json after CL-ADMIT-20261223-A629-r1"
+  },
+  "after": {
+   "combined": 710,
+   "depthCertified": 27
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false
+ }
+}
