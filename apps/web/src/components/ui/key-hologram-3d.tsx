@@ -150,10 +150,11 @@ function createSpiralMagneticFilamentMaterial(
       void main() {
         vUv = uv;
         float t = uTime * (1.0 + uAudio * 0.9);
-        // Subtle harmonic magnetic-field ripple along the 3D geometry
-        float wave = sin(uv.x * 18.8495 - t * 2.8 + position.y * 4.5) * 0.018 * (0.4 + uMelt);
-        float wave2 = cos(uv.x * 12.5663 + t * 2.1 + position.x * 4.0) * 0.012 * (0.4 + uMelt);
-        vec3 displaced = position + normal * (wave + wave2);
+        // Gentle harmonic radial breathing along spherical direction (preserves razor-thin tube cross-section!)
+        vec3 radialDir = normalize(position + vec3(0.0001));
+        float wave = sin(uv.x * 18.8495 - t * 2.6 + position.y * 3.8) * 0.022 * (0.4 + uMelt);
+        float wave2 = cos(uv.x * 12.5663 + t * 1.9 + position.x * 3.5) * 0.014 * (0.4 + uMelt);
+        vec3 displaced = position + radialDir * (wave + wave2);
         vPos = displaced;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
       }
@@ -519,13 +520,13 @@ function GeodesicRiftAssembly({
 
   const keyholeGeom = useMemo(() => buildSculptedKeyholeGeometry(), []);
 
-  // 18 crisp mathematical Horn-Torus / Lotus-of-Life magnetic spiral meridians (true 3D tubes!)
+  // 18 crisp mathematical Horn-Torus / Lotus-of-Life magnetic spiral meridians (integer twistTurns=1 => 100% seamless closed 3D loops!)
   const spiralTubes = useMemo(() => {
     const count = 18;
     const majorR = 1.24;
     return Array.from({ length: count }, (_, idx) => {
-      const curve = buildTorusLotusSpiralCurve(idx, count, majorR, 0.5);
-      return new THREE.TubeGeometry(curve, 72, 0.0085, 6, true);
+      const curve = buildTorusLotusSpiralCurve(idx, count, majorR, 1.0);
+      return new THREE.TubeGeometry(curve, 96, 0.0052, 6, true);
     });
   }, []);
 
@@ -750,7 +751,7 @@ function GeodesicRiftAssembly({
             quaternion={q}
             material={seedRingMat}
           >
-            <torusGeometry args={[0.68, 0.007, 8, 72]} />
+            <torusGeometry args={[0.68, 0.0045, 8, 72]} />
           </mesh>
         ))}
       </group>
