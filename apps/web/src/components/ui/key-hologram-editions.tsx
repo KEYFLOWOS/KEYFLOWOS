@@ -1520,6 +1520,91 @@ function create3DDimensionalWaveShellMaterial(
   });
 }
 
+function createTesseractCrystalCageMaterial(
+  palette: KeyAvatarPaletteConfig,
+  phaseOffset: number,
+  opacityMult: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uPhase: { value: phaseOffset },
+      uOpacity: { value: opacityMult },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uDome: { value: new THREE.Color(palette.dome) },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform float uPhase;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying float vWDepth;
+
+      void main() {
+        float t = uTime * (0.52 + uAudio * 0.45);
+        // Lift 3D fullerene vertex into 4D (x, y, z, w) and apply true 4D Tesseract XW + YW rotations!
+        vec3 p = position;
+        float w = sin(length(p.xy) * 1.4 - t * 0.9 + uPhase) * 0.45;
+
+        float axw = sin(t * 0.72 + uPhase) * 0.52;
+        float cx = cos(axw), sx = sin(axw);
+        float x1 = p.x * cx - w * sx;
+        float w1 = p.x * sx + w * cx;
+
+        float ayw = cos(t * 0.56 - uPhase) * 0.46;
+        float cy = cos(ayw), sy = sin(ayw);
+        float y2 = p.y * cy - w1 * sy;
+        float w2 = p.y * sy + w1 * cy;
+
+        // Stereographic 4D -> 3D perspective projection (smooth Tesseract hyper-folding!)
+        float proj = 3.6 / (3.6 - clamp(w2, -1.2, 1.2));
+        vec3 folded = vec3(x1, y2, p.z) * proj;
+        vWDepth = clamp(0.5 + w2 * 0.45, 0.0, 1.0);
+
+        vec4 mv = modelViewMatrix * vec4(folded, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uIvory;
+      uniform vec3 uDome;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform float uOpacity;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying float vWDepth;
+
+      void main() {
+        vec3 n = normalize(vNormal);
+        vec3 v = normalize(vViewDir);
+        float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
+
+        // Ultra-transparent, diamond-polished crystal glass with subtle prismatic edge dispersion
+        float fresnel = pow(1.0 - ndv, 3.6);
+        float razorPolish = pow(1.0 - ndv, 9.5);
+        vec3 prism = mix(uSecondary, uPrimary, vWDepth);
+        vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.75 + razorPolish, 0.0, 1.0)) * (fresnel * 0.95 + razorPolish * 1.55)
+          + prism * fresnel * 0.35;
+
+        // Ultra-transparent body (0.04) so inner 5D rift & 3D keyhole stay crystal clear!
+        float alpha = clamp((0.04 + fresnel * 0.48 + razorPolish * 0.55) * uOpacity, 0.0, 0.72);
+        if (alpha < 0.004) discard;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+}
+
 /**
  * P1 — Crystal Geodesic 5D Rift (True 360° 3D Edition):
  *  - Center: Vertically-revolved 3D rounded pitch-black Keyhole Singularity (zero billboarding!)
@@ -1561,57 +1646,23 @@ function CrystalGeodesicRiftAssembly({
   const waveShellMatB = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 2.1), [palette, sing]);
   const waveShellMatC = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 4.2), [palette, sing]);
 
-  // Liquid-glass shader for the sculpted hexagonal/pentagonal fullerene cage
-  const liquidGlassCageMat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        uniforms: {
-          uIvory: { value: new THREE.Color(palette.ivory) },
-          uDome: { value: new THREE.Color(palette.dome) },
-          uSecondary: { value: new THREE.Color(palette.secondary) },
-        },
-        vertexShader: `
-          varying vec3 vNormal;
-          varying vec3 vViewDir;
-          void main() {
-            vec4 mv = modelViewMatrix * vec4(position, 1.0);
-            vNormal = normalize(normalMatrix * normal);
-            vViewDir = normalize(-mv.xyz);
-            gl_Position = projectionMatrix * mv;
-          }
-        `,
-        fragmentShader: `
-          uniform vec3 uIvory;
-          uniform vec3 uDome;
-          uniform vec3 uSecondary;
-          varying vec3 vNormal;
-          varying vec3 vViewDir;
-          void main() {
-            vec3 n = normalize(vNormal);
-            vec3 v = normalize(vViewDir);
-            float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-            // Pure zero-lamp space-crystal Fresnel edge (no fake studio ceiling spotlight!)
-            float fresnel = pow(1.0 - ndv, 2.8);
-            float sharpEdge = pow(1.0 - ndv, 6.0);
-            vec3 col = mix(vec3(0.02, 0.025, 0.035), uDome, fresnel * 0.72)
-              + uIvory * sharpEdge * 1.15
-              + uSecondary * fresnel * 0.16;
-            float alpha = clamp(0.18 + fresnel * 0.55 + sharpEdge * 0.35, 0.0, 0.88);
-            gl_FragColor = vec4(col, alpha);
-          }
-        `,
-      }),
-    [palette.ivory, palette.dome, palette.secondary],
+  // Dual counter-folding 4D Tesseract liquid-glass cages (outer + nested inner phase)
+  const liquidGlassCageMatOuter = useMemo(
+    () => createTesseractCrystalCageMaterial(palette, 0, 1.0),
+    [palette],
+  );
+  const liquidGlassCageMatInner = useMemo(
+    () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.62),
+    [palette],
   );
 
-  // Pristine dark-refraction optical glass shader for inner spheroid & outer dome shell
+  // Ultra-transparent polished optical-glass Fresnel shell for the central spheroid
   const opticalGlassMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
+        blending: THREE.AdditiveBlending,
         side: THREE.FrontSide,
         uniforms: {
           uIvory: { value: new THREE.Color(palette.ivory) },
@@ -1638,11 +1689,10 @@ function CrystalGeodesicRiftAssembly({
             vec3 n = normalize(vNormal);
             vec3 v = normalize(vViewDir);
             float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-            // Pure space-optics Fresnel crystal rim (zero fake overhead spotlight glare blobs!)
-            float fresnel = pow(1.0 - ndv, 4.6);
-            float microRim = pow(1.0 - ndv, 9.0);
-            vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.8 + microRim, 0.0, 1.0)) + uSecondary * fresnel * 0.22;
-            float alpha = clamp(fresnel * 0.48 + microRim * 0.52, 0.0, 0.65);
+            float fresnel = pow(1.0 - ndv, 5.2);
+            float microRim = pow(1.0 - ndv, 11.0);
+            vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.8 + microRim, 0.0, 1.0)) + uSecondary * fresnel * 0.25;
+            float alpha = clamp(fresnel * 0.34 + microRim * 0.48, 0.0, 0.52);
             if (alpha < 0.004) discard;
             gl_FragColor = vec4(col, alpha);
           }
@@ -1675,9 +1725,16 @@ function CrystalGeodesicRiftAssembly({
     }
 
     if (outerCageRef.current) {
-      outerCageRef.current.rotation.y = t * 0.12;
-      outerCageRef.current.rotation.x = Math.sin(t * 0.16) * 0.1;
+      outerCageRef.current.rotation.y = t * 0.18;
+      outerCageRef.current.rotation.x = Math.sin(t * 0.24) * 0.18;
+      outerCageRef.current.rotation.z = Math.cos(t * 0.19) * 0.12;
       outerCageRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.48));
+      outerCageRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
     }
 
     if (motesRef.current) {
@@ -1710,14 +1767,15 @@ function CrystalGeodesicRiftAssembly({
         </mesh>
       </group>
 
-      {/* 3. CENTRAL PRISTINE OPTICAL-GLASS SPHEROID */}
+      {/* 3. CENTRAL ULTRA-TRANSPARENT POLISHED OPTICAL-GLASS SPHEROID */}
       <mesh ref={innerGlassRef} material={opticalGlassMat}>
         <sphereGeometry args={[1.04, 56, 56]} />
       </mesh>
 
-      {/* 4. OUTER TRUE HEXAGONAL/PENTAGONAL BUCKMINSTERFULLERENE LIQUID-GLASS DOME */}
+      {/* 4. DUAL COUNTER-FOLDING 4D TESSERACT ULTRA-TRANSPARENT FULLERENE CRYSTAL DOMES */}
       <group ref={outerCageRef}>
-        <mesh geometry={fullereneGeom} material={liquidGlassCageMat} />
+        <mesh geometry={fullereneGeom} material={liquidGlassCageMatOuter} />
+        <mesh geometry={fullereneGeom} scale={0.84} rotation={[0.35, 0.6, -0.25]} material={liquidGlassCageMatInner} />
         <mesh material={opticalGlassMat}>
           <sphereGeometry args={[1.64, 56, 56]} />
         </mesh>
