@@ -56,3 +56,5 @@ the write set, and judge each deviation the worker reported: accept it, or say w
 
 Say plainly whether your acceptance is by reading or by running. The orchestrator re-runs the suite and the
 Release 0 proof at the wave head either way.
+
+**Companion skills & mechanical gate (ML-21 / ML-22 / ML-23):** For pre-return blind-patch passes, claim falsification tables, adversarial finding refutation, and untrusted-data PR comment reception, follow `.agents/skills/code-review-and-quality/SKILL.md` (`references/cr-review-checklist.md`). For one-way doors (migrations, RLS, auth/session boundaries, `r0_register` amendments), run `.agents/skills/doubt-driven-review/SKILL.md`. Before opening or updating any PR, run `node scripts/ci/guard-the-bar.mjs --base origin/main --head HEAD` to catch unexplained suppressions, skipped/focused tests, production stubs, and gate edits.

@@ -13,17 +13,25 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import {
+  AI_APPROVER_REFUSAL_MESSAGE,
   type AntiSplittingDimension,
   type AuthorityEvaluationInput,
+  type AuthorityEvaluationOptions,
   type AuthorityEvaluationResult,
   type AuthorityMatrixPolicy,
+  type AuthorityPolicyEffectiveState,
+  type AuthorityPolicyState,
   type AuthoritySpendTier,
   type AuthorityViolation,
+  type ConfirmAuthorityPolicyInput,
   createDefaultAuthorityMatrixPolicy,
+  isNonHumanApprovalActorId,
   type ReservedMatterRule,
+  SELF_APPROVAL_REFUSAL_MESSAGE,
 } from './authority-matrix.types';
 
 const VALID_DIMENSIONS = new Set<AntiSplittingDimension>(['requester', 'vendor', 'category']);
+const VALID_POLICY_STATES = new Set<AuthorityPolicyState>(['DRAFT', 'CONFIRMED', 'ACTIVE']);
 const STRICT_DECIMAL = /^\d+(?:\.\d+)?$/;
 const MONETARY_KEYS = [
   'amount',
@@ -45,6 +53,11 @@ function normalizeId(value: unknown): string | null {
 function normalizeKey(value: unknown): string | null {
   const s = normalizeId(value);
   return s ? s.toLowerCase() : null;
+}
+
+function normalizeCurrency(value: unknown): string | null {
+  const s = normalizeId(value);
+  return s ? s.toUpperCase() : null;
 }
 
 function toCents(amount: number): number {
@@ -139,18 +152,48 @@ function extractConflictedUsers(payload?: Record<string, unknown> | null): strin
   return [...merged];
 }
 
+interface AuthorityPolicyVersionRow {
+  id: string;
+  businessId: string;
+  versionNumber: number;
+  state: string;
+  enabled: boolean;
+  currency: string;
+  policyJson: unknown;
+  effectiveFrom?: Date | string | null;
+  createdByUserId: string;
+  confirmedByUserId?: string | null;
+  confirmedAt?: Date | string | null;
+  approvedBy?: unknown;
+  createdAt?: Date | string;
+}
+
 type PrismaLike = {
   business: {
-    findUnique(args: Record<string, unknown>): Promise<{ id: string; metaData?: unknown } | null>;
+    findUnique(args: Record<string, unknown>): Promise<{ id: string; currency?: string | null; metaData?: unknown } | null>;
     update(args: Record<string, unknown>): Promise<unknown>;
   };
   approvalRequest: {
     findMany(args: Record<string, unknown>): Promise<Array<{ id: string; requesterId: string; payload: unknown; status?: string }>>;
   };
   membership?: {
-    findMany(args: Record<string, unknown>): Promise<Array<{ userId: string }>>;
+    findMany(args: Record<string, unknown>): Promise<Array<{ userId: string; role?: string }>>;
+  };
+  authorityPolicyVersion?: {
+    findFirst(args: Record<string, unknown>): Promise<AuthorityPolicyVersionRow | null>;
+    create(args: Record<string, unknown>): Promise<AuthorityPolicyVersionRow>;
+  };
+  authorityDecision?: {
+    create(args: Record<string, unknown>): Promise<{ id: string }>;
   };
 };
+
+function toIsoOrNull(val: Date | string | null | undefined): string | null {
+  if (!val) return null;
+  if (val instanceof Date) return Number.isNaN(val.getTime()) ? null : val.toISOString();
+  const parsed = new Date(val);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+}
 
 @Injectable()
 export class AuthorityMatrixService {
@@ -165,7 +208,7 @@ export class AuthorityMatrixService {
     const db = tx ?? (this.prisma.client as unknown as PrismaLike);
     const business = await db.business.findUnique({
       where: { id: businessId },
-      select: { id: true, metaData: true },
+      select: { id: true, currency: true, metaData: true },
     });
     if (!business) {
       throw new NotFoundException('Business not found');
@@ -180,10 +223,59 @@ export class AuthorityMatrixService {
         'Business metadata is corrupted; governed approvals are halted fail-closed',
       );
     }
+
+    const fallbackCurrency = normalizeCurrency(business.currency) ?? 'USD';
+
+    // Prefer the immutable versioned authority_policy_versions table when available (H1-E4-POLICY-SCHEMA).
+    if (db.authorityPolicyVersion?.findFirst) {
+      const latestVersion = await db.authorityPolicyVersion.findFirst({
+        where: { businessId },
+        orderBy: [{ versionNumber: 'desc' }, { id: 'desc' }],
+      });
+      if (latestVersion) {
+        const storedJson =
+          latestVersion.policyJson && typeof latestVersion.policyJson === 'object' && !Array.isArray(latestVersion.policyJson)
+            ? (latestVersion.policyJson as Partial<AuthorityMatrixPolicy>)
+            : null;
+        if (!storedJson) {
+          this.logger.error(`Corrupted authority_policy_versions.policy_json on business ${businessId}`);
+          throw new ServiceUnavailableException(
+            'Authority Matrix configuration is corrupted; governed approvals are halted fail-closed',
+          );
+        }
+        const rawState = VALID_POLICY_STATES.has(latestVersion.state as AuthorityPolicyState)
+          ? (latestVersion.state as AuthorityPolicyState)
+          : latestVersion.enabled
+            ? 'ACTIVE'
+            : 'DRAFT';
+        const parsed = this.parseStoredPolicyOrFailClosed(
+          businessId,
+          {
+            ...storedJson,
+            state: rawState,
+            enabled: rawState === 'DRAFT' ? false : latestVersion.enabled,
+            currency: normalizeCurrency(latestVersion.currency) ?? fallbackCurrency,
+          },
+          fallbackCurrency,
+        );
+        return {
+          ...parsed,
+          state: rawState,
+          enabled: rawState === 'DRAFT' ? false : parsed.enabled,
+          policyVersion: latestVersion.versionNumber,
+          policyVersionId: latestVersion.id,
+          confirmedAt: toIsoOrNull(latestVersion.confirmedAt),
+          confirmedByUserId: normalizeId(latestVersion.confirmedByUserId),
+          effectiveFrom: toIsoOrNull(latestVersion.effectiveFrom),
+          approvedBy: extractStringArray(latestVersion.approvedBy),
+        };
+      }
+    }
+
     const meta = (business.metaData as Record<string, unknown> | null | undefined) ?? {};
     const stored = meta.authorityMatrix;
     if (stored === undefined || stored === null) {
-      return createDefaultAuthorityMatrixPolicy();
+      return createDefaultAuthorityMatrixPolicy(fallbackCurrency);
     }
     if (typeof stored !== 'object' || Array.isArray(stored)) {
       this.logger.error(`Corrupted authorityMatrix metadata on business ${businessId}: expected object`);
@@ -191,7 +283,15 @@ export class AuthorityMatrixService {
         'Authority Matrix configuration is corrupted; governed approvals are halted fail-closed',
       );
     }
-    return this.parseStoredPolicyOrFailClosed(businessId, stored as Partial<AuthorityMatrixPolicy>);
+    const parsed = this.parseStoredPolicyOrFailClosed(
+      businessId,
+      stored as Partial<AuthorityMatrixPolicy>,
+      fallbackCurrency,
+    );
+    return {
+      ...parsed,
+      policyVersion: parsed.policyVersion && parsed.policyVersion > 0 ? parsed.policyVersion : 1,
+    };
   }
 
   async upsertPolicy(
@@ -199,7 +299,11 @@ export class AuthorityMatrixService {
     actorId: string,
     policy: AuthorityMatrixPolicy,
   ): Promise<AuthorityMatrixPolicy> {
-    const validated = this.validatePolicy(policy);
+    if (isNonHumanApprovalActorId(actorId)) {
+      throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
+    }
+
+    let persisted!: AuthorityMatrixPolicy;
 
     await this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
@@ -207,17 +311,92 @@ export class AuthorityMatrixService {
         throw new NotFoundException('Business not found');
       }
 
-      if (business.metaData !== null && business.metaData !== undefined && (typeof business.metaData !== 'object' || Array.isArray(business.metaData))) {
+      if (
+        business.metaData !== null &&
+        business.metaData !== undefined &&
+        (typeof business.metaData !== 'object' || Array.isArray(business.metaData))
+      ) {
         throw new ServiceUnavailableException('Business metadata is corrupted; refusing to overwrite');
       }
       const existingMeta = (business.metaData as Record<string, unknown> | null) ?? {};
+
+      const businessRow = await (tx as unknown as PrismaLike).business.findUnique({
+        where: { id: businessId },
+        select: { id: true, currency: true },
+      });
+      const fallbackCurrency = normalizeCurrency(businessRow?.currency) ?? 'USD';
+      const validated = this.validatePolicy(policy, fallbackCurrency);
+
+      const nowIso = new Date().toISOString();
+      const normalizedState: AuthorityPolicyState =
+        validated.state ?? (validated.enabled ? 'ACTIVE' : 'DRAFT');
+      const normalizedEnabled = normalizedState === 'DRAFT' ? false : validated.enabled;
+      const confirmedAt =
+        normalizedState === 'DRAFT' ? null : validated.confirmedAt ?? nowIso;
+      const confirmedByUserId =
+        normalizedState === 'DRAFT' ? null : validated.confirmedByUserId ?? actorId;
+      const effectiveFrom =
+        normalizedState === 'DRAFT' ? null : validated.effectiveFrom ?? nowIso;
+      const approvedBy =
+        normalizedState === 'DRAFT'
+          ? []
+          : validated.approvedBy && validated.approvedBy.length > 0
+            ? validated.approvedBy
+            : [actorId];
+
+      let versionNumber = 1;
+      let policyVersionId: string | null = null;
+      const txLike = tx as unknown as PrismaLike;
+      if (txLike.authorityPolicyVersion?.findFirst && txLike.authorityPolicyVersion?.create) {
+        const latest = await txLike.authorityPolicyVersion.findFirst({
+          where: { businessId },
+          orderBy: [{ versionNumber: 'desc' }, { id: 'desc' }],
+        });
+        versionNumber = (latest?.versionNumber ?? 0) + 1;
+        const created = await txLike.authorityPolicyVersion.create({
+          data: {
+            businessId,
+            versionNumber,
+            state: normalizedState,
+            enabled: normalizedEnabled,
+            currency: validated.currency,
+            policyJson: {
+              ...validated,
+              state: normalizedState,
+              enabled: normalizedEnabled,
+              confirmedAt,
+              confirmedByUserId,
+              effectiveFrom,
+              approvedBy,
+            },
+            effectiveFrom: effectiveFrom ? new Date(effectiveFrom) : null,
+            createdByUserId: actorId,
+            confirmedByUserId,
+            confirmedAt: confirmedAt ? new Date(confirmedAt) : null,
+            approvedBy,
+          },
+        });
+        policyVersionId = created.id;
+      }
+
+      persisted = {
+        ...validated,
+        state: normalizedState,
+        enabled: normalizedEnabled,
+        policyVersion: versionNumber,
+        policyVersionId,
+        confirmedAt,
+        confirmedByUserId,
+        effectiveFrom,
+        approvedBy,
+      };
 
       await tx.business.update({
         where: { id: businessId },
         data: {
           metaData: {
             ...existingMeta,
-            authorityMatrix: validated,
+            authorityMatrix: persisted,
           } as never,
         },
       });
@@ -226,37 +405,311 @@ export class AuthorityMatrixService {
     this.emitter.emit('governance.authority_matrix.updated', {
       businessId,
       actorId,
-      enabled: validated.enabled,
-      currency: validated.currency,
-      spendTierCount: validated.spendTiers.length,
-      reservedMatterCount: validated.reservedMatters.length,
-      antiSplittingEnabled: validated.antiSplitting.enabled,
+      state: persisted.state,
+      policyVersion: persisted.policyVersion,
+      enabled: persisted.enabled,
+      currency: persisted.currency,
+      spendTierCount: persisted.spendTiers.length,
+      reservedMatterCount: persisted.reservedMatters.length,
+      antiSplittingEnabled: persisted.antiSplitting.enabled,
       timestamp: new Date().toISOString(),
     });
 
-    return validated;
+    return persisted;
+  }
+
+  /**
+   * Transitions a business's current Authority Matrix draft/policy into a
+   * confirmed immutable version (`CONFIRMED` or `ACTIVE`, D-383 A).
+   *
+   * Per D-414 / OQ-E4-04 (Hybrid A + B): when the business has >= 2 active
+   * OWNER/ADMIN memberships and has neither already configured `authority.grant`
+   * nor opted out, `authority.grant` is auto-defaulted ON as a 2-of-N reserved
+   * matter across those Owners/Admins (never deadlocking solo-owner businesses).
+   */
+  async confirmPolicy(
+    businessId: string,
+    actorId: string,
+    options?: ConfirmAuthorityPolicyInput,
+  ): Promise<AuthorityMatrixPolicy> {
+    const normalizedActor = normalizeId(actorId);
+    if (!normalizedActor) {
+      throw new ForbiddenException('An authenticated user is required to confirm authority policy');
+    }
+    if (isNonHumanApprovalActorId(normalizedActor)) {
+      throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
+    }
+
+    let parsedEffectiveFrom: Date | null = null;
+    if (options?.effectiveFrom !== undefined && options.effectiveFrom !== null) {
+      const d = new Date(options.effectiveFrom);
+      if (Number.isNaN(d.getTime())) {
+        throw new BadRequestException('effectiveFrom must be a valid ISO timestamp');
+      }
+      parsedEffectiveFrom = d;
+    }
+
+    const activate = options?.activate !== false;
+    let persisted!: AuthorityMatrixPolicy;
+
+    await this.prisma.client.$transaction(async (tx) => {
+      const business = await lockBusinessMeta(tx, businessId);
+      if (!business) {
+        throw new NotFoundException('Business not found');
+      }
+      if (
+        business.metaData !== null &&
+        business.metaData !== undefined &&
+        (typeof business.metaData !== 'object' || Array.isArray(business.metaData))
+      ) {
+        throw new ServiceUnavailableException('Business metadata is corrupted; refusing to confirm');
+      }
+      const existingMeta = (business.metaData as Record<string, unknown> | null) ?? {};
+      const txLike = tx as unknown as PrismaLike;
+
+      const current = await this.getPolicy(businessId, txLike);
+      const optOut = Boolean(options?.optOutAuthorityGrant ?? current.authorityGrantOptOut);
+
+      let reservedMatters = [...current.reservedMatters];
+      const hasAuthorityGrant = reservedMatters.some((m) => normalizeKey(m.code) === 'authority.grant');
+
+      if (!optOut && !hasAuthorityGrant && txLike.membership?.findMany) {
+        const ownerAdminRows = await txLike.membership.findMany({
+          where: { businessId, role: { in: ['OWNER', 'ADMIN'] } },
+          select: { userId: true, role: true },
+        });
+        const ownerAdminIds = [
+          ...new Set(
+            ownerAdminRows
+              .map((r) => normalizeId(r.userId))
+              .filter((id): id is string => id !== null && !isNonHumanApprovalActorId(id)),
+          ),
+        ];
+        if (ownerAdminIds.length >= 2) {
+          reservedMatters = [
+            ...reservedMatters,
+            {
+              code: 'authority.grant',
+              label: 'Raise member role, scopes, or approval tier',
+              quorumCount: 2,
+              requiredApproverIds: ownerAdminIds,
+              allowAutoApprove: false,
+            },
+          ];
+        }
+      }
+
+      const now = new Date();
+      const nowIso = now.toISOString();
+      const effectiveDate = parsedEffectiveFrom ?? now;
+      const effectiveFromIso = effectiveDate.toISOString();
+      const targetState: AuthorityPolicyState = activate ? 'ACTIVE' : 'CONFIRMED';
+
+      const validated = this.validatePolicy(
+        {
+          ...current,
+          state: targetState,
+          enabled: activate,
+          reservedMatters,
+          confirmedAt: nowIso,
+          confirmedByUserId: normalizedActor,
+          effectiveFrom: effectiveFromIso,
+          approvedBy: [normalizedActor],
+          ...(optOut ? { authorityGrantOptOut: true } : {}),
+        },
+        current.currency,
+      );
+
+      let versionNumber = (current.policyVersion ?? 0) + 1;
+      let policyVersionId: string | null = null;
+      if (txLike.authorityPolicyVersion?.findFirst && txLike.authorityPolicyVersion?.create) {
+        const latest = await txLike.authorityPolicyVersion.findFirst({
+          where: { businessId },
+          orderBy: [{ versionNumber: 'desc' }, { id: 'desc' }],
+        });
+        versionNumber = (latest?.versionNumber ?? 0) + 1;
+        const created = await txLike.authorityPolicyVersion.create({
+          data: {
+            businessId,
+            versionNumber,
+            state: targetState,
+            enabled: activate,
+            currency: validated.currency,
+            policyJson: {
+              ...validated,
+              state: targetState,
+              enabled: activate,
+              confirmedAt: nowIso,
+              confirmedByUserId: normalizedActor,
+              effectiveFrom: effectiveFromIso,
+              approvedBy: [normalizedActor],
+              ...(optOut ? { authorityGrantOptOut: true } : {}),
+            },
+            effectiveFrom: effectiveDate,
+            createdByUserId: normalizedActor,
+            confirmedByUserId: normalizedActor,
+            confirmedAt: now,
+            approvedBy: [normalizedActor],
+          },
+        });
+        policyVersionId = created.id;
+      }
+
+      persisted = {
+        ...validated,
+        state: targetState,
+        enabled: activate,
+        policyVersion: versionNumber,
+        policyVersionId,
+        confirmedAt: nowIso,
+        confirmedByUserId: normalizedActor,
+        effectiveFrom: effectiveFromIso,
+        approvedBy: [normalizedActor],
+        ...(optOut ? { authorityGrantOptOut: true } : {}),
+      };
+
+      await tx.business.update({
+        where: { id: businessId },
+        data: {
+          metaData: {
+            ...existingMeta,
+            authorityMatrix: persisted,
+          } as never,
+        },
+      });
+    });
+
+    this.emitter.emit('governance.authority_matrix.updated', {
+      businessId,
+      actorId: normalizedActor,
+      state: persisted.state,
+      policyVersion: persisted.policyVersion,
+      enabled: persisted.enabled,
+      currency: persisted.currency,
+      spendTierCount: persisted.spendTiers.length,
+      reservedMatterCount: persisted.reservedMatters.length,
+      antiSplittingEnabled: persisted.antiSplitting.enabled,
+      confirmed: true,
+      timestamp: new Date().toISOString(),
+    });
+
+    return persisted;
+  }
+
+  private isPolicyEnforced(policy: AuthorityMatrixPolicy): boolean {
+    if (!policy.enabled) return false;
+    const state = policy.state ?? 'ACTIVE';
+    if (state === 'DRAFT') return false;
+    if (state === 'CONFIRMED' && policy.effectiveFrom) {
+      const ts = new Date(policy.effectiveFrom).getTime();
+      if (!Number.isNaN(ts) && ts > Date.now()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private resolveEffectiveState(policy: AuthorityMatrixPolicy): AuthorityPolicyEffectiveState {
+    if (!policy.policyVersion && !policy.policyVersionId && !policy.enabled) {
+      return 'UNCONFIGURED';
+    }
+    return policy.state ?? (policy.enabled ? 'ACTIVE' : 'DRAFT');
+  }
+
+  private async persistDecisionRow(
+    db: PrismaLike,
+    businessId: string,
+    policy: AuthorityMatrixPolicy,
+    input: AuthorityEvaluationInput,
+    result: Omit<AuthorityEvaluationResult, 'decisionId'>,
+    options?: AuthorityEvaluationOptions,
+  ): Promise<string | null> {
+    if (options?.recordDecision === false || !db.authorityDecision?.create) {
+      return null;
+    }
+    const created = await db.authorityDecision.create({
+      data: {
+        businessId,
+        policyVersionId: result.policyVersionId,
+        policyVersionNumber: result.policyVersionNumber,
+        policyState: result.policyState,
+        approvalRequestId: options?.approvalRequestId ?? null,
+        requesterId: normalizeId(input.requesterId) ?? '',
+        requestType: normalizeId(input.requestType) ?? 'general',
+        amount: result.amount !== null ? result.amount.toFixed(4) : null,
+        currency: policy.currency,
+        allowed: result.allowed,
+        autoApproveAllowed: result.autoApproveAllowed,
+        requiredApprovals: result.requiredApprovals,
+        matchedRules: result.reasons,
+        violations: result.violations,
+        cumulativeTotals: result.antiSplitting,
+        recusedUserIds: result.recusedUserIds,
+      },
+    });
+    return created.id;
   }
 
   async evaluateRequest(
     businessId: string,
     input: AuthorityEvaluationInput,
     tx?: PrismaLike,
+    options?: AuthorityEvaluationOptions,
   ): Promise<AuthorityEvaluationResult> {
     const db = tx ?? (this.prisma.client as unknown as PrismaLike);
     const policy = await this.getPolicy(businessId, db);
+    const policyState = this.resolveEffectiveState(policy);
+    const policyVersionNumber = policy.policyVersion ?? 0;
+    const policyVersionId = policy.policyVersionId ?? null;
+    const enforced = this.isPolicyEnforced(policy);
 
-    // Preserve 100% backward compatibility when Authority Matrix is unconfigured or disabled:
-    // never throw on legacy/non-monetary payload fields when policy.enabled is false.
-    if (!policy.enabled) {
+    const requesterId = normalizeId(input.requesterId);
+    const requesterIsAi =
+      isNonHumanApprovalActorId(requesterId) || input.payload?.filedByAi === true;
+    const rawStepApprovers = Array.isArray(input.steps)
+      ? input.steps.map((s) => normalizeId(s?.approverId)).filter((id): id is string => id !== null)
+      : [];
+
+    // Preserve backward compatibility for legacy non-numeric payloads when policy is
+    // UNCONFIGURED, DRAFT, or paused CONFIRMED (D-383 A) — while STILL enforcing all
+    // three universal fail-closed rules (E4-ENFORCEMENT-DESIGN.md §3):
+    //   1. An AI identity never approves
+    //   2. An AI-filed request is never auto-approved
+    //   3. The requester cannot approve their own item
+    if (!enforced) {
       const legacyAmount = extractCanonicalPayloadAmount(input.payload, { strict: false });
-      return {
+      const violations: AuthorityViolation[] = [];
+      const recusedSet = new Set<string>();
+      if (requesterId) recusedSet.add(requesterId);
+      let autoApproveAllowed = !requesterIsAi;
+
+      for (const approverId of rawStepApprovers) {
+        if (isNonHumanApprovalActorId(approverId)) {
+          violations.push({
+            code: 'AI_APPROVER_BLOCKED',
+            message: AI_APPROVER_REFUSAL_MESSAGE,
+          });
+          autoApproveAllowed = false;
+        } else if (requesterId && approverId === requesterId) {
+          violations.push({
+            code: 'SELF_APPROVAL_BLOCKED',
+            message: SELF_APPROVAL_REFUSAL_MESSAGE,
+          });
+          autoApproveAllowed = false;
+        }
+      }
+
+      const baseResult: Omit<AuthorityEvaluationResult, 'decisionId'> = {
         policyEnabled: false,
-        allowed: true,
-        autoApproveAllowed: true,
+        policyState,
+        policyVersionNumber,
+        policyVersionId,
+        allowed: violations.length === 0,
+        autoApproveAllowed,
         requiredApprovals: 1,
         amount: legacyAmount,
         reasons: [],
-        violations: [],
+        violations,
         antiSplitting: {
           triggered: false,
           windowDays: policy.antiSplitting.windowDays,
@@ -273,11 +726,13 @@ export class AuthorityMatrixService {
           requiredApproverIds: [],
           quorumCount: 0,
         },
-        recusedUserIds: [],
+        recusedUserIds: [...recusedSet],
       };
+
+      const decisionId = await this.persistDecisionRow(db, businessId, policy, input, baseResult, options);
+      return { ...baseResult, decisionId };
     }
 
-    const requesterId = normalizeId(input.requesterId);
     if (!requesterId) {
       throw new BadRequestException('requesterId must be a non-empty string');
     }
@@ -296,7 +751,7 @@ export class AuthorityMatrixService {
 
     const reasons: string[] = [];
     const violations: AuthorityViolation[] = [];
-    let autoApproveAllowed = true;
+    let autoApproveAllowed = !requesterIsAi;
     let requiredApprovals = 1;
 
     // 1. Default single-signer cap + spend tier rules (tracked per tier individually)
@@ -324,18 +779,22 @@ export class AuthorityMatrixService {
       }
     }
 
-    // 2. Cumulative rolling-window anti-splitting check (integer minor-unit arithmetic)
+    // 2. Cumulative rolling-window anti-splitting check (integer minor-unit arithmetic).
+    // Per E4-ENFORCEMENT-DESIGN.md §4.3, maxCumulativeAmount === 0 means window is enabled
+    // with no cumulative cap configured yet.
+    const hasAntiSplittingCap =
+      policy.antiSplitting.enabled && policy.antiSplitting.maxCumulativeAmount > 0;
     const antiSplittingResult = {
       triggered: false,
       windowDays: policy.antiSplitting.windowDays,
       priorCount: 0,
       priorTotal: 0,
       projectedTotal: amount ?? 0,
-      cap: policy.antiSplitting.enabled ? policy.antiSplitting.maxCumulativeAmount : null,
+      cap: hasAntiSplittingCap ? policy.antiSplitting.maxCumulativeAmount : null,
       matchedRequestIds: [] as string[],
     };
 
-    if (policy.antiSplitting.enabled && amount !== null && amountCents !== null && amountCents > 0) {
+    if (hasAntiSplittingCap && amount !== null && amountCents !== null && amountCents > 0) {
       const windowStart = new Date(Date.now() - policy.antiSplitting.windowDays * 86_400_000);
       const priorRows = await db.approvalRequest.findMany({
         where: {
@@ -351,7 +810,7 @@ export class AuthorityMatrixService {
           payload: true,
           createdAt: true,
         },
-        orderBy: { createdAt: 'desc' },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         take: MAX_ROLLING_WINDOW_ROWS,
       });
 
@@ -436,19 +895,14 @@ export class AuthorityMatrixService {
       autoApproveAllowed = false;
     }
 
-    // 4. Conflict-of-interest recusal, self-approval, and business-membership enforcement
+    // 4. Universal fail-closed AI/self-approval + conflict-of-interest recusal + membership enforcement
     const conflictedUsers = new Set<string>(extractConflictedUsers(input.payload));
-    const recusedSet = new Set<string>();
+    const recusedSet = new Set<string>([requesterId]);
     if (policy.conflictOfInterest.enforceRecusal && policy.conflictOfInterest.blockRelatedPartyApprovers) {
       for (const uid of conflictedUsers) recusedSet.add(uid);
     }
-    if (policy.conflictOfInterest.blockSelfApproval) {
-      recusedSet.add(requesterId);
-    }
 
-    const normalizedStepApprovers = input.steps
-      .map((s) => normalizeId(s.approverId))
-      .filter((id): id is string => id !== null);
+    const normalizedStepApprovers = rawStepApprovers;
 
     // Verify all supplied approvers are live members of businessId (when membership table is available)
     let memberSet: Set<string> | null = null;
@@ -463,18 +917,28 @@ export class AuthorityMatrixService {
 
     const eligibleDistinctApprovers = new Set<string>();
     for (const approverId of normalizedStepApprovers) {
+      if (isNonHumanApprovalActorId(approverId)) {
+        violations.push({
+          code: 'AI_APPROVER_BLOCKED',
+          message: AI_APPROVER_REFUSAL_MESSAGE,
+        });
+        autoApproveAllowed = false;
+        continue;
+      }
+
+      if (approverId === requesterId) {
+        violations.push({
+          code: 'SELF_APPROVAL_BLOCKED',
+          message: SELF_APPROVAL_REFUSAL_MESSAGE,
+        });
+        autoApproveAllowed = false;
+        continue;
+      }
+
       if (memberSet !== null && !memberSet.has(approverId)) {
         violations.push({
           code: 'NON_MEMBER_APPROVER',
           message: `Approver "${approverId}" is not an active member of this business`,
-        });
-        continue;
-      }
-
-      if (policy.conflictOfInterest.blockSelfApproval && approverId === requesterId) {
-        violations.push({
-          code: 'SELF_APPROVAL_BLOCKED',
-          message: `Requester "${requesterId}" cannot approve their own governed request`,
         });
         continue;
       }
@@ -528,8 +992,11 @@ export class AuthorityMatrixService {
       }
     }
 
-    return {
+    const baseResult: Omit<AuthorityEvaluationResult, 'decisionId'> = {
       policyEnabled: true,
+      policyState,
+      policyVersionNumber,
+      policyVersionId,
       allowed: violations.length === 0,
       autoApproveAllowed,
       requiredApprovals,
@@ -540,6 +1007,9 @@ export class AuthorityMatrixService {
       reservedMatter: reservedMatterResult,
       recusedUserIds: [...recusedSet],
     };
+
+    const decisionId = await this.persistDecisionRow(db, businessId, policy, input, baseResult, options);
+    return { ...baseResult, decisionId };
   }
 
   async assertStepDecisionAllowed(
@@ -553,23 +1023,28 @@ export class AuthorityMatrixService {
     actorId: string,
     currentStepOrder?: number,
   ): Promise<void> {
-    const policy = await this.getPolicy(request.businessId);
-    if (!policy.enabled) return;
-
     const normalizedActor = normalizeId(actorId);
     const normalizedRequester = normalizeId(request.requesterId);
     if (!normalizedActor) {
       throw new ForbiddenException('Authority Matrix: valid authenticated actor required');
     }
 
+    // Universal fail-closed rules (E4-ENFORCEMENT-DESIGN.md §3): hold in EVERY policy state
+    // (UNCONFIGURED, DRAFT, CONFIRMED, ACTIVE).
+    if (isNonHumanApprovalActorId(normalizedActor)) {
+      throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
+    }
+    if (normalizedRequester && normalizedActor === normalizedRequester) {
+      throw new ForbiddenException(SELF_APPROVAL_REFUSAL_MESSAGE);
+    }
+
+    const policy = await this.getPolicy(request.businessId);
+    if (!this.isPolicyEnforced(policy)) return;
+
     const payload =
       request.payload && typeof request.payload === 'object' && !Array.isArray(request.payload)
         ? (request.payload as Record<string, unknown>)
         : null;
-
-    if (policy.conflictOfInterest.blockSelfApproval && normalizedActor === normalizedRequester) {
-      throw new ForbiddenException('Authority Matrix: requester cannot decide their own governed approval request');
-    }
 
     if (policy.conflictOfInterest.enforceRecusal && policy.conflictOfInterest.blockRelatedPartyApprovers) {
       const conflicted = new Set(extractConflictedUsers(payload));
@@ -607,13 +1082,16 @@ export class AuthorityMatrixService {
     currentStepOrder: number,
     delegatedTo: string,
   ): Promise<void> {
-    const policy = await this.getPolicy(request.businessId);
-    if (!policy.enabled) return;
-
     const target = normalizeId(delegatedTo);
     if (!target) {
       throw new BadRequestException('delegatedTo must be a non-empty user ID');
     }
+
+    // Universal fail-closed checks (AI identity + requester self-approval) hold in EVERY policy state.
+    await this.assertStepDecisionAllowed(request, target, currentStepOrder);
+
+    const policy = await this.getPolicy(request.businessId);
+    if (!this.isPolicyEnforced(policy)) return;
 
     // Verify delegation target is an active member of businessId (when membership table is available)
     const db = this.prisma.client as unknown as PrismaLike;
@@ -628,8 +1106,6 @@ export class AuthorityMatrixService {
         );
       }
     }
-
-    await this.assertStepDecisionAllowed(request, target, currentStepOrder);
 
     // Block collapsing a multi-signer quorum into a single individual via delegation!
     const otherSigners = new Set<string>();
@@ -716,12 +1192,18 @@ export class AuthorityMatrixService {
     });
   }
 
-  private validatePolicy(policy: AuthorityMatrixPolicy): AuthorityMatrixPolicy {
+  private validatePolicy(
+    policy: AuthorityMatrixPolicy,
+    fallbackCurrency = 'USD',
+  ): AuthorityMatrixPolicy {
     if (!policy || typeof policy !== 'object' || Array.isArray(policy)) {
       throw new BadRequestException('Authority matrix policy payload must be a JSON object');
     }
-    const defaults = createDefaultAuthorityMatrixPolicy();
-    const currency = normalizeId(policy.currency) ?? 'TTD';
+    const defaults = createDefaultAuthorityMatrixPolicy(fallbackCurrency);
+    const currency = normalizeCurrency(policy.currency) ?? defaults.currency;
+    if (policy.state !== undefined && !VALID_POLICY_STATES.has(policy.state)) {
+      throw new BadRequestException('state must be one of DRAFT, CONFIRMED, ACTIVE');
+    }
     if (
       policy.defaultSingleSignerLimit !== null &&
       policy.defaultSingleSignerLimit !== undefined &&
@@ -774,9 +1256,6 @@ export class AuthorityMatrixService {
     if (typeof anti.maxCumulativeAmount !== 'number' || !Number.isFinite(anti.maxCumulativeAmount) || anti.maxCumulativeAmount < 0) {
       throw new BadRequestException('antiSplitting.maxCumulativeAmount must be a non-negative finite number');
     }
-    if (anti.enabled && anti.maxCumulativeAmount <= 0) {
-      throw new BadRequestException('antiSplitting.maxCumulativeAmount must be > 0 when antiSplitting is enabled');
-    }
     if (!Number.isInteger(anti.escalateRequiredApprovals) || anti.escalateRequiredApprovals < 2) {
       throw new BadRequestException('antiSplitting.escalateRequiredApprovals must be an integer >= 2');
     }
@@ -826,9 +1305,21 @@ export class AuthorityMatrixService {
       throw new BadRequestException('conflictOfInterest must be an object');
     }
 
+    const resolvedState: AuthorityPolicyState =
+      policy.state ?? (policy.enabled ? 'ACTIVE' : 'DRAFT');
+    const resolvedEnabled = resolvedState === 'DRAFT' ? false : Boolean(policy.enabled);
+
     return {
       version: 1,
-      enabled: Boolean(policy.enabled),
+      state: resolvedState,
+      policyVersion: typeof policy.policyVersion === 'number' ? policy.policyVersion : undefined,
+      policyVersionId: policy.policyVersionId ?? undefined,
+      confirmedAt: policy.confirmedAt ?? null,
+      confirmedByUserId: normalizeId(policy.confirmedByUserId),
+      effectiveFrom: policy.effectiveFrom ?? null,
+      approvedBy: extractStringArray(policy.approvedBy),
+      ...(policy.authorityGrantOptOut ? { authorityGrantOptOut: true } : {}),
+      enabled: resolvedEnabled,
       currency,
       defaultSingleSignerLimit: policy.defaultSingleSignerLimit ?? null,
       spendTiers,
@@ -843,7 +1334,7 @@ export class AuthorityMatrixService {
       reservedMatters,
       conflictOfInterest: {
         enforceRecusal: coi.enforceRecusal !== false,
-        blockSelfApproval: coi.blockSelfApproval !== false,
+        blockSelfApproval: true,
         blockRelatedPartyApprovers: coi.blockRelatedPartyApprovers !== false,
       },
     };
@@ -852,25 +1343,32 @@ export class AuthorityMatrixService {
   private parseStoredPolicyOrFailClosed(
     businessId: string,
     stored: Partial<AuthorityMatrixPolicy>,
+    fallbackCurrency = 'USD',
   ): AuthorityMatrixPolicy {
     const isPlainObj = (v: unknown): v is Record<string, unknown> =>
       typeof v === 'object' && v !== null && !Array.isArray(v);
 
     if (stored.enabled === false) {
       try {
-        const defaults = createDefaultAuthorityMatrixPolicy();
-        return this.validatePolicy({
-          ...defaults,
-          ...stored,
-          antiSplitting: isPlainObj(stored.antiSplitting)
-            ? { ...defaults.antiSplitting, ...stored.antiSplitting }
-            : defaults.antiSplitting,
-          conflictOfInterest: isPlainObj(stored.conflictOfInterest)
-            ? { ...defaults.conflictOfInterest, ...stored.conflictOfInterest }
-            : defaults.conflictOfInterest,
-        });
-      } catch (__nfErr) { __kfNfLogger.warn(`[authority-matrix.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
-        return createDefaultAuthorityMatrixPolicy();
+        const defaults = createDefaultAuthorityMatrixPolicy(fallbackCurrency);
+        return this.validatePolicy(
+          {
+            ...defaults,
+            ...stored,
+            antiSplitting: isPlainObj(stored.antiSplitting)
+              ? { ...defaults.antiSplitting, ...stored.antiSplitting }
+              : defaults.antiSplitting,
+            conflictOfInterest: isPlainObj(stored.conflictOfInterest)
+              ? { ...defaults.conflictOfInterest, ...stored.conflictOfInterest }
+              : defaults.conflictOfInterest,
+          },
+          fallbackCurrency,
+        );
+      } catch (__nfErr) {
+        __kfNfLogger.warn(
+          `[authority-matrix.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`,
+        );
+        return createDefaultAuthorityMatrixPolicy(fallbackCurrency);
       }
     }
 
@@ -902,19 +1400,23 @@ export class AuthorityMatrixService {
     }
 
     try {
-      const defaults = createDefaultAuthorityMatrixPolicy();
-      return this.validatePolicy({
-        ...defaults,
-        ...stored,
-        antiSplitting: {
-          ...defaults.antiSplitting,
-          ...(stored.antiSplitting ?? {}),
+      const defaults = createDefaultAuthorityMatrixPolicy(fallbackCurrency);
+      return this.validatePolicy(
+        {
+          ...defaults,
+          ...stored,
+          state: stored.state ?? 'ACTIVE',
+          antiSplitting: {
+            ...defaults.antiSplitting,
+            ...(stored.antiSplitting ?? {}),
+          },
+          conflictOfInterest: {
+            ...defaults.conflictOfInterest,
+            ...(stored.conflictOfInterest ?? {}),
+          },
         },
-        conflictOfInterest: {
-          ...defaults.conflictOfInterest,
-          ...(stored.conflictOfInterest ?? {}),
-        },
-      });
+        fallbackCurrency,
+      );
     } catch (err: unknown) {
       this.logger.error(
         `Corrupted authorityMatrix policy on business ${businessId} — failing closed: ${err instanceof Error ? err.message : 'unknown error'}`,

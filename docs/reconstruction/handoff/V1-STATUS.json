@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "8273808dfee463fc786e52f90a84401c33e2c9a8",
-  "main_commit_date": "2026-12-21T16:12:04Z",
+  "main_sha": "b27f53f63a52a9e6c0eeb84aed5b7ddc7cfc85d1",
+  "main_commit_date": "2026-12-22T14:42:26Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -25,6 +25,8 @@
    "code-commit-one-side": "in-progress: commits name the packet, but its write set names web and server code and the commits touched only one side (missing_sides). UNCERTAIN until a recorded check settles it.",
    "code-commit-one-side+verified": "done: the one-side rule flagged it, and a recorded check found it complete on main. Certain.",
    "code-commit-one-side+partial": "in-progress: the one-side rule flagged it and a recorded check confirmed the missing half. Certain.",
+   "code-commit-one-side+moot": "done: the one-side rule flagged it, and a recorded check found the packet overtaken (the reason is in V1-VERIFICATION.json). Certain.",
+   "code-commit-one-side+not_found": "in-progress: the one-side rule flagged it, and a recorded check found no evidence of its scope on main. Certain.",
    "reverted+partial": "in-progress: the packet's commit was reverted and not re-landed, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
    "prior-status-file+partial": "in-progress: the prior status file recorded todo and no later commit names the packet, but a recorded check found part of its definition of done on main (V1-VERIFICATION.json). Never done without a commit naming it.",
    "no-evidence+partial": "in-progress: no commit names the packet, but a recorded check found part of its definition of done on main under other packets (V1-VERIFICATION.json). Never done without a commit naming it.",
@@ -57,9 +59,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 351,
-    "points": 514.5,
-    "pct_by_points": 90.2
+    "packets": 360,
+    "points": 524.5,
+    "pct_by_points": 91.9
    },
    "in-progress": {
     "packets": 3,
@@ -67,9 +69,9 @@
     "pct_by_points": 0.9
    },
    "todo": {
-    "packets": 42,
-    "points": 51,
-    "pct_by_points": 8.9
+    "packets": 33,
+    "points": 41,
+    "pct_by_points": 7.2
    }
   },
   "by_step": {
@@ -92,21 +94,21 @@
     "total": 7
    },
    "3": {
-    "done": 129,
+    "done": 134,
     "in-progress": 0,
-    "todo": 20,
+    "todo": 15,
     "total": 149
    },
    "4": {
-    "done": 50,
+    "done": 51,
     "in-progress": 0,
-    "todo": 3,
+    "todo": 2,
     "total": 53
    },
    "5": {
-    "done": 84,
+    "done": 86,
     "in-progress": 1,
-    "todo": 7,
+    "todo": 5,
     "total": 92
    },
    "6": {
@@ -116,9 +118,9 @@
     "total": 40
    },
    "7": {
-    "done": 27,
+    "done": 28,
     "in-progress": 0,
-    "todo": 7,
+    "todo": 6,
     "total": 34
    },
    "8": {
@@ -142,16 +144,16 @@
     "total": 255
    },
    "follow-on": {
-    "done": 23,
+    "done": 32,
     "in-progress": 1,
-    "todo": 30,
+    "todo": 21,
     "total": 54
    }
   },
   "by_derivation": {
-   "prior-status-file": 32,
+   "prior-status-file": 31,
    "prior-status-file+moot": 2,
-   "code-commit-subject+verified": 186,
+   "code-commit-subject+verified": 189,
    "recorded-delivery+verified": 10,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
@@ -159,15 +161,22 @@
    "code-commit-subject+partial": 1,
    "code-commit-subject+verified+journey-red(stale-run)": 1,
    "code-commit-subject+verified+journey-red": 1,
-   "no-evidence": 29,
+   "no-evidence": 21,
+   "code-commit-subject": 6,
    "compacted-tests-only": 2
   },
   "uncertain": [
-   "VAT-BASICS"
+   "VAT-BASICS",
+   "RR-PROMPT-CACHE-PREFIX",
+   "RR-ACTION-UNDERSTANDING-WEB",
+   "RR-CHANGE-ORDER-APPROVE-COMMAND",
+   "RR-BUNDLE-RULING-CONFLICTS",
+   "RR-BUNDLE-PROOF-PROFILE",
+   "RR-HOTSPOT-SCANNER"
   ],
-  "todo_with_dependencies_met": 31,
+  "todo_with_dependencies_met": 22,
   "todo_with_dependencies_met_launch": 3,
-  "stalled_ready": 23,
+  "stalled_ready": 16,
   "stalled_ready_launch": 1
  },
  "critical_path": {
@@ -255,30 +264,6 @@
    "stalled": false
   },
   {
-   "id": "FU-UNIT-GUARD-CI",
-   "step": 3,
-   "priority": "P2",
-   "size": "M",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": null,
-   "stalled": false
-  },
-  {
-   "id": "FU-UNIT-MOCK-ISOLATION-2",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
    "id": "MEM-CONSOLIDATION-CHECKPOINT",
    "step": 5,
    "priority": "P2",
@@ -325,30 +310,6 @@
    "unblocks": 0,
    "ready_since": "2026-12-20T04:45:21Z",
    "stalled": false
-  },
-  {
-   "id": "RR-ACTION-UNDERSTANDING-WEB",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "web",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-12-20T04:45:21Z",
-   "stalled": false
-  },
-  {
-   "id": "RR-CHANGE-ORDER-APPROVE-COMMAND",
-   "step": 4,
-   "priority": "P2",
-   "size": "S",
-   "lane": "both",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-28T01:49:32Z",
-   "stalled": true
   },
   {
    "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
@@ -408,42 +369,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-24T11:25:55Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-BUNDLE-PROOF-PROFILE",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "docs",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-BUNDLE-RULING-CONFLICTS",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "docs",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-HOTSPOT-SCANNER",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "docs",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-23T03:49:05Z",
    "stalled": true
   },
   {
@@ -507,18 +432,6 @@
    "stalled": true
   },
   {
-   "id": "RR-PROMPT-CACHE-PREFIX",
-   "step": 7,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-27T16:00:18Z",
-   "stalled": true
-  },
-  {
    "id": "RR-STATUS-REVIEW-CYCLES",
    "step": 3,
    "priority": "P3",
@@ -528,18 +441,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-23T03:49:05Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-TRIAGE-RISK-FLOOR",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-24T11:26:28Z",
    "stalled": true
   },
   {
@@ -3623,7 +3524,11 @@
    "derived_from": "code-commit-subject+verified",
    "uncertain": false,
    "evidence": [
+    "0b5b847e",
     "8941c65d"
+   ],
+   "via": [
+    "ledger:V1-KEY-TOOL-DOMAIN-HIDE"
    ],
    "depends_on": [
     "KEY-TOOL-ALLOWLIST",
@@ -4386,15 +4291,17 @@
    "size": "M",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "prior-status-file",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "b2b5b37e"
+   ],
    "depends_on": [
     "FU-UNIT-MOCK-ISOLATION"
    ],
    "title": "CI unit runs refuse non-loopback network calls; the remaining shared-process mock misses are fixed",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-OVERLAY-LAYER-TABLE",
@@ -5729,16 +5636,20 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "3be3c281",
+    "079a5b22",
+    "7e392074"
+   ],
    "depends_on": [
     "RR-UNKNOWN-COST-NOT-ZERO",
     "RR-ANTHROPIC-TOOL-PARITY"
    ],
    "title": "Provider prompt caching: Anthropic system prefix marked cacheable, cached input tokens read from usage and priced",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-RESPONSE-FORMAT-HONEST",
@@ -6178,16 +6089,18 @@
    "size": "S",
    "lane": "web",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "f9a15a92"
+   ],
    "depends_on": [
     "RR-ACTION-UNDERSTANDING-SERVER",
     "TODAY-4BLOCK"
    ],
    "title": "Web renders KEY proposals from the server's ActionUnderstanding: real block reason, 'done' vs 'verified', confirm vs approve",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
@@ -6264,16 +6177,18 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "ccb01fb2"
+   ],
    "depends_on": [
     "RR-ACTION-INTENT-ONE-CLASSIFIER",
     "MEM-SALIENCE-SIGHT"
    ],
    "title": "Cognitive triage takes an optional risk context that can only raise the effort tier; a money or destructive request gets the deliberate budget on the tool path and never grants authority",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-SELFTUNE-CANDIDATE-ONLY",
@@ -6616,15 +6531,17 @@
    "size": "S",
    "lane": "both",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "2c2f5cb6"
+   ],
    "depends_on": [
     "RR-STATUS-PATCH-CENSUS"
    ],
    "title": "Change orders are approved and rejected through commands that record the real approver; PATCH can no longer set a decision status or a client-chosen approvedBy",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-DEAD-EVENT-CENSUS",
@@ -7003,15 +6920,17 @@
    "size": "S",
    "lane": "docs",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "d4a44e67"
+   ],
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
    "title": "The context bundle reports rulings that supersede, refine or widen the rulings a packet cites",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-BUNDLE-PROOF-PROFILE",
@@ -7020,15 +6939,17 @@
    "size": "S",
    "lane": "docs",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "d4a44e67"
+   ],
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
    "title": "The context bundle attaches the matching research proof profile (fastest falsification, adversarial cases) by recorded rules, or says none matched",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-HOTSPOT-SCANNER",
@@ -7037,15 +6958,17 @@
    "size": "S",
    "lane": "docs",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
-   "uncertain": false,
-   "evidence": [],
+   "status": "done",
+   "derived_from": "code-commit-subject",
+   "uncertain": true,
+   "evidence": [
+    "d4a44e67"
+   ],
    "depends_on": [
     "RR-SCRIPT-SPECS-IN-CI"
    ],
    "title": "Offline git-history hotspots (churn, fix density, co-change) computed per packet write set and shown in the bundle",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-STATUS-REVIEW-CYCLES",
@@ -7512,13 +7435,15 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "7c8ac75d"
+   ],
    "depends_on": [],
    "title": "Seeded order-dependent unit failures under vitest.unit.config.ts are isolated",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "FU-BARE-400-AUDIT",
