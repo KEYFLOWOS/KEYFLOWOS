@@ -36,6 +36,10 @@ import {
 } from "@/lib/navigation/key-capacity-graph";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
 import { recordModuleLaunch } from "@/lib/telemetry/adaptive-ranking";
+import {
+  saveUiPreferences,
+  useUiPreferences,
+} from "@/lib/ui-preferences/ui-presentation-store";
 
 export type ConstellationLayoutMode = "star-sphere" | "astrolabe";
 
@@ -458,11 +462,15 @@ function ConstellationScene({
  */
 export function KeyCapacityConstellation3D({
   onClose,
-  initialLayout = "star-sphere",
+  initialLayout,
 }: KeyCapacityConstellation3DProps) {
   const router = useRouter();
-  const [layoutMode, setLayoutMode] = useState<ConstellationLayoutMode>(initialLayout);
-  const [view2D, setView2D] = useState(false);
+  const uiPrefs = useUiPreferences();
+  const [layoutMode, setLayoutMode] = useState<ConstellationLayoutMode>(() => {
+    if (initialLayout) return initialLayout;
+    return uiPrefs.navigationMode === "spatial-astrolabe" ? "astrolabe" : "star-sphere";
+  });
+  const [view2D, setView2D] = useState(() => uiPrefs.navigationMode === "precision-2d");
   const [focusedDomainId, setFocusedDomainId] = useState<KeyDomainId | null>("finance");
   const [selectedSub, setSelectedSub] = useState<KeySubCapacity | null>(
     KEY_CAPACITY_DOMAINS[0].capacities[0],
@@ -591,7 +599,11 @@ export function KeyCapacityConstellation3D({
               type="button"
               onClick={() => {
                 fireSensory("tick");
-                setLayoutMode((m) => (m === "star-sphere" ? "astrolabe" : "star-sphere"));
+                const next = layoutMode === "star-sphere" ? "astrolabe" : "star-sphere";
+                setLayoutMode(next);
+                saveUiPreferences({
+                  navigationMode: next === "astrolabe" ? "spatial-astrolabe" : "spatial-360",
+                });
               }}
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-white hover:border-[hsl(24_95%_55%/0.4)]"
             >
@@ -612,7 +624,15 @@ export function KeyCapacityConstellation3D({
             type="button"
             onClick={() => {
               fireSensory("detent");
-              setView2D((prev) => !prev);
+              const next2D = !view2D;
+              setView2D(next2D);
+              saveUiPreferences({
+                navigationMode: next2D
+                  ? "precision-2d"
+                  : layoutMode === "astrolabe"
+                    ? "spatial-astrolabe"
+                    : "spatial-360",
+              });
             }}
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-white hover:border-white/30"
           >

@@ -31,6 +31,11 @@ import {
   triggerSensoryHaptic,
   useSensorySoundEnabled,
 } from "@/lib/sensory/sensory-engine";
+import {
+  saveUiPreferences,
+  useUiPreferences,
+  type UiNavigationMode,
+} from "@/lib/ui-preferences/ui-presentation-store";
 
 interface SavedOrbPos {
   x: number;
@@ -99,6 +104,7 @@ function savePos(pos: SavedOrbPos): void {
 export function KeyFloatingOrbWidget() {
   const router = useRouter();
   const soundEnabled = useSensorySoundEnabled();
+  const uiPrefs = useUiPreferences();
 
   const [pos, setPos] = useState<SavedOrbPos>(() => {
     const saved = loadSavedPos();
@@ -117,6 +123,34 @@ export function KeyFloatingOrbWidget() {
   const [npcState, setNpcState] = useState<KeyNpcState>("idle");
   const [voiceLevel, setVoiceLevel] = useState(0);
   const [outputLevel, setOutputLevel] = useState(0);
+
+  // Global OS launcher & Shift+K shortcut conform to user's preferred UI navigationMode
+  useEffect(() => {
+    const launchPreferred = () => {
+      if (uiPrefs.navigationMode === "voice-first") {
+        router.push("/app/key/chat");
+      } else {
+        setOpen(false);
+        setConstellationOpen(true);
+      }
+    };
+    const onLauncherEvent = () => launchPreferred();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.shiftKey && (e.key === "K" || e.key === "k")) {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        e.preventDefault();
+        fireSensory("rune");
+        launchPreferred();
+      }
+    };
+    window.addEventListener("kf:open-module-launcher", onLauncherEvent);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("kf:open-module-launcher", onLauncherEvent);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [router, uiPrefs.navigationMode]);
 
   const dragRef = useRef<{
     active: boolean;
@@ -424,13 +458,66 @@ export function KeyFloatingOrbWidget() {
               )}
             </div>
 
+            {/* Instant 1-Tap UI Presentation Mode Switcher (conforms OS to user preference) */}
+            <div className="mt-2.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-2">
+              <div className="flex items-center justify-between mb-1.5 px-0.5">
+                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[hsl(30_12%_54%)]">
+                  UI Mode Preference
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    fireSensory("tick");
+                    setOpen(false);
+                    router.push("/key-studio");
+                  }}
+                  className="font-mono text-[9px] text-[hsl(24_95%_66%)] hover:underline"
+                >
+                  3D Studio →
+                </button>
+              </div>
+              <div className="grid grid-cols-4 gap-1">
+                {(
+                  [
+                    { id: "spatial-360", label: "360°" },
+                    { id: "spatial-astrolabe", label: "Astrolabe" },
+                    { id: "precision-2d", label: "2D Grid" },
+                    { id: "voice-first", label: "Voice" },
+                  ] as const satisfies readonly { id: UiNavigationMode; label: string }[]
+                ).map((mode) => {
+                  const active = uiPrefs.navigationMode === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => {
+                        fireSensory("detent");
+                        saveUiPreferences({ navigationMode: mode.id });
+                      }}
+                      className={`rounded-lg py-1 text-[10px] font-medium transition-all ${
+                        active
+                          ? "bg-[hsl(24_95%_53%)] text-white shadow-sm"
+                          : "bg-white/[0.04] text-[hsl(30_12%_68%)] hover:text-white"
+                      }`}
+                    >
+                      {mode.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="mt-2.5 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
                   fireSensory("rune");
                   setOpen(false);
-                  setConstellationOpen(true);
+                  if (uiPrefs.navigationMode === "voice-first") {
+                    router.push("/app/key/chat");
+                  } else {
+                    setConstellationOpen(true);
+                  }
                 }}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[hsl(173_60%_50%/0.4)] bg-[hsl(173_60%_50%/0.12)] px-3 py-2.5 text-xs font-semibold text-[hsl(173_60%_74%)] hover:bg-[hsl(173_60%_50%/0.2)] active:scale-[0.98] transition-all"
               >
@@ -456,7 +543,6 @@ export function KeyFloatingOrbWidget() {
 
       {constellationOpen && (
         <KeyCapacityConstellationLazy
-          initialLayout="star-sphere"
           onClose={() => setConstellationOpen(false)}
         />
       )}
