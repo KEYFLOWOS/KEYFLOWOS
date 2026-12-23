@@ -742,17 +742,24 @@ function GeodesicRiftAssembly({
         ))}
       </group>
 
-      {/* 4. VOLUMETRIC 3D SPHERICAL SEED OF LIFE: 12 Equidistant Cuboctahedral Sacred Rings */}
+      {/* 4. VOLUMETRIC 3D SPHERICAL SEED OF LIFE: 12 Equidistant Cuboctahedral Sacred Rings + Luminous Nodal Stars */}
       <group ref={seedSphereRef}>
         {seedRingQuats.map(({ q, pos }, idx) => (
-          <mesh
-            key={idx}
-            position={[pos.x, pos.y, pos.z]}
-            quaternion={q}
-            material={seedRingMat}
-          >
-            <torusGeometry args={[0.68, 0.0045, 8, 72]} />
-          </mesh>
+          <group key={idx}>
+            <mesh position={[pos.x, pos.y, pos.z]} quaternion={q} material={seedRingMat}>
+              <torusGeometry args={[0.68, 0.0045, 8, 72]} />
+            </mesh>
+            {/* Luminous star-point node at each cuboctahedral vertex (matches approved V2 catalog) */}
+            <mesh position={[pos.x * 1.48, pos.y * 1.48, pos.z * 1.48]}>
+              <sphereGeometry args={[0.022, 10, 10]} />
+              <meshStandardMaterial
+                color={palette.ivory}
+                emissive={idx % 2 === 0 ? palette.primary : palette.secondary}
+                emissiveIntensity={2.4}
+                toneMapped={false}
+              />
+            </mesh>
+          </group>
         ))}
       </group>
 
@@ -763,6 +770,174 @@ function GeodesicRiftAssembly({
         </mesh>
       )}
     </group>
+  );
+}
+
+/**
+ * V1 ("Pure 5D Keyhole Rift") — Crisp Concentric Brand Standing-Wave Contours:
+ * Pitch-black Keyhole Singularity with razor-thin sunlit-ivory rim, surrounded ONLY
+ * by 7–8 concentric undulating 5D harmonic standing-wave ribbons in open space.
+ */
+function PureWaveRiftAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: {
+  palette: KeyAvatarPaletteConfig;
+  sing: KeyAvatarSingularityConfig;
+  explodeSpread: number;
+  explodeRef: React.MutableRefObject<number>;
+  audioEnergyRef: React.MutableRefObject<number>;
+  hot: boolean;
+  onClickPortal: () => void;
+  onHoverPortal: (hovered: boolean) => void;
+}) {
+  const wavePlaneRef = useRef<THREE.Mesh | null>(null);
+  const waveMat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        uniforms: {
+          uTime: { value: 0 },
+          uPrimary: { value: new THREE.Color(palette.primary) },
+          uSecondary: { value: new THREE.Color(palette.secondary) },
+          uCore: { value: new THREE.Color(palette.core) },
+          uIvory: { value: new THREE.Color(palette.ivory) },
+          uMelt: { value: sing.meltAmount },
+          uCorona: { value: sing.coronaIntensity },
+          uAudio: { value: 0 },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform vec3 uPrimary;
+          uniform vec3 uSecondary;
+          uniform vec3 uCore;
+          uniform vec3 uIvory;
+          uniform float uMelt;
+          uniform float uCorona;
+          uniform float uAudio;
+          varying vec2 vUv;
+
+          float smin(float a, float b, float k) {
+            float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+            return mix(b, a, h) - k * h * (1.0 - h);
+          }
+
+          float sdTrapezoid(vec2 p, float r1, float r2, float he) {
+            vec2 k1 = vec2(r2, he);
+            vec2 k2 = vec2(r2 - r1, 2.0 * he);
+            p.x = abs(p.x);
+            vec2 ca = vec2(p.x - min(p.x, (p.y < 0.0) ? r1 : r2), abs(p.y) - he);
+            vec2 cb = p - k1 + k2 * clamp(dot(k1 - p, k2) / dot(k2, k2), 0.0, 1.0);
+            float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
+            return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
+          }
+
+          float sdKeyhole(vec2 p) {
+            float head = length(p - vec2(0.0, 0.16)) - 0.19;
+            float stem = sdTrapezoid(p - vec2(0.0, -0.16), 0.145, 0.078, 0.245);
+            return smin(head, stem, 0.036);
+          }
+
+          void main() {
+            vec2 p = (vUv - 0.5) * 2.2;
+            float r = length(p);
+            float angle = atan(p.y, p.x);
+            float t = uTime * (1.0 + uAudio * 1.2);
+
+            float baseD = sdKeyhole(p);
+            float insideMask = 1.0 - smoothstep(-0.008, 0.006, baseD);
+            float borderLine = exp(-abs(baseD) * 95.0) * 1.4;
+
+            float outerD = max(0.0, baseD);
+            float w1 = sin(angle * 6.0 + t * 2.1 + outerD * 9.0) * 0.032 * (0.6 + uMelt);
+            float w2 = cos(angle * 10.0 - t * 2.9 - outerD * 14.0) * 0.018 * (0.6 + uMelt);
+            float w3 = sin(angle * 4.0 - t * 1.4) * 0.024 * (0.5 + uMelt);
+            float warpedD = outerD + w1 + w2 + w3;
+
+            float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 54.0 - t * 3.8)), 7.0);
+            float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.3 + w3) * 42.0 - t * 2.9 + 1.5)), 6.0);
+            float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.7) * 68.0 - t * 4.6 + 3.1)), 8.0);
+
+            float radialEnv = exp(-outerD * 2.85) * smoothstep(0.0, 0.025, outerD);
+            float flicker = 0.9 + 0.1 * sin(t * 6.4 + angle * 3.0);
+
+            vec3 colA = mix(uIvory, uCore, clamp(outerD * 2.4, 0.0, 1.0));
+            vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(angle * 2.0 + t * 0.9 + outerD * 5.0), 0.0, 1.0));
+            vec3 colC = mix(uSecondary, uPrimary, clamp(outerD * 2.0, 0.0, 1.0));
+
+            vec3 waves = (
+              colA * ribbonA * 1.75 +
+              colB * ribbonB * 1.45 +
+              colC * ribbonC * 1.05 +
+              colB * 0.28 * exp(-outerD * 4.2)
+            ) * radialEnv * flicker * uCorona;
+
+            vec3 light = uIvory * borderLine * 1.35 + waves;
+            float edgeFade = 1.0 - smoothstep(0.76, 1.02, r);
+            light *= edgeFade;
+
+            vec3 finalCol = mix(light, vec3(0.0, 0.0, 0.0), insideMask);
+            float glowAlpha = clamp(length(light) * 0.92, 0.0, 0.98);
+            float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
+
+            if (finalAlpha < 0.004) discard;
+            gl_FragColor = vec4(finalCol, finalAlpha);
+          }
+        `,
+      }),
+    [palette, sing],
+  );
+
+  useFrame((clockState) => {
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (wavePlaneRef.current) {
+      const portalScale = sing.lensingRadius * (hot ? 1.07 : 1.0) * (1 + ex * 0.22 + audio * 0.09);
+      wavePlaneRef.current.scale.setScalar(portalScale);
+      const mat = wavePlaneRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial) {
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uAudio.value = audio;
+      }
+    }
+  });
+
+  return (
+    <mesh
+      ref={wavePlaneRef}
+      renderOrder={5}
+      material={waveMat}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        onHoverPortal(true);
+        fireSensory("detent");
+      }}
+      onPointerOut={() => onHoverPortal(false)}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClickPortal();
+      }}
+    >
+      <planeGeometry args={[2.75, 2.75]} />
+    </mesh>
   );
 }
 
@@ -1820,7 +1995,18 @@ export function KeySpiritCoreGroup({
       )}
 
       <group ref={hoverRootRef}>
-        {config.renderStyle === "geodesic-rift" ? (
+        {config.renderStyle === "pure-wave-rift" ? (
+          <PureWaveRiftAssembly
+            palette={palette}
+            sing={config.singularity}
+            explodeSpread={config.stage.explodeSpread}
+            explodeRef={explodeRef}
+            audioEnergyRef={audioEnergyRef}
+            hot={hovered === "nucleus"}
+            onClickPortal={() => handleOrganClick("nucleus")}
+            onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
+          />
+        ) : config.renderStyle === "geodesic-rift" ? (
           <>
             <GeodesicRiftAssembly
               palette={palette}

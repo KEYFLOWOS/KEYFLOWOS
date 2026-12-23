@@ -81,7 +81,11 @@ export interface KeyAvatarConstellationConfig {
   wireframeOpacity: number;
 }
 
-export type KeyAvatarRenderStyle = "geodesic-rift" | "singularity-door" | "electric-lotus";
+export type KeyAvatarRenderStyle =
+  | "geodesic-rift"
+  | "pure-wave-rift"
+  | "singularity-door"
+  | "electric-lotus";
 
 export interface KeyAvatarSingularityConfig {
   meltAmount: number;
@@ -145,7 +149,7 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "v4-5d-dimensional-rift",
+  presetId: "v2-lotus-spiral-sphere",
   renderStyle: "geodesic-rift",
   useCustomPalette: true,
   palette: {
@@ -194,7 +198,7 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   orbitals: {
     enabled: false,
     count: 3,
-    radius: 1.56,
+    radius: 1.62,
     tubeRadius: 0.0085,
     orbitSpeed: 0.85,
     sentinelRadius: 0.145,
@@ -229,67 +233,73 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
-    id: "v4-5d-dimensional-rift",
-    name: "Pure 5D Keyhole Rift",
-    tagline: "Pure brand solar-amber & electric-teal 5D Keyhole Rift in open space — zero dome, zero orbitals",
+    id: "v2-lotus-spiral-sphere",
+    name: "V2 — Volumetric 3D Lotus Spiral Sphere",
+    tagline: "Canonical 360° 3D hairline Lotus of Life + Spherical Seed of Life + Merkaba + luminous nodes + 3D Keyhole",
     config: DEFAULT_KEY_AVATAR_CONFIG,
   },
   {
-    id: "v3-magnetic-event-horizon",
-    name: "Version 3 — Magnetic Event Horizon",
-    tagline: "Swirling electric-cyan & molten-gold ferrofluid soul keyhole inside ray-traced 13-sphere crystal dome",
+    id: "v1-pure-5d-rift",
+    name: "V1 — Pure 5D Keyhole Rift",
+    tagline: "Minimalist pitch-black Keyhole Singularity with 7–8 concentric brand 5D harmonic standing waves",
     config: {
       ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "v3-magnetic-event-horizon",
+      presetId: "v1-pure-5d-rift",
+      renderStyle: "pure-wave-rift",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
+    },
+  },
+  {
+    id: "v3-sacred-rune-orbitals",
+    name: "V3 — 3 Sacred-Geometry Rune Orbitals",
+    tagline: "3 brand orbitals carrying 6 miniature 3D sacred-geometry rune medallions (Seed of Life, Merkaba, Sri Yantra)",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v3-sacred-rune-orbitals",
+      renderStyle: "geodesic-rift",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: true },
+    },
+  },
+  {
+    id: "v4-gargantua-vault-door",
+    name: "V4 — Gargantua 13-Sphere Vault Door",
+    tagline: "Swirling Solar-Amber & Electric-Teal magnetic black-hole keyhole inside ray-traced 13-sphere crystal dome",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v4-gargantua-vault-door",
       renderStyle: "singularity-door",
       dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: true },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
       useCustomPalette: true,
       palette: {
-        primary: "#ff9b2e",
-        secondary: "#14f0dc",
-        core: "#fff099",
-        ivory: "#f5feff",
-        dome: "#ffd899",
+        primary: "#ff7a1a",
+        secondary: "#14e6cc",
+        core: "#ffe074",
+        ivory: "#fff8eb",
+        dome: "#ffb870",
       },
       singularity: {
         meltAmount: 0.62,
-        coronaIntensity: 1.75,
+        coronaIntensity: 1.72,
         lensingRadius: 1.22,
         glassTintOpacity: 0.44,
       },
     },
   },
   {
-    id: "v1-direction1-gargantua",
-    name: "Version 1 — Gargantua Vault Door",
-    tagline: "Direction 1 to the T: warm solar-gold supernova keyhole inside 13-sphere crystal dome",
+    id: "v5-sovereign-penteract",
+    name: "V5 — Omniscient Sovereign Penteract",
+    tagline: "5D Penteract (32v/80e) · 18-Meridian Electric Lotus · 3 Orbitals (pairs with 360° Star-Sphere)",
     config: {
       ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "v1-direction1-gargantua",
-      renderStyle: "singularity-door",
-      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: true },
-      useCustomPalette: false,
-      palette: { ...MOOD_PALETTES.amber },
-      singularity: {
-        meltAmount: 0.42,
-        coronaIntensity: 1.55,
-        lensingRadius: 1.18,
-        glassTintOpacity: 0.46,
-      },
-    },
-  },
-  {
-    id: "electric-lotus-5d",
-    name: "Electric Lotus 5D",
-    tagline: "18-Meridian Electric Horn-Torus Lotus Dome · 5D Penteract · 3 Orbitals",
-    config: {
-      ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "electric-lotus-5d",
+      presetId: "v5-sovereign-penteract",
       renderStyle: "electric-lotus",
       dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: true },
       orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: true },
-      useCustomPalette: false,
-      palette: { ...MOOD_PALETTES.amber },
+      useCustomPalette: true,
+      palette: { ...DEFAULT_KEY_AVATAR_CONFIG.palette },
     },
   },
 ];
@@ -331,6 +341,7 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
         : d.presetId,
     renderStyle:
       partial.renderStyle === "geodesic-rift" ||
+      partial.renderStyle === "pure-wave-rift" ||
       partial.renderStyle === "electric-lotus" ||
       partial.renderStyle === "singularity-door"
         ? partial.renderStyle
