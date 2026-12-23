@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Plus, Trash2, Calendar, DollarSign, Clock, RefreshCw } from "lucide-react";
 import { listRetainers, getRetainerSummary, createRetainer, deleteRetainer } from "@/lib/retainers";
 import { useControlTowerData } from "../control-tower/components/use-control-tower-data";
 import { useConfirmDialog } from "@/components/ui/use-confirm-dialog";
 import { showRefusal } from "@/lib/failure-kit";
+import { SplitPayerDuesPanel } from "./split-payer-dues-panel";
 
 interface Retainer {
   id: string;
@@ -37,7 +38,7 @@ export default function RetainersPage() {
     rolloverHours: false,
   });
 
-  async function loadData() {
+  const loadData = useCallback(async () => {
     if (!businessId) return;
     setLoading(true);
     const [rRes, sRes] = await Promise.all([
@@ -47,12 +48,14 @@ export default function RetainersPage() {
     if (rRes.data) setRetainers(rRes.data);
     if (sRes.data) setSummary(sRes.data);
     setLoading(false);
-  }
+  }, [businessId]);
 
   useEffect(() => {
     if (!businessId) return;
-    queueMicrotask(loadData);
-  }, [businessId]);
+    queueMicrotask(() => {
+      void loadData();
+    });
+  }, [businessId, loadData]);
 
   async function handleCreate() {
     if (!businessId) return;
@@ -160,6 +163,7 @@ export default function RetainersPage() {
           </div>
         )}
       </div>
+      <SplitPayerDuesPanel />
       {confirmDialog}
     </div>
   );
