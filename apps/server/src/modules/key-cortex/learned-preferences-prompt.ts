@@ -10,6 +10,7 @@ import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { selectThompsonVariant } from './implicit-signal-learning';
+import { formatSkillsVaultSummary } from '../../core/ai/skills-vault.loader';
 
 export interface LearnedPreferenceRow {
   valueKey: string;
@@ -68,32 +69,117 @@ export function formatLearnedPreferencesBlock(rows: LearnedPreferenceRow[]): str
   ].join('\n');
 }
 
+/**
+ * Wave D3 — Compact, strictly privacy-safe KEY Operational Pulse block.
+ * Reads ONLY non-financial metadata (top 3 active AiGoal titles, pending proposal count,
+ * and cached local `.agents/skills` vault summary) so KEY is aware of its active goals,
+ * approval queue depth, and installed skills on every live authenticated turn.
+ */
+interface OperationalPulsePrismaLike {
+  aiGoal?: {
+    findMany?: (args: unknown) => Promise<Array<{ title: string; priority?: number }>>;
+  };
+  keyActionProposal?: {
+    count?: (args: unknown) => Promise<number>;
+  };
+}
+
+export async function loadKeyOperationalPulseBlock(
+  prismaClient: OperationalPulsePrismaLike | null | undefined,
+  businessId?: string | null,
+): Promise<string> {
+  if (!businessId) return '';
+  const pulseLines: string[] = [];
+
+  try {
+    if (typeof prismaClient?.aiGoal?.findMany === 'function') {
+      const goals = await prismaClient.aiGoal.findMany({
+        where: { businessId, status: { in: ['ACTIVE', 'PLANNED', 'IN_PROGRESS'] } },
+        orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
+        take: 3,
+        select: { title: true, priority: true },
+      });
+      if (Array.isArray(goals) && goals.length > 0) {
+        pulseLines.push(
+          `- Active business goals: ${goals.map((g) => g.title.trim().slice(0, 90)).join(' | ')}`,
+        );
+      }
+    }
+  } catch {
+    // non-fatal
+  }
+
+  try {
+    if (typeof prismaClient?.keyActionProposal?.count === 'function') {
+      const pendingCount = await prismaClient.keyActionProposal.count({
+        where: { businessId, status: 'PENDING' },
+      });
+      if (typeof pendingCount === 'number' && pendingCount > 0) {
+        pulseLines.push(
+          `- Pending action approvals awaiting review: ${pendingCount} (surface when relevant; never auto-execute without approval)`,
+        );
+      }
+    }
+  } catch {
+    // non-fatal
+  }
+
+  const skillsSummary = formatSkillsVaultSummary();
+  if (skillsSummary) {
+    pulseLines.push(`- ${skillsSummary}`);
+  }
+
+  if (pulseLines.length === 0) return '';
+  return [
+    '=== KEY LIVE OPERATIONAL PULSE ===',
+    ...pulseLines,
+    '==================================',
+  ].join('\n');
+}
+
 export async function loadLearnedPreferencesBlock(
   prismaClient: any,
   businessId?: string | null,
 ): Promise<string> {
-  if (!businessId || !prismaClient?.valueConstraint?.findMany) return '';
-  try {
-    const rows: LearnedPreferenceRow[] = await prismaClient.valueConstraint.findMany({
-      where: {
-        businessId,
-        weight: { gte: MIN_PROMPT_WEIGHT },
-        source: { not: 'compounding_dismissed' },
-      },
-      orderBy: [{ weight: 'desc' }, { evidenceCount: 'desc' }],
-      take: MAX_PROMPT_PREFERENCES,
-      select: {
-        valueKey: true,
-        weight: true,
-        evidenceCount: true,
-        source: true,
-        examples: true,
-      },
-    });
-    return formatLearnedPreferencesBlock(rows);
-  } catch (__nfErr) { __kfNfLogger.warn(`[learned-preferences-prompt] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
-    return '';
+  if (!businessId) return '';
+  const sections: string[] = [];
+
+  if (prismaClient?.valueConstraint?.findMany) {
+    try {
+      const rows: LearnedPreferenceRow[] = await prismaClient.valueConstraint.findMany({
+        where: {
+          businessId,
+          weight: { gte: MIN_PROMPT_WEIGHT },
+          source: { not: 'compounding_dismissed' },
+        },
+        orderBy: [{ weight: 'desc' }, { evidenceCount: 'desc' }],
+        take: MAX_PROMPT_PREFERENCES,
+        select: {
+          valueKey: true,
+          weight: true,
+          evidenceCount: true,
+          source: true,
+          examples: true,
+        },
+      });
+      const prefBlock = formatLearnedPreferencesBlock(rows);
+      if (prefBlock) sections.push(prefBlock);
+    } catch (__nfErr) {
+      __kfNfLogger.warn(`[learned-preferences-prompt] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
+    }
   }
+
+  // Only append live operational pulse when at least one operational Prisma delegate exists
+  // (preserves minimal test mocks that only stub `valueConstraint`).
+  if (
+    typeof prismaClient?.aiGoal?.findMany === 'function' ||
+    typeof prismaClient?.keyActionProposal?.count === 'function'
+  ) {
+    const pulse = await loadKeyOperationalPulseBlock(prismaClient, businessId);
+    if (pulse) sections.push(pulse);
+  }
+
+  return sections.join('\n\n');
 }
 
 export async function selectActivePromptVariantForBusiness(
