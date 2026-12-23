@@ -1317,11 +1317,218 @@ function CelestialAstrolabeAssembly({
 }
 
 /**
- * Image 2 — Crystal Geodesic 5D Rift:
- * Exact 3D recreation of the approved translucent crystal geodesic fullerene dome
- * encasing a pristine inner optical-glass spheroid, layered flickering ultraviolet-gold,
- * ivory & electric-teal 5D dimensional waves, pitch-black Keyhole Singularity, and
- * 6 symmetrical outer starlight motes.
+ * Builds a single merged BufferGeometry for a true 3D Buckminsterfullerene (Truncated Icosahedron:
+ * 12 pentagons + 20 hexagons, 60 vertices, 90 great-circle curved struts) with flared liquid-glass
+ * Y-junctions at every vertex. Renders in 1 draw call with zero triangular wireframe sticks!
+ */
+function buildFullereneLiquidGlassDomeGeometry(radius: number): THREE.BufferGeometry {
+  // 1. Exact 12 unit icosahedron vertices
+  const icoVerts: THREE.Vector3[] = [];
+  const raw: [number, number, number][] = [
+    [0, 1, PHI], [0, -1, PHI], [0, 1, -PHI], [0, -1, -PHI],
+    [1, PHI, 0], [-1, PHI, 0], [1, -PHI, 0], [-1, -PHI, 0],
+    [PHI, 0, 1], [-PHI, 0, 1], [PHI, 0, -1], [-PHI, 0, -1],
+  ];
+  for (const [x, y, z] of raw) {
+    icoVerts.push(new THREE.Vector3(x, y, z).normalize());
+  }
+
+  // 2. Exact 60 truncated-icosahedron vertices (trisecting all 30 directed icosahedron edges)
+  const c60Verts: THREE.Vector3[] = [];
+  for (let i = 0; i < icoVerts.length; i += 1) {
+    for (let j = 0; j < icoVerts.length; j += 1) {
+      if (i === j) continue;
+      if (icoVerts[i].distanceTo(icoVerts[j]) < 1.15) {
+        const p = icoVerts[i]
+          .clone()
+          .multiplyScalar(2 / 3)
+          .addScaledVector(icoVerts[j], 1 / 3)
+          .normalize()
+          .multiplyScalar(radius);
+        c60Verts.push(p);
+      }
+    }
+  }
+
+  // 3. Exact 90 equal-length edges of the truncated icosahedron (12 pentagons + 20 hexagons)
+  const edges: [THREE.Vector3, THREE.Vector3][] = [];
+  const maxEdgeLen = radius * 0.44;
+  for (let i = 0; i < c60Verts.length; i += 1) {
+    for (let j = i + 1; j < c60Verts.length; j += 1) {
+      if (c60Verts[i].distanceTo(c60Verts[j]) < maxEdgeLen) {
+        edges.push([c60Verts[i], c60Verts[j]]);
+      }
+    }
+  }
+
+  // 4. Sweep curved great-circle liquid-glass tubes with flared Y-junction ends into 1 merged geometry
+  const tubularSegs = 8;
+  const radialSegs = 8;
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const indices: number[] = [];
+
+  const P = new THREE.Vector3();
+  const T = new THREE.Vector3();
+  const N = new THREE.Vector3();
+  const B = new THREE.Vector3();
+  const nextP = new THREE.Vector3();
+  const vNorm = new THREE.Vector3();
+  const vPos = new THREE.Vector3();
+
+  let vertexOffset = 0;
+  const stride = radialSegs + 1;
+
+  for (const [a, b] of edges) {
+    for (let i = 0; i <= tubularSegs; i += 1) {
+      const u = i / tubularSegs;
+      P.lerpVectors(a, b, u).normalize().multiplyScalar(radius);
+      const uNext = Math.min(1, u + 0.02);
+      const uPrev = Math.max(0, u - 0.02);
+      nextP.lerpVectors(a, b, uNext).normalize().multiplyScalar(radius);
+      T.lerpVectors(a, b, uPrev).normalize().multiplyScalar(radius);
+      T.subVectors(nextP, T).normalize();
+
+      // Outward spherical normal as frame normal => zero Frenet twist along the dome!
+      N.copy(P).normalize();
+      B.crossVectors(T, N).normalize();
+      N.crossVectors(B, T).normalize();
+
+      // Organic liquid-glass flare at the 3-way hexagonal/pentagonal vertex junctions
+      const endFlare = Math.pow(Math.abs(u * 2 - 1), 2.4);
+      const rTube = 0.023 + 0.024 * endFlare;
+
+      for (let j = 0; j <= radialSegs; j += 1) {
+        const angle = (j / radialSegs) * Math.PI * 2;
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
+        vNorm.set(
+          cosA * N.x + sinA * B.x,
+          cosA * N.y + sinA * B.y,
+          cosA * N.z + sinA * B.z,
+        ).normalize();
+        vPos.copy(P).addScaledVector(vNorm, rTube);
+        positions.push(vPos.x, vPos.y, vPos.z);
+        normals.push(vNorm.x, vNorm.y, vNorm.z);
+      }
+    }
+
+    for (let i = 0; i < tubularSegs; i += 1) {
+      for (let j = 0; j < radialSegs; j += 1) {
+        const i0 = vertexOffset + i * stride + j;
+        const i1 = vertexOffset + (i + 1) * stride + j;
+        const i2 = vertexOffset + (i + 1) * stride + (j + 1);
+        const i3 = vertexOffset + i * stride + (j + 1);
+        indices.push(i0, i1, i3);
+        indices.push(i1, i2, i3);
+      }
+    }
+
+    vertexOffset += (tubularSegs + 1) * stride;
+  }
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  geom.setIndex(indices);
+  return geom;
+}
+
+/**
+ * 3D Volumetric Undulating 5D Dimensional-Wave Shell Shader (NO 2D billboarding!):
+ * Concentric flickering 5D standing-wave ribbons hugging the 3D revolved Keyhole Singularity
+ * in ultraviolet-gold, sunlit ivory & electric teal, rotatable 360° on all axes.
+ */
+function create3DDimensionalWaveShellMaterial(
+  palette: KeyAvatarPaletteConfig,
+  sing: KeyAvatarSingularityConfig,
+  layerPhase: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+      uCore: { value: new THREE.Color(palette.core) },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uMelt: { value: sing.meltAmount },
+      uCorona: { value: sing.coronaIntensity },
+      uPhase: { value: layerPhase },
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform float uMelt;
+      uniform float uPhase;
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        float t = uTime * (1.0 + uAudio * 1.1);
+        vec3 d = normalize(position + vec3(0.0001));
+        float az = atan(d.z, d.x);
+        float el = asin(clamp(d.y, -1.0, 1.0));
+        // True 3D harmonic wave displacement rippling around the 3D keyhole
+        float w1 = sin(az * 6.0 + el * 4.0 + t * 2.1 + uPhase) * 0.042 * (0.55 + uMelt);
+        float w2 = cos(az * 10.0 - el * 6.0 - t * 2.8 - uPhase) * 0.024 * (0.55 + uMelt);
+        vec3 displaced = position + d * (w1 + w2);
+        vLocalPos = displaced;
+        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      uniform float uPhase;
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+
+      void main() {
+        vec3 d = normalize(vLocalPos + vec3(0.0001));
+        float az = atan(d.z, d.x);
+        float el = asin(clamp(d.y, -1.0, 1.0));
+        float t = uTime * (1.0 + uAudio * 1.2);
+
+        float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
+        // Limb-brightened 3D wave contour so concentric ribbons frame the 3D keyhole from EVERY angle!
+        float limb = pow(1.0 - ndv, 1.65);
+
+        float rippleA = pow(max(0.0, 0.5 + 0.5 * cos(el * 14.0 + sin(az * 6.0 + t * 2.2 + uPhase) * 2.2 - t * 3.4)), 6.0);
+        float rippleB = pow(max(0.0, 0.5 + 0.5 * cos(az * 12.0 - cos(el * 6.0 - t * 1.8) * 1.9 + t * 2.6 + uPhase)), 5.0);
+        float flicker = 0.88 + 0.12 * sin(t * 6.5 + az * 3.0 + uPhase);
+
+        vec3 colA = mix(uIvory, uCore, clamp(0.45 + 0.45 * sin(el * 3.0 + t), 0.0, 1.0));
+        vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.9 + uPhase), 0.0, 1.0));
+        vec3 col = (colA * rippleA * 1.55 + colB * rippleB * 1.35 + colB * 0.25) * (0.35 + limb * 1.45) * flicker * uCorona;
+        float alpha = clamp((rippleA * 0.55 + rippleB * 0.45 + 0.06) * (0.25 + limb * 0.85), 0.0, 0.88);
+        if (alpha < 0.004) discard;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+}
+
+/**
+ * P1 — Crystal Geodesic 5D Rift (True 360° 3D Edition):
+ *  - Center: Vertically-revolved 3D rounded pitch-black Keyhole Singularity (zero billboarding!)
+ *  - Inner 5D Field: 3 nested 3D undulating ultraviolet-gold, ivory & electric-teal wave shells
+ *  - Central Spheroid: Pristine refractive optical-glass crystal sphere
+ *  - Outer Dome: True 90-edge Hexagonal/Pentagonal Buckminsterfullerene curved liquid-glass cage
+ *  - Outer Motes: 6 symmetrical floating starlight points
  */
 function CrystalGeodesicRiftAssembly({
   palette,
@@ -1335,163 +1542,69 @@ function CrystalGeodesicRiftAssembly({
 }: Omit<ExtendedEditionProps, "style">) {
   const outerCageRef = useRef<THREE.Group | null>(null);
   const innerGlassRef = useRef<THREE.Mesh | null>(null);
-  const wavePlaneRef = useRef<THREE.Mesh | null>(null);
+  const waveGroupRef = useRef<THREE.Group | null>(null);
   const motesRef = useRef<THREE.Group | null>(null);
 
-  // Extract unique geodesic edges & vertices from a subdivided icosahedron (true 3D fullerene dome!)
-  const { cageEdges, cageVerts, outerMotes } = useMemo(() => {
-    const ico = new THREE.IcosahedronGeometry(1.62, 1);
-    const posAttr = ico.attributes.position;
-    const vertMap = new Map<string, THREE.Vector3>();
-    const edgeMap = new Map<string, [THREE.Vector3, THREE.Vector3]>();
+  const fullereneGeom = useMemo(() => buildFullereneLiquidGlassDomeGeometry(1.62), []);
 
-    const keyOf = (v: THREE.Vector3) => `${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}`;
-    const getVert = (idx: number) => {
-      const v = new THREE.Vector3(posAttr.getX(idx), posAttr.getY(idx), posAttr.getZ(idx));
-      const k = keyOf(v);
-      const existing = vertMap.get(k);
-      if (existing) return existing;
-      vertMap.set(k, v);
-      return v;
-    };
-
-    for (let i = 0; i < posAttr.count; i += 3) {
-      const a = getVert(i);
-      const b = getVert(i + 1);
-      const c = getVert(i + 2);
-      const pairs: [THREE.Vector3, THREE.Vector3][] = [
-        [a, b],
-        [b, c],
-        [c, a],
-      ];
-      for (const [p, q] of pairs) {
-        const ka = keyOf(p);
-        const kb = keyOf(q);
-        const ek = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
-        if (!edgeMap.has(ek)) edgeMap.set(ek, [p, q]);
-      }
-    }
-    ico.dispose();
-
-    const motes: [number, number, number][] = [
+  const outerMotes = useMemo<[number, number, number][]>(
+    () => [
       [0, 2.22, 0],
       [0, -2.22, 0],
       [2.12, 0.55, 0.25],
       [-2.12, 0.55, -0.25],
       [1.95, -0.95, -0.35],
       [-1.95, -0.95, 0.35],
-    ];
+    ],
+    [],
+  );
 
-    return {
-      cageEdges: Array.from(edgeMap.values()),
-      cageVerts: Array.from(vertMap.values()),
-      outerMotes: motes,
-    };
-  }, []);
+  const waveShellMatA = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 0), [palette, sing]);
+  const waveShellMatB = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 2.1), [palette, sing]);
+  const waveShellMatC = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 4.2), [palette, sing]);
 
-  // Layered flickering 5D dimensional-wave keyhole shader (ultraviolet-gold, ivory & electric-teal)
-  const waveMat = useMemo(
+  // Liquid-glass shader for the sculpted hexagonal/pentagonal fullerene cage
+  const liquidGlassCageMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
-        side: THREE.FrontSide,
         uniforms: {
-          uTime: { value: 0 },
-          uPrimary: { value: new THREE.Color(palette.primary) },
-          uSecondary: { value: new THREE.Color(palette.secondary) },
-          uCore: { value: new THREE.Color(palette.core) },
           uIvory: { value: new THREE.Color(palette.ivory) },
-          uMelt: { value: sing.meltAmount },
-          uCorona: { value: sing.coronaIntensity },
-          uAudio: { value: 0 },
+          uDome: { value: new THREE.Color(palette.dome) },
+          uSecondary: { value: new THREE.Color(palette.secondary) },
         },
         vertexShader: `
-          varying vec2 vUv;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
           void main() {
-            vUv = uv;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vNormal = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
           }
         `,
         fragmentShader: `
-          uniform float uTime;
-          uniform vec3 uPrimary;
-          uniform vec3 uSecondary;
-          uniform vec3 uCore;
           uniform vec3 uIvory;
-          uniform float uMelt;
-          uniform float uCorona;
-          uniform float uAudio;
-          varying vec2 vUv;
-
-          float smin(float a, float b, float k) {
-            float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
-            return mix(b, a, h) - k * h * (1.0 - h);
-          }
-
-          float sdTrapezoid(vec2 p, float r1, float r2, float he) {
-            vec2 k1 = vec2(r2, he);
-            vec2 k2 = vec2(r2 - r1, 2.0 * he);
-            p.x = abs(p.x);
-            vec2 ca = vec2(p.x - min(p.x, (p.y < 0.0) ? r1 : r2), abs(p.y) - he);
-            vec2 cb = p - k1 + k2 * clamp(dot(k1 - p, k2) / dot(k2, k2), 0.0, 1.0);
-            float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
-            return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
-          }
-
-          float sdKeyhole(vec2 p) {
-            float head = length(p - vec2(0.0, 0.16)) - 0.19;
-            float stem = sdTrapezoid(p - vec2(0.0, -0.16), 0.145, 0.078, 0.245);
-            return smin(head, stem, 0.036);
-          }
-
+          uniform vec3 uDome;
+          uniform vec3 uSecondary;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
           void main() {
-            vec2 p = (vUv - 0.5) * 2.25;
-            float r = length(p);
-            float angle = atan(p.y, p.x);
-            float t = uTime * (1.0 + uAudio * 1.2);
-
-            float baseD = sdKeyhole(p);
-            float insideMask = 1.0 - smoothstep(-0.008, 0.006, baseD);
-            float borderLine = exp(-abs(baseD) * 95.0) * 1.45;
-
-            float outerD = max(0.0, baseD);
-            float w1 = sin(angle * 6.0 + t * 2.1 + outerD * 9.0) * 0.032 * (0.6 + uMelt);
-            float w2 = cos(angle * 10.0 - t * 2.9 - outerD * 14.0) * 0.018 * (0.6 + uMelt);
-            float w3 = sin(angle * 4.0 - t * 1.4) * 0.024 * (0.5 + uMelt);
-            float warpedD = outerD + w1 + w2 + w3;
-
-            float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 54.0 - t * 3.8)), 7.0);
-            float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.3 + w3) * 42.0 - t * 2.9 + 1.5)), 6.0);
-            float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.7) * 68.0 - t * 4.6 + 3.1)), 8.0);
-
-            float radialEnv = exp(-outerD * 3.1) * smoothstep(0.0, 0.02, outerD);
-            float flicker = 0.9 + 0.1 * sin(t * 6.4 + angle * 3.0);
-
-            vec3 colA = mix(uIvory, uCore, clamp(outerD * 2.4, 0.0, 1.0));
-            vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(angle * 2.0 + t * 0.9 + outerD * 5.0), 0.0, 1.0));
-            vec3 colC = mix(uSecondary, uPrimary, clamp(outerD * 2.0, 0.0, 1.0));
-
-            vec3 waves = (
-              colA * ribbonA * 1.85 +
-              colB * ribbonB * 1.5 +
-              colC * ribbonC * 1.1 +
-              colB * 0.3 * exp(-outerD * 4.2)
-            ) * radialEnv * flicker * uCorona;
-
-            vec3 light = uIvory * borderLine * 1.4 + waves;
-            float edgeFade = 1.0 - smoothstep(0.68, 0.96, r);
-            light *= edgeFade;
-
-            vec3 finalCol = mix(light, vec3(0.0, 0.0, 0.0), insideMask);
-            float glowAlpha = clamp(length(light) * 0.94, 0.0, 0.98);
-            float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
-            if (finalAlpha < 0.004) discard;
-            gl_FragColor = vec4(finalCol, finalAlpha);
+            vec3 n = normalize(vNormal);
+            vec3 v = normalize(vViewDir);
+            float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
+            float fresnel = pow(1.0 - ndv, 2.2);
+            vec3 l1 = normalize(vec3(0.25, 0.9, 0.45));
+            float spec = pow(max(0.0, dot(n, normalize(l1 + v))), 36.0);
+            // Dark smoky crystal body + crisp bright liquid-glass specular edges
+            vec3 col = mix(vec3(0.08, 0.1, 0.14), uDome, fresnel * 0.85) + uIvory * spec * 1.4 + uSecondary * fresnel * 0.18;
+            float alpha = clamp(0.36 + fresnel * 0.52 + spec * 0.4, 0.0, 0.92);
+            gl_FragColor = vec4(col, alpha);
           }
         `,
       }),
-    [palette, sing],
+    [palette.ivory, palette.dome, palette.secondary],
   );
 
   // Pristine dark-refraction optical glass shader for inner spheroid & outer dome shell
@@ -1532,7 +1645,7 @@ function CrystalGeodesicRiftAssembly({
             float spec1 = pow(max(0.0, dot(n, normalize(l1 + v))), 56.0);
             float spec2 = pow(max(0.0, dot(n, normalize(l2 + v))), 28.0);
             vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.85 + spec1, 0.0, 1.0)) + uSecondary * spec2 * 0.35;
-            float alpha = clamp(fresnel * 0.55 + spec1 * 0.65 + spec2 * 0.18 + 0.02, 0.0, 0.72);
+            float alpha = clamp(fresnel * 0.52 + spec1 * 0.62 + spec2 * 0.16 + 0.015, 0.0, 0.68);
             gl_FragColor = vec4(col, alpha);
           }
         `,
@@ -1546,82 +1659,73 @@ function CrystalGeodesicRiftAssembly({
     const ex = explodeRef.current * explodeSpread;
     const audio = audioEnergyRef.current;
 
-    if (wavePlaneRef.current) {
-      wavePlaneRef.current.quaternion.copy(clockState.camera.quaternion);
-      wavePlaneRef.current.scale.setScalar(sing.lensingRadius * (hot ? 1.07 : 1.0) * (1 + ex * 0.16 + audio * 0.08));
-      const mat = wavePlaneRef.current.material;
-      if (mat instanceof THREE.ShaderMaterial) {
-        mat.uniforms.uTime.value = t;
-        mat.uniforms.uAudio.value = audio;
-      }
+    if (waveGroupRef.current) {
+      waveGroupRef.current.rotation.y = t * 0.16;
+      waveGroupRef.current.rotation.z = Math.sin(t * 0.22) * 0.1;
+      waveGroupRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.2 + audio * 0.08));
+      waveGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
     }
 
     if (innerGlassRef.current) {
       innerGlassRef.current.rotation.y = -t * 0.1;
-      innerGlassRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.28));
+      innerGlassRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.3));
     }
 
     if (outerCageRef.current) {
-      outerCageRef.current.rotation.y = t * 0.14;
-      outerCageRef.current.rotation.x = Math.sin(t * 0.18) * 0.12;
-      outerCageRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.46));
+      outerCageRef.current.rotation.y = t * 0.12;
+      outerCageRef.current.rotation.x = Math.sin(t * 0.16) * 0.1;
+      outerCageRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.48));
     }
 
     if (motesRef.current) {
       motesRef.current.rotation.y = -t * 0.06;
-      motesRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.55));
+      motesRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.58));
     }
   });
 
   return (
     <group>
-      {/* 1. EPICENTER: Pitch-Black Keyhole + Flickering 5D Dimensional Waves */}
-      <mesh
-        ref={wavePlaneRef}
-        renderOrder={4}
-        material={waveMat}
-        onPointerOver={(e) => {
-          e.stopPropagation();
-          onHoverPortal(true);
-          fireSensory("detent");
-        }}
-        onPointerOut={() => onHoverPortal(false)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onClickPortal();
-        }}
-      >
-        <planeGeometry args={[2.1, 2.1]} />
-      </mesh>
+      {/* 1. EPICENTER: True 3D Vertically-Revolved Pitch-Black Keyhole Singularity (360° rotatable!) */}
+      <RevolvedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius * 0.96}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
 
-      {/* 2. CENTRAL OPTICAL-GLASS SPHEROID */}
+      {/* 2. LAYERED 3D FLICKERING 5D DIMENSIONAL WAVE SHELLS (Ultraviolet-gold, ivory & electric-teal) */}
+      <group ref={waveGroupRef}>
+        <mesh material={waveShellMatA}>
+          <sphereGeometry args={[0.58, 48, 48]} />
+        </mesh>
+        <mesh rotation={[0.4, 1.1, 0.2]} material={waveShellMatB}>
+          <sphereGeometry args={[0.74, 48, 48]} />
+        </mesh>
+        <mesh rotation={[-0.5, 2.2, -0.3]} material={waveShellMatC}>
+          <sphereGeometry args={[0.9, 48, 48]} />
+        </mesh>
+      </group>
+
+      {/* 3. CENTRAL PRISTINE OPTICAL-GLASS SPHEROID */}
       <mesh ref={innerGlassRef} material={opticalGlassMat}>
         <sphereGeometry args={[1.04, 56, 56]} />
       </mesh>
 
-      {/* 3. OUTER TRANSLUCENT GEODESIC CRYSTAL GLASS DOME (Fullerene Struts + Liquid-Glass Joints + Shell) */}
+      {/* 4. OUTER TRUE HEXAGONAL/PENTAGONAL BUCKMINSTERFULLERENE LIQUID-GLASS DOME */}
       <group ref={outerCageRef}>
-        <LatticeStruts edges={cageEdges} radius={0.028} color="#d8e2ee" emissiveIntensity={0.35} opacity={0.44} />
-        {cageVerts.map((v, idx) => (
-          <mesh key={idx} position={[v.x, v.y, v.z]}>
-            <sphereGeometry args={[0.044, 10, 10]} />
-            <meshPhysicalMaterial
-              color="#e2e8f0"
-              roughness={0.08}
-              metalness={0.15}
-              transparent
-              opacity={0.55}
-              clearcoat={1}
-              clearcoatRoughness={0.05}
-            />
-          </mesh>
-        ))}
+        <mesh geometry={fullereneGeom} material={liquidGlassCageMat} />
         <mesh material={opticalGlassMat}>
           <sphereGeometry args={[1.64, 56, 56]} />
         </mesh>
       </group>
 
-      {/* 4. 6 SYMMETRICAL OUTER STARLIGHT MOTES */}
+      {/* 5. 6 SYMMETRICAL OUTER STARLIGHT MOTES */}
       <group ref={motesRef}>
         {outerMotes.map(([x, y, z], idx) => (
           <mesh key={idx} position={[x, y, z]}>
