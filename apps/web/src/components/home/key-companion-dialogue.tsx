@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ChevronDown, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Maximize2, Minimize2, Volume2, VolumeX, X } from "lucide-react";
 import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
+import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
+import type { KeyOrganId } from "@/components/ui/key-hologram-3d";
 import {
   SPRING_PRESETS,
   normalizedPanFromClientX,
@@ -40,6 +42,7 @@ const SHADE_THRESHOLD = 42;
  */
 export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) {
   const [open, setOpen] = useState(false);
+  const [exploded, setExploded] = useState(false);
   const [dragY, setDragY] = useState(0);
   const soundEnabled = useSensorySoundEnabled();
   const volume = useSensoryVolume();
@@ -223,8 +226,21 @@ export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) 
               className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 h-32 w-64 rounded-full bg-[radial-gradient(circle,hsl(24_95%_55%/0.26),transparent_70%)] blur-2xl"
             />
 
-            {/* Centered High-Definition 4D Holographic KEY AI-NPC + Dismiss */}
+            {/* Centered High-Definition 4D Holographic KEY AI-NPC + Explode/Retain + Dismiss */}
             <div className="relative flex flex-col items-center text-center mb-3.5">
+              <button
+                type="button"
+                onClick={() => {
+                  fireSensory("rune");
+                  setExploded((prev) => !prev);
+                }}
+                className="absolute top-0 left-0 flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(24_95%_62%)] hover:text-white active:scale-95 transition-all"
+              >
+                {exploded
+                  ? <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  : <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />}
+              </button>
+
               <button
                 type="button"
                 onClick={() => {
@@ -239,9 +255,20 @@ export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) 
               <motion.div
                 animate={{ y: [0, -4, 0] }}
                 transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-                className="mb-2 flex h-36 w-36 items-center justify-center rounded-full border border-[hsl(24_95%_55%/0.22)] bg-[radial-gradient(circle,hsl(20_14%_6%/0.95),hsl(20_14%_3%/0.98))] shadow-[0_0_40px_-8px_rgba(249,115,22,0.45)]"
+                className="mb-2 flex h-48 w-48 items-center justify-center rounded-full border border-[hsl(24_95%_55%/0.25)] bg-[radial-gradient(circle,hsl(20_14%_6%/0.96),hsl(20_14%_3%/0.99))] shadow-[0_0_48px_-8px_rgba(249,115,22,0.5)]"
               >
-                <KeyHologramEntity size={136} state="listening" mood="amber" interactive />
+                <KeyHologram3DLazy
+                  size={188}
+                  state={exploded ? "thinking" : "listening"}
+                  mood="amber"
+                  enableZoom
+                  exploded={exploded}
+                  onSelectOrgan={(organ: KeyOrganId) => {
+                    if (organ === "nucleus") {
+                      setExploded((prev) => !prev);
+                    }
+                  }}
+                />
               </motion.div>
 
               <p className="text-xs font-mono uppercase tracking-[0.22em] text-[hsl(24_95%_62%)]">
