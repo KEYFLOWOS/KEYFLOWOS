@@ -1505,14 +1505,14 @@ function create3DDimensionalWaveShellMaterial(
         // Limb-brightened 3D wave contour so concentric ribbons frame the 3D keyhole from EVERY angle!
         float limb = pow(1.0 - ndv, 1.65);
 
-        float rippleA = pow(max(0.0, 0.5 + 0.5 * cos(el * 14.0 + sin(az * 6.0 + t * 2.2 + uPhase) * 2.2 - t * 3.4)), 6.0);
-        float rippleB = pow(max(0.0, 0.5 + 0.5 * cos(az * 12.0 - cos(el * 6.0 - t * 1.8) * 1.9 + t * 2.6 + uPhase)), 5.0);
-        float flicker = 0.88 + 0.12 * sin(t * 6.5 + az * 3.0 + uPhase);
+        float rippleA = pow(max(0.0, 0.5 + 0.5 * cos(el * 9.0 + sin(az * 6.0 + t * 2.0 + uPhase) * 1.9 - t * 3.0)), 12.0);
+        float rippleB = pow(max(0.0, 0.5 + 0.5 * cos(az * 8.0 - cos(el * 6.0 - t * 1.7) * 1.7 + t * 2.4 + uPhase)), 11.0);
+        float flicker = 0.9 + 0.1 * sin(t * 6.0 + az * 3.0 + uPhase);
 
         vec3 colA = mix(uIvory, uCore, clamp(0.45 + 0.45 * sin(el * 3.0 + t), 0.0, 1.0));
         vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.9 + uPhase), 0.0, 1.0));
-        vec3 col = (colA * rippleA * 1.55 + colB * rippleB * 1.35 + colB * 0.25) * (0.35 + limb * 1.45) * flicker * uCorona;
-        float alpha = clamp((rippleA * 0.55 + rippleB * 0.45 + 0.06) * (0.25 + limb * 0.85), 0.0, 0.88);
+        vec3 col = (colA * rippleA * 1.75 + colB * rippleB * 1.55) * (0.35 + limb * 1.45) * flicker * uCorona;
+        float alpha = clamp((rippleA * 0.65 + rippleB * 0.55) * (0.25 + limb * 0.85), 0.0, 0.9);
         if (alpha < 0.004) discard;
         gl_FragColor = vec4(col, alpha);
       }

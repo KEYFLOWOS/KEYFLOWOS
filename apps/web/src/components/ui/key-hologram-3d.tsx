@@ -898,27 +898,28 @@ function PureWaveRiftAssembly({
             if (outsideMask < 0.004) discard;
 
             float outerD = max(0.0, baseD);
-            float w1 = sin(angle * 6.0 + t * 2.1 + outerD * 9.0) * 0.032 * (0.6 + uMelt);
-            float w2 = cos(angle * 10.0 - t * 2.9 - outerD * 14.0) * 0.018 * (0.6 + uMelt);
-            float w3 = sin(angle * 4.0 - t * 1.4) * 0.024 * (0.5 + uMelt);
+            float w1 = sin(angle * 6.0 + t * 2.0 + outerD * 7.5) * 0.036 * (0.6 + uMelt);
+            float w2 = cos(angle * 10.0 - t * 2.6 - outerD * 11.0) * 0.02 * (0.6 + uMelt);
+            float w3 = sin(angle * 4.0 - t * 1.3) * 0.024 * (0.5 + uMelt);
             float warpedD = outerD + w1 + w2 + w3;
 
-            float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 54.0 - t * 3.8)), 7.0);
-            float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.3 + w3) * 42.0 - t * 2.9 + 1.5)), 6.0);
-            float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.7) * 68.0 - t * 4.6 + 3.1)), 8.0);
+            // Wider ring spacing + razor-sharp exponents = crisp breathing negative space between moving lines
+            float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 32.0 - t * 3.4)), 14.0);
+            float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.25 + w3) * 24.0 - t * 2.6 + 1.5)), 13.0);
+            float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.5) * 40.0 - t * 4.0 + 3.1)), 16.0);
 
-            float radialEnv = exp(-outerD * 2.85) * outsideMask;
-            float flicker = 0.9 + 0.1 * sin(t * 6.4 + angle * 3.0);
+            float radialEnv = exp(-outerD * 2.55) * outsideMask;
+            float flicker = 0.92 + 0.08 * sin(t * 6.0 + angle * 3.0);
 
             vec3 colA = mix(uIvory, uCore, clamp(outerD * 2.4, 0.0, 1.0));
             vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(angle * 2.0 + t * 0.9 + outerD * 5.0), 0.0, 1.0));
             vec3 colC = mix(uSecondary, uPrimary, clamp(outerD * 2.0, 0.0, 1.0));
 
+            // Pure crisp luminous ribbons with zero milky fill haze so deep-space black stays between lines
             vec3 waves = (
-              colA * ribbonA * 1.45 +
-              colB * ribbonB * 1.2 +
-              colC * ribbonC * 0.9 +
-              colB * 0.2 * exp(-outerD * 4.2)
+              colA * ribbonA * 1.65 +
+              colB * ribbonB * 1.45 +
+              colC * ribbonC * 1.15
             ) * radialEnv * flicker * uCorona;
 
             float edgeFade = 1.0 - smoothstep(0.76, 1.02, r);
