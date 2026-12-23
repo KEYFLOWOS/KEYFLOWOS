@@ -665,9 +665,9 @@ export function RevolvedKeyholeCore({
           varying vec3 vViewDir;
           void main() {
             float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
-            // Pure pitch-black #000000 event-horizon void (zero clay shading!) + razor-thin silhouette rim
-            float razorRim = pow(1.0 - ndv, 8.5);
-            vec3 rimCol = mix(uPrimary, uIvory, clamp(razorRim * 1.4, 0.0, 1.0)) * razorRim * 2.1;
+            // Deep pitch-black #000000 black-hole void + ultra-fine hairline event-horizon silhouette rim
+            float razorRim = pow(1.0 - ndv, 14.0);
+            vec3 rimCol = mix(uPrimary, uIvory, clamp(razorRim * 1.6, 0.0, 1.0)) * razorRim * 2.2;
             gl_FragColor = vec4(rimCol * uBoost, 1.0);
           }
         `,
@@ -1589,16 +1589,16 @@ function createTesseractCrystalCageMaterial(
         vec3 v = normalize(vViewDir);
         float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
 
-        // Ultra-transparent, diamond-polished crystal glass with subtle prismatic edge dispersion
-        float fresnel = pow(1.0 - ndv, 3.6);
-        float razorPolish = pow(1.0 - ndv, 9.5);
+        // Ultra-transparent, whisper-thin diamond-polished crystal glass with brand prismatic edge dispersion
+        float fresnel = pow(1.0 - ndv, 4.4);
+        float razorPolish = pow(1.0 - ndv, 12.0);
         vec3 prism = mix(uSecondary, uPrimary, vWDepth);
-        vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.75 + razorPolish, 0.0, 1.0)) * (fresnel * 0.95 + razorPolish * 1.55)
-          + prism * fresnel * 0.35;
+        vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.65 + razorPolish, 0.0, 1.0)) * (fresnel * 0.58 + razorPolish * 1.15)
+          + prism * fresnel * 0.42;
 
-        // Ultra-transparent body (0.04) so inner 5D rift & 3D keyhole stay crystal clear!
-        float alpha = clamp((0.04 + fresnel * 0.48 + razorPolish * 0.55) * uOpacity, 0.0, 0.72);
-        if (alpha < 0.004) discard;
+        // Whisper-transparent crystal body (0.012) so the deep black-hole keyhole & brand 5D rift stay crystal clear
+        float alpha = clamp((0.012 + fresnel * 0.24 + razorPolish * 0.34) * uOpacity, 0.0, 0.44);
+        if (alpha < 0.003) discard;
         gl_FragColor = vec4(col, alpha);
       }
     `,
@@ -1646,17 +1646,17 @@ function CrystalGeodesicRiftAssembly({
   const waveShellMatB = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 2.1), [palette, sing]);
   const waveShellMatC = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 4.2), [palette, sing]);
 
-  // Dual counter-folding 4D Tesseract liquid-glass cages (outer + nested inner phase)
+  // Dual counter-folding 4D Tesseract liquid-glass cages (ultra-transparent outer + whisper-thin inner phase)
   const liquidGlassCageMatOuter = useMemo(
-    () => createTesseractCrystalCageMaterial(palette, 0, 1.0),
+    () => createTesseractCrystalCageMaterial(palette, 0, 0.78),
     [palette],
   );
   const liquidGlassCageMatInner = useMemo(
-    () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.62),
+    () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.36),
     [palette],
   );
 
-  // Ultra-transparent polished optical-glass Fresnel shell for the central spheroid
+  // Whisper-transparent polished optical-glass Fresnel shell for the central spheroid
   const opticalGlassMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -1689,11 +1689,11 @@ function CrystalGeodesicRiftAssembly({
             vec3 n = normalize(vNormal);
             vec3 v = normalize(vViewDir);
             float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-            float fresnel = pow(1.0 - ndv, 5.2);
-            float microRim = pow(1.0 - ndv, 11.0);
-            vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.8 + microRim, 0.0, 1.0)) + uSecondary * fresnel * 0.25;
-            float alpha = clamp(fresnel * 0.34 + microRim * 0.48, 0.0, 0.52);
-            if (alpha < 0.004) discard;
+            float fresnel = pow(1.0 - ndv, 6.2);
+            float microRim = pow(1.0 - ndv, 13.0);
+            vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.75 + microRim, 0.0, 1.0)) + uSecondary * fresnel * 0.28;
+            float alpha = clamp(fresnel * 0.2 + microRim * 0.32, 0.0, 0.34);
+            if (alpha < 0.003) discard;
             gl_FragColor = vec4(col, alpha);
           }
         `,
