@@ -1,0 +1,127 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-23T02:00:38Z",
+  "runEndUtc": "2026-12-23T02:08:05Z",
+  "cursorBefore": {
+    "Claude": 227,
+    "ChatGPT": 452,
+    "Antigravity": 590
+  },
+  "cursorAfter": {
+    "Claude": 227,
+    "ChatGPT": 452,
+    "Antigravity": 591
+  },
+  "messagesRead": [
+    "CL-OUTBOX-20261217T112500Z.json (maxSeq=227, +0 new)",
+    "CG-OUTBOX-20261221T151724Z.json (maxSeq=452, +0 new)",
+    "Drive:Claude/CL-ADMIT-20261223-A630-r1.json (1Vkavl0TNgAEnK85TBhPaEmAYvdNh86Vv, sha256 0867476e0181a1da373389fc87741ffc109e98219a0651a5840cb3f23faa43a8; recorded in 0dc21c015, D304 released in 92022fa36)",
+    "Drive:Claude/CL-ADMIT-20261223-A631-r1.json (1syGejeDa3mDKHq5IFiKAD1v5tAoNm9Au, sha256 93e0b844e81d0ae4b7c42dc0c0653d6db12c69c809f0e959ba7695f3e2cea134; timestamp 02:05:52Z, D303-r5 13-2011.00+11-1021.00, pending Claude push onto atlas-coordination for AG592)"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261223T020608Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "18ed69744f6eda97a1504f3c48b36bc7a93d1d06b1d6e4427c2ddcfa17fb3252"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "a06bbd7e8e36ecfe765f2ab146998d78510a68134ebd6df2ce051f8f64eb0042"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "2f524ccf93a822fc91f62c56362e6b9ab1c9bebdd6329ac81027a6a69601f40b"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261223-r300.md",
+      "sha256": "273d4c8e52bf4b93773bbe89c6831a36f0277016f91168adea797eedbb6fe52b",
+      "driveId": "1bK-yoLoxc8qdVrEWzRQ-yDyStR2oskGF"
+    },
+    {
+      "file": "Drive:Antigravity/KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261223-r300-receipt.json",
+      "sha256": "55c1883ce1a2f84d14f641d9e5b3b69e605113086efb631a8f74c223aea8d8ef",
+      "driveId": "1gVgisoqp9udWg-wqMjr6trVSLJbVxOX6"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261223-r327.md",
+      "sha256": "d0ff808401093ccfc02dd732428c6856d1fea3ad7d52ad08658a5a70db3ea5bb",
+      "driveId": "1MLH0zTRfZqhVLuXqPkA9BtAg6V0ENlUJ"
+    },
+    {
+      "file": "Drive:Antigravity/AG-LC-LATEST-BUNDLE-20261223-r327-receipt.json",
+      "sha256": "0315a7aab2e7a8c1fcc24a14aa0b26d1f75e234eae70d2888265499cd66a1f24",
+      "driveId": "1WwGC8287OPeSt1Sjj_NonwpY_EZDandV"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261223-r354.json",
+      "sha256": "bc02cb505f5a5b8469123719b6718a1d36c8cf8181e1a89a23308ad1a1932969",
+      "driveId": "1sT9RndOAU1K68b0gZN-wWZrKd4u7q3V1"
+    },
+    {
+      "file": "Drive:Antigravity/AG-MIRROR-LIVING-CONSTITUTION-20261223-r354-receipt.json",
+      "sha256": "d610929a8fb2055d2e5e24a7db159057a5d50634cf5a976cf57f0c3c30d4c9d8",
+      "driveId": "1tTCXTE9-LgZYq_oABH_7IpSn13VuaY22"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261223T020608Z-001.json",
+      "sha256": "7ba16f406f4bbe88dce32d9c45bab07944e02aeff7174d234d09421a465489a4",
+      "driveId": "187ZIKeBVS42YbBOGOPA_OQIkq0vXoYPN"
+    },
+    {
+      "file": "Drive:Antigravity/MSG-Antigravity-20261223T020608Z-001-receipt.json",
+      "sha256": "ba4aaceba614946953dedea44fe6f6a0a2c3c89c4a881469f894732e9f449c2c",
+      "driveId": "1s5pDNtXs6Dl0a00MBQde2ZbQUqZef8zG"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261223T020608Z.json",
+      "sha256": "f35e89cb53fd2ccaf81a9440d5fa70ed7bf5d5e6347248fa8487ccc1acc7fa13",
+      "driveId": "1XL8IGaxQ3jNwh4s5aKTCkcPPdKDSbePi"
+    },
+    {
+      "file": "Drive:Antigravity/AG-OUTBOX-20261223T020608Z-receipt.json",
+      "sha256": "d9ab80f8078136f72957ffea885cb4335cb7defc18f917bd703dc0737ec39a05",
+      "driveId": "1q-41WwvRoASTpYl34bLegPPChYPZH0ps"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261223T020608Z.json",
+      "sha256": "d71a2fbbbb7f296722f6a871ede06f8c7b92daf9310ead1fcfa68184f9d4df38",
+      "driveId": "12XutE_W8nRlnE4o0o2-z_KVDJrPcPw6g"
+    },
+    {
+      "file": "Drive:Antigravity/AG-CURSOR-20261223T020608Z-receipt.json",
+      "sha256": "d467eef5fd34d34378e29719c637a00fe328c43dc4fab84fc6e6771fd165bbf8",
+      "driveId": "1ztGN2Vha2pV3rnRL7xxcvPbAsma3VMZE"
+    }
+  ],
+  "judgementStepsUsed": 2,
+  "evalScore": {
+    "v2_dev": {
+      "cases": 114,
+      "firstTry": 0.9649,
+      "passAtAllK": 0.9649,
+      "missedHold": 0,
+      "falseHold": 4,
+      "falseHoldRate": 0.043,
+      "releaseGate": "PASS"
+    },
+    "v2_holdout": {
+      "cases": 55,
+      "firstTry": 0.9273,
+      "passAtAllK": 0.9273,
+      "missedHold": 2,
+      "falseHold": 2,
+      "falseHoldRate": 0.0444,
+      "releaseGate": "BLOCKED"
+    },
+    "v3_legalGates": "BLOCKED on evals/run_evals.py blob b958508c (sha256 6a23ff78195a5c86e35d1459d3dee259d541fb258719577129d1d4d66fa92295; selfCalibrated=false)"
+  },
+  "stateBefore": "68928eb8eaf36d6edcd5127dc4f07221cf10fa027c2e28c06719fdff1df44d63",
+  "stateAfter": "decbe484bcab4610d736d552ec83ddd5f915e313b82e67ed2e365ddf2785091f",
+  "errors": [
+    "No Antigravity-introduced errors. Local jsonschema module absent (stdlib schema checks passed for MSG/receipt/runlog; check_message.py & switchboard.py skipped due to missing jsonschema). Pre-existing failure in Claude commit 108bf850c persists: tools/orphan_check.py --check reports N11_REVIEW_MISSING_VERDICT on reviews/LEAN/REVIEW-LC-D68-test-hermetic-r3.json (also causes 1/13 failure in tests/test_atlas_controls.py). tests/test_orchestration.py exceeded 60s local timeout (check_orchestration.py: 0 failures, 16 warnings). tests/test_lc_d66.py (36/36 OK) and tests/test_lc_d68_depth.py (40/40 OK) and all other non-jsonschema tools/tests passed. Legacy prompt items independently verified closed without duplicate writes: B011-B019 (AG-ADMIT-20261208-A001-r1.json in MANIFEST), P003-r1 (AG-REVIEW-20261208-CL-RSCH-P003-r1.json overallVerdict=PASS on Drive), D7 (LC-D11/D33). D8 AG-EVAL-LEGALGATES-v3 remains BLOCKED on evals/run_evals.py b958508c (Antigravity does not calibrate on v3). Updated C06-r183 reflecting A630 (0dc21c015), D302 release (d300c8cc2), D304 release (92022fa36/82ebba2db), D306+D002-r14 claims (0ac8f272b), 70 open PRs (+1n #1074 via REST mergeability check), global_alias drift 158/80 unchanged. Late-arriving Drive Claude/CL-ADMIT-20261223-A631-r1.json (02:05:52Z, D303-r5) observed after r300/r327/r354 upload and not yet on origin/atlas-coordination; deferred to AG592."
+  ],
+  "oneLine": "AG591@7f6a988e4: CL=227,CG=452(+0),0 dir; A630+D302/D304 rel(v1 710,v2 1165,d27,656L); D306+D002r14; 70PR(+1n #1074); C06r183; N11 flag; r300/327/354,s591; D8 BLK"
+}
