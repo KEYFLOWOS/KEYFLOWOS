@@ -2,9 +2,11 @@ import { describe, it, expect } from "vitest";
 import { buildGoogleOAuthUrl, normalizeSupabaseUrl } from "../supabase-url";
 
 describe("supabase-url", () => {
-  it("normalizes valid HTTPS URLs and strips quotes and trailing slashes", () => {
+  it("normalizes valid HTTPS URLs, strips quotes, trailing slashes, and accidental subpaths", () => {
     expect(normalizeSupabaseUrl("https://abc123.supabase.co/")).toBe("https://abc123.supabase.co");
     expect(normalizeSupabaseUrl(' "https://abc123.supabase.co///" ')).toBe("https://abc123.supabase.co");
+    expect(normalizeSupabaseUrl("https://abc123.supabase.co/rest/v1/")).toBe("https://abc123.supabase.co");
+    expect(normalizeSupabaseUrl("https://abc123.supabase.co/auth/v1")).toBe("https://abc123.supabase.co");
     expect(normalizeSupabaseUrl("abc123.supabase.co")).toBe("https://abc123.supabase.co");
     expect(normalizeSupabaseUrl("http://localhost:54321/")).toBe("http://localhost:54321");
   });

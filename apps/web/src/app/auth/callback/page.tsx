@@ -157,12 +157,16 @@ function AuthCallbackInner() {
           ? window.localStorage.getItem("kf_referral_code") || undefined
           : undefined;
 
+        const supabaseUserBase = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
+        if (!supabaseUserBase) {
+          throw new Error("Failed to get user info");
+        }
         const userInfoRes = await fetch(
-          `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/user`,
+          `${supabaseUserBase}/auth/v1/user`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
-              apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+              apikey: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim(),
             },
           }
         );

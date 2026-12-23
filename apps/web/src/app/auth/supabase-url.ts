@@ -45,7 +45,9 @@ export function normalizeSupabaseUrl(raw: string | undefined | null): string | n
       // Allow localhost / 127.0.0.1 for local Supabase CLI dev
       if (parsed.hostname !== "localhost") return null;
     }
-    return parsed.origin + parsed.pathname.replace(/\/+$/, "");
+    // Supabase project base URL is strictly the origin; strip any accidental
+    // `/rest/v1`, `/auth/v1`, or trailing path so `/auth/v1/authorize` never hits PostgREST.
+    return parsed.origin;
   } catch {
     return null;
   }
