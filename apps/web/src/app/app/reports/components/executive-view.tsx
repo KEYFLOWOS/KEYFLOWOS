@@ -22,6 +22,7 @@ import { GeneratedReport } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency, formatDate } from "./report-types";
 import { MetricCard, DataTable, NarrativeSection, ProgressBar, CollapsibleSection } from "./shared-components";
+import { EveningSweepPanel } from "./evening-sweep-panel";
 
 export function ExecutiveView({ report }: { report: GeneratedReport }) {
   const router = useRouter();
@@ -31,6 +32,7 @@ export function ExecutiveView({ report }: { report: GeneratedReport }) {
   return (
     <div className="space-y-6">
       <AiBriefingCard report={report} />
+      <EveningSweepPanel currency={m.currency} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Link href="/app/commerce?tab=invoices">
