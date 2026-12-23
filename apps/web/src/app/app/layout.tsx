@@ -45,6 +45,10 @@ const FounderFlightRecorder = dynamic(
   () => import("@/components/functional/founder-flight-recorder").then((m) => m.FounderFlightRecorder),
   { ssr: false },
 );
+const KeyFloatingOrbWidget = dynamic(
+  () => import("@/components/key/key-floating-orb-widget").then((m) => m.KeyFloatingOrbWidget),
+  { ssr: false },
+);
 
 function AppLayoutInner({ children }: { children: React.ReactNode }) {
   const layout = useAppLayout();
@@ -193,6 +197,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
 
       <PlanLimitDialog planLimit={layout.planLimitHit} onClose={layout.clearPlanLimit} />
       {!isOnboardingRoute && <KeyAgent currentModule={layout.copilotModule} />}
+      {!isOnboardingRoute && <KeyFloatingOrbWidget />}
       <KeyboardShortcutsHelp />
       <FounderFlightRecorder />
       <CelebrationListener />

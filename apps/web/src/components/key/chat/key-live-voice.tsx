@@ -68,6 +68,26 @@ export function KeyLiveVoice() {
   // Safety: hang up if the page unmounts mid-call.
   useEffect(() => teardown, [teardown]);
 
+  // Broadcast live voice/output state to the floating 3D/4D KEY Spirit Orb widget
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const active = phase === "live";
+    const mappedState = !active
+      ? "idle"
+      : agentState === "listening" || agentState === "thinking" || agentState === "speaking"
+        ? agentState
+        : "listening";
+    window.dispatchEvent(
+      new CustomEvent("kf:key-voice-state", {
+        detail: {
+          state: mappedState,
+          voiceLevel: active && mappedState === "listening" ? 0.65 : 0,
+          outputLevel: active && mappedState === "speaking" ? 0.85 : 0,
+        },
+      }),
+    );
+  }, [phase, agentState]);
+
   const stop = useCallback(async () => {
     setPhase("ending");
     const biz = businessId;
