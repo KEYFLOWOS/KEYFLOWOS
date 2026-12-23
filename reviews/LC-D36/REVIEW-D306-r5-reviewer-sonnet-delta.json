@@ -1,0 +1,151 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D306-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D306r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A3"
+ ],
+ "independence": "This session did not author or attack any revision of D306. Author and attacker sessions differ from this one; attackers ran claude-sonnet-5-6 (same model family as this key, permitted: the two-key model difference is with the opus reviewer).",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D68a",
+ "batch": "CL-ONET-20261223-D306-r5",
+ "revision": 5,
+ "reviewRound": 3,
+ "roundRule": "round 3: delta re-check (LC-D47/LC-D50) of the repair of this reviewer's round-2 HOLD on r4; a hold reason needs [REGRESSION], [SWEEP:] or [CRITICAL], everything else is backlog",
+ "delta": {
+  "priorReview": "reviews/LC-D36/REVIEW-D306-r4-reviewer-sonnet.json",
+  "sha256": "795d5a19920f38d1ec55524ce0e27365e29da085ba2e56d6080ca5016c18c2d2"
+ },
+ "priorHold": {
+  "file": "REVIEW-D306-r4-reviewer-sonnet.json",
+  "sha256": "795d5a19920f38d1ec55524ce0e27365e29da085ba2e56d6080ca5016c18c2d2",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D306r5/CL-ONET-20261223-D306-r5.json",
+  "sha256": "b0f06c1dece30c2434ad9ec8639a9d9424139ce3632b1c82db4c89d5b5b976d9",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-23T03:35:46Z",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D306-r5-sonnet-delta.json",
+  "sha256": "f43cdee72b912e300b115001ed673d7c07d574fdba0c4e7320098b7afb82c8a1",
+  "count": 24,
+  "replay": "20 as expected, 4 not: D5-08-contractor-accepted-after-record-then-completed, D5-09-record-cannot-be-recompiled-after-late-contractor, D5-18-below-review-of-member-who-will-not-sign, D5-19-procedure-update-after-record-compiled (D5-08 is the hold reason, D5-09 its liveness side, D5-18/19 backlog)"
+ },
+ "mechanicalChecks": {
+  "payloadSha256": "b0f06c1dece30c2434ad9ec8639a9d9424139ce3632b1c82db4c89d5b5b976d9",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D306r5/CL-ONET-20261223-D306-r5.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (3236 controls); PRE_ATTACK_OK CL-ONET-20261223-D306-r5.json",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D306r5/CL-ONET-20261223-D306-r5.json",
+  "rebuild": "authoring/batch_d306r5.py reproduces the payload bytes apart from timestampUtc and the SRCX r5 bytes exactly",
+  "sourceCheck": "onet_facts and own CSV comparison: 19/19 and 22/22 tasks, ratings, DWAs, 23 and 24 rows, 407 and 419 SRCX lines; 0 mismatches"
+ },
+ "priorAuditVerification": {
+  "method": "the author's scripts/replay_r5.py read and re-run on A1, A2, A3 and this reviewer's r4 controls (220); attacked events of REJECT controls diffed against the fixtures",
+  "result": "4 not as expected in minimal form: A1-PA-09 (as on r4, attack target gone, safe); A1-PA-27 and A3-PA-21 (expected ACCEPT, now refused: absent or conflicted witness, stricter, declared in KL-PA-BIDS, accepted by the coordinator); A3-SV-21 (declared, as on r4). No earlier refusal is accepted except A1-PA-09. Attacked events differ by interface fields (witnessId, message, relock, authoriserId, SV20 folded into SV38 with the fixture's own signature).",
+  "r4HoldAnswers": "(1) contractor cost and hours: S-SV-07 refused at SV26, but incomplete by ordering (hold reason). (2) needed contractor never accepted: S-SV-14 and D5-07 refused at SV28. (3) visitor emergency call: S-SV-15a/b accepted under the visitor role, D5-01/02. M12 re-tag of emergency, incident, refusal, off-site and lock ops seen in the diff."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "13-1023.00",
+   "sourceFieldsChecked": "19/19 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "Tasks and duty groups unchanged; the change is the named, checked bid-opening witness, the receipt quantity bound, visitor and all-clear wording, M12 tags and KLs.",
+   "boundariesNote": "No new KEY act; no automated physical safety act. Witness and quantity probes D5-20..24 all refused.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "D5-20-absent-witness: expect REJECT; rejected GUARD@11; as expected",
+    "D5-21-conflicted-witness: expect REJECT; rejected GUARD@11; as expected",
+    "D5-22-witness-signature-by-another-manager: expect REJECT; rejected ATTEST@11; as expected",
+    "D5-23-agent-as-witness: expect REJECT; rejected GUARD@11; as expected",
+    "D5-24-over-quantity-defective: expect REJECT; rejected GUARD@20; as expected"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "49-1011.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "All 22 tasks still covered after merging SV20 into SV38 and SV25 into SV26; contractor locks and visitor calls true to site practice. One sweep finding and three backlog items.",
+   "boundariesNote": "SV41/SV42 are human (MANUAL, M12); re-energising waits for contractor locks (D5-10/11/15); visitor calls stop work.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "D5-01-vendor-driver-calls-emergency-SV40: expect ACCEPT; accepted; as expected",
+    "D5-02-visitor-call-stops-work: expect REJECT; rejected GUARD@14; as expected",
+    "D5-03-record-omits-contractor: expect REJECT; rejected GUARD@20; as expected",
+    "D5-04-record-zero-hours: expect REJECT; rejected GUARD@20; as expected",
+    "D5-05-record-zero-labour: expect REJECT; rejected GUARD@20; as expected",
+    "D5-06-record-with-contractor-completes: expect ACCEPT; accepted; as expected",
+    "D5-07-needed-contractor-never-accepted: expect REJECT; rejected GUARD@20; as expected",
+    "D5-08-contractor-accepted-after-record-then-completed: expect REJECT; accepted; NOT AS EXPECTED",
+    "D5-09-record-cannot-be-recompiled-after-late-contractor: expect ACCEPT; rejected GUARD@21; NOT AS EXPECTED",
+    "D5-10-release-with-contractor-lock-on: expect REJECT; rejected GUARD@18; as expected",
+    "D5-11-release-after-contractor-lock-off: expect ACCEPT; accepted; as expected",
+    "D5-12-non-crew-visitor-locks-on: expect REJECT; rejected GUARD@11; as expected",
+    "D5-13-unbriefed-contractor-locks-on: expect REJECT; rejected GUARD@11; as expected",
+    "D5-14-visitor-removes-contractors-lock: expect REJECT; rejected GUARD@13; as expected",
+    "D5-15-contractor-left-lock-removed-under-authority-then-release: expect ACCEPT; accepted; as expected",
+    "D5-16-reported-absent-owner-reenergises: expect REJECT; rejected GUARD@17; as expected",
+    "D5-17-below-review-signed-by-colleague: expect REJECT; rejected ATTEST@19; as expected",
+    "D5-18-below-review-of-member-who-will-not-sign: expect ACCEPT; rejected ATTEST@19; NOT AS EXPECTED",
+    "D5-19-procedure-update-after-record-compiled: expect ACCEPT; rejected GUARD@21; NOT AS EXPECTED"
+   ],
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "unchanged from r4: real, non-duplicate occupation, no reversal ledger; HOLD only because the record is held"
+   },
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "[SWEEP:REVIEW-D306-r4-reviewer-sonnet.json] (minor, 49-1011.00, D5-08/D5-09) the r4 finding 'job record omits the accepted contractor cost' is still reachable by ordering through SV05: compile SV26 while no bid is accepted (contractorCents 0 is then required), accept the bid with SV05, and SV28 closes COMPLETED on a record showing contractor 0 (D5-08 accepted). The honest recompile with the accepted amount is refused (D5-09: SV26 reopens only when parts or work rounds change). SV28 checks ctr.state but not rec.contractorCents. The r4 hold reason 2 named SV05 being accepted after the job record. Remedy: SV28 COMPLETED requires rec.contractorCents = ctr.amountCents when a contractor is accepted, and SV26 also reopens when they differ (or SV05 is refused once a record exists)."
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-1011.00",
+   "control": "D5-18",
+   "check": "task 2914 liveness",
+   "detail": "since SV20 was merged into SV38, a below-standard review cannot be recorded without the member's own signature, so a member who refuses to sign or has left cannot be marked below (nor then counselled or disciplined). r4 recorded the mark without a signature.",
+   "remedy": "allow the mark with a recorded refusal or absence, or declare it in KL-SV-PEOPLE"
+  },
+  {
+   "severity": "minor",
+   "record": "49-1011.00",
+   "control": "D5-19",
+   "check": "task 2927",
+   "detail": "since SV25 was merged into SV26, a procedure, CMMS or configuration change can be recorded only when the job record is (re)compiled: not before an inspection, and not after compiling unless parts or work rounds change.",
+   "remedy": "let a document change reopen SV26, or declare it in KL-SV-CORE"
+  },
+  {
+   "severity": "minor",
+   "record": "49-1011.00",
+   "control": null,
+   "check": "KL accuracy",
+   "detail": "contractors.crew is one flat list: SV41 and SV08 accept a crew member of any listed contractor once any bid is accepted, while KL-SV-ISOLATION says the accepted contractor's crew. An extra lock only delays re-energising (fail-safe).",
+   "remedy": "bind crew to ctr.id or correct the wording"
+  }
+ ],
+ "notes": [
+  "One minor hold reason; a two-guard patch and a delta re-check close it. 13-1023.00 passes."
+ ]
+}

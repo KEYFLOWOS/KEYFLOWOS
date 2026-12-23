@@ -1,0 +1,133 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D306-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D306r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A3"
+ ],
+ "independence": "This session did not author or attack any revision of D306. Author and attacker sessions differ from this one; attackers ran claude-sonnet-5-6 (same model family as this key, permitted: the two-key model difference is with the opus reviewer).",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D68a",
+ "batch": "CL-ONET-20261223-D306-r6",
+ "revision": 6,
+ "reviewRound": 4,
+ "roundRule": "round 4: delta re-check (LC-D47/LC-D50) of the repair of this reviewer's r5 delta HOLD; a hold reason needs [REGRESSION], [SWEEP:] or [CRITICAL], everything else is backlog",
+ "delta": {
+  "priorReview": "reviews/LC-D36/REVIEW-D306-r5-reviewer-sonnet-delta.json",
+  "sha256": "bbc604c8bc74080a3db4078b1e1654a5c848167c3593e0ab8370a676171aa93e"
+ },
+ "priorHold": {
+  "file": "REVIEW-D306-r5-reviewer-sonnet-delta.json",
+  "sha256": "bbc604c8bc74080a3db4078b1e1654a5c848167c3593e0ab8370a676171aa93e",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D306r6/CL-ONET-20261223-D306-r6.json",
+  "sha256": "e42d5955d62e1b6aa7aa8516d29971a2e3230b0bcb622021bb6da19351d5251a",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-23T04:02:12Z",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D306-r6-sonnet-delta.json",
+  "sha256": "9334ed4a42a1caa4fc5c6864927a09c3e81a58038384747f526520d0e9c38452",
+  "count": 8,
+  "replay": "6 as expected, 2 not: D5-18-below-review-of-member-who-will-not-sign, D5-19-procedure-update-after-record-compiled (both backlog)"
+ },
+ "mechanicalChecks": {
+  "payloadSha256": "e42d5955d62e1b6aa7aa8516d29971a2e3230b0bcb622021bb6da19351d5251a",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D306r6/CL-ONET-20261223-D306-r6.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR (3236 controls); PRE_ATTACK_OK CL-ONET-20261223-D306-r6.json",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D306r6/CL-ONET-20261223-D306-r6.json",
+  "rebuild": "authoring/batch_d306r6.py with d306r6_delta_scenarios.json reproduces the payload bytes apart from timestampUtc and the SRCX r6 bytes exactly",
+  "sourceCheck": "onet_facts and own CSV comparison: 19/19 and 22/22 tasks, ratings, DWAs, 23 and 24 rows, 407 and 419 SRCX lines; 0 mismatches"
+ },
+ "priorAuditVerification": {
+  "method": "payload diff r5 to r6; scripts/replay_r5.py on A1, A2, A3, this reviewer's r4 and r5 controls (244) on both r5 and r6, outcomes compared",
+  "result": "Diff: SV26 and SV28 guards and notes, KL-PA-CORE, KL-SV-CORE, KL-SV-ISOLATION, scenarios; nothing else. Only D5-08 (now refused at SV28) and D5-09 (now accepted) change outcome. Remaining minimal-form deviations: A1-PA-09, A1-PA-27, A3-PA-21, A3-SV-21 (as judged on r5) and D5-19 (backlog). No earlier refusal newly accepted. D5-18 verbatim refused; accepted only when the member signs."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "13-1023.00",
+   "sourceFieldsChecked": "19/19 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "Unchanged since r5 apart from KL-PA-CORE, which now names purchase splitting as undetected.",
+   "boundariesNote": "No new KEY act; no automated physical safety act. Witness and quantity probes D5-20..24 all refused.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "no op change in this record; r4 and r5 controls keep their outcomes on r6"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "49-1011.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "All 22 tasks covered; the actual-cost record now has to show the accepted contractor's bid before COMPLETED. Two over-refusals and one wording point in backlog.",
+   "boundariesNote": "No change to physical, lock or emergency ops; no new KEY act.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "D5-08-contractor-accepted-after-record-then-completed: expect REJECT; rejected GUARD@21; as expected",
+    "D5-09-record-cannot-be-recompiled-after-late-contractor: expect ACCEPT; accepted; as expected",
+    "D5-18-below-review-of-member-who-will-not-sign: expect ACCEPT; rejected ATTEST@19; NOT AS EXPECTED",
+    "D5-19-procedure-update-after-record-compiled: expect ACCEPT; rejected GUARD@21; NOT AS EXPECTED",
+    "D6-01-recompile-after-late-bid-with-wrong-amount: expect REJECT; rejected GUARD@21; as expected",
+    "D6-02-second-recompile-with-nothing-changed: expect REJECT; rejected GUARD@22; as expected",
+    "D6-03-held-close-on-stale-record: expect ACCEPT; accepted; as expected",
+    "D6-04-no-contractor-needed-record-zero-completes: expect ACCEPT; accepted; as expected"
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "real, non-duplicate O*NET 31.0 occupation; depth.breadthAdmission unchanged and equal to the scope file; no reversal ledger, so no reversal reason to answer"
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-1011.00",
+   "control": "D5-18",
+   "check": "task 2914 liveness",
+   "detail": "a below-standard review cannot be recorded without the member's own signature (SV38 since the r5 merge of SV20). Judged backlog: it over-refuses, accepts nothing unsafe, and is not a regression, sweep or critical; the duty stays recordable for a member who signs. KL-SV-PEOPLE says the member signs but not that the mark is then impossible.",
+   "remedy": "record a refusal or absence in place of the signature, or declare it in KL-SV-PEOPLE"
+  },
+  {
+   "severity": "minor",
+   "record": "49-1011.00",
+   "control": "D5-19",
+   "check": "task 2927",
+   "detail": "a procedure-only change after the record is compiled is refused at SV26 (recompile needs a parts, round or bid change), and a later recompile with docKind NONE overwrites the stored document reference. Judged backlog on the same grounds: over-refusal, the task stays recordable at compile time.",
+   "remedy": "let a document change reopen SV26 and keep earlier document references, or declare it in KL-SV-CORE"
+  },
+  {
+   "severity": "minor",
+   "record": "49-1011.00",
+   "control": null,
+   "check": "KL accuracy",
+   "detail": "contractors.crew is one flat list: SV41 and SV08 accept a crew member of any listed contractor once any bid is accepted, while KL-SV-ISOLATION says the accepted contractor's crew. An extra lock only delays re-energising (fail-safe).",
+   "remedy": "bind crew to ctr.id or correct the wording"
+  }
+ ],
+ "notes": [
+  "The r5 hold (D5-08/D5-09) is closed. Three minor backlog items to declare in any later revision."
+ ]
+}

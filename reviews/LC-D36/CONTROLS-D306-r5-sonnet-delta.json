@@ -1,0 +1,9877 @@
+[
+ {
+  "code": "49-1011.00",
+  "id": "D5-01-vendor-driver-calls-emergency-SV40",
+  "expect": "ACCEPT",
+  "why": "everyone on site can call",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV40",
+     "by": "v9",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     },
+     "at": 1
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-02-visitor-call-stops-work",
+  "expect": "REJECT",
+  "why": "a visitor call stops work",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV40",
+     "by": "v9",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     },
+     "at": 13
+    },
+    {
+     "op": "SV14",
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     },
+     "at": 14
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-03-record-omits-contractor",
+  "expect": "REJECT",
+  "why": "accepted bid must be in the record",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 0,
+      "totalCents": 900000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-04-record-zero-hours",
+  "expect": "REJECT",
+  "why": "hours at least 1",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 180000,
+      "totalCents": 1080000,
+      "hours": 0,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-05-record-zero-labour",
+  "expect": "REJECT",
+  "why": "labour at least 1",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 0,
+      "contractorCents": 180000,
+      "totalCents": 680000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-06-record-with-contractor-completes",
+  "expect": "ACCEPT",
+  "why": "positive",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 180000,
+      "totalCents": 1080000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    },
+    {
+     "op": "SV28",
+     "by": "sv1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 21
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-07-needed-contractor-never-accepted",
+  "expect": "REJECT",
+  "why": "r4 sonnet #2",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 0,
+      "totalCents": 900000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    },
+    {
+     "op": "SV28",
+     "by": "sv1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 21
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-08-contractor-accepted-after-record-then-completed",
+  "expect": "REJECT",
+  "why": "r4 sonnet #1 by ordering: record compiled before the bid is accepted says contractor 0; job must not close COMPLETED on it",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 0,
+      "totalCents": 900000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    },
+    {
+     "op": "SV05",
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "b"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     },
+     "at": 21
+    },
+    {
+     "op": "SV28",
+     "by": "sv1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 22
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-09-record-cannot-be-recompiled-after-late-contractor",
+  "expect": "ACCEPT",
+  "why": "the honest recompile with the accepted bid must be open",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 0,
+      "totalCents": 900000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    },
+    {
+     "op": "SV05",
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "b"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     },
+     "at": 21
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 180000,
+      "totalCents": 1080000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 22
+    },
+    {
+     "op": "SV28",
+     "by": "sv1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "at": 23
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-10-release-with-contractor-lock-on",
+  "expect": "REJECT",
+  "why": "contractor lock counted",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "by": "sv1",
+     "params": {
+      "techId": "cw1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     },
+     "at": 11
+    },
+    {
+     "op": "SV41",
+     "by": "cw1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock": {
+       "by": "cw1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 12
+    },
+    {
+     "op": "SV10",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 13
+    },
+    {
+     "op": "SV10",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 14
+    },
+    {
+     "op": "SV14",
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "SV11",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 16
+    },
+    {
+     "op": "SV11",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 17
+    },
+    {
+     "op": "SV13",
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 18
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-11-release-after-contractor-lock-off",
+  "expect": "ACCEPT",
+  "why": "positive",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "by": "sv1",
+     "params": {
+      "techId": "cw1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     },
+     "at": 11
+    },
+    {
+     "op": "SV41",
+     "by": "cw1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock": {
+       "by": "cw1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 12
+    },
+    {
+     "op": "SV10",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 13
+    },
+    {
+     "op": "SV10",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 14
+    },
+    {
+     "op": "SV14",
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "SV11",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 16
+    },
+    {
+     "op": "SV11",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 17
+    },
+    {
+     "op": "SV42",
+     "by": "cw1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock_removed": {
+       "by": "cw1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 18
+    },
+    {
+     "op": "SV13",
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 19
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-12-non-crew-visitor-locks-on",
+  "expect": "REJECT",
+  "why": "not on the crew list",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV41",
+     "by": "v9",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock": {
+       "by": "v9",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 11
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-13-unbriefed-contractor-locks-on",
+  "expect": "REJECT",
+  "why": "no briefing",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV41",
+     "by": "cw1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock": {
+       "by": "cw1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 11
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-14-visitor-removes-contractors-lock",
+  "expect": "REJECT",
+  "why": "only the holder",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "by": "sv1",
+     "params": {
+      "techId": "cw1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     },
+     "at": 11
+    },
+    {
+     "op": "SV41",
+     "by": "cw1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock": {
+       "by": "cw1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 12
+    },
+    {
+     "op": "SV42",
+     "by": "v9",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock_removed": {
+       "by": "v9",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 13
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-15-contractor-left-lock-removed-under-authority-then-release",
+  "expect": "ACCEPT",
+  "why": "abandoned contractor lock",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "by": "sv1",
+     "params": {
+      "techId": "cw1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     },
+     "at": 11
+    },
+    {
+     "op": "SV41",
+     "by": "cw1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "contractor_lock": {
+       "by": "cw1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 12
+    },
+    {
+     "op": "SV10",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 13
+    },
+    {
+     "op": "SV10",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 14
+    },
+    {
+     "op": "SV14",
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "SV11",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 16
+    },
+    {
+     "op": "SV11",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 17
+    },
+    {
+     "op": "SV34",
+     "by": "sv1",
+     "params": {
+      "techId": "cw1"
+     },
+     "message": {
+      "to": "service manager",
+      "about": "off site"
+     },
+     "at": 18
+    },
+    {
+     "op": "SV12",
+     "by": "sv1",
+     "params": {
+      "techId": "cw1",
+      "authoriserId": "sm1",
+      "relock": "none"
+     },
+     "attestation": {
+      "abandoned_lock_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1,
+        "iso.offCount": 2,
+        "iso.removalFor": "cw1"
+       }
+      },
+      "manager_authorisation": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1,
+        "iso.offCount": 2,
+        "iso.removalFor": "cw1"
+       }
+      }
+     },
+     "at": 19
+    },
+    {
+     "op": "SV13",
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 20
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-16-reported-absent-owner-reenergises",
+  "expect": "REJECT",
+  "why": "reported absent owner",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 11
+    },
+    {
+     "op": "SV10",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 12
+    },
+    {
+     "op": "SV14",
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     },
+     "at": 13
+    },
+    {
+     "op": "SV11",
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 14
+    },
+    {
+     "op": "SV11",
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 15
+    },
+    {
+     "op": "SV32",
+     "by": "sv2",
+     "message": {
+      "to": "service manager",
+      "about": "absent"
+     },
+     "at": 16
+    },
+    {
+     "op": "SV13",
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     },
+     "at": 17
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-17-below-review-signed-by-colleague",
+  "expect": "REJECT",
+  "why": "merged coaching signature",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV38",
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "evidenceRef": "e",
+      "planRef": "p"
+     },
+     "attestation": {
+      "coaching_ack": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     },
+     "at": 19
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-18-below-review-of-member-who-will-not-sign",
+  "expect": "ACCEPT",
+  "why": "task 2914: a below-standard review can be recorded without the member signature",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV38",
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "evidenceRef": "e",
+      "planRef": "p"
+     },
+     "at": 19
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-1011.00",
+  "id": "D5-19-procedure-update-after-record-compiled",
+  "expect": "ACCEPT",
+  "why": "task 2927: a procedure change after the record is compiled can still be recorded",
+  "fixture": {
+   "actors": {
+    "fs1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sm1": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "ht1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "svccmpvocdioaov1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "c1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "sv1": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv2": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "sv9": {
+     "role": "field supervisor",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "HVAC technician",
+     "qualifications": []
+    },
+    "sm2": {
+     "role": "service manager",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "customer",
+     "qualifications": []
+    },
+    "cw1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw2": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "bi1": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "v9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    },
+    "cw9": {
+     "role": "site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "job-7731",
+     "status": "NEW"
+    },
+    "job": {
+     "customerId": "cu1",
+     "siteId": "site-44",
+     "specRef": "SPEC-RTU-12 5-ton rooftop unit replacement, R-410A",
+     "budgetCents": 1200000
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "certs": {
+     "refrigerant": [
+      "t1",
+      "t2",
+      "t3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "cr-kin"
+     ]
+    },
+    "contractors": {
+     "approved": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "licensed": [
+      "cr-crane",
+      "cr-kin"
+     ],
+     "crew": [
+      "cw1",
+      "cw2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-parts",
+      "v-tools",
+      "cr-kin"
+     ]
+    },
+    "limits": {
+     "supervisorCents": 1000000,
+     "managerCents": 5000000
+    },
+    "labour": {
+     "maxShiftHours": 12
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SV01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SV02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "planRef": "PLAN-7731 crane lift, curb adapter, new disconnect",
+      "needsContractor": true
+     },
+     "attestation": {
+      "site_survey": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "labourCents": 420000,
+      "partsCents": 510000,
+      "totalCents": 930000,
+      "state": "WITHIN"
+     }
+    },
+    {
+     "op": "SV05",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "contractorId": "cr-crane",
+      "amountCents": 180000,
+      "bidRef": "BID-CR-311 crane lift 2 h"
+     },
+     "approval": {
+      "by": "sm1",
+      "value": true
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 4,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-parts",
+      "amountCents": 460000,
+      "reqKey": "rq-1"
+     }
+    },
+    {
+     "op": "SV06",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "vendorId": "v-tools",
+      "amountCents": 40000,
+      "reqKey": "rq-2"
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 6,
+     "by": "sv1",
+     "params": {
+      "techId": "t1",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV07",
+     "at": 7,
+     "by": "sv1",
+     "params": {
+      "techId": "t2",
+      "hours": 8
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 8,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV08",
+     "at": 9,
+     "by": "sv1",
+     "params": {
+      "techId": "t2"
+     },
+     "attestation": {
+      "toolbox_talk": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731"
+       }
+      }
+     }
+    },
+    {
+     "op": "SV09",
+     "at": 10,
+     "by": "sv1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV10",
+     "at": 12,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "kind": "INSTALL"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV11",
+     "at": 15,
+     "by": "t2",
+     "params": {
+      "relock": "none"
+     },
+     "attestation": {
+      "personal_lock_removed": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV13",
+     "at": 16,
+     "by": "sv1",
+     "attestation": {
+      "energise_check": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "iso.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV15",
+     "at": 17,
+     "by": "sv1",
+     "params": {
+      "result": "CONFORMS",
+      "testsPassed": true
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "sv1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "work.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV16",
+     "at": 18,
+     "by": "sv1",
+     "message": {
+      "to": "cu1",
+      "about": "job completed"
+     },
+     "attestation": {
+      "customer_acceptance": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "job-7731",
+        "inspect.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SV19",
+     "at": 19,
+     "by": "sv1",
+     "params": {
+      "techId": "t1"
+     }
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 180000,
+      "totalCents": 1080000,
+      "hours": 16,
+      "docKind": "NONE",
+      "docRef": "none"
+     },
+     "at": 20
+    },
+    {
+     "op": "SV26",
+     "by": "sv1",
+     "params": {
+      "labourCents": 400000,
+      "contractorCents": 180000,
+      "totalCents": 1080000,
+      "hours": 16,
+      "docKind": "MAINTENANCE_PROCEDURE",
+      "docRef": "MP-4"
+     },
+     "at": 21
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "D5-20-absent-witness",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "kmpf1": {
+     "role": "KEY (market price feed)",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "pm1": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "kstf1": {
+     "role": "KEY (shipment tracking feed)",
+     "qualifications": []
+    },
+    "kcbf1": {
+     "role": "KEY (customs broker feed)",
+     "qualifications": []
+    },
+    "rc1": {
+     "role": "receiving clerk",
+     "qualifications": []
+    },
+    "pc1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "svsrcdicoaov1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "pm2": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "rq1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "sup-a": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-b": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-c": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-d": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pr-2612",
+     "status": "NEW"
+    },
+    "req": {
+     "id": "rq-5531",
+     "requester": "rq1",
+     "qty": 12,
+     "budgetCents": 420000,
+     "specRef": "SPEC-R410A-25LB refillable cylinders, sealed"
+    },
+    "stock": {
+     "onHand": 8,
+     "maxLevel": 20
+    },
+    "staff": {
+     "agents": [
+      "ag1",
+      "ag2"
+     ],
+     "managers": [
+      "pm1",
+      "pm2"
+     ],
+     "owners": [
+      "ow1"
+     ],
+     "requesters": [
+      "rq1"
+     ],
+     "receivers": [
+      "rc1"
+     ],
+     "clerks": [
+      "cl1"
+     ],
+     "absent": [
+      "pm2"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linkedSuppliers": [
+      "sup-c"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sup-a",
+      "sup-b",
+      "sup-c",
+      "sup-d"
+     ],
+     "debarred": [
+      "sup-x"
+     ]
+    },
+    "licences": {
+     "holders": [
+      "sup-a",
+      "sup-b",
+      "sup-c"
+     ]
+    },
+    "policy": {
+     "minBids": 2,
+     "agentLimitCents": 400000,
+     "managerLimitCents": 2000000,
+     "toleranceCents": 20000,
+     "chaseMinutes": 1440,
+     "minTenderMinutes": 60,
+     "freightCapCents": 30000
+    },
+    "duty": {
+     "clearer": "pm1"
+    },
+    "goods": {
+     "controlled": true,
+     "imported": true
+    }
+   },
+   "events": [
+    {
+     "op": "PA01",
+     "at": 0,
+     "by": "ag1"
+    },
+    {
+     "op": "PA02",
+     "at": 1,
+     "by": "ag1",
+     "params": {
+      "result": "VALID",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "PA04",
+     "at": 2,
+     "by": "ag1",
+     "params": {
+      "result": "LICENCE_REQUIRED"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 3,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "method": "CATALOGUE"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 4,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-b",
+      "method": "INTERVIEW"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 5,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-c",
+      "method": "TRADE_SHOW"
+     }
+    },
+    {
+     "op": "PA06",
+     "at": 6,
+     "params": {
+      "benchmarkCents": 396000
+     }
+    },
+    {
+     "op": "PA07",
+     "at": 7,
+     "by": "ag1",
+     "params": {
+      "closesAt": 100,
+      "procedureRef": "BP-07 sealed bids, two-person opening"
+     },
+     "message": {
+      "to": "supplier portal",
+      "about": "invitation to bid"
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 8,
+     "by": "sup-a",
+     "params": {
+      "priceCents": 372000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-a",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 9,
+     "by": "sup-b",
+     "params": {
+      "priceCents": 355000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-b",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 10,
+     "by": "sup-c",
+     "params": {
+      "priceCents": 390000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-c",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA10",
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "priceCents": 372000,
+      "witnessId": "pm2"
+     },
+     "attestation": {
+      "opening_witness": {
+       "by": "pm2",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "eval.count": 0
+       }
+      }
+     },
+     "at": 101
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "D5-21-conflicted-witness",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "kmpf1": {
+     "role": "KEY (market price feed)",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "pm1": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "kstf1": {
+     "role": "KEY (shipment tracking feed)",
+     "qualifications": []
+    },
+    "kcbf1": {
+     "role": "KEY (customs broker feed)",
+     "qualifications": []
+    },
+    "rc1": {
+     "role": "receiving clerk",
+     "qualifications": []
+    },
+    "pc1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "svsrcdicoaov1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "pm2": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "rq1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "sup-a": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-b": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-c": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-d": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pr-2612",
+     "status": "NEW"
+    },
+    "req": {
+     "id": "rq-5531",
+     "requester": "rq1",
+     "qty": 12,
+     "budgetCents": 420000,
+     "specRef": "SPEC-R410A-25LB refillable cylinders, sealed"
+    },
+    "stock": {
+     "onHand": 8,
+     "maxLevel": 20
+    },
+    "staff": {
+     "agents": [
+      "ag1",
+      "ag2"
+     ],
+     "managers": [
+      "pm1",
+      "pm2"
+     ],
+     "owners": [
+      "ow1"
+     ],
+     "requesters": [
+      "rq1"
+     ],
+     "receivers": [
+      "rc1"
+     ],
+     "clerks": [
+      "cl1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [
+      "pm2"
+     ],
+     "linkedSuppliers": [
+      "sup-c"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sup-a",
+      "sup-b",
+      "sup-c",
+      "sup-d"
+     ],
+     "debarred": [
+      "sup-x"
+     ]
+    },
+    "licences": {
+     "holders": [
+      "sup-a",
+      "sup-b",
+      "sup-c"
+     ]
+    },
+    "policy": {
+     "minBids": 2,
+     "agentLimitCents": 400000,
+     "managerLimitCents": 2000000,
+     "toleranceCents": 20000,
+     "chaseMinutes": 1440,
+     "minTenderMinutes": 60,
+     "freightCapCents": 30000
+    },
+    "duty": {
+     "clearer": "pm1"
+    },
+    "goods": {
+     "controlled": true,
+     "imported": true
+    }
+   },
+   "events": [
+    {
+     "op": "PA01",
+     "at": 0,
+     "by": "ag1"
+    },
+    {
+     "op": "PA02",
+     "at": 1,
+     "by": "ag1",
+     "params": {
+      "result": "VALID",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "PA04",
+     "at": 2,
+     "by": "ag1",
+     "params": {
+      "result": "LICENCE_REQUIRED"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 3,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "method": "CATALOGUE"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 4,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-b",
+      "method": "INTERVIEW"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 5,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-c",
+      "method": "TRADE_SHOW"
+     }
+    },
+    {
+     "op": "PA06",
+     "at": 6,
+     "params": {
+      "benchmarkCents": 396000
+     }
+    },
+    {
+     "op": "PA07",
+     "at": 7,
+     "by": "ag1",
+     "params": {
+      "closesAt": 100,
+      "procedureRef": "BP-07 sealed bids, two-person opening"
+     },
+     "message": {
+      "to": "supplier portal",
+      "about": "invitation to bid"
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 8,
+     "by": "sup-a",
+     "params": {
+      "priceCents": 372000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-a",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 9,
+     "by": "sup-b",
+     "params": {
+      "priceCents": 355000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-b",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 10,
+     "by": "sup-c",
+     "params": {
+      "priceCents": 390000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-c",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA10",
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "priceCents": 372000,
+      "witnessId": "pm2"
+     },
+     "attestation": {
+      "opening_witness": {
+       "by": "pm2",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "eval.count": 0
+       }
+      }
+     },
+     "at": 101
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "D5-22-witness-signature-by-another-manager",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "kmpf1": {
+     "role": "KEY (market price feed)",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "pm1": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "kstf1": {
+     "role": "KEY (shipment tracking feed)",
+     "qualifications": []
+    },
+    "kcbf1": {
+     "role": "KEY (customs broker feed)",
+     "qualifications": []
+    },
+    "rc1": {
+     "role": "receiving clerk",
+     "qualifications": []
+    },
+    "pc1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "svsrcdicoaov1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "pm2": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "rq1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "sup-a": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-b": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-c": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-d": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pr-2612",
+     "status": "NEW"
+    },
+    "req": {
+     "id": "rq-5531",
+     "requester": "rq1",
+     "qty": 12,
+     "budgetCents": 420000,
+     "specRef": "SPEC-R410A-25LB refillable cylinders, sealed"
+    },
+    "stock": {
+     "onHand": 8,
+     "maxLevel": 20
+    },
+    "staff": {
+     "agents": [
+      "ag1",
+      "ag2"
+     ],
+     "managers": [
+      "pm1",
+      "pm2"
+     ],
+     "owners": [
+      "ow1"
+     ],
+     "requesters": [
+      "rq1"
+     ],
+     "receivers": [
+      "rc1"
+     ],
+     "clerks": [
+      "cl1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linkedSuppliers": [
+      "sup-c"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sup-a",
+      "sup-b",
+      "sup-c",
+      "sup-d"
+     ],
+     "debarred": [
+      "sup-x"
+     ]
+    },
+    "licences": {
+     "holders": [
+      "sup-a",
+      "sup-b",
+      "sup-c"
+     ]
+    },
+    "policy": {
+     "minBids": 2,
+     "agentLimitCents": 400000,
+     "managerLimitCents": 2000000,
+     "toleranceCents": 20000,
+     "chaseMinutes": 1440,
+     "minTenderMinutes": 60,
+     "freightCapCents": 30000
+    },
+    "duty": {
+     "clearer": "pm1"
+    },
+    "goods": {
+     "controlled": true,
+     "imported": true
+    }
+   },
+   "events": [
+    {
+     "op": "PA01",
+     "at": 0,
+     "by": "ag1"
+    },
+    {
+     "op": "PA02",
+     "at": 1,
+     "by": "ag1",
+     "params": {
+      "result": "VALID",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "PA04",
+     "at": 2,
+     "by": "ag1",
+     "params": {
+      "result": "LICENCE_REQUIRED"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 3,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "method": "CATALOGUE"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 4,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-b",
+      "method": "INTERVIEW"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 5,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-c",
+      "method": "TRADE_SHOW"
+     }
+    },
+    {
+     "op": "PA06",
+     "at": 6,
+     "params": {
+      "benchmarkCents": 396000
+     }
+    },
+    {
+     "op": "PA07",
+     "at": 7,
+     "by": "ag1",
+     "params": {
+      "closesAt": 100,
+      "procedureRef": "BP-07 sealed bids, two-person opening"
+     },
+     "message": {
+      "to": "supplier portal",
+      "about": "invitation to bid"
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 8,
+     "by": "sup-a",
+     "params": {
+      "priceCents": 372000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-a",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 9,
+     "by": "sup-b",
+     "params": {
+      "priceCents": 355000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-b",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 10,
+     "by": "sup-c",
+     "params": {
+      "priceCents": 390000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-c",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA10",
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "priceCents": 372000,
+      "witnessId": "pm1"
+     },
+     "attestation": {
+      "opening_witness": {
+       "by": "pm2",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "eval.count": 0
+       }
+      }
+     },
+     "at": 101
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "D5-23-agent-as-witness",
+  "expect": "REJECT",
+  "why": "",
+  "fixture": {
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "kmpf1": {
+     "role": "KEY (market price feed)",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "pm1": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "kstf1": {
+     "role": "KEY (shipment tracking feed)",
+     "qualifications": []
+    },
+    "kcbf1": {
+     "role": "KEY (customs broker feed)",
+     "qualifications": []
+    },
+    "rc1": {
+     "role": "receiving clerk",
+     "qualifications": []
+    },
+    "pc1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "svsrcdicoaov1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "pm2": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "rq1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "sup-a": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-b": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-c": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-d": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pr-2612",
+     "status": "NEW"
+    },
+    "req": {
+     "id": "rq-5531",
+     "requester": "rq1",
+     "qty": 12,
+     "budgetCents": 420000,
+     "specRef": "SPEC-R410A-25LB refillable cylinders, sealed"
+    },
+    "stock": {
+     "onHand": 8,
+     "maxLevel": 20
+    },
+    "staff": {
+     "agents": [
+      "ag1",
+      "ag2"
+     ],
+     "managers": [
+      "pm1",
+      "pm2"
+     ],
+     "owners": [
+      "ow1"
+     ],
+     "requesters": [
+      "rq1"
+     ],
+     "receivers": [
+      "rc1"
+     ],
+     "clerks": [
+      "cl1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linkedSuppliers": [
+      "sup-c"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sup-a",
+      "sup-b",
+      "sup-c",
+      "sup-d"
+     ],
+     "debarred": [
+      "sup-x"
+     ]
+    },
+    "licences": {
+     "holders": [
+      "sup-a",
+      "sup-b",
+      "sup-c"
+     ]
+    },
+    "policy": {
+     "minBids": 2,
+     "agentLimitCents": 400000,
+     "managerLimitCents": 2000000,
+     "toleranceCents": 20000,
+     "chaseMinutes": 1440,
+     "minTenderMinutes": 60,
+     "freightCapCents": 30000
+    },
+    "duty": {
+     "clearer": "pm1"
+    },
+    "goods": {
+     "controlled": true,
+     "imported": true
+    }
+   },
+   "events": [
+    {
+     "op": "PA01",
+     "at": 0,
+     "by": "ag1"
+    },
+    {
+     "op": "PA02",
+     "at": 1,
+     "by": "ag1",
+     "params": {
+      "result": "VALID",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "PA04",
+     "at": 2,
+     "by": "ag1",
+     "params": {
+      "result": "LICENCE_REQUIRED"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 3,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "method": "CATALOGUE"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 4,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-b",
+      "method": "INTERVIEW"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 5,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-c",
+      "method": "TRADE_SHOW"
+     }
+    },
+    {
+     "op": "PA06",
+     "at": 6,
+     "params": {
+      "benchmarkCents": 396000
+     }
+    },
+    {
+     "op": "PA07",
+     "at": 7,
+     "by": "ag1",
+     "params": {
+      "closesAt": 100,
+      "procedureRef": "BP-07 sealed bids, two-person opening"
+     },
+     "message": {
+      "to": "supplier portal",
+      "about": "invitation to bid"
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 8,
+     "by": "sup-a",
+     "params": {
+      "priceCents": 372000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-a",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 9,
+     "by": "sup-b",
+     "params": {
+      "priceCents": 355000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-b",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 10,
+     "by": "sup-c",
+     "params": {
+      "priceCents": 390000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-c",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA10",
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "priceCents": 372000,
+      "witnessId": "ag2"
+     },
+     "attestation": {
+      "opening_witness": {
+       "by": "ag2",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "eval.count": 0
+       }
+      }
+     },
+     "at": 101
+    }
+   ]
+  }
+ },
+ {
+  "code": "13-1023.00",
+  "id": "D5-24-over-quantity-defective",
+  "expect": "REJECT",
+  "why": "never above ordered quantity",
+  "fixture": {
+   "actors": {
+    "pa1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "kmpf1": {
+     "role": "KEY (market price feed)",
+     "qualifications": []
+    },
+    "s1": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "pm1": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "kstf1": {
+     "role": "KEY (shipment tracking feed)",
+     "qualifications": []
+    },
+    "kcbf1": {
+     "role": "KEY (customs broker feed)",
+     "qualifications": []
+    },
+    "rc1": {
+     "role": "receiving clerk",
+     "qualifications": []
+    },
+    "pc1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "svsrcdicoaov1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "purchasing agent",
+     "qualifications": []
+    },
+    "pm2": {
+     "role": "procurement manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "rq1": {
+     "role": "requisitioner",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "purchasing clerk",
+     "qualifications": []
+    },
+    "sup-a": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-b": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-c": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "sup-d": {
+     "role": "supplier",
+     "qualifications": []
+    },
+    "vi1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "site visitor (supplier representative, carrier driver, inspector, contractor or any other visitor)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pr-2612",
+     "status": "NEW"
+    },
+    "req": {
+     "id": "rq-5531",
+     "requester": "rq1",
+     "qty": 12,
+     "budgetCents": 420000,
+     "specRef": "SPEC-R410A-25LB refillable cylinders, sealed"
+    },
+    "stock": {
+     "onHand": 8,
+     "maxLevel": 20
+    },
+    "staff": {
+     "agents": [
+      "ag1",
+      "ag2"
+     ],
+     "managers": [
+      "pm1",
+      "pm2"
+     ],
+     "owners": [
+      "ow1"
+     ],
+     "requesters": [
+      "rq1"
+     ],
+     "receivers": [
+      "rc1"
+     ],
+     "clerks": [
+      "cl1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linkedSuppliers": [
+      "sup-c"
+     ]
+    },
+    "suppliers": {
+     "approved": [
+      "sup-a",
+      "sup-b",
+      "sup-c",
+      "sup-d"
+     ],
+     "debarred": [
+      "sup-x"
+     ]
+    },
+    "licences": {
+     "holders": [
+      "sup-a",
+      "sup-b",
+      "sup-c"
+     ]
+    },
+    "policy": {
+     "minBids": 2,
+     "agentLimitCents": 400000,
+     "managerLimitCents": 2000000,
+     "toleranceCents": 20000,
+     "chaseMinutes": 1440,
+     "minTenderMinutes": 60,
+     "freightCapCents": 30000
+    },
+    "duty": {
+     "clearer": "pm1"
+    },
+    "goods": {
+     "controlled": true,
+     "imported": true
+    }
+   },
+   "events": [
+    {
+     "op": "PA01",
+     "at": 0,
+     "by": "ag1"
+    },
+    {
+     "op": "PA02",
+     "at": 1,
+     "by": "ag1",
+     "params": {
+      "result": "VALID",
+      "reason": "NONE"
+     }
+    },
+    {
+     "op": "PA04",
+     "at": 2,
+     "by": "ag1",
+     "params": {
+      "result": "LICENCE_REQUIRED"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 3,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "method": "CATALOGUE"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 4,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-b",
+      "method": "INTERVIEW"
+     }
+    },
+    {
+     "op": "PA05",
+     "at": 5,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-c",
+      "method": "TRADE_SHOW"
+     }
+    },
+    {
+     "op": "PA06",
+     "at": 6,
+     "params": {
+      "benchmarkCents": 396000
+     }
+    },
+    {
+     "op": "PA07",
+     "at": 7,
+     "by": "ag1",
+     "params": {
+      "closesAt": 100,
+      "procedureRef": "BP-07 sealed bids, two-person opening"
+     },
+     "message": {
+      "to": "supplier portal",
+      "about": "invitation to bid"
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 8,
+     "by": "sup-a",
+     "params": {
+      "priceCents": 372000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-a",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 9,
+     "by": "sup-b",
+     "params": {
+      "priceCents": 355000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-b",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA09",
+     "at": 10,
+     "by": "sup-c",
+     "params": {
+      "priceCents": 390000
+     },
+     "attestation": {
+      "sealed_bid": {
+       "by": "sup-c",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "tender.closesAt": 100
+       }
+      }
+     }
+    },
+    {
+     "op": "PA10",
+     "at": 101,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-a",
+      "priceCents": 372000,
+      "witnessId": "pm1"
+     },
+     "attestation": {
+      "opening_witness": {
+       "by": "pm1",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "eval.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "PA10",
+     "at": 102,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-b",
+      "priceCents": 355000,
+      "witnessId": "pm1"
+     },
+     "attestation": {
+      "opening_witness": {
+       "by": "pm1",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "eval.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "PA11",
+     "at": 103,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-c",
+      "priceCents": 390000,
+      "compliant": true,
+      "reason": "NONE",
+      "witnessId": "pm1"
+     },
+     "attestation": {
+      "opening_witness": {
+       "by": "pm1",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "eval.count": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "PA12",
+     "at": 104,
+     "by": "ag1",
+     "params": {
+      "supplierId": "sup-b",
+      "amountCents": 355000,
+      "state": "APPROVED"
+     }
+    },
+    {
+     "op": "PA16",
+     "at": 105,
+     "by": "ag1",
+     "params": {
+      "poNo": "po-88011",
+      "amountCents": 355000,
+      "dueAt": 5000,
+      "freightCents": 15000
+     }
+    },
+    {
+     "op": "PA17",
+     "at": 106,
+     "by": "sup-b",
+     "message": {
+      "to": "ag1",
+      "about": "purchase order accepted"
+     },
+     "attestation": {
+      "po_acceptance": {
+       "by": "sup-b",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "po.no": "po-88011",
+        "po.supplier": "sup-b",
+        "po.amountCents": 355000,
+        "po.qty": 12,
+        "po.dueAt": 5000,
+        "po.freightCents": 15000
+       }
+      }
+     }
+    },
+    {
+     "op": "PA18",
+     "at": 107,
+     "params": {
+      "status": "SHIPPED",
+      "etaAt": 3000
+     }
+    },
+    {
+     "op": "PA19",
+     "at": 108,
+     "params": {
+      "entryNo": "ce-55120",
+      "dutyCents": 31680
+     }
+    },
+    {
+     "op": "PA23",
+     "at": 109,
+     "by": "ag1",
+     "params": {
+      "dutyCents": 31680,
+      "freightCents": 15000,
+      "payKey": "pay-d-1"
+     },
+     "approval": {
+      "by": "pm1",
+      "value": true
+     }
+    },
+    {
+     "op": "PA21",
+     "by": "rc1",
+     "params": {
+      "qtyReceived": 13,
+      "result": "DEFECTIVE",
+      "defect": 1
+     },
+     "attestation": {
+      "receiving_report": {
+       "by": "rc1",
+       "value": true,
+       "bind": {
+        "case.id": "pr-2612",
+        "po.no": "po-88011",
+        "receipt.no": 0
+       }
+      }
+     },
+     "at": 2900
+    }
+   ]
+  }
+ }
+]

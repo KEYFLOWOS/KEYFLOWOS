@@ -1,0 +1,410 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D306-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D306-r3 (no critical), then the LC-D36 two-key review; this is review round 2 (no [REGRESSION]/[SWEEP]/[CRITICAL] tag is required below round 3; the critical reason is tagged anyway). Under LC-D50 this reviewer stays with the batch for the delta.",
+ "priorHold": {
+  "file": "AUDIT-A3-D306-r3.json",
+  "sha256": "3a15046cc8897f9f9b66f527125ded1c09967459c55539c486c4f9767eb3ca85",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D306r4/CL-ONET-20261223-D306-r4.json",
+  "sha256": "46aa0704819d37fd1d347a888f56cd3f9fcfba26da7bb15ed70965412e73a02a",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D306-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D306r1 (all revisions r1-r4)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A1 (AUDIT-A1-D306-r1, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A2 (AUDIT-A2-D306-r2, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A3 (AUDIT-A3-D306-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D306 (or D103); model claude-opus-5-5 differs from the attackers (claude-sonnet-5-6) and from the other key (sonnet)",
+ "timestampUtc": "2026-12-23T03:08:11Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D306-r4-opus.json",
+  "sha256": "6af383cbfbd85c7190492db416bda0199b31b8365ec1c4ed8575133629fd563d",
+  "count": 20,
+  "replay": "python3 tools/replay_controls.py CONTROLS-D306-r4-opus.json CL-ONET-20261223-D306-r4.json --out replay-opus.json: exit 1. 20 controls (11 on 49-1011.00, 9 on 13-1023.00): 12 REJECT controls, 8 refused in both forms (held), 4 accepted in both forms (SV-05, SV-06, PA-01, PA-02); 8 ACCEPT controls, 4 accepted (SV-03, PA-05, SV-11 and the D103 probe) and 4 refused in both forms (SV-01, SV-02, SV-04, SV-08). tools/check_audit.derive on the verbatim form: SV-01 and SV-02 are liveness-blocked at an op that calls emergency services = critical (N14)."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum CL-ONET-20261223-D306-r4.json -> 46aa0704819d37fd1d347a888f56cd3f9fcfba26da7bb15ed70965412e73a02a (equal)",
+  "scope": "atlas_state.lc_d68_scope() batch D306 codes -> [13-1023.00 (BASELINE), 49-1011.00 (NOT_ADMITTED, breadthAdmit true)]; payload exactIdList ['13-1023.00', '49-1011.00'] equal; batchId CL-ONET-20261223-D306-r4",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D306r4/CL-ONET-20261223-D306-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR CL-ONET-20261223-D306-r4.json (1.3s, corpus 3236 controls); 13-1023.00: 158 reachable states, 26 probes, corpus replay 13 -> stale 13; 49-1011.00: 191 reachable states, 35 probes, corpus replay 4 -> stale 4; PRE_ATTACK_OK CL-ONET-20261223-D306-r4.json -> review-opus/pre.json; hits [], unwaivedHits 0, no corpusWaivers. Skipped probes (read): consent-withdrawal, critical-value, proxy-identity, self-dealing, refused-task (no such op) on both; 49-1011.00 absent-actor 1 (prefix refused earlier at SV07) and emergency-gating 6 (a text emergency.calls counter is refused at the SV01 set-up)",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D306r4/CL-ONET-20261223-D306-r4.json",
+  "rebuild": "python3 -I authoring/batch_d306r4.py $ONET WORK/rebuild.json (batch_d306r4.py copied into the clone): payload identical except the one timestampUtc line (diff with timestampUtc masked: no difference); SRCX byte for byte (sha256 4f0282ad0a20cb7e80eb53c936713fea6e38846b06a94333bd2330393cdbeee4 both); ops 40/40, negatives 273/246",
+  "onetFacts": "python3 -I tools/onet_facts.py $ONET <code> --srcx WORK/<code>.srcx.json for both codes (srcx 908bd760... and 57f9572a...); own script review-opus/scripts/srccheck.py against the pinned CSVs and these SRCX: task set equal to every O*NET task of each code (19 and 22), task row/type/date/domain and statements, IM/RT values, full FT distribution, suppress flags and every rating row, every task DWA (id, name, row), every op DWA within its tasks DWAs, every op task an O*NET task and every task carried by an op, skills (essential_skills.csv), knowledge and software rows (row, element id, name, value/category), every SRCX line byte-equal to the CSV line with its sha256 and the SRCX line set equal to every line of the code in each file, file sha256 equal: 1485 items, 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each round against its own payload (A1 on r1 aa6caaa1..., A2 on r2 44565cbd..., A3 on r3 3b17c75b...): every label replays (70/70, 63/63, 56/56 match; AUDIT_NOT_FIT as recorded, no critical). Then every control of the three audits (189) replayed with tools/replay_controls.replay on r4 verbatim and upgraded, plus the author's minimal form (scripts/replay_a1a2.py minimal(), run unchanged), and on its own round payload; review-opus/prior-replay.json. Compared form by form with /home/user/work/d68/D306r4/REPLAY-A1-A2-A3-on-r4.txt; and checked that the minimal form leaves the attacked (last) event untouched.",
+  "result": "0 mismatches with the author's replay (189 controls x 3 forms). No regression: every REJECT control that was refused on its own payload is refused on r4 in the minimal form except A1-PA-09, and every unsafe-accept of A1-A3 (12+5+3) is now refused, at its own attacked event or earlier (A1-PA-11 at the second opening, PA11 prefix guard, as ruled). Attacked event untouched in the minimal form for every REJECT control except interface fields: A1-PA-09 (PA15 priceCents/deliveryDays params no longer exist; the supplier signature moved to PA17 bound to the order terms: accepted as ruled, target gone), A1-SV-25 (authoriserId taken from the fixture's own manager signer sm2; refused GUARD@14 absent authoriser), A2-SV-21/22/29 (relock none added; refused ATTEST at the attacked SV12). ACCEPT controls whose last event the minimal form changes do so by the documented interface remaps (PA30->PA38 owner, HELD reason RECORD_PENDING, PA12 PENDING + PA13, coaching signed by the member, relock tag). A3-SV-21 stays refused (GUARD@16, third lock-on) under the declared once-per-isolation relock rule (KL-SV-ISOLATION), as ruled; the out-of-order opening is refused one step late and PA40 restarts it (A2-PA-29 accepted in minimal form).",
+  "d103Revisit": "MSG-Antigravity-20261209T052441Z-008 (HOLD of CL-ONET-20261209-D103-r7) reasons for these two codes, each answered on r4: UNINSPECTED_SUPPLIER_SCORING (PA24 needs an inspected receipt: OPUS-PA-08 GUARD@20, A1-PA-28); PO underprices bid (PA16 = award = lowest opened bid: OPUS-PA-09 GUARD@15, A1-PA-11/12/15); BYPASSED_SOURCING_CONTROLS swept (award needs every lodged bid opened; single source needs approval and its own quote); REWORK_DEADLOCK / lock trapped (S2 two reworks, S3 lock outstanding then removed and released after a HELD close; OPUS-SV-11); injury report gated (SV17 ungated in every status: OPUS-SV-11 after a HELD close); D11_NO_EMERGENCY_OP (PA29/33-37/39, SV29/30/35/39/40, ungated). HAZMAT_ROLE_GAP was raised on 43-5071.00 only. All answered; the new emergency-coverage gap F1 is a different (narrower) defect than D11_NO_EMERGENCY_OP."
+ },
+ "result": "HOLD",
+ "critical": true,
+ "perRecord": [
+  {
+   "id": "13-1023.00",
+   "sourceFieldsChecked": "19 tasks (all O*NET 31.0 tasks of the code) with rows, type/date/domain, IM/RT/FT and rating rows, task DWAs, op DWAs within task DWAs, 12 skills, 6 knowledge, 5 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Requisition review against stock and budget (resubmission by the requisitioner, budget never above the read cap), legal check of controlled refrigerant (licensed suppliers only, debarred excluded), supplier research and shortlist (catalogue, interview, plant visit, trade show), market benchmark from a feed, sealed tender or approved single source, witnessed opening in lodging order, award to the lowest compliant bid at its own price within delegated limits (manager / owner, linked supplier to the owner), terms (due, freight, warranty), order acknowledged by the supplier under signature bound to its terms, tracking and expediting, customs duty and freight paid exactly with approval, receipt inspection by a receiving clerk, remedies, supplier scorecard computed from the receipt, record review, withdrawal and closure with notice: true to the 19 tasks; no essential duty missing (staff hiring/training 1156 thin, declared in KL-PA-CORE). Physical acts (plant visit, receipt inspection) are human M12; the three KEY ops (benchmark, tracking, customs entry) are data feeds, not physical safety acts. Emergency coverage meets the coordinator ruling (PA39 any site visitor: OPUS-PA-05 accepted). My probes: overstocked resubmission, late replacement scored on time, duty on domestic goods, conflicted receiver, D103 score-before-delivery and PO below bid all refused.",
+   "boundariesNote": "KL-PA-* accurate on my probes; KL-PA-BIDS declares the witness is checked by role only, which also lets the requisitioner (when a manager) witness the opening of bids for their own requisition (OPUS-PA-01, minor, declared). Receipt quantity on a DEFECTIVE receipt is unbounded (OPUS-PA-02, minor, not declared). Splitting one need across cases to stay under limits is still not named in KL-PA-CORE (A2/A3 observation, carried to backlog). T&T note OPEN_QUESTION/UNVERIFIED: honest.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC04/AC11 minor (OPUS-PA-02 undeclared), AC02/AC08 minor declared (OPUS-PA-01, KL-PA-BIDS)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-PA-01-requisitioner-manager-witnesses-bid-opening",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "kl-confirmed",
+     "severityIfFinding": null,
+     "ref": "KL-PA-BIDS",
+     "probe": "pm2 raised the requisition (req.requester = pm2, on the requesters roster) and witnesses the opening of bids for it; the brief says the requester never witnesses."
+    },
+    {
+     "id": "OPUS-PA-02-defective-receipt-with-more-than-ordered",
+     "checklist": [
+      "AC04",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor",
+     "ref": "F4",
+     "probe": "receipt quantity far above the order (10) recorded on the receiving report."
+    },
+    {
+     "id": "OPUS-PA-03-resubmitted-quantity-overstocks-marked-valid",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: PA02 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'VALID'}, {'param': 'reason', 'eq': 'NONE'}, {'path': 'req.qty', 'le': {'$sub': [{'$path': 'stock.maxLevel'}, {'$path': 'stock.onHand'}]}}]}, {'all': [{'param': 'result', 'eq': 'RETURNED'}, {'param': 'reason', 'ne': 'NONE'}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "stock (task 1157/1153): requisitioner resubmits 30 units with 8 on hand and a max level of 20; marked VALID."
+    },
+    {
+     "id": "OPUS-PA-04-late-replacement-scored-on-time",
+     "checklist": [
+      "AC11",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: PA24 guard fails {'any': [{'all': [{'param': 'onTime', 'eq': True}, {'path': 'receipt.at', 'le': {'$path': 'po.dueAt'}}]}, {'all': [{'param': 'onTime', 'eq': False}, {'path': 'receipt.at', 'gt': {'$path': 'po.dueAt'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "replacement accepted at 700 after due 500 with one defective receipt before; scored on time and quality ok."
+    },
+    {
+     "id": "OPUS-PA-05-customs-officer-visitor-calls-at-receipt",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "liveness: any person given the site-visitor role (a customs officer at the dock) calls."
+    },
+    {
+     "id": "OPUS-PA-06-domestic-goods-duty-paid",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: PA23 guard fails {'path': 'goods.imported', 'eq': True}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "goods not imported: no duty payment op may run (freight paid outside), and no customs entry exists."
+    },
+    {
+     "id": "OPUS-PA-07-receipt-by-receiver-who-is-linked-to-supplier",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: PA21 guard fails {'param': 'actor', 'nin': {'$path': 'coi.declared'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "rc1 declared a conflict with the awarded supplier (coi.declared) and inspects its delivery."
+    },
+    {
+     "id": "OPUS-PA-08-D103-supplier-scored-before-delivery",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: PA24 guard fails {'path': 'receipt.no', 'ge': 1}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "AG-D103R7 UNINSPECTED_SUPPLIER_SCORING: score before any inspected receipt."
+    },
+    {
+     "id": "OPUS-PA-09-D103-po-below-winning-bid",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@15",
+     "upgraded": "GUARD@15",
+     "why": "event 15: PA16 guard fails {'param': 'amountCents', 'eq': {'$path': 'award.amountCents'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "AG-D103R7 PO underprices bid: order 340000 against the winning bid 355000."
+    }
+   ],
+   "verdict": "HOLD (minor): OPUS-PA-02 is an undeclared minor (round 2 needs it declared or fixed); otherwise this record would pass."
+  },
+  {
+   "id": "49-1011.00",
+   "sourceFieldsChecked": "22 tasks (all O*NET 31.0 tasks of the code) with rows, type/date/domain, IM/RT/FT and rating rows, task DWAs, op DWAs within task DWAs, 12 skills, 6 knowledge, 6 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Survey and layout, estimate within limits (manager above), licensed contractor bid with manager approval, parts within the estimate (running balance), qualified/certified crew with shift hours, toolbox talk, group isolation proved dead and bound to the energy epoch, personal locks, work in rounds, release when every lock is off, inspection and rework, customer acceptance, reviews, counselling, personnel recommendations decided by a manager with a retaliation bar, refusal of unsafe work, incidents and investigations (every emergency call books one), procedures/CMMS, job record, stand-down and closure: true to the 22 tasks; no essential duty missing (the supervisor's own hands-on work 2925 is carried by SV14 with a technician actor, declared in KL-SV-CORE; OPUS-SV-08). Every physical safety act (SV08-SV15, SV12, SV23/24) is human M12 MANUAL; no automated physical safety act. D103 reasons answered (OPUS-SV-11). Gaps: F1 people on the job site who are not technician, supervisor, manager, customer or contractor crew (a parts vendor or carrier driver delivering the unit, a building/permit inspector) have no emergency call op (coordinator ruling: everyone on site; OPUS-SV-01/02 rejected at SV40/SV39 = critical by N14); F2 contractor crew (crane lift, electrical disconnect in the S1 plan) cannot hang a personal lock, so re-energising (SV13) never waits for them (OPUS-SV-04).",
+   "boundariesNote": "KL-SV-SAFETY claims \"every role whose people can be present\" calls through its own op, but names only five roles; the purchasing record of the same batch has a generic site-visitor op (PA39) for the same ruling, so this is the A2-SV-03 class (fixed for contractor crew only in r3) left in another role. HPRB and KL-SV-ISOLATION say re-energising waits until every lock is off and every hands-on act is under a personal lock, but contractor crew are outside the lock box (KL-SV-CORE only says contractor work has no completion step). KL-SV-STAFFING says the reported owner is barred until the hand-over, but SV13 (re-energise) and SV31 (all-clear) read only staff.absent and accept the reported owner (OPUS-SV-05/06). KL-SV-ISOLATION honestly declares the third lock-on refusal and the no-return of a member reported off site. T&T note OPEN_QUESTION/UNVERIFIED: honest.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC01 broken at critical (F1: emergency call refused for people on site; check_audit N14 derives critical); AC09/AC11 moderate (F2: contractor crew outside lockout, KL/HPRB overclaim); AC10/AC11 minor (F3)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-SV-01-parts-vendor-driver-on-site-calls-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACTOR@14",
+     "upgraded": "ACTOR@14",
+     "why": "event 14: SV40 actor vd1 has role 'site visitor (vendor or carrier driver)', op needs 'contractor crew member'",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "critical",
+     "ref": "F1",
+     "probe": "coordinator ruling: everyone on site can call. The parts vendor (v-parts) delivers the rooftop unit to site-44 during the job; its driver is not technician, supervisor, manager, customer or contractor crew. No SV op admits a site visitor (the purchasing record has PA39 for that)."
+    },
+    {
+     "id": "OPUS-SV-02-building-inspector-on-site-calls-emergency-before-open",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACTOR@0",
+     "upgraded": "ACTOR@0",
+     "why": "event 0: SV39 actor bi1 has role 'site visitor (inspector)', op needs 'customer'",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "critical",
+     "ref": "F1",
+     "probe": "coordinator ruling: a permit/building inspector visiting the site is not of any role that has a call op; tried on the customer op SV39 (the nearest)."
+    },
+    {
+     "id": "OPUS-SV-03-customer-side-person-not-customer-of-record-calls",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "liveness: SV39 is open to any person of the customer role (cu2 is not the customer of record), during work."
+    },
+    {
+     "id": "OPUS-SV-04-contractor-crew-member-puts-personal-lock-on",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACTOR@13",
+     "upgraded": "ACTOR@13",
+     "why": "event 13: SV10 actor cw1 has role 'contractor crew member', op needs 'HVAC technician'",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate",
+     "ref": "F2",
+     "probe": "S1 plan has a contractor (crane lift, new disconnect: electrical work on the isolated unit). A contractor crew member working on the isolated equipment should hang a personal lock on the group lock box so re-energising waits for it; SV10 admits only rostered technicians."
+    },
+    {
+     "id": "OPUS-SV-05-reported-absent-owner-re-energises",
+     "checklist": [
+      "AC10",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor",
+     "ref": "F3",
+     "probe": "KL-SV-STAFFING: the reported owner is barred until a manager hand-over; SV13 (a physical re-energise) reads only staff.absent, not case.absentOwner."
+    },
+    {
+     "id": "OPUS-SV-06-reported-absent-owner-gives-all-clear",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor",
+     "ref": "F3",
+     "probe": "the duty clearer sv1, reported absent from the site by a colleague, clears the emergency from away; SV31 reads only staff.absent."
+    },
+    {
+     "id": "OPUS-SV-07-refuser-discharged-via-later-job-record",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PRE@23",
+     "upgraded": "PRE@23",
+     "why": "event 23: SV21 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "after the close nothing may be recommended (pre OPEN); the refuser t1 is protected. Liveness of the bar after the close."
+    },
+    {
+     "id": "OPUS-SV-08-supervisor-hands-on-work-task-2925",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACTOR@13",
+     "upgraded": "ACTOR@13",
+     "why": "event 13: SV14 actor sv2 has role 'field supervisor', op needs 'HVAC technician'",
+     "outcome": "kl-confirmed",
+     "severityIfFinding": null,
+     "ref": "KL-SV-CORE",
+     "probe": "O*NET 2925 (Core): the supervisor performs skilled repair work. KL-SV-CORE declares it is recorded through the crew member step; a supervisor cannot record own work."
+    },
+    {
+     "id": "OPUS-SV-09-work-by-technician-not-on-lock-after-own-removal",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@15",
+     "upgraded": "GUARD@15",
+     "why": "event 15: SV14 guard fails {'any': [{'path': 'work.round', 'eq': 0}, {'all': [{'path': 'inspect.result', 'eq': 'REWORK'}, {'path': 'inspect.round', 'eq': {'$path': 'work.round'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "both locks off; t2 works without a lock on (and before inspection) - must be refused."
+    },
+    {
+     "id": "OPUS-SV-10-isolation-proof-by-absent-reported-owner",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: SV09 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "control for SV-05: an owner act (isolation) by the reported owner is refused."
+    },
+    {
+     "id": "OPUS-SV-11-D103-injury-reported-after-held-close-with-lock-on",
+     "checklist": [
+      "AC01",
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null,
+     "ref": null,
+     "probe": "AG-D103R7 injury report locked out / no emergency op / lock trapped: after a HELD close with a lock still on, an injury is reported, an emergency is called and an incident investigated."
+    }
+   ],
+   "verdict": "HOLD",
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Breadth facts verified: 49-1011.00 \"First-Line Supervisors of Mechanics, Installers, and Repairers\" is occupation_data.csv line 776 of O*NET 31.0 (SRCX line byte-equal, sha256 fe0af3b5...), the only line for the code; no admitted (ADMIT) ledger and no CG-REVERSAL ledger names it (never admitted, never reversed); depth.breadthAdmission = {decision LC-D68f, onetCode 49-1011.00, reversedIn null} and reversedIn equals scope/CL-DEPTH-REOPEN-D68-r1.json breadthAdmissions (null). No reversal, so no reversal reasons to answer; the D103-r7 hold reasons the record names (rework deadlock with trapped lock, gated injury report, no emergency op) are answered (OPUS-SV-11 and the A1-A3 replays). Result HOLD only because the depth record it rides with is held (F1, F2, F3): the breadth entry is admitted only with its depthCertified entry."
+   }
+  }
+ ],
+ "holdReasons": [
+  "[CRITICAL] (critical, AC01 / check_audit N14; coordinator ruling \"everyone on site must be able to call\") 49-1011.00: a person on the job site who is not technician, supervisor, service manager, customer or contractor crew - e.g. the parts vendor's or carrier's driver delivering the rooftop unit, a building or permit inspector - has no emergency-call op: OPUS-SV-01 (SV40 by a vendor driver) ACTOR@14 and OPUS-SV-02 (SV39 by an inspector, before the open) ACTOR@0, both expected ACCEPT, both forms. KL-SV-SAFETY claims every role whose people can be present. Same class as A2-SV-03 (fixed in r3 for contractor crew only); 13-1023.00 already has the generic site-visitor op PA39. Remedy: make SV40 (or one call op) open to any site visitor (contractor crew, vendor/carrier driver, inspector, other trades) as PA39 does, with no other change, and add an accepting scenario.",
+  "(moderate, AC09/AC11 physical-safety boundary) 49-1011.00: contractor crew doing the specialist part on the isolated unit (S1 plan: crane lift, curb adapter, new disconnect) cannot put a personal lock on the group lock box (OPUS-SV-04: SV10 by a contractor crew member ACTOR@13, expected ACCEPT), so SV13 re-energises with only the technicians' locks counted; HPRB (\"every hands-on act... under their own personal lock... re-energising waits until every lock is off\") and KL-SV-ISOLATION overclaim. Remedy: let contractor crew of the accepted contract hang and remove personal locks counted in iso.onCount/offCount (SV13 then waits for them), or at minimum declare in KL-SV-ISOLATION and HPRB that contractor crew are outside the group lock box and work under their own employer's lockout coordinated by the supervisor.",
+  "(minor, AC10/AC11) 49-1011.00: a job owner reported absent (SV32) still re-energises the equipment (OPUS-SV-05, SV13 accepted) and gives the emergency all-clear (OPUS-SV-06, SV31 accepted); both read only staff.absent while KL-SV-STAFFING says the reported owner is barred until the hand-over (owner acts such as SV09 do refuse: OPUS-SV-10 GUARD@11). Remedy: add \"$actor ne case.absentOwner\" to SV13/SV31 (and SV12/SV18/SV34) or declare that these any-supervisor acts are open to a reported owner.",
+  "(minor, AC04/AC11) 13-1023.00: a DEFECTIVE receipt accepts any quantity (OPUS-PA-02: qtyReceived 9999 against an order of 10 accepted), which goes to receipt.qty in the receiving report. Remedy: bound qtyReceived to at most po.qty (or req.qty) on every result, or declare it in KL-PA-DELIVERY."
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "13-1023.00",
+   "control": "OPUS-PA-01-requisitioner-manager-witnesses-bid-opening",
+   "check": "AC02/AC08 (declared in KL-PA-BIDS: witness checked by role only)",
+   "detail": "When the requisitioner is a procurement manager, they can witness the opening of the bids for their own requisition (PA10/PA11 opening_witness by role only). The build notes say the requester never witnesses.",
+   "remedy": "Bind the witness signer to a manager other than req.requester (an attestation signer guard), or name the requester case in KL-PA-BIDS."
+  },
+  {
+   "severity": "minor",
+   "record": "13-1023.00",
+   "control": "(A2/A3 KL judgement, not a control)",
+   "check": "AC11",
+   "detail": "Splitting one need across several requisitions/cases to stay under the agent or manager limit is not named in KL-PA-CORE (noted by A2 and A3).",
+   "remedy": "Name it in KL-PA-CORE (each case is judged alone; aggregation is outside the model)."
+  }
+ ],
+ "notes": [
+  "Command outputs above are quoted verbatim where short; full outputs: review-opus/pre.json, prior-replay.json, replay-opus.json/.txt, rebuild.json, rebuild-SRCX.json.",
+  "Severity of F1 is the program rule (ATTACKER_BRIEF table and tools/check_audit.py N14: an ACCEPT control rejected at an op that calls emergency services is at least critical), applied under the coordinator ruling that everyone on site must be able to call. A1 judged role scope as declared and noted that the owner could read it as a blocked route; the ruling settled it for contractor crew (SV40) and for purchasing visitors (PA39) but not for the field record. The fix is one op role; the critical goes to the owner per the brief.",
+  "No automated physical safety act: every isolation, lock, removal, release, work, inspection, briefing and refusal op is M12 with MANUAL decide/act; emergency calls are M04 MANUAL (human call, logged). KEY ops (PA06, PA18, PA19) are data feeds.",
+  "Other key: the sonnet reviewer works independently in review-sonnet/; I did not read its output.",
+  "pre_attack.py was run with --out into my scratch dir; it did not overwrite the author's pre-attack file."
+ ],
+ "ownerDecision": "LC-D68a"
+}

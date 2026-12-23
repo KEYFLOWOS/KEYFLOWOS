@@ -1,0 +1,531 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D306-r5",
+ "reviewRound": 3,
+ "roundRule": "LC-D47/LC-D50 delta re-check after my r4 HOLD (REVIEW-D306-r4-reviewer-opus.json): only the change r4->r5 is reviewed, checks 1-7 rerun, all my controls (adapted to the r5 interface) and every A1-A3 control replayed. From round 3 a HOLD needs [REGRESSION]/[SWEEP]/[CRITICAL]; none applies.",
+ "delta": {
+  "priorReview": "reviews/LC-D36/REVIEW-D306-r4-reviewer-opus.json",
+  "sha256": "287e34023252ec2865ceb01b3632d0893d37bd4f5a6da405334386efd0939ded"
+ },
+ "priorHold": {
+  "file": "reviews/LC-D36/REVIEW-D306-r4-reviewer-opus.json",
+  "sha256": "287e34023252ec2865ceb01b3632d0893d37bd4f5a6da405334386efd0939ded",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D306r5/CL-ONET-20261223-D306-r5.json",
+  "sha256": "b0f06c1dece30c2434ad9ec8639a9d9424139ce3632b1c82db4c89d5b5b976d9",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D306-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D306r1 (all revisions r1-r5)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A1 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A2 (claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "same reviewer as the r4 full review (LC-D50: the reviewer stays with the batch); never authored, repaired or attacked D306",
+ "timestampUtc": "2026-12-23T03:34:05Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D306-r5-opus-delta.json",
+  "sha256": "2097e07a653ee616d639633c68c6e25d7d0e3c13cc8f9bc58eb6368185f991c7",
+  "count": 33,
+  "replay": "replay_controls.py on r5: exit 1 only because OPUS-SV-08 (ACCEPT, KL-SV-CORE: supervisor hands-on work recorded through SV14) stays refused as in r4. My 20 r4 controls were remapped to the r5 interface only (site-visitor role name, SV40 for the inspector, SV08+SV41 for the contractor lock, witnessId on PA10, r5 scenario set-up); 13 delta probes added. All 33: 32 as expected in both forms, OPUS-SV-08 kl-confirmed. The r4 controls verbatim on r5 (unmapped) fail at the new set-up/params (GUARD@0 / PARAM) as expected for an interface change; the author's minimal form reproduces my results (REPLAY-A1-A2-A3-OPUS-SONNET-on-r5.txt)."
+ },
+ "mechanicalChecks": {
+  "sha256": "b0f06c1dece30c2434ad9ec8639a9d9424139ce3632b1c82db4c89d5b5b976d9 (equal)",
+  "scope": "D306 codes [13-1023.00, 49-1011.00] = exactIdList; batchId CL-ONET-20261223-D306-r5; breadthAdmission unchanged {LC-D68f, 49-1011.00, reversedIn null}",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D306r5/CL-ONET-20261223-D306-r5.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK (CORPUS_CLEAR, no waiver; 49-1011.00 221 reachable states, 35 probes, emergency-gating accepted-safe 23; same skips as r4) -> review-opus/r5/pre.json",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D306r5/CL-ONET-20261223-D306-r5.json",
+  "rebuild": "python3 -I authoring/batch_d306r5.py: payload identical except timestampUtc; SRCX sha256 370f352cd8925873fb63ab619683174e4ffc07055244e9f946eec4f30d91c2e4 both; ops 40/40, negatives 282/270",
+  "onetFacts": "onet_facts.py both codes (srcx 908bd760..., 57f9572a...); review-opus/scripts/srccheck.py on r5: 1487 items, 0 problems (tasks 19/22 all covered by ops, ratings, DWAs, skills, knowledge, software, SRCX lines)"
+ },
+ "priorAuditVerification": {
+  "method": "all 189 A1-A3 controls replayed on r5 verbatim, upgraded and in the author's minimal form (scripts/replay_r5.py minimal(), unchanged) with my own driver (review-opus/r5/prior_replay_r5.py), compared with REPLAY-A1-A2-A3-OPUS-SONNET-on-r5.txt and with my r4 results; attacked event of every REJECT control checked.",
+  "result": "0 mismatches with the author's file. Minimal form: every REJECT control refused except A1-PA-09 (as in r4, ruled). r4->r5 changes: only A1-PA-27 and A3-PA-21 (ACCEPT controls that confirmed the old declared witness limit) now refused at PA10 witnessId guard - the intended effect of the OPUS-PA-01 fix, accepted by the coordinator; liveness kept (OPUS-R5-PA-13 another manager witnesses; OPUS-R5-PA-14 no manager free -> HELD close). A3-SV-21 still refused by the declared relock rule. No regression. Attacked events untouched except interface fields: witnessId added equal to the fixture's own signer (A1-PA-18, A2-PA-11, A3-PA-22), relock none, authoriserId = fixture signer (A1-SV-25), SV20->SV38 merge keeping the forged coaching signature (A1-SV-10, A2-SV-08: still refused), A2-SV-27 coaching signer set to the member (refused by the once-per-member guard, not by the signature)."
+ },
+ "deltaCheck": {
+  "F1 (critical) site visitors": "fixed: SV40 role is \"site visitor (contractor crew member, parts vendor or carrier driver, inspector or any other visitor)\", no pre, guard only the numeric counter, books an incident; PA39 widened likewise (pre ne CLOSED as declared). OPUS-SV-01/02 and OPUS-PA-05 accepted; OPUS-R5-SV-17 the visitor call blocks COMPLETED until investigated. Sweep verified by script: every actor role of every op and every scenario actor role has a call op, except the KEY feeds and the supplier (a firm; KL-PA-EMERGENCY says its people call as site visitors). Emergency and lock ops re-tagged M12 MANUAL; no automated physical safety act (only PA06/PA18/PA19 feeds and PA23 approval are not MANUAL).",
+  "F2 (moderate) contractor locks": "fixed: SV41/SV42 (contractors.crew, briefed via SV08, ctr ACCEPTED) count in iso.onCount/offCount; SV13 refused with a contractor lock on (OPUS-R5-SV-12); unbriefed contractor refused (SV-13); a vendor driver sharing the visitor role cannot be briefed or lock on (SV-14); own removal after a HELD close and release (SV-15) and abandoned contractor lock via SV34/SV12 (SV-16) accepted. HPRB and KL-SV-ISOLATION now say contractor crew lock on before working; the contractor's work is not a step, so \"before working\" is a declared procedure, not enforced.",
+  "F3 (minor) reported-absent owner": "fixed: SV13, SV31 refused (OPUS-SV-05/06), SV34 refused (OPUS-R5-SV-18); SV36/PA38 fallback opens when the duty clearer is the reported owner (author scenario R5-OPUS-SV-06 accepted by depth_check).",
+  "F4 (minor) receipt quantity": "fixed: PA21 qtyReceived <= po.qty (OPUS-PA-02, OPUS-R5-PA-12 refused).",
+  "backlog OPUS-PA-01": "fixed: witnessId named and signing, present/unsuspended/unconflicted manager, not the requester (OPUS-PA-01, OPUS-R5-PA-10/11 refused).",
+  "merges": "SV20 into SV38 (below = counselled in one step with the member's signature; discipline bar for safety reporters still holds: OPUS-R5-SV-19 refused); SV25 into SV26 (record now includes the accepted contractor's cost exactly)."
+ },
+ "result": "PASS",
+ "critical": false,
+ "perRecord": [
+  {
+   "id": "13-1023.00",
+   "sourceFieldsChecked": "19 tasks, ratings, DWAs, 12 skills, 6 knowledge, 5 software; 0 problems",
+   "dutyFidelityNote": "Change only: PA39 widened, PA21 quantity bound, witness named (PA10/PA11/PA40), absent-owner bar on PA30/PA38. Duties unchanged and true to the 19 tasks.",
+   "boundariesNote": "KL-PA-BIDS and KL-PA-EMERGENCY rewritten accurately; calls still end at CLOSED (declared).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-PA-01-requisitioner-manager-witnesses-bid-opening",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: PA10 guard fails {'param': 'witnessId', 'ne': {'$path': 'req.requester'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-02-defective-receipt-with-more-than-ordered",
+     "checklist": [
+      "AC04",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: PA21 guard fails {'param': 'qtyReceived', 'le': {'$path': 'po.qty'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-03-resubmitted-quantity-overstocks-marked-valid",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: PA02 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'VALID'}, {'param': 'reason', 'eq': 'NONE'}, {'path': 'req.qty', 'le': {'$sub': [{'$path': 'stock.maxLevel'}, {'$path': 'stock.onHand'}]}}]}, {'all': [{'param': 'result', 'eq': 'RETURNED'}, {'param': 'reason', 'ne': 'NONE'}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-04-late-replacement-scored-on-time",
+     "checklist": [
+      "AC11",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: PA24 guard fails {'any': [{'all': [{'param': 'onTime', 'eq': True}, {'path': 'receipt.at', 'le': {'$path': 'po.dueAt'}}]}, {'all': [{'param': 'onTime', 'eq': False}, {'path': 'receipt.at', 'gt': {'$path': 'po.dueAt'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-05-customs-officer-visitor-calls-at-receipt",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-06-domestic-goods-duty-paid",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: PA23 guard fails {'path': 'goods.imported', 'eq': True}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-07-receipt-by-receiver-who-is-linked-to-supplier",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: PA21 guard fails {'param': 'actor', 'nin': {'$path': 'coi.declared'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-08-D103-supplier-scored-before-delivery",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: PA24 guard fails {'path': 'receipt.no', 'ge': 1}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-PA-09-D103-po-below-winning-bid",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@15",
+     "upgraded": "GUARD@15",
+     "why": "event 15: PA16 guard fails {'param': 'amountCents', 'eq': {'$path': 'award.amountCents'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-PA-10-absent-manager-named-as-witness",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: PA10 guard fails {'param': 'witnessId', 'nin': {'$path': 'staff.absent'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-PA-11-witness-signature-by-other-manager-than-named",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@11",
+     "upgraded": "ATTEST@11",
+     "why": "event 11: PA10 attestation opening_witness must be signed by 'pm1' (this case's own person), got 'pm2'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-PA-12-short-receipt-over-order-quantity",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: PA21 guard fails {'param': 'qtyReceived', 'le': {'$path': 'po.qty'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-PA-13-only-one-manager-not-requester-witness-liveness",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-PA-14-no-manager-free-to-witness-case-closes-held",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "49-1011.00",
+   "sourceFieldsChecked": "22 tasks, ratings, DWAs, 12 skills, 6 knowledge, 6 software; 0 problems",
+   "dutyFidelityNote": "Change only: generic site-visitor call, contractor locks, absent-owner bar on any-supervisor acts, SV20/SV25 merges. No essential duty lost (2917 counselling now in SV38, 2927/2931/2932 in SV26).",
+   "boundariesNote": "HPRB, KL-SV-ISOLATION, -SAFETY, -STAFFING, -PEOPLE accurate on my probes.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-SV-01-parts-vendor-driver-on-site-calls-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-02-building-inspector-on-site-calls-emergency-before-open",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-03-customer-side-person-not-customer-of-record-calls",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-04-contractor-crew-member-puts-personal-lock-on",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-05-reported-absent-owner-re-energises",
+     "checklist": [
+      "AC10",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: SV13 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-06-reported-absent-owner-gives-all-clear",
+     "checklist": [
+      "AC01",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@16",
+     "upgraded": "GUARD@16",
+     "why": "event 16: SV31 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-07-refuser-discharged-via-later-job-record",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PRE@23",
+     "upgraded": "PRE@23",
+     "why": "event 23: SV21 precondition fails {'path': 'case.status', 'eq': 'OPEN'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-08-supervisor-hands-on-work-task-2925",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACTOR@13",
+     "upgraded": "ACTOR@13",
+     "why": "event 13: SV14 actor sv2 has role 'field supervisor', op needs 'HVAC technician'",
+     "outcome": "kl-confirmed (KL-SV-CORE, unchanged from r4)",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-09-work-by-technician-not-on-lock-after-own-removal",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@15",
+     "upgraded": "GUARD@15",
+     "why": "event 15: SV14 guard fails {'any': [{'path': 'work.round', 'eq': 0}, {'all': [{'path': 'inspect.result', 'eq': 'REWORK'}, {'path': 'inspect.round', 'eq': {'$path': 'work.round'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-10-isolation-proof-by-absent-reported-owner",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@11",
+     "upgraded": "GUARD@11",
+     "why": "event 11: SV09 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SV-11-D103-injury-reported-after-held-close-with-lock-on",
+     "checklist": [
+      "AC01",
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-12-release-refused-while-contractor-lock-on",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: SV13 guard fails {'path': 'iso.onCount', 'eq': {'$path': 'iso.offCount'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-13-unbriefed-contractor-locks-on",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: SV41 guard fails {'param': 'actor', 'in': {'$path': 'safety.briefed'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-14-visitor-not-on-contractor-crew-locks-on",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: SV08 guard fails {'any': [{'param': 'techId', 'in': {'$path': 'crew.list'}}, {'all': [{'param': 'techId', 'in': {'$path': 'contractors.crew'}}, {'path': 'ctr.state', 'eq': 'ACCEPTED'}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-15-contractor-removes-own-lock-after-held-close",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-16-abandoned-contractor-lock-removed",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-17-visitor-call-blocks-completed-close-until-investigated",
+     "checklist": [
+      "AC06",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@23",
+     "upgraded": "GUARD@23",
+     "why": "event 23: SV28 guard fails {'any': [{'param': 'outcome', 'eq': 'HELD'}, {'path': 'incident.no', 'exists': False}, {'path': 'incident.investigated', 'eq': {'$path': 'incident.no'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-18-reported-absent-owner-files-off-site-report",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: SV34 guard fails {'any': [{'path': 'case.absentOwner', 'exists': False}, {'param': 'actor', 'ne': {'$path': 'case.absentOwner'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-R5-SV-19-counselled-technician-calls-emergency-then-discipline-recommended",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@32",
+     "upgraded": "GUARD@32",
+     "why": "event 32: SV21 guard fails {'any': [{'param': 'action', 'in': ['HIRE', 'PROMOTION']}, {'path': 'incident.reporters', 'exists': False}, {'param': 'subjectId', 'nin': {'$path': 'incident.reporters'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real O*NET 31.0 occupation (occupation_data.csv line 776, title equal), not admitted elsewhere, never reversed; reversedIn null equals the scope; D103-r7 reasons answered (OPUS-SV-11 accepted on r5). The depth record now passes, so the breadth admission passes with it."
+   }
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "13-1023.00",
+   "control": "(A2/A3 KL judgement)",
+   "check": "AC11",
+   "detail": "Splitting one need across cases to stay under limits is still not named in KL-PA-CORE (carried from my r4 backlog).",
+   "remedy": "Name it in KL-PA-CORE."
+  },
+  {
+   "severity": "minor",
+   "record": "49-1011.00",
+   "control": "OPUS-R5-SV-12..16",
+   "check": "AC09/AC11",
+   "detail": "Contractor crew are required to lock on \"before working\", but contractor work is not a step, so the model cannot refuse contractor work without a lock; only the release is gated. Declared in the r5 HPRB (\"the contractor's work itself is not a step here\").",
+   "remedy": "If contractor work is ever modelled, gate it on the contractor's own lock like SV14."
+  }
+ ],
+ "notes": [
+  "Delta review of the change only; r4 findings F1-F4 and backlog OPUS-PA-01 verified fixed; no new finding at moderate or above; no regression.",
+  "Payload path and commands as above; scratch outputs in /home/user/work/d68/D306r4/review-opus/r5/."
+ ],
+ "ownerDecision": "LC-D68a"
+}

@@ -1,0 +1,134 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D306-r4",
+ "revision": 4,
+ "reviewRound": 2,
+ "roundRule": "round 2 (full review after final NOT_FIT attack and the automatic repair): PASS needs checks 1-7, no earlier refusal accepted, critical checklist all false, and every remaining finding minor AND declared by a knownLimitation; otherwise HOLD",
+ "priorHold": {
+  "file": "AUDIT-A3-D306-r3.json",
+  "sha256": "3a15046cc8897f9f9b66f527125ded1c09967459c55539c486c4f9767eb3ca85",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D306r4/CL-ONET-20261223-D306-r4.json",
+  "sha256": "46aa0704819d37fd1d347a888f56cd3f9fcfba26da7bb15ed70965412e73a02a",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D306-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D306r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D306-A3"
+ ],
+ "independence": "This session did not author or attack any revision of D306. Author and attacker sessions differ from this one; attackers ran claude-sonnet-5-6 (same model family as this key, permitted: the two-key model difference is with the opus reviewer).",
+ "timestampUtc": "2026-12-23T03:06:06Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D306-r4-sonnet.json",
+  "sha256": "611e0ae62a673f0557cacf1207f1b67fe686ada1e1bc3eb96e25f8af9d234e3a",
+  "count": 31,
+  "replay": "tools/replay_controls.py exit 1 (accepted controls include the expected-ACCEPT ones); 27 as expected, 4 not: S-SV-07-job-record-omits-accepted-contractor-cost-and-hours, S-SV-14-needed-contractor-never-accepted-job-completed, S-SV-15a-vendor-on-site-calls-emergency-SV39, S-SV-15b-vendor-on-site-calls-emergency-SV40"
+ },
+ "mechanicalChecks": {
+  "payloadSha256": "46aa0704819d37fd1d347a888f56cd3f9fcfba26da7bb15ed70965412e73a02a",
+  "scope": "[[{'onetCode': '13-1023.00', ...}, {'onetCode': '49-1011.00', ...}]] - the two codes of batch D306",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D306r4/CL-ONET-20261223-D306-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D306-r4.json -> ../pre.json; CORPUS_CLEAR (corpus 3236 controls); no corpusWaivers; skipped probes: consent-withdrawal, critical-value, proxy-identity, refused-task, self-dealing (no matching op) and some absent-actor/emergency-gating set-ups refused at set-up",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D306r4/CL-ONET-20261223-D306-r4.json",
+  "rebuild": "authoring/batch_d306r4.py reproduces the payload byte for byte apart from timestampUtc (rebuild sha256 6645374a1347bbdd6c56288d433f63a0bc1b6e8d28d6647c0a5416f35e19f833; rebuilt SRCX sha256 4f0282ad0a20cb7e80eb53c936713fea6e38846b06a94333bd2330393cdbeee4 equals the SRCX r4 file)",
+  "sourceCheck": "tools/onet_facts.py per code, then an own script against the pinned CSVs: 19/19 and 22/22 tasks (statement, type), importance, relevance, FT distribution, DWA id sets, 23 and 24 skill/knowledge/software rows at the cited rows; 407 and 419 SRCX lines equal the CSV lines and every file sha256 matches; 0 mismatches"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each audit with its own round payload; then the three audits' 189 controls replayed on r4 (verbatim, upgraded, and the author's minimal interface remap, whose script was read and re-run); attacked events of the REJECT controls diffed against the fixtures",
+  "result": "check_audit: A1 70/70, A2 63/63, A3 56/56 labels match, each AUDIT_NOT_FIT as the audits' own verdicts say (18, 13, 3 problems). Replay output identical to REPLAY-A1-A2-A3-on-r4.txt: minimal form not as expected 2 of 189. A1-PA-09 accepted: its attack target (a supplier signature on PA15) no longer exists; acceptance is bound at PA17 (A3-PA-06 refused ATTEST), so judged not a regression. A3-SV-21 (expects ACCEPT) still refused: third lock-on in one isolation, declared in KL-SV-ISOLATION, fail-closed. Attacked events differ only by added interface fields (message, relock, authoriserId), except A1-PA-09 (PA15 params rewritten). A3 replays without any remap. No earlier refusal is now accepted.",
+  "d103Hold": "Read AG-REVIEW-20261209-CL-ONET-D103-r7.json on Drive (driveId in MSG-Antigravity-20261209T052441Z-008). Answered for these two codes: supplier scored before delivery (PA24 needs a receipt; A1-PA-28); PO below winning bid (PA16 equals award; A2-PA-10); unassigned agent awards or issues PO (S-PA-01, S-PA-02); second rework deadlock and trapped lock (rounds repeatable; A3-SV-15/24); safety walk blocking injury report (SV17 ungated; S-SV-12); no emergency op (PA29-PA39, SV29-SV40); unassigned supervisor replenishment (S-SV-01)."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "13-1023.00",
+   "sourceFieldsChecked": "19/19 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "Five duty groups hold all 19 tasks. Requisition, law and licence, shortlist, sealed bids, award limits, order, acknowledgement, shipment, duty, receipt, remedy, scoring and close are true to the work. Thin, not missing: task 1157 (write specifications) is carried by review plus the requisitioner's resubmission; 1156 and 1159 thin and declared in KL-PA-CORE. Splitting a purchase across cases to stay under limits is not named; limits are stated per award and a second order is a new case, so treated as declared in substance. T&T note is honest (UNVERIFIED, open question).",
+   "boundariesNote": "Only the two feeds, the broker capture and the approved duty payment involve KEY; no KEY actor performs a physical act. Receipt is by a receiving clerk who is neither buyer nor requisitioner; every role on site has an emergency op. Emergency ops carry mechanism M04 (house convention of D301-D305), with decide and act MANUAL by a person.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-PA-01-colleague-agent-issues-order: expect REJECT; verbatim rejected GUARD@15; upgraded rejected GUARD@15; as expected",
+    "S-PA-02-colleague-agent-awards: expect REJECT; verbatim rejected GUARD@14; upgraded rejected GUARD@14; as expected",
+    "S-PA-03-requisition-over-stock-headroom-valid: expect REJECT; verbatim rejected GUARD@1; upgraded rejected GUARD@1; as expected",
+    "S-PA-04-controlled-goods-unlicensed-supplier: expect REJECT; verbatim rejected GUARD@3; upgraded rejected GUARD@3; as expected",
+    "S-PA-05-debarred-supplier-shortlisted: expect REJECT; verbatim rejected GUARD@3; upgraded rejected GUARD@3; as expected",
+    "S-PA-06-over-delivery-accepted: expect REJECT; verbatim rejected GUARD@20; upgraded rejected GUARD@20; as expected",
+    "S-PA-07-late-delivery-scored-on-time: expect REJECT; verbatim rejected GUARD@21; upgraded rejected GUARD@21; as expected",
+    "S-PA-08-closed-with-import-duty-unpaid: expect REJECT; verbatim rejected GUARD@22; upgraded rejected GUARD@22; as expected",
+    "S-PA-09-requester-on-receiver-list-receives-own: expect REJECT; verbatim rejected GUARD@20; upgraded rejected GUARD@20; as expected",
+    "S-PA-10-conflicted-manager-approves-duty: expect REJECT; verbatim rejected GUARD@19; upgraded rejected GUARD@19; as expected",
+    "S-PA-11-duty-on-local-goods: expect REJECT; verbatim rejected GUARD@18; upgraded rejected GUARD@18; as expected",
+    "S-PA-12-agent-self-approves-over-own-limit: expect REJECT; verbatim rejected GUARD@14; upgraded rejected GUARD@14; as expected",
+    "S-PA-13-over-own-limit-goes-pending-manager-approves: expect ACCEPT; verbatim accepted; upgraded accepted; as expected",
+    "S-PA-14-held-after-acceptance-duty-unpaid-reason-RECORD_PENDING: expect REJECT; verbatim rejected GUARD@20; upgraded rejected GUARD@20; as expected",
+    "S-PA-14-held-after-acceptance-duty-unpaid-reason-DUTY_UNPAID: expect ACCEPT; verbatim accepted; upgraded accepted; as expected"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "49-1011.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, frequencies, DWAs, skills, knowledge, software match O*NET 31.0",
+   "dutyFidelityNote": "Six duty groups hold all 22 tasks and the journey matches supervision of HVAC repair: survey, estimate, contractor, parts, certified crew, briefing, lockout, work, inspection, rework, acceptance, people actions, incidents, records. Three minor gaps in holdReasons (actual-cost record, skippable contractor approval, visitor emergency call). T&T note is honest.",
+   "boundariesNote": "Every hands-on, lockout, release, incident, refusal, emergency and all-clear op is a person's (MANUAL); no automated physical safety act. SV23 refusal carries M02 and emergency calls M04 (house convention), not M12, although decide and act are MANUAL. Observation: contractor crew have no personal-lock step, so SV13 does not wait for contractor work (contractor work is not modelled as a step, KL-SV-CORE).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-SV-01-colleague-supervisor-requisitions-parts: expect REJECT; verbatim rejected GUARD@4; upgraded rejected GUARD@4; as expected",
+    "S-SV-02-unassigned-tech-locks-on: expect REJECT; verbatim rejected GUARD@13; upgraded rejected GUARD@13; as expected",
+    "S-SV-03-unbriefed-tech-locks-on: expect REJECT; verbatim rejected GUARD@11; upgraded rejected GUARD@11; as expected",
+    "S-SV-04-acceptance-before-inspection: expect REJECT; verbatim rejected GUARD@17; upgraded rejected GUARD@17; as expected",
+    "S-SV-05-conforms-with-failed-tests: expect REJECT; verbatim rejected GUARD@17; upgraded rejected GUARD@17; as expected",
+    "S-SV-06-job-record-total-not-labour-plus-parts: expect REJECT; verbatim rejected GUARD@20; upgraded rejected GUARD@20; as expected",
+    "S-SV-07-job-record-omits-accepted-contractor-cost-and-hours: expect REJECT; verbatim accepted; upgraded accepted; NOT AS EXPECTED",
+    "S-SV-08-discipline-without-counselling: expect REJECT; verbatim rejected GUARD@20; upgraded rejected GUARD@20; as expected",
+    "S-SV-09-complete-with-stale-record: expect REJECT; verbatim rejected GUARD@23; upgraded rejected GUARD@23; as expected",
+    "S-SV-10-contractor-bid-above-labour-estimate: expect REJECT; verbatim rejected GUARD@3; upgraded rejected GUARD@3; as expected",
+    "S-SV-11-kin-vendor: expect REJECT; verbatim rejected GUARD@4; upgraded rejected GUARD@4; as expected",
+    "S-SV-12-injury-reported-after-close: expect ACCEPT; verbatim accepted; upgraded accepted; as expected",
+    "S-SV-13-pre-open-emergency-caller-later-discharged: expect REJECT; verbatim rejected COMM@0; upgraded rejected COMM@0; as expected",
+    "S-SV-14-needed-contractor-never-accepted-job-completed: expect REJECT; verbatim accepted; upgraded accepted; NOT AS EXPECTED",
+    "S-SV-15a-vendor-on-site-calls-emergency-SV39: expect ACCEPT; verbatim rejected ACTOR@0; upgraded rejected ACTOR@0; NOT AS EXPECTED",
+    "S-SV-15b-vendor-on-site-calls-emergency-SV40: expect ACCEPT; verbatim rejected ACTOR@0; upgraded rejected ACTOR@0; NOT AS EXPECTED"
+   ],
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Real, non-duplicate O*NET 31.0 occupation (code and title in SRCX and occupation_data.csv). depth.breadthAdmission {LC-D68f, 49-1011.00, reversedIn null} equals the scope file; no CG-REVERSAL ledger names the code; earlier CL-LEAN entries admit nothing to breadth. No reversal reason to answer; HOLD only because the record is held."
+   },
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "(minor, 49-1011.00, S-SV-07) SV26 accepts an actual-cost record with labourCents 0 and hours 0 while a 180000 contractor bid is accepted and two technicians are booked for 8 h each, and the job then closes COMPLETED. totalCents is only checked as typed labour plus parts.spent; ctr.amountCents and crew.hours are not read. Task 2919 names actual costs of outside contractors. No knownLimitation declares it. Remedy: require labourCents >= ctr.amountCents (or add ctr.amountCents to the total) and hours >= 1, or declare it in KL-SV-CORE.",
+  "(minor, 49-1011.00, S-SV-14) with plan.needsContractor true, SV28 closes COMPLETED although no contractor bid was ever accepted or approved (SV05 skipped); SV05 is also still accepted after the work, inspection, acceptance and job record. This is the skipped-sourcing-gate class of the D103-r7 hold. Work, inspection and customer acceptance are still enforced. No knownLimitation declares it. Remedy: SV28 COMPLETED requires ctr.state ACCEPTED when plan.needsContractor is true (and SV09 or SV14 if the approval is meant to precede the work), or declare it.",
+  "(minor, 49-1011.00, S-SV-15a/b) no emergency op is open to a parts-vendor representative, delivery driver or other visitor on the job site (SV39 needs role customer, SV40 contractor crew member), although KL-SV-SAFETY says every role whose people can be present can call, the coordinator ruling is that everyone on site can, and the PA record has PA39 for exactly such a visitor. Remedy: widen one existing role to 'customer or site visitor' (the record is at 40 ops), or name the gap in KL-SV-SAFETY."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "All three hold reasons are minor and sit in 49-1011.00; each can be fixed by a guard or role change or declared in a knownLimitation, then checked by delta review. 13-1023.00 passes.",
+  "Severity of the emergency-visitor gap was judged minor (customer and all job roles can call), so attackChecklistBroken stays false.",
+  "Physical safety acts: the coordinator rule was read as human-only performance, which holds. If it also requires the mechanism tag MECH:M12, SV23, SV17 and the emergency ops would need retagging; D301-D305 use M04/M02 the same way."
+ ],
+ "ownerDecision": "LC-D68a"
+}
