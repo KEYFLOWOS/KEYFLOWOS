@@ -32,7 +32,9 @@ import {
   Receipt,
   Paperclip,
   Sparkles,
+  Palette,
 } from "lucide-react";
+import NextLink from "next/link";
 import nextDynamic from "next/dynamic";
 import { InvoiceMobileActions } from "../components/invoice-mobile-actions";
 
@@ -888,6 +890,16 @@ export default function InvoicesPanel({
               ))}
             </select>
           </div>
+          <NextLink
+            href="/app/commerce/templates"
+            data-testid="invoices-document-look-link"
+            aria-label="Customize invoice document look"
+            title="Customize invoice & quote appearance"
+            className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] text-[11px] font-medium rounded-lg border border-border/50 bg-white/[0.03] text-muted-foreground hover:text-foreground hover:border-border transition-colors shrink-0"
+          >
+            <Palette className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Document Look</span>
+          </NextLink>
           <button
             onClick={() => setShowInvoiceBuilder(true)}
             className="inline-flex items-center gap-1.5 px-3 min-h-[44px] text-[11px] font-medium rounded-lg bg-gradient-to-r from-[hsl(var(--kf-accent1))]/15 to-[hsl(var(--kf-accent1))]/5 text-[hsl(var(--kf-accent1))] hover:from-[hsl(var(--kf-accent1))]/25 hover:to-[hsl(var(--kf-accent1))]/10 transition-colors shrink-0"
