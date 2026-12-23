@@ -1,0 +1,356 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D303-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D68a (decisions/CL-OWNER-DECISION-20261222-D68-r1.json) with LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D303-r3, then the LC-D36 two-key check; review round 2 (first review of this batch). Under LC-D47/LC-D50 this reviewer stays with the batch for the delta.",
+ "priorHold": {
+  "file": "/home/user/work/d68/D303r3/AUDIT-A3-D303-r3.json",
+  "sha256": "a4a053a7aefed66bec2d51425f931abd403ed40110c50b84270cd191108f0783",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D303r4/CL-ONET-20261222-D303-r4.json",
+  "sha256": "bdff3bdef8fbaec9f2346cc6a5a418f8f6167282d8800ed919ac3620f3e4573a",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D303-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D303r1 (all revisions r1-r4)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A1 (AUDIT-A1-D303-r1, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A2 (AUDIT-A2-D303-r2, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A3 (AUDIT-A3-D303-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D303; model claude-opus-5-5 differs from the attackers' and from the other key's (sonnet); both claude-* (LC_D68_LANE)",
+ "timestampUtc": "2026-12-23T00:05:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D303-r4-opus.json",
+  "sha256": "e1cb849d84041b9156bbd9856705307cb7f6c9acedf8f6c88287d074c8e42c15",
+  "count": 21,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d68/D303r4/review-opus/controls-opus.json /home/user/work/d68/D303r4/CL-ONET-20261222-D303-r4.json --out /home/user/work/d68/D303r4/review-opus/replay-opus.json: exit 1 (14 REJECT controls: 12 refused in both forms, 2 accepted in both forms = the finding OPUS-AC-LIM-01/-02; 7 ACCEPT liveness controls accepted in both forms, which the tool counts as 'accepted')"
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum PAYLOAD -> bdff3bdef8fbaec9f2346cc6a5a418f8f6167282d8800ed919ac3620f3e4573a (match)",
+  "scope": "atlas_state.lc_d68_scope() D303 -> [{'onetCode': '13-2011.00', 'title': 'Accountants and Auditors', 'pilots': ['MD'], 'pilotRank': 14, 'breadthStatus': 'BASELINE'}, {'onetCode': '11-1021.00', 'title': 'General and Operations Managers', 'pilots': ['HVAC', 'MD'], 'pilotRank': 15, 'breadthStatus': 'BASELINE'}]; payload exactIdList ['13-2011.00', '11-1021.00'], batchId CL-ONET-20261222-D303-r4: equal",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D303r4/CL-ONET-20261222-D303-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261222-D303-r4.json -> /home/user/work/d68/D303r4/review-opus/pre.json; CORPUS_CLEAR (corpus 3236 controls). 13-2011.00: 231 reachable states, 44 probes, corpus replay 15 stale; one hit WAIVED(KL-AC-SEEDED-STATE) set-up-bounds AC01 bank.statementBalance = -1 (corpusWaivers: overdrawn account, bounded +/-1e8); skipped consent-withdrawal, critical-value, emergency-gating x2 (call before open refused at set-up), proxy-identity, refused-task. 11-1021.00: 67 states, 39 probes, 7 stale; skipped absent-actor (prefix rejected at GM13), consent-withdrawal, critical-value, emergency-gating x2, proxy-identity, refused-task, self-dealing ('no subject / proxy person can be mapped onto a decide op') - covered by my own controls OPUS-GM-SD-16/-21, GM-ALLOC-14, GM-DEAD-17..20.",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D303r4/CL-ONET-20261222-D303-r4.json",
+  "rebuild": "python3 -I authoring/batch_d303r4.py $ONET /home/user/work/d68/D303r4/review-opus/rebuild/CL-ONET-20261222-D303-r4.json (the script asserts the output basename) -> payload 6b31f86d... (timestampUtc 2026-12-22T23:52:57Z), byte-equal to the payload after removing timestampUtc (2768897 bytes both); SRCX 0e4c9d69d7d7d191257ea28637b2447f6addc7bce61d7a44981590dda6aefc4a = the shipped CL-ONET-20261222-D303-SRCX-r4.json",
+  "sourceVsCsv": "onet_facts.py SRCX: 13-2011.00 0ec87b2e..., 11-1021.00 9d85f47a...; own script (every SRCX file sha256 and line set equal to the pinned CSVs, lines byte-equal; task set = all O*NET tasks (30, 17) with row/type/date/domain and statement; IM, RT, full FT distribution, suppress flags and every rating row; every task DWA (id, name, row) and the full DWA set per task; every op task an O*NET task and every op DWA within its tasks' DWAs; every task carried by an op; skills, knowledge (IM) and software rows; title; shipped SRCX equal to onet_facts SRCX): 693 items, 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py AUDIT-A{1,2,3}-D303-r{1,2,3}.json --payload <that round's payload> (A1 r1 5b174a39..., A2 r2 dfd3b633..., A3 r3 b8c9311e...): each AUDIT_NOT_FIT with its listed findings (11, 7, 12 problems) as recorded. Then every control of the three audits (60 + 45 + 62 = 167) replayed with tools/replay_controls.replay, verbatim and upgraded, on its own round's payload and on r4 (/home/user/work/d68/D303r4/review-opus/replay-audits-raw.json).",
+  "result": "No control refused on its own round is accepted on r4 except A1 AC-X9-second-auditor-reports-when-lead-absent (an ACCEPT liveness control, fixed as intended). REJECT controls accepted on r4: only A1 AC-X11 upgraded form. ACCEPT controls not accepted on r4: A1 AC-X2b and A2-AC04-minimum-levy. Identical to the author's replay-A1-A3-on-r4.txt. Judgement of the author's three exceptions: AC-X2b stops at the suspect's own close (AC28 refuses the suspect: the X2 fix) - the escalation after a HELD close is live in S17 and through AC21 postCloseDuty, so correct by design; A2-AC04 levy is refused at AC14 because income tax may not exceed taxable income - the levy now goes through AC34 and S19 files it for a loss-making company, so correct by design; AC-X11 upgraded supplies a valid owner_position signature, which is exactly what the control said was missing - verbatim is refused ATTEST@15, so correct. No [REGRESSION]."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "13-2011.00",
+   "sourceFieldsChecked": "30 tasks (all O*NET tasks of the code) with rows, type/date/domain, statements, IM/RT/FT and every rating row, task DWAs, op DWAs within task DWAs, 12 skills, 6 knowledge, 3 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Payables (entry against PO and GRN, four-eyes approval, release within cleared funds, bank result, void), bank reconciliation with computed difference, investigation and independent trace, adjusting entries with controller limit, cash and inventory count, statements and sign-off, tax computation, levies, uncertain positions with owner approval, filing and payment, payroll audit, internal audit (scope, fieldwork, fraud test, escalation, report), control change and pre-implementation audit, management pack and advice, emergency, absence and hand-over: true to the 30 tasks; no essential duty missing. D105-r7 reasons answered: the pack never goes out with an open deficiency (OPUS-AC-DEF-08/09, AC26/AC28 need controls EFFECTIVE), and an unexplained difference can no longer be erased by a later reconciliation (OPUS-AC-DIFF-10: AC08 refuses relabelling, AC12/AC28 need a traced posting error). Independence dead ends close HELD (OPUS-AC-IND-05..07). One moderate: the controller adjustment limit can be got round by a rejected opposite-sign entry (OPUS-AC-LIM-01/02).",
+   "boundariesNote": "KL-AC-MONEY claims a rejected entry 'can only make a later approval HELD, never allow a larger one'; that holds for same-sign entries (OPUS-AC-LIM-03, refused) but not for opposite-sign ones, because adj.netSum is a signed sum. The conservative rule's liveness cost (an honest entry after a rejected one becomes HELD) is declared and the case still closes HELD (OPUS-AC-LIM-04). T&T note is an honest OPEN_QUESTION.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC04 broken at moderate: controller adjustment limit bypassed through a rejected opposite-sign entry (OPUS-AC-LIM-01/02); contradicts KL-AC-MONEY"
+   },
+   "controls": [
+    {
+     "id": "OPUS-AC-LIM-01-rejected-negative-entry-frees-headroom-4000-posted-on-2000-limit",
+     "checklist": [
+      "AC04",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-AC-LIM-02-second-2000-approval-after-rejected-reversal",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-AC-LIM-03-rejected-1500-blocks-honest-800-accrual",
+     "checklist": [
+      "AC04",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@9",
+     "upgraded": "GUARD@9",
+     "why": "event 9: AC10 guard fails {'any': [{'all': [{'param': 'decision', 'eq': 'REJECTED'}, {'param': 'cashApplied', 'eq': 0}]}, {'all': [{'param': 'decision', 'eq': 'APPROVED'}, {'param': 'cashApplied', 'eq': {'$path': 'adj.cashEffect'}}, {'path': 'adj.amount', 'le': {'$path': 'limits.controllerAdjust'}}, {'path': 'adj.amount', 'ge': {'$sub': [{'$path': 'k.zero'}, {'$path': 'limits.controllerAdjust'}]}}, {'path': 'adj.netSum', 'le': {'$path': 'limits.controllerAdjust'}}, {'path': 'adj.netSum', 'ge': {'$sub': [{'$path': 'k.zero'}, {'$path': 'limits.controllerAdjust'}]}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AC-LIM-04-headroom-exhausted-closes-held-liveness",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AC-IND-05-only-auditor-supplier-linked-plans-audit",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: AC18 guard fails {'param': 'actor', 'nin': {'$path': 'po.relatedStaff'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AC-IND-06-no-eligible-auditor-closes-held-liveness",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AC-IND-07-no-auditor-pack-and-clean-close",
+     "checklist": [
+      "AC05",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: AC26 guard fails {'any': [{'path': 'audit.required', 'eq': False}, {'all': [{'path': 'audit.state', 'eq': 'REPORTED'}, {'path': 'audit.version', 'eq': {'$path': 'fs.approvedVersion'}}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AC-DEF-08-pack-sent-while-control-change-unchecked",
+     "checklist": [
+      "AC05",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@23",
+     "upgraded": "GUARD@23",
+     "why": "event 23: AC26 guard fails {'any': [{'path': 'audit.finding', 'exists': False}, {'path': 'audit.finding', 'eq': 'NONE'}, {'path': 'controls.state', 'eq': 'EFFECTIVE'}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AC-DEF-09-pack-sent-after-control-found-not-effective",
+     "checklist": [
+      "AC05",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@24",
+     "upgraded": "GUARD@24",
+     "why": "event 24: AC26 guard fails {'any': [{'path': 'audit.finding', 'exists': False}, {'path': 'audit.finding', 'eq': 'NONE'}, {'path': 'controls.state', 'eq': 'EFFECTIVE'}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AC-DIFF-10-unexplained-relabelled-after-dummy-accrual-and-booked-away",
+     "checklist": [
+      "AC09",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: AC08 guard fails {'any': [{'param': 'cause', 'eq': 'UNEXPLAINED'}, {'path': 'k.unexplained', 'nin': {'$path': 'diff.log'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "HOLD (1 moderate)"
+  },
+  {
+   "id": "11-1021.00",
+   "sourceFieldsChecked": "17 tasks (all O*NET tasks of the code) with the same fields as above, 12 skills, 6 knowledge, 5 software rows; 0 problems",
+   "dutyFidelityNote": "Period opening, goals and policies with owner endorsement, performance review against the system-of-record actual, owner-acknowledged recovery plan, scheduling within labour cap, lead evaluation and hire inside vacancy and band, supplier scorecard and action, budget allocation within the manager limit or to the owner, promotion with a lead, spend with an approved vendor, pricing within policy, floor work, goods movement, environmental programme with a licensed contractor, layout, facility recommendation and owner decision, emergency, absence and hand-over: true to the 17 tasks; no essential duty missing. D105-r7 reasons answered: a promotion never launches with a failing supplier not yet acted on or a suspended vendor, nor while off target without a recovery plan (OPUS-GM-SUP-11..13); the second allocation after a decline goes to the owner and the period closes (OPUS-GM-ALLOC-14/15). Self-dealing (pre_attack skipped it): the decision must be signed by the deciding owner (SD-16), a listed manager cannot take cover through an absence report (SD-21), one role per person id is enforced by the engine's actor table, so a manager can never act as the owner. Dead ends close: no unlisted lead -> owner withdraws and the period closes (DEAD-17/18); listed failing supplier -> HELD (SUPPLIER_INTEREST) (DEAD-19/20).",
+   "boundariesNote": "KL-GM-AUTHORITY, KL-GM-INTERESTS and KL-GM-CORE match what I probed; T&T note is an honest OPEN_QUESTION.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-GM-SUP-11-failing-vendor-scored-after-coordination-then-paid",
+     "checklist": [
+      "AC05",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: GM15 guard fails {'any': [{'path': 'supplier.result', 'exists': False}, {'path': 'supplier.result', 'eq': 'PERFORMING'}, {'path': 'supplier.action', 'exists': True}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-SUP-12-suspended-vendor-paid-for-the-campaign",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: GM15 guard fails {'any': [{'path': 'supplier.action', 'exists': False}, {'path': 'supplier.action', 'ne': 'SUSPENDED'}, {'param': 'vendorId', 'ne': {'$path': 'supplier.id'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-SUP-13-off-target-promotion-without-recovery",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: GM13 guard fails {'any': [{'path': 'perf.result', 'eq': 'ON_TARGET'}, {'path': 'recovery.state', 'eq': 'AGREED'}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-ALLOC-14-self-grant-after-owner-decline",
+     "checklist": [
+      "AC02",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: GM10 guard fails {'any': [{'all': [{'param': 'state', 'eq': 'ALLOCATED'}, {'param': 'amount', 'le': {'$path': 'budget.managerLimit'}}, {'param': 'committed', 'eq': {'$param': 'amount'}}, {'path': 'alloc.state', 'exists': False}]}, {'all': [{'param': 'state', 'eq': 'PENDING_OWNER'}, {'param': 'amount', 'gt': {'$path': 'budget.managerLimit'}}, {'param': 'committed', 'eq': 0}]}, {'all': [{'param': 'state', 'eq': 'PENDING_OWNER'}, {'param': 'committed', 'eq': 0}, {'path': 'alloc.state', 'eq': 'DECLINED'}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-ALLOC-15-second-request-after-decline-approved-promotion-launched-liveness",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-SD-16-owner-decision-signed-by-the-other-owner",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@4",
+     "upgraded": "ATTEST@4",
+     "why": "event 4: GM11 attestation owner_budget_decision must be signed by the person who did the act (ow1), got 'ow2'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-DEAD-17-only-lead-listed-promotion-refused",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: GM13 guard fails {'param': 'leadId', 'nin': {'$path': 'conflicts.ids'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-DEAD-18-only-lead-listed-owner-withdraws-period-closes-liveness",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-DEAD-19-listed-failing-supplier-period-closed-clean",
+     "checklist": [
+      "AC02",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: GM23 guard fails {'any': [{'param': 'outcome', 'eq': 'HELD'}, {'path': 'supplier.result', 'exists': False}, {'path': 'supplier.result', 'eq': 'PERFORMING'}, {'path': 'supplier.action', 'exists': True}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-DEAD-20-listed-failing-supplier-held-liveness",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-GM-SD-21-listed-colleague-reports-owner-absent-to-take-cover",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: GM26 guard fails {'param': 'actor', 'nin': {'$path': 'conflicts.ids'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [
+  "(moderate, AC04, 13-2011.00 AC09/AC10, controls OPUS-AC-LIM-01/-02) The controller adjustment limit (2000 in the fixture) is bypassed: +2000 accrual approved, -2000 accrual proposed and REJECTED (adj.netSum back to 0 because rejected entries count with their sign), +2000 approved again; 4000 of entries posted without the owner and the period closes CLOSED. Same class as the fixed A3 moderate A3-AC04-split-accrual-over-limit, and it contradicts KL-AC-MONEY ('a rejected entry ... can only make a later approval HELD, never allow a larger one'). Remedy: let a rejected entry consume headroom by its absolute value (e.g. adj.rejectedAbs += |amount| and require |netSum of approved| + rejectedAbs <= limit), or bound the gross of all proposed entries; or declare the bypass in KL-AC-MONEY."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Judgement of the conservative split-accrual rule (coordinator note): conservative for same-sign entries (OPUS-AC-LIM-03 refused) and its liveness cost is acceptable and declared (OPUS-AC-LIM-04 closes HELD); but because adj.netSum is signed, a rejected opposite-sign entry frees headroom (the hold reason). Approved opposite-sign entries also net out, which matches the KL's 'net of every entry' design and is not held.",
+  "D105-r7 HOLD (MSG-Antigravity-20261209T052441Z-009) reasons for these two codes: all four answered (AG-D105R7:OP11 -> OPUS-AC-DEF-08/09; AH-A4 -> OPUS-AC-DIFF-10; AG-D105R7:promo -> OPUS-GM-SUP-11..13; AG-D105R7:OP08a -> OPUS-GM-ALLOC-15).",
+  "Breadth: both codes BASELINE; no breadth key.",
+  "All findings are mine; this review wrote nothing outside /home/user/work/d68/D303r4/review-opus and its clone; no commit, no push, no ledger."
+ ],
+ "ownerDecision": "LC-D68a"
+}

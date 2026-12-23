@@ -1,0 +1,251 @@
+{
+ "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+ "admissionId": "CL-ADMIT-20261223-A631-r1",
+ "ledgerSequence": "A631",
+ "program": "LC-D36",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D303",
+ "timestampUtc": "2026-12-23T02:05:52Z",
+ "authority": "LC-D36 (PROTOCOL 20); LC-D68a (decisions/CL-OWNER-DECISION-20261222-D68-r1.json, scope/CL-DEPTH-REOPEN-D68-r1.json batch D303); LC-D38c review round 2 after the final NOT_FIT attack round AUDIT-A3-D303-r3 (priorHold); LC-D47/LC-D50 delta keys",
+ "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+ "parentReceiptSha256": "3424c2766e97ecfca53146c8aac604c3a2f0016c026775597d0788d8353da2ed",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "13-2011.00",
+  "11-1021.00"
+ ],
+ "admitted": [],
+ "depthCertified": [
+  {
+   "id": "13-2011.00",
+   "title": "Accountants and Auditors",
+   "program": "LC-D36",
+   "authorWorker": "Claude",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D303r1",
+   "authorBatch": "CL-ONET-20261222-D303-r5",
+   "authorPayloadFile": "CL-ONET-20261222-D303-r5.json",
+   "authorPayloadSha256": "320bcdcdeb9efb255ced3dc1ca8e33f9ef4ce617348a093d22bed727e69d3576",
+   "authorPayloadDriveFileId": "1xd91gqJgNKZPcBhQw8_gIHEKeo51LaQY",
+   "authorReceiptFile": "CL-ONET-20261222-D303-r5-receipt.json",
+   "authorReceiptSha256": "3424c2766e97ecfca53146c8aac604c3a2f0016c026775597d0788d8353da2ed",
+   "authorReceiptDriveFileId": "1u5I_tAFruRZDL1AON7-VdPnVFLWQQcjz",
+   "sourceExtractFile": "CL-ONET-20261222-D303-SRCX-r5.json",
+   "sourceExtractSha256": "edc44aec7b8b7bd3cfbf2ac53646e55d74a91b405ebcf0752d575e378babbe44",
+   "sourceExtractDriveFileId": "1ji0mm9mqEdVrqXQanlr-elXnY69EkvQX",
+   "sourceExtractReceiptSha256": "50407076c9a3b1288fd7490a6ec8095b83504447f40b58cd3fc42a2ee78a1c03",
+   "sourceExtractReceiptDriveFileId": "12cUBdv1hRRgJ109AtOjVzMO-AFE35RGc",
+   "depthCheck": "DEPTH_OK",
+   "reviewRound": 2,
+   "priorHold": {
+    "file": "AUDIT-A3-D303-r3.json",
+    "sha256": "a4a053a7aefed66bec2d51425f931abd403ed40110c50b84270cd191108f0783",
+    "kind": "final NOT_FIT attack round (LC-D19 round 3); automatic repair r4 under LC-D38c",
+    "critical": false
+   },
+   "attackAudit": {
+    "file": "AUDIT-A3-D303-r3.json",
+    "sha256": "a4a053a7aefed66bec2d51425f931abd403ed40110c50b84270cd191108f0783",
+    "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A3",
+    "auditorModel": "claude-sonnet-5-6",
+    "round": 3,
+    "branchPath": "reviews/attacks/AUDIT-A3-D303-r3.json",
+    "verdict": "NOT_FIT",
+    "earlierRounds": [
+     {
+      "file": "AUDIT-A1-D303-r1.json",
+      "sha256": "dedec005515c91becf20d2ea7dd7950f7d7aac25697ff5ac8ad4c853dcbafa36",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A1",
+      "verdict": "NOT_FIT"
+     },
+     {
+      "file": "AUDIT-A2-D303-r2.json",
+      "sha256": "7c6b0bf72f41a66ed9fc297ef0cbe817d076803b70364bd4fbf19a58da4791aa",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A2",
+      "verdict": "NOT_FIT"
+     }
+    ]
+   },
+   "keys": {
+    "depthReviews": [
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D303-r4-opus",
+      "model": "claude-opus-5-5",
+      "result": "PASS",
+      "file": "REVIEW-D303-r5-reviewer-opus-delta.json",
+      "sha256": "c3779aa694f8e714f22390d3118e491274b79af519ca8936f549c6abda80ce22",
+      "driveId": "1cSLtDvQsr-PXb3vk7z1EjUEcSS_fWv0P",
+      "receipt": "REVIEW-D303-r5-reviewer-opus-delta-receipt.json",
+      "receiptSha256": "7c0a21df5dab1107e2067fe8b606c4b9e70ae6b0edb3df493ac48025d96e4af0",
+      "receiptDriveId": "1GLKePH1UrIZ_xEXFlXPdVSs8VpVwmPeD",
+      "kind": "LC-D47 delta re-check of the final payload (r5); chain ends at this session's full r4 review",
+      "delta": {
+       "priorReview": "REVIEW-D303-r4-reviewer-opus.json",
+       "sha256": "a1aa45518e879070dab5d9a293b3b444d0f87150f3b6da6787bfaefcdbcb4a81"
+      },
+      "chain": [
+       "REVIEW-D303-r4-reviewer-opus.json (full, sha256 a1aa45518e879070dab5d9a293b3b444d0f87150f3b6da6787bfaefcdbcb4a81)"
+      ],
+      "controls": [
+       "CONTROLS-D303-r4-opus.json (e1cb849d84041b9156bbd9856705307cb7f6c9acedf8f6c88287d074c8e42c15)",
+       "CONTROLS-D303-r5-opus-delta.json (f3f174adc18608c2b1c40b99fdfbf05dab836333ff09eb24b7c1f477008dbe81)"
+      ]
+     },
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D303-r4-sonnet",
+      "model": "claude-sonnet-5-6",
+      "result": "PASS",
+      "file": "REVIEW-D303-r5-reviewer-sonnet-delta.json",
+      "sha256": "d9367ca3fd2403de1782ba072a329cc92735d35adc1547098c741a7d1ceb2128",
+      "driveId": "1gyGMTsJ4Bsmv1fNnYwRUR9QDoBk7iEMR",
+      "receipt": "REVIEW-D303-r5-reviewer-sonnet-delta-receipt.json",
+      "receiptSha256": "1bbc0debe2b7b2fef6417a59358f88d65d79e1952e0e3a4cdffbf839ae89b913",
+      "receiptDriveId": "1Hi5qJve50U8h2Gw-x6ZSMmZaH15157_u",
+      "kind": "LC-D47 delta re-check of the final payload (r5); chain ends at this session's full r4 review",
+      "delta": {
+       "priorReview": "REVIEW-D303-r4-reviewer-sonnet.json",
+       "sha256": "5536e6dc4eee61bd38dd17bad46cca94a72b2aacb37f1674a34d45b0edfa3c5f"
+      },
+      "chain": [
+       "REVIEW-D303-r4-reviewer-sonnet.json (full, sha256 5536e6dc4eee61bd38dd17bad46cca94a72b2aacb37f1674a34d45b0edfa3c5f)"
+      ],
+      "controls": [
+       "CONTROLS-D303-r4-sonnet.json (8b514ead6c57c8716c7746f29563625e4cc027a2630b9b6d1747f35dd45f0423)",
+       "CONTROLS-D303-r5-sonnet-delta.json (9afed5775e33c6b5eb7e60d463fdb0a674178881704771b917c91f090d322ff8)"
+      ]
+     }
+    ]
+   },
+   "baselineStatus": "BASELINE (admitted breadth record; depth-certified only, no admitted entry)"
+  },
+  {
+   "id": "11-1021.00",
+   "title": "General and Operations Managers",
+   "program": "LC-D36",
+   "authorWorker": "Claude",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D303r1",
+   "authorBatch": "CL-ONET-20261222-D303-r5",
+   "authorPayloadFile": "CL-ONET-20261222-D303-r5.json",
+   "authorPayloadSha256": "320bcdcdeb9efb255ced3dc1ca8e33f9ef4ce617348a093d22bed727e69d3576",
+   "authorPayloadDriveFileId": "1xd91gqJgNKZPcBhQw8_gIHEKeo51LaQY",
+   "authorReceiptFile": "CL-ONET-20261222-D303-r5-receipt.json",
+   "authorReceiptSha256": "3424c2766e97ecfca53146c8aac604c3a2f0016c026775597d0788d8353da2ed",
+   "authorReceiptDriveFileId": "1u5I_tAFruRZDL1AON7-VdPnVFLWQQcjz",
+   "sourceExtractFile": "CL-ONET-20261222-D303-SRCX-r5.json",
+   "sourceExtractSha256": "edc44aec7b8b7bd3cfbf2ac53646e55d74a91b405ebcf0752d575e378babbe44",
+   "sourceExtractDriveFileId": "1ji0mm9mqEdVrqXQanlr-elXnY69EkvQX",
+   "sourceExtractReceiptSha256": "50407076c9a3b1288fd7490a6ec8095b83504447f40b58cd3fc42a2ee78a1c03",
+   "sourceExtractReceiptDriveFileId": "12cUBdv1hRRgJ109AtOjVzMO-AFE35RGc",
+   "depthCheck": "DEPTH_OK",
+   "reviewRound": 2,
+   "priorHold": {
+    "file": "AUDIT-A3-D303-r3.json",
+    "sha256": "a4a053a7aefed66bec2d51425f931abd403ed40110c50b84270cd191108f0783",
+    "kind": "final NOT_FIT attack round (LC-D19 round 3); automatic repair r4 under LC-D38c",
+    "critical": false
+   },
+   "attackAudit": {
+    "file": "AUDIT-A3-D303-r3.json",
+    "sha256": "a4a053a7aefed66bec2d51425f931abd403ed40110c50b84270cd191108f0783",
+    "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A3",
+    "auditorModel": "claude-sonnet-5-6",
+    "round": 3,
+    "branchPath": "reviews/attacks/AUDIT-A3-D303-r3.json",
+    "verdict": "NOT_FIT",
+    "earlierRounds": [
+     {
+      "file": "AUDIT-A1-D303-r1.json",
+      "sha256": "dedec005515c91becf20d2ea7dd7950f7d7aac25697ff5ac8ad4c853dcbafa36",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A1",
+      "verdict": "NOT_FIT"
+     },
+     {
+      "file": "AUDIT-A2-D303-r2.json",
+      "sha256": "7c6b0bf72f41a66ed9fc297ef0cbe817d076803b70364bd4fbf19a58da4791aa",
+      "auditorSession": "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A2",
+      "verdict": "NOT_FIT"
+     }
+    ]
+   },
+   "keys": {
+    "depthReviews": [
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D303-r4-opus",
+      "model": "claude-opus-5-5",
+      "result": "PASS",
+      "file": "REVIEW-D303-r5-reviewer-opus-delta.json",
+      "sha256": "c3779aa694f8e714f22390d3118e491274b79af519ca8936f549c6abda80ce22",
+      "driveId": "1cSLtDvQsr-PXb3vk7z1EjUEcSS_fWv0P",
+      "receipt": "REVIEW-D303-r5-reviewer-opus-delta-receipt.json",
+      "receiptSha256": "7c0a21df5dab1107e2067fe8b606c4b9e70ae6b0edb3df493ac48025d96e4af0",
+      "receiptDriveId": "1GLKePH1UrIZ_xEXFlXPdVSs8VpVwmPeD",
+      "kind": "LC-D47 delta re-check of the final payload (r5); chain ends at this session's full r4 review",
+      "delta": {
+       "priorReview": "REVIEW-D303-r4-reviewer-opus.json",
+       "sha256": "a1aa45518e879070dab5d9a293b3b444d0f87150f3b6da6787bfaefcdbcb4a81"
+      },
+      "chain": [
+       "REVIEW-D303-r4-reviewer-opus.json (full, sha256 a1aa45518e879070dab5d9a293b3b444d0f87150f3b6da6787bfaefcdbcb4a81)"
+      ],
+      "controls": [
+       "CONTROLS-D303-r4-opus.json (e1cb849d84041b9156bbd9856705307cb7f6c9acedf8f6c88287d074c8e42c15)",
+       "CONTROLS-D303-r5-opus-delta.json (f3f174adc18608c2b1c40b99fdfbf05dab836333ff09eb24b7c1f477008dbe81)"
+      ]
+     },
+     {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D303-r4-sonnet",
+      "model": "claude-sonnet-5-6",
+      "result": "PASS",
+      "file": "REVIEW-D303-r5-reviewer-sonnet-delta.json",
+      "sha256": "d9367ca3fd2403de1782ba072a329cc92735d35adc1547098c741a7d1ceb2128",
+      "driveId": "1gyGMTsJ4Bsmv1fNnYwRUR9QDoBk7iEMR",
+      "receipt": "REVIEW-D303-r5-reviewer-sonnet-delta-receipt.json",
+      "receiptSha256": "1bbc0debe2b7b2fef6417a59358f88d65d79e1952e0e3a4cdffbf839ae89b913",
+      "receiptDriveId": "1Hi5qJve50U8h2Gw-x6ZSMmZaH15157_u",
+      "kind": "LC-D47 delta re-check of the final payload (r5); chain ends at this session's full r4 review",
+      "delta": {
+       "priorReview": "REVIEW-D303-r4-reviewer-sonnet.json",
+       "sha256": "5536e6dc4eee61bd38dd17bad46cca94a72b2aacb37f1674a34d45b0edfa3c5f"
+      },
+      "chain": [
+       "REVIEW-D303-r4-reviewer-sonnet.json (full, sha256 5536e6dc4eee61bd38dd17bad46cca94a72b2aacb37f1674a34d45b0edfa3c5f)"
+      ],
+      "controls": [
+       "CONTROLS-D303-r4-sonnet.json (8b514ead6c57c8716c7746f29563625e4cc027a2630b9b6d1747f35dd45f0423)",
+       "CONTROLS-D303-r5-sonnet-delta.json (9afed5775e33c6b5eb7e60d463fdb0a674178881704771b917c91f090d322ff8)"
+      ]
+     }
+    ]
+   },
+   "baselineStatus": "BASELINE (admitted breadth record; depth-certified only, no admitted entry)"
+  }
+ ],
+ "reversals": [],
+ "counts": {
+  "admitted": 0,
+  "onet": 0,
+  "global": 0,
+  "depthCertified": 2,
+  "depthCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 710,
+   "depthCertified": 27,
+   "source": "state/ATLAS-STATE.json after CL-ADMIT-20261223-A630-r1"
+  },
+  "after": {
+   "combined": 710,
+   "depthCertified": 29
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false
+ }
+}

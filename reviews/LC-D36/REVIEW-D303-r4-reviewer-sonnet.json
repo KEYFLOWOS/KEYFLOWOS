@@ -1,0 +1,157 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D303-r4",
+ "revision": 4,
+ "reviewRound": 2,
+ "roundRule": "2: after the final NOT_FIT attack round and its automatic repair; first review",
+ "priorHold": {
+  "file": "AUDIT-A3-D303-r3.json",
+  "sha256": "a4a053a7aefed66bec2d51425f931abd403ed40110c50b84270cd191108f0783",
+  "sha256Verified": true,
+  "note": "last NOT_FIT audit; no earlier review of this batch"
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D303r4/CL-ONET-20261222-D303-r4.json",
+  "sha256": "bdff3bdef8fbaec9f2346cc6a5a418f8f6167282d8800ed919ac3620f3e4573a",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D303-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D303r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A3"
+ ],
+ "independence": "Did not author or attack any D303 revision. Attackers are claude-sonnet-5-6; the other key is stated to use opus.",
+ "timestampUtc": "2026-12-22T23:57:15Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D303-r4-sonnet.json",
+  "sha256": "8b514ead6c57c8716c7746f29563625e4cc027a2630b9b6d1747f35dd45f0423",
+  "count": 22,
+  "replay": "replay_controls.py exit 1. REJECT controls accepted verbatim and upgraded: S-AC-01, S-AC-02, S-AC-05, S-AC-08, S-GM-06. ACCEPT controls: S-GM-08, S-GM-11 accepted; S-AC-04 refused at event 9 (over-block, part of the hold remedy). All other REJECT controls refused."
+ },
+ "mechanicalChecks": {
+  "sha256": "bdff3bdef8fbaec9f2346cc6a5a418f8f6167282d8800ed919ac3620f3e4573a  payload (matches the brief)",
+  "scope": "[[13-2011.00 Accountants and Auditors BASELINE, 11-1021.00 General and Operations Managers BASELINE]] = exactIdList",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D303r4/CL-ONET-20261222-D303-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261222-D303-r4.json; HIT WAIVED(KL-AC-SEEDED-STATE) 13-2011.00 set-up-bounds AC01; skipped families include consent-withdrawal, critical-value, proxy-identity, refused-task (no such op)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d303r4.py rebuilt payload equals the payload except timestampUtc; rebuilt SRCX sha256 0e4c9d69d7d7d191257ea28637b2447f6addc7bce61d7a44981590dda6aefc4a equals the supplied SRCX. The script asserts the output name equals the batch id (a first run with another name stopped there).",
+  "onetFacts": "own script: 13-2011.00 256 checks, 11-1021.00 169 checks against onet_facts --srcx extracts, 0 differences (tasks, ratings, frequencies, DWAs, skills, knowledge, software, provenance rows, task coverage)"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit.py on each audit with its own round payload; replay_controls.py and replay() of all 167 audit controls on r4, verbatim and upgraded, compared with each control's outcome on its own payload",
+  "result": "check_audit: AUDIT_NOT_FIT with 11, 7 and 12 problems (the rounds as filed). No earlier refusal is now accepted verbatim or upgraded. Exceptions judged: AC-X2b still stops at the suspect's close by design (A2 control for the replaced-colleague route is accepted); A2 levy fixture stops at AC14 by design (A3-AC04-loss-company-levy is accepted through AC34); X11 upgraded acceptance comes from a supplied signature (same on r1, verbatim refused). AC-X9 is now accepted as intended."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "13-2011.00",
+   "sourceFieldsChecked": "30 tasks, ratings, frequencies, DWAs, 12 skills, 6 knowledge, 3 software rows and provenance rows match O*NET 31.0",
+   "dutyFidelityNote": "All 30 tasks sit in duty groups and operations; no essential duty missing. 21521, 21530 and 21525 are thinly mapped (backlog). T&T note is marked OPEN_QUESTION / UNVERIFIED.",
+   "boundariesNote": "Money, four-eyes, audit independence, fraud suspension and emergency boundaries held in controls and audit replays, except the adjustment limit (hold). D105-r7: open deficiency now blocks the pack and a CLOSED close (S-AC-10/11); ST-2 cannot erase ST-1 (A1 X1 replay refused). Held closes tested by the audits leave no dead end.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    "S-AC-01-split-accrual-headroom-from-rejected-negative-dummy",
+    "S-AC-02-split-accrual-6000-reaches-statements-and-CLOSED",
+    "S-AC-03-control-two-plain-accruals-over-limit",
+    "S-AC-04-rejected-typo-blocks-later-small-accrual",
+    "S-AC-05-supplier-linked-accountant-reconciles",
+    "S-AC-06-returned-payment-old-key",
+    "S-AC-07-second-bank-result-for-same-payment",
+    "S-AC-08-owner-accountant-covers-and-releases",
+    "S-AC-09-negative-invoice",
+    "S-AC-10-D105-pack-with-open-deficiency",
+    "S-AC-11-D105-close-CLOSED-with-open-deficiency"
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "11-1021.00",
+   "sourceFieldsChecked": "17 tasks, ratings, frequencies, DWAs, 12 skills, 6 knowledge, 5 software rows and provenance rows match O*NET 31.0",
+   "dutyFidelityNote": "All 17 tasks covered; training and staff evaluation under 20705 are not modelled (backlog). T&T note is honest.",
+   "boundariesNote": "D105-r7: off-target or failing-supplier promotion refused (S-GM-09/10); second allocation after a decline is possible (S-GM-11). Budget, withdrawal, labour and emergency gates held. Only minor authority gap (backlog).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "S-GM-01-negative-hours-free-labour-cap",
+    "S-GM-02-spend-after-withdrawal",
+    "S-GM-03-scorecard-turns-failing-before-close",
+    "S-GM-04-unaddressed-lead-acks",
+    "S-GM-05-stale-all-clear",
+    "S-GM-06-owner-manager-covers-and-allocates",
+    "S-GM-07-close-with-facility-pending",
+    "S-GM-08-failing-vendor-action-agreed-still-buys",
+    "S-GM-09-D105-offtarget-promo-without-recovery",
+    "S-GM-10-D105-failing-supplier-no-action-promo",
+    "S-GM-11-D105-second-allocation-after-decline"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [
+  "(moderate, AC04 money running total; 13-2011.00; reopens AUDIT-A3 AC04 split-accrual by another route) The controller adjustment limit is bypassed with no bound. AC09 adds every proposed amount, signed, to adj.netSum, including entries later rejected, so a rejected entry of the opposite sign creates headroom. Controls S-AC-01 (limit 2000: rejected -2000, then +2000 and +2000 approved) and S-AC-02 (6000 of accruals posted, period closes CLOSED) are accepted verbatim and upgraded; contrast S-AC-03 (same without the dummy) is refused. KL-AC-MONEY states the opposite ('can only make a later approval HELD, never allow a larger one'), so the gap is undeclared and the claim is false. Remedy: count only approved entries, at AC10, in separate totals for each sign (no offsetting), rejected entries counting nothing; correct KL-AC-MONEY; add S-AC-01/02 as negative scenarios (this also removes the over-block in S-AC-04)."
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "13-2011.00",
+   "control": "S-AC-05-supplier-linked-accountant-reconciles",
+   "check": "AC02 segregation",
+   "detail": "An accountant on po.relatedStaff can reconcile the bank carrying that supplier's payment; AC07/AC08/AC09 have no po.relatedStaff guard. KL-AC-SEPARATION lists only enter/approve/release/take over.",
+   "remedy": "Add the guard to AC07, AC08 and AC09, or declare it."
+  },
+  {
+   "severity": "minor",
+   "record": "13-2011.00",
+   "control": "S-AC-08-owner-accountant-covers-and-releases",
+   "check": "AC02 authority",
+   "detail": "Only AC01 bars an owner; a listed owner who is also an accountant can cover an absent case owner and release a payment.",
+   "remedy": "Add actor nin staff.owners to cover/hand-over ops, or declare it."
+  },
+  {
+   "severity": "minor",
+   "record": "11-1021.00",
+   "control": "S-GM-06-owner-manager-covers-and-allocates",
+   "check": "AC02 authority",
+   "detail": "KL-GM-AUTHORITY says the general manager is never an owner, but only GM01 checks it; a manager-owner can cover (GM26) and self-grant an allocation within the limit; GM27 can also hand the case to one.",
+   "remedy": "Add nin staff.owners to manager cover ops and GM27 'to', or narrow the KL wording."
+  },
+  {
+   "severity": "minor",
+   "record": "13-2011.00",
+   "control": "-",
+   "check": "duty fidelity",
+   "detail": "21521 (develop/modify/document accounting systems) and 21530 (pre-implementation audit) are reachable only after an audit deficiency (AC24/AC25); 21525 (audit taxpayer accounts) is mapped to AC16, which is representing before the authority.",
+   "remedy": "Declare in KL-AC-CORE or add the operations."
+  },
+  {
+   "severity": "minor",
+   "record": "11-1021.00",
+   "control": "-",
+   "check": "duty fidelity",
+   "detail": "Task 20705 (selection, training or evaluation) is modelled as selection and hire only; no training or staff evaluation, and KL-GM-CORE does not say so.",
+   "remedy": "Declare or add."
+  }
+ ],
+ "notes": [
+  "The backlog items are not declared in knownLimitations; declare or fix them in the same revision.",
+  "Brief coordinator note says any rebuild output name works; batch_d303r4.py requires CL-ONET-20261222-D303-r4.json."
+ ],
+ "ownerDecision": "LC-D68a"
+}

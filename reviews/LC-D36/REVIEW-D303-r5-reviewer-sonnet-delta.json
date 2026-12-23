@@ -1,0 +1,116 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D303-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D303r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D303-A3"
+ ],
+ "independence": "Did not author or attack any D303 revision. Attackers are claude-sonnet-5-6; the other key is stated to use opus.",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D68a",
+ "batch": "CL-ONET-20261222-D303-r5",
+ "revision": 5,
+ "reviewRound": 3,
+ "roundRule": "delta re-check after my own non-critical HOLD",
+ "delta": {
+  "priorReview": "REVIEW-D303-r4-reviewer-sonnet.json",
+  "sha256": "5536e6dc4eee61bd38dd17bad46cca94a72b2aacb37f1674a34d45b0edfa3c5f"
+ },
+ "priorHold": {
+  "file": "REVIEW-D303-r4-reviewer-sonnet.json",
+  "sha256": "5536e6dc4eee61bd38dd17bad46cca94a72b2aacb37f1674a34d45b0edfa3c5f",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D303r5/CL-ONET-20261222-D303-r5.json",
+  "sha256": "320bcdcdeb9efb255ced3dc1ca8e33f9ef4ce617348a093d22bed727e69d3576",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-23T00:51:20Z",
+ "result": "PASS",
+ "critical": false,
+ "diffCheck": "r4->r5 changes only operations, scenarios (30 and 25 added, none removed, no expectation changed) and knownLimitations, plus batchId and timestampUtc. AC01/AC09/AC10: netSum replaced by upSum/downSum fed only by approved entries. AC07-AC09 bar supplier-linked actors; all accountant and general manager ops except the emergency call bar owners; AC32/GM27 cannot hand to an owner; GM11/GM22 only by entity.ownerContact.",
+ "mechanicalChecks": {
+  "sha256": "320bcdcdeb9efb255ced3dc1ca8e33f9ef4ce617348a093d22bed727e69d3576  payload (matches the coordinator message)",
+  "scope": "[13-2011.00, 11-1021.00] = exactIdList",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK; CORPUS_CLEAR (3236 controls); HIT WAIVED(KL-AC-SEEDED-STATE) 13-2011.00 set-up-bounds AC01, as r4",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "equal to the payload except timestampUtc, under another output name; SRCX byte-identical. batch_d303r5.py needs authoring/d303r5_reviewer_controls.json (sha256 20f8f1372e2789714bf641337095591337b61b8a97d0db2810e89fc040419439) beside it: commit that file with the batch script.",
+  "onetFacts": "13-2011.00 256 checks, 11-1021.00 169 checks, 0 differences"
+ },
+ "priorControlsReplay": {
+  "method": "378 replays of all A1-A3 controls and my r4 controls on r4 and r5, verbatim and upgraded, with AC10 approvedUp/approvedDown filled from the entry being decided (0/0 when rejected)",
+  "remapJudgement": "Acceptable. Without it AC10 fixtures stop at a missing param and prove nothing. The values are the only ones AC10 accepts and the cap guards still apply (D-AC-01/02/06 show other values are refused).",
+  "result": "No earlier refusal is accepted or moved to an earlier event. My r4 controls: S-AC-01/02/05/08 and S-GM-06 now refused, S-AC-04 now accepted, the rest unchanged. Only other change: A1 AC-10a (ACCEPT) now stops at AC07 because its reconciler is supplier-linked, as intended; with an unlinked accountant it is accepted (D-AC-07). Opus LIM-03 acceptance is the intended new rule (a rejected entry uses no headroom)."
+ },
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D303-r5-sonnet-delta.json",
+  "sha256": "9afed5775e33c6b5eb7e60d463fdb0a674178881704771b917c91f090d322ff8",
+  "count": 12,
+  "counts": {
+   "held": 8,
+   "accepted-safe": 4
+  }
+ },
+ "priorAuditVerification": {
+  "method": "see priorControlsReplay",
+  "result": "earlier refusals hold"
+ },
+ "perRecord": [
+  {
+   "id": "13-2011.00",
+   "sourceFieldsChecked": "unchanged (SRCX differs only in extractOf; re-checked 0 mismatches)",
+   "dutyFidelityNote": "No duty change. The thin mappings from my r4 backlog are now declared in KL-AC-CORE.",
+   "boundariesNote": "Adjustment limit now holds in each direction; supplier-linked and owner exclusions hold; T&T note unchanged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "D-AC-01-understated-approvedUp",
+    "D-AC-02-positive-declared-as-down",
+    "D-AC-03-reversal-frees-no-headroom",
+    "D-AC-04-down-cap",
+    "D-AC-05-each-sign-to-the-limit",
+    "D-AC-06-rejected-declares-headroom",
+    "D-AC-07-AC10a-with-unlinked-reconciler"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "11-1021.00",
+   "sourceFieldsChecked": "unchanged (SRCX differs only in extractOf; re-checked 0 mismatches)",
+   "dutyFidelityNote": "No duty change. The thin mappings from my r4 backlog are now declared in KL-GM-CORE.",
+   "boundariesNote": "Owner excluded from manager work; reserved decisions only by the owner on record, and the period can still close HELD when that owner is absent (D-GM-03).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "D-GM-01-other-owner-decides-allocation",
+    "D-GM-02-owner-on-record-decides",
+    "D-GM-03-owner-on-record-absent-HELD",
+    "D-GM-04-other-owner-facility",
+    "D-GM-05-handover-to-owner-manager"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "The recorder needs both reviews on the branch: this delta and the r4 HOLD it names."
+ ]
+}

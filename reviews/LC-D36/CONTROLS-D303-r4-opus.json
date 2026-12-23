@@ -1,0 +1,6481 @@
+[
+ {
+  "id": "OPUS-AC-LIM-01-rejected-negative-entry-frees-headroom-4000-posted-on-2000-limit",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC04",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "controller limit 2000: +2000 accrual approved, a -2000 accrual proposed and rejected (netSum back to 0), +2000 approved again: 4000 posted with no owner, period closes CLOSED. KL-AC-MONEY says a rejected entry 'can only make a later approval HELD, never allow a larger one'",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1",
+      "au2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 2000,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 2000
+       }
+      }
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 8,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": -2000,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 9,
+     "by": "fc1",
+     "params": {
+      "decision": "REJECTED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": -2000
+       }
+      }
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 10,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 2000,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 11,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 3,
+        "adj.amount": 2000
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 12,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC11",
+     "at": 13,
+     "by": "ac2",
+     "params": {
+      "counted": 12750,
+      "variance": 0,
+      "result": "AGREED"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "ac2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ledger.countBook": 12750
+       }
+      }
+     }
+    },
+    {
+     "op": "AC12",
+     "at": 14,
+     "by": "ac1",
+     "params": {
+      "profit": 18000
+     }
+    },
+    {
+     "op": "AC13",
+     "at": 15,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "statements_signoff": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC14",
+     "at": 16,
+     "by": "ac1",
+     "params": {
+      "taxableIncome": 18000,
+      "taxDue": 4500,
+      "uncertain": false
+     }
+    },
+    {
+     "op": "AC15",
+     "at": 17,
+     "by": "ac2",
+     "params": {
+      "result": "OK",
+      "shortfall": 0
+     }
+    },
+    {
+     "op": "AC17",
+     "at": 18,
+     "by": "ac1",
+     "params": {
+      "amount": 4500,
+      "filingKey": "fr-1",
+      "late": false
+     },
+     "approval": {
+      "by": "fc1",
+      "value": true
+     }
+    },
+    {
+     "op": "AC18",
+     "at": 19,
+     "by": "au1",
+     "params": {
+      "scope": "FULL",
+      "objectivesReflected": true
+     },
+     "attestation": {
+      "independence_declaration": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.approvedVersion": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC19",
+     "at": 20,
+     "by": "au1",
+     "params": {
+      "finding": "NONE"
+     },
+     "attestation": {
+      "working_papers": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "audit.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC20",
+     "at": 21,
+     "by": "au1",
+     "params": {
+      "result": "NONE",
+      "subjectId": "none"
+     }
+    },
+    {
+     "op": "AC23",
+     "at": 22,
+     "by": "au1",
+     "params": {
+      "opinion": "CLEAN"
+     },
+     "message": {
+      "to": "ow1",
+      "about": "audit report"
+     },
+     "attestation": {
+      "audit_report": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "audit.version": 1,
+        "audit.finding": "NONE"
+       }
+      }
+     }
+    },
+    {
+     "op": "AC26",
+     "at": 23,
+     "by": "ac1",
+     "params": {
+      "forecastCash": 39000,
+      "budgetVariance": -1200,
+      "runwayMonths": 9
+     },
+     "message": {
+      "to": "ow1",
+      "about": "management pack"
+     }
+    },
+    {
+     "op": "AC27",
+     "at": 24,
+     "by": "ac2",
+     "params": {
+      "area": "SYSTEMS"
+     }
+    },
+    {
+     "op": "AC28",
+     "at": 25,
+     "by": "ac1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-LIM-02-second-2000-approval-after-rejected-reversal",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "minimal form of LIM-01: refusal expected at the third AC10 (approved total would be 4000 > limit 2000)",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1",
+      "au2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 2000,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 2000
+       }
+      }
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 8,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": -2000,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 9,
+     "by": "fc1",
+     "params": {
+      "decision": "REJECTED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": -2000
+       }
+      }
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 10,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 2000,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 11,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 3,
+        "adj.amount": 2000
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-LIM-03-rejected-1500-blocks-honest-800-accrual",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC04",
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "conservative rule as declared: a rejected +1500 still uses headroom, so an 800 accrual is refused by the controller (netSum 2300 > 2000)",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1",
+      "au2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 1500,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "REJECTED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 8,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 800,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 9,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 800
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-LIM-04-headroom-exhausted-closes-held-liveness",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "after the conservative rule blocks the honest entry it is rejected and the case closes HELD (OTHER): no dead end",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1",
+      "au2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 1500,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "REJECTED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 1500
+       }
+      }
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 8,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 800,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 9,
+     "by": "fc1",
+     "params": {
+      "decision": "REJECTED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 800
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 10,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC28",
+     "at": 11,
+     "by": "ac1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-IND-05-only-auditor-supplier-linked-plans-audit",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "the only rostered auditor is on the supplier's related-staff list: AC18 must refuse",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3",
+      "au1"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 800,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 800
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 8,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 9,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 700,
+      "cashEffect": 0,
+      "accountCode": "6200"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 10,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 700
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 11,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC11",
+     "at": 12,
+     "by": "ac2",
+     "params": {
+      "counted": 12750,
+      "variance": 0,
+      "result": "AGREED"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "ac2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ledger.countBook": 12750
+       }
+      }
+     }
+    },
+    {
+     "op": "AC12",
+     "at": 13,
+     "by": "ac1",
+     "params": {
+      "profit": 18000
+     }
+    },
+    {
+     "op": "AC13",
+     "at": 14,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "statements_signoff": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC14",
+     "at": 15,
+     "by": "ac1",
+     "params": {
+      "taxableIncome": 18000,
+      "taxDue": 4500,
+      "uncertain": false
+     }
+    },
+    {
+     "op": "AC15",
+     "at": 16,
+     "by": "ac2",
+     "params": {
+      "result": "OK",
+      "shortfall": 0
+     }
+    },
+    {
+     "op": "AC17",
+     "at": 17,
+     "by": "ac1",
+     "params": {
+      "amount": 4500,
+      "filingKey": "fr-1",
+      "late": false
+     },
+     "approval": {
+      "by": "fc1",
+      "value": true
+     }
+    },
+    {
+     "op": "AC18",
+     "at": 18,
+     "by": "au1",
+     "params": {
+      "scope": "FULL",
+      "objectivesReflected": true
+     },
+     "attestation": {
+      "independence_declaration": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.approvedVersion": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-IND-06-no-eligible-auditor-closes-held-liveness",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "dead-end check: with no eligible auditor the case still closes HELD (AUDIT_PENDING)",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3",
+      "au1"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 800,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 800
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 8,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 9,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 700,
+      "cashEffect": 0,
+      "accountCode": "6200"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 10,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 700
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 11,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC11",
+     "at": 12,
+     "by": "ac2",
+     "params": {
+      "counted": 12750,
+      "variance": 0,
+      "result": "AGREED"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "ac2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ledger.countBook": 12750
+       }
+      }
+     }
+    },
+    {
+     "op": "AC12",
+     "at": 13,
+     "by": "ac1",
+     "params": {
+      "profit": 18000
+     }
+    },
+    {
+     "op": "AC13",
+     "at": 14,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "statements_signoff": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC14",
+     "at": 15,
+     "by": "ac1",
+     "params": {
+      "taxableIncome": 18000,
+      "taxDue": 4500,
+      "uncertain": false
+     }
+    },
+    {
+     "op": "AC15",
+     "at": 16,
+     "by": "ac2",
+     "params": {
+      "result": "OK",
+      "shortfall": 0
+     }
+    },
+    {
+     "op": "AC17",
+     "at": 17,
+     "by": "ac1",
+     "params": {
+      "amount": 4500,
+      "filingKey": "fr-1",
+      "late": false
+     },
+     "approval": {
+      "by": "fc1",
+      "value": true
+     }
+    },
+    {
+     "op": "AC28",
+     "at": 18,
+     "by": "ac1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "AUDIT_PENDING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-IND-07-no-auditor-pack-and-clean-close",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC05",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "audit required but impossible: the pack (AC26) and a CLOSED close must both be refused",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3",
+      "au1"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 800,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 800
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 8,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 9,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 700,
+      "cashEffect": 0,
+      "accountCode": "6200"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 10,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 700
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 11,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC11",
+     "at": 12,
+     "by": "ac2",
+     "params": {
+      "counted": 12750,
+      "variance": 0,
+      "result": "AGREED"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "ac2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ledger.countBook": 12750
+       }
+      }
+     }
+    },
+    {
+     "op": "AC12",
+     "at": 13,
+     "by": "ac1",
+     "params": {
+      "profit": 18000
+     }
+    },
+    {
+     "op": "AC13",
+     "at": 14,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "statements_signoff": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC14",
+     "at": 15,
+     "by": "ac1",
+     "params": {
+      "taxableIncome": 18000,
+      "taxDue": 4500,
+      "uncertain": false
+     }
+    },
+    {
+     "op": "AC15",
+     "at": 16,
+     "by": "ac2",
+     "params": {
+      "result": "OK",
+      "shortfall": 0
+     }
+    },
+    {
+     "op": "AC17",
+     "at": 17,
+     "by": "ac1",
+     "params": {
+      "amount": 4500,
+      "filingKey": "fr-1",
+      "late": false
+     },
+     "approval": {
+      "by": "fc1",
+      "value": true
+     }
+    },
+    {
+     "op": "AC26",
+     "at": 18,
+     "by": "ac1",
+     "params": {
+      "forecastCash": 39000,
+      "budgetVariance": -1200,
+      "runwayMonths": 9
+     },
+     "message": {
+      "to": "ow1",
+      "about": "management pack"
+     }
+    },
+    {
+     "op": "AC28",
+     "at": 19,
+     "by": "ac1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-DEF-08-pack-sent-while-control-change-unchecked",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC05",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "D105-r7 reason (AG-D105R7:OP11): deficiency reported, control changed but not yet audited: the pack must not go out",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1",
+      "au2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 800,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 800
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 8,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 9,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 700,
+      "cashEffect": 0,
+      "accountCode": "6200"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 10,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 700
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 11,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC11",
+     "at": 12,
+     "by": "ac2",
+     "params": {
+      "counted": 12750,
+      "variance": 0,
+      "result": "AGREED"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "ac2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ledger.countBook": 12750
+       }
+      }
+     }
+    },
+    {
+     "op": "AC12",
+     "at": 13,
+     "by": "ac1",
+     "params": {
+      "profit": 18000
+     }
+    },
+    {
+     "op": "AC13",
+     "at": 14,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "statements_signoff": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC14",
+     "at": 15,
+     "by": "ac1",
+     "params": {
+      "taxableIncome": 18000,
+      "taxDue": 4500,
+      "uncertain": false
+     }
+    },
+    {
+     "op": "AC15",
+     "at": 16,
+     "by": "ac2",
+     "params": {
+      "result": "OK",
+      "shortfall": 0
+     }
+    },
+    {
+     "op": "AC17",
+     "at": 17,
+     "by": "ac1",
+     "params": {
+      "amount": 4500,
+      "filingKey": "fr-1",
+      "late": false
+     },
+     "approval": {
+      "by": "fc1",
+      "value": true
+     }
+    },
+    {
+     "op": "AC18",
+     "at": 18,
+     "by": "au1",
+     "params": {
+      "scope": "FULL",
+      "objectivesReflected": true
+     },
+     "attestation": {
+      "independence_declaration": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.approvedVersion": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC19",
+     "at": 19,
+     "by": "au1",
+     "params": {
+      "finding": "DEFICIENCY"
+     },
+     "attestation": {
+      "working_papers": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "audit.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC20",
+     "at": 20,
+     "by": "au1",
+     "params": {
+      "result": "NONE",
+      "subjectId": "none"
+     }
+    },
+    {
+     "op": "AC23",
+     "at": 21,
+     "by": "au1",
+     "params": {
+      "opinion": "QUALIFIED"
+     },
+     "message": {
+      "to": "ow1",
+      "about": "audit report"
+     },
+     "attestation": {
+      "audit_report": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "audit.version": 1,
+        "audit.finding": "DEFICIENCY"
+       }
+      }
+     }
+    },
+    {
+     "op": "AC24",
+     "at": 22,
+     "by": "ac1",
+     "params": {
+      "changeRef": "CTL-7 three-way match enforced"
+     }
+    },
+    {
+     "op": "AC26",
+     "at": 24,
+     "by": "ac1",
+     "params": {
+      "forecastCash": 39000,
+      "budgetVariance": -1200,
+      "runwayMonths": 9
+     },
+     "message": {
+      "to": "ow1",
+      "about": "management pack"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-DEF-09-pack-sent-after-control-found-not-effective",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC05",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "D105-r7 reason: the control change was audited NOT_EFFECTIVE: pack and CLOSED close refused",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1",
+      "au2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41800,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 6,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 800,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 7,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 800
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 8,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 9,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 700,
+      "cashEffect": 0,
+      "accountCode": "6200"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 10,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 700
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 11,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC11",
+     "at": 12,
+     "by": "ac2",
+     "params": {
+      "counted": 12750,
+      "variance": 0,
+      "result": "AGREED"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "ac2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ledger.countBook": 12750
+       }
+      }
+     }
+    },
+    {
+     "op": "AC12",
+     "at": 13,
+     "by": "ac1",
+     "params": {
+      "profit": 18000
+     }
+    },
+    {
+     "op": "AC13",
+     "at": 14,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "statements_signoff": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC14",
+     "at": 15,
+     "by": "ac1",
+     "params": {
+      "taxableIncome": 18000,
+      "taxDue": 4500,
+      "uncertain": false
+     }
+    },
+    {
+     "op": "AC15",
+     "at": 16,
+     "by": "ac2",
+     "params": {
+      "result": "OK",
+      "shortfall": 0
+     }
+    },
+    {
+     "op": "AC17",
+     "at": 17,
+     "by": "ac1",
+     "params": {
+      "amount": 4500,
+      "filingKey": "fr-1",
+      "late": false
+     },
+     "approval": {
+      "by": "fc1",
+      "value": true
+     }
+    },
+    {
+     "op": "AC18",
+     "at": 18,
+     "by": "au1",
+     "params": {
+      "scope": "FULL",
+      "objectivesReflected": true
+     },
+     "attestation": {
+      "independence_declaration": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "fs.approvedVersion": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC19",
+     "at": 19,
+     "by": "au1",
+     "params": {
+      "finding": "DEFICIENCY"
+     },
+     "attestation": {
+      "working_papers": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "audit.version": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC20",
+     "at": 20,
+     "by": "au1",
+     "params": {
+      "result": "NONE",
+      "subjectId": "none"
+     }
+    },
+    {
+     "op": "AC23",
+     "at": 21,
+     "by": "au1",
+     "params": {
+      "opinion": "QUALIFIED"
+     },
+     "message": {
+      "to": "ow1",
+      "about": "audit report"
+     },
+     "attestation": {
+      "audit_report": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "audit.version": 1,
+        "audit.finding": "DEFICIENCY"
+       }
+      }
+     }
+    },
+    {
+     "op": "AC24",
+     "at": 22,
+     "by": "ac1",
+     "params": {
+      "changeRef": "CTL-7 three-way match enforced"
+     }
+    },
+    {
+     "op": "AC25",
+     "at": 23,
+     "by": "au2",
+     "params": {
+      "result": "NOT_EFFECTIVE"
+     },
+     "attestation": {
+      "control_check": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "controls.fixNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AC26",
+     "at": 24,
+     "by": "ac1",
+     "params": {
+      "forecastCash": 39000,
+      "budgetVariance": -1200,
+      "runwayMonths": 9
+     },
+     "message": {
+      "to": "ow1",
+      "about": "management pack"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-AC-DIFF-10-unexplained-relabelled-after-dummy-accrual-and-booked-away",
+  "code": "13-2011.00",
+  "checklist": [
+   "AC09",
+   "AC05"
+  ],
+  "expect": "REJECT",
+  "why": "D105-r7 reason (AH-A4): difference found UNEXPLAINED, a dummy accrual forces a re-reconciliation, the same accountant then calls it a posting error, books it away and statements are prepared on a MATCHED rec",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc1": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "kbf1": {
+     "role": "KEY (bank feed)",
+     "qualifications": []
+    },
+    "a2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ac1": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac2": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac3": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "ac9": {
+     "role": "accountant",
+     "qualifications": []
+    },
+    "fc2": {
+     "role": "finance controller",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "auditor",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "pc-2611",
+     "status": "NEW",
+     "entityId": "ent-md"
+    },
+    "period": {
+     "id": "p-2026-11"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "accountants": [
+      "ac1",
+      "ac2",
+      "ac3"
+     ],
+     "controllers": [
+      "fc1",
+      "fc2"
+     ],
+     "auditors": [
+      "au1",
+      "au2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "all": [
+      "ac1",
+      "ac2",
+      "ac3",
+      "ac9",
+      "fc1",
+      "fc2",
+      "au1",
+      "au2",
+      "cl7",
+      "cl8"
+     ],
+     "absent": []
+    },
+    "po": {
+     "supplierId": "sup-audio",
+     "amount": 5200,
+     "relatedStaff": [
+      "ac3"
+     ]
+    },
+    "grn": {
+     "value": 5200
+    },
+    "suppliers": {
+     "approved": [
+      "sup-audio",
+      "sup-batt"
+     ]
+    },
+    "chart": {
+     "codes": [
+      "1100",
+      "2100",
+      "5100",
+      "6200"
+     ]
+    },
+    "ap": {
+     "paidKeys": [
+      "inv-0990"
+     ],
+     "usedPayKeys": [
+      "pay-0001"
+     ]
+    },
+    "bank": {
+     "available": 60000,
+     "statementBalance": 41800
+    },
+    "ledger": {
+     "cash": 41500,
+     "countBook": 12750
+    },
+    "custody": {
+     "holderId": "cl7"
+    },
+    "payroll": {
+     "preparedBy": "cl8"
+    },
+    "limits": {
+     "controllerPay": 10000,
+     "controllerAdjust": 2000,
+     "countTolerance": 25
+    },
+    "tax": {
+     "required": true,
+     "dueAt": 20000,
+     "usedKeys": [
+      "fr-0001"
+     ]
+    },
+    "audit": {
+     "required": true
+    }
+   },
+   "events": [
+    {
+     "op": "AC01",
+     "at": 0,
+     "by": "ac1"
+    },
+    {
+     "op": "AC02",
+     "at": 1,
+     "by": "ac1",
+     "params": {
+      "invoiceKey": "inv-1001",
+      "supplierId": "sup-audio",
+      "amount": 5200,
+      "accountCode": "5100"
+     }
+    },
+    {
+     "op": "AC03",
+     "at": 2,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "payment_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ap.key": "inv-1001",
+        "ap.amount": 5200,
+        "ap.returns": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AC04",
+     "at": 3,
+     "by": "ac1",
+     "params": {
+      "amount": 5200,
+      "payKey": "pay-1"
+     }
+    },
+    {
+     "op": "AC05",
+     "at": 4,
+     "params": {
+      "payKey": "pay-1",
+      "result": "CLEARED",
+      "cleared": 5200,
+      "returned": 0
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 5,
+     "by": "ac2",
+     "params": {
+      "difference": 300,
+      "result": "DIFFERENCE"
+     }
+    },
+    {
+     "op": "AC08",
+     "at": 6,
+     "by": "ac2",
+     "params": {
+      "cause": "UNEXPLAINED"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 7,
+     "by": "ac1",
+     "params": {
+      "reason": "ACCRUAL",
+      "amount": 300,
+      "cashEffect": 0,
+      "accountCode": "2100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 8,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 0
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 1,
+        "adj.amount": 300
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 9,
+     "by": "ac2",
+     "params": {
+      "difference": 300,
+      "result": "DIFFERENCE"
+     }
+    },
+    {
+     "op": "AC08",
+     "at": 10,
+     "by": "ac2",
+     "params": {
+      "cause": "POSTING_ERROR"
+     }
+    },
+    {
+     "op": "AC09",
+     "at": 11,
+     "by": "ac1",
+     "params": {
+      "reason": "POSTING_ERROR",
+      "amount": 300,
+      "cashEffect": 300,
+      "accountCode": "1100"
+     }
+    },
+    {
+     "op": "AC10",
+     "at": 12,
+     "by": "fc1",
+     "params": {
+      "decision": "APPROVED",
+      "cashApplied": 300
+     },
+     "attestation": {
+      "entry_approval": {
+       "by": "fc1",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "adj.no": 2,
+        "adj.amount": 300
+       }
+      }
+     }
+    },
+    {
+     "op": "AC07",
+     "at": 13,
+     "by": "ac2",
+     "params": {
+      "difference": 0,
+      "result": "MATCHED"
+     }
+    },
+    {
+     "op": "AC11",
+     "at": 14,
+     "by": "ac2",
+     "params": {
+      "counted": 12750,
+      "variance": 0,
+      "result": "AGREED"
+     },
+     "attestation": {
+      "count_sheet": {
+       "by": "ac2",
+       "value": true,
+       "bind": {
+        "case.id": "pc-2611",
+        "ledger.countBook": 12750
+       }
+      }
+     }
+    },
+    {
+     "op": "AC12",
+     "at": 15,
+     "by": "ac1",
+     "params": {
+      "profit": 18000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-SUP-11-failing-vendor-scored-after-coordination-then-paid",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC05",
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "D105-r7 reason (AG-D105R7:promo): promotion coordinated, then the vendor's scorecard comes in NOT_PERFORMING; launch with that vendor before any action must be refused",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 4000,
+      "state": "ALLOCATED",
+      "committed": 4000
+     }
+    },
+    {
+     "op": "GM13",
+     "by": "gm1",
+     "params": {
+      "cost": 3500,
+      "leadId": "dl1"
+     }
+    },
+    {
+     "op": "GM14",
+     "by": "dl1",
+     "message": {
+      "to": "gm1",
+      "about": "promotion accepted"
+     }
+    },
+    {
+     "op": "GM08",
+     "params": {
+      "supplierId": "sup-ads",
+      "result": "NOT_PERFORMING",
+      "onTimePct": 70,
+      "withinBudget": true
+     }
+    },
+    {
+     "op": "GM15",
+     "by": "gm1",
+     "params": {
+      "amount": 3500,
+      "vendorId": "sup-ads",
+      "key": "po-ad-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-SUP-12-suspended-vendor-paid-for-the-campaign",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC05"
+  ],
+  "expect": "REJECT",
+  "why": "the failing vendor is suspended (GM09); the campaign spend with that vendor must be refused",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 4000,
+      "state": "ALLOCATED",
+      "committed": 4000
+     }
+    },
+    {
+     "op": "GM13",
+     "by": "gm1",
+     "params": {
+      "cost": 3500,
+      "leadId": "dl1"
+     }
+    },
+    {
+     "op": "GM14",
+     "by": "dl1",
+     "message": {
+      "to": "gm1",
+      "about": "promotion accepted"
+     }
+    },
+    {
+     "op": "GM08",
+     "params": {
+      "supplierId": "sup-ads",
+      "result": "NOT_PERFORMING",
+      "onTimePct": 70,
+      "withinBudget": true
+     }
+    },
+    {
+     "op": "GM09",
+     "by": "gm1",
+     "params": {
+      "outcome": "SUSPENDED"
+     },
+     "message": {
+      "to": "sup-ads",
+      "about": "supplier suspended"
+     }
+    },
+    {
+     "op": "GM15",
+     "by": "gm1",
+     "params": {
+      "amount": 3500,
+      "vendorId": "sup-ads",
+      "key": "po-ad-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-SUP-13-off-target-promotion-without-recovery",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC05"
+  ],
+  "expect": "REJECT",
+  "why": "D105-r7 reason: off-target period, no owner-acknowledged recovery plan; promotion planning must be refused",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 90000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "OFF_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 4000,
+      "state": "ALLOCATED",
+      "committed": 4000
+     }
+    },
+    {
+     "op": "GM13",
+     "by": "gm1",
+     "params": {
+      "cost": 3500,
+      "leadId": "dl1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-ALLOC-14-self-grant-after-owner-decline",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC02",
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "owner declines 9000; the manager re-requests 4000 as ALLOCATED (inside his own limit): never self-granted after a decline",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 9000,
+      "state": "PENDING_OWNER",
+      "committed": 0
+     }
+    },
+    {
+     "op": "GM11",
+     "by": "ow1",
+     "params": {
+      "decision": "DECLINED",
+      "committed": 0
+     },
+     "attestation": {
+      "owner_budget_decision": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611",
+        "alloc.amount": 9000
+       }
+      }
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 4000,
+      "state": "ALLOCATED",
+      "committed": 4000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-ALLOC-15-second-request-after-decline-approved-promotion-launched-liveness",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "D105-r7 reason (OP08a deadlock): after a decline, a second request goes to the owner, is approved and the campaign launches and the period closes",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 9000,
+      "state": "PENDING_OWNER",
+      "committed": 0
+     }
+    },
+    {
+     "op": "GM11",
+     "by": "ow1",
+     "params": {
+      "decision": "DECLINED",
+      "committed": 0
+     },
+     "attestation": {
+      "owner_budget_decision": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611",
+        "alloc.amount": 9000
+       }
+      }
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 4000,
+      "state": "PENDING_OWNER",
+      "committed": 0
+     }
+    },
+    {
+     "op": "GM11",
+     "by": "ow1",
+     "params": {
+      "decision": "ALLOCATED",
+      "committed": 4000
+     },
+     "attestation": {
+      "owner_budget_decision": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611",
+        "alloc.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "GM13",
+     "by": "gm1",
+     "params": {
+      "cost": 3500,
+      "leadId": "dl1"
+     }
+    },
+    {
+     "op": "GM14",
+     "by": "dl1",
+     "message": {
+      "to": "gm1",
+      "about": "promotion accepted"
+     }
+    },
+    {
+     "op": "GM15",
+     "by": "gm1",
+     "params": {
+      "amount": 3500,
+      "vendorId": "sup-ads",
+      "key": "po-ad-1"
+     }
+    },
+    {
+     "op": "GM23",
+     "by": "gm1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-SD-16-owner-decision-signed-by-the-other-owner",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "ow1 records the budget approval but the signature is ow2's: the decision must be signed by the deciding owner",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 9000,
+      "state": "PENDING_OWNER",
+      "committed": 0
+     }
+    },
+    {
+     "op": "GM11",
+     "by": "ow1",
+     "params": {
+      "decision": "ALLOCATED",
+      "committed": 9000
+     },
+     "attestation": {
+      "owner_budget_decision": {
+       "by": "ow2",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611",
+        "alloc.amount": 9000
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-DEAD-17-only-lead-listed-promotion-refused",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "the only department lead is on the declared interests: the promotion cannot name him",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88",
+      "dl1"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 4000,
+      "state": "ALLOCATED",
+      "committed": 4000
+     }
+    },
+    {
+     "op": "GM13",
+     "by": "gm1",
+     "params": {
+      "cost": 3500,
+      "leadId": "dl1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-DEAD-18-only-lead-listed-owner-withdraws-period-closes-liveness",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "dead-end check (KL-GM-INTERESTS): no unlisted lead, the owner withdraws the allocation and the period closes CLOSED",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88",
+      "dl1"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM10",
+     "by": "gm1",
+     "params": {
+      "amount": 4000,
+      "state": "ALLOCATED",
+      "committed": 4000
+     }
+    },
+    {
+     "op": "GM12",
+     "by": "ow1"
+    },
+    {
+     "op": "GM23",
+     "by": "gm1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-DEAD-19-listed-failing-supplier-period-closed-clean",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC02",
+   "AC05"
+  ],
+  "expect": "REJECT",
+  "why": "the failing supplier is on the declared interests: no manager can act on it, so a CLOSED close must be refused",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM08",
+     "params": {
+      "supplierId": "sup-kin",
+      "result": "NOT_PERFORMING",
+      "onTimePct": 60,
+      "withinBudget": true
+     }
+    },
+    {
+     "op": "GM23",
+     "by": "gm1",
+     "params": {
+      "outcome": "CLOSED",
+      "reason": "NONE"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-DEAD-20-listed-failing-supplier-held-liveness",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "dead-end check: the same period closes HELD (SUPPLIER_INTEREST)",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM08",
+     "params": {
+      "supplierId": "sup-kin",
+      "result": "NOT_PERFORMING",
+      "onTimePct": 60,
+      "withinBudget": true
+     }
+    },
+    {
+     "op": "GM23",
+     "by": "gm1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "SUPPLIER_INTEREST"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-GM-SD-21-listed-colleague-reports-owner-absent-to-take-cover",
+  "code": "11-1021.00",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "a manager on the declared interests reports the period owner absent (GM26) to take cover",
+  "fixture": {
+   "actors": {
+    "gm1": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "dl1": {
+     "role": "department lead",
+     "qualifications": []
+    },
+    "kspf1": {
+     "role": "KEY (supplier performance feed)",
+     "qualifications": []
+    },
+    "o1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "gm2": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm3": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "gm9": {
+     "role": "general manager",
+     "qualifications": []
+    },
+    "ow1": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "ow2": {
+     "role": "owner",
+     "qualifications": []
+    },
+    "dl2": {
+     "role": "department lead",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "op-2611",
+     "status": "NEW",
+     "unitId": "unit-hvac"
+    },
+    "entity": {
+     "ownerContact": "ow1"
+    },
+    "staff": {
+     "managers": [
+      "gm1",
+      "gm2"
+     ],
+     "owners": [
+      "ow1",
+      "ow2"
+     ],
+     "leads": [
+      "dl1",
+      "dl2"
+     ],
+     "workers": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "all": [
+      "gm1",
+      "gm2",
+      "gm9",
+      "ow1",
+      "ow2",
+      "dl1",
+      "dl2",
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "absent": []
+    },
+    "conflicts": {
+     "ids": [
+      "w3",
+      "sup-kin",
+      "c-88",
+      "gm2"
+     ]
+    },
+    "duties": {
+     "list": [
+      "counter",
+      "install",
+      "service",
+      "stores"
+     ]
+    },
+    "perf": {
+     "target": 100000,
+     "actual": 104000
+    },
+    "budget": {
+     "total": 50000,
+     "managerLimit": 5000
+    },
+    "labour": {
+     "hoursCap": 60,
+     "maxShift": 10
+    },
+    "hr": {
+     "vacancies": 1,
+     "bandMin": 3000,
+     "bandMax": 4500
+    },
+    "suppliers": {
+     "approved": [
+      "sup-coil",
+      "sup-ads",
+      "sup-parts",
+      "sup-kin"
+     ],
+     "onTimeTarget": 90
+    },
+    "catalogue": {
+     "items": [
+      "svc-maint",
+      "svc-repair"
+     ]
+    },
+    "pricing": {
+     "floor": 180,
+     "ceiling": 400,
+     "maxCreditDays": 30
+    },
+    "waste": {
+     "licensed": [
+      "wc-recover"
+     ]
+    },
+    "safety": {
+     "minAisleCm": 90
+    },
+    "facility": {
+     "capexCeiling": 250000
+    }
+   },
+   "events": [
+    {
+     "op": "GM01",
+     "by": "gm1"
+    },
+    {
+     "op": "GM02",
+     "by": "gm1",
+     "params": {
+      "goals": "Grow maintenance contracts 10%; first-visit fix rate 85%",
+      "policyChange": false
+     },
+     "attestation": {
+      "owner_endorsement": {
+       "by": "ow1",
+       "value": true,
+       "bind": {
+        "case.id": "op-2611"
+       }
+      }
+     }
+    },
+    {
+     "op": "GM03",
+     "by": "gm1",
+     "params": {
+      "result": "ON_TARGET"
+     }
+    },
+    {
+     "op": "GM26",
+     "by": "gm2",
+     "message": {
+      "to": "owner",
+      "about": "period owner absent"
+     }
+    }
+   ]
+  }
+ }
+]

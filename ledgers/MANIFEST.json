@@ -3463,6 +3463,11 @@
    "file": "CL-ADMIT-20261223-A630-r1.json",
    "sha256": "0867476e0181a1da373389fc87741ffc109e98219a0651a5840cb3f23faa43a8",
    "driveId": "1Vkavl0TNgAEnK85TBhPaEmAYvdNh86Vv"
+  },
+  {
+   "file": "CL-ADMIT-20261223-A631-r1.json",
+   "sha256": "93e0b844e81d0ae4b7c42dc0c0653d6db12c69c809f0e959ba7695f3e2cea134",
+   "driveId": "1syGejeDa3mDKHq5IFiKAD1v5tAoNm9Au"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

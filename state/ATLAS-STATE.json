@@ -657,7 +657,8 @@
   "CL-LEAN-20261222-A627-r1.json",
   "CL-ADMIT-20261222-A628-r1.json",
   "CL-ADMIT-20261223-A629-r1.json",
-  "CL-ADMIT-20261223-A630-r1.json"
+  "CL-ADMIT-20261223-A630-r1.json",
+  "CL-ADMIT-20261223-A631-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -841,10 +842,10 @@
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 27,
+  "covered": 29,
   "denominator": 2211,
-  "percent": 1.2212,
-  "admittedDepthPending": 683,
+  "percent": 1.3116,
+  "admittedDepthPending": 681,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v1_leanCertified": {
@@ -6115,6 +6116,14 @@
    "admitted": 2,
    "reversed": 0,
    "declaredAfter": 710
+  },
+  {
+   "file": "CL-ADMIT-20261223-A631-r1.json",
+   "before": 710,
+   "after": 710,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 710
   }
  ],
  "admittedIds": [
@@ -7617,6 +7626,7 @@
  },
  "depthCertifiedIds": [
   "11-1011.00",
+  "11-1021.00",
   "11-1031.00",
   "11-2011.00",
   "11-2021.00",
@@ -7627,6 +7637,7 @@
   "11-9111.00",
   "13-1041.00",
   "13-1041.07",
+  "13-2011.00",
   "29-1123.00",
   "29-1141.00",
   "29-2061.00",
