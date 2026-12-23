@@ -223,35 +223,33 @@ export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) 
               className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 h-32 w-64 rounded-full bg-[radial-gradient(circle,hsl(24_95%_55%/0.26),transparent_70%)] blur-2xl"
             />
 
-            {/* Animated KEY Avatar Header + Dismiss */}
-            <div className="relative flex items-center justify-between gap-3 mb-3.5">
-              <div className="flex items-center gap-3">
-                <motion.div
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[hsl(24_95%_55%/0.32)] bg-[hsl(20_14%_4%/0.9)] shadow-[0_0_28px_-4px_rgba(249,115,22,0.48)]"
-                >
-                  <KeyHologramEntity size={76} state="listening" mood="amber" interactive />
-                </motion.div>
-                <div className="text-left">
-                  <p className="text-xs font-mono uppercase tracking-wider text-[hsl(24_95%_62%)]">
-                    KEY
-                  </p>
-                  <p className="text-sm font-semibold text-[hsl(30_20%_96%)]">
-                    Your business, in one place.
-                  </p>
-                </div>
-              </div>
+            {/* Centered High-Definition 4D Holographic KEY AI-NPC + Dismiss */}
+            <div className="relative flex flex-col items-center text-center mb-3.5">
               <button
                 type="button"
                 onClick={() => {
                   fireSensory("detent");
                   setOpen(false);
                 }}
-                className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_12%_62%)] hover:text-white active:scale-95 transition-all"
+                className="absolute top-0 right-0 flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-[hsl(30_12%_62%)] hover:text-white active:scale-95 transition-all"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
+
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+                className="mb-2 flex h-36 w-36 items-center justify-center rounded-full border border-[hsl(24_95%_55%/0.22)] bg-[radial-gradient(circle,hsl(20_14%_6%/0.95),hsl(20_14%_3%/0.98))] shadow-[0_0_40px_-8px_rgba(249,115,22,0.45)]"
+              >
+                <KeyHologramEntity size={136} state="listening" mood="amber" interactive />
+              </motion.div>
+
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[hsl(24_95%_62%)]">
+                KEY
+              </p>
+              <p className="text-sm font-semibold text-[hsl(30_20%_96%)] mt-0.5">
+                Your business, in one place.
+              </p>
             </div>
 
             {/* Sensory Acoustic & Volume Bar */}

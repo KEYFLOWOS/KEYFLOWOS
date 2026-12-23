@@ -10,7 +10,7 @@ export type KeyNpcState = "idle" | "listening" | "thinking" | "speaking" | "conf
 export interface KeyHologramEntityProps {
   /** Pixel size of the square 4D holographic canvas. */
   size?: number;
-  /** Living AI-NPC behavioral state (modulates 4D fold velocity, orbitals, and nucleus aura). */
+  /** Living AI-NPC behavioral state (modulates biophysical heartbeat & 4D fold harmonics). */
   state?: KeyNpcState;
   /** Harmonic palette mood. */
   mood?: LatticeMood;
@@ -32,34 +32,23 @@ interface ProjectedPt {
   scale: number;
 }
 
-interface EnergySpark {
-  angle: number;
-  orbitIdx: number;
-  speed: number;
-  size: number;
-}
+const PHI = 1.61803398875; // Golden ratio for incommensurate biophysical harmonics
 
-const MOOD_RGB: Record<LatticeMood, { primary: string; secondary: string; core: string }> = {
-  amber: { primary: "249, 115, 22", secondary: "20, 184, 166", core: "253, 224, 71" },
-  teal: { primary: "20, 184, 166", secondary: "56, 189, 248", core: "153, 246, 228" },
-  violet: { primary: "167, 139, 250", secondary: "249, 115, 22", core: "233, 213, 255" },
-  emerald: { primary: "52, 211, 153", secondary: "20, 184, 166", core: "167, 243, 208" },
-  rose: { primary: "251, 113, 133", secondary: "249, 115, 22", core: "254, 205, 211" },
+const MOOD_RGB: Record<LatticeMood, { primary: string; secondary: string; core: string; highlight: string }> = {
+  amber: { primary: "249, 115, 22", secondary: "20, 184, 166", core: "253, 224, 71", highlight: "255, 247, 220" },
+  teal: { primary: "20, 184, 166", secondary: "56, 189, 248", core: "153, 246, 228", highlight: "236, 254, 255" },
+  violet: { primary: "167, 139, 250", secondary: "249, 115, 22", core: "233, 213, 255", highlight: "250, 245, 255" },
+  emerald: { primary: "52, 211, 153", secondary: "20, 184, 166", core: "167, 243, 208", highlight: "236, 253, 245" },
+  rose: { primary: "251, 113, 133", secondary: "249, 115, 22", core: "254, 205, 211", highlight: "255, 241, 242" },
 };
 
-// 1. True 4D Tesseract (8-cell): 16 vertices (±1, ±1, ±1, ±1), 32 edges
-const TESSERACT_VERTS: readonly Vec4[] = (() => {
-  const verts: Vec4[] = [];
-  for (let i = 0; i < 16; i += 1) {
-    verts.push([
-      i & 1 ? 1 : -1,
-      i & 2 ? 1 : -1,
-      i & 4 ? 1 : -1,
-      i & 8 ? 1 : -1,
-    ]);
-  }
-  return verts;
-})();
+// Symmetrical 4D Tesseract (8-cell): 16 vertices, 32 edges
+const TESSERACT_VERTS: readonly Vec4[] = Array.from({ length: 16 }, (_, i): Vec4 => [
+  i & 1 ? 1 : -1,
+  i & 2 ? 1 : -1,
+  i & 4 ? 1 : -1,
+  i & 8 ? 1 : -1,
+]);
 
 const TESSERACT_EDGES: readonly [number, number][] = (() => {
   const edges: [number, number][] = [];
@@ -72,44 +61,29 @@ const TESSERACT_EDGES: readonly [number, number][] = (() => {
   return edges;
 })();
 
-// 2. Inner 4D Hyper-Octahedron (16-cell): 8 axial vertices, 24 edges
+// Symmetrical 4D Hyper-Octahedron (16-cell): 8 axial vertices, 24 edges
 const HYPER_OCT_VERTS: readonly Vec4[] = [
-  [1, 0, 0, 0],
-  [-1, 0, 0, 0],
-  [0, 1, 0, 0],
-  [0, -1, 0, 0],
-  [0, 0, 1, 0],
-  [0, 0, -1, 0],
-  [0, 0, 0, 1],
-  [0, 0, 0, -1],
+  [1, 0, 0, 0], [-1, 0, 0, 0],
+  [0, 1, 0, 0], [0, -1, 0, 0],
+  [0, 0, 1, 0], [0, 0, -1, 0],
+  [0, 0, 0, 1], [0, 0, 0, -1],
 ];
 
 const HYPER_OCT_EDGES: readonly [number, number][] = (() => {
   const edges: [number, number][] = [];
   for (let i = 0; i < 8; i += 1) {
     for (let j = i + 1; j < 8; j += 1) {
-      // Connect every vertex except its antipode (pairs 0-1, 2-3, 4-5, 6-7)
       if ((i ^ 1) !== j) edges.push([i, j]);
     }
   }
   return edges;
 })();
 
-// 3. Volumetric 3D Seed-of-Life sphere centers (6 equatorial + 2 polar around nucleus)
-const SEED_SPHERE_CENTERS: readonly Vec3[] = [
-  [0, 0, 0],
-  ...Array.from({ length: 6 }, (_, k): Vec3 => {
-    const a = (k * Math.PI) / 3;
-    return [Math.cos(a) * 0.42, Math.sin(a) * 0.42, (k % 2 === 0 ? 1 : -1) * 0.14];
-  }),
-];
-
-/** Rotate a 4D point through XW, YW, ZW, XY, XZ hyperplanes and project 4D -> 3D -> 2D. */
+/** Symmetrical 4D -> 3D -> 2D projection preserving crisp crystal diamond orientation. */
 function project4D(
   v: Vec4,
   aXW: number,
   aYW: number,
-  aXY: number,
   aXZ: number,
   aYZ: number,
   scalePx: number,
@@ -121,28 +95,22 @@ function project4D(
   let y = v[1];
   let w = v[3];
 
-  // XW 4D hyperplane fold
+  // Coupled XW & YW 4D hyperplane fold (symmetrical breathing through 4th dimension)
   const cXW = Math.cos(aXW);
   const sXW = Math.sin(aXW);
   [x, w] = [x * cXW - w * sXW, x * sXW + w * cXW];
 
-  // YW 4D hyperplane fold
   const cYW = Math.cos(aYW);
   const sYW = Math.sin(aYW);
   [y, w] = [y * cYW - w * sYW, y * sYW + w * cYW];
 
   // 4D -> 3D stereographic projection
-  const wDist = 2.75;
-  const wFactor = 1 / (wDist - w * 0.62);
+  const wFactor = 1 / (2.85 - w * 0.58);
   let x3 = x * wFactor;
   let y3 = y * wFactor;
   let z3 = z * wFactor;
 
-  // 3D rotation (XY, XZ, YZ)
-  const cXY = Math.cos(aXY);
-  const sXY = Math.sin(aXY);
-  [x3, y3] = [x3 * cXY - y3 * sXY, x3 * sXY + y3 * cXY];
-
+  // 3D symmetrical orbit
   const cXZ = Math.cos(aXZ);
   const sXZ = Math.sin(aXZ);
   [x3, z3] = [x3 * cXZ - z3 * sXZ, x3 * sXZ + z3 * cXZ];
@@ -151,9 +119,7 @@ function project4D(
   const sYZ = Math.sin(aYZ);
   [y3, z3] = [y3 * cYZ - z3 * sYZ, y3 * sYZ + z3 * cYZ];
 
-  // 3D -> 2D perspective projection
-  const zDist = 2.6;
-  const pScale = zDist / (zDist - z3 * 0.72);
+  const pScale = 2.9 / (2.9 - z3 * 0.65);
   return {
     x: cx + x3 * scalePx * pScale,
     y: cy + y3 * scalePx * pScale,
@@ -162,7 +128,7 @@ function project4D(
   };
 }
 
-/** Rotate a 3D point and project to 2D. */
+/** 3D rotation & perspective projection with clean depth cues. */
 function project3D(
   v: Vec3,
   rx: number,
@@ -172,7 +138,10 @@ function project3D(
   cx: number,
   cy: number,
 ): ProjectedPt {
-  let [x, y, z] = v;
+  let x = v[0];
+  let y = v[1];
+  let z = v[2];
+
   const crz = Math.cos(rz);
   const srz = Math.sin(rz);
   [x, y] = [x * crz - y * srz, x * srz + y * crz];
@@ -185,8 +154,7 @@ function project3D(
   const srx = Math.sin(rx);
   [y, z] = [y * crx - z * srx, y * srx + z * crx];
 
-  const zDist = 2.8;
-  const pScale = zDist / (zDist - z * 0.68);
+  const pScale = 3.1 / (3.1 - z * 0.62);
   return {
     x: cx + x * scalePx * pScale,
     y: cy + y * scalePx * pScale,
@@ -195,8 +163,8 @@ function project3D(
   };
 }
 
-/** Draw one of the 6 sacred KEY runes in pure vector strokes. */
-function drawMiniRune(ctx: CanvasRenderingContext2D, idx: number, x: number, y: number, r: number) {
+/** Crisp symmetrical sacred KEY rune glyphs (pure vector strokes). */
+function drawSacredRune(ctx: CanvasRenderingContext2D, idx: number, x: number, y: number, r: number) {
   ctx.beginPath();
   switch (idx % 6) {
     case 0:
@@ -208,22 +176,22 @@ function drawMiniRune(ctx: CanvasRenderingContext2D, idx: number, x: number, y: 
       break;
     case 1:
       ctx.moveTo(x, y - r);
-      ctx.lineTo(x + r * 0.8, y + r * 0.55);
-      ctx.lineTo(x - r * 0.8, y + r * 0.55);
+      ctx.lineTo(x + r * 0.78, y + r * 0.55);
+      ctx.lineTo(x - r * 0.78, y + r * 0.55);
       ctx.closePath();
       break;
     case 2:
       ctx.moveTo(x - r * 0.65, y - r * 0.45);
       ctx.lineTo(x + r * 0.65, y - r * 0.45);
-      ctx.moveTo(x - r * 0.4, y);
-      ctx.lineTo(x + r * 0.65, y);
+      ctx.moveTo(x - r * 0.45, y);
+      ctx.lineTo(x + r * 0.45, y);
       ctx.moveTo(x - r * 0.65, y + r * 0.45);
-      ctx.lineTo(x + r * 0.4, y + r * 0.45);
+      ctx.lineTo(x + r * 0.65, y + r * 0.45);
       break;
     case 3:
-      ctx.arc(x - r * 0.3, y, r * 0.48, 0, Math.PI * 2);
-      ctx.moveTo(x + r * 0.78, y);
-      ctx.arc(x + r * 0.3, y, r * 0.48, 0, Math.PI * 2);
+      ctx.arc(x - r * 0.28, y, r * 0.48, 0, Math.PI * 2);
+      ctx.moveTo(x + r * 0.76, y);
+      ctx.arc(x + r * 0.28, y, r * 0.48, 0, Math.PI * 2);
       break;
     case 4:
       ctx.moveTo(x - r * 0.55, y - r * 0.65);
@@ -246,19 +214,18 @@ function drawMiniRune(ctx: CanvasRenderingContext2D, idx: number, x: number, y: 
 }
 
 /**
- * Game-Engine-Grade 4D Holographic KEY Entity (Icon / Widget / Living AI-NPC).
+ * High-Definition Symmetrical Biophysical 4D Holographic KEY Entity.
  *
- * Renders at 60fps with additive plasma lighting:
- * - Volumetric 3D Seed-of-Life Fresnel spheres
- * - True 4D Tesseract (8-cell) + inner Hyper-Octahedron (16-cell) folding through XW/YW planes
- * - Multi-axis tilted Atomic & Ophanim Sentinel orbitals + 4 gimbaled cardinal orbs with energy tethers
- * - 6 orbiting 3D sacred runes + flowing energy sparks
- * - Luminous Keyhole Nucleus reactive to AI-NPC state (idle/listening/thinking/speaking/confirmed)
- * - Direct touch/mouse drag-to-orbit with momentum + tap shockwave pulse
- * - Strictly MARKUP_ATTRIBUTES-safe, zero external dependencies, reduced-motion compliant.
+ * Designed for razor-sharp visual clarity (up to 3x Retina DPR, zero muddy washout):
+ * 1. Perfectly symmetrical Volumetric Seed of Life (6 exact 60deg Fresnel glass spheres)
+ * 2. Mirrored counter-rotating Atomic / Ophanim Teal Orbitals with depth-cued front/back fading
+ * 3. Symmetrical segmented molten-amber outer ring + 4 exact cardinal Sentinel Orbs (0/90/180/270deg)
+ * 4. Center 4D Tesseract (8-cell) + Crystal Hyper-Octahedron (16-cell) with depth-sorted crisp facets
+ * 5. Sculpted golden-amber Keyhole Nucleus breathing with golden-ratio biophysical heartbeat
+ * 6. 6 symmetrical orbiting Sacred Runes + phase-locked energy pulses
  */
 export function KeyHologramEntity({
-  size = 112,
+  size = 140,
   state = "idle",
   mood = "amber",
   interactive = true,
@@ -268,7 +235,7 @@ export function KeyHologramEntity({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef<KeyNpcState>(state);
   const moodRef = useRef<LatticeMood>(mood);
-  const orbitRef = useRef({ rx: 0.32, ry: 0.45, vx: 0, vy: 0, dragging: false, lastX: 0, lastY: 0, moved: 0 });
+  const orbitRef = useRef({ rx: 0, ry: 0, vx: 0, vy: 0, dragging: false, lastX: 0, lastY: 0, moved: 0 });
   const pulseWavesRef = useRef<number[]>([]);
 
   useEffect(() => {
@@ -300,10 +267,10 @@ export function KeyHologramEntity({
     orbitRef.current.lastX = e.clientX;
     orbitRef.current.lastY = e.clientY;
     orbitRef.current.moved += Math.hypot(dx, dy);
-    orbitRef.current.ry += dx * 0.014;
-    orbitRef.current.rx += dy * 0.014;
-    orbitRef.current.vy = dx * 0.004;
-    orbitRef.current.vx = dy * 0.004;
+    orbitRef.current.ry += dx * 0.012;
+    orbitRef.current.rx += dy * 0.012;
+    orbitRef.current.vy = dx * 0.003;
+    orbitRef.current.vx = dy * 0.003;
   };
 
   const handlePointerEnd = (e: PointerEvent<HTMLCanvasElement>) => {
@@ -341,285 +308,326 @@ export function KeyHologramEntity({
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // High-definition supersampling up to 3x Retina DPR
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     canvas.width = Math.round(size * dpr);
     canvas.height = Math.round(size * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const sparks: EnergySpark[] = Array.from({ length: 14 }, (_, idx) => ({
-      angle: (idx * Math.PI * 2) / 14,
-      orbitIdx: idx % 3,
-      speed: 0.018 + (idx % 4) * 0.009,
-      size: 1.1 + (idx % 3) * 0.45,
-    }));
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
 
     let t = 0;
     let rafId = 0;
 
+    const drawAtomicRing = (
+      tiltX: number,
+      tiltY: number,
+      spinZ: number,
+      radius: number,
+      rgb: string,
+      lw: number,
+      cx: number,
+      cy: number,
+      segs: number,
+      dashed: boolean,
+    ) => {
+      const pts: ProjectedPt[] = [];
+      for (let s = 0; s <= segs; s += 1) {
+        const ang = (s / segs) * Math.PI * 2;
+        pts.push(project3D([Math.cos(ang), Math.sin(ang), 0], tiltX, tiltY, spinZ, radius, cx, cy));
+      }
+      // Draw segment-by-segment with crisp front/back depth cueing
+      for (let s = 0; s < segs; s += 1) {
+        if (dashed && s % 3 === 2) continue;
+        const a = pts[s];
+        const b = pts[s + 1];
+        const zAvg = (a.z + b.z) * 0.5;
+        const alpha = Math.max(0.18, Math.min(0.92, 0.52 + zAvg * 0.42));
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = lw * (0.78 + Math.max(0, zAvg) * 0.38);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    };
+
     const drawFrame = () => {
       const palette = MOOD_RGB[moodRef.current] ?? MOOD_RGB.amber;
       const npcState = stateRef.current;
-      const speedMult =
-        npcState === "thinking"
-          ? 2.2
-          : npcState === "speaking"
-            ? 1.65
-            : npcState === "listening"
-              ? 1.35
-              : 1.0;
-
       const cx = size * 0.5;
       const cy = size * 0.5;
-      const baseR = size * 0.42;
+      const baseR = size * 0.43;
       const compact = size < 56;
 
       ctx.clearRect(0, 0, size, size);
 
-      // Apply user drag inertia
+      // Smooth spring return to perfect bilateral symmetry after user drag
       const orb = orbitRef.current;
       if (!orb.dragging) {
-        orb.rx += orb.vx;
-        orb.ry += orb.vy;
-        orb.vx *= 0.92;
-        orb.vy *= 0.92;
+        orb.rx = (orb.rx + orb.vx) * 0.96;
+        orb.ry = (orb.ry + orb.vy) * 0.96;
+        orb.vx *= 0.9;
+        orb.vy *= 0.9;
       }
 
-      // 1. Deep volumetric halo behind entity
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      const breathe = 1 + Math.sin(t * 2.1) * (npcState === "speaking" ? 0.12 : 0.05);
-      const aura = ctx.createRadialGradient(cx, cy, baseR * 0.04, cx, cy, baseR * 1.12 * breathe);
-      aura.addColorStop(0, `rgba(${palette.core}, 0.34)`);
-      aura.addColorStop(0.35, `rgba(${palette.primary}, 0.16)`);
-      aura.addColorStop(0.7, `rgba(${palette.secondary}, 0.07)`);
-      aura.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = aura;
+      // Biophysical double-beat cardiac + golden-ratio respiration envelope
+      const cycle = (t * 0.38) % 1;
+      const systole = Math.exp(-Math.pow((cycle - 0.18) / 0.075, 2));
+      const diastole = 0.55 * Math.exp(-Math.pow((cycle - 0.34) / 0.09, 2));
+      const heartbeat = (systole + diastole) * (npcState === "speaking" ? 1.5 : 1.0);
+      const bioBreath = 1 + Math.sin(t / PHI) * 0.032 + heartbeat * 0.045;
+
+      // 1. Subtle deep obsidian atmospheric containment glow (no washout)
+      const bgGlow = ctx.createRadialGradient(cx, cy, baseR * 0.06, cx, cy, baseR * 1.12);
+      bgGlow.addColorStop(0, `rgba(${palette.primary}, ${(0.18 + heartbeat * 0.1).toFixed(3)})`);
+      bgGlow.addColorStop(0.55, `rgba(${palette.secondary}, 0.05)`);
+      bgGlow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = bgGlow;
       ctx.beginPath();
-      ctx.arc(cx, cy, baseR * 1.12 * breathe, 0, Math.PI * 2);
+      ctx.arc(cx, cy, baseR * 1.12, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Volumetric 3D Seed-of-Life translucent Fresnel glass spheres
+      // 2. Perfectly Symmetrical Volumetric Seed of Life (6 exact 60deg Fresnel glass spheres)
       if (!compact) {
-        const sphereR = baseR * 0.34;
-        for (let i = 0; i < SEED_SPHERE_CENTERS.length; i += 1) {
-          const p = project3D(
-            SEED_SPHERE_CENTERS[i],
-            orb.rx + t * 0.18,
-            orb.ry + t * 0.24,
-            t * 0.09,
-            baseR * 0.92,
-            cx,
-            cy,
-          );
-          const r = sphereR * p.scale;
-          const grad = ctx.createRadialGradient(p.x - r * 0.28, p.y - r * 0.28, r * 0.1, p.x, p.y, r);
-          grad.addColorStop(0, `rgba(${palette.core}, 0.01)`);
-          grad.addColorStop(0.74, `rgba(${palette.primary}, 0.025)`);
-          grad.addColorStop(0.94, `rgba(${palette.secondary}, 0.11)`);
-          grad.addColorStop(1, `rgba(${palette.primary}, 0.22)`);
-          ctx.fillStyle = grad;
+        const seedOrbitR = baseR * 0.31 * bioBreath;
+        const sphereR = baseR * 0.31 * bioBreath;
+        const seedSpin = Math.sin(t / (PHI * 2)) * 0.16 + orb.ry * 0.25;
+
+        // Center sphere
+        const drawGlassSphere = (sx: number, sy: number, r: number, alphaMult: number) => {
+          const g = ctx.createRadialGradient(sx - r * 0.3, sy - r * 0.3, r * 0.08, sx, sy, r);
+          g.addColorStop(0, `rgba(${palette.highlight}, ${(0.015 * alphaMult).toFixed(3)})`);
+          g.addColorStop(0.72, `rgba(${palette.primary}, ${(0.03 * alphaMult).toFixed(3)})`);
+          g.addColorStop(0.92, `rgba(${palette.secondary}, ${(0.14 * alphaMult).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${palette.primary}, ${(0.28 * alphaMult).toFixed(3)})`);
+          ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Razor-sharp Fresnel glass rim
+          ctx.strokeStyle = `rgba(${palette.primary}, ${(0.34 * alphaMult).toFixed(3)})`;
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        };
+
+        drawGlassSphere(cx, cy, sphereR, 0.85);
+        for (let k = 0; k < 6; k += 1) {
+          const ang = (k * Math.PI) / 3 + seedSpin;
+          drawGlassSphere(cx + Math.cos(ang) * seedOrbitR, cy + Math.sin(ang) * seedOrbitR, sphereR, 1);
+        }
+      }
+
+      // 3. Mirrored Symmetrical Atomic / Ophanim Teal Orbitals (+36deg & -36deg exact bilateral mirror)
+      const atomicTilt = 0.64 + Math.sin(t / PHI) * 0.08;
+      const segs = compact ? 30 : 54;
+      drawAtomicRing(atomicTilt + orb.rx, 0.58 + orb.ry, t * 0.45, baseR * 0.84, palette.secondary, compact ? 1.0 : 1.5, cx, cy, segs, false);
+      drawAtomicRing(atomicTilt + orb.rx, -0.58 + orb.ry, -t * 0.45, baseR * 0.84, palette.secondary, compact ? 1.0 : 1.5, cx, cy, segs, false);
+
+      // Symmetrical Outer Segmented Molten-Amber Containment Ring
+      drawAtomicRing(0.18 + orb.rx * 0.4, orb.ry * 0.4, t * 0.14, baseR * 0.97, palette.primary, compact ? 1.2 : 1.8, cx, cy, segs, true);
+
+      // 4. Four Exact Cardinal Sentinel Orbs (0, 90, 180, 270 deg) + Symmetrical Golden Tethers
+      const sentinelR = baseR * 0.97;
+      const sentinelPts: ProjectedPt[] = [];
+      for (let k = 0; k < 4; k += 1) {
+        const ang = (k * Math.PI) / 2 - Math.PI / 2; // Exact N, E, S, W symmetry
+        sentinelPts.push(
+          project3D([Math.cos(ang), Math.sin(ang), 0], 0.18 + orb.rx * 0.4, orb.ry * 0.4, 0, sentinelR, cx, cy),
+        );
+      }
+
+      // Crisp symmetrical energy axes linking N-S and E-W sentinels through the keyhole nucleus
+      if (!compact) {
+        ctx.strokeStyle = `rgba(${palette.primary}, ${(0.24 + heartbeat * 0.16).toFixed(3)})`;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(sentinelPts[0].x, sentinelPts[0].y);
+        ctx.lineTo(sentinelPts[2].x, sentinelPts[2].y);
+        ctx.moveTo(sentinelPts[1].x, sentinelPts[1].y);
+        ctx.lineTo(sentinelPts[3].x, sentinelPts[3].y);
+        ctx.stroke();
+
+        // Symmetrical twin energy pulses travelling inward along cardinal axes
+        const pulsePos = 1 - ((t * 0.55) % 1);
+        for (let k = 0; k < 4; k += 1) {
+          const sp = sentinelPts[k];
+          const px = cx + (sp.x - cx) * pulsePos;
+          const py = cy + (sp.y - cy) * pulsePos;
+          ctx.fillStyle = `rgba(${palette.highlight}, 0.85)`;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.5, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // 3. Multi-axis Atomic & Ophanim Sentinel Orbitals
-      const ringSpecs = [
-        { rx: 1.05 + orb.rx * 0.6, ry: 0.42 + orb.ry * 0.6, rz: t * 0.45, rad: baseR * 0.96, color: palette.primary, dashed: true, lw: compact ? 1.1 : 1.5 },
-        { rx: 0.68 + orb.rx * 0.5, ry: -0.78 + orb.ry * 0.5, rz: -t * 0.52, rad: baseR * 0.84, color: palette.secondary, dashed: false, lw: compact ? 1.0 : 1.35 },
-        { rx: -0.76 + orb.rx * 0.5, ry: 0.72 + orb.ry * 0.5, rz: t * 0.38, rad: baseR * 0.8, color: palette.secondary, dashed: false, lw: compact ? 0.9 : 1.2 },
-      ];
-
-      const segments = compact ? 28 : 48;
-      for (let rIdx = 0; rIdx < ringSpecs.length; rIdx += 1) {
-        const rs = ringSpecs[rIdx];
-        ctx.strokeStyle = `rgba(${rs.color}, ${rIdx === 0 ? 0.55 : 0.45})`;
-        ctx.lineWidth = rs.lw;
-        if (rs.dashed) ctx.setLineDash([compact ? 4 : 7, compact ? 3 : 5]);
-        else ctx.setLineDash([]);
-        ctx.beginPath();
-        for (let s = 0; s <= segments; s += 1) {
-          const ang = (s / segments) * Math.PI * 2;
-          const pt = project3D([Math.cos(ang), Math.sin(ang), 0], rs.rx, rs.ry, rs.rz, rs.rad, cx, cy);
-          if (s === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.stroke();
-      }
-      ctx.setLineDash([]);
-
-      // 4. Four Cardinal Sentinel Orbs with golden energy tethers through the nucleus
-      const cardinalR = baseR * 0.96;
-      const cardinalOrbs: ProjectedPt[] = [];
       for (let k = 0; k < 4; k += 1) {
-        const ang = (k * Math.PI) / 2 + t * 0.32;
-        const pt = project3D(
-          [Math.cos(ang), Math.sin(ang), Math.sin(ang * 2) * 0.14],
-          1.05 + orb.rx * 0.6,
-          0.42 + orb.ry * 0.6,
-          t * 0.12,
-          cardinalR,
-          cx,
-          cy,
-        );
-        cardinalOrbs.push(pt);
-      }
+        const pt = sentinelPts[k];
+        const r = Math.max(2.2, (compact ? 2.4 : 4.2) * pt.scale);
 
-      // Golden energy tethers connecting opposite cardinal sentinels through the nucleus
-      if (!compact) {
-        ctx.strokeStyle = `rgba(${palette.primary}, 0.28)`;
-        ctx.lineWidth = 0.9;
+        // Obsidian metallic sentinel bezel
+        ctx.fillStyle = "rgba(14, 11, 9, 0.92)";
+        ctx.strokeStyle = `rgba(${palette.primary}, 0.85)`;
+        ctx.lineWidth = compact ? 1.0 : 1.3;
         ctx.beginPath();
-        ctx.moveTo(cardinalOrbs[0].x, cardinalOrbs[0].y);
-        ctx.lineTo(cardinalOrbs[2].x, cardinalOrbs[2].y);
-        ctx.moveTo(cardinalOrbs[1].x, cardinalOrbs[1].y);
-        ctx.lineTo(cardinalOrbs[3].x, cardinalOrbs[3].y);
+        ctx.arc(pt.x, pt.y, r * 1.45, 0, Math.PI * 2);
+        ctx.fill();
         ctx.stroke();
-      }
 
-      for (let k = 0; k < cardinalOrbs.length; k += 1) {
-        const pt = cardinalOrbs[k];
-        const orbRad = Math.max(1.8, (compact ? 2.1 : 3.6) * pt.scale);
-        const og = ctx.createRadialGradient(pt.x, pt.y, 0.5, pt.x, pt.y, orbRad * 2.6);
-        og.addColorStop(0, `rgba(${palette.core}, 0.95)`);
-        og.addColorStop(0.45, `rgba(${palette.primary}, 0.55)`);
-        og.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = og;
+        // Luminous sentinel core
+        const sg = ctx.createRadialGradient(pt.x, pt.y, 0.4, pt.x, pt.y, r * 1.35);
+        sg.addColorStop(0, `rgba(${palette.highlight}, 1)`);
+        sg.addColorStop(0.5, `rgba(${palette.primary}, 0.85)`);
+        sg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sg;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, orbRad * 2.6, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, r * 1.35, 0, Math.PI * 2);
         ctx.fill();
 
-        // Miniature sentinel gimbal ring around each cardinal orb
+        // Counter-rotating miniature gimbal ring
         if (!compact) {
-          ctx.strokeStyle = `rgba(${palette.primary}, 0.42)`;
-          ctx.lineWidth = 0.7;
+          const dir = k % 2 === 0 ? 1 : -1;
+          ctx.strokeStyle = `rgba(${palette.secondary}, 0.55)`;
+          ctx.lineWidth = 0.8;
           ctx.beginPath();
-          ctx.ellipse(pt.x, pt.y, orbRad * 1.9, orbRad * 0.85, t + k, 0, Math.PI * 2);
+          ctx.ellipse(pt.x, pt.y, r * 2.15, r * 0.9, dir * t * 0.8, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
 
-      // 5. True 4D Tesseract (8-cell) + Inner 4D Hyper-Octahedron (16-cell)
-      const aXW = t * 0.58;
-      const aYW = t * 0.41;
-      const aXY = 0.785 + orb.ry * 0.4; // 45deg diamond orientation
-      const aXZ = orb.ry + t * 0.34;
-      const aYZ = orb.rx + t * 0.22;
+      // 5. Center 4D Polyhedrons: Inner 4D Tesseract (8-cell) + Outer Crystal Hyper-Octahedron (16-cell)
+      // Smooth biophysical harmonic 4D fold (coupled golden-ratio oscillation)
+      const foldXW = Math.sin(t * 0.65) * 0.85 + t * 0.28;
+      const foldYW = Math.cos(t * 0.65 / PHI) * 0.62;
+      const rotXZ = orb.ry + Math.sin(t * 0.35) * 0.26;
+      const rotYZ = orb.rx + Math.cos(t * 0.35 / PHI) * 0.16;
 
+      // Depth-sorted 4D Tesseract edges
       const tessPts = TESSERACT_VERTS.map((v) =>
-        project4D(v, aXW, aYW, aXY, aXZ, aYZ, baseR * 0.48, cx, cy),
+        project4D(v, foldXW, foldYW, rotXZ, rotYZ, baseR * 0.44 * bioBreath, cx, cy),
       );
-      ctx.lineWidth = compact ? 0.85 : 1.25;
-      for (let e = 0; e < TESSERACT_EDGES.length; e += 1) {
-        const [i, j] = TESSERACT_EDGES[e];
-        const a = tessPts[i];
-        const b = tessPts[j];
-        const depthAlpha = Math.max(0.16, Math.min(0.75, 0.34 + (a.z + b.z) * 0.22));
+      const tessSorted = TESSERACT_EDGES.map(([i, j]) => ({
+        a: tessPts[i],
+        b: tessPts[j],
+        z: (tessPts[i].z + tessPts[j].z) * 0.5,
+      })).sort((u, v) => u.z - v.z);
+
+      for (let e = 0; e < tessSorted.length; e += 1) {
+        const edge = tessSorted[e];
+        const alpha = Math.max(0.2, Math.min(0.92, 0.5 + edge.z * 0.4));
         ctx.strokeStyle =
-          e % 3 === 0
-            ? `rgba(${palette.secondary}, ${(depthAlpha * 0.85).toFixed(3)})`
-            : `rgba(${palette.primary}, ${depthAlpha.toFixed(3)})`;
+          edge.z > 0.08
+            ? `rgba(${palette.core}, ${alpha.toFixed(3)})`
+            : `rgba(${palette.secondary}, ${(alpha * 0.8).toFixed(3)})`;
+        ctx.lineWidth = (compact ? 0.85 : 1.35) * (0.75 + Math.max(0, edge.z) * 0.45);
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo(edge.a.x, edge.a.y);
+        ctx.lineTo(edge.b.x, edge.b.y);
         ctx.stroke();
       }
 
-      // Inner 4D Hyper-Octahedron (crystal diamond lattice)
+      // Outer Symmetrical Crystal Hyper-Octahedron (crisp faceted diamond shell)
       const octPts = HYPER_OCT_VERTS.map((v) =>
-        project4D(v, -aXW * 1.15, aYW * 0.9, 0, aXZ * 0.8, aYZ * 0.8, baseR * 0.74, cx, cy),
+        project4D(v, -foldXW * 0.7, -foldYW * 0.7, rotXZ * 0.6, rotYZ * 0.6, baseR * 0.76 * bioBreath, cx, cy),
       );
-      ctx.lineWidth = compact ? 1.0 : 1.5;
-      for (let e = 0; e < HYPER_OCT_EDGES.length; e += 1) {
-        const [i, j] = HYPER_OCT_EDGES[e];
-        const a = octPts[i];
-        const b = octPts[j];
-        const depthAlpha = Math.max(0.22, Math.min(0.92, 0.48 + (a.z + b.z) * 0.24));
-        ctx.strokeStyle = `rgba(${palette.core}, ${(depthAlpha * 0.78).toFixed(3)})`;
+      const octSorted = HYPER_OCT_EDGES.map(([i, j]) => ({
+        a: octPts[i],
+        b: octPts[j],
+        z: (octPts[i].z + octPts[j].z) * 0.5,
+      })).sort((u, v) => u.z - v.z);
+
+      for (let e = 0; e < octSorted.length; e += 1) {
+        const edge = octSorted[e];
+        const alpha = Math.max(0.22, Math.min(0.96, 0.56 + edge.z * 0.4));
+        ctx.strokeStyle =
+          edge.z > 0
+            ? `rgba(${palette.highlight}, ${(alpha * 0.92).toFixed(3)})`
+            : `rgba(${palette.primary}, ${(alpha * 0.7).toFixed(3)})`;
+        ctx.lineWidth = (compact ? 1.0 : 1.65) * (0.8 + Math.max(0, edge.z) * 0.35);
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo(edge.a.x, edge.a.y);
+        ctx.lineTo(edge.b.x, edge.b.y);
         ctx.stroke();
       }
 
-      // 6. Orbiting 3D Sacred Runes + Energy Sparks
+      // 6. Six Symmetrical Sacred Runes around the harmonic perimeter (exact 60deg spacing)
       if (!compact) {
-        ctx.lineWidth = 0.95;
+        const runeOrbitR = baseR * 0.66;
+        const runeSpin = -t * 0.14;
+        ctx.lineWidth = 1.05;
         for (let r = 0; r < 6; r += 1) {
-          const ang = (r * Math.PI) / 3 - t * 0.26;
-          const pt = project3D([Math.cos(ang), Math.sin(ang), Math.cos(ang * 2) * 0.25], orb.rx + 0.55, orb.ry + 0.35, 0, baseR * 0.88, cx, cy);
-          const alpha = Math.max(0.18, Math.min(0.68, 0.42 + pt.z * 0.28));
+          const ang = (r * Math.PI) / 3 + runeSpin;
+          const rx = cx + Math.cos(ang) * runeOrbitR;
+          const ry = cy + Math.sin(ang) * runeOrbitR;
           ctx.strokeStyle =
             r % 2 === 0
-              ? `rgba(${palette.core}, ${alpha.toFixed(3)})`
-              : `rgba(${palette.secondary}, ${alpha.toFixed(3)})`;
-          drawMiniRune(ctx, r, pt.x, pt.y, Math.max(3.2, size * 0.036 * pt.scale));
-        }
-
-        for (let s = 0; s < sparks.length; s += 1) {
-          const sp = sparks[s];
-          const rs = ringSpecs[sp.orbitIdx];
-          const pt = project3D([Math.cos(sp.angle), Math.sin(sp.angle), 0], rs.rx, rs.ry, rs.rz, rs.rad, cx, cy);
-          ctx.fillStyle =
-            s % 2 === 0 ? `rgba(${palette.core}, 0.88)` : `rgba(${palette.secondary}, 0.82)`;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, sp.size * pt.scale, 0, Math.PI * 2);
-          ctx.fill();
-          if (!reducedMotion) sp.angle += sp.speed * speedMult;
+              ? `rgba(${palette.highlight}, 0.72)`
+              : `rgba(${palette.secondary}, 0.72)`;
+          drawSacredRune(ctx, r, rx, ry, Math.max(3.6, size * 0.032));
         }
       }
 
-      // 7. Keyhole Nucleus (Radiant living core)
-      const nucScale = (baseR * 0.34) * breathe;
-      const coreGlow = ctx.createRadialGradient(cx, cy - nucScale * 0.1, 0, cx, cy, nucScale * 1.9);
-      coreGlow.addColorStop(0, `rgba(${palette.core}, 0.96)`);
-      coreGlow.addColorStop(0.42, `rgba(${palette.primary}, 0.52)`);
+      // 7. High-Definition Sculpted Keyhole Nucleus (perfectly centered, crisp obsidian bevel + golden core)
+      const nucScale = baseR * 0.34 * bioBreath;
+
+      // Focused golden volumetric rays behind keyhole
+      const coreGlow = ctx.createRadialGradient(cx, cy - nucScale * 0.08, 0, cx, cy, nucScale * 1.7);
+      coreGlow.addColorStop(0, `rgba(${palette.highlight}, ${(0.78 + heartbeat * 0.2).toFixed(3)})`);
+      coreGlow.addColorStop(0.38, `rgba(${palette.primary}, 0.42)`);
       coreGlow.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = coreGlow;
       ctx.beginPath();
-      ctx.arc(cx, cy, nucScale * 1.9, 0, Math.PI * 2);
+      ctx.arc(cx, cy, nucScale * 1.7, 0, Math.PI * 2);
       ctx.fill();
 
-      // Crisp keyhole silhouette glowing at center
-      const headR = nucScale * 0.42;
+      // Exact symmetrical keyhole geometry path
+      const headR = nucScale * 0.4;
       const headY = cy - nucScale * 0.18;
-      const stemTop = headY + headR * 0.72;
-      const stemBot = cy + nucScale * 0.76;
-      const stemWTop = headR * 0.44;
-      const stemWBot = headR * 0.68;
+      const stemTop = headY + headR * 0.7;
+      const stemBot = cy + nucScale * 0.74;
+      const wTop = headR * 0.42;
+      const wBot = headR * 0.68;
 
-      ctx.fillStyle = `rgba(${palette.core}, 0.96)`;
-      ctx.strokeStyle = `rgba(${palette.primary}, 0.95)`;
-      ctx.lineWidth = compact ? 1.1 : 1.5;
-      ctx.beginPath();
-      ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+      const traceKeyhole = (expand: number) => {
+        ctx.beginPath();
+        ctx.arc(cx, headY, headR + expand, Math.PI * 0.72, Math.PI * 0.28, false);
+        ctx.lineTo(cx + wTop + expand * 0.6, stemTop);
+        ctx.lineTo(cx + wBot + expand * 0.7, stemBot + expand);
+        ctx.lineTo(cx - wBot - expand * 0.7, stemBot + expand);
+        ctx.lineTo(cx - wTop - expand * 0.6, stemTop);
+        ctx.closePath();
+      };
+
+      // Dark obsidian outer housing bevel so the keyhole pops with razor contrast
+      traceKeyhole(compact ? 1.4 : 2.2);
+      ctx.fillStyle = "rgba(12, 10, 9, 0.94)";
       ctx.fill();
+
+      // Radiant golden-amber keyhole nucleus fill + bright highlight rim
+      traceKeyhole(0);
+      const khGrad = ctx.createLinearGradient(cx, headY - headR, cx, stemBot);
+      khGrad.addColorStop(0, `rgba(${palette.highlight}, 1)`);
+      khGrad.addColorStop(0.45, `rgba(${palette.core}, 0.98)`);
+      khGrad.addColorStop(1, `rgba(${palette.primary}, 0.96)`);
+      ctx.fillStyle = khGrad;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${palette.highlight}, 0.95)`;
+      ctx.lineWidth = compact ? 1.0 : 1.4;
       ctx.stroke();
 
-      ctx.beginPath();
-      ctx.moveTo(cx - stemWTop, stemTop);
-      ctx.lineTo(cx + stemWTop, stemTop);
-      ctx.lineTo(cx + stemWBot, stemBot);
-      ctx.lineTo(cx - stemWBot, stemBot);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // 8. Expanding harmonic pulse waves on tap
+      // 8. Expanding harmonic pulse wave on tap
       const waves = pulseWavesRef.current;
       for (let w = waves.length - 1; w >= 0; w -= 1) {
         const p = waves[w];
-        ctx.strokeStyle = `rgba(${palette.core}, ${Math.max(0, (1 - p) * 0.72).toFixed(3)})`;
-        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = `rgba(${palette.highlight}, ${Math.max(0, (1 - p) * 0.78).toFixed(3)})`;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.arc(cx, cy, Math.max(4, p * baseR * 1.15), 0, Math.PI * 2);
+        ctx.arc(cx, cy, Math.max(4, p * baseR * 1.08), 0, Math.PI * 2);
         ctx.stroke();
-        waves[w] = p + 0.032;
+        waves[w] = p + 0.028;
         if (waves[w] >= 1) waves.splice(w, 1);
       }
-
-      ctx.restore();
     };
 
     drawFrame();
@@ -629,13 +637,13 @@ export function KeyHologramEntity({
         if (!document.hidden) {
           const mult =
             stateRef.current === "thinking"
-              ? 2.2
+              ? 1.9
               : stateRef.current === "speaking"
-                ? 1.65
+                ? 1.45
                 : stateRef.current === "listening"
-                  ? 1.35
+                  ? 1.2
                   : 1.0;
-          t += 0.012 * mult;
+          t += 0.011 * mult;
           drawFrame();
         }
         rafId = window.requestAnimationFrame(tick);
