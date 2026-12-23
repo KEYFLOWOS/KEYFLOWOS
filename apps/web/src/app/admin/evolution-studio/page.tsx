@@ -63,8 +63,8 @@ export default function FounderEvolutionStudioPage() {
     setLoadError(null);
     try {
       const [ledgerRes, priorsRes] = await Promise.all([
-        businessId ? fetchFrictionLedger(businessId, windowDays) : Promise.resolve({ data: null, error: null }),
-        fetchCrossTenantPriors(windowDays),
+        businessId ? fetchFrictionLedger(businessId, { windowDays }) : Promise.resolve({ data: null, error: null }),
+        businessId ? fetchCrossTenantPriors(businessId, windowDays) : Promise.resolve({ data: null, error: null }),
       ]);
       if (ledgerRes.data) setLedger(ledgerRes.data);
       if (priorsRes.data) setPriors(priorsRes.data);
@@ -81,8 +81,8 @@ export default function FounderEvolutionStudioPage() {
     (async () => {
       try {
         const [ledgerRes, priorsRes] = await Promise.all([
-          businessId ? fetchFrictionLedger(businessId, windowDays) : Promise.resolve({ data: null, error: null }),
-          fetchCrossTenantPriors(windowDays),
+          businessId ? fetchFrictionLedger(businessId, { windowDays }) : Promise.resolve({ data: null, error: null }),
+          businessId ? fetchCrossTenantPriors(businessId, windowDays) : Promise.resolve({ data: null, error: null }),
         ]);
         if (cancelled) return;
         if (ledgerRes.data) setLedger(ledgerRes.data);
@@ -307,7 +307,7 @@ export default function FounderEvolutionStudioPage() {
             <div className="rounded-xl border border-border/50 bg-slate-900/40 p-3 text-xs space-y-1">
               <div className="font-medium text-foreground">Anonymized Cross-Tenant Priors ({windowDays}d)</div>
               <div className="text-muted-foreground">
-                {priors.hotspots.length} anonymized hotspot(s) across {priors.totalTenantsSampled} sampled tenant(s) · zero tenant PII exposed.
+                {priors.priors.length} anonymized prior(s) (k≥{priors.kThreshold}, {priors.suppressedBuckets} suppressed) · zero tenant PII exposed.
               </div>
             </div>
           )}

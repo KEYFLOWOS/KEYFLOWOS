@@ -51,7 +51,13 @@ describe("RD-DOSSIER-007 (FSE-03): Founder Self-Evolution Studio UI", () => {
       error: null,
     });
     mockFetchCrossTenantPriors.mockResolvedValue({
-      data: { hotspots: [], totalTenantsSampled: 3 },
+      data: {
+        kThreshold: 5,
+        windowDays: 14,
+        generatedAt: "2026-12-23T00:00:00.000Z",
+        suppressedBuckets: 0,
+        priors: [],
+      },
       error: null,
     });
 
@@ -72,7 +78,16 @@ describe("RD-DOSSIER-007 (FSE-03): Founder Self-Evolution Studio UI", () => {
 
   it("NC-FSE-02 UI: blocks compilation fail-closed when proposal asks to auto-deploy or selfTune", async () => {
     mockFetchFrictionLedger.mockResolvedValue({ data: { clusters: [] }, error: null });
-    mockFetchCrossTenantPriors.mockResolvedValue({ data: { hotspots: [], totalTenantsSampled: 1 }, error: null });
+    mockFetchCrossTenantPriors.mockResolvedValue({
+      data: {
+        kThreshold: 5,
+        windowDays: 14,
+        generatedAt: "2026-12-23T00:00:00.000Z",
+        suppressedBuckets: 1,
+        priors: [],
+      },
+      error: null,
+    });
 
     render(<FounderEvolutionStudioPage />);
     await waitFor(() => expect(mockFetchCrossTenantPriors).toHaveBeenCalled());
