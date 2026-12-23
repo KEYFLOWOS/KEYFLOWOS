@@ -37,7 +37,10 @@ const serverServiceSrc = readFileSync(
   'utf8',
 );
 const controllerSrc = readFileSync(
-  resolve(ROOT, 'apps/server/src/modules/key-connector/key-connector.controller.ts'),
+  resolve(
+    ROOT,
+    'apps/server/src/modules/key-connector/graduation/app-graduation.controller.ts',
+  ),
   'utf8',
 );
 const keyConnectPageSrc = readFileSync(

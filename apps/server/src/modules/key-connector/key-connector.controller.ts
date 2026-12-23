@@ -12,25 +12,16 @@ import {
   UseGuards,
   ForbiddenException,
   Inject,
-  Optional,
 } from '@nestjs/common';
 import { Request } from 'express';
-import type { WebhookMappingTemplate } from '@keyflow/shared';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertMemberModuleLevel } from '../../core/auth/member-module-level';
 import { KeyConnectorService } from './key-connector.service';
-import {
-  ConnectProviderDto,
-  AiCommandDto,
-  EvaluateGraduationDto,
-  DecommissionAppDto,
-  WebhookMapPreviewDto,
-} from './dto';
+import { ConnectProviderDto, AiCommandDto } from './dto';
 import { AiGatewayCommand } from './key-connector.types';
-import { StandardWebhooksGraduationService } from './graduation/standard-webhooks-graduation.service';
 // W7-KEY-CONNECTOR-TENANT review SEC-W7KC-1: a connection leaves this
 // controller through connectionView only, an allow-list without the stored
 // credentials (authData). Moved to ./connection-view by
@@ -64,10 +55,6 @@ const CONNECTOR_WRITER_ROLES: ReadonlySet<string> = new Set(['OWNER', 'ADMIN']);
  *   GET    /sync                       — Sync history
  *   POST   /ai/command                 — Execute an AI command
  *   GET    /audit                      — Audit log
- *   GET    /graduation/catalog         — 15 replaceable SaaS categories & savings ranges
- *   POST   /graduation/evaluate        — Evaluate live parity & readiness gates
- *   POST   /graduation/decommission    — Fail-closed 1-click decommission plan
- *   POST   /webhooks/map-preview       — Declarative zero-eval webhook mapping preview
  *
  * Tenant (W7-KEY-CONNECTOR-TENANT, the R0-34b pattern). The base path carries
  * no `:businessId` segment, so the request names the tenant and BusinessGuard
@@ -98,9 +85,6 @@ export class KeyConnectorController {
   constructor(
     private readonly service: KeyConnectorService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Optional()
-    @Inject(StandardWebhooksGraduationService)
-    private readonly graduationService: StandardWebhooksGraduationService = new StandardWebhooksGraduationService(),
   ) {}
 
   /**
@@ -341,80 +325,4 @@ export class KeyConnectorController {
     return { success: true, data: result };
   }
 
-  // ── App Graduation Readiness & Standard Webhooks (UH-09) ───────────
-
-  @Get('graduation/catalog')
-  async getGraduationCatalog(
-    @GuardedBusinessId() guardedBusinessId: string | undefined,
-  ) {
-    const businessId = this.requireGuardedTenant(guardedBusinessId);
-    const catalog = this.graduationService.getGraduationCatalog();
-    return {
-      success: true,
-      data: {
-        businessId,
-        ...catalog,
-      },
-    };
-  }
-
-  @Post('graduation/evaluate')
-  @HttpCode(HttpStatus.OK)
-  async evaluateGraduation(
-    @GuardedBusinessId() guardedBusinessId: string | undefined,
-    @Body() dto: EvaluateGraduationDto,
-    @Req() req: Request & { user?: { id?: string; role?: string } },
-  ) {
-    const businessId = this.requireGuardedTenant(guardedBusinessId);
-    await this.requireConnectorWriter(businessId, req.user);
-    const result = this.graduationService.evaluatePortfolioGraduation(dto.apps);
-    return {
-      success: true,
-      data: {
-        businessId,
-        ...result,
-      },
-    };
-  }
-
-  @Post('graduation/decommission')
-  @HttpCode(HttpStatus.OK)
-  async requestAppDecommission(
-    @GuardedBusinessId() guardedBusinessId: string | undefined,
-    @Body() dto: DecommissionAppDto,
-    @Req() req: Request & { user?: { id?: string; role?: string } },
-  ) {
-    const businessId = this.requireGuardedTenant(guardedBusinessId);
-    await this.requireConnectorAdmin(businessId, req.user);
-    const plan = this.graduationService.requestDecommissionPlan(dto);
-    return {
-      success: true,
-      data: {
-        businessId,
-        ...plan,
-      },
-    };
-  }
-
-  @Post('webhooks/map-preview')
-  @HttpCode(HttpStatus.OK)
-  async previewWebhookMapping(
-    @GuardedBusinessId() guardedBusinessId: string | undefined,
-    @Body() dto: WebhookMapPreviewDto,
-    @Req() req: Request & { user?: { id?: string; role?: string } },
-  ) {
-    const businessId = this.requireGuardedTenant(guardedBusinessId);
-    await this.requireConnectorWriter(businessId, req.user);
-    const result = this.graduationService.previewDeclarativeWebhookMapping({
-      template: dto.template as unknown as WebhookMappingTemplate,
-      payload: dto.payload,
-    });
-    return {
-      success: result.mapping.ok,
-      data: {
-        businessId,
-        ...result,
-      },
-    };
-  }
 }

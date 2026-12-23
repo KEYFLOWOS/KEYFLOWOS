@@ -11,8 +11,7 @@ import {
   StandardWebhooksGraduationService,
   type WebhookFetchFn,
 } from '../graduation/standard-webhooks-graduation.service';
-import { KeyConnectorController } from '../key-connector.controller';
-import type { KeyConnectorService } from '../key-connector.service';
+import { AppGraduationController } from '../graduation/app-graduation.controller';
 import type { PrismaService } from '../../../core/prisma/prisma.service';
 
 describe('UH-09 — Standard Webhooks v1, Zero-Eval Mapper, and App Graduation Readiness (LLM_DISABLED=1)', () => {
@@ -369,7 +368,7 @@ describe('UH-09 — Standard Webhooks v1, Zero-Eval Mapper, and App Graduation R
     });
   });
 
-  describe('KeyConnectorController Guard Enforcement (UH-09 Routes)', () => {
+  describe('AppGraduationController Guard Enforcement (UH-09 Routes)', () => {
     it('enforces guarded tenant and OWNER/ADMIN authority on all graduation and webhook preview routes', async () => {
       const mockPrisma = {
         client: {
@@ -378,7 +377,7 @@ describe('UH-09 — Standard Webhooks v1, Zero-Eval Mapper, and App Graduation R
           },
         },
       } as unknown as PrismaService;
-      const controller = new KeyConnectorController({} as KeyConnectorService, mockPrisma, service);
+      const controller = new AppGraduationController(mockPrisma, service);
 
       await expect(controller.getGraduationCatalog(undefined)).rejects.toThrow(ForbiddenException);
 

@@ -9,6 +9,7 @@ import { HealthCheckService } from './health/health-check.service';
 import { SyncEngineService } from './sync/sync-engine.service';
 import { AiGatewayService } from './ai-gateway/ai-gateway.service';
 import { StandardWebhooksGraduationService } from './graduation/standard-webhooks-graduation.service';
+import { AppGraduationController } from './graduation/app-graduation.controller';
 
 /**
  * ── Key Connector Module ───────────────────────────────────────────────
@@ -38,7 +39,7 @@ import { StandardWebhooksGraduationService } from './graduation/standard-webhook
     // to call back into KeyConnector.
     // IntegrationHubModule,
   ],
-  controllers: [KeyConnectorController],
+  controllers: [KeyConnectorController, AppGraduationController],
   providers: [
     KeyConnectorService,
     ProviderRegistryService,
