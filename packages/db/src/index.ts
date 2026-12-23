@@ -12,6 +12,8 @@ export {
   isTokenEncrypted,
   inspectTokenKeyVersion,
   reencryptToken,
+  APPEND_ONLY_IMMUTABLE_MODELS,
+  assertAuthorityLedgerMutable,
 } from './client';
 export type {
   TokenEncryptionKeyVar,

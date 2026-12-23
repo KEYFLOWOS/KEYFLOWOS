@@ -148,4 +148,23 @@ describe('RD-GATE-01: Mechanical 10-Rule R&D Process Enforcement', () => {
     assert.ok(res.errors.some((e) => e.includes('RD-R10') && e.includes('selfModificationForbidden')));
     assert.ok(res.errors.some((e) => e.includes('RD-R10') && e.includes('evaluatorSha256 mismatch')));
   });
+
+  it('RD-DOSSIER-003 Wave 6 closeout holds T6 with empirical drain telemetry and pinned evaluatorSha256 digests', () => {
+    const raw = fs.readFileSync(
+      path.join(ROOT, 'architecture', 'rd-atlas', 'dossiers', 'RD-DOSSIER-003-MERGE-QUEUE-SPECULATIVE-CI.json'),
+      'utf8',
+    );
+    const dossier = JSON.parse(raw);
+    assert.equal(dossier.evidenceTier, 'T6');
+    assert.ok(
+      typeof dossier.independentAuditRef === 'string' &&
+        dossier.independentAuditRef.includes('/issues/273#issuecomment-'),
+    );
+    assert.ok(dossier.empiricalT6Telemetry && dossier.empiricalT6Telemetry.mergedPrsSinceH1Utc >= 100);
+    assert.equal(dossier.empiricalT6Telemetry.requiredChecksPreserved, 7);
+    assert.ok(Object.keys(dossier.evaluatorSeparation?.evaluatorSha256 || {}).length >= 4);
+    const res = validateRdDossier(dossier, { rootDir: ROOT, schema, prodSources, workflows });
+    assert.equal(res.ok, true, `RD-DOSSIER-003 failed validation: ${res.errors.join('; ')}`);
+  });
 });
+
