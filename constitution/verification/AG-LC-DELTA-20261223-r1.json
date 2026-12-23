@@ -1,0 +1,56 @@
+{
+  "schema": "peopleworks.lc.delta-verification-receipt.v1",
+  "ownerDecision": "LC-D33",
+  "verifiedBy": "Antigravity-verifier",
+  "timestampUtc": "2026-12-23T00:04:32Z",
+  "repoMainCommit": "69c624b4f",
+  "notes": "Intercepted and absorbed 2 new Drive markdown files dropped into Antigravity/ after AG588: Antigravity/durable_memory_and_deterministic_paths_forensic_audit_2026_12_22.md (Drive 1EbUMPi7Xv9QRYcz6-RzgQ4h5TssScoG2, 2026-12-22T23:40:20Z, 21,590 B, sha256 68b08976ccacd18661c5d909f23ef4e6590fe3e198b921362e5e225092037dbd) as DELTA-00174 and Antigravity/key_genesis_durable_memory_and_deterministic_rd_master_plan_2026_12_22.md (Drive 19Xc3pxA4EY0L6y_zVyHH-s418-SXEKNi, 2026-12-22T23:44:12Z, 16,607 B, sha256 95ece9975758cf053371a22935ed66c2a88bcc6b7c302ecda94966a049b27441) as DELTA-00175 -> C04.13 (C04-r6). Spot-checked core claims directly against origin/main@69c624b4f: model-authorization-policy.ts:449-451,527-546 requires runtime deterministicAttempt attestation (0 non-test callers supply the attestation object; genesis-cognitive-router.service.ts:52,73,86 sets only boolean deterministicAttempted: true); llm-mechanism-registry.ts has 89 DETERMINISTIC_FIRST_LLM_FALLBACK matches (88 ops + header/comment); flow-orchestrator.service.ts:1697-1704 omits query from retrievalOpts and :2811-2815 queries conversationHistory before current message; ai-memory.service.ts:590-636 drops learning/business_fact/user_preference/past_decision/document_extraction categories; behavioral-temporal-signals.delegate.ts:203-268 executes MySQL DAYOFWEEK()/FROM Invoice SQL on PostgreSQL; key-cortex-actions.service.ts:809-830 handleSearchKnowledge returns only { id, title, sourceType }; undo.service.ts:74 uses an in-process Map; feedback.correction_proposed and action.undone have 0 @OnEvent listeners; workflow-template.service.ts has 12/19 unique toolNames missing from flow-tool-registry.ts; ComputeSidecarClient (:8090) appears only in deterministic.module.ts and phase-b-runtime.service.ts; UnifiedMemoryWriterService has 2 module-internal imports (key-cortex-document.service.ts -> _document in key-cortex.controller.ts:1655; key-cortex-memory.service.ts -> optional in key-cortex-conversation.service.ts:81). Workstation file:// links converted to repo-relative paths. Wave D1 is already open as PR #1068 (feat/wave-d1-durable-memory-and-lc-d40a, MERGEABLE/BLOCKED).",
+  "verifiedCount": 2,
+  "entries": [
+    {
+      "deltaId": "DELTA-00174",
+      "path": "Antigravity/durable_memory_and_deterministic_paths_forensic_audit_2026_12_22.md",
+      "driveId": "1EbUMPi7Xv9QRYcz6-RzgQ4h5TssScoG2",
+      "format": "md",
+      "sha256": "68b08976ccacd18661c5d909f23ef4e6590fe3e198b921362e5e225092037dbd",
+      "bytes": 21590,
+      "sections": [
+        "C04.13"
+      ],
+      "chapterFile": "constitution/chapters/C04-key-cognition-and-genome.md",
+      "chapterRevision": "C04-r6",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [
+        "Normalized workstation file:// markdown links to repo-relative paths in C04.13 synthesis."
+      ],
+      "summaryDelta": "Synthesized forensic audit of 7 runtime failures across durable memory, self-learning events, LC-D40a deterministicAttempt attestation, MySQL-on-Postgres intuition SQL, knowledge content stripping, idle compute-engine/engines, and 12/19 ghost workflow tools, plus durable foundations to preserve and negative-control proof bar."
+    },
+    {
+      "deltaId": "DELTA-00175",
+      "path": "Antigravity/key_genesis_durable_memory_and_deterministic_rd_master_plan_2026_12_22.md",
+      "driveId": "19Xc3pxA4EY0L6y_zVyHH-s418-SXEKNi",
+      "format": "md",
+      "sha256": "95ece9975758cf053371a22935ed66c2a88bcc6b7c302ecda94966a049b27441",
+      "bytes": 16607,
+      "sections": [
+        "C04.13"
+      ],
+      "chapterFile": "constitution/chapters/C04-key-cognition-and-genome.md",
+      "chapterRevision": "C04-r6",
+      "chapterCited": true,
+      "privacyClean": true,
+      "redactionsApplied": [
+        "Normalized workstation file:// markdown links to repo-relative paths in C04.13 synthesis."
+      ],
+      "summaryDelta": "Synthesized 5-domain primary R&D corpus (CoALA, Zep/Graphiti, Letta/MemGPT, Mem0, MSCE, typed workflow compilation, L* DFA routing, DBOS/Temporal, Contextual Retrieval, Spotlighting/EchoLeak) and 5-wave execution plan D1-D5 (Wave D1 open as PR #1068) with explicit D-403/D-336/D-352 guardrails."
+    }
+  ],
+  "reconciledDiscrepancies": [
+    "UnifiedMemoryWriterService has 2 module-internal imports (key-cortex-document.service.ts and key-cortex-memory.service.ts) rather than zero imports; C04.13 states both facts accurately.",
+    "genesis-cognitive-router.service.ts:52,73,86 sets boolean deterministicAttempted: true without the runtime deterministicAttempt attestation object required by model-authorization-policy.ts:527-546.",
+    "External literature benchmark figures (LoCoMo, EvoAgentBench, AppWorld, L* DFA 98.3%, Contextual Retrieval -49%, Spotlighting <2%) and un-audited line citations remain tagged [EXTERNAL] rather than [PROVEN].",
+    "Wave D1 plan overlaps newly opened PR #1068 (feat/wave-d1-durable-memory-and-lc-d40a, MERGEABLE/BLOCKED on GitHub); C04.13 and C06-r181 note it as open and unmerged."
+  ],
+  "confirmed": true
+}
