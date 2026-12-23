@@ -1,0 +1,740 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  Check,
+  Copy,
+  Download,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
+  Sliders,
+  Sparkles,
+  Upload,
+} from "lucide-react";
+import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
+import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
+import {
+  KEY_AVATAR_PRESETS,
+  parseKeyAvatarConfigJson,
+  resetKeyAvatarConfig,
+  saveKeyAvatarConfig,
+  useKeyAvatarConfig,
+  type KeyAvatarConfig,
+} from "@/lib/key-avatar/key-avatar-config";
+import { fireSensory } from "@/lib/sensory/sensory-engine";
+
+type StudioTab = "presets" | "dome" | "penteract" | "portal" | "orbitals" | "stage" | "json";
+
+const NPC_STATES: readonly KeyNpcState[] = ["idle", "listening", "thinking", "speaking", "confirmed"];
+
+function SliderRow({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  suffix = "",
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (next: number) => void;
+  suffix?: string;
+}) {
+  return (
+    <label className="block space-y-1.5">
+      <div className="flex items-center justify-between text-xs">
+        <span className="text-[hsl(30_14%_74%)]">{label}</span>
+        <span className="font-mono text-[11px] text-[hsl(24_95%_66%)]">
+          {Number(value.toFixed(3))}
+          {suffix}
+        </span>
+      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="w-full accent-[hsl(24_95%_55%)] cursor-pointer"
+      />
+    </label>
+  );
+}
+
+function ToggleRow({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (next: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        fireSensory("detent");
+        onChange(!checked);
+      }}
+      className="flex w-full items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-[hsl(30_20%_92%)] hover:border-white/[0.18] transition-colors"
+    >
+      <span>{label}</span>
+      <span
+        className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${
+          checked ? "bg-[hsl(24_95%_53%)] justify-end" : "bg-white/15 justify-start"
+        }`}
+      >
+        <span className="h-4 w-4 rounded-full bg-white shadow-sm" />
+      </span>
+    </button>
+  );
+}
+
+function ColorRow({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (hex: string) => void;
+}) {
+  return (
+    <label className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-[hsl(30_18%_88%)]">
+      <span>{label}</span>
+      <div className="flex items-center gap-2">
+        <span className="font-mono text-[11px] text-[hsl(30_12%_62%)]">{value}</span>
+        <input
+          type="color"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-6 w-8 cursor-pointer rounded border-0 bg-transparent"
+        />
+      </div>
+    </label>
+  );
+}
+
+/**
+ * Standalone Interactive 3D KEY Avatar Customizer (`/key-studio`).
+ *
+ * Every slider/toggle updates the shared `KeyAvatarConfig` layer live in localStorage
+ * and broadcasts `kf:key-avatar-config`, so all KEY orbs across KEYFLOWOS reflect
+ * your edits immediately with zero rebuilds or redeploys.
+ */
+export function KeyAvatarStudio() {
+  const config = useKeyAvatarConfig();
+  const [tab, setTab] = useState<StudioTab>("presets");
+  const [drawerOpen, setDrawerOpen] = useState(true);
+  const [exploded, setExploded] = useState(false);
+  const [npcState, setNpcState] = useState<KeyNpcState>("idle");
+  const [voiceSim, setVoiceSim] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [importText, setImportText] = useState("");
+  const [importMsg, setImportMsg] = useState<string | null>(null);
+
+  const patch = (updater: (prev: KeyAvatarConfig) => KeyAvatarConfig) => {
+    saveKeyAvatarConfig(updater(config));
+  };
+
+  const handleCopyJson = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(config, null, 2));
+      fireSensory("confirm");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setImportText(JSON.stringify(config, null, 2));
+    }
+  };
+
+  const handleDownloadJson = () => {
+    const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `key-avatar-${config.presetId || "custom"}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    fireSensory("confirm");
+  };
+
+  const handleImportJson = () => {
+    const res = parseKeyAvatarConfigJson(importText);
+    if (!res.ok) {
+      setImportMsg(`Invalid JSON: ${res.error}`);
+      return;
+    }
+    saveKeyAvatarConfig(res.config);
+    fireSensory("confirm");
+    setImportMsg("Applied custom 3D layer live across KEYFLOWOS!");
+    window.setTimeout(() => setImportMsg(null), 2600);
+  };
+
+  const TABS: { id: StudioTab; label: string }[] = [
+    { id: "presets", label: "Presets" },
+    { id: "dome", label: "Dome" },
+    { id: "penteract", label: "5D Core" },
+    { id: "portal", label: "Keyhole" },
+    { id: "orbitals", label: "Orbitals" },
+    { id: "stage", label: "Bloom" },
+    { id: "json", label: "JSON" },
+  ];
+
+  return (
+    <div className="relative min-h-dvh w-full overflow-hidden bg-[hsl(20_14%_3%)] text-[hsl(30_20%_96%)] flex flex-col lg:flex-row">
+      {/* Top Floating Bar */}
+      <div className="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+        <Link
+          href="/"
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[hsl(20_14%_7%/0.88)] px-3 py-1.5 text-xs font-medium text-[hsl(30_20%_94%)] backdrop-blur-xl hover:border-[hsl(24_95%_55%/0.45)] transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Home</span>
+        </Link>
+
+        <div className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[hsl(24_95%_55%/0.3)] bg-[hsl(20_14%_7%/0.88)] px-3 py-1.5 text-[11px] font-mono text-[hsl(24_95%_66%)] backdrop-blur-xl">
+          <Sparkles className="h-3 w-3" aria-hidden="true" />
+          <span>KEY 3D Layer Studio · Live Sync</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            fireSensory("detent");
+            setDrawerOpen((prev) => !prev);
+          }}
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[hsl(20_14%_7%/0.88)] px-3 py-1.5 text-xs font-medium text-[hsl(30_20%_94%)] backdrop-blur-xl hover:border-[hsl(24_95%_55%/0.45)] lg:hidden"
+        >
+          <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{drawerOpen ? "Hide" : "Tune"}</span>
+        </button>
+      </div>
+
+      {/* Live 3D Stage */}
+      <div className="relative flex-1 min-h-[54dvh] lg:min-h-dvh flex items-center justify-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(24_95%_53%/0.12)_0%,transparent_58%)]"
+        />
+
+        <div className="relative h-[54dvh] w-full lg:h-dvh">
+          <KeyHologram3DLazy
+            fullBleed
+            state={npcState}
+            mood="amber"
+            enableZoom
+            voiceLevel={voiceSim}
+            outputLevel={voiceSim * 0.7}
+            exploded={exploded}
+            config={config}
+            onSelectOrgan={(organ) => {
+              if (organ === "nucleus") setExploded((prev) => !prev);
+            }}
+          />
+        </div>
+
+        {/* Bottom Stage Quick Bar (Explode + State + Voice Simulator) */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/[0.1] bg-[hsl(20_14%_6%/0.88)] px-3 py-2 backdrop-blur-xl max-w-[94vw]">
+          <button
+            type="button"
+            onClick={() => {
+              fireSensory("rune");
+              setExploded((prev) => !prev);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[hsl(24_95%_55%/0.35)] bg-[hsl(24_95%_55%/0.14)] px-2.5 py-1.5 text-[11px] font-medium text-[hsl(24_95%_70%)] hover:bg-[hsl(24_95%_55%/0.22)] transition-colors"
+          >
+            {exploded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+            <span>{exploded ? "Compact" : "Explode"}</span>
+          </button>
+
+          <div className="flex items-center gap-1">
+            {NPC_STATES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => {
+                  fireSensory("tick");
+                  setNpcState(s);
+                }}
+                className={`rounded-lg px-2 py-1 text-[10px] font-mono capitalize transition-colors ${
+                  npcState === s
+                    ? "bg-white/15 text-white"
+                    : "text-[hsl(30_12%_58%)] hover:text-white"
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+
+          <label className="flex items-center gap-2 pl-1 text-[10px] font-mono text-[hsl(30_12%_62%)]">
+            <span>Voice</span>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={voiceSim}
+              onChange={(e) => setVoiceSim(Number(e.target.value))}
+              className="w-16 accent-[hsl(173_60%_50%)] cursor-pointer"
+            />
+          </label>
+        </div>
+      </div>
+
+      {/* Live Parameter Control Panel */}
+      {drawerOpen && (
+        <aside className="relative z-20 w-full lg:w-[380px] lg:h-dvh lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[hsl(20_14%_5%/0.96)] backdrop-blur-2xl p-4 pt-4 lg:pt-16 flex flex-col gap-4">
+          {/* Layer Tabs */}
+          <div className="flex flex-wrap gap-1.5">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  fireSensory("tick");
+                  setTab(t.id);
+                }}
+                className={`rounded-xl px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                  tab === t.id
+                    ? "bg-[hsl(24_95%_53%)] text-white shadow-sm shadow-orange-500/25"
+                    : "border border-white/[0.08] bg-white/[0.03] text-[hsl(30_14%_72%)] hover:text-white"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Tab Contents */}
+          <div className="space-y-3 flex-1">
+            {tab === "presets" && (
+              <>
+                <div className="space-y-2">
+                  {KEY_AVATAR_PRESETS.map((preset) => {
+                    const active = config.presetId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => {
+                          fireSensory("confirm");
+                          saveKeyAvatarConfig(preset.config);
+                        }}
+                        className={`w-full rounded-2xl border p-3 text-left transition-all ${
+                          active
+                            ? "border-[hsl(24_95%_55%/0.55)] bg-[hsl(24_95%_55%/0.1)]"
+                            : "border-white/[0.08] bg-white/[0.02] hover:border-white/[0.18]"
+                        }`}
+                      >
+                        <div className="text-xs font-semibold text-white">{preset.name}</div>
+                        <div className="text-[11px] text-[hsl(30_12%_60%)] mt-0.5">{preset.tagline}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-2 border-t border-white/[0.08] space-y-2">
+                  <ToggleRow
+                    label="Use Custom Palette Across App"
+                    checked={config.useCustomPalette}
+                    onChange={(v) => patch((c) => ({ ...c, useCustomPalette: v }))}
+                  />
+                  {config.useCustomPalette && (
+                    <div className="space-y-2">
+                      <ColorRow
+                        label="Primary (Gold / Keyhole)"
+                        value={config.palette.primary}
+                        onChange={(hex) => patch((c) => ({ ...c, palette: { ...c.palette, primary: hex } }))}
+                      />
+                      <ColorRow
+                        label="Secondary (Orbitals / 5D)"
+                        value={config.palette.secondary}
+                        onChange={(hex) => patch((c) => ({ ...c, palette: { ...c.palette, secondary: hex } }))}
+                      />
+                      <ColorRow
+                        label="Core Glow"
+                        value={config.palette.core}
+                        onChange={(hex) => patch((c) => ({ ...c, palette: { ...c.palette, core: hex } }))}
+                      />
+                      <ColorRow
+                        label="Outer Dome Tint"
+                        value={config.palette.dome}
+                        onChange={(hex) => patch((c) => ({ ...c, palette: { ...c.palette, dome: hex } }))}
+                      />
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+
+            {tab === "dome" && (
+              <div className="space-y-3">
+                <ToggleRow
+                  label="Volumetric Seed of Life Outer Dome"
+                  checked={config.dome.enabled}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, enabled: v } }))}
+                />
+                <SliderRow
+                  label="Dome Radius"
+                  value={config.dome.radius}
+                  min={1.4}
+                  max={2.6}
+                  step={0.04}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, radius: v } }))}
+                />
+                <SliderRow
+                  label="Seed Petal Count"
+                  value={config.dome.petalCount}
+                  min={0}
+                  max={12}
+                  step={1}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, petalCount: v } }))}
+                />
+                <SliderRow
+                  label="Petal Sphere Radius"
+                  value={config.dome.petalRadius}
+                  min={0.5}
+                  max={1.4}
+                  step={0.04}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, petalRadius: v } }))}
+                />
+                <SliderRow
+                  label="Petal Radial Offset"
+                  value={config.dome.petalOffset}
+                  min={0.4}
+                  max={1.5}
+                  step={0.04}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, petalOffset: v } }))}
+                />
+                <SliderRow
+                  label="Outer Dome Fresnel Opacity"
+                  value={config.dome.domeOpacity}
+                  min={0.05}
+                  max={0.95}
+                  step={0.02}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, domeOpacity: v } }))}
+                />
+                <SliderRow
+                  label="Petal Glass Opacity"
+                  value={config.dome.petalOpacity}
+                  min={0.05}
+                  max={0.85}
+                  step={0.02}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, petalOpacity: v } }))}
+                />
+                <SliderRow
+                  label="Meridian Ring Opacity"
+                  value={config.dome.meridianOpacity}
+                  min={0}
+                  max={0.85}
+                  step={0.02}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, meridianOpacity: v } }))}
+                />
+                <SliderRow
+                  label="Dome Rotation Speed"
+                  value={config.dome.rotationSpeed}
+                  min={-0.5}
+                  max={0.5}
+                  step={0.02}
+                  onChange={(v) => patch((c) => ({ ...c, dome: { ...c.dome, rotationSpeed: v } }))}
+                />
+              </div>
+            )}
+
+            {tab === "penteract" && (
+              <div className="space-y-3">
+                <ToggleRow
+                  label="5D Tesseract (Penteract) Nucleus"
+                  checked={config.penteract.enabled}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, enabled: v } }))}
+                />
+                <ToggleRow
+                  label="Show 5th-Dimension Bridges"
+                  checked={config.penteract.show5thDimBridges}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, show5thDimBridges: v } }))}
+                />
+                <SliderRow
+                  label="Penteract Scale"
+                  value={config.penteract.scale}
+                  min={0.35}
+                  max={1.25}
+                  step={0.02}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, scale: v } }))}
+                />
+                <SliderRow
+                  label="4D Strut Thickness"
+                  value={config.penteract.strutRadius}
+                  min={0.004}
+                  max={0.028}
+                  step={0.001}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, strutRadius: v } }))}
+                />
+                <SliderRow
+                  label="5D Bridge Thickness"
+                  value={config.penteract.bridgeStrutRadius}
+                  min={0.003}
+                  max={0.022}
+                  step={0.001}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, bridgeStrutRadius: v } }))}
+                />
+                <SliderRow
+                  label="Vertex Star Radius"
+                  value={config.penteract.nodeRadius}
+                  min={0.008}
+                  max={0.05}
+                  step={0.002}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, nodeRadius: v } }))}
+                />
+                <SliderRow
+                  label="5D Hyper-Fold Speed"
+                  value={config.penteract.foldSpeed}
+                  min={0}
+                  max={1.2}
+                  step={0.02}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, foldSpeed: v } }))}
+                />
+                <SliderRow
+                  label="Gold Strut Emissive"
+                  value={config.penteract.innerEmissive}
+                  min={0.4}
+                  max={3.0}
+                  step={0.05}
+                  onChange={(v) => patch((c) => ({ ...c, penteract: { ...c.penteract, innerEmissive: v } }))}
+                />
+              </div>
+            )}
+
+            {tab === "portal" && (
+              <div className="space-y-3">
+                <ToggleRow
+                  label="Keyhole Portal Epicenter"
+                  checked={config.portal.enabled}
+                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, enabled: v } }))}
+                />
+                <SliderRow
+                  label="Portal Scale"
+                  value={config.portal.scale}
+                  min={0.5}
+                  max={1.8}
+                  step={0.05}
+                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, scale: v } }))}
+                />
+                <SliderRow
+                  label="Portal Halo Radius"
+                  value={config.portal.haloRadius}
+                  min={0.2}
+                  max={0.65}
+                  step={0.02}
+                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, haloRadius: v } }))}
+                />
+                <SliderRow
+                  label="Halo Glow Intensity"
+                  value={config.portal.haloIntensity}
+                  min={0.4}
+                  max={3.2}
+                  step={0.05}
+                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, haloIntensity: v } }))}
+                />
+                <SliderRow
+                  label="Keyhole Rim Intensity"
+                  value={config.portal.rimIntensity}
+                  min={0.4}
+                  max={3.2}
+                  step={0.05}
+                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, rimIntensity: v } }))}
+                />
+                <ColorRow
+                  label="Portal Void Color"
+                  value={config.portal.voidColor}
+                  onChange={(hex) => patch((c) => ({ ...c, portal: { ...c.portal, voidColor: hex } }))}
+                />
+              </div>
+            )}
+
+            {tab === "orbitals" && (
+              <div className="space-y-3">
+                <ToggleRow
+                  label="Orbitals & Sentinel Nodes"
+                  checked={config.orbitals.enabled}
+                  onChange={(v) => patch((c) => ({ ...c, orbitals: { ...c.orbitals, enabled: v } }))}
+                />
+                <ToggleRow
+                  label="Sentinel Gyroscopic Halos"
+                  checked={config.orbitals.showHalos}
+                  onChange={(v) => patch((c) => ({ ...c, orbitals: { ...c.orbitals, showHalos: v } }))}
+                />
+                <SliderRow
+                  label="Orbital Count"
+                  value={config.orbitals.count}
+                  min={1}
+                  max={6}
+                  step={1}
+                  onChange={(v) => patch((c) => ({ ...c, orbitals: { ...c.orbitals, count: v } }))}
+                />
+                <SliderRow
+                  label="Orbital Radius"
+                  value={config.orbitals.radius}
+                  min={0.95}
+                  max={2.1}
+                  step={0.04}
+                  onChange={(v) => patch((c) => ({ ...c, orbitals: { ...c.orbitals, radius: v } }))}
+                />
+                <SliderRow
+                  label="Ring Tube Thickness"
+                  value={config.orbitals.tubeRadius}
+                  min={0.006}
+                  max={0.036}
+                  step={0.002}
+                  onChange={(v) => patch((c) => ({ ...c, orbitals: { ...c.orbitals, tubeRadius: v } }))}
+                />
+                <SliderRow
+                  label="Orbital Speed"
+                  value={config.orbitals.orbitSpeed}
+                  min={0}
+                  max={3.0}
+                  step={0.1}
+                  onChange={(v) => patch((c) => ({ ...c, orbitals: { ...c.orbitals, orbitSpeed: v } }))}
+                />
+                <SliderRow
+                  label="Sentinel Orb Size"
+                  value={config.orbitals.sentinelRadius}
+                  min={0.04}
+                  max={0.18}
+                  step={0.005}
+                  onChange={(v) => patch((c) => ({ ...c, orbitals: { ...c.orbitals, sentinelRadius: v } }))}
+                />
+              </div>
+            )}
+
+            {tab === "stage" && (
+              <div className="space-y-3">
+                <ToggleRow
+                  label="Sacred Projection Pedestal"
+                  checked={config.stage.pedestalEnabled}
+                  onChange={(v) => patch((c) => ({ ...c, stage: { ...c.stage, pedestalEnabled: v } }))}
+                />
+                <SliderRow
+                  label="Bloom Intensity"
+                  value={config.stage.bloomIntensity}
+                  min={0}
+                  max={1.4}
+                  step={0.04}
+                  onChange={(v) => patch((c) => ({ ...c, stage: { ...c.stage, bloomIntensity: v } }))}
+                />
+                <SliderRow
+                  label="Bloom Threshold"
+                  value={config.stage.bloomThreshold}
+                  min={0.4}
+                  max={1.8}
+                  step={0.04}
+                  onChange={(v) => patch((c) => ({ ...c, stage: { ...c.stage, bloomThreshold: v } }))}
+                />
+                <SliderRow
+                  label="Camera Distance"
+                  value={config.stage.cameraDistance}
+                  min={3.8}
+                  max={8.5}
+                  step={0.1}
+                  onChange={(v) => patch((c) => ({ ...c, stage: { ...c.stage, cameraDistance: v } }))}
+                />
+                <SliderRow
+                  label="Hover Amplitude"
+                  value={config.stage.hoverAmplitude}
+                  min={0}
+                  max={0.25}
+                  step={0.01}
+                  onChange={(v) => patch((c) => ({ ...c, stage: { ...c.stage, hoverAmplitude: v } }))}
+                />
+                <SliderRow
+                  label="Exploded View Spread"
+                  value={config.stage.explodeSpread}
+                  min={0.4}
+                  max={2.0}
+                  step={0.1}
+                  onChange={(v) => patch((c) => ({ ...c, stage: { ...c.stage, explodeSpread: v } }))}
+                />
+              </div>
+            )}
+
+            {tab === "json" && (
+              <div className="space-y-2.5">
+                <p className="text-[11px] text-[hsl(30_12%_62%)] leading-relaxed">
+                  Every change is already synced live to your browser across KEYFLOWOS. Export this JSON to save a versioned preset or share it back so it becomes the permanent OS default.
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyJson}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[hsl(24_95%_53%)] px-3 py-2 text-xs font-semibold text-white hover:brightness-110 transition-all"
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                    <span>{copied ? "Copied!" : "Copy JSON"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadJson}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.04] px-3 py-2 text-xs font-medium text-white hover:bg-white/[0.08]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Save</span>
+                  </button>
+                </div>
+
+                <textarea
+                  value={importText}
+                  onChange={(e) => setImportText(e.target.value)}
+                  placeholder="Paste a KeyAvatarConfig JSON here to load it..."
+                  rows={5}
+                  className="w-full rounded-xl border border-white/[0.1] bg-black/40 p-2.5 font-mono text-[11px] text-[hsl(30_20%_92%)] placeholder:text-white/30 focus:outline-none focus:border-[hsl(24_95%_55%/0.5)]"
+                />
+                <button
+                  type="button"
+                  onClick={handleImportJson}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-3 py-2 text-xs font-medium text-white hover:bg-white/[0.1]"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>Import & Apply Live</span>
+                </button>
+                {importMsg && (
+                  <p className="text-[11px] font-mono text-emerald-400">{importMsg}</p>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Footer Reset */}
+          <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                fireSensory("detent");
+                resetKeyAvatarConfig();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 text-[11px] text-[hsl(30_14%_72%)] hover:text-white"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Reset Default</span>
+            </button>
+            <Link
+              href="/auth/signup"
+              className="text-[11px] font-mono text-[hsl(24_95%_66%)] hover:underline"
+            >
+              Preview on /auth/signup →
+            </Link>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+}
