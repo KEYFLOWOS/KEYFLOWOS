@@ -35,6 +35,7 @@ import { apiGet, apiPost, apiPatch, apiDelete } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { useModuleVisible } from "@/lib/module-visibility";
 import { InventoryCommandCenter } from "../marketplace/components/inventory-command-center";
+import { InventoryRiskReplenishmentPanel } from "./components/inventory-risk-replenishment-panel";
 import type {
   ProductDto,
   PurchaseOrderDto,
@@ -209,6 +210,11 @@ export default function InventoryPage() {
             : "Stock levels, adjustments and transfers."}
         </p>
       </div>
+
+      <InventoryRiskReplenishmentPanel
+        businessId={businessId}
+        procurementVisible={procurementVisible}
+      />
 
       <InventoryCommandCenter
         businessId={businessId}
