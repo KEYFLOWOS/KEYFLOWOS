@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronDown, Volume2, VolumeX, X } from "lucide-react";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import {
   SPRING_PRESETS,
   normalizedPanFromClientX,
@@ -187,7 +187,7 @@ export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) 
         style={{ touchAction: "none" }}
         className="pointer-events-auto cursor-grab active:cursor-grabbing select-none inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[hsl(20_14%_7%/0.92)] px-3.5 py-1.5 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.85)] backdrop-blur-2xl hover:border-[hsl(24_95%_55%/0.42)] transition-colors"
       >
-        <KeySigilSeal size={22} mood={soundEnabled ? "amber" : "teal"} />
+        <KeyHologramEntity size={24} state="idle" mood={soundEnabled ? "amber" : "teal"} interactive={false} />
         <span className="font-mono text-[11px] font-medium tracking-wide text-[hsl(30_20%_94%)]">
           KEY Control
         </span>
@@ -227,11 +227,11 @@ export function KeyCompanionDialogue({ approached }: KeyCompanionDialogueProps) 
             <div className="relative flex items-center justify-between gap-3 mb-3.5">
               <div className="flex items-center gap-3">
                 <motion.div
-                  animate={{ y: [0, -3, 0] }}
+                  animate={{ y: [0, -4, 0] }}
                   transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[hsl(24_95%_55%/0.35)] bg-gradient-to-br from-[hsl(24_95%_53%/0.22)] to-[hsl(173_58%_39%/0.16)] shadow-[0_0_24px_-4px_rgba(249,115,22,0.5)]"
+                  className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[hsl(24_95%_55%/0.32)] bg-[hsl(20_14%_4%/0.9)] shadow-[0_0_28px_-4px_rgba(249,115,22,0.48)]"
                 >
-                  <KeySigilSeal size={34} mood="amber" unlockedCount={1} totalLocks={1} />
+                  <KeyHologramEntity size={76} state="listening" mood="amber" interactive />
                 </motion.div>
                 <div className="text-left">
                   <p className="text-xs font-mono uppercase tracking-wider text-[hsl(24_95%_62%)]">

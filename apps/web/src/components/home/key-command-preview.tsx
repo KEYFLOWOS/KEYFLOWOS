@@ -15,7 +15,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { KeyLatticeField, type LatticeMood } from "@/components/ui/key-lattice-field";
-import { KeySigilSeal } from "@/components/ui/key-sigil-seal";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import {
   SPRING_PRESETS,
   normalizedPanFromClientX,
@@ -364,11 +364,11 @@ export function KeyCommandPreview() {
         {/* Console top chrome */}
         <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <KeySigilSeal
-              size={30}
+            <KeyHologramEntity
+              size={38}
+              state={isApproved ? "confirmed" : holdProgress > 0 ? "thinking" : "idle"}
               mood={latticeMood}
-              unlockedCount={isApproved ? 1 : 0}
-              totalLocks={1}
+              interactive
               onPulse={() => {
                 armSensoryOnFirstGesture();
                 setPulseCount((c) => c + 1);
