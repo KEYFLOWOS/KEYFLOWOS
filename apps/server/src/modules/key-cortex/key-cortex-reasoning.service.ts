@@ -63,7 +63,8 @@ import { KeyCortexInsightService } from './key-cortex-insight.service';
 
 // -- v3 Genome Integration Layer (optional) --
 import { KeyCortexGenomeBridgeService } from './key-cortex-genome-bridge.service';
-import { KeyCortexEventService } from './key-cortex-event.service';
+import { BusinessEventType } from '@prisma/client';
+import { KeyCortexEventService, type KeyObservation } from './key-cortex-event.service';
 
 // -- v4 Completion Layer (optional) --
 import { KeyProactiveEngineService } from './key-proactive-engine.service';
@@ -555,13 +556,23 @@ export class KeyCortexReasoningService {
         }
       }
 
-      // Log the learning event
-      await this.logEvent(sessionId, 'INTERACTION_LEARNED', {
+      // Log the learning event (FU-PIPELINE-STEP-LOG-PERSIST: include businessId so KeyCortexEventService persists it)
+      const learningBusinessId =
+        typeof interaction.metadata?.businessId === 'string'
+          ? interaction.metadata.businessId
+          : undefined;
+      await this.logEvent(
         sessionId,
-        userRating: interaction.userRating,
-        actionsTaken: interaction.actionsTaken.length,
-        actionsSkipped: interaction.actionsSkipped.length,
-      });
+        'INTERACTION_LEARNED',
+        {
+          sessionId,
+          userRating: interaction.userRating,
+          actionsTaken: interaction.actionsTaken.length,
+          actionsSkipped: interaction.actionsSkipped.length,
+        },
+        learningBusinessId,
+        sessionId,
+      );
     } catch (error: any) {
       this.logger.error(
         `[learnFromInteraction] Failed: ${error instanceof Error ? error.message : String(error)}`,
@@ -803,16 +814,43 @@ export class KeyCortexReasoningService {
     correlationId: string,
     step: string,
     data: Record<string, unknown>,
+    businessId?: string,
+    sessionId?: string,
   ): Promise<void> {
     if (this.eventService) {
+      const resolvedBusinessId =
+        typeof businessId === 'string' && businessId.trim()
+          ? businessId
+          : typeof data.businessId === 'string' && data.businessId.trim()
+            ? data.businessId
+            : '';
+      const resolvedSessionId =
+        typeof sessionId === 'string' && sessionId.trim()
+          ? sessionId
+          : typeof data.sessionId === 'string' && data.sessionId.trim()
+            ? data.sessionId
+            : undefined;
       try {
-        await (this.eventService as any).logEvent({
+        const observation: KeyObservation & {
+          step: string;
+          data: Record<string, unknown>;
+          timestamp: Date;
+          service: string;
+        } = {
+          businessId: resolvedBusinessId,
+          type: BusinessEventType.SYSTEM_EVENT,
+          module: 'key_cortex',
+          source: 'KeyCortexReasoningService',
+          action: step,
           correlationId,
+          ...(resolvedSessionId ? { sessionId: resolvedSessionId } : {}),
+          payload: data,
           step,
           data,
           timestamp: new Date(),
           service: 'KeyCortexReasoningService',
-        });
+        };
+        await this.eventService.logEvent(observation);
       } catch (__nfErr) { __kfNfLogger.warn(`[key-cortex-reasoning.service] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
         // Non-critical — event logging should not break the pipeline
       }

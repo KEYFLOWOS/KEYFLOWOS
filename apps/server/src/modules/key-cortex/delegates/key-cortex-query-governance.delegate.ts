@@ -30,7 +30,7 @@ export interface KeyCortexQueryGovernanceHost {
   memberCommandRefusals<C extends { module: string; action: string }>(commands: C[], query: CortexQuery): Promise<Map<C, string>>;
   turnAuthority(query: CortexQuery): Promise<CortexMemberAuthority | null>;
   memberToolCallRefusals(names: string[], query: CortexQuery): Promise<Map<string, string>>;
-  logEvent(correlationId: string, step: string, data: Record<string, unknown>): Promise<void>;
+  logEvent(correlationId: string, step: string, data: Record<string, unknown>, businessId?: string, sessionId?: string): Promise<void>;
   readonly prisma: PrismaService;
   memberAuthority(businessId: string, userId: string | undefined): Promise<CortexMemberAuthority | null>;
   episodicMemoryReader(businessId: string, userId: string | undefined): Promise<string | null>;
@@ -279,7 +279,7 @@ export class KeyCortexQueryGovernanceDelegate {
     await this.host.logEvent(correlationId, path === 'processQuery' ? 'STEP_7B_TOOL_CALLS_REFUSED' : 'STREAM_TOOL_CALLS_REFUSED', {
       totalToolCalls: calls.length,
       refusedToolCalls: refused.map((call) => ({ tool: toolCallName(call), refusal: refusals.get(toolCallName(call)) })),
-    });
+    }, query.businessId, query.sessionId);
 
     const note = refused.map((call) => `I did not run ${toolCallName(call) || 'a tool call'}: ${refusals.get(toolCallName(call))}`).join('\n');
     const ran = allowed.length > 0 ? await runToolLoop({ ...completion, toolCalls: allowed }) : undefined;
@@ -592,7 +592,7 @@ export class KeyCortexQueryGovernanceDelegate {
         reason: 'quality_service_absent',
         action: 'withhold_tools',
         mode: 'enforce',
-      });
+      }, businessId);
       return {
         blocked: false,
         withholdTools: true,
@@ -609,9 +609,8 @@ export class KeyCortexQueryGovernanceDelegate {
       const findings = normalizeSafetyFindings(safety);
       const decision = evaluateInputSafetyPolicy(findings);
 
-      // P161 R2 (correctness review 2): the step log below carries no businessId, so the event
-      // service refuses it; this structured line is the record that always lands, detect mode
-      // included. Classes and action only: never the query text.
+      // P161 R2: structured line always lands in server logs (classes and action only, never raw query text);
+      // FU-PIPELINE-STEP-LOG-PERSIST also persists the step observation under businessId via KeyCortexEventService.
       this.host.logger.log(
         `[runSafetyCheck][${correlationId}] STEP_1A_SAFETY_DECISION policyVersion=${decision.policyVersion} ` +
           `action=${decision.action} mode=${decision.mode} classes=${decision.findingClasses.join(',') || 'none'}`,
@@ -622,7 +621,7 @@ export class KeyCortexQueryGovernanceDelegate {
         action: decision.action,
         mode: decision.mode,
         ...(decision.reason ? { reason: decision.reason } : {}),
-      });
+      }, businessId);
 
       if (decision.action === 'block' && decision.mode === 'enforce') {
         const blockReason = decision.reason ?? safety.reason;
@@ -634,7 +633,7 @@ export class KeyCortexQueryGovernanceDelegate {
           findingClasses: decision.findingClasses,
           reason: blockReason,
           severity: safety.severity,
-        });
+        }, businessId);
         return {
           blocked: true,
           withholdTools: true,
@@ -672,7 +671,7 @@ export class KeyCortexQueryGovernanceDelegate {
         error: errorMessage,
         action: 'withhold_tools',
         mode: 'enforce',
-      });
+      }, businessId);
       return {
         blocked: false,
         withholdTools: true,
