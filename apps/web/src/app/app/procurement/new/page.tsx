@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { createProcurementRequest } from "@/lib/client";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
+import { CustomOrderValidatorPanel } from "./custom-order-validator-panel";
 
 export default function NewProcurementPage() {
   const router = useRouter();
@@ -117,6 +118,13 @@ export default function NewProcurementPage() {
             </button>
           </div>
         </div>
+
+        <CustomOrderValidatorPanel
+          onApplySpec={(summary) => {
+            setPrompt(summary);
+            toast.success("Validated custom order spec inserted");
+          }}
+        />
       </div>
     </WorkspaceShell>
   );
