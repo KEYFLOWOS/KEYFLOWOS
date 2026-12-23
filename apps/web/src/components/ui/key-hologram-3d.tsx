@@ -230,11 +230,239 @@ function createDimensionalRiftKeyholeMaterial(
   });
 }
 
+const SEED_PETAL_ANGLES: readonly number[] = [
+  0,
+  Math.PI / 3,
+  (2 * Math.PI) / 3,
+  Math.PI,
+  (4 * Math.PI) / 3,
+  (5 * Math.PI) / 3,
+];
+
 /**
- * Pure 5D Keyhole Rift Assembly (Zero Outer Clutter):
- *  - Dedicated Inner Pristine Optical-Glass Spheroid Core
- *  - Continuously Animated Layered Wavy Iridescent 5D Soul Black-Hole Keyhole Rift at (0,0,0)
- *  - Everything outside the core (outer dome, sentinels, rings) removed for pure sculptural presence.
+ * Miniature 3D Sacred-Geometry Rune orbiting along KEY's 3 orbitals.
+ * Six authentic sacred geometries (Seed of Life, Merkaba, Vesica Piscis,
+ * Seed-of-Life Twin, Vector Equilibrium, Sri Yantra Star) in brand glow.
+ */
+function SacredGeometryRuneNode({
+  runeIndex,
+  radius,
+  haloRadius,
+  showHalo,
+  primaryColor,
+  secondaryColor,
+  ivoryColor,
+  hot,
+}: {
+  runeIndex: number;
+  radius: number;
+  haloRadius: number;
+  showHalo: boolean;
+  primaryColor: string;
+  secondaryColor: string;
+  ivoryColor: string;
+  hot: boolean;
+}) {
+  const spinRef = useRef<THREE.Group | null>(null);
+  const kind = runeIndex % 6;
+  const stroke = Math.max(0.0045, radius * 0.045);
+  const emissiveBoost = hot ? 2.8 : 1.75;
+
+  useFrame((clockState) => {
+    if (!spinRef.current || prefersReducedMotion()) return;
+    const t = clockState.clock.getElapsedTime();
+    const dir = runeIndex % 2 === 0 ? 1 : -1;
+    spinRef.current.rotation.z = t * 0.45 * dir + runeIndex;
+    spinRef.current.rotation.y = Math.sin(t * 0.6 + runeIndex) * 0.45;
+  });
+
+  return (
+    <group ref={spinRef}>
+      {/* Invisible generous hit target for effortless mobile tap & hover */}
+      <mesh visible={false}>
+        <sphereGeometry args={[Math.max(radius * 1.45, 0.16), 8, 8]} />
+        <meshBasicMaterial />
+      </mesh>
+
+      {/* Luminous central bindu point */}
+      <mesh>
+        <sphereGeometry args={[radius * 0.14, 12, 12]} />
+        <meshStandardMaterial
+          color={ivoryColor}
+          emissive={ivoryColor}
+          emissiveIntensity={emissiveBoost * 1.25}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Outer framing halo ring */}
+      {showHalo && (
+        <mesh>
+          <torusGeometry args={[haloRadius, stroke * 0.85, 10, 40]} />
+          <meshStandardMaterial
+            color={secondaryColor}
+            emissive={secondaryColor}
+            emissiveIntensity={emissiveBoost * 0.85}
+            transparent
+            opacity={0.82}
+            toneMapped={false}
+          />
+        </mesh>
+      )}
+
+      {/* 0 & 3: Miniature 7-Circle Seed of Life */}
+      {(kind === 0 || kind === 3) && (
+        <group>
+          <mesh>
+            <torusGeometry args={[radius * 0.48, stroke, 8, 32]} />
+            <meshStandardMaterial
+              color={primaryColor}
+              emissive={primaryColor}
+              emissiveIntensity={emissiveBoost}
+              toneMapped={false}
+            />
+          </mesh>
+          {SEED_PETAL_ANGLES.map((a, idx) => (
+            <mesh
+              key={idx}
+              position={[Math.cos(a) * radius * 0.48, Math.sin(a) * radius * 0.48, 0]}
+            >
+              <torusGeometry args={[radius * 0.48, stroke * 0.9, 8, 28]} />
+              <meshStandardMaterial
+                color={idx % 2 === 0 ? primaryColor : secondaryColor}
+                emissive={idx % 2 === 0 ? primaryColor : secondaryColor}
+                emissiveIntensity={emissiveBoost * 0.95}
+                toneMapped={false}
+              />
+            </mesh>
+          ))}
+        </group>
+      )}
+
+      {/* 1: Miniature 3D Merkaba (Interlocked Star Tetrahedron) */}
+      {kind === 1 && (
+        <group>
+          <mesh>
+            <tetrahedronGeometry args={[radius * 0.95, 0]} />
+            <meshStandardMaterial
+              color={primaryColor}
+              emissive={primaryColor}
+              emissiveIntensity={emissiveBoost}
+              wireframe
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh rotation={[Math.PI, Math.PI / 3, 0]}>
+            <tetrahedronGeometry args={[radius * 0.95, 0]} />
+            <meshStandardMaterial
+              color={secondaryColor}
+              emissive={secondaryColor}
+              emissiveIntensity={emissiveBoost}
+              wireframe
+              toneMapped={false}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {/* 2: Miniature Vesica Piscis */}
+      {kind === 2 && (
+        <group>
+          <mesh position={[-radius * 0.34, 0, 0]}>
+            <torusGeometry args={[radius * 0.62, stroke, 8, 32]} />
+            <meshStandardMaterial
+              color={primaryColor}
+              emissive={primaryColor}
+              emissiveIntensity={emissiveBoost}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh position={[radius * 0.34, 0, 0]}>
+            <torusGeometry args={[radius * 0.62, stroke, 8, 32]} />
+            <meshStandardMaterial
+              color={secondaryColor}
+              emissive={secondaryColor}
+              emissiveIntensity={emissiveBoost}
+              toneMapped={false}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {/* 4: Miniature Vector Equilibrium (3 Orthogonal Great Circles + Octahedron) */}
+      {kind === 4 && (
+        <group>
+          <mesh>
+            <torusGeometry args={[radius * 0.85, stroke, 8, 32]} />
+            <meshStandardMaterial
+              color={primaryColor}
+              emissive={primaryColor}
+              emissiveIntensity={emissiveBoost}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[radius * 0.85, stroke, 8, 32]} />
+            <meshStandardMaterial
+              color={secondaryColor}
+              emissive={secondaryColor}
+              emissiveIntensity={emissiveBoost}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[radius * 0.85, stroke, 8, 32]} />
+            <meshStandardMaterial
+              color={ivoryColor}
+              emissive={primaryColor}
+              emissiveIntensity={emissiveBoost * 0.85}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh>
+            <octahedronGeometry args={[radius * 0.56, 0]} />
+            <meshStandardMaterial
+              color={ivoryColor}
+              emissive={secondaryColor}
+              emissiveIntensity={emissiveBoost}
+              wireframe
+              toneMapped={false}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {/* 5: Miniature Sri Yantra / Hexagram Star Triangles */}
+      {kind === 5 && (
+        <group>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <torusGeometry args={[radius * 0.88, stroke * 1.05, 6, 3]} />
+            <meshStandardMaterial
+              color={primaryColor}
+              emissive={primaryColor}
+              emissiveIntensity={emissiveBoost}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh rotation={[0, 0, -Math.PI / 2]}>
+            <torusGeometry args={[radius * 0.88, stroke * 1.05, 6, 3]} />
+            <meshStandardMaterial
+              color={secondaryColor}
+              emissive={secondaryColor}
+              emissiveIntensity={emissiveBoost}
+              toneMapped={false}
+            />
+          </mesh>
+        </group>
+      )}
+    </group>
+  );
+}
+
+/**
+ * Pure 5D Keyhole Rift Assembly:
+ *  - Continuously Animated Layered Wavy Brand-Coloured 5D Soul Black-Hole Keyhole Rift at (0,0,0)
+ *  - Optional Inner Crystal Core (disabled by default for pure zero-globe aesthetic)
  */
 function GeodesicRiftAssembly({
   palette,
@@ -1420,17 +1648,85 @@ export function KeySpiritCoreGroup({
 
       <group ref={hoverRootRef}>
         {config.renderStyle === "geodesic-rift" ? (
-          <GeodesicRiftAssembly
-            palette={palette}
-            sing={config.singularity}
-            domeCfg={config.dome}
-            explodeSpread={config.stage.explodeSpread}
-            explodeRef={explodeRef}
-            audioEnergyRef={audioEnergyRef}
-            hot={hovered === "nucleus"}
-            onClickPortal={() => handleOrganClick("nucleus")}
-            onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
-          />
+          <>
+            <GeodesicRiftAssembly
+              palette={palette}
+              sing={config.singularity}
+              domeCfg={config.dome}
+              explodeSpread={config.stage.explodeSpread}
+              explodeRef={explodeRef}
+              audioEnergyRef={audioEnergyRef}
+              hot={hovered === "nucleus"}
+              onClickPortal={() => handleOrganClick("nucleus")}
+              onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
+            />
+
+            {orbCfg.enabled &&
+              orbitals.map((orb, orbIdx) => {
+                const ringColor =
+                  orbIdx % 3 === 0
+                    ? palette.primary
+                    : orbIdx % 3 === 1
+                      ? palette.secondary
+                      : palette.core;
+                return (
+                  <group key={orb.id} rotation={orb.euler}>
+                    <group
+                      ref={(el) => {
+                        orbitalGroupRefs.current[orbIdx] = el;
+                      }}
+                    >
+                      <mesh>
+                        <torusGeometry args={[orbCfg.radius, orbCfg.tubeRadius, 16, 144]} />
+                        <meshStandardMaterial
+                          color={ringColor}
+                          emissive={ringColor}
+                          emissiveIntensity={1.65}
+                          transparent
+                          opacity={0.85}
+                          toneMapped={false}
+                        />
+                      </mesh>
+
+                      {orb.sentinels.map((sentinel, sIdx) => {
+                        const sx = Math.cos(sentinel.angle) * orbCfg.radius;
+                        const sy = Math.sin(sentinel.angle) * orbCfg.radius;
+                        const runeIndex = orbIdx * 2 + sIdx;
+                        const isHot = hovered === sentinel.id;
+                        return (
+                          <group
+                            key={`${orb.id}-${sIdx}`}
+                            position={[sx, sy, 0]}
+                            scale={isHot ? 1.32 : 1}
+                            onPointerOver={(e) => {
+                              e.stopPropagation();
+                              setHovered(sentinel.id);
+                              fireSensory("detent");
+                            }}
+                            onPointerOut={() => setHovered(null)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleOrganClick(sentinel.id);
+                            }}
+                          >
+                            <SacredGeometryRuneNode
+                              runeIndex={runeIndex}
+                              radius={orbCfg.sentinelRadius}
+                              haloRadius={orbCfg.haloRadius}
+                              showHalo={orbCfg.showHalos}
+                              primaryColor={sIdx === 0 ? palette.primary : palette.secondary}
+                              secondaryColor={sIdx === 0 ? palette.secondary : palette.core}
+                              ivoryColor={palette.ivory}
+                              hot={isHot}
+                            />
+                          </group>
+                        );
+                      })}
+                    </group>
+                  </group>
+                );
+              })}
+          </>
         ) : config.renderStyle === "singularity-door" ? (
           <SingularityVaultDoorAssembly
             palette={palette}

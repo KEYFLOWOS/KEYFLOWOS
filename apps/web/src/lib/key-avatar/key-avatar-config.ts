@@ -149,16 +149,16 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   renderStyle: "geodesic-rift",
   useCustomPalette: true,
   palette: {
-    primary: "#c084fc",
-    secondary: "#22e6dc",
-    core: "#ffe89e",
-    ivory: "#f8fafc",
-    dome: "#cbd5e1",
+    primary: "#ff7a1a",
+    secondary: "#14e6cc",
+    core: "#ffe074",
+    ivory: "#fff8eb",
+    dome: "#ffb870",
   },
   singularity: {
     meltAmount: 0.68,
     coronaIntensity: 1.55,
-    lensingRadius: 1.24,
+    lensingRadius: 1.22,
     glassTintOpacity: 0.52,
   },
   dome: {
@@ -194,11 +194,11 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   orbitals: {
     enabled: true,
     count: 3,
-    radius: 1.46,
-    tubeRadius: 0.016,
-    orbitSpeed: 1.0,
-    sentinelRadius: 0.095,
-    haloRadius: 0.165,
+    radius: 1.56,
+    tubeRadius: 0.0085,
+    orbitSpeed: 0.85,
+    sentinelRadius: 0.145,
+    haloRadius: 0.195,
     showHalos: true,
   },
   stage: {
@@ -231,7 +231,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
     id: "v4-5d-dimensional-rift",
     name: "Pure 5D Keyhole Rift",
-    tagline: "Zero glass globe — only the pitch-black Keyhole Rift & spiraling glowing 5D Flower-of-Life waves in pure space",
+    tagline: "Brand solar-amber & electric-teal 5D Keyhole Rift with 3 orbitals & miniature sacred-geometry runes",
     config: DEFAULT_KEY_AVATAR_CONFIG,
   },
   {
