@@ -645,9 +645,9 @@ export class EntityResolutionService {
     blockingKeys?: readonly string[];
   }): void {
     const candidateCount = payload.reviewCandidates?.length ?? 0;
-    const topScore = payload.reviewCandidates?.[0]?.probability ?? 0;
+    const topScore = payload.reviewCandidates?.[0]?.posterior ?? 0;
     this.logger.warn(
-      `[UH-03] Entity resolution review required for business=${payload.businessId} source=${payload.source} candidates=${candidateCount} topProbability=${topScore.toFixed(4)}`,
+      `[UH-03] Entity resolution review required for business=${payload.businessId} source=${payload.source} candidates=${candidateCount} topPosterior=${topScore.toFixed(4)}`,
     );
   }
 }
