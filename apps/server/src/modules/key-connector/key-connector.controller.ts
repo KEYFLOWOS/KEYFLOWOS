@@ -12,23 +12,16 @@ import {
   UseGuards,
   ForbiddenException,
   Inject,
-  Optional,
 } from '@nestjs/common';
 import { Request } from 'express';
-import type { SovereignRailAdapterKey } from '@keyflow/shared';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertMemberModuleLevel } from '../../core/auth/member-module-level';
 import { KeyConnectorService } from './key-connector.service';
-import {
-  ConnectProviderDto,
-  AiCommandDto,
-  ValidateSovereignRailConfigDto,
-} from './dto';
+import { ConnectProviderDto, AiCommandDto } from './dto';
 import { AiGatewayCommand } from './key-connector.types';
-import { SovereignRailAdapterRegistry } from './sovereign-rails/sovereign-rail-adapter.registry';
 // W7-KEY-CONNECTOR-TENANT review SEC-W7KC-1: a connection leaves this
 // controller through connectionView only, an allow-list without the stored
 // credentials (authData). Moved to ./connection-view by
@@ -44,29 +37,6 @@ import { connectionView } from './connection-view';
  * packages/api/src/routers/key-connector.ts), so the two doors agree.
  */
 const CONNECTOR_WRITER_ROLES: ReadonlySet<string> = new Set(['OWNER', 'ADMIN']);
-
-const SOVEREIGN_RAIL_PORTS = [
-  {
-    port: 'identity_calendar_comms',
-    label: 'Identity, Calendar & Comms',
-    description: 'Delta-cursor sync for mail, calendars, and contacts across Microsoft 365 Graph and Apple iCloud CalDAV/CardDAV.',
-  },
-  {
-    port: 'tabular_sheets',
-    label: 'Tabular Spreadsheets (2-Way)',
-    description: 'Live 2-way Google Sheets row sync with _keyflow_id provenance and OWASP formula-injection neutralization.',
-  },
-  {
-    port: 'commerce_pos',
-    label: 'Commerce & POS',
-    description: 'Exact integer-cent order, payment, and receipt ingestion for WooCommerce, Square POS, and Loyverse POS.',
-  },
-  {
-    port: 'treasury_payout',
-    label: 'Treasury & Caribbean Card Acquiring',
-    description: 'Multi-currency treasury and settlement reconciliation for Wise Business and First Atlantic Commerce PowerTranz 3DS2.',
-  },
-] as const;
 
 /**
  * ── Key Connector Controller ───────────────────────────────────────────
@@ -85,8 +55,6 @@ const SOVEREIGN_RAIL_PORTS = [
  *   GET    /sync                       — Sync history
  *   POST   /ai/command                 — Execute an AI command
  *   GET    /audit                      — Audit log
- *   GET    /sovereign-rails            — List 4 Canonical Ports & 8 Sovereign Rail adapters
- *   POST   /sovereign-rails/:adapterKey/validate-config — Fail-closed adapter config validation
  *
  * Tenant (W7-KEY-CONNECTOR-TENANT, the R0-34b pattern). The base path carries
  * no `:businessId` segment, so the request names the tenant and BusinessGuard
@@ -117,9 +85,6 @@ export class KeyConnectorController {
   constructor(
     private readonly service: KeyConnectorService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Optional()
-    @Inject(SovereignRailAdapterRegistry)
-    private readonly sovereignRails: SovereignRailAdapterRegistry = new SovereignRailAdapterRegistry(),
   ) {}
 
   /**
@@ -360,51 +325,4 @@ export class KeyConnectorController {
     return { success: true, data: result };
   }
 
-  // ── Sovereign Rail Canonical Ports (UH-08) ─────────────────────────
-
-  @Get('sovereign-rails')
-  async getSovereignRails(
-    @GuardedBusinessId() guardedBusinessId: string | undefined,
-    @Query('port') port?: string,
-  ) {
-    const businessId = this.requireGuardedTenant(guardedBusinessId);
-    const allAdapters = this.sovereignRails.listAdapters();
-    const adapters = port
-      ? allAdapters.filter((adapter) => adapter.port === port)
-      : allAdapters;
-    return {
-      success: true,
-      data: {
-        businessId,
-        ports: SOVEREIGN_RAIL_PORTS,
-        adapters,
-      },
-    };
-  }
-
-  @Post('sovereign-rails/:adapterKey/validate-config')
-  @HttpCode(HttpStatus.OK)
-  async validateSovereignRailConfig(
-    @GuardedBusinessId() guardedBusinessId: string | undefined,
-    @Param('adapterKey') adapterKey: string,
-    @Body() dto: ValidateSovereignRailConfigDto,
-    @Req() req: Request & { user?: { id?: string; role?: string } },
-  ) {
-    const businessId = this.requireGuardedTenant(guardedBusinessId);
-    await this.requireConnectorWriter(businessId, req.user);
-    const result = this.sovereignRails.validateConfig(
-      adapterKey as SovereignRailAdapterKey,
-      dto.authData ?? {},
-      dto.settings,
-    );
-    return {
-      success: result.ok,
-      data: {
-        adapterKey,
-        ok: result.ok,
-        missingFields: result.missingFields,
-        error: result.error,
-      },
-    };
-  }
 }

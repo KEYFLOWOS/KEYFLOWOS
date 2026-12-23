@@ -21,7 +21,10 @@ const registrySrc = readFileSync(
   'utf8',
 );
 const controllerSrc = readFileSync(
-  resolve(ROOT, 'apps/server/src/modules/key-connector/key-connector.controller.ts'),
+  resolve(
+    ROOT,
+    'apps/server/src/modules/key-connector/sovereign-rails/sovereign-rails.controller.ts',
+  ),
   'utf8',
 );
 const keyConnectPageSrc = readFileSync(
@@ -87,10 +90,15 @@ test('UH-08 server SovereignRailAdapterRegistry enforces SSRF blocking, READ_ONL
   );
 });
 
-test('UH-08 KeyConnectorController routes bind @GuardedBusinessId and writer authority, and web UI wires SovereignRailsCard', () => {
-  assert.ok(controllerSrc.includes("@Get('sovereign-rails')"), 'Missing GET /key-connector/sovereign-rails');
+test('UH-08 SovereignRailsController routes bind @GuardedBusinessId and writer authority, and web UI wires SovereignRailsCard', () => {
   assert.ok(
-    controllerSrc.includes("@Post('sovereign-rails/:adapterKey/validate-config')"),
+    controllerSrc.includes("@Controller('key-connector/sovereign-rails')"),
+    'Missing @Controller(key-connector/sovereign-rails)',
+  );
+  assert.ok(controllerSrc.includes('@UseGuards(AuthGuard, BusinessGuard)'), 'Missing AuthGuard + BusinessGuard');
+  assert.ok(controllerSrc.includes('@Get()'), 'Missing GET /key-connector/sovereign-rails');
+  assert.ok(
+    controllerSrc.includes("@Post(':adapterKey/validate-config')"),
     'Missing POST /key-connector/sovereign-rails/:adapterKey/validate-config',
   );
   assert.match(

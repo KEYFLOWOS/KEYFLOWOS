@@ -9,6 +9,7 @@ import { HealthCheckService } from './health/health-check.service';
 import { SyncEngineService } from './sync/sync-engine.service';
 import { AiGatewayService } from './ai-gateway/ai-gateway.service';
 import { SovereignRailAdapterRegistry } from './sovereign-rails/sovereign-rail-adapter.registry';
+import { SovereignRailsController } from './sovereign-rails/sovereign-rails.controller';
 
 /**
  * ── Key Connector Module ───────────────────────────────────────────────
@@ -39,7 +40,7 @@ import { SovereignRailAdapterRegistry } from './sovereign-rails/sovereign-rail-a
     // to call back into KeyConnector.
     // IntegrationHubModule,
   ],
-  controllers: [KeyConnectorController],
+  controllers: [KeyConnectorController, SovereignRailsController],
   providers: [
     KeyConnectorService,
     ProviderRegistryService,

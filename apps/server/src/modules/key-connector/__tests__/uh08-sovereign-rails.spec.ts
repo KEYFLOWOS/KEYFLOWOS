@@ -10,8 +10,7 @@ import {
   SovereignRailAdapterRegistry,
   type RailFetchFn,
 } from '../sovereign-rails/sovereign-rail-adapter.registry';
-import { KeyConnectorController } from '../key-connector.controller';
-import type { KeyConnectorService } from '../key-connector.service';
+import { SovereignRailsController } from '../sovereign-rails/sovereign-rails.controller';
 import type { PrismaService } from '../../../core/prisma/prisma.service';
 
 function makeJsonResponse(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
@@ -572,7 +571,7 @@ END:VCALENDAR</C:calendar-data>
       ).rejects.toThrow(BadRequestException);
     });
 
-    it('KeyConnectorController enforces guarded tenant and writer role on sovereign-rails routes', async () => {
+    it('SovereignRailsController enforces guarded tenant and writer role on sovereign-rails routes', async () => {
       const mockPrisma = {
         client: {
           membership: {
@@ -580,7 +579,7 @@ END:VCALENDAR</C:calendar-data>
           },
         },
       } as unknown as PrismaService;
-      const controller = new KeyConnectorController({} as KeyConnectorService, mockPrisma, registry);
+      const controller = new SovereignRailsController(mockPrisma, registry);
 
       // Missing guarded businessId fails closed
       await expect(controller.getSovereignRails(undefined)).rejects.toThrow(ForbiddenException);
