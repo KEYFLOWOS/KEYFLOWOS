@@ -280,18 +280,92 @@ const CHANGE_EVENT = "kf:key-avatar-config";
 let cachedRaw: string | null | undefined;
 let cachedConfig: KeyAvatarConfig = DEFAULT_KEY_AVATAR_CONFIG;
 
+const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+function clampFinite(value: unknown, fallback: number, min: number, max: number): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  return Math.max(min, Math.min(max, value));
+}
+
+function validHex(value: unknown, fallback: string): string {
+  return typeof value === "string" && HEX_COLOR_RE.test(value) ? value : fallback;
+}
+
 function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyAvatarConfig {
   if (!partial || typeof partial !== "object") return DEFAULT_KEY_AVATAR_CONFIG;
+  const pal = (partial.palette ?? {}) as Partial<KeyAvatarPaletteConfig>;
+  const dome = (partial.dome ?? {}) as Partial<KeyAvatarDomeConfig>;
+  const pent = (partial.penteract ?? {}) as Partial<KeyAvatarPenteractConfig>;
+  const port = (partial.portal ?? {}) as Partial<KeyAvatarPortalConfig>;
+  const orb = (partial.orbitals ?? {}) as Partial<KeyAvatarOrbitalsConfig>;
+  const stg = (partial.stage ?? {}) as Partial<KeyAvatarStageConfig>;
+  const d = DEFAULT_KEY_AVATAR_CONFIG;
+
   return {
     version: 1,
-    presetId: typeof partial.presetId === "string" ? partial.presetId : DEFAULT_KEY_AVATAR_CONFIG.presetId,
+    presetId:
+      typeof partial.presetId === "string" && partial.presetId.trim().length > 0
+        ? partial.presetId.slice(0, 64)
+        : d.presetId,
     useCustomPalette: Boolean(partial.useCustomPalette),
-    palette: { ...DEFAULT_KEY_AVATAR_CONFIG.palette, ...(partial.palette ?? {}) },
-    dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, ...(partial.dome ?? {}) },
-    penteract: { ...DEFAULT_KEY_AVATAR_CONFIG.penteract, ...(partial.penteract ?? {}) },
-    portal: { ...DEFAULT_KEY_AVATAR_CONFIG.portal, ...(partial.portal ?? {}) },
-    orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, ...(partial.orbitals ?? {}) },
-    stage: { ...DEFAULT_KEY_AVATAR_CONFIG.stage, ...(partial.stage ?? {}) },
+    palette: {
+      primary: validHex(pal.primary, d.palette.primary),
+      secondary: validHex(pal.secondary, d.palette.secondary),
+      core: validHex(pal.core, d.palette.core),
+      ivory: validHex(pal.ivory, d.palette.ivory),
+      dome: validHex(pal.dome, d.palette.dome),
+    },
+    dome: {
+      enabled: typeof dome.enabled === "boolean" ? dome.enabled : d.dome.enabled,
+      radius: clampFinite(dome.radius, d.dome.radius, 1.2, 3.0),
+      petalCount: Math.round(clampFinite(dome.petalCount, d.dome.petalCount, 0, 12)),
+      petalRadius: clampFinite(dome.petalRadius, d.dome.petalRadius, 0.4, 1.6),
+      petalOffset: clampFinite(dome.petalOffset, d.dome.petalOffset, 0.3, 1.8),
+      domeOpacity: clampFinite(dome.domeOpacity, d.dome.domeOpacity, 0.02, 1.0),
+      petalOpacity: clampFinite(dome.petalOpacity, d.dome.petalOpacity, 0.02, 1.0),
+      meridianOpacity: clampFinite(dome.meridianOpacity, d.dome.meridianOpacity, 0, 1.0),
+      rotationSpeed: clampFinite(dome.rotationSpeed, d.dome.rotationSpeed, -1.0, 1.0),
+    },
+    penteract: {
+      enabled: typeof pent.enabled === "boolean" ? pent.enabled : d.penteract.enabled,
+      scale: clampFinite(pent.scale, d.penteract.scale, 0.25, 1.5),
+      strutRadius: clampFinite(pent.strutRadius, d.penteract.strutRadius, 0.003, 0.04),
+      bridgeStrutRadius: clampFinite(pent.bridgeStrutRadius, d.penteract.bridgeStrutRadius, 0.002, 0.03),
+      nodeRadius: clampFinite(pent.nodeRadius, d.penteract.nodeRadius, 0.006, 0.06),
+      foldSpeed: clampFinite(pent.foldSpeed, d.penteract.foldSpeed, 0, 2.0),
+      innerEmissive: clampFinite(pent.innerEmissive, d.penteract.innerEmissive, 0.2, 4.0),
+      bridgeEmissive: clampFinite(pent.bridgeEmissive, d.penteract.bridgeEmissive, 0.2, 4.0),
+      show5thDimBridges:
+        typeof pent.show5thDimBridges === "boolean" ? pent.show5thDimBridges : d.penteract.show5thDimBridges,
+    },
+    portal: {
+      enabled: typeof port.enabled === "boolean" ? port.enabled : d.portal.enabled,
+      scale: clampFinite(port.scale, d.portal.scale, 0.4, 2.0),
+      haloRadius: clampFinite(port.haloRadius, d.portal.haloRadius, 0.15, 0.8),
+      haloIntensity: clampFinite(port.haloIntensity, d.portal.haloIntensity, 0.2, 4.0),
+      rimIntensity: clampFinite(port.rimIntensity, d.portal.rimIntensity, 0.2, 4.0),
+      voidColor: validHex(port.voidColor, d.portal.voidColor),
+    },
+    orbitals: {
+      enabled: typeof orb.enabled === "boolean" ? orb.enabled : d.orbitals.enabled,
+      count: Math.round(clampFinite(orb.count, d.orbitals.count, 1, 6)),
+      radius: clampFinite(orb.radius, d.orbitals.radius, 0.8, 2.4),
+      tubeRadius: clampFinite(orb.tubeRadius, d.orbitals.tubeRadius, 0.004, 0.05),
+      orbitSpeed: clampFinite(orb.orbitSpeed, d.orbitals.orbitSpeed, 0, 4.0),
+      sentinelRadius: clampFinite(orb.sentinelRadius, d.orbitals.sentinelRadius, 0.03, 0.22),
+      haloRadius: clampFinite(orb.haloRadius, d.orbitals.haloRadius, 0.06, 0.35),
+      showHalos: typeof orb.showHalos === "boolean" ? orb.showHalos : d.orbitals.showHalos,
+    },
+    stage: {
+      pedestalEnabled: typeof stg.pedestalEnabled === "boolean" ? stg.pedestalEnabled : d.stage.pedestalEnabled,
+      pedestalY: clampFinite(stg.pedestalY, d.stage.pedestalY, -3.5, -1.2),
+      hoverAmplitude: clampFinite(stg.hoverAmplitude, d.stage.hoverAmplitude, 0, 0.35),
+      bloomIntensity: clampFinite(stg.bloomIntensity, d.stage.bloomIntensity, 0, 1.8),
+      bloomThreshold: clampFinite(stg.bloomThreshold, d.stage.bloomThreshold, 0.2, 2.2),
+      cameraDistance: clampFinite(stg.cameraDistance, d.stage.cameraDistance, 3.2, 10.0),
+      fov: clampFinite(stg.fov, d.stage.fov, 25, 70),
+      explodeSpread: clampFinite(stg.explodeSpread, d.stage.explodeSpread, 0.2, 2.5),
+    },
   };
 }
 
@@ -314,17 +388,28 @@ export function readKeyAvatarConfig(): KeyAvatarConfig {
   }
 }
 
-export function saveKeyAvatarConfig(next: KeyAvatarConfig): void {
-  if (typeof window === "undefined") return;
+export function saveKeyAvatarConfig(
+  next: KeyAvatarConfig,
+): { ok: true; config: KeyAvatarConfig } | { ok: false; config: KeyAvatarConfig; error: string } {
+  const normalized = mergeConfig(next);
+  if (typeof window === "undefined") {
+    return { ok: false, config: normalized, error: "Storage unavailable on server." };
+  }
   try {
-    const normalized = mergeConfig(next);
     const serialized = JSON.stringify(normalized);
     window.localStorage.setItem(STORAGE_KEY, serialized);
     cachedRaw = serialized;
     cachedConfig = normalized;
     window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
-  } catch {
-    // Ignore quota or storage restriction errors.
+    return { ok: true, config: normalized };
+  } catch (err) {
+    cachedConfig = normalized;
+    window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+    return {
+      ok: false,
+      config: normalized,
+      error: err instanceof Error ? err.message : "Failed to persist avatar configuration.",
+    };
   }
 }
 

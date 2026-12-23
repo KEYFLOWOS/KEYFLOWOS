@@ -18,8 +18,23 @@ import {
   type KeyAvatarPenteractConfig,
   type KeyAvatarPortalConfig,
 } from "@/lib/key-avatar/key-avatar-config";
+import {
+  PENTERACT_5D_BRIDGE_EDGES,
+  PENTERACT_INTERNAL_4CUBE_EDGES,
+  PENTERACT_VERTS,
+  PHI,
+  projectVec5To3D,
+  rotateVec5,
+} from "@/lib/key-avatar/key-geometry-math";
 
-export type KeyOrganId = "nucleus" | "finance" | "crm" | "operations" | "autonomy";
+export type KeyOrganId =
+  | "nucleus"
+  | "finance"
+  | "people"
+  | "temporal"
+  | "marketing"
+  | "operations"
+  | "governance";
 
 export interface KeyHologram3DProps {
   /** Pixel size of the square 3D holographic viewport (ignored if fullBleed is true). */
@@ -46,34 +61,12 @@ export interface KeyHologram3DProps {
   className?: string;
 }
 
-const PHI = 1.61803398875;
 const UP_AXIS = new THREE.Vector3(0, 1, 0);
 
-/**
- * Exact 5D Hypercube (Penteract / 5-cube):
- *  - 2^5 = 32 vertices at (±1, ±1, ±1, ±1, ±1)
- *  - 5 * 2^4 = 80 edges connecting vertices differing in exactly 1 of the 5 dimensions.
- */
-type Vec5 = [number, number, number, number, number];
-
-const PENTERACT_VERTS: readonly Vec5[] = Array.from({ length: 32 }, (_, i): Vec5 => [
-  i & 1 ? 1 : -1,
-  i & 2 ? 1 : -1,
-  i & 4 ? 1 : -1,
-  i & 8 ? 1 : -1,
-  i & 16 ? 1 : -1,
-]);
-
-const PENTERACT_EDGES: readonly [number, number][] = (() => {
-  const edges: [number, number][] = [];
-  for (let i = 0; i < 32; i += 1) {
-    for (let bit = 0; bit < 5; bit += 1) {
-      const j = i ^ (1 << bit);
-      if (j > i) edges.push([i, j]);
-    }
-  }
-  return edges;
-})();
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 const SEED_DOME_MERIDIANS: readonly [number, number, number][] = [
   [0, 0, 0],
@@ -84,7 +77,14 @@ const SEED_DOME_MERIDIANS: readonly [number, number, number][] = [
   [-Math.PI / 3, Math.PI / 6, -Math.PI / 4],
 ];
 
-const ORGAN_CYCLE: readonly KeyOrganId[] = ["finance", "crm", "operations", "autonomy"];
+const ORGAN_CYCLE: readonly KeyOrganId[] = [
+  "finance",
+  "people",
+  "temporal",
+  "marketing",
+  "operations",
+  "governance",
+];
 
 function writeStrutMatrix(
   dummy: THREE.Object3D,
@@ -111,39 +111,109 @@ function writeStrutMatrix(
   dummy.updateMatrix();
 }
 
-function createFresnelDomeMaterial(colorHex: string, rimHex: string, baseOpacity: number): THREE.ShaderMaterial {
+function createElectricLotusMaterial(
+  colorHex: string,
+  rimHex: string,
+  baseOpacity: number,
+  speed: number,
+): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
     blending: THREE.AdditiveBlending,
     uniforms: {
+      uTime: { value: 0 },
       uColor: { value: new THREE.Color(colorHex) },
       uRimColor: { value: new THREE.Color(rimHex) },
       uOpacity: { value: baseOpacity },
+      uSpeed: { value: speed },
     },
     vertexShader: `
+      uniform float uTime;
+      uniform float uSpeed;
       varying vec3 vNormal;
       varying vec3 vViewDir;
+      varying vec3 vWorldPos;
+      varying vec2 vUv;
       void main() {
-        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vUv = uv;
+        // Subtle electromagnetic breathing ripple along the lotus field
+        float wave = sin(position.y * 6.0 - uTime * (2.6 + uSpeed * 4.0) + position.x * 4.0) * 0.012;
+        vec3 displaced = position + normal * wave;
+        vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);
         vNormal = normalize(normalMatrix * normal);
         vViewDir = normalize(-mvPos.xyz);
+        vWorldPos = displaced;
         gl_Position = projectionMatrix * mvPos;
       }
     `,
     fragmentShader: `
+      uniform float uTime;
       uniform vec3 uColor;
       uniform vec3 uRimColor;
       uniform float uOpacity;
+      uniform float uSpeed;
       varying vec3 vNormal;
       varying vec3 vViewDir;
+      varying vec3 vWorldPos;
+      varying vec2 vUv;
       void main() {
         float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
-        float fresnel = pow(1.0 - ndv, 3.2);
-        vec3 col = mix(uColor, uRimColor, fresnel);
-        float alpha = clamp(fresnel * uOpacity + 0.015, 0.0, 0.78);
-        gl_FragColor = vec4(col, alpha);
+        float fresnel = pow(1.0 - ndv, 3.6);
+        // Travelling electromagnetic plasma currents & harmonic interference shimmer
+        float t = uTime * (1.8 + abs(uSpeed) * 6.0);
+        float surgeA = sin(vWorldPos.y * 7.5 - t * 2.1 + atan(vWorldPos.z, vWorldPos.x) * 3.0);
+        float surgeB = cos(vWorldPos.x * 6.0 + vWorldPos.z * 6.0 + t * 1.6);
+        float current = pow(clamp(0.5 + 0.5 * (surgeA * 0.65 + surgeB * 0.35), 0.0, 1.0), 3.0);
+        // Very transparent glass core, surging neon-electric filaments at edges & wave crests
+        vec3 col = mix(uColor, uRimColor, clamp(fresnel * 0.7 + current * 0.6, 0.0, 1.0));
+        float alpha = clamp((fresnel * 0.68 + current * 0.32 * (0.25 + fresnel)) * uOpacity, 0.0, 0.68);
+        gl_FragColor = vec4(col * (1.05 + current * 0.85), alpha);
+      }
+    `,
+  });
+}
+
+function createElectricFilamentMaterial(
+  colorHex: string,
+  accentHex: string,
+  baseOpacity: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color(colorHex) },
+      uAccent: { value: new THREE.Color(accentHex) },
+      uOpacity: { value: baseOpacity },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vPos;
+      void main() {
+        vUv = uv;
+        vPos = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uColor;
+      uniform vec3 uAccent;
+      uniform float uOpacity;
+      varying vec2 vUv;
+      varying vec3 vPos;
+      void main() {
+        // Surging bi-directional electric pulses travelling continuously around each Lotus torus ring
+        float p1 = pow(0.5 + 0.5 * sin(vUv.x * 12.56637 - uTime * 3.8 + vPos.y * 2.2), 5.0);
+        float p2 = pow(0.5 + 0.5 * sin(vUv.x * 6.28318 + uTime * 2.4 - vPos.x * 1.8), 4.0);
+        float surge = clamp(p1 * 0.75 + p2 * 0.5, 0.0, 1.0);
+        vec3 col = mix(uColor, uAccent, surge);
+        float alpha = clamp(uOpacity * (0.32 + surge * 0.95), 0.0, 0.92);
+        gl_FragColor = vec4(col * (1.1 + surge * 1.45), alpha);
       }
     `,
   });
@@ -291,19 +361,9 @@ function VolumetricPenteract5D({
   const cylGeo = useMemo(() => new THREE.CylinderGeometry(1, 1, 1, 6, 1), []);
   const nodeGeo = useMemo(() => new THREE.SphereGeometry(1, 10, 10), []);
 
-  const { innerEdges, bridgeEdges } = useMemo(() => {
-    const inner: [number, number][] = [];
-    const bridge: [number, number][] = [];
-    for (const edge of PENTERACT_EDGES) {
-      const [i, j] = edge;
-      if ((i ^ j) === 16 || (i ^ j) === 8) {
-        bridge.push(edge);
-      } else {
-        inner.push(edge);
-      }
-    }
-    return { innerEdges: inner, bridgeEdges: bridge };
-  }, []);
+  // Exact 5D Penteract decomposition: 64 internal 4-cube edges + 16 5th-dimension bridges
+  const innerEdges = PENTERACT_INTERNAL_4CUBE_EDGES;
+  const bridgeEdges = PENTERACT_5D_BRIDGE_EDGES;
 
   const scratch = useMemo(
     () => ({
@@ -318,43 +378,23 @@ function VolumetricPenteract5D({
 
   useFrame((clockState) => {
     if (!cfg.enabled) return;
-    const t = clockState.clock.getElapsedTime() * speedMult;
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.45 : clockState.clock.getElapsedTime() * speedMult;
     const ex = explodeRef.current * explodeSpread;
-    const scale = 1 + ex * 0.42;
+    const scale = cfg.scale * (1 + ex * 0.42);
 
     const base = cfg.foldSpeed;
-    const aXW = t * base;
-    const aYV = t * (base / PHI);
-    const aZV = Math.sin(t * base * 1.24) * 0.55;
-    const aWV = t * (base / (PHI * PHI));
-
-    const cXW = Math.cos(aXW);
-    const sXW = Math.sin(aXW);
-    const cYV = Math.cos(aYV);
-    const sYV = Math.sin(aYV);
-    const cZV = Math.cos(aZV);
-    const sZV = Math.sin(aZV);
-    const cWV = Math.cos(aWV);
-    const sWV = Math.sin(aWV);
+    const angles = {
+      xw: t * base,
+      yv: t * (base / PHI),
+      zv: Math.sin(t * base * 1.24) * 0.55,
+      wv: t * (base / (PHI * PHI)),
+    };
 
     for (let i = 0; i < 32; i += 1) {
-      const [vx, vy, vz, vw, vv] = PENTERACT_VERTS[i];
-      let x = vx;
-      let y = vy;
-      let z = vz;
-      let w = vw;
-      let v = vv;
-
-      [x, w] = [x * cXW - w * sXW, x * sXW + w * cXW];
-      [y, v] = [y * cYV - v * sYV, y * sYV + v * cYV];
-      [z, v] = [z * cZV - v * sZV, z * sZV + v * cZV];
-      [w, v] = [w * cWV - v * sWV, w * sWV + v * cWV];
-
-      const p5 = 2.65 / (3.85 - v * 0.62);
-      const p4 = (1.58 * scale) / (3.15 - w * 0.56);
-      const factor = p5 * p4 * cfg.scale;
-
-      scratch.pts[i].set(x * factor, y * factor, z * factor);
+      const rot = rotateVec5(PENTERACT_VERTS[i], angles);
+      const [px, py, pz, v] = projectVec5To3D(rot, scale);
+      scratch.pts[i].set(px, py, pz);
 
       if (nodesRef.current) {
         scratch.dummy.position.copy(scratch.pts[i]);
@@ -440,6 +480,11 @@ function VolumetricPenteract5D({
   );
 }
 
+/**
+ * Volumetric Electric / Magnetic-Current Torus (Lotus of Life) Outer Dome:
+ * True 3D Horn-Torus Lotus geometry — equidistant torus meridian rings sweeping around
+ * the central vortex + ultra-transparent shimmering Fresnel electromagnetic field shell.
+ */
 function VolumetricSeedOfLifeOuterDome({
   palette,
   cfg,
@@ -452,76 +497,86 @@ function VolumetricSeedOfLifeOuterDome({
   explodeRef: React.MutableRefObject<number>;
 }) {
   const domeGroupRef = useRef<THREE.Group | null>(null);
-  const petalRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const lotusRingRefs = useRef<(THREE.Mesh | null)[]>([]);
 
-  const petalCount = Math.max(0, Math.min(12, Math.round(cfg.petalCount)));
-  const petals = useMemo(() => {
-    return Array.from({ length: petalCount }, (_, i): [number, number, number] => {
-      const a = (i * Math.PI * 2) / Math.max(1, petalCount);
-      return [Math.cos(a), 0, Math.sin(a)];
-    });
-  }, [petalCount]);
+  // True Torus / Lotus of Life: 3 * petalCount equidistant meridian circles (default 18) sweeping in 360°
+  const ringCount = Math.max(6, Math.min(24, Math.round(cfg.petalCount) * 3));
+  const lotusAngles = useMemo(() => {
+    return Array.from({ length: ringCount }, (_, i) => (i * Math.PI * 2) / ringCount);
+  }, [ringCount]);
 
-  const outerDomeMat = useMemo(
-    () => createFresnelDomeMaterial(palette.dome, palette.primary, cfg.domeOpacity),
-    [palette.dome, palette.primary, cfg.domeOpacity],
+  const outerFieldMat = useMemo(
+    () => createElectricLotusMaterial(palette.secondary, palette.dome, cfg.domeOpacity * 0.58, cfg.rotationSpeed),
+    [palette.secondary, palette.dome, cfg.domeOpacity, cfg.rotationSpeed],
   );
-  const petalGlassMat = useMemo(
-    () => createFresnelDomeMaterial(palette.secondary, palette.dome, cfg.petalOpacity),
-    [palette.secondary, palette.dome, cfg.petalOpacity],
+  const filamentMat = useMemo(
+    () => createElectricFilamentMaterial(palette.dome, palette.secondary, Math.max(0.28, cfg.petalOpacity * 1.45)),
+    [palette.dome, palette.secondary, cfg.petalOpacity],
+  );
+  const accentFilamentMat = useMemo(
+    () => createElectricFilamentMaterial(palette.primary, palette.ivory, Math.max(0.24, cfg.meridianOpacity * 1.4)),
+    [palette.primary, palette.ivory, cfg.meridianOpacity],
   );
 
   useFrame((clockState) => {
     if (!cfg.enabled) return;
-    const t = clockState.clock.getElapsedTime();
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
     const ex = explodeRef.current * explodeSpread;
 
     if (domeGroupRef.current) {
       domeGroupRef.current.rotation.y = t * cfg.rotationSpeed;
-      domeGroupRef.current.scale.setScalar(1 + ex * 0.24);
+      domeGroupRef.current.rotation.x = Math.sin(t * 0.22) * 0.14;
+      domeGroupRef.current.scale.setScalar(1 + ex * 0.26);
+      domeGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          const u = obj.material.uniforms.uTime;
+          if (u) u.value = t;
+        }
+      });
     }
 
-    const offset = cfg.petalOffset + ex * 0.34;
-    for (let i = 0; i < petals.length; i += 1) {
-      const m = petalRefs.current[i];
+    // Horn-Torus Lotus of Life offset: each meridian ring sits at radius R/2 from center,
+    // expanding gracefully outward in Exploded View like an electric lotus blooming
+    const ringOffset = cfg.radius * 0.48 * (cfg.petalOffset / 0.96) + ex * 0.36;
+    for (let i = 0; i < lotusAngles.length; i += 1) {
+      const m = lotusRingRefs.current[i];
       if (!m) continue;
-      const [px, py, pz] = petals[i];
-      m.position.set(px * offset, py, pz * offset);
+      const a = lotusAngles[i];
+      m.position.set(Math.cos(a) * ringOffset, 0, Math.sin(a) * ringOffset);
     }
   });
 
   if (!cfg.enabled) return null;
 
+  const torusMeridianRadius = cfg.radius * 0.52 * cfg.petalRadius;
+
   return (
     <group ref={domeGroupRef}>
-      <mesh material={outerDomeMat}>
+      {/* Ultra-transparent surging electromagnetic field shell */}
+      <mesh material={outerFieldMat}>
         <sphereGeometry args={[cfg.radius, 48, 48]} />
       </mesh>
 
-      {petals.map(([px, py, pz], idx) => (
+      {/* True 3D Volumetric Torus / Lotus of Life: equidistant surging electric meridian rings */}
+      {lotusAngles.map((angle, idx) => (
         <mesh
           key={idx}
           ref={(el) => {
-            petalRefs.current[idx] = el;
+            lotusRingRefs.current[idx] = el;
           }}
-          position={[px * cfg.petalOffset, py, pz * cfg.petalOffset]}
-          material={petalGlassMat}
+          position={[Math.cos(angle) * (cfg.radius * 0.48), 0, Math.sin(angle) * (cfg.radius * 0.48)]}
+          rotation={[0, -angle, Math.PI / 12]}
+          material={idx % 3 === 0 ? accentFilamentMat : filamentMat}
         >
-          <sphereGeometry args={[cfg.petalRadius, 32, 32]} />
+          <torusGeometry args={[torusMeridianRadius, 0.0075, 10, 96]} />
         </mesh>
       ))}
 
-      {SEED_DOME_MERIDIANS.map(([rx, ry, rz], idx) => (
-        <mesh key={idx} rotation={[rx, ry, rz]}>
-          <torusGeometry args={[cfg.radius, idx === 3 ? 0.015 : 0.008, 16, 128]} />
-          <meshStandardMaterial
-            color={idx === 3 ? palette.primary : palette.dome}
-            emissive={idx === 3 ? palette.primary : palette.secondary}
-            emissiveIntensity={idx === 3 ? 1.8 : 0.95}
-            transparent
-            opacity={idx === 3 ? Math.min(1, cfg.meridianOpacity * 2.5) : cfg.meridianOpacity}
-            toneMapped={false}
-          />
+      {/* Equatorial & harmonic magnetic flux framing rings */}
+      {SEED_DOME_MERIDIANS.slice(0, 4).map(([rx, ry, rz], idx) => (
+        <mesh key={idx} rotation={[rx, ry, rz]} material={idx === 3 ? accentFilamentMat : filamentMat}>
+          <torusGeometry args={[cfg.radius, idx === 3 ? 0.012 : 0.0065, 12, 128]} />
         </mesh>
       ))}
     </group>
@@ -562,13 +617,15 @@ function SacredPedestal({
   );
 }
 
-function KeySpiritScene({
+export function KeySpiritCoreGroup({
   state,
   mood,
   voiceLevel,
   outputLevel,
   exploded,
   config,
+  syncCamera = true,
+  showPedestal = true,
   onSelectOrgan,
 }: {
   state: KeyNpcState;
@@ -577,6 +634,8 @@ function KeySpiritScene({
   outputLevel: number;
   exploded: boolean;
   config: KeyAvatarConfig;
+  syncCamera?: boolean;
+  showPedestal?: boolean;
   onSelectOrgan?: (organ: KeyOrganId) => void;
 }) {
   const palette: KeyAvatarPaletteConfig = config.useCustomPalette
@@ -586,8 +645,10 @@ function KeySpiritScene({
   const hoverRootRef = useRef<THREE.Group | null>(null);
   const orbitalGroupRefs = useRef<(THREE.Group | null)[]>([]);
   const [hovered, setHovered] = useState<KeyOrganId | null>(null);
+  const [pulseSeq, setPulseSeq] = useState(0);
   const explodeRef = useRef(0);
   const pulseRef = useRef(0);
+  const lastPulseSeqRef = useRef(0);
 
   const orbitals = useMemo(() => {
     const count = Math.max(1, Math.min(6, Math.round(config.orbitals.count)));
@@ -626,13 +687,18 @@ function KeySpiritScene({
             : 1.0;
 
   useFrame((clockState, delta) => {
-    const t = clockState.clock.getElapsedTime() * speedMult;
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0 : clockState.clock.getElapsedTime() * speedMult;
     const dt = Math.min(delta, 0.05);
 
     const targetExplode = exploded ? 1 : 0;
     explodeRef.current += (targetExplode - explodeRef.current) * Math.min(1, dt * 6.5);
     const ex = explodeRef.current * config.stage.explodeSpread;
 
+    if (pulseSeq !== lastPulseSeqRef.current) {
+      lastPulseSeqRef.current = pulseSeq;
+      pulseRef.current = 1;
+    }
     if (pulseRef.current > 0.001) {
       pulseRef.current *= Math.pow(0.08, dt);
     }
@@ -659,7 +725,7 @@ function KeySpiritScene({
 
   const handleOrganClick = useCallback(
     (organ: KeyOrganId) => {
-      pulseRef.current = 1;
+      setPulseSeq((n) => n + 1);
       fireSensory(organ === "nucleus" ? "confirm" : "rune");
       onSelectOrgan?.(organ);
     },
@@ -670,13 +736,15 @@ function KeySpiritScene({
 
   return (
     <group>
-      <CameraRigSync distance={config.stage.cameraDistance} fov={config.stage.fov} />
+      {syncCamera && <CameraRigSync distance={config.stage.cameraDistance} fov={config.stage.fov} />}
       <ambientLight intensity={0.4} />
       <pointLight position={[0, 0, 0]} intensity={3.0} color={palette.core} distance={7} />
       <pointLight position={[3.6, 3.2, 4.2]} intensity={1.15} color={palette.primary} />
       <pointLight position={[-3.6, -2.2, -3.2]} intensity={0.9} color={palette.secondary} />
 
-      {config.stage.pedestalEnabled && <SacredPedestal palette={palette} y={config.stage.pedestalY} />}
+      {showPedestal && config.stage.pedestalEnabled && (
+        <SacredPedestal palette={palette} y={config.stage.pedestalY} />
+      )}
 
       <group ref={hoverRootRef}>
         <KeyholePortalEpicenter
@@ -819,7 +887,7 @@ export function KeyHologram3D({
         camera={{ position: [0, 0.35, activeConfig.stage.cameraDistance], fov: activeConfig.stage.fov }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
-        <KeySpiritScene
+        <KeySpiritCoreGroup
           state={state}
           mood={mood}
           voiceLevel={voiceLevel}

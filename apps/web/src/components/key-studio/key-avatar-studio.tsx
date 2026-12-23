@@ -727,10 +727,10 @@ export function KeyAvatarStudio() {
               <span>Reset Default</span>
             </button>
             <Link
-              href="/auth/signup"
+              href="/key-constellation"
               className="text-[11px] font-mono text-[hsl(24_95%_66%)] hover:underline"
             >
-              Preview on /auth/signup →
+              Open 360° Star-Sphere →
             </Link>
           </div>
         </aside>

@@ -14,7 +14,8 @@ describe("KeyFloatingOrbWidget", () => {
     fireEvent.pointerDown(orbBtn, { pointerId: 1, clientX: 40, clientY: 100 });
     fireEvent.pointerUp(orbBtn, { pointerId: 1, clientX: 40, clientY: 100 });
 
-    expect(screen.getByText(/Open KEY Chat & Voice/i)).toBeTruthy();
+    expect(screen.getByText(/360° Sphere/i)).toBeTruthy();
+    expect(screen.getByText(/Chat & Voice/i)).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: /explode key view/i }));
     expect(screen.getByText(/KEY · Exploded/i)).toBeTruthy();

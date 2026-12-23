@@ -7,6 +7,7 @@ import {
   Maximize2,
   MessageSquare,
   Minimize2,
+  Orbit,
   Pin,
   PinOff,
   Volume2,
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 import { KeyHologramEntity, type KeyNpcState } from "@/components/ui/key-hologram-entity";
 import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
+import { KeyCapacityConstellationLazy } from "@/components/key/key-capacity-constellation-lazy";
 import type { KeyOrganId } from "@/components/ui/key-hologram-3d";
 import {
   SPRING_PRESETS,
@@ -41,10 +43,12 @@ const ORB_SIZE = 56;
 const MARGIN = 14;
 
 const ORGAN_ROUTES: Record<Exclude<KeyOrganId, "nucleus">, { label: string; href: string }> = {
-  commerce: { label: "Commerce", href: "/app/commerce" },
-  genome: { label: "Genome", href: "/app/genome" },
-  bookings: { label: "Bookings", href: "/app/bookings" },
-  reports: { label: "Reports", href: "/app/reports" },
+  finance: { label: "Finance", href: "/app/finance" },
+  people: { label: "People & CRM", href: "/app/crm" },
+  temporal: { label: "Bookings", href: "/app/temporal-flow" },
+  marketing: { label: "Marketing", href: "/app/marketing" },
+  operations: { label: "Operations", href: "/app/operations" },
+  governance: { label: "Genome", href: "/app/genome" },
 };
 
 function clampToViewport(x: number, y: number): { x: number; y: number } {
@@ -107,6 +111,7 @@ export function KeyFloatingOrbWidget() {
   });
 
   const [open, setOpen] = useState(false);
+  const [constellationOpen, setConstellationOpen] = useState(false);
   const [exploded, setExploded] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [npcState, setNpcState] = useState<KeyNpcState>("idle");
@@ -419,21 +424,42 @@ export function KeyFloatingOrbWidget() {
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                fireSensory("confirm");
-                setOpen(false);
-                router.push("/app/key/chat");
-              }}
-              className="mt-2.5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] px-4 py-2.5 text-xs font-semibold text-white hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-orange-500/25"
-            >
-              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Open KEY Chat &amp; Voice</span>
-            </button>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  fireSensory("rune");
+                  setOpen(false);
+                  setConstellationOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[hsl(173_60%_50%/0.4)] bg-[hsl(173_60%_50%/0.12)] px-3 py-2.5 text-xs font-semibold text-[hsl(173_60%_74%)] hover:bg-[hsl(173_60%_50%/0.2)] active:scale-[0.98] transition-all"
+              >
+                <Orbit className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>360° Sphere</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  fireSensory("confirm");
+                  setOpen(false);
+                  router.push("/app/key/chat");
+                }}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] px-3 py-2.5 text-xs font-semibold text-white hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-orange-500/25"
+              >
+                <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Chat &amp; Voice</span>
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {constellationOpen && (
+        <KeyCapacityConstellationLazy
+          initialLayout="star-sphere"
+          onClose={() => setConstellationOpen(false)}
+        />
+      )}
     </>
   );
 }
