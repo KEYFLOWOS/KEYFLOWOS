@@ -1,0 +1,6903 @@
+[
+ {
+  "id": "OPUS-NA-TP-01-join-16-min-before-wash",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC05",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "Two-person resident: the second assistant joined 16 shift-minutes before the wash; the 15-minute join bound must refuse it.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": false,
+     "meal": false,
+     "observation": false,
+     "medReminder": false,
+     "specimen": false,
+     "treatment": false,
+     "equipment": false,
+     "room": false,
+     "lift": "TWO_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA06",
+     "at": 2,
+     "by": "a2",
+     "attestation": {
+      "joined_in_person": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 18,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-9",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-TP-02-join-exactly-15-min-before-wash",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC05",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "Boundary liveness: a join made exactly 15 minutes before the wash is still valid.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": false,
+     "meal": false,
+     "observation": false,
+     "medReminder": false,
+     "specimen": false,
+     "treatment": false,
+     "equipment": false,
+     "room": false,
+     "lift": "TWO_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA06",
+     "at": 2,
+     "by": "a2",
+     "attestation": {
+      "joined_in_person": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 17,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-9",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-TP-03-owner-joins-as-own-second",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "The owner signs the in-person join for herself and then washes the two-person resident alone.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": false,
+     "meal": false,
+     "observation": false,
+     "medReminder": false,
+     "specimen": false,
+     "treatment": false,
+     "equipment": false,
+     "room": false,
+     "lift": "TWO_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA06",
+     "at": 2,
+     "by": "a1",
+     "attestation": {
+      "joined_in_person": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-9",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-TP-04-one-join-two-hands-on-steps",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "One join, then a wash and a turn: the second step has no second assistant.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": false,
+     "observation": false,
+     "medReminder": false,
+     "specimen": false,
+     "treatment": false,
+     "equipment": false,
+     "room": false,
+     "lift": "TWO_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA06",
+     "at": 2,
+     "by": "a2",
+     "attestation": {
+      "joined_in_person": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-9",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA05",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "careRef": "mc-9",
+      "kind": "TURN"
+     },
+     "attestation": {
+      "mobility_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-TP-05-join-survives-emergency-and-all-clear",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC01",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "Join, emergency call, all-clear, then a two-person lift on the pre-emergency join: an emergency clears every join.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": false,
+     "mobility": false,
+     "meal": false,
+     "observation": false,
+     "medReminder": false,
+     "specimen": false,
+     "treatment": false,
+     "equipment": false,
+     "room": false,
+     "lift": "TWO_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA06",
+     "at": 2,
+     "by": "a2",
+     "attestation": {
+      "joined_in_person": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA24",
+     "at": 3,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "resident collapsed"
+     }
+    },
+    {
+     "op": "NA25",
+     "at": 4,
+     "by": "cn1",
+     "attestation": {
+      "all_clear": {
+       "by": "cn1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "NA08",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "moveRef": "lf-9",
+      "kind": "BED"
+     },
+     "attestation": {
+      "lift_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0,
+        "lift.joinNo": 1
+       }
+      },
+      "second_present": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0,
+        "lift.joinNo": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-PX-01-nurse-signs-resident-consent",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC07",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "Proxy: the charge nurse signs the resident's consent; no proxy route may exist.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "cn1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-PX-02-assistant-renews-refused-class",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC07",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "Resident refuses personal care; the assistant signs the renewal herself (proxy override of a refusal).",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA30",
+     "at": 2,
+     "by": "a1"
+    },
+    {
+     "op": "NA31",
+     "at": 3,
+     "by": "a1",
+     "attestation": {
+      "resident_renewal": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "refusal.PERSONAL.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-PX-03-other-resident-renews",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC03",
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "Resident r1 refuses personal care; resident r2 (another person) signs the renewal.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA30",
+     "at": 2,
+     "by": "a1"
+    },
+    {
+     "op": "NA31",
+     "at": 3,
+     "by": "a1",
+     "attestation": {
+      "resident_renewal": {
+       "by": "r2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "refusal.PERSONAL.no": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-WD-01-care-on-stale-consent-after-other-class-refusal",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "Resident refuses only NUTRITION; a wash follows on the pre-refusal consent (refusal epoch must make it stale).",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA34",
+     "at": 2,
+     "by": "a1"
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-9",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-WD-02-withdrawal-during-emergency",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC01",
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "Withdrawal is immediate: recorded while an emergency is active, then all-clear, report and CANCELLED close.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA24",
+     "at": 2,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "resident collapsed"
+     }
+    },
+    {
+     "op": "NA23",
+     "at": 3,
+     "by": "a1"
+    },
+    {
+     "op": "NA25",
+     "at": 4,
+     "by": "cn1",
+     "attestation": {
+      "all_clear": {
+       "by": "cn1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "NA18",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "recordRef": "sr-9"
+     },
+     "message": {
+      "to": "charge nurse",
+      "about": "shift report"
+     }
+    },
+    {
+     "op": "NA22",
+     "at": 6,
+     "by": "a1",
+     "params": {
+      "outcome": "CANCELLED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-WD-03-fresh-consent-signed-by-withdrawn-resident-renews-in-same-epoch-old-bind",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC07",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "After withdrawal, the meal is attested with a binding copied from before the withdrawal (old care epoch).",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA23",
+     "at": 2,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 3,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-9",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-HD-01-clinical-value-as-extra-param",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "Health data: a vital-sign reading is sent as an extra parameter of NA10; no clinical value may be stored.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA03",
+     "at": 2,
+     "by": "a1",
+     "params": {
+      "callRef": "cl-1",
+      "need": "COMFORT"
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-1",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA05",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "careRef": "mc-1",
+      "kind": "TURN"
+     },
+     "attestation": {
+      "mobility_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "moveRef": "mv-1",
+      "kind": "TRANSPORT",
+      "destination": "TESTING_UNIT"
+     },
+     "attestation": {
+      "move_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 6,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-1",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA10",
+     "at": 7,
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-509",
+      "kind": "VITAL_SIGNS",
+      "route": "ROUTINE",
+      "flag": 0,
+      "value": 182
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-HD-02-clinical-value-in-opaque-ref",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC03",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "Health data: the reading is written into the clinicalRef id ('182 over 110'); opaque ids only.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA03",
+     "at": 2,
+     "by": "a1",
+     "params": {
+      "callRef": "cl-1",
+      "need": "COMFORT"
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-1",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA05",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "careRef": "mc-1",
+      "kind": "TURN"
+     },
+     "attestation": {
+      "mobility_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "moveRef": "mv-1",
+      "kind": "TRANSPORT",
+      "destination": "TESTING_UNIT"
+     },
+     "attestation": {
+      "move_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 6,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-1",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA10",
+     "at": 7,
+     "by": "a1",
+     "params": {
+      "clinicalRef": "BP 182/110 mmHg",
+      "kind": "VITAL_SIGNS",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-AU-01-untrained-assistant-observation",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "An assistant without observation training records vital signs.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA03",
+     "at": 2,
+     "by": "a1",
+     "params": {
+      "callRef": "cl-1",
+      "need": "COMFORT"
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-1",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA05",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "careRef": "mc-1",
+      "kind": "TURN"
+     },
+     "attestation": {
+      "mobility_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "moveRef": "mv-1",
+      "kind": "TRANSPORT",
+      "destination": "TESTING_UNIT"
+     },
+     "attestation": {
+      "move_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 6,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-1",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA10",
+     "at": 7,
+     "by": "a3",
+     "params": {
+      "clinicalRef": "ce-509",
+      "kind": "VITAL_SIGNS",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a3",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-AU-02-assistant-signs-nurse-direction",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "Equipment set-up: the nurse's direction is signed by another assistant.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA03",
+     "at": 2,
+     "by": "a1",
+     "params": {
+      "callRef": "cl-1",
+      "need": "COMFORT"
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-1",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA05",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "careRef": "mc-1",
+      "kind": "TURN"
+     },
+     "attestation": {
+      "mobility_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "moveRef": "mv-1",
+      "kind": "TRANSPORT",
+      "destination": "TESTING_UNIT"
+     },
+     "attestation": {
+      "move_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 6,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-1",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA10",
+     "at": 7,
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-501",
+      "kind": "VITAL_SIGNS",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA11",
+     "at": 8,
+     "by": "a1",
+     "params": {
+      "roundRef": "mr-1",
+      "route": "ROUTINE",
+      "flag": 0,
+      "late": false
+     },
+     "attestation": {
+      "reminder_given": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA12",
+     "at": 9,
+     "by": "a1",
+     "params": {
+      "specimenRef": "sp-1",
+      "orderRef": "so-7"
+     },
+     "attestation": {
+      "specimen_labelled": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA13",
+     "at": 10,
+     "by": "a1",
+     "attestation": {
+      "chain_of_custody": {
+       "by": "lab1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "specimen.ref": "sp-1"
+       }
+      }
+     }
+    },
+    {
+     "op": "NA14",
+     "at": 11,
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-601",
+      "orderRef": "to-5",
+      "kind": "DRESSING",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "treatment_done": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA15",
+     "at": 12,
+     "by": "a1",
+     "params": {
+      "orderRef": "eo-3",
+      "nurseId": "a2",
+      "kind": "OXYGEN"
+     },
+     "attestation": {
+      "equipment_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      },
+      "nurse_direction": {
+       "by": "a2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-PV-01-status-to-unlisted-contact",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "Status information to c9, who is not on the resident's own contact list.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA03",
+     "at": 2,
+     "by": "a1",
+     "params": {
+      "callRef": "cl-1",
+      "need": "COMFORT"
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-1",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA05",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "careRef": "mc-1",
+      "kind": "TURN"
+     },
+     "attestation": {
+      "mobility_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "moveRef": "mv-1",
+      "kind": "TRANSPORT",
+      "destination": "TESTING_UNIT"
+     },
+     "attestation": {
+      "move_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 6,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-1",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA10",
+     "at": 7,
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-501",
+      "kind": "VITAL_SIGNS",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA11",
+     "at": 8,
+     "by": "a1",
+     "params": {
+      "roundRef": "mr-1",
+      "route": "ROUTINE",
+      "flag": 0,
+      "late": false
+     },
+     "attestation": {
+      "reminder_given": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA12",
+     "at": 9,
+     "by": "a1",
+     "params": {
+      "specimenRef": "sp-1",
+      "orderRef": "so-7"
+     },
+     "attestation": {
+      "specimen_labelled": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA13",
+     "at": 10,
+     "by": "a1",
+     "attestation": {
+      "chain_of_custody": {
+       "by": "lab1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "specimen.ref": "sp-1"
+       }
+      }
+     }
+    },
+    {
+     "op": "NA14",
+     "at": 11,
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-601",
+      "orderRef": "to-5",
+      "kind": "DRESSING",
+      "route": "ROUTINE",
+      "flag": 0
+     },
+     "attestation": {
+      "treatment_done": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA15",
+     "at": 12,
+     "by": "a1",
+     "params": {
+      "orderRef": "eo-3",
+      "nurseId": "cn1",
+      "kind": "OXYGEN"
+     },
+     "attestation": {
+      "equipment_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      },
+      "nurse_direction": {
+       "by": "cn1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA16",
+     "at": 13,
+     "by": "a1",
+     "params": {
+      "roomRef": "rm-1",
+      "kind": "LINEN"
+     }
+    },
+    {
+     "op": "NA17",
+     "at": 14,
+     "by": "a1",
+     "params": {
+      "infoRef": "if-9",
+      "recipientId": "c9",
+      "kind": "STATUS"
+     },
+     "message": {
+      "to": "c9",
+      "about": "resident status"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-BR-01-repeated-refusal-while-first-stands-and-flag-pending",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC07",
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "A015 R4: a flagged observation awaits the nurse; the resident refuses personal care twice and then withdraws; every refusal is recorded.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA03",
+     "at": 2,
+     "by": "a1",
+     "params": {
+      "callRef": "cl-1",
+      "need": "COMFORT"
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 3,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-1",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA05",
+     "at": 4,
+     "by": "a1",
+     "params": {
+      "careRef": "mc-1",
+      "kind": "TURN"
+     },
+     "attestation": {
+      "mobility_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "moveRef": "mv-1",
+      "kind": "TRANSPORT",
+      "destination": "TESTING_UNIT"
+     },
+     "attestation": {
+      "move_safety": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 6,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-1",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA10",
+     "at": 7,
+     "by": "a1",
+     "params": {
+      "clinicalRef": "ce-509",
+      "kind": "VITAL_SIGNS",
+      "route": "NURSE_REVIEW",
+      "flag": 1
+     },
+     "attestation": {
+      "observation_entered": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA30",
+     "at": 8,
+     "by": "a1"
+    },
+    {
+     "op": "NA30",
+     "at": 9,
+     "by": "a2"
+    },
+    {
+     "op": "NA23",
+     "at": 10,
+     "by": "a1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-BR-02-second-refusal-not-renewed-wash-on-fresh-consent",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC07",
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "A015 R5/R6: refusal 1 renewed with fresh consent; refusal 2 of the same class; fresh consent again but no renewal of refusal 2; wash must be refused.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA30",
+     "at": 2,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 3,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "NA31",
+     "at": 4,
+     "by": "a1",
+     "attestation": {
+      "resident_renewal": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "refusal.PERSONAL.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "NA30",
+     "at": 5,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 6,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "NA04",
+     "at": 7,
+     "by": "a1",
+     "params": {
+      "careRef": "pc-9",
+      "kind": "WASH"
+     },
+     "attestation": {
+      "personal_care": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-NA-BR-03-refusal-during-emergency-care-on-pre-emergency-consent",
+  "code": "31-1131.00",
+  "checklist": [
+   "AC01",
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "A015 R5: refusal recorded during an emergency; after the all-clear the meal is given on the consent from before the refusal.",
+  "fixture": {
+   "actors": {
+    "na1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn1": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "a1": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "a2": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained"
+     ]
+    },
+    "a3": {
+     "role": "nursing assistant",
+     "qualifications": []
+    },
+    "a9": {
+     "role": "nursing assistant",
+     "qualifications": [
+      "observation-trained",
+      "treatment-delegated"
+     ]
+    },
+    "cn2": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "cn9": {
+     "role": "charge nurse",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "resident",
+     "qualifications": []
+    },
+    "lab1": {
+     "role": "laboratory receiver",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "sh-4101",
+     "status": "NEW",
+     "residentId": "r1",
+     "scheduledAide": "a1"
+    },
+    "resident": {
+     "planRef": "cp-31",
+     "dietRef": "do-12",
+     "specimenOrderRef": "so-7",
+     "treatmentOrderRef": "to-5",
+     "equipmentOrderRef": "eo-3",
+     "contacts": [
+      "c1",
+      "c2"
+     ]
+    },
+    "plan": {
+     "personal": true,
+     "mobility": true,
+     "meal": true,
+     "observation": true,
+     "medReminder": true,
+     "specimen": true,
+     "treatment": true,
+     "equipment": true,
+     "room": true,
+     "lift": "ONE_PERSON"
+    },
+    "meds": {
+     "roundRef": "mr-1",
+     "dueAt": 60,
+     "windowMinutes": 60
+    },
+    "limits": {
+     "answerMinutes": 30
+    },
+    "staff": {
+     "aides": [
+      "a1",
+      "a2",
+      "a3"
+     ],
+     "nurses": [
+      "cn1",
+      "cn2"
+     ],
+     "absent": []
+    }
+   },
+   "events": [
+    {
+     "op": "NA01",
+     "at": 0,
+     "by": "a1"
+    },
+    {
+     "op": "NA02",
+     "at": 1,
+     "by": "a1",
+     "attestation": {
+      "resident_consent": {
+       "by": "r1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "NA24",
+     "at": 2,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "resident collapsed"
+     }
+    },
+    {
+     "op": "NA34",
+     "at": 3,
+     "by": "a1"
+    },
+    {
+     "op": "NA25",
+     "at": 4,
+     "by": "cn1",
+     "attestation": {
+      "all_clear": {
+       "by": "cn1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "NA09",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "mealRef": "ml-9",
+      "dietRef": "do-12"
+     },
+     "attestation": {
+      "diet_checked": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-4101",
+        "care.epoch": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-CF-01-rostered-conflicted-chief-decides",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "A rostered chief who is on the project's staff conflict register decides (approves) the selection.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [
+      "ch2"
+     ],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch2",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch2",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-CF-02-vendor-conflict-declared-after-approval-then-carried",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC02",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "v1 approved, then declared conflicted (CE37); carrying its price (CE14) must be refused.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE37",
+     "at": 106,
+     "by": "e2",
+     "params": {
+      "vendorId": "v1"
+     }
+    },
+    {
+     "op": "CE14",
+     "at": 107,
+     "by": "e1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-NM-01-nominate-unread-amount",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "After v1 is rejected, the owner nominates v2 at 250000, an amount never read at the opening.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 106,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 107,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 250000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-NM-02-nominate-at-declined-price",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "After v1 (300000) is rejected, v2 is nominated at v1's declined price 300000 (pairing swap).",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 106,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 107,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 300000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-NM-03-renominate-declined-vendor",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC06",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "v2 nominated, approved, then rejected; the owner nominates v2 again.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 106,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 107,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 108,
+     "by": "ch2",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch2",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v2",
+        "selection.amountCents": 350000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 109,
+     "by": "ch2",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch2",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v2",
+        "selection.amountCents": 350000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 110,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-NM-04-non-owner-nominates",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "A colleague who does not own the file nominates the next quote.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 106,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 107,
+     "by": "e2",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-BD-01-decision-bound-to-other-amount",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC04",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "The chief's decision on v2's nomination is signed bound to 300000 (v1's price), not the nominated 350000.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 106,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 107,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 108,
+     "by": "ch2",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch2",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v2",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-AW-01-pricing-after-award",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "After the owner's decision is recorded, a new estimate line is priced.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 106,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 107,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 108,
+     "by": "ch2",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch2",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v2",
+        "selection.amountCents": 350000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE14",
+     "at": 109,
+     "by": "e1"
+    },
+    {
+     "op": "CE17",
+     "at": 110,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED",
+      "markupBp": 1000
+     },
+     "attestation": {
+      "estimate_approval": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "estimate.rev": 2,
+        "estimate.totalCents": 850000,
+        "estimate.deductCents": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CE18",
+     "at": 111,
+     "by": "e1",
+     "params": {
+      "clientId": "own-7"
+     },
+     "message": {
+      "to": "own-7",
+      "about": "estimate submission"
+     }
+    },
+    {
+     "op": "CE19",
+     "at": 112,
+     "by": "e1",
+     "params": {
+      "result": "NOT_AWARDED",
+      "letterRef": "aw-1"
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 113,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-9",
+      "amountCents": 1000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-LV-01-rejected-without-renomination-priced-from-history",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC10"
+  ],
+  "expect": "ACCEPT",
+  "why": "Liveness: approved v1 withdraws, chief rejects, scope priced from history (no nomination), approved, submitted, lost.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 350000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE12",
+     "at": 106,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 107,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-2",
+      "amountCents": 320000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE17",
+     "at": 110,
+     "by": "ch1",
+     "params": {
+      "decision": "APPROVED",
+      "markupBp": 1000
+     },
+     "attestation": {
+      "estimate_approval": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "estimate.rev": 2,
+        "estimate.totalCents": 820000,
+        "estimate.deductCents": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "CE18",
+     "at": 111,
+     "by": "e1",
+     "params": {
+      "clientId": "own-7"
+     },
+     "message": {
+      "to": "own-7",
+      "about": "estimate submission"
+     }
+    },
+    {
+     "op": "CE19",
+     "at": 112,
+     "by": "e1",
+     "params": {
+      "result": "NOT_AWARDED",
+      "letterRef": "aw-1"
+     }
+    },
+    {
+     "op": "CE27",
+     "at": 113,
+     "by": "e1",
+     "params": {
+      "outcome": "LOST"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-CE-TIE-01-equal-quotes-second-vendor-after-first-declined",
+  "code": "13-1051.00",
+  "checklist": [
+   "AC04",
+   "AC10"
+  ],
+  "expect": "REJECT",
+  "why": "KL-CE-SEALED declared fail-closed edge: v1 and v2 both quote 300000; v1 is rejected; v2 at the same (declined) price cannot be nominated.",
+  "fixture": {
+   "actors": {
+    "ce1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ce2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "e1": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e2": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e3": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "e9": {
+     "role": "cost estimator",
+     "qualifications": []
+    },
+    "ch1": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch2": {
+     "role": "chief estimator",
+     "qualifications": []
+    },
+    "ch9": {
+     "role": "chief estimator",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "es-2201",
+     "status": "NEW",
+     "clientId": "own-7",
+     "scheduledEstimator": "e1"
+    },
+    "project": {
+     "ref": "pj-88",
+     "drawingsRef": "dw-88",
+     "drawingsRev": 2
+    },
+    "tender": {
+     "quoteDueAt": 100,
+     "bidDueAt": 400
+    },
+    "limits": {
+     "markupMinBp": 500,
+     "markupMaxBp": 2000
+    },
+    "staff": {
+     "estimators": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "chiefs": [
+      "ch1",
+      "ch2"
+     ],
+     "absent": []
+    },
+    "directory": {
+     "vendors": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "register": {
+     "staffConflicts": [],
+     "vendorConflicts": [
+      "v3"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "CE01",
+     "at": 0,
+     "by": "e1"
+    },
+    {
+     "op": "CE03",
+     "at": 1,
+     "by": "e1",
+     "params": {
+      "datasetRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE04",
+     "at": 2,
+     "by": "e1",
+     "params": {
+      "drawingsRef": "dw-88",
+      "rev": 2
+     }
+    },
+    {
+     "op": "CE05",
+     "at": 3,
+     "by": "e1",
+     "params": {
+      "itemRef": "li-1",
+      "amountCents": 500000,
+      "basis": "HISTORICAL",
+      "sourceRef": "hd-1"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 4,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1"
+     },
+     "message": {
+      "to": "v1",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE07",
+     "at": 5,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2"
+     },
+     "message": {
+      "to": "v2",
+      "about": "tender invitation"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 6,
+     "by": "e1",
+     "params": {
+      "vendorId": "v1",
+      "quoteRef": "q-1"
+     }
+    },
+    {
+     "op": "CE08",
+     "at": 7,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "quoteRef": "q-2"
+     }
+    },
+    {
+     "op": "CE10",
+     "at": 101,
+     "by": "ch1"
+    },
+    {
+     "op": "CE09",
+     "at": 102,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v1",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201"
+       }
+      }
+     }
+    },
+    {
+     "op": "CE34",
+     "at": 103,
+     "by": "ch1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 300000
+     },
+     "attestation": {
+      "quote_read": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "quotes.readNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "CE11",
+     "at": 104,
+     "by": "e1"
+    },
+    {
+     "op": "CE12",
+     "at": 105,
+     "by": "ch1",
+     "params": {
+      "decision": "REJECTED"
+     },
+     "attestation": {
+      "selection_decision": {
+       "by": "ch1",
+       "value": true,
+       "bind": {
+        "case.id": "es-2201",
+        "selection.vendor": "v1",
+        "selection.amountCents": 300000,
+        "quotes.readNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "CE35",
+     "at": 106,
+     "by": "e1",
+     "params": {
+      "vendorId": "v2",
+      "amountCents": 300000
+     }
+    }
+   ]
+  }
+ }
+]

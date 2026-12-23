@@ -22,16 +22,16 @@
 | `v3_withCatalogues` | `NOT_COUNTED` | — | — | Needs D5 delta dossiers + passing second key | `state/ATLAS-STATE.json` |
 
 <!-- LC-LIVE:BEGIN:ATLAS-STATE -->
-### Live Workforce Atlas Telemetry (`state/ATLAS-STATE.json`, sha `5379dba1b7fd`, auto-synced by `tools/lc_sync.py`) `[PROVEN]`
-- **Replay integrity:** `657` (latest: `CL-ADMIT-20261223-A631-r1.json`) ledgers replayed in `ledgers/MANIFEST.json`; `checks.ok = true` (`0` errors).
-- **Depth-certified IDs (`29`):** `11-1011.00`, `11-1021.00`, `11-1031.00`, `11-2011.00`, `11-2021.00`, `11-2022.00`, `11-2032.00`, `11-2033.00`, `11-3012.00`, `11-9111.00`, `13-1041.00`, `13-1041.07`, `13-2011.00`, `29-1123.00`, `29-1141.00`, `29-2061.00`, `29-2072.00`, `31-1121.00`, `31-1122.00`, `31-9092.00`, `43-3021.00`, `43-3031.00`, `43-4051.00`, `43-4161.00`, `43-4171.00`, `43-5032.00`, `43-5071.00`, `43-6013.00`, `53-7065.00`.
+### Live Workforce Atlas Telemetry (`state/ATLAS-STATE.json`, sha `b25bc7895a2c`, auto-synced by `tools/lc_sync.py`) `[PROVEN]`
+- **Replay integrity:** `658` (latest: `CL-ADMIT-20261223-A632-r1.json`) ledgers replayed in `ledgers/MANIFEST.json`; `checks.ok = true` (`0` errors).
+- **Depth-certified IDs (`31`):** `11-1011.00`, `11-1021.00`, `11-1031.00`, `11-2011.00`, `11-2021.00`, `11-2022.00`, `11-2032.00`, `11-2033.00`, `11-3012.00`, `11-9111.00`, `13-1041.00`, `13-1041.07`, `13-1051.00`, `13-2011.00`, `29-1123.00`, `29-1141.00`, `29-2061.00`, `29-2072.00`, `31-1121.00`, `31-1122.00`, `31-1131.00`, `31-9092.00`, `43-3021.00`, `43-3031.00`, `43-4051.00`, `43-4161.00`, `43-4171.00`, `43-5032.00`, `43-5071.00`, `43-6013.00`, `53-7065.00`.
 - **Depth-frozen IDs (`LC-D28`, `1`):** `49-9098.00` (CG-FREEZE-20261210-A016-r1).
 
 | Metric | Covered | Denominator | Percent | Live Status | Source |
 |---|---:|---:|---:|---|---|
-| `v1` Breadth | `710` | `2,211` | `32.1122%` | Breadth preserved; baseline `134` + post-baseline `576` | `state/ATLAS-STATE.json` |
-| `v2_withPairedNames` | `1165` | `2,666` | `43.6984%` | `455` paired names covered / `0` pending | `state/ATLAS-STATE.json` |
-| **`v1_depthCertified` (LC-D14 Headline)** | **`29`** | **`2,211`** | **`1.3116%`** | **`681` admitted depth-pending · `1` depth-frozen (`LC-D28`)** | `state/ATLAS-STATE.json` |
+| `v1` Breadth | `711` | `2,211` | `32.1574%` | Breadth preserved; baseline `134` + post-baseline `577` | `state/ATLAS-STATE.json` |
+| `v2_withPairedNames` | `1166` | `2,666` | `43.7359%` | `455` paired names covered / `0` pending | `state/ATLAS-STATE.json` |
+| **`v1_depthCertified` (LC-D14 Headline)** | **`31`** | **`2,211`** | **`1.4021%`** | **`680` admitted depth-pending · `1` depth-frozen (`LC-D28`)** | `state/ATLAS-STATE.json` |
 <!-- LC-LIVE:END:ATLAS-STATE -->
 
 ### Active Depth Standard & Work Model (`LC-D14`, `LC-D15`, `LC-D8`, `LC-D18`) `[LC]`

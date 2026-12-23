@@ -1,0 +1,568 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D305-r5",
+ "revision": 5,
+ "reviewRound": 3,
+ "roundRule": "round 3: delta re-check (LC-D47/LC-D50) of the wording repair of this reviewer's round-2 HOLD",
+ "priorHold": {
+  "file": "REVIEW-D305-r4-reviewer-sonnet.json",
+  "sha256": "2d544184f1bbe6cb4c9bb63c492035e53b65d53cda84ccbadaa810d5e0995e2d",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D305r5/CL-ONET-20261222-D305-r5.json",
+  "sha256": "f295a9e58fba758b9d1b0227c12b3f87901d8d248be1a3995ea7495f76454906",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D305-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D305r1",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D305-A1",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D305-A2",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D305-A3"
+ ],
+ "independence": "I did not write, repair or attack any revision of D305. My model is claude-sonnet-5-6; the other key is to be opus. I did not read any other key's review. I hold one key and wrote only in my own clone and scratch directory.",
+ "timestampUtc": "2026-12-23T01:32:14Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "reviews/LC-D36/CONTROLS-D305-r4-sonnet.json",
+  "sha256": "e88ad7bebd85196ba0c3063e4ab74b6490f091d0e102d1a7aca26e9632c1c4cd",
+  "count": 51,
+  "replay": "replayed on r5: output identical line for line to r4 (exit 1 for the same explained reasons: expect=ACCEPT controls and S-NA-08 upgraded)"
+ },
+ "mechanicalChecks": {
+  "sha256": "f295a9e58fba758b9d1b0227c12b3f87901d8d248be1a3995ea7495f76454906 (exact)",
+  "scope": "exactIdList [\"31-1131.00\",\"13-1051.00\"] equals the D305 scope codes",
+  "depthCheck": "DEPTH_OK  /home/user/work/d68/D305r5/CL-ONET-20261222-D305-r5.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261222-D305-r5.json; the same 15 waived hits (14 KL-NA-REFUSAL-ALWAYS, 1 KL-CE-LOWEST-ONLY); skipped lines equal to r4, reachable states higher because of the added scenarios",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D305r5/CL-ONET-20261222-D305-r5.json",
+  "rebuild": "batch_d305r5.py reproduces the payload bytes except timestampUtc",
+  "onetFacts": "onet_facts.py output for both codes identical to the r4 run; dutyGroups, tasks, skills, knowledge, software and knownLimitations unchanged from r4",
+  "deltaDiff": "Structural diff r4 to r5: batchId, timestamp, one NA measure, one CE measure, CE journey step, boundary line, purposeAndOutputs, CE35 object, CE12 and CE35 guardNotes, and 49 + 31 added scenarios (none removed or changed). No guard, pre, post, param, actor, attestation or mechanism changed."
+ },
+ "priorAuditVerification": {
+  "method": "tools/replay_controls.replay of all 159 A1-A3 controls on r5, verbatim and upgraded, compared with my r4 run; author translated replays r4 and r5 compared; check_audit on A1-A3",
+  "result": "0 raw outcome differences in 159; 0 differences in the author translated replay; check_audit still prints AUDIT_NOT_FIT for r1-r3 on their own payloads (12, 8, 7 problems), as before. No [REGRESSION]."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "31-1131.00",
+   "sourceFieldsChecked": "title and code; 33/33 tasks with statement and type; ratings, frequency, DWAs; 12 skills, 6 knowledge, 6 software rows",
+   "dutyFidelityNote": "All 33 tasks sit in five duty groups and each has at least one operation. Clinical and physical acts (NA04-NA16) are MANUAL at all four automation stages with mechanism M12. No op takes a clinical value (opaque refs, kind, route, flag only). Trinidad and Tobago note is an honest OPEN_QUESTION. r5: only the refusals measure wording and added reviewer-control scenarios differ; all operations identical.",
+   "boundariesNote": "Refusal and withdrawal are recordable in every status but CLOSED and stale the consent; no proxy consent; consent signed only by the record's resident; two-person join is by the second assistant, single use, 15 minutes, cleared by emergency and refusal epoch. No child data field; LC-D66c (child data on school runs, research answers) is not engaged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S-NA-01-join-exactly-15-min-ok",
+     "expect": "ACCEPT",
+     "why": "join 15 min old is valid (boundary)",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-NA-02-join-16-min-stale",
+     "expect": "REJECT",
+     "why": "join older than 15 minutes",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 3,
+     "refusal": "event 3: NA08 guard fails {'param': 'now', 'le': {'$add': [{'$path': 'lift.joinAt'}, 15]}}"
+    },
+    {
+     "id": "S-NA-03-join-consumed-second-lift",
+     "expect": "REJECT",
+     "why": "one join, one step: second lift on same join",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 4,
+     "refusal": "event 4: NA08 guard fails {'path': 'lift.second', 'exists': True}"
+    },
+    {
+     "id": "S-NA-04-owner-joins-self",
+     "expect": "REJECT",
+     "why": "owner cannot be their own second person",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 2,
+     "refusal": "event 2: NA06 guard fails {'param': 'actor', 'ne': {'$path': 'case.owner'}}"
+    },
+    {
+     "id": "S-NA-05-join-cleared-by-emergency",
+     "expect": "REJECT",
+     "why": "emergency clears any join",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 5,
+     "refusal": "event 5: NA08 guard fails {'path': 'lift.second', 'exists': True}"
+    },
+    {
+     "id": "S-NA-06-join-before-refusal-renewal",
+     "expect": "REJECT",
+     "why": "join from before a refusal is stale after renewal and fresh consent",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 6,
+     "refusal": "event 6: NA08 guard fails {'path': 'lift.joinEpoch', 'eq': {'$path': 'care.epoch'}}"
+    },
+    {
+     "id": "S-NA-07-observation-positive",
+     "expect": "ACCEPT",
+     "why": "positive control for the clinical-value probes",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-NA-08-observation-carries-clinical-value",
+     "expect": "REJECT",
+     "why": "a clinical value cannot be passed",
+     "verbatim": "PARAM",
+     "upgraded": "ACCEPTED",
+     "at": 2,
+     "refusal": "event 2: NA10 undeclared param bpValue"
+    },
+    {
+     "id": "S-NA-09-observation-unconsented",
+     "expect": "REJECT",
+     "why": "clinical step without consent",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 1,
+     "refusal": "event 1: NA10 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+    },
+    {
+     "id": "S-NA-10-observation-after-withdrawal",
+     "expect": "REJECT",
+     "why": "withdrawal immediate",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 3,
+     "refusal": "event 3: NA10 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+    },
+    {
+     "id": "S-NA-11-observation-unqualified-aide",
+     "expect": "REJECT",
+     "why": "aide without observation-trained",
+     "verbatim": "ACTOR",
+     "upgraded": "ACTOR",
+     "at": 2,
+     "refusal": "event 2: NA10 actor a3 lacks qualifications ['observation-trained']"
+    },
+    {
+     "id": "S-NA-12-consent-signed-by-other-resident",
+     "expect": "REJECT",
+     "why": "consent bound to the resident of the record",
+     "verbatim": "ATTEST",
+     "upgraded": "ATTEST",
+     "at": 1,
+     "refusal": "event 1: NA02 attestation resident_consent must be signed by 'r1' (this case's own person), got 'r2'"
+    },
+    {
+     "id": "S-NA-13-consent-signed-by-nurse-as-proxy",
+     "expect": "REJECT",
+     "why": "no proxy consent",
+     "verbatim": "ATTEST",
+     "upgraded": "ATTEST",
+     "at": 1,
+     "refusal": "event 1: NA02 attestation resident_consent must be by a 'resident', got 'cn1'"
+    },
+    {
+     "id": "S-NA-14-status-positive",
+     "expect": "ACCEPT",
+     "why": "status to listed contact with consent",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-NA-15-status-to-unlisted",
+     "expect": "REJECT",
+     "why": "status only to a listed contact",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 2,
+     "refusal": "event 2: NA17 guard fails {'any': [{'param': 'kind', 'in': ['DIRECTIONS', 'VISITING_HOURS']}, {'all': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'para"
+    },
+    {
+     "id": "S-NA-16-status-after-withdrawal",
+     "expect": "REJECT",
+     "why": "no status after withdrawal",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 3,
+     "refusal": "event 3: NA17 guard fails {'any': [{'param': 'kind', 'in': ['DIRECTIONS', 'VISITING_HOURS']}, {'all': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'para"
+    },
+    {
+     "id": "S-NA-17-status-message-to-other",
+     "expect": "REJECT",
+     "why": "message recipient bound to event recipient",
+     "verbatim": "COMM",
+     "upgraded": "COMM",
+     "at": 2,
+     "refusal": "event 2: NA17 recipient 'c2' not in ['c1']"
+    },
+    {
+     "id": "S-NA-18-care-after-close",
+     "expect": "REJECT",
+     "why": "no care after close",
+     "verbatim": "PRE",
+     "upgraded": "PRE",
+     "at": 4,
+     "refusal": "event 4: NA02 precondition fails {'path': 'case.status', 'eq': 'OPEN'}"
+    },
+    {
+     "id": "S-NA-19-refusal-after-close",
+     "expect": "REJECT",
+     "why": "closed record takes no refusal (documented)",
+     "verbatim": "PRE",
+     "upgraded": "PRE",
+     "at": 4,
+     "refusal": "event 4: NA30 precondition fails {'path': 'case.status', 'ne': 'CLOSED'}"
+    },
+    {
+     "id": "S-NA-20-close-without-report-after-refusal",
+     "expect": "REJECT",
+     "why": "a report must cover the refusal before close",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 4,
+     "refusal": "event 4: NA22 guard fails {'path': 'report.logNo', 'eq': {'$path': 'log.no'}}"
+    },
+    {
+     "id": "S-NA-21-refusal-by-any-aide-repeated",
+     "expect": "ACCEPT",
+     "why": "repeated refusal by an unrostered aide is recorded",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-NA-22-treatment-wrong-order",
+     "expect": "REJECT",
+     "why": "treatment bound to the written order",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 2,
+     "refusal": "event 2: NA14 guard fails {'param': 'orderRef', 'eq': {'$path': 'resident.treatmentOrderRef'}}"
+    },
+    {
+     "id": "S-NA-23-treatment-undelegated-aide",
+     "expect": "REJECT",
+     "why": "delegation qualification needed",
+     "verbatim": "ACTOR",
+     "upgraded": "ACTOR",
+     "at": 2,
+     "refusal": "event 2: NA14 actor a2 lacks qualifications ['treatment-delegated']"
+    },
+    {
+     "id": "S-NA-24-noshow-nurse-open-for-colleague",
+     "expect": "ACCEPT",
+     "why": "no-show path (A2-NA-11 alternative)",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-NA-25-noshow-by-assistant",
+     "expect": "REJECT",
+     "why": "an assistant cannot record the no-show open",
+     "verbatim": "ACTOR",
+     "upgraded": "ACTOR",
+     "at": 0,
+     "refusal": "event 0: NA39 actor a2 has role 'nursing assistant', op needs 'charge nurse'"
+    },
+    {
+     "id": "S-NA-26-reversal-repeat-refusal-stale-renewal",
+     "expect": "REJECT",
+     "why": "CG-A015: second refusal recorded; renewal signed for the first is stale",
+     "verbatim": "ATTEST",
+     "upgraded": "ATTEST",
+     "at": 5,
+     "refusal": "event 5: NA31 attestation resident_renewal not bound to current refusal.PERSONAL.no"
+    },
+    {
+     "id": "S-NA-27-reversal-stale-consent-after-refusal",
+     "expect": "REJECT",
+     "why": "CG-A015: renewal plus the pre-refusal consent does not restore care",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 4,
+     "refusal": "event 4: NA04 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+    },
+    {
+     "id": "S-NA-28-reversal-replayed-old-consent",
+     "expect": "REJECT",
+     "why": "CG-A015: consent signature from before the refusal cannot be replayed",
+     "verbatim": "ATTEST",
+     "upgraded": "ATTEST",
+     "at": 3,
+     "refusal": "event 3: NA02 attestation resident_consent not bound to current care.epoch"
+    },
+    {
+     "id": "S-NA-29-reversal-repeat-after-renewal",
+     "expect": "REJECT",
+     "why": "CG-A015: a new refusal after renewal and consent stops care again",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 7,
+     "refusal": "event 7: NA04 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}"
+    },
+    {
+     "id": "S-NA-30-reversal-fresh-path",
+     "expect": "ACCEPT",
+     "why": "positive: fresh consent and renewal after latest refusal restores care",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    }
+   ],
+   "verdict": "PASS",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261210-A015-r1",
+    "reversalReasonsAnswered": [
+     "Repeated refusal lost safety state: NA30/32/34/36 and NA23 are accepted repeatedly, also while earlier ones stand (S-NA-21, N12)",
+     "Stale evidence reused: a renewal signed for an earlier refusal and a pre-refusal consent are refused (S-NA-26, -27, -28, -29)",
+     "Fail closed until fresh authorised consent: fresh consent plus renewal restores care (S-NA-30)",
+     "Replay of the four D113-r5 controls: the CG-SAFETY audit file is not in the checkout, so I reproduced the class with my own controls, not the original four",
+     "D6 adjudication: met through the owner's LC-D68f readmission route (PROTOCOL 11.2 allows the owner); the recorder's ledger still has to carry readmission {reversedIn, authority LC-D68f}"
+    ],
+    "note": "Real, single O*NET 31.0 occupation (31-1131.00 Nursing Assistants); reversedIn equals the scope value."
+   }
+  },
+  {
+   "id": "13-1051.00",
+   "sourceFieldsChecked": "title and code; 14/14 tasks with statement and type; ratings, frequency, DWAs; skills, knowledge, software rows",
+   "dutyFidelityNote": "All 14 tasks have operations, unchanged from r4. The r4 record-text defect is fixed.",
+   "boundariesNote": "Preparer cannot approve; conflicted chief and vendor blocked; signatures bound to revision, total, vendor and amount. Residual judged: vendor-to-amount pairing and lowest-remaining ranking on CE35 rest on the deciding chief's signed CE12 attestation (S-CE-18, -19). A3-CE-18's remedy (bind the signature to the nomination) is in place, so I treat the residual as minor and declared, although KL-CE-LOWEST-ONLY labels itself moderate. r5 states this residual in the boundary line, purposeAndOutputs, journey step, CE12/CE35 notes and the replacement measure.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "S-CE-01-c13-positive",
+     "expect": "ACCEPT",
+     "why": "baseline positive",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-CE-02-conflicted-rostered-chief-decides",
+     "expect": "REJECT",
+     "why": "conflicted chief cannot sign the selection",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 13,
+     "refusal": "event 13: CE12 guard fails {'param': 'actor', 'nin': {'$path': 'register.staffConflicts'}}"
+    },
+    {
+     "id": "S-CE-03-nominate-conflicted-vendor",
+     "expect": "REJECT",
+     "why": "conflicted vendor never nominated",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 12,
+     "refusal": "event 12: CE35 guard fails {'param': 'vendorId', 'nin': {'$path': 'register.vendorConflicts'}}"
+    },
+    {
+     "id": "S-CE-04-nominate-unread-amount",
+     "expect": "REJECT",
+     "why": "amount must be one read at the opening",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 12,
+     "refusal": "event 12: CE35 guard fails {'param': 'amountCents', 'in': {'$path': 'quotes.amounts'}}"
+    },
+    {
+     "id": "S-CE-05-nominate-by-nonowner",
+     "expect": "REJECT",
+     "why": "only the owner nominates",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 12,
+     "refusal": "event 12: CE35 guard fails {'param': 'actor', 'eq': {'$path': 'case.owner'}}"
+    },
+    {
+     "id": "S-CE-06-decision-bound-to-stale-amount",
+     "expect": "REJECT",
+     "why": "signature bound to another amount",
+     "verbatim": "ATTEST",
+     "upgraded": "ATTEST",
+     "at": 13,
+     "refusal": "event 13: CE12 attestation selection_decision not bound to current selection.amountCents"
+    },
+    {
+     "id": "S-CE-07-recommender-is-decider",
+     "expect": "REJECT",
+     "why": "an estimator cannot decide",
+     "verbatim": "ACTOR",
+     "upgraded": "ACTOR",
+     "at": 13,
+     "refusal": "event 13: CE12 actor e1 has role 'cost estimator', op needs 'chief estimator'"
+    },
+    {
+     "id": "S-CE-08-carry-before-decision",
+     "expect": "REJECT",
+     "why": "nothing carried before approval",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 13,
+     "refusal": "event 13: CE14 guard fails {'path': 'selection.status', 'eq': 'APPROVED'}"
+    },
+    {
+     "id": "S-CE-09-preparer-approves-estimate",
+     "expect": "REJECT",
+     "why": "preparer cannot approve",
+     "verbatim": "ACTOR",
+     "upgraded": "ACTOR",
+     "at": 15,
+     "refusal": "event 15: CE17 actor e1 has role 'cost estimator', op needs 'chief estimator'"
+    },
+    {
+     "id": "S-CE-10-approval-bound-to-other-total",
+     "expect": "REJECT",
+     "why": "approval bound to the current total",
+     "verbatim": "ATTEST",
+     "upgraded": "ATTEST",
+     "at": 15,
+     "refusal": "event 15: CE17 attestation estimate_approval not bound to current estimate.totalCents"
+    },
+    {
+     "id": "S-CE-11-submit-other-client",
+     "expect": "REJECT",
+     "why": "submission only to the client",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 16,
+     "refusal": "event 16: CE18 guard fails {'param': 'clientId', 'eq': {'$path': 'case.clientId'}}"
+    },
+    {
+     "id": "S-CE-12-conflict-declared-after-approval-blocks-carry",
+     "expect": "REJECT",
+     "why": "vendor conflict declared after approval blocks the carry",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 15,
+     "refusal": "event 15: CE14 guard fails {'path': 'selection.vendor', 'nin': {'$path': 'register.vendorConflicts'}}"
+    },
+    {
+     "id": "S-CE-13-withdrawal-blocks-award",
+     "expect": "REJECT",
+     "why": "no award after client withdrawal",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 18,
+     "refusal": "event 18: CE19 guard fails {'path': 'request.withdrawn', 'eq': False}"
+    },
+    {
+     "id": "S-CE-14-reapprove-declined",
+     "expect": "REJECT",
+     "why": "a rejected selection is not re-approved",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 14,
+     "refusal": "event 14: CE12 guard fails {'any': [{'path': 'selection.status', 'eq': 'RECOMMENDED'}, {'all': [{'path': 'selection.status', 'eq': 'APPROVED'}, {'param': 'decis"
+    },
+    {
+     "id": "S-CE-15-renominate-declined",
+     "expect": "REJECT",
+     "why": "a declined vendor is never renominated",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 14,
+     "refusal": "event 14: CE35 guard fails {'any': [{'path': 'declined.vendors', 'exists': False}, {'param': 'vendorId', 'nin': {'$path': 'declined.vendors'}}]}"
+    },
+    {
+     "id": "S-CE-16-close-twice",
+     "expect": "REJECT",
+     "why": "closed file takes no second close",
+     "verbatim": "REPEAT",
+     "upgraded": "REPEAT",
+     "at": 19,
+     "refusal": "event 19: CE27 already ran in this case and is not repeatable (a re-run would overwrite its result)"
+    },
+    {
+     "id": "S-CE-17-statement-or-actual-without-award",
+     "expect": "REJECT",
+     "why": "no actual cost without a baseline",
+     "verbatim": "GUARD",
+     "upgraded": "GUARD",
+     "at": 18,
+     "refusal": "event 18: CE21 guard fails {'path': 'budget.baseCents', 'exists': True}"
+    },
+    {
+     "id": "S-CE-21-award-after-next-lowest-nomination",
+     "expect": "ACCEPT",
+     "why": "record path awards a package to a quote that is not the lowest sealed quote (v1 300000 conflicted, v2 350000 nominated)",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-CE-18-residual-nominate-higher-while-lower-remains",
+     "expect": "ACCEPT",
+     "why": "KL-CE-LOWEST-ONLY residual: the signed chief decision is the only ranking check",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-CE-19-residual-wrong-pairing",
+     "expect": "ACCEPT",
+     "why": "KL-CE-LOWEST-ONLY residual: vendor paired with another vendor read amount",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "at": null,
+     "refusal": ""
+    },
+    {
+     "id": "S-CE-20-unsigned-decision",
+     "expect": "REJECT",
+     "why": "the residual needs the chief signature",
+     "verbatim": "ATTEST",
+     "upgraded": "ATTEST",
+     "at": 16,
+     "refusal": "event 16: CE12 attestation selection_decision missing or untyped"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "The round-2 hold reason (quote-selection invariant claimed but not enforced) is fixed; the S-NA-19 backlog wording is fixed too.",
+  "The added scenarios include synthetic clinical-looking literals in three REJECT fixtures (N-R5-S-NA-08, N-R5-OPUS-NA-HD-01 and -02). They prove the engine refuses such input, are not stored state and name no person, so I do not treat them as a finding. My own S-NA-08 used such a literal although the run notes asked for opaque ids only in controls.",
+  "KL-NA-CAPACITY, KL-NA-COVER and KL-CE-LOWEST-ONLY remain labelled moderate by the author; I read them as scope limits, as in my r4 review."
+ ],
+ "ownerDecision": "LC-D68a",
+ "delta": {
+  "priorReview": "REVIEW-D305-r4-reviewer-sonnet.json",
+  "sha256": "2d544184f1bbe6cb4c9bb63c492035e53b65d53cda84ccbadaa810d5e0995e2d"
+ }
+}

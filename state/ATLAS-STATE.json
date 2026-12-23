@@ -658,7 +658,8 @@
   "CL-ADMIT-20261222-A628-r1.json",
   "CL-ADMIT-20261223-A629-r1.json",
   "CL-ADMIT-20261223-A630-r1.json",
-  "CL-ADMIT-20261223-A631-r1.json"
+  "CL-ADMIT-20261223-A631-r1.json",
+  "CL-ADMIT-20261223-A632-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -818,19 +819,19 @@
   }
  },
  "admittedSinceBaseline": {
-  "total": 576,
-  "onet": 117,
+  "total": 577,
+  "onet": 118,
   "global": 459
  },
  "v1": {
-  "covered": 710,
+  "covered": 711,
   "denominator": 2211,
-  "percent": 32.1122
+  "percent": 32.1574
  },
  "v2_withPairedNames": {
-  "covered": 1165,
+  "covered": 1166,
   "denominator": 2666,
-  "percent": 43.6984,
+  "percent": 43.7359,
   "pairedNamesCovered": 455,
   "pairedNamesPending": 0,
   "pairedNamesCoveredBy": {
@@ -842,10 +843,10 @@
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 29,
+  "covered": 31,
   "denominator": 2211,
-  "percent": 1.3116,
-  "admittedDepthPending": 681,
+  "percent": 1.4021,
+  "admittedDepthPending": 680,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v1_leanCertified": {
@@ -6124,6 +6125,14 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 710
+  },
+  {
+   "file": "CL-ADMIT-20261223-A632-r1.json",
+   "before": 710,
+   "after": 711,
+   "admitted": 1,
+   "reversed": 0,
+   "declaredAfter": 711
   }
  ],
  "admittedIds": [
@@ -6149,6 +6158,7 @@
   "29-2072.00",
   "31-1121.00",
   "31-1122.00",
+  "31-1131.00",
   "31-9092.00",
   "43-3021.00",
   "43-4051.00",
@@ -7637,6 +7647,7 @@
   "11-9111.00",
   "13-1041.00",
   "13-1041.07",
+  "13-1051.00",
   "13-2011.00",
   "29-1123.00",
   "29-1141.00",
@@ -7644,6 +7655,7 @@
   "29-2072.00",
   "31-1121.00",
   "31-1122.00",
+  "31-1131.00",
   "31-9092.00",
   "43-3021.00",
   "43-3031.00",

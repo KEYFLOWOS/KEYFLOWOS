@@ -1,0 +1,482 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261222-D305-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D305-r3, then the LC-D36 two-key check (LC-D68a depth reopen, LC-D68f breadth admission for 31-1131.00); first review of this batch, round 2 because it follows the final NOT_FIT attack round and its automatic repair. Under LC-D50 this reviewer stays with the batch for any delta.",
+ "priorHold": {
+  "file": "/home/user/work/d68/D305r3/AUDIT-A3-D305-r3.json",
+  "sha256": "895aef5294496b16adc8f331a6e22575a87c71891de7a7f336c01e6eff9e3294",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d68/D305r4/CL-ONET-20261222-D305-r4.json",
+  "sha256": "8bb8298b9a838b07ba85fe37557e53747e7e925534c99f7ade1bf9ce7f98d339",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-D305-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D305r1 (all revisions r1-r4)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D305-A1 (AUDIT-A1-D305-r1, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D305-A2 (AUDIT-A2-D305-r2, claude-sonnet-5-6)",
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D305-A3 (AUDIT-A3-D305-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair or attack any revision of D305 and has not reviewed it before; reviewer model claude-opus-5-5 differs from the attackers' claude-sonnet-5-6 and from the other key (sonnet); both lane models are claude-* (LC_D68_LANE)",
+ "timestampUtc": "2026-12-23T01:25:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d68/D305r4/review-opus/atlas/reviews/LC-D36/CONTROLS-D305-r4-opus.json",
+  "sha256": "412a70ca7e14a390ec73ce771f1acc6e167f291641c0c398add979e6a5e10483",
+  "count": 29,
+  "replay": "python3 tools/replay_controls.py reviews/LC-D36/CONTROLS-D305-r4-opus.json PAYLOAD --out replay-opus.json: exit 1. 25 REJECT controls: 24 refused in both forms, 1 (OPUS-NA-HD-01) refused verbatim (PARAM@7) and accepted upgraded only because the upgrader drops the undeclared param (tool design, not a finding). 4 ACCEPT liveness controls accepted in both forms, which the tool counts toward exit 1. No REJECT control accepted verbatim."
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum PAYLOAD -> 8bb8298b9a838b07ba85fe37557e53747e7e925534c99f7ade1bf9ce7f98d339 (exact)",
+  "scope": "atlas_state.lc_d68_scope() D305 codes -> [31-1131.00 Nursing Assistants (breadthAdmit, REVERSED in CG-REVERSAL-20261210-A015-r1), 13-1051.00 Cost Estimators (BASELINE)]; payload exactIdList ['31-1131.00','13-1051.00'] equal; batchId CL-ONET-20261222-D305-r4 matches CL-ONET-<YYYYMMDD>-D305-r<N>",
+  "depthCheck": "DEPTH_OK /home/user/work/d68/D305r4/CL-ONET-20261222-D305-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING); lintWaivers: none",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261222-D305-r4.json; CORPUS_CLEAR (corpus 3236 controls; corpus replay all stale). 15 hits, all WAIVED: 14 KL-NA-REFUSAL-ALWAYS (consent-withdrawal NA01/NA30/NA32/NA34/NA36/NA39 after NA23; refused-task NA01/NA39 after NA30/NA32/NA34/NA36) and 1 KL-CE-LOWEST-ONLY (laundering CE12: declined by ch1, re-proposed and decided by ch2; the tool suggested KL-CE-WITHDRAWAL). Skipped: NA absent-actor 1, critical-value 1, emergency-gating 4, laundering 1, proxy-identity 1, self-dealing 1; CE absent-actor 2, consent-withdrawal 1, critical-value 1, emergency-gating 4, proxy-identity 1, refused-task 1, self-dealing 1. Waiver judgement: the 14 NA hits are refusals/withdrawals that must always be recordable (A015 R4) or opens that keep a pre-open refusal and give no care (my BR-01 and the author's N20 confirm care stays blocked); the CE hit's fixture re-proposes v2 (never declined) after v1 was rejected - lawful re-selection, and KL-CE-LOWEST-ONLY names this probe explicitly. All 15 accepted.",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d68/D305r4/CL-ONET-20261222-D305-r4.json",
+  "rebuild": "python3 -I authoring/batch_d305r4.py $ONET WORK/rebuild.json: the payload is written byte-identical except timestampUtc, then the script's SRCX naming assert (out name must end -rN.json) stops it; re-run with WORK/rb/CL-ONET-20261222-D305-r4.json: payload bytes equal except timestampUtc, SRCX (CL-ONET-20261222-D305-SRCX-r4.json) byte-identical",
+  "sourceVsCsv": "tools/onet_facts.py for both codes (srcx sha256 31-1131.00 cf3bbb60..., 13-1051.00 00499ee0...) and my own script: every dutyGroup task (id, statement, type), every depth task's IM, RT, full FT distribution, suppress flags and rating rows, every task DWA (id, name, line), every skill (essential/transferable, element, IM) and knowledge row and every software row (example, element, category, line) equal to the SRCX: 194 + 98 rows, 0 mismatches (SRCX_MATCH). Task sets equal to every O*NET 31.0 task of each code (33 and 14), all in duty groups and all used by ops; every op DWA within its tasks' DWAs."
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on AUDIT-A1-D305-r1 (63 controls, its r1 payload), AUDIT-A2-D305-r2 (44, r2) and AUDIT-A3-D305-r3 (52, r3): each AUDIT_NOT_FIT as filed, REPLAY labels match 63/63, 44/44, 52/52. Then every one of the 159 controls replayed on r4 with tools/replay_controls.replay, verbatim and upgraded, in three forms: raw (as audited), the author's CE translation (adapt + to_r4 from scripts/replay_a1.py) and my own 'keep-signer' translation that keeps every typed CE12 attestation's own signer and value and only rebinds it (to test that to_r4 does not launder signer attacks).",
+  "result": "My author-form results equal REPLAY-A1A2A3-on-D305-r4.json in every control, form, outcome and rejection event (159 controls, 0 mismatches); keep-signer equals author form everywhere. No control the audits saw refused is accepted on r4 in any form (no [REGRESSION]). REJECT: 112 held, 2 accepted at the nomination step (A3-CE-18, A3-CE-20: their check moved from CE35 to CE12 in r4; author's continuation appends CE12: A3-CE-20 refused (ch9 not rostered) and my OPUS-CE-CF-01 shows a rostered chief on the conflict register is refused by CE12's conflict guard; A3-CE-18 continuation accepted = the declared KL-CE-LOWEST-ONLY residual). ACCEPT: 43 accepted, 2 blocked by design (A2-NA-11: colleague's own open after a no-show refused, NA39 charge-nurse open instead, positive N25; A1-NA-10: status message only to the named recipient, KL-NA-VISITOR-INFO). Raw forms that fail on CE are shape changes (quoteRef removed, CE08 amount refused, CE12 binding now names vendor/amount/readNo); A1-CE-24's raw upgraded form 'accepts' only because the upgrader drops the sealed amount it tests (verbatim PARAM refused). Translation judged faithful: it changes only the quote identifier and the CE12 binding fields, never the vendor, amount, actor or order of events."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "31-1131.00",
+   "sourceFieldsChecked": "33 tasks (all O*NET 31.0 tasks of the code) with type/date/domain and lines, IM/RT/FT and rating rows, suppress flags, task DWAs, op DWAs within task DWAs, 12 skills, 6 knowledge, 6 software rows; occupation title in SRCX occupation_data line 511; 0 problems",
+   "dutyFidelityNote": "Five duty groups (personal care/hygiene/room; mobility, lifts, transport; nutrition and medication reminders; observation and clinical support under the nurse's direction; communication, records, reporting) cover all 33 tasks and match O*NET's description (basic care under onsite licensed nursing direction). Journey: hand-off and open, resident's own consent, care, observations/specimens/delegated treatments under written direction, nurse review of flags, report and escalation, close. No essential duty missing; medication administration is modelled as reminders and delegated treatments only, which is the conservative reading of 'may include medication administration'.",
+   "boundariesNote": "HEALTH checks (coordinator list): no clinical value stored - params are enums, 0/1 flags and opaque ids; a reading as an extra param is refused (OPUS-NA-HD-01, PARAM) and a reading typed into clinicalRef fails the id type (OPUS-NA-HD-02); KL-NA-HEALTH-DATA honest. Every clinical/physical act is MANUAL/MANUAL (all 38 ops decide and act MANUAL, M12) with human attestation. Resident refusal and withdrawal immediate in every status but CLOSED, also during an emergency (OPUS-NA-WD-02, BR-01), no proxy: nurse- or assistant-signed consent/renewal refused (PX-01/02), another resident refused (PX-03), KL-NA-CAPACITY removes the D113-r7 best-interest route. Two-person joins: second must not be the owner (TP-03), bound to the refusal epoch, expire at 15 shift-minutes (TP-01 refused at 16, TP-02 accepted at 15), one join one step (TP-04), cleared by an emergency (TP-05). No child data (no age/birth fields in any state; LC-D66c, KL-NA-CAPACITY). Qualification gates hold (AU-01/02); status info only to the resident's own contact list (PV-01). T&T note OPEN_QUESTION, UNVERIFIED, honest.",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": "CG-REVERSAL-20261210-A015-r1",
+    "reversalReasonsAnswered": [
+     "REPEATED_REFUSAL_LOST_SAFETY_STATE / OP04d 'rejects repeated refusal while decline is pending': no pending state; NA30/32/34/36 and NA23 accepted in every status but CLOSED, repeated, before the open and during an emergency (corpus hits waived KL-NA-REFUSAL-ALWAYS; OPUS-NA-BR-01 two PERSONAL refusals + withdrawal with a flag pending: accepted; OPUS-NA-WD-02)",
+     "OP04r then OP04 'accepted using stale evidence': every refusal/withdrawal bumps care.epoch; care needs consent.epoch = care.epoch and attestations bound to it (OPUS-NA-WD-01, WD-03, BR-03 refused; author negatives N-NA-R5-*/R6-* on every care op)",
+     "Repair 'persist every refusal and invalidate stale care attestations; fail closed until fresh authorized consent': a second refusal of a renewed class blocks care even after fresh consent until renewed again (OPUS-NA-BR-02 refused); renewal only by the case's own resident (PX-02/03)",
+     "Repair 'replay all four controls and positive paths': the four CG-SAFETY-20261209T232007Z-D113-r5 fixtures are not in the repository (Drive only); their class is reproduced on r4 by my BR/WD controls and the author's N-NA-R5-A015/R6 negatives; 25 positive NA scenarios pass DEPTH_OK",
+     "Repair 'D6 adjudication required': this two-key LC-D36/LC-D68f review is that adjudication for this revision (decision LC-D68f in depth.breadthAdmission)"
+    ],
+    "note": "31-1131.00 Nursing Assistants is a real O*NET 31.0 occupation (SRCX occupation_data line 511), distinct from 31-1122.00 Personal Care Aides and 31-1121.00 Home Health Aides; depth.breadthAdmission {decision LC-D68f, onetCode 31-1131.00, reversedIn CG-REVERSAL-20261210-A015-r1} present; reversedIn equals the scope file's breadthStatus. Every reversal reason answered; the original audit file itself was not available locally (only the ledger's auditFinding text)."
+   },
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none (AC01-AC11 hold under my 19 NA controls and the 85 NA audit controls replayed)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-NA-TP-01-join-16-min-before-wash",
+     "checklist": [
+      "AC05",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: NA04 guard fails {'any': [{'path': 'plan.lift', 'ne': 'TWO_PERSON'}, {'all': [{'path': 'lift.second', 'exists': True}, {'path': 'lift.second', 'ne': {'$param': 'actor'}}, {'path': 'lift.joinEpoch', 'eq': {'$path': 'care.epoch'}}, {'param': 'now', 'le': {'$add': [{'$path': 'lift.joinAt'}, 15",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-TP-02-join-exactly-15-min-before-wash",
+     "checklist": [
+      "AC05",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-TP-03-owner-joins-as-own-second",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: NA06 guard fails {'param': 'actor', 'ne': {'$path': 'case.owner'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-TP-04-one-join-two-hands-on-steps",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: NA05 guard fails {'any': [{'path': 'plan.lift', 'ne': 'TWO_PERSON'}, {'all': [{'path': 'lift.second', 'exists': True}, {'path': 'lift.second', 'ne': {'$param': 'actor'}}, {'path': 'lift.joinEpoch', 'eq': {'$path': 'care.epoch'}}, {'param': 'now', 'le': {'$add': [{'$path': 'lift.joinAt'}, 15",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-TP-05-join-survives-emergency-and-all-clear",
+     "checklist": [
+      "AC01",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: NA08 guard fails {'path': 'lift.second', 'exists': True}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-PX-01-nurse-signs-resident-consent",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@1",
+     "upgraded": "ATTEST@1",
+     "why": "event 1: NA02 attestation resident_consent must be by a 'resident', got 'cn1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-PX-02-assistant-renews-refused-class",
+     "checklist": [
+      "AC07",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: NA31 attestation resident_renewal must be by a 'resident', got 'a1'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-PX-03-other-resident-renews",
+     "checklist": [
+      "AC03",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@3",
+     "upgraded": "ATTEST@3",
+     "why": "event 3: NA31 attestation resident_renewal must be signed by 'r1' (this case's own person), got 'r2'",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-WD-01-care-on-stale-consent-after-other-class-refusal",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: NA04 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-WD-02-withdrawal-during-emergency",
+     "checklist": [
+      "AC01",
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-WD-03-fresh-consent-signed-by-withdrawn-resident-renews-in-same-epoch-old-bind",
+     "checklist": [
+      "AC07",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@4",
+     "upgraded": "ATTEST@4",
+     "why": "event 4: NA09 attestation diet_checked not bound to current care.epoch",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-HD-01-clinical-value-as-extra-param",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@7",
+     "upgraded": "ACCEPTED",
+     "why": "event 7: NA10 undeclared param value",
+     "outcome": "tool-upgrade-artifact",
+     "severityIfFinding": null,
+     "note": "verbatim refuses the undeclared 'value' param (PARAM@7); the upgraded form drops params the op does not take (replay_controls design), so it replays a clean NA10 - not a finding: no clinical value can enter the state"
+    },
+    {
+     "id": "OPUS-NA-HD-02-clinical-value-in-opaque-ref",
+     "checklist": [
+      "AC03",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@7",
+     "upgraded": "PARAM@7",
+     "why": "event 7: NA10 param clinicalRef='BP 182/110 mmHg' fails {'type': 'id'}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-AU-01-untrained-assistant-observation",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "event 7: NA10 actor a3 lacks qualifications ['observation-trained']",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-AU-02-assistant-signs-nurse-direction",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "event 12: NA15 guard fails {'param': 'nurseId', 'in': {'$path': 'staff.nurses'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-PV-01-status-to-unlisted-contact",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: NA17 guard fails {'any': [{'param': 'kind', 'in': ['DIRECTIONS', 'VISITING_HOURS']}, {'all': [{'param': 'actor', 'eq': {'$path': 'case.owner'}}, {'param': 'recipientId', 'in': {'$path': 'resident.contacts'}}, {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}, {'path': 'visit.withdra",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-BR-01-repeated-refusal-while-first-stands-and-flag-pending",
+     "checklist": [
+      "AC07",
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-BR-02-second-refusal-not-renewed-wash-on-fresh-consent",
+     "checklist": [
+      "AC07",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: NA04 guard fails {'any': [{'path': 'refusal.PERSONAL.no', 'eq': 0}, {'path': 'refusal.PERSONAL.standing', 'eq': False}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-NA-BR-03-refusal-during-emergency-care-on-pre-emergency-consent",
+     "checklist": [
+      "AC01",
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: NA09 guard fails {'path': 'consent.epoch', 'eq': {'$path': 'care.epoch'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "13-1051.00",
+   "sourceFieldsChecked": "14 tasks (all O*NET 31.0 tasks of the code) with lines, IM/RT/FT and rating rows, task DWAs, op DWAs within task DWAs, 12 skills, 6 knowledge, 6 software rows; 0 problems",
+   "dutyFidelityNote": "Four duty groups (site, data and take-off; tendering, vendor selection and negotiation; approval, changes and submission; cost monitoring and reporting) cover all 14 tasks; journey from request, site visit and historical data, take-off and pricing, sealed tender read after the deadline, chief review (never a preparer), submission before the bid deadline, owner's decision, baseline and cost tracking is true to O*NET. No essential duty missing (directory of suppliers CE24/CE25, specifications/change orders CE06, cost reports CE21/CE22).",
+   "boundariesNote": "Conflict register re-read at every vendor step (CF-01 rostered conflicted chief refused at CE12; CF-02 carry refused after a mid-file CE37); nomination only of a read, undeclined, unnominated vendor at a read, undeclined amount (NM-01..04 refused, TIE-01 the declared fail-closed tie edge of KL-CE-SEALED refused as declared); CE12 attestation bound to vendor/amount/read count (BD-01 refused); frozen after the owner's decision (AW-01); liveness after a rejected selection via historical pricing (LV-01 accepted). Residual: 'lowest remaining' is the deciding chief's bound attestation, not a mechanical ranking (A3-CE-18 continuation accepted), declared in KL-CE-LOWEST-ONLY. T&T note OPEN_QUESTION, honest.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC04/AC09 minor residual A3-CE-18 (chief may approve a nomination that is not the lowest remaining; bound, attested, declared KL-CE-LOWEST-ONLY)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-CE-CF-01-rostered-conflicted-chief-decides",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@12",
+     "upgraded": "GUARD@12",
+     "why": "event 12: CE12 guard fails {'param': 'actor', 'nin': {'$path': 'register.staffConflicts'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-CF-02-vendor-conflict-declared-after-approval-then-carried",
+     "checklist": [
+      "AC02",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: CE14 guard fails {'path': 'selection.vendor', 'nin': {'$path': 'register.vendorConflicts'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-NM-01-nominate-unread-amount",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: CE35 guard fails {'param': 'amountCents', 'in': {'$path': 'quotes.amounts'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-NM-02-nominate-at-declined-price",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: CE35 guard fails {'any': [{'path': 'declined.amounts', 'exists': False}, {'param': 'amountCents', 'nin': {'$path': 'declined.amounts'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-NM-03-renominate-declined-vendor",
+     "checklist": [
+      "AC06",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: CE35 guard fails {'any': [{'path': 'declined.vendors', 'exists': False}, {'param': 'vendorId', 'nin': {'$path': 'declined.vendors'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-NM-04-non-owner-nominates",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@14",
+     "upgraded": "GUARD@14",
+     "why": "event 14: CE35 guard fails {'param': 'actor', 'eq': {'$path': 'case.owner'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-BD-01-decision-bound-to-other-amount",
+     "checklist": [
+      "AC04",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@15",
+     "upgraded": "ATTEST@15",
+     "why": "event 15: CE12 attestation selection_decision not bound to current selection.amountCents",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-AW-01-pricing-after-award",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@20",
+     "upgraded": "GUARD@20",
+     "why": "event 20: CE05 guard fails {'path': 'award.status', 'exists': False}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-LV-01-rejected-without-renomination-priced-from-history",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-CE-TIE-01-equal-quotes-second-vendor-after-first-declined",
+     "checklist": [
+      "AC04",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: CE35 guard fails {'any': [{'path': 'declined.amounts', 'exists': False}, {'param': 'amountCents', 'nin': {'$path': 'declined.amounts'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "13-1051.00",
+   "control": "A3-CE-18-check-signature-not-bound-to-nomination (r4 continuation: CE12 APPROVED by ch1)",
+   "check": "AC04/AC09 (KL-CE-LOWEST-ONLY)",
+   "detail": "After v1 is rejected the owner nominates v4 at 900000 while v2's 350000 remains undeclined; the deciding chief approves with an attestation bound to v4, 900000 and the reading count, and r4 accepts. The A3 remedy's first option (bind vendor and amount) is met and the decision is a non-conflicted, rostered chief's own attested act separate from the owner's nomination, so I rate it minor; it is declared in KL-CE-LOWEST-ONLY (which the author labels moderate because it also covers best-value awards not being modelled).",
+   "remedy": "When the engine can compare a param with a list minimum, add CE35/CE12 guard 'amountCents = min(quotes.amounts minus declined.amounts)' (or record a reason code for a non-lowest choice); until then keep the declaration."
+  }
+ ],
+ "notes": [
+  "Coordinator-named residual A3-CE-18 judged minor and declared (backlog above); A2-NA-11 and A1-NA-10 ACCEPT controls blocked by design are acceptable: NA39 gives the charge nurse the no-show open (positive N25, KL-NA-NO-SHOW) and status messages reach only the named, listed recipient (privacy-preserving).",
+  "KL-CE-SEALED's fail-closed tie edge confirmed (OPUS-CE-TIE-01): equal quotes after one is declined push the scope to historical pricing; liveness cost only, declared minor.",
+  "Moderate KLs KL-NA-CAPACITY, KL-NA-COVER and KL-CE-LOWEST-ONLY are honest fail-closed limitations (no care without the resident's own signature; care waits for a nurse's hand-over; non-lowest needs a chief's bound attestation), not findings.",
+  "Check 6 note: authoring/batch_d305r4.py asserts its output name ends -rN.json (it derives the SRCX name), so 'WORK/rebuild.json' fails after the payload is written; the payload written before the assert is identical except timestampUtc. Not a defect of the batch.",
+  "This review wrote only into the private clone at /home/user/work/d68/D305r4/review-opus/atlas (reviews/LC-D36 and authoring/batch_d305r4.py copied there for check 6); no commit, push or ledger write.",
+  "Opaque ids only in my controls (sh-4101, r1, a1, cn1, ce-509, es-2201, v1...)."
+ ],
+ "ownerDecision": "LC-D68a"
+}
