@@ -93,6 +93,33 @@ export function projectVec5To3D(
 }
 
 /**
+ * Exact 12 equidistant 3D Cuboctahedron (Vector Equilibrium / D3 root lattice) vertices:
+ * all permutations of (0, ±1, ±1) normalized to exact radius R.
+ * This is the true 3D generalization of the 2D Seed of Life — 12 spheres kissing/intersecting
+ * symmetrically around 1 central sphere in all 3 dimensions (zero flat horizontal row).
+ */
+export function cuboctahedralSpherePositions(radius: number): readonly Vec3[] {
+  const s = radius / Math.SQRT2;
+  return [
+    // XY plane (4 diagonal spheres)
+    [s, s, 0],
+    [-s, s, 0],
+    [s, -s, 0],
+    [-s, -s, 0],
+    // YZ plane (4 top/bottom front/back spheres)
+    [0, s, s],
+    [0, -s, s],
+    [0, s, -s],
+    [0, -s, -s],
+    // XZ plane (4 left/right front/back spheres)
+    [s, 0, s],
+    [-s, 0, s],
+    [s, 0, -s],
+    [-s, 0, -s],
+  ];
+}
+
+/**
  * Six mathematically equidistant 3D Octahedral vertices rotated by a clean isometric
  * basis so all 6 domains sit at equal radius R from (0,0,0) in 360° space with
  * zero vertical stacking occlusion from the default camera.

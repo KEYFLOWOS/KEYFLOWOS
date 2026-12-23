@@ -5,6 +5,7 @@ import {
   PENTERACT_INTERNAL_4CUBE_EDGES,
   PENTERACT_VERTS,
   astrolabeDomainPositions,
+  cuboctahedralSpherePositions,
   fibonacciSphereOffsets,
   octahedralDomainPositions,
   projectVec5To3D,
@@ -77,6 +78,12 @@ describe("KEY Avatar Mathematical & Config Invariants (AV-001..AV-010)", () => {
     expect(bloom).toHaveLength(7);
     for (const [x, y, z] of bloom) {
       expect(Math.hypot(x, y, z)).toBeCloseTo(1.35, 6);
+    }
+
+    const cubocta = cuboctahedralSpherePositions(1.0);
+    expect(cubocta).toHaveLength(12);
+    for (const [x, y, z] of cubocta) {
+      expect(Math.hypot(x, y, z)).toBeCloseTo(1.0, 6);
     }
   });
 

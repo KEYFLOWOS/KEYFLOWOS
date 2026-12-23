@@ -25,6 +25,7 @@ import {
   PENTERACT_INTERNAL_4CUBE_EDGES,
   PENTERACT_VERTS,
   PHI,
+  cuboctahedralSpherePositions,
   projectVec5To3D,
   rotateVec5,
 } from "@/lib/key-avatar/key-geometry-math";
@@ -207,42 +208,41 @@ function createBlackHoleKeyholeMaterial(
         float r = length(p);
         float angle = atan(p.y, p.x);
 
-        // Swirling gravitational accretion distortion (melting/molding into the keyhole)
+        // Subtle non-conforming molten plasma edge modulation while keeping the keyhole silhouette razor-sharp
         float t = uTime * (0.65 + uAudio * 0.9);
         vec2 swirlUv = vec2(
-          p.x * cos(r * 2.4 - t) - p.y * sin(r * 2.4 - t),
-          p.x * sin(r * 2.4 - t) + p.y * cos(r * 2.4 - t)
+          p.x * cos(r * 2.2 - t) - p.y * sin(r * 2.2 - t),
+          p.x * sin(r * 2.2 - t) + p.y * cos(r * 2.2 - t)
         );
-        float n1 = fbm(swirlUv * 3.4 + vec2(t * 0.4, -t * 0.3));
-        float n2 = fbm(p * 5.2 - vec2(0.0, t * 0.85));
-        float meltDisp = (n1 - 0.5) * 0.085 * uMelt + (n2 - 0.5) * 0.04 * uMelt;
+        float n1 = fbm(swirlUv * 3.6 + vec2(t * 0.35, -t * 0.28));
+        float n2 = fbm(p * 5.6 - vec2(0.0, t * 0.8));
+        float meltDisp = (n1 - 0.5) * 0.042 * uMelt + (n2 - 0.5) * 0.022 * uMelt;
 
         float d = sdKeyhole(p) + meltDisp;
 
-        // Pure pitch-black gravitational singularity inside the keyhole
-        float insideMask = 1.0 - smoothstep(-0.015, 0.012, d);
+        // Hardened pure pitch-black gravitational singularity inside the keyhole (zero foggy wash)
+        float insideMask = 1.0 - smoothstep(-0.012, 0.008, d);
 
-        // Blazing photon ring right along the event horizon rim
-        float photonRing = exp(-abs(d) * 34.0) * (1.25 + n2 * 0.65);
+        // Razor-sharp incandescent white-gold photon ring tightly hugging the keyhole rim
+        float photonRing = exp(-abs(d) * 46.0) * (1.45 + n2 * 0.55);
 
-        // Supernova accretion corona & gravitational lensing tendrils radiating outward
+        // Tight wispy supernova accretion corona radiating outward (never washing out the black interior)
         float outerD = max(0.0, d);
-        float corona = exp(-outerD * 5.2) * (0.65 + 0.75 * n1);
-        float lensingRing = exp(-pow(abs(r - 0.68 + (n1 - 0.5) * 0.08), 2.0) * 95.0) * 0.55;
-        float plasmaStreak = pow(max(0.0, 0.5 + 0.5 * sin(angle * 4.0 - t * 2.2 + n1 * 5.0)), 3.0) * exp(-outerD * 3.8) * 0.45;
+        float corona = exp(-outerD * 8.5) * (0.52 + 0.72 * n1);
+        float plasmaStreak = pow(max(0.0, 0.5 + 0.5 * sin(angle * 4.0 - t * 2.0 + n1 * 4.5)), 3.2) * exp(-outerD * 5.8) * 0.42;
 
-        // Color gradient: incandescent white-gold rim -> molten amber -> electric secondary corona
+        // Color gradient: blazing white-gold rim -> molten solar amber -> subtle electric cyan lensing edge
         vec3 rimCol = mix(uPrimary, uIvory, clamp(photonRing * 0.95, 0.0, 1.0));
-        vec3 coronaCol = mix(uSecondary, uPrimary, clamp(exp(-outerD * 3.2) + n2 * 0.35, 0.0, 1.0));
-        vec3 light = (rimCol * photonRing * 1.9 + coronaCol * (corona + plasmaStreak) * 1.15 + uCore * lensingRing) * uCorona;
+        vec3 coronaCol = mix(uSecondary, uPrimary, clamp(exp(-outerD * 4.2) + n2 * 0.3, 0.0, 1.0));
+        vec3 light = (rimCol * photonRing * 1.95 + coronaCol * (corona + plasmaStreak) * 1.05) * uCorona;
 
-        // Fade cleanly to zero at the quad perimeter so there is never a hard square edge
-        float edgeFade = 1.0 - smoothstep(0.76, 1.06, r);
+        // Fade cleanly to zero at quad perimeter
+        float edgeFade = 1.0 - smoothstep(0.68, 1.02, r);
         light *= edgeFade;
 
-        // Inside the keyhole is pure pitch-black void (opaque) so it ominously swallows light
-        vec3 finalCol = mix(light, vec3(0.008, 0.005, 0.004), insideMask);
-        float glowAlpha = clamp(length(light) * 0.72, 0.0, 0.96);
+        // Pure pitch-black opaque event horizon inside the keyhole
+        vec3 finalCol = mix(light, vec3(0.0, 0.0, 0.0), insideMask);
+        float glowAlpha = clamp(length(light) * 0.78, 0.0, 0.96);
         float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
 
         if (finalAlpha < 0.004) discard;
@@ -253,22 +253,27 @@ function createBlackHoleKeyholeMaterial(
 }
 
 /**
- * Smoked Obsidian-Crystal Fresnel Shader for the 7 Intersected Seed-of-Life Spheres.
- * Smooth dark-glass sculptural mass with crisp vesica-piscis rim highlights & zero wireframe clutter.
+ * Optical Dark-Crystal Fresnel Shader for the 13-Sphere Volumetric Seed-of-Life Dome
+ * (1 central sphere + 12 equidistant 3D Cuboctahedral spheres).
+ * Crystal-clear smoked glass interior with razor-sharp golden-white & electric-cyan
+ * Fresnel grazing rims matching Direction 1 (Gargantua Keyhole).
  */
 function createObsidianSphereGlassMaterial(
   primaryHex: string,
   secondaryHex: string,
+  ivoryHex: string,
   tintOpacity: number,
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     side: THREE.FrontSide,
+    blending: THREE.AdditiveBlending,
     uniforms: {
       uTime: { value: 0 },
       uPrimary: { value: new THREE.Color(primaryHex) },
       uSecondary: { value: new THREE.Color(secondaryHex) },
+      uIvory: { value: new THREE.Color(ivoryHex) },
       uOpacity: { value: tintOpacity },
     },
     vertexShader: `
@@ -287,27 +292,33 @@ function createObsidianSphereGlassMaterial(
       uniform float uTime;
       uniform vec3 uPrimary;
       uniform vec3 uSecondary;
+      uniform vec3 uIvory;
       uniform float uOpacity;
       varying vec3 vNormal;
       varying vec3 vViewDir;
       varying vec3 vWorldPos;
       void main() {
         float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
-        float fresnel = pow(1.0 - ndv, 3.4);
-        float shimmer = 0.5 + 0.5 * sin(vWorldPos.y * 3.5 - uTime * 1.1 + atan(vWorldPos.z, vWorldPos.x) * 2.0);
-        vec3 rim = mix(uPrimary, uSecondary, shimmer * 0.55);
-        // Dark smoked obsidian interior + vibrant grazing rim highlight
-        vec3 col = mix(vec3(0.025, 0.02, 0.018), rim * 1.45, fresnel);
-        float alpha = clamp(uOpacity * 0.22 + fresnel * (0.52 + uOpacity * 0.45), 0.0, 0.76);
-        gl_FragColor = vec4(col, alpha);
+        // Razor-sharp optical glass rim (crystal clear center, crisp luminous silhouette)
+        float sharpRim = pow(1.0 - ndv, 5.2);
+        float softSpec = pow(1.0 - ndv, 2.4) * 0.18;
+        float angleMix = 0.5 + 0.5 * sin(vWorldPos.y * 2.8 - uTime * 0.7 + atan(vWorldPos.z, vWorldPos.x) * 2.0);
+        vec3 rimTint = mix(uPrimary, uSecondary, angleMix * 0.42);
+        vec3 col = mix(rimTint, uIvory, clamp(sharpRim * 0.75, 0.0, 1.0));
+        float alpha = clamp((sharpRim * 0.92 + softSpec) * (0.45 + uOpacity * 0.85), 0.0, 0.82);
+        gl_FragColor = vec4(col * (0.95 + sharpRim * 0.85), alpha);
       }
     `,
   });
 }
 
 /**
- * Zero-Clutter Black-Hole Keyhole Singularity + 7 Intersected Seed-of-Life Spheres Vault Door
- * + Quiet 6-Sentinel Deep-Space Constellation Halo.
+ * Direction 1 ("Gargantua Keyhole") in True 3D Space:
+ *  - Hardened Pitch-Black Keyhole Singularity + Blazing Supernova Rim at (0,0,0)
+ *  - True 3D Volumetric Seed-of-Life Dome made of 13 Intersecting Optical-Crystal Spheres:
+ *    1 Central Containment Sphere + 12 Equidistant 3D Cuboctahedral (Vector Equilibrium) Spheres
+ *    forming a full 3D sphere-of-spheres from EVERY 360° angle (zero flat horizontal row!).
+ *  - 6 Quiet Pinpoint Sentinel Stars in deep space (zero cluttered wireframe rings).
  */
 function SingularityVaultDoorAssembly({
   palette,
@@ -342,27 +353,23 @@ function SingularityVaultDoorAssembly({
     [palette, sing],
   );
 
-  const outerGlassMat = useMemo(
-    () => createObsidianSphereGlassMaterial(palette.primary, palette.secondary, sing.glassTintOpacity),
-    [palette.primary, palette.secondary, sing.glassTintOpacity],
+  const centralGlassMat = useMemo(
+    () => createObsidianSphereGlassMaterial(palette.primary, palette.secondary, palette.ivory, sing.glassTintOpacity * 1.15),
+    [palette.primary, palette.secondary, palette.ivory, sing.glassTintOpacity],
   );
 
-  const innerGlassMat = useMemo(
-    () => createObsidianSphereGlassMaterial(palette.core, palette.primary, sing.glassTintOpacity * 0.72),
-    [palette.core, palette.primary, sing.glassTintOpacity],
+  const outerSphereGlassMat = useMemo(
+    () => createObsidianSphereGlassMaterial(palette.primary, palette.secondary, palette.ivory, sing.glassTintOpacity * 0.72),
+    [palette.primary, palette.secondary, palette.ivory, sing.glassTintOpacity],
   );
 
-  // Exact 6 equidistant Seed-of-Life outer sphere centers around the central sphere
-  const sixSphereAxes = useMemo(() => {
-    return Array.from({ length: 6 }, (_, i): [number, number, number] => {
-      const a = (i * Math.PI) / 3;
-      return [Math.cos(a), 0, Math.sin(a)];
-    });
-  }, []);
+  // Exact 12 equidistant 3D Cuboctahedral (Vector Equilibrium) unit vectors
+  // so the 12 surrounding spheres form a true 3D spherical dome from EVERY angle!
+  const twelveSphereDirs = useMemo(() => cuboctahedralSpherePositions(1.0), []);
 
-  const R = domeCfg.radius * 0.94;
-  const subSphereR = R * 0.56;
-  const baseOffset = R * 0.44;
+  const centralR = domeCfg.radius * 0.56;
+  const subSphereR = domeCfg.radius * 0.52;
+  const baseOffset = domeCfg.radius * 0.5;
 
   useFrame((clockState) => {
     const reduced = prefersReducedMotion();
@@ -370,10 +377,10 @@ function SingularityVaultDoorAssembly({
     const ex = explodeRef.current * explodeSpread;
     const audio = audioEnergyRef.current;
 
-    // Keep the Black-Hole Keyhole Singularity always ominously facing the viewer
+    // Hardened Black-Hole Keyhole Singularity always faces the viewer ominously
     if (keyholePlaneRef.current) {
       keyholePlaneRef.current.quaternion.copy(clockState.camera.quaternion);
-      const portalScale = sing.lensingRadius * (hot ? 1.08 : 1.0) * (1 + ex * 0.16 + audio * 0.08);
+      const portalScale = sing.lensingRadius * (hot ? 1.07 : 1.0) * (1 + ex * 0.14 + audio * 0.08);
       keyholePlaneRef.current.scale.setScalar(portalScale);
       const mat = keyholePlaneRef.current.material;
       if (mat instanceof THREE.ShaderMaterial) {
@@ -382,10 +389,10 @@ function SingularityVaultDoorAssembly({
       }
     }
 
-    // Gently rotate the 7-Sphere Intersected Vault Door & part the 6 outer spheres in Exploded View
+    // Gently rotate the full 13-Sphere Cuboctahedral Dome & part all 12 outer spheres radially in Exploded View
     if (vaultGroupRef.current) {
-      vaultGroupRef.current.rotation.y = t * domeCfg.rotationSpeed * 0.85;
-      vaultGroupRef.current.rotation.x = Math.sin(t * 0.18) * 0.12;
+      vaultGroupRef.current.rotation.y = t * domeCfg.rotationSpeed * 0.75;
+      vaultGroupRef.current.rotation.x = Math.sin(t * 0.16) * 0.14;
       vaultGroupRef.current.traverse((obj) => {
         if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
           const u = obj.material.uniforms.uTime;
@@ -394,24 +401,23 @@ function SingularityVaultDoorAssembly({
       });
     }
 
-    const partedOffset = baseOffset + ex * 0.68;
-    for (let i = 0; i < sixSphereAxes.length; i += 1) {
+    const partedOffset = baseOffset + ex * 0.72;
+    for (let i = 0; i < twelveSphereDirs.length; i += 1) {
       const m = outerSphereRefs.current[i];
       if (!m) continue;
-      const [ax, ay, az] = sixSphereAxes[i];
-      m.position.set(ax * partedOffset, ay, az * partedOffset);
+      const [ax, ay, az] = twelveSphereDirs[i];
+      m.position.set(ax * partedOffset, ay * partedOffset, az * partedOffset);
     }
 
     if (sentinelHaloRef.current) {
-      sentinelHaloRef.current.rotation.y = -t * 0.14;
-      sentinelHaloRef.current.rotation.z = Math.sin(t * 0.2) * 0.12;
-      sentinelHaloRef.current.scale.setScalar(1 + ex * 0.22);
+      sentinelHaloRef.current.rotation.y = -t * 0.08;
+      sentinelHaloRef.current.scale.setScalar(1 + ex * 0.18);
     }
   });
 
   return (
     <group>
-      {/* 1. EPICENTER: Ominous Non-Conforming Black-Hole Keyhole Singularity */}
+      {/* 1. EPICENTER: Hardened Pitch-Black Keyhole Singularity + Blazing Supernova Rim */}
       <mesh
         ref={keyholePlaneRef}
         material={keyholeMat}
@@ -426,26 +432,26 @@ function SingularityVaultDoorAssembly({
           onClickPortal();
         }}
       >
-        <planeGeometry args={[2.1, 2.1]} />
+        <planeGeometry args={[1.95, 1.95]} />
       </mesh>
 
-      {/* 2. SPHERICAL VAULT DOOR: 7 Clean Intersected Seed-of-Life Smoked Obsidian Spheres */}
+      {/* 2. TRUE 3D SPHERICAL DOME MADE OF SPHERES (1 Central + 12 Cuboctahedral Crystal Spheres) */}
       {domeCfg.enabled && (
         <group ref={vaultGroupRef}>
-          {/* Central containment sphere */}
-          <mesh material={outerGlassMat}>
-            <sphereGeometry args={[R, 48, 48]} />
+          {/* Central optical crystal sphere framing the Black-Hole Keyhole */}
+          <mesh material={centralGlassMat}>
+            <sphereGeometry args={[centralR, 48, 48]} />
           </mesh>
 
-          {/* 6 Equidistant Intersected Seed-of-Life Spheres (part open like a vault door on Explode) */}
-          {sixSphereAxes.map(([ax, ay, az], idx) => (
+          {/* 12 Equidistant 3D Cuboctahedral Intersecting Spheres (true 3D Seed-of-Life Dome!) */}
+          {twelveSphereDirs.map(([ax, ay, az], idx) => (
             <mesh
               key={idx}
               ref={(el) => {
                 outerSphereRefs.current[idx] = el;
               }}
-              position={[ax * baseOffset, ay, az * baseOffset]}
-              material={innerGlassMat}
+              position={[ax * baseOffset, ay * baseOffset, az * baseOffset]}
+              material={outerSphereGlassMat}
             >
               <sphereGeometry args={[subSphereR, 36, 36]} />
             </mesh>
@@ -453,37 +459,26 @@ function SingularityVaultDoorAssembly({
         </group>
       )}
 
-      {/* 3. QUIET DEEP-SPACE CONSTELLATION HALO: 1 Whisper-Thin Lensing Ring + 6 Pinpoint Sentinels */}
-      <group ref={sentinelHaloRef} rotation={[Math.PI / 10, 0, Math.PI / 14]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[R * 1.18, 0.0055, 12, 128]} />
-          <meshStandardMaterial
-            color={palette.primary}
-            emissive={palette.primary}
-            emissiveIntensity={1.2}
-            transparent
-            opacity={0.34}
-            toneMapped={false}
-          />
-        </mesh>
+      {/* 3. DIRECTION 1 QUIET DEEP-SPACE SENTINEL STARS (6 symmetrical pinpoint stars, zero line clutter) */}
+      <group ref={sentinelHaloRef}>
         {ORGAN_CYCLE.map((organ, idx) => {
-          const a = (idx * Math.PI) / 3;
-          const sr = R * 1.18;
+          const a = (idx * Math.PI) / 3 + Math.PI / 6;
+          const sr = domeCfg.radius * 1.24;
           return (
             <group
               key={organ}
-              position={[Math.cos(a) * sr, Math.sin(a * 2) * 0.16, Math.sin(a) * sr]}
+              position={[Math.cos(a) * sr, Math.sin(a) * sr, (idx % 2 === 0 ? 1 : -1) * 0.25]}
               onClick={(e) => {
                 e.stopPropagation();
                 onClickSentinel(organ);
               }}
             >
               <mesh>
-                <sphereGeometry args={[0.058, 16, 16]} />
+                <sphereGeometry args={[0.042, 14, 14]} />
                 <meshStandardMaterial
                   color={palette.ivory}
-                  emissive={idx % 2 === 0 ? palette.primary : palette.secondary}
-                  emissiveIntensity={2.3}
+                  emissive={palette.core}
+                  emissiveIntensity={2.6}
                   toneMapped={false}
                 />
               </mesh>
