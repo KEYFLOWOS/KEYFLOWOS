@@ -73,6 +73,14 @@ export interface KeyAvatarStageConfig {
   explodeSpread: number;
 }
 
+export interface KeyAvatarConstellationConfig {
+  domainRadius: number;
+  subBloomRadius: number;
+  arcBowOut: number;
+  arcPulseSpeed: number;
+  wireframeOpacity: number;
+}
+
 export interface KeyAvatarConfig {
   version: 1;
   presetId: string;
@@ -83,6 +91,7 @@ export interface KeyAvatarConfig {
   portal: KeyAvatarPortalConfig;
   orbitals: KeyAvatarOrbitalsConfig;
   stage: KeyAvatarStageConfig;
+  constellation: KeyAvatarConstellationConfig;
 }
 
 export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
@@ -177,6 +186,13 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
     cameraDistance: 6.2,
     fov: 44,
     explodeSpread: 1.0,
+  },
+  constellation: {
+    domainRadius: 4.35,
+    subBloomRadius: 1.48,
+    arcBowOut: 0.85,
+    arcPulseSpeed: 0.42,
+    wireframeOpacity: 0.045,
   },
 };
 
@@ -299,6 +315,7 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
   const port = (partial.portal ?? {}) as Partial<KeyAvatarPortalConfig>;
   const orb = (partial.orbitals ?? {}) as Partial<KeyAvatarOrbitalsConfig>;
   const stg = (partial.stage ?? {}) as Partial<KeyAvatarStageConfig>;
+  const cst = (partial.constellation ?? {}) as Partial<KeyAvatarConstellationConfig>;
   const d = DEFAULT_KEY_AVATAR_CONFIG;
 
   return {
@@ -365,6 +382,13 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
       cameraDistance: clampFinite(stg.cameraDistance, d.stage.cameraDistance, 3.2, 10.0),
       fov: clampFinite(stg.fov, d.stage.fov, 25, 70),
       explodeSpread: clampFinite(stg.explodeSpread, d.stage.explodeSpread, 0.2, 2.5),
+    },
+    constellation: {
+      domainRadius: clampFinite(cst.domainRadius, d.constellation.domainRadius, 2.8, 6.5),
+      subBloomRadius: clampFinite(cst.subBloomRadius, d.constellation.subBloomRadius, 0.9, 2.6),
+      arcBowOut: clampFinite(cst.arcBowOut, d.constellation.arcBowOut, 0.1, 1.8),
+      arcPulseSpeed: clampFinite(cst.arcPulseSpeed, d.constellation.arcPulseSpeed, 0.05, 1.5),
+      wireframeOpacity: clampFinite(cst.wireframeOpacity, d.constellation.wireframeOpacity, 0, 0.25),
     },
   };
 }

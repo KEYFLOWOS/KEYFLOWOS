@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  BookmarkPlus,
   Check,
   Copy,
   Download,
@@ -12,6 +13,7 @@ import {
   RotateCcw,
   Sliders,
   Sparkles,
+  Trash2,
   Upload,
 } from "lucide-react";
 import { KeyHologram3DLazy } from "@/components/ui/key-hologram-3d-lazy";
@@ -24,9 +26,24 @@ import {
   useKeyAvatarConfig,
   type KeyAvatarConfig,
 } from "@/lib/key-avatar/key-avatar-config";
+import {
+  applySpatialIteration,
+  deleteSpatialIteration,
+  saveSpatialIteration,
+  useSpatialIterations,
+} from "@/lib/key-avatar/key-spatial-snapshots";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
 
-type StudioTab = "presets" | "dome" | "penteract" | "portal" | "orbitals" | "stage" | "json";
+type StudioTab =
+  | "presets"
+  | "iterations"
+  | "dome"
+  | "penteract"
+  | "portal"
+  | "orbitals"
+  | "constellation"
+  | "stage"
+  | "json";
 
 const NPC_STATES: readonly KeyNpcState[] = ["idle", "listening", "thinking", "speaking", "confirmed"];
 
@@ -133,12 +150,15 @@ function ColorRow({
  */
 export function KeyAvatarStudio() {
   const config = useKeyAvatarConfig();
+  const iterations = useSpatialIterations();
   const [tab, setTab] = useState<StudioTab>("presets");
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [exploded, setExploded] = useState(false);
   const [npcState, setNpcState] = useState<KeyNpcState>("idle");
   const [voiceSim, setVoiceSim] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [iterName, setIterName] = useState("");
+  const [iterStatus, setIterStatus] = useState<string | null>(null);
   const [importText, setImportText] = useState("");
   const [importMsg, setImportMsg] = useState<string | null>(null);
 
@@ -182,10 +202,12 @@ export function KeyAvatarStudio() {
 
   const TABS: { id: StudioTab; label: string }[] = [
     { id: "presets", label: "Presets" },
-    { id: "dome", label: "Dome" },
+    { id: "iterations", label: `Versions (${iterations.length})` },
+    { id: "dome", label: "Lotus Dome" },
     { id: "penteract", label: "5D Core" },
     { id: "portal", label: "Keyhole" },
     { id: "orbitals", label: "Orbitals" },
+    { id: "constellation", label: "360° Sphere" },
     { id: "stage", label: "Bloom" },
     { id: "json", label: "JSON" },
   ];
@@ -376,6 +398,137 @@ export function KeyAvatarStudio() {
                   )}
                 </div>
               </>
+            )}
+
+            {tab === "iterations" && (
+              <div className="space-y-3">
+                <p className="text-[11px] text-[hsl(30_12%_62%)] leading-relaxed">
+                  Save unlimited named snapshots of KEY &amp; the 360° Constellation. Switch between versions in 1 tap with zero redeploys.
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={iterName}
+                    onChange={(e) => setIterName(e.target.value)}
+                    placeholder={`Iteration v${iterations.length + 1}`}
+                    className="flex-1 rounded-xl border border-white/[0.1] bg-black/40 px-3 py-2 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[hsl(24_95%_55%/0.5)]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const res = saveSpatialIteration(iterName, config);
+                      if (res.ok) {
+                        fireSensory("confirm");
+                        setIterName("");
+                        setIterStatus(`Saved "${res.slot.name}"`);
+                      } else {
+                        setIterStatus(`Error: ${res.error}`);
+                      }
+                      window.setTimeout(() => setIterStatus(null), 2200);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[hsl(24_95%_53%)] px-3 py-2 text-xs font-semibold text-white hover:brightness-110"
+                  >
+                    <BookmarkPlus className="h-3.5 w-3.5" />
+                    <span>Save</span>
+                  </button>
+                </div>
+                {iterStatus && (
+                  <p className="font-mono text-[11px] text-emerald-400">{iterStatus}</p>
+                )}
+                <div className="space-y-2">
+                  {iterations.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-white/[0.1] p-4 text-center text-xs text-[hsl(30_12%_54%)]">
+                      No saved iterations yet. Tune any tab and tap Save to snapshot your first version.
+                    </div>
+                  ) : (
+                    iterations.map((slot) => (
+                      <div
+                        key={slot.id}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const res = applySpatialIteration(slot.id);
+                            if (res.ok) {
+                              fireSensory("rune");
+                              setIterStatus(`Loaded "${slot.name}" live`);
+                              window.setTimeout(() => setIterStatus(null), 2000);
+                            }
+                          }}
+                          className="flex-1 text-left min-w-0"
+                        >
+                          <div className="truncate text-xs font-semibold text-white">
+                            {slot.name}
+                          </div>
+                          <div className="font-mono text-[10px] text-[hsl(30_12%_56%)]">
+                            {new Date(slot.createdAt).toLocaleTimeString()} · Tap to apply live
+                          </div>
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Delete ${slot.name}`}
+                          onClick={() => {
+                            fireSensory("detent");
+                            deleteSpatialIteration(slot.id);
+                          }}
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] text-white/50 hover:text-rose-400"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+
+            {tab === "constellation" && (
+              <div className="space-y-3">
+                <p className="text-[11px] text-[hsl(30_12%_62%)] leading-relaxed">
+                  Tunes the live 360° Multidirectional Star-Sphere (/key-constellation &amp; in-app 360° Sphere) in real time.
+                </p>
+                <SliderRow
+                  label="Domain Sphere Radius"
+                  value={config.constellation.domainRadius}
+                  min={2.8}
+                  max={6.5}
+                  step={0.1}
+                  onChange={(v) => patch((c) => ({ ...c, constellation: { ...c.constellation, domainRadius: v } }))}
+                />
+                <SliderRow
+                  label="Sub-Capacity Bloom Radius"
+                  value={config.constellation.subBloomRadius}
+                  min={0.9}
+                  max={2.6}
+                  step={0.05}
+                  onChange={(v) => patch((c) => ({ ...c, constellation: { ...c.constellation, subBloomRadius: v } }))}
+                />
+                <SliderRow
+                  label="Cross-Domain Arc Curvature"
+                  value={config.constellation.arcBowOut}
+                  min={0.1}
+                  max={1.8}
+                  step={0.05}
+                  onChange={(v) => patch((c) => ({ ...c, constellation: { ...c.constellation, arcBowOut: v } }))}
+                />
+                <SliderRow
+                  label="Bidirectional Pulse Speed"
+                  value={config.constellation.arcPulseSpeed}
+                  min={0.05}
+                  max={1.5}
+                  step={0.05}
+                  onChange={(v) => patch((c) => ({ ...c, constellation: { ...c.constellation, arcPulseSpeed: v } }))}
+                />
+                <SliderRow
+                  label="Geodesic Shell Wireframe"
+                  value={config.constellation.wireframeOpacity}
+                  min={0}
+                  max={0.25}
+                  step={0.005}
+                  onChange={(v) => patch((c) => ({ ...c, constellation: { ...c.constellation, wireframeOpacity: v } }))}
+                />
+              </div>
             )}
 
             {tab === "dome" && (

@@ -3,8 +3,9 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
@@ -865,6 +866,7 @@ export function KeyHologram3D({
   className = "",
 }: KeyHologram3DProps) {
   const activeConfig = useKeyAvatarConfig(configOverride);
+  const [degraded, setDegraded] = useState(false);
 
   return (
     <div
@@ -883,10 +885,15 @@ export function KeyHologram3D({
       className={`relative shrink-0 select-none overflow-hidden cursor-grab active:cursor-grabbing ${className}`}
     >
       <Canvas
-        dpr={[1, 2]}
+        dpr={degraded ? 1 : [1, 2]}
         camera={{ position: [0, 0.35, activeConfig.stage.cameraDistance], fov: activeConfig.stage.fov }}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        gl={{ alpha: true, antialias: !degraded, powerPreference: "high-performance" }}
       >
+        <WebGLRecoveryHandler />
+        <PerformanceMonitor
+          onDecline={() => setDegraded(true)}
+          onIncline={() => setDegraded(false)}
+        />
         <KeySpiritCoreGroup
           state={state}
           mood={mood}
@@ -907,14 +914,16 @@ export function KeyHologram3D({
           rotateSpeed={0.85}
           zoomSpeed={0.75}
         />
-        <EffectComposer>
-          <Bloom
-            mipmapBlur
-            intensity={activeConfig.stage.bloomIntensity}
-            luminanceThreshold={activeConfig.stage.bloomThreshold}
-            luminanceSmoothing={0.25}
-          />
-        </EffectComposer>
+        {!degraded && (
+          <EffectComposer>
+            <Bloom
+              mipmapBlur
+              intensity={activeConfig.stage.bloomIntensity}
+              luminanceThreshold={activeConfig.stage.bloomThreshold}
+              luminanceSmoothing={0.25}
+            />
+          </EffectComposer>
+        )}
       </Canvas>
     </div>
   );

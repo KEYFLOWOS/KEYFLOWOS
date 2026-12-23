@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { CameraControls, Html } from "@react-three/drei";
+import { CameraControls, Html, PerformanceMonitor } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
 import {
   ArrowLeft,
   ArrowRight,
@@ -61,6 +62,7 @@ function EnergyConduitArc({
   highlighted,
   dimmed,
   bowOut = 0.55,
+  pulseSpeed = 0.42,
 }: {
   start: Vec3;
   end: Vec3;
@@ -68,6 +70,7 @@ function EnergyConduitArc({
   highlighted: boolean;
   dimmed: boolean;
   bowOut?: number;
+  pulseSpeed?: number;
 }) {
   const pulseARef = useRef<THREE.Mesh | null>(null);
   const pulseBRef = useRef<THREE.Mesh | null>(null);
@@ -89,11 +92,11 @@ function EnergyConduitArc({
   useFrame((clockState) => {
     const t = clockState.clock.getElapsedTime();
     if (pulseARef.current) {
-      const u = (t * (highlighted ? 0.42 : 0.2)) % 1;
+      const u = (t * (highlighted ? pulseSpeed : pulseSpeed * 0.48)) % 1;
       pulseARef.current.position.copy(curve.getPointAt(u));
     }
     if (pulseBRef.current) {
-      const u = 1 - ((t * (highlighted ? 0.36 : 0.16) + 0.5) % 1);
+      const u = 1 - ((t * (highlighted ? pulseSpeed * 0.85 : pulseSpeed * 0.38) + 0.5) % 1);
       pulseBRef.current.position.copy(curve.getPointAt(u));
     }
   });
@@ -133,6 +136,9 @@ function EnergyConduitArc({
 function DomainClusterNode({
   domain,
   position,
+  subBloomRadius,
+  pulseSpeed,
+  portalRef,
   isFocused,
   isPartner,
   isDimmed,
@@ -142,6 +148,9 @@ function DomainClusterNode({
 }: {
   domain: KeyDomainNode;
   position: Vec3;
+  subBloomRadius: number;
+  pulseSpeed: number;
+  portalRef: React.RefObject<HTMLElement | null>;
   isFocused: boolean;
   isPartner: boolean;
   isDimmed: boolean;
@@ -154,8 +163,8 @@ function DomainClusterNode({
   const groupRef = useRef<THREE.Group | null>(null);
 
   const subOffsets = useMemo(
-    () => fibonacciSphereOffsets(domain.capacities.length, SUB_BLOOM_RADIUS),
-    [domain.capacities.length],
+    () => fibonacciSphereOffsets(domain.capacities.length, subBloomRadius),
+    [domain.capacities.length, subBloomRadius],
   );
 
   useFrame((clockState, delta) => {
@@ -212,8 +221,8 @@ function DomainClusterNode({
           />
         </mesh>
 
-        {/* Crisp Glass Domain Label */}
-        <Html position={[0, -0.58, 0]} center distanceFactor={11} zIndexRange={[10, 0]}>
+        {/* Crisp Glass Domain Label (anchored to stable external portal ref for React 19 safety) */}
+        <Html portal={portalRef as React.RefObject<HTMLElement>} position={[0, -0.58, 0]} center distanceFactor={11} zIndexRange={[10, 0]}>
           <button
             type="button"
             onClick={() => {
@@ -250,6 +259,7 @@ function DomainClusterNode({
                 highlighted={isSelected || true}
                 dimmed={false}
                 bowOut={0.18}
+                pulseSpeed={pulseSpeed}
               />
               <group position={[offset[0], offset[1], offset[2]]}>
                 <mesh
@@ -271,7 +281,7 @@ function DomainClusterNode({
                     toneMapped={false}
                   />
                 </mesh>
-                <Html position={[0, -0.32, 0]} center distanceFactor={9.5} zIndexRange={[20, 0]}>
+                <Html portal={portalRef as React.RefObject<HTMLElement>} position={[0, -0.32, 0]} center distanceFactor={9.5} zIndexRange={[20, 0]}>
                   <button
                     type="button"
                     onClick={() => {
@@ -300,6 +310,9 @@ function ConstellationScene({
   layoutMode,
   focusedDomainId,
   selectedSubId,
+  portalRef,
+  degraded,
+  onDegradeChange,
   onSelectDomain,
   onSelectSub,
   onResetFocus,
@@ -307,22 +320,28 @@ function ConstellationScene({
   layoutMode: ConstellationLayoutMode;
   focusedDomainId: KeyDomainId | null;
   selectedSubId: string | null;
+  portalRef: React.RefObject<HTMLElement | null>;
+  degraded: boolean;
+  onDegradeChange: (d: boolean) => void;
   onSelectDomain: (id: KeyDomainId) => void;
   onSelectSub: (sub: KeySubCapacity) => void;
   onResetFocus: () => void;
 }) {
   const avatarConfig = useKeyAvatarConfig();
   const controlsRef = useRef<CameraControls | null>(null);
+  const cst = avatarConfig.constellation;
+  const domainRadius = cst.domainRadius || DOMAIN_RADIUS;
+  const subBloomRadius = cst.subBloomRadius || SUB_BLOOM_RADIUS;
 
   const positions = useMemo(() => {
     const coords =
       layoutMode === "star-sphere"
-        ? octahedralDomainPositions(DOMAIN_RADIUS)
-        : astrolabeDomainPositions(DOMAIN_RADIUS, 0.34);
+        ? octahedralDomainPositions(domainRadius)
+        : astrolabeDomainPositions(domainRadius, 0.34);
     const map = new Map<KeyDomainId, Vec3>();
     KEY_CAPACITY_DOMAINS.forEach((d, idx) => map.set(d.id, coords[idx]));
     return map;
-  }, [layoutMode]);
+  }, [layoutMode, domainRadius]);
 
   const relatedSet = useMemo(() => {
     if (!focusedDomainId) return new Set<KeyDomainId>();
@@ -347,6 +366,11 @@ function ConstellationScene({
 
   return (
     <group>
+      <WebGLRecoveryHandler />
+      <PerformanceMonitor
+        onDecline={() => onDegradeChange(true)}
+        onIncline={() => onDegradeChange(false)}
+      />
       <CameraControls
         ref={controlsRef}
         makeDefault
@@ -356,12 +380,20 @@ function ConstellationScene({
       />
 
       {/* Subtle 360° Geodesic Spherical Wireframe Shell for spatial orientation */}
-      <mesh>
-        <icosahedronGeometry args={[DOMAIN_RADIUS, 2]} />
-        <meshBasicMaterial color="#14e6cc" wireframe transparent opacity={0.045} depthWrite={false} />
-      </mesh>
+      {cst.wireframeOpacity > 0 && (
+        <mesh>
+          <icosahedronGeometry args={[domainRadius, 2]} />
+          <meshBasicMaterial
+            color="#14e6cc"
+            wireframe
+            transparent
+            opacity={cst.wireframeOpacity}
+            depthWrite={false}
+          />
+        </mesh>
+      )}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[DOMAIN_RADIUS, 0.008, 12, 128]} />
+        <torusGeometry args={[domainRadius, 0.008, 12, 128]} />
         <meshBasicMaterial color="#ff9b30" transparent opacity={0.14} depthWrite={false} />
       </mesh>
 
@@ -399,6 +431,7 @@ function ConstellationScene({
             highlighted={isFocused}
             dimmed={Boolean(focusedDomainId) && !isFocused && !relatedSet.has(domain.id)}
             bowOut={0.25}
+            pulseSpeed={cst.arcPulseSpeed}
           />
         );
       })}
@@ -418,7 +451,8 @@ function ConstellationScene({
             color={fromDomain?.color ?? "#14e6cc"}
             highlighted={active}
             dimmed={Boolean(focusedDomainId) && !active}
-            bowOut={0.85}
+            bowOut={cst.arcBowOut}
+            pulseSpeed={cst.arcPulseSpeed}
           />
         );
       })}
@@ -434,6 +468,9 @@ function ConstellationScene({
             key={domain.id}
             domain={domain}
             position={pos}
+            subBloomRadius={subBloomRadius}
+            pulseSpeed={cst.arcPulseSpeed}
+            portalRef={portalRef}
             isFocused={isFocused}
             isPartner={isPartner}
             isDimmed={isDimmed}
@@ -444,14 +481,16 @@ function ConstellationScene({
         );
       })}
 
-      <EffectComposer>
-        <Bloom
-          mipmapBlur
-          intensity={0.48}
-          luminanceThreshold={1.1}
-          luminanceSmoothing={0.25}
-        />
-      </EffectComposer>
+      {!degraded && (
+        <EffectComposer>
+          <Bloom
+            mipmapBlur
+            intensity={avatarConfig.stage.bloomIntensity}
+            luminanceThreshold={avatarConfig.stage.bloomThreshold}
+            luminanceSmoothing={0.25}
+          />
+        </EffectComposer>
+      )}
     </group>
   );
 }
@@ -476,6 +515,8 @@ export function KeyCapacityConstellation3D({
     KEY_CAPACITY_DOMAINS[0].capacities[0],
   );
   const [query, setQuery] = useState("");
+  const [degraded, setDegraded] = useState(false);
+  const portalOverlayRef = useRef<HTMLDivElement | null>(null);
 
   const focusedDomain = useMemo(
     () => KEY_CAPACITY_DOMAINS.find((d) => d.id === focusedDomainId) ?? null,
@@ -692,15 +733,23 @@ export function KeyCapacityConstellation3D({
           <>
             {/* 3D Interactive Stage */}
             <div className="relative flex-1 min-h-[55dvh]">
+              {/* Stable external DOM portal container for Drei <Html> labels (prevents React 19 removeChild races) */}
+              <div
+                ref={portalOverlayRef}
+                className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+              />
               <Canvas
-                dpr={[1, 2]}
+                dpr={degraded ? 1 : [1, 2]}
                 camera={{ position: [0, 2.4, 11.2], fov: 46 }}
-                gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+                gl={{ alpha: true, antialias: !degraded, powerPreference: "high-performance" }}
               >
                 <ConstellationScene
                   layoutMode={layoutMode}
                   focusedDomainId={focusedDomainId}
                   selectedSubId={selectedSub?.id ?? null}
+                  portalRef={portalOverlayRef}
+                  degraded={degraded}
+                  onDegradeChange={setDegraded}
                   onSelectDomain={handleSelectDomain}
                   onSelectSub={(sub) => setSelectedSub(sub)}
                   onResetFocus={() => {
