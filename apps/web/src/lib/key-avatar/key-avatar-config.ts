@@ -154,8 +154,8 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "v2-lotus-spiral-sphere",
-  renderStyle: "geodesic-rift",
+  presetId: "v9-biophysical-genome",
+  renderStyle: "biophysical-genome",
   useCustomPalette: true,
   palette: {
     primary: "#ff7a1a",
@@ -238,10 +238,22 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
+    id: "v9-biophysical-genome",
+    name: "V9 — Biophysical Living Genome Spirit",
+    tagline: "Canonical KEY · Omnidirectional dual-axis 3D Keyhole · 3-axis braided DNA helices · live synaptic neural web",
+    config: DEFAULT_KEY_AVATAR_CONFIG,
+  },
+  {
     id: "v2-lotus-spiral-sphere",
     name: "V2 — Volumetric 3D Lotus Spiral Sphere",
-    tagline: "Canonical 360° 3D hairline Lotus of Life + Spherical Seed of Life + Merkaba + luminous nodes + 3D Keyhole",
-    config: DEFAULT_KEY_AVATAR_CONFIG,
+    tagline: "360° 3D hairline Lotus of Life + Spherical Seed of Life + Merkaba + luminous nodes + 3D Keyhole",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v2-lotus-spiral-sphere",
+      renderStyle: "geodesic-rift",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
+    },
   },
   {
     id: "v1-pure-5d-rift",
@@ -344,18 +356,6 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
     },
   },
   {
-    id: "v9-biophysical-genome",
-    name: "V9 — Biophysical Living Genome Spirit",
-    tagline: "Toroidal 3D double-helix DNA ribbons · pulsing neural-synapse sphere for /app/genome",
-    config: {
-      ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "v9-biophysical-genome",
-      renderStyle: "biophysical-genome",
-      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
-      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
-    },
-  },
-  {
     id: "v10-celestial-astrolabe",
     name: "V10 — Sovereign Celestial Astrolabe",
     tagline: "Precision concentric 3D gimbal rings · degree ticks · Vesica Piscis arcs for Temporal Flow",
@@ -369,7 +369,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   },
 ];
 
-const STORAGE_KEY = "kf.key-avatar-config.v1";
+const STORAGE_KEY = "kf.key-avatar-config.v2";
 const CHANGE_EVENT = "kf:key-avatar-config";
 
 let cachedRaw: string | null | undefined;

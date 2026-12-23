@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
@@ -9,7 +9,11 @@ import type {
   KeyAvatarRenderStyle,
   KeyAvatarSingularityConfig,
 } from "@/lib/key-avatar/key-avatar-config";
-import { cuboctahedralSpherePositions } from "@/lib/key-avatar/key-geometry-math";
+import {
+  PHI,
+  cuboctahedralSpherePositions,
+  fibonacciSphereOffsets,
+} from "@/lib/key-avatar/key-geometry-math";
 
 const UP_AXIS = new THREE.Vector3(0, 1, 0);
 
@@ -565,8 +569,143 @@ function MetatronPlatonicAssembly({
 }
 
 /**
- * V9 — Biophysical Living Genome & Neural-Endocrine Spirit Orb:
- * Toroidal 3D double-helix DNA ribbons + base-pair rungs + pulsing synaptic star-nodes.
+ * Omnidirectional Dual-Axis 3D Keyhole Singularity Core:
+ * Two orthogonally crossed 3D beveled pitch-black (#000000) keyholes (0° & 90° around Y)
+ * with razor-sharp sunlit-ivory event-horizon rims so rotating 360° around the sphere
+ * keeps the iconic Keyhole silhouette readable from front, back, left, and right.
+ */
+function OmnidirectionalKeyholeCore({
+  palette,
+  scale,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: {
+  palette: KeyAvatarPaletteConfig;
+  scale: number;
+  hot: boolean;
+  onClickPortal: () => void;
+  onHoverPortal: (hovered: boolean) => void;
+}) {
+  const geom = useMemo(() => buildSculptedKeyholeGeometry(), []);
+  return (
+    <group
+      scale={scale * (hot ? 1.07 : 1.0)}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        onHoverPortal(true);
+        fireSensory("detent");
+      }}
+      onPointerOut={() => onHoverPortal(false)}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClickPortal();
+      }}
+    >
+      {/* Axis 1 (Front / Back Keyhole) */}
+      <mesh geometry={geom}>
+        <meshBasicMaterial color="#000000" />
+      </mesh>
+      <mesh geometry={geom} scale={[1.055, 1.04, 1.08]}>
+        <meshStandardMaterial
+          color={palette.ivory}
+          emissive={palette.ivory}
+          emissiveIntensity={hot ? 2.85 : 2.05}
+          side={THREE.BackSide}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Axis 2 (Orthogonal 90° Left / Right Keyhole) */}
+      <group rotation={[0, Math.PI / 2, 0]}>
+        <mesh geometry={geom}>
+          <meshBasicMaterial color="#000000" />
+        </mesh>
+        <mesh geometry={geom} scale={[1.055, 1.04, 1.08]}>
+          <meshStandardMaterial
+            color={palette.ivory}
+            emissive={palette.ivory}
+            emissiveIntensity={hot ? 2.85 : 2.05}
+            side={THREE.BackSide}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/**
+ * Bioluminescent Synaptic-Pulse Filament Shader for V9 DNA strands & neural arcs.
+ * Sends crisp travelling synaptic light bursts racing along each 3D curve,
+ * modulated live by voice/TTS amplitude and Business Genome integrity.
+ */
+function createBioluminescentPulseMaterial(
+  colorA: string,
+  colorB: string,
+  ivoryColor: string,
+  coronaIntensity: number,
+  baseOpacity = 0.88,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uIntegrity: { value: 0.85 },
+      uColorA: { value: new THREE.Color(colorA) },
+      uColorB: { value: new THREE.Color(colorB) },
+      uIvory: { value: new THREE.Color(ivoryColor) },
+      uCorona: { value: coronaIntensity },
+      uBaseOpacity: { value: baseOpacity },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vPos;
+      void main() {
+        vUv = uv;
+        vPos = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform float uIntegrity;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      uniform float uBaseOpacity;
+      varying vec2 vUv;
+      varying vec3 vPos;
+
+      void main() {
+        float speed = 1.0 + uAudio * 1.4 + uIntegrity * 0.35;
+        float t = uTime * speed;
+        // Travelling synaptic action-potential spikes along the DNA / neural strand
+        float spikeA = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 25.1327 - t * 3.6 + vPos.y * 2.4)), 9.0);
+        float spikeB = pow(max(0.0, 0.5 + 0.5 * cos(vUv.x * 12.5663 + t * 2.2 - vPos.x * 2.4)), 6.0);
+        float grad = clamp(0.5 + 0.5 * sin(vUv.x * 6.28318 + t * 0.7), 0.0, 1.0);
+        vec3 base = mix(uColorA, uColorB, grad);
+        vec3 col = mix(base, uIvory, clamp(spikeA * (0.75 + uAudio * 0.25), 0.0, 0.92))
+          * (0.62 + spikeA * (1.25 + uAudio * 0.8) + spikeB * 0.42)
+          * (0.65 + uCorona * 0.3);
+        float alpha = clamp((uBaseOpacity * 0.58) + spikeA * 0.45 + spikeB * 0.18, 0.0, 0.98);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+}
+
+/**
+ * V9 — Canonical Biophysical Living Genome & Neural-Endocrine Spirit Orb:
+ *  - Omnidirectional dual-axis 3D pitch-black Keyhole Singularity with sunlit-ivory rim
+ *  - 3 interlocking toroidal double-helix DNA rings (braided Solar Amber & Electric Teal + Unlock Gold rungs)
+ *  - Fine bioluminescent spherical neural-synapse web with travelling synaptic bursts & 48 star-point nodes
+ *  - Full living physiology: PHI idle breathing, voice/TTS firing spikes, & live kf:genome-integrity coupling
  */
 function BiophysicalGenomeAssembly({
   palette,
@@ -578,18 +717,33 @@ function BiophysicalGenomeAssembly({
   onClickPortal,
   onHoverPortal,
 }: Omit<ExtendedEditionProps, "style">) {
-  const dnaRef = useRef<THREE.Group | null>(null);
-  const webRef = useRef<THREE.Group | null>(null);
+  const dnaRing0Ref = useRef<THREE.Group | null>(null);
+  const dnaRing1Ref = useRef<THREE.Group | null>(null);
+  const dnaRing2Ref = useRef<THREE.Group | null>(null);
+  const neuralWebRef = useRef<THREE.Group | null>(null);
+  const synapseInstRef = useRef<THREE.InstancedMesh | null>(null);
+  const genomeIntegrityRef = useRef(0.85);
 
-  const { strandA, strandB, rungs, synapses } = useMemo(() => {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onIntegrity = (e: Event) => {
+      const detail = (e as CustomEvent<{ score?: number }>).detail;
+      if (detail && typeof detail.score === "number" && Number.isFinite(detail.score)) {
+        genomeIntegrityRef.current = Math.max(0.15, Math.min(1.0, detail.score > 1 ? detail.score / 100 : detail.score));
+      }
+    };
+    window.addEventListener("kf:genome-integrity", onIntegrity);
+    return () => window.removeEventListener("kf:genome-integrity", onIntegrity);
+  }, []);
+
+  const { strandA, strandB, rungs, neuralArcs, synapsePositions } = useMemo(() => {
     const R = 1.24;
-    const r = 0.24;
-    const twists = 8;
+    const r = 0.21;
+    const twists = 10;
     const segs = 180;
     const ptsA: THREE.Vector3[] = [];
     const ptsB: THREE.Vector3[] = [];
     const rungEdges: [THREE.Vector3, THREE.Vector3][] = [];
-    const synPts: THREE.Vector3[] = [];
 
     for (let i = 0; i < segs; i += 1) {
       const u = (i / segs) * Math.PI * 2;
@@ -610,41 +764,138 @@ function BiophysicalGenomeAssembly({
       if (i % 5 === 0) {
         rungEdges.push([pA, pB]);
       }
-      if (i % 10 === 0) {
-        synPts.push(pA.clone().multiplyScalar(1.12));
-      }
     }
 
     const curveA = new THREE.CatmullRomCurve3(ptsA, true, "centripetal");
     const curveB = new THREE.CatmullRomCurve3(ptsB, true, "centripetal");
+
+    // 10 delicate hairline spherical neural-synapse arcs weaving around the DNA sphere
+    const arcs: THREE.TubeGeometry[] = [];
+    for (let k = 0; k < 10; k += 1) {
+      const tilt = (k / 10) * Math.PI;
+      const az = k * PHI * Math.PI;
+      const arcPts: THREE.Vector3[] = [];
+      for (let s = 0; s < 48; s += 1) {
+        const a = (s / 48) * Math.PI * 2;
+        const rad = 1.44 + Math.sin(a * 3 + k) * 0.08;
+        const v = new THREE.Vector3(Math.cos(a) * rad, Math.sin(a) * rad, 0);
+        v.applyEuler(new THREE.Euler(tilt, az, k * 0.4));
+        arcPts.push(v);
+      }
+      arcs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts, true), 64, 0.0032, 5, true));
+    }
+
+    // 48 sparkling Fibonacci-sphere synaptic star-nodes
+    const synPts = fibonacciSphereOffsets(48, 1.46).map(([x, y, z]) => new THREE.Vector3(x, y, z));
+
     return {
-      strandA: new THREE.TubeGeometry(curveA, 180, 0.011, 8, true),
-      strandB: new THREE.TubeGeometry(curveB, 180, 0.011, 8, true),
+      strandA: new THREE.TubeGeometry(curveA, 180, 0.0082, 7, true),
+      strandB: new THREE.TubeGeometry(curveB, 180, 0.0082, 7, true),
       rungs: rungEdges,
-      synapses: synPts,
+      neuralArcs: arcs,
+      synapsePositions: synPts,
     };
   }, []);
 
+  const amberStrandMat = useMemo(
+    () => createBioluminescentPulseMaterial(palette.primary, palette.core, palette.ivory, sing.coronaIntensity, 0.94),
+    [palette.primary, palette.core, palette.ivory, sing.coronaIntensity],
+  );
+  const tealStrandMat = useMemo(
+    () => createBioluminescentPulseMaterial(palette.secondary, palette.ivory, palette.ivory, sing.coronaIntensity, 0.94),
+    [palette.secondary, palette.ivory, sing.coronaIntensity],
+  );
+  const neuralArcMat = useMemo(
+    () =>
+      createBioluminescentPulseMaterial(
+        palette.secondary,
+        palette.primary,
+        palette.ivory,
+        sing.coronaIntensity * 0.85,
+        0.58,
+      ),
+    [palette.secondary, palette.primary, palette.ivory, sing.coronaIntensity],
+  );
+
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
   useFrame((clockState) => {
-    const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime();
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
     const ex = explodeRef.current * explodeSpread;
     const audio = audioEnergyRef.current;
+    const integrity = genomeIntegrityRef.current;
+    const breath = 1 + Math.sin(t * PHI * 0.9) * 0.022 + audio * 0.085;
 
-    if (dnaRef.current) {
-      dnaRef.current.rotation.z = t * 0.16;
-      dnaRef.current.rotation.y = Math.sin(t * 0.25) * 0.28;
-      dnaRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.28 + audio * 0.08));
+    const updateGroupShaders = (grp: THREE.Group | null) => {
+      if (!grp) return;
+      grp.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+          if (obj.material.uniforms.uIntegrity) obj.material.uniforms.uIntegrity.value = integrity;
+        }
+      });
+    };
+    updateGroupShaders(dnaRing0Ref.current);
+    updateGroupShaders(neuralWebRef.current);
+
+    // 3 interlocking spherical DNA helices — unfurl into concentric inspection layers on Exploded View!
+    if (dnaRing0Ref.current) {
+      dnaRing0Ref.current.rotation.z = t * 0.14;
+      dnaRing0Ref.current.rotation.y = Math.sin(t * 0.2) * 0.18;
+      dnaRing0Ref.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.22));
     }
-    if (webRef.current) {
-      webRef.current.rotation.y = -t * 0.14;
-      webRef.current.rotation.x = t * 0.1;
-      webRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.36));
+    if (dnaRing1Ref.current) {
+      dnaRing1Ref.current.rotation.x = Math.PI / 3 + t * 0.11;
+      dnaRing1Ref.current.rotation.y = Math.PI / 3 - t * 0.09;
+      dnaRing1Ref.current.scale.setScalar(sing.lensingRadius * breath * (0.94 + ex * 0.42));
+    }
+    if (dnaRing2Ref.current) {
+      dnaRing2Ref.current.rotation.x = -Math.PI / 3 - t * 0.1;
+      dnaRing2Ref.current.rotation.y = -Math.PI / 3 + t * 0.12;
+      dnaRing2Ref.current.scale.setScalar(sing.lensingRadius * breath * (0.94 + ex * 0.6));
+    }
+
+    if (neuralWebRef.current) {
+      neuralWebRef.current.rotation.y = -t * 0.08;
+      neuralWebRef.current.rotation.z = t * 0.05;
+      neuralWebRef.current.scale.setScalar(sing.lensingRadius * breath * (1 + ex * 0.52));
+    }
+
+    // Rhythmic golden-ratio firing of all 48 synaptic star-point nodes
+    if (synapseInstRef.current) {
+      for (let i = 0; i < synapsePositions.length; i += 1) {
+        const p = synapsePositions[i];
+        const fire = 0.65 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * (2.2 + audio * 3.0) + i * PHI), 4);
+        const s = (0.015 + audio * 0.014) * fire;
+        dummy.position.copy(p);
+        dummy.scale.setScalar(s);
+        dummy.updateMatrix();
+        synapseInstRef.current.setMatrixAt(i, dummy.matrix);
+      }
+      synapseInstRef.current.instanceMatrix.needsUpdate = true;
     }
   });
 
+  const renderHelixPair = (opacityScale = 1) => (
+    <>
+      <mesh geometry={strandA} material={amberStrandMat} />
+      <mesh geometry={strandB} material={tealStrandMat} />
+      <LatticeStruts
+        edges={rungs}
+        radius={0.0038}
+        color={palette.core}
+        emissiveIntensity={1.55 * opacityScale}
+        opacity={0.78 * opacityScale}
+      />
+    </>
+  );
+
   return (
     <group>
-      <SculptedKeyholeCore
+      {/* 1. OMNIDIRECTIONAL DUAL-AXIS 3D KEYHOLE SINGULARITY */}
+      <OmnidirectionalKeyholeCore
         palette={palette}
         scale={sing.lensingRadius}
         hot={hot}
@@ -652,60 +903,29 @@ function BiophysicalGenomeAssembly({
         onHoverPortal={onHoverPortal}
       />
 
-      {/* Primary Toroidal Double-Helix DNA */}
-      <group ref={dnaRef}>
-        <mesh geometry={strandA}>
-          <meshStandardMaterial
-            color={palette.primary}
-            emissive={palette.primary}
-            emissiveIntensity={1.95}
-            toneMapped={false}
-          />
-        </mesh>
-        <mesh geometry={strandB}>
-          <meshStandardMaterial
-            color={palette.secondary}
-            emissive={palette.secondary}
-            emissiveIntensity={1.95}
-            toneMapped={false}
-          />
-        </mesh>
-        <LatticeStruts edges={rungs} radius={0.005} color={palette.core} emissiveIntensity={1.55} opacity={0.8} />
-        {synapses.map((p, idx) => (
-          <mesh key={idx} position={[p.x, p.y, p.z]}>
-            <sphereGeometry args={[0.022, 8, 8]} />
-            <meshStandardMaterial
-              color={palette.ivory}
-              emissive={idx % 2 === 0 ? palette.primary : palette.secondary}
-              emissiveIntensity={2.4}
-              toneMapped={false}
-            />
-          </mesh>
-        ))}
+      {/* 2. THREE INTERLOCKING SPHERICAL DOUBLE-HELIX DNA RINGS */}
+      <group ref={dnaRing0Ref}>{renderHelixPair(1)}</group>
+      <group ref={dnaRing1Ref} rotation={[Math.PI / 3, Math.PI / 3, 0]}>
+        {renderHelixPair(0.85)}
+      </group>
+      <group ref={dnaRing2Ref} rotation={[-Math.PI / 3, -Math.PI / 3, 0]}>
+        {renderHelixPair(0.85)}
       </group>
 
-      {/* Orthogonal Spherical Neural-Synapse Web */}
-      <group ref={webRef}>
-        <mesh rotation={[Math.PI / 2, 0.35, 0]} geometry={strandA}>
+      {/* 3. FINE BIOLUMINESCENT NEURAL-SYNAPSE SPHERICAL WEB + 48 PULSING SYNAPSE STARS */}
+      <group ref={neuralWebRef}>
+        {neuralArcs.map((geom, idx) => (
+          <mesh key={idx} geometry={geom} material={neuralArcMat} />
+        ))}
+        <instancedMesh ref={synapseInstRef} args={[undefined, undefined, synapsePositions.length]}>
+          <sphereGeometry args={[1, 8, 8]} />
           <meshStandardMaterial
-            color={palette.secondary}
-            emissive={palette.secondary}
-            emissiveIntensity={1.4}
-            transparent
-            opacity={0.55}
+            color={palette.ivory}
+            emissive={palette.ivory}
+            emissiveIntensity={2.6}
             toneMapped={false}
           />
-        </mesh>
-        <mesh rotation={[0, Math.PI / 2, 0.45]} geometry={strandB}>
-          <meshStandardMaterial
-            color={palette.primary}
-            emissive={palette.primary}
-            emissiveIntensity={1.4}
-            transparent
-            opacity={0.55}
-            toneMapped={false}
-          />
-        </mesh>
+        </instancedMesh>
       </group>
     </group>
   );
