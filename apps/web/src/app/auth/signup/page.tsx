@@ -242,6 +242,7 @@ export default function AuthSignup() {
           return;
         }
         fireSensory("confirm");
+        router.refresh();
         router.replace("/app");
         return;
       }

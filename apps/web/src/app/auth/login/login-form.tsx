@@ -205,6 +205,9 @@ export default function LoginForm() {
       } else if (bootstrap.error) { throw new Error(bootstrap.error); }
       else { throw new Error("Could not create workspace. Please try again."); }
       fireSensory("confirm");
+      // Invalidate any cached /app -> /auth/login middleware redirect in Next.js App Router
+      // before navigating so the first sign-in lands cleanly in the workspace.
+      router.refresh();
       router.push(fromPath);
     } catch (err: unknown) {
       fireSensory("warning");

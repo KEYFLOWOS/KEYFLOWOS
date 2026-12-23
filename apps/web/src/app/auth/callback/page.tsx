@@ -245,6 +245,7 @@ function AuthCallbackInner() {
           throw new Error("Could not create workspace. Please try again.");
         }
 
+        router.refresh();
         router.push(bootstrap.data.isNewBusiness ? "/app/onboarding" : "/app");
       } catch (err) {
         const message = err instanceof Error ? err.message : "Authentication failed";

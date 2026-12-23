@@ -1461,7 +1461,12 @@ export class IdentityController {
 
   @UseGuards(AuthGuard)
   @Post('bootstrap')
-  async bootstrap(@Body() body: BootstrapDto, @CurrentUser() user: AuthenticatedUser, @Req() req?: Request) {
+  async bootstrap(
+    @Body() body: BootstrapDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req?: Request,
+    @Res({ passthrough: true }) res?: Response,
+  ) {
     if (!user?.id || !user?.email) {
       throw new UnauthorizedException('Missing authenticated user');
     }
@@ -1469,7 +1474,7 @@ export class IdentityController {
     const userId: string = user.id;
     const tokenEmail: string = user.email;
 
-    return this.identity.bootstrapUser({
+    const result = await this.identity.bootstrapUser({
       userId: user.id,
       // R0-SEC-01: the email comes only from the verified token. A body
       // `email` is ignored, never a 400: the web sends the address the user
@@ -1495,6 +1500,17 @@ export class IdentityController {
       // Asked only when a pending team invitation holds the token's email.
       proveEmailOwnership: () => this.tokenEmailOwnershipProven(userId, tokenEmail),
     });
+
+    // Keep the server-set HttpOnly kf_token cookie synchronized on every sign-in
+    // path (Google OAuth, Magic Link, and Password bootstrap). Without this, an
+    // expired HttpOnly kf_token cookie from a prior login cannot be overwritten by
+    // JS document.cookie (RFC 6265 §5.3), causing Next.js middleware to bounce the
+    // first navigation to /app back to /auth/login.
+    const bearer = extractAuthTokenFromRequest(req);
+    if (bearer && res) {
+      setSessionCookies(res, req, { accessToken: bearer });
+    }
+    return result;
   }
 
   /**
