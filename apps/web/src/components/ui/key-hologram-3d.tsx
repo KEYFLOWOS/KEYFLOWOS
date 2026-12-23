@@ -9,6 +9,7 @@ import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
 import {
   isExtendedEditionStyle,
   KeyExtendedEditionAssembly,
+  RevolvedKeyholeCore,
 } from "@/components/ui/key-hologram-editions";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
@@ -777,10 +778,21 @@ function GeodesicRiftAssembly({
   );
 }
 
+const V1_MERIDIAN_ANGLES: readonly number[] = [
+  0,
+  Math.PI / 6,
+  Math.PI / 3,
+  Math.PI / 2,
+  (2 * Math.PI) / 3,
+  (5 * Math.PI) / 6,
+];
+
 /**
- * V1 ("Pure 5D Keyhole Rift") — Crisp Concentric Brand Standing-Wave Contours:
- * Pitch-black Keyhole Singularity with razor-thin sunlit-ivory rim, surrounded ONLY
- * by 7–8 concentric undulating 5D harmonic standing-wave ribbons in open space.
+ * V1 ("Pure 5D Keyhole Rift") — True 360° 3D Omnidirectional Edition:
+ *  - Center: Vertically-revolved 3D rounded pitch-black Keyhole Singularity (solid 3D from all angles!)
+ *  - Wave Field: 6 radial meridian planes (0°..150°) + 1 equatorial polar wave plane running the
+ *    exact crisp V1 brand 5D standing-wave shader with view-angle facing fade (`abs(dot(n, v))`)
+ *    so it NEVER collapses into a paper-thin 2D slice at any 360° rotation angle!
  */
 function PureWaveRiftAssembly({
   palette,
@@ -801,12 +813,14 @@ function PureWaveRiftAssembly({
   onClickPortal: () => void;
   onHoverPortal: (hovered: boolean) => void;
 }) {
-  const wavePlaneRef = useRef<THREE.Mesh | null>(null);
-  const waveMat = useMemo(
-    () =>
+  const waveGroupRef = useRef<THREE.Group | null>(null);
+
+  const createWaveSliceMaterial = useCallback(
+    (polarMode: boolean) =>
       new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
+        blending: THREE.AdditiveBlending,
         side: THREE.DoubleSide,
         uniforms: {
           uTime: { value: 0 },
@@ -817,12 +831,18 @@ function PureWaveRiftAssembly({
           uMelt: { value: sing.meltAmount },
           uCorona: { value: sing.coronaIntensity },
           uAudio: { value: 0 },
+          uPolar: { value: polarMode ? 1.0 : 0.0 },
         },
         vertexShader: `
           varying vec2 vUv;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
           void main() {
             vUv = uv;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vNormal = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
           }
         `,
         fragmentShader: `
@@ -834,7 +854,10 @@ function PureWaveRiftAssembly({
           uniform float uMelt;
           uniform float uCorona;
           uniform float uAudio;
+          uniform float uPolar;
           varying vec2 vUv;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
 
           float smin(float a, float b, float k) {
             float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
@@ -858,14 +881,21 @@ function PureWaveRiftAssembly({
           }
 
           void main() {
+            // Smooth view-angle fade: edge-on slices fade cleanly to 0 (NEVER a flat 2D line!)
+            float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
+            float facing = pow(smoothstep(0.24, 0.84, ndv), 1.65);
+            if (facing < 0.004) discard;
+
             vec2 p = (vUv - 0.5) * 2.2;
             float r = length(p);
             float angle = atan(p.y, p.x);
             float t = uTime * (1.0 + uAudio * 1.2);
 
-            float baseD = sdKeyhole(p);
-            float insideMask = 1.0 - smoothstep(-0.008, 0.006, baseD);
-            float borderLine = exp(-abs(baseD) * 95.0) * 1.4;
+            // Meridian slices hug the 3D keyhole contour; polar slice hugs the circular top/bottom silhouette
+            float baseD = mix(sdKeyhole(p), r - 0.22, uPolar);
+            // Leave interior transparent so the real 3D RevolvedKeyholeCore renders cleanly inside
+            float outsideMask = smoothstep(0.0, 0.035, baseD);
+            if (outsideMask < 0.004) discard;
 
             float outerD = max(0.0, baseD);
             float w1 = sin(angle * 6.0 + t * 2.1 + outerD * 9.0) * 0.032 * (0.6 + uMelt);
@@ -877,7 +907,7 @@ function PureWaveRiftAssembly({
             float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.3 + w3) * 42.0 - t * 2.9 + 1.5)), 6.0);
             float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.7) * 68.0 - t * 4.6 + 3.1)), 8.0);
 
-            float radialEnv = exp(-outerD * 2.85) * smoothstep(0.0, 0.025, outerD);
+            float radialEnv = exp(-outerD * 2.85) * outsideMask;
             float flicker = 0.9 + 0.1 * sin(t * 6.4 + angle * 3.0);
 
             vec3 colA = mix(uIvory, uCore, clamp(outerD * 2.4, 0.0, 1.0));
@@ -885,27 +915,26 @@ function PureWaveRiftAssembly({
             vec3 colC = mix(uSecondary, uPrimary, clamp(outerD * 2.0, 0.0, 1.0));
 
             vec3 waves = (
-              colA * ribbonA * 1.75 +
-              colB * ribbonB * 1.45 +
-              colC * ribbonC * 1.05 +
-              colB * 0.28 * exp(-outerD * 4.2)
+              colA * ribbonA * 1.45 +
+              colB * ribbonB * 1.2 +
+              colC * ribbonC * 0.9 +
+              colB * 0.2 * exp(-outerD * 4.2)
             ) * radialEnv * flicker * uCorona;
 
-            vec3 light = uIvory * borderLine * 1.35 + waves;
             float edgeFade = 1.0 - smoothstep(0.76, 1.02, r);
-            light *= edgeFade;
-
-            vec3 finalCol = mix(light, vec3(0.0, 0.0, 0.0), insideMask);
-            float glowAlpha = clamp(length(light) * 0.92, 0.0, 0.98);
-            float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
+            vec3 light = waves * edgeFade * facing;
+            float finalAlpha = clamp(length(light) * 0.88, 0.0, 0.94);
 
             if (finalAlpha < 0.004) discard;
-            gl_FragColor = vec4(finalCol, finalAlpha);
+            gl_FragColor = vec4(light, finalAlpha);
           }
         `,
       }),
     [palette, sing],
   );
+
+  const meridianMat = useMemo(() => createWaveSliceMaterial(false), [createWaveSliceMaterial]);
+  const polarMat = useMemo(() => createWaveSliceMaterial(true), [createWaveSliceMaterial]);
 
   useFrame((clockState) => {
     const reduced = prefersReducedMotion();
@@ -913,35 +942,41 @@ function PureWaveRiftAssembly({
     const ex = explodeRef.current * explodeSpread;
     const audio = audioEnergyRef.current;
 
-    if (wavePlaneRef.current) {
-      const portalScale = sing.lensingRadius * (hot ? 1.07 : 1.0) * (1 + ex * 0.22 + audio * 0.09);
-      wavePlaneRef.current.scale.setScalar(portalScale);
-      const mat = wavePlaneRef.current.material;
-      if (mat instanceof THREE.ShaderMaterial) {
-        mat.uniforms.uTime.value = t;
-        mat.uniforms.uAudio.value = audio;
-      }
+    if (waveGroupRef.current) {
+      const portalScale = sing.lensingRadius * (hot ? 1.06 : 1.0) * (1 + ex * 0.24 + audio * 0.08);
+      waveGroupRef.current.scale.setScalar(portalScale);
+      waveGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
     }
   });
 
   return (
-    <mesh
-      ref={wavePlaneRef}
-      renderOrder={5}
-      material={waveMat}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        onHoverPortal(true);
-        fireSensory("detent");
-      }}
-      onPointerOut={() => onHoverPortal(false)}
-      onClick={(e) => {
-        e.stopPropagation();
-        onClickPortal();
-      }}
-    >
-      <planeGeometry args={[2.75, 2.75]} />
-    </mesh>
+    <group>
+      {/* 1. TRUE 3D VERTICALLY-REVOLVED ROUNDED PITCH-BLACK KEYHOLE SINGULARITY */}
+      <RevolvedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius * 1.05}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
+
+      {/* 2. 360° OMNIDIRECTIONAL CRISP V1 5D STANDING-WAVE FIELD (6 Meridians + 1 Polar Equatorial Plane) */}
+      <group ref={waveGroupRef}>
+        {V1_MERIDIAN_ANGLES.map((angle, idx) => (
+          <mesh key={idx} rotation={[0, angle, 0]} renderOrder={5} material={meridianMat}>
+            <planeGeometry args={[2.75, 2.75]} />
+          </mesh>
+        ))}
+        <mesh rotation={[Math.PI / 2, 0, 0]} renderOrder={5} material={polarMat}>
+          <planeGeometry args={[2.75, 2.75]} />
+        </mesh>
+      </group>
+    </group>
   );
 }
 

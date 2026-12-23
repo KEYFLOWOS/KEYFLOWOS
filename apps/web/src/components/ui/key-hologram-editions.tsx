@@ -623,7 +623,7 @@ function buildRevolvedKeyholeGeometry(): THREE.LatheGeometry {
  * 100% rounded in 3 dimensions around the vertical Y-axis so every 360° orbit angle shows
  * a smooth pitch-black keyhole void edged in razor-sharp sunlit ivory & warm brand gold.
  */
-function RevolvedKeyholeCore({
+export function RevolvedKeyholeCore({
   palette,
   scale,
   hot,
