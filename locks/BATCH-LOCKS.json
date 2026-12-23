@@ -58,13 +58,6 @@
    "sinceUtc": "2026-12-10T12:08:40Z",
    "expiresUtc": "2026-12-10T16:08:40Z",
    "token": 1
-  },
-  "D306": {
-   "holder": "live",
-   "session": "session_017o9EBhgSujo8htk3tDp9Gr/author-D306r1",
-   "sinceUtc": "2026-12-23T01:19:04Z",
-   "expiresUtc": "2026-12-23T09:19:04Z",
-   "token": 1
   }
  },
  "fencing": {
