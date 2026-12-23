@@ -61,7 +61,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service'; import { appendPromptCanary, containsPromptCanary, makePromptCanary, PROMPT_CANARY_REFUSAL_REASON, PROMPT_LEAK_EVENT_TYPE, stripPromptCanary, type PromptCanary } from './prompt-canary';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service'; import { appendPromptCanary, containsPromptCanary, makePromptCanary, PROMPT_CANARY_REFUSAL_REASON, PROMPT_LEAK_EVENT_TYPE, stripPromptCanary, type PromptCanary } from './prompt-canary'; import { matchPreInferenceFastPath } from '../../core/ai/pre-inference-router.helper';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -1688,7 +1688,7 @@ export class FlowOrchestratorService implements OnModuleInit {
         const { reader, sight } = await turnMemorySight({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
         const retrievalOpts = {
           ...(reader ? { userId: reader } : { sourceTypes: [...BUSINESS_WIDE_MEMORY_SOURCES] }),
-          limit: window + PROMPT_MEMORY_HEADROOM,
+          ...(query?.trim() ? { query: query.trim() } : {}), limit: window + PROMPT_MEMORY_HEADROOM,
           minRankScore: 0.5,
           documentExtractions: readsDocumentExtractions(sight, reader),
           readerContext: { reader, sight },
@@ -2786,7 +2786,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     // figures, which it carries only at revenue read and expenses read (the Chatwoot support desk: none).
     const snapshot = await this.businessGraph.getSnapshot(businessId, false, { viewerId: userId ?? null });
     const businessName = snapshot.business.name || 'your business';
-    const contextSnapshot = isReflexTurn ? '' : this.businessGraph.buildContextString(snapshot);
+    if (!isReflexTurn) { const fp = matchPreInferenceFastPath({ message, hasAttachments: Boolean(attachments?.length), hasPendingConfirmation: Boolean(pendingConfirmation), userId, snapshot }); if (fp.matched) { this.logger.debug(`[pre-inference-fast-path] chat resolved intent=${fp.intent} credits=0`); return { reply: fp.reply, usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0, creditsUsed: 0 } }; } } const contextSnapshot = isReflexTurn ? '' : this.businessGraph.buildContextString(snapshot);
 
     // MEM-PATTERNS-SIGHT / MEM-CLASS-READ (D-100, D-203, D-257): project every AiMemory category through the reader's sight.
     // On a verified reflex turn (short greeting with no tools and no risk floor), skip heavy memory/vector/blueprint fetches.
@@ -2798,12 +2798,12 @@ export class FlowOrchestratorService implements OnModuleInit {
       const memoryCtx = await this.memory.buildContextBlock(businessId, memoryOpts);
       memorySection = this.memory.buildPromptSection(memoryCtx);
 
-      // Semantic memory search based on last user message (optional enrichment:
+      // Semantic memory search based on current user message (falls back to last user turn only if empty;
       // see buildSemanticMemorySection, W7-AI-SERVICES-503 review SEC503-1 / CR-503-1)
-      const lastUserMessage = conversationHistory.slice().reverse().find((m) => m.role === 'user');
-      const lastUserMemberText = FlowOrchestratorService.memberTextOnly(lastUserMessage?.content);
-      semanticMemorySection = lastUserMemberText
-        ? await this.buildSemanticMemorySection(businessId, lastUserMemberText, userId, server)
+      const currentMemberText = FlowOrchestratorService.memberTextOnly(message);
+      const semanticQuery = currentMemberText || FlowOrchestratorService.memberTextOnly(conversationHistory.slice().reverse().find((m) => m.role === 'user')?.content);
+      semanticMemorySection = semanticQuery
+        ? await this.buildSemanticMemorySection(businessId, semanticQuery, userId, server)
         : '';
 
       blueprintSection = await this.buildBlueprintSection(businessId, userId);
@@ -3325,7 +3325,7 @@ ${triage.standingContext}`;
     let blueprintSection = '';
     if (!isReflexTurn) {
       const snapshot = await this.businessGraph.getSnapshot(businessId, false, { viewerId: userId ?? null });
-      contextSnapshot = this.businessGraph.buildContextString(snapshot);
+      { const fp = matchPreInferenceFastPath({ message, hasAttachments: Boolean(attachments?.length), hasPendingConfirmation: false, userId, snapshot }); if (fp.matched) { this.logger.debug(`[pre-inference-fast-path] stream resolved intent=${fp.intent} credits=0`); yield { type: 'content_delta', content: shown(fp.reply) }; yield* this.finalizeStreamSession(businessId, effectiveSessionId, conversationHistory, message, attachmentContext, attachments, shown(fp.reply), undefined, undefined, undefined, { promptTokens: 0, completionTokens: 0, totalTokens: 0, creditsUsed: 0 }, userId, undefined, makePromptCanary()); return; } } contextSnapshot = this.businessGraph.buildContextString(snapshot);
       // MEM-PATTERNS-SIGHT / MEM-CLASS-READ (D-100, D-203, D-257): project every AiMemory category through the reader's sight.
       const memoryOpts = await turnMemoryContextOptions({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
       const memoryCtx = await this.memory.buildContextBlock(businessId, memoryOpts);
