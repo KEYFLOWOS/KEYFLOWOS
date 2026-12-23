@@ -85,7 +85,12 @@ export type KeyAvatarRenderStyle =
   | "geodesic-rift"
   | "pure-wave-rift"
   | "singularity-door"
-  | "electric-lotus";
+  | "electric-lotus"
+  | "sri-meru-yantra"
+  | "vector-equilibrium-64"
+  | "metatron-platonic"
+  | "biophysical-genome"
+  | "celestial-astrolabe";
 
 export interface KeyAvatarSingularityConfig {
   meltAmount: number;
@@ -302,6 +307,66 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
       palette: { ...DEFAULT_KEY_AVATAR_CONFIG.palette },
     },
   },
+  {
+    id: "v6-sri-meru-yantra",
+    name: "V6 — 3D Sri Meru Yantra Keyhole",
+    tagline: "Hindu 3D sacred geometry · 9 interlocking Yantra tiers · 8/16-petal lotus rings · Bhupura gateway",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v6-sri-meru-yantra",
+      renderStyle: "sri-meru-yantra",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
+    },
+  },
+  {
+    id: "v7-vector-equilibrium-64",
+    name: "V7 — 64-Tetrahedron Vector Equilibrium",
+    tagline: "Buckminster Fuller Isotropic Vector Matrix · nested cuboctahedral struts & glowing nodal stars",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v7-vector-equilibrium-64",
+      renderStyle: "vector-equilibrium-64",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
+    },
+  },
+  {
+    id: "v8-metatron-platonic",
+    name: "V8 — 3D Metatron's Cube & Platonic Solids",
+    tagline: "13 Fruit-of-Life crystal spheres · hairline Metatron rays · nested 3D Platonic solid wireframes",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v8-metatron-platonic",
+      renderStyle: "metatron-platonic",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
+    },
+  },
+  {
+    id: "v9-biophysical-genome",
+    name: "V9 — Biophysical Living Genome Spirit",
+    tagline: "Toroidal 3D double-helix DNA ribbons · pulsing neural-synapse sphere for /app/genome",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v9-biophysical-genome",
+      renderStyle: "biophysical-genome",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
+    },
+  },
+  {
+    id: "v10-celestial-astrolabe",
+    name: "V10 — Sovereign Celestial Astrolabe",
+    tagline: "Precision concentric 3D gimbal rings · degree ticks · Vesica Piscis arcs for Temporal Flow",
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v10-celestial-astrolabe",
+      renderStyle: "celestial-astrolabe",
+      dome: { ...DEFAULT_KEY_AVATAR_CONFIG.dome, enabled: false },
+      orbitals: { ...DEFAULT_KEY_AVATAR_CONFIG.orbitals, enabled: false },
+    },
+  },
 ];
 
 const STORAGE_KEY = "kf.key-avatar-config.v1";
@@ -343,7 +408,12 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
       partial.renderStyle === "geodesic-rift" ||
       partial.renderStyle === "pure-wave-rift" ||
       partial.renderStyle === "electric-lotus" ||
-      partial.renderStyle === "singularity-door"
+      partial.renderStyle === "singularity-door" ||
+      partial.renderStyle === "sri-meru-yantra" ||
+      partial.renderStyle === "vector-equilibrium-64" ||
+      partial.renderStyle === "metatron-platonic" ||
+      partial.renderStyle === "biophysical-genome" ||
+      partial.renderStyle === "celestial-astrolabe"
         ? partial.renderStyle
         : d.renderStyle,
     useCustomPalette: Boolean(partial.useCustomPalette),

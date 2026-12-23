@@ -1,0 +1,900 @@
+"use client";
+
+import { useLayoutEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
+import { fireSensory } from "@/lib/sensory/sensory-engine";
+import type {
+  KeyAvatarPaletteConfig,
+  KeyAvatarRenderStyle,
+  KeyAvatarSingularityConfig,
+} from "@/lib/key-avatar/key-avatar-config";
+import { cuboctahedralSpherePositions } from "@/lib/key-avatar/key-geometry-math";
+
+const UP_AXIS = new THREE.Vector3(0, 1, 0);
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function buildSculptedKeyholeGeometry(): THREE.ExtrudeGeometry {
+  const shape = new THREE.Shape();
+  const headR = 0.24;
+  const headY = 0.21;
+  const neckHalfW = 0.095;
+  const baseHalfW = 0.185;
+  const baseY = -0.44;
+  const joinAngle = Math.asin(neckHalfW / headR);
+  const startAngle = -Math.PI / 2 + joinAngle;
+  const endAngle = (3 * Math.PI) / 2 - joinAngle;
+
+  shape.absarc(0, headY, headR, startAngle, endAngle, false);
+  shape.lineTo(-baseHalfW, baseY);
+  shape.lineTo(baseHalfW, baseY);
+  shape.closePath();
+
+  const geom = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.22,
+    bevelEnabled: true,
+    bevelThickness: 0.045,
+    bevelSize: 0.032,
+    bevelSegments: 5,
+    curveSegments: 36,
+  });
+  geom.translate(0, 0, -0.11);
+  return geom;
+}
+
+function SculptedKeyholeCore({
+  palette,
+  scale,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: {
+  palette: KeyAvatarPaletteConfig;
+  scale: number;
+  hot: boolean;
+  onClickPortal: () => void;
+  onHoverPortal: (hovered: boolean) => void;
+}) {
+  const geom = useMemo(() => buildSculptedKeyholeGeometry(), []);
+  return (
+    <group
+      scale={scale * (hot ? 1.07 : 1.0)}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        onHoverPortal(true);
+        fireSensory("detent");
+      }}
+      onPointerOut={() => onHoverPortal(false)}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClickPortal();
+      }}
+    >
+      <mesh geometry={geom}>
+        <meshBasicMaterial color="#000000" />
+      </mesh>
+      <mesh geometry={geom} scale={[1.055, 1.04, 1.08]}>
+        <meshStandardMaterial
+          color={palette.ivory}
+          emissive={palette.ivory}
+          emissiveIntensity={hot ? 2.8 : 1.95}
+          side={THREE.BackSide}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+/**
+ * Reusable InstancedMesh edge-strut renderer for crisp mathematical 3D lattices.
+ */
+function LatticeStruts({
+  edges,
+  radius,
+  color,
+  emissiveIntensity = 1.65,
+  opacity = 0.85,
+}: {
+  edges: readonly [THREE.Vector3, THREE.Vector3][];
+  radius: number;
+  color: string;
+  emissiveIntensity?: number;
+  opacity?: number;
+}) {
+  const ref = useRef<THREE.InstancedMesh | null>(null);
+
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const dummy = new THREE.Object3D();
+    const mid = new THREE.Vector3();
+    const dir = new THREE.Vector3();
+    const quat = new THREE.Quaternion();
+    for (let i = 0; i < edges.length; i += 1) {
+      const [a, b] = edges[i];
+      mid.addVectors(a, b).multiplyScalar(0.5);
+      dir.subVectors(b, a);
+      const len = dir.length();
+      if (len < 1e-5) {
+        dummy.scale.set(0, 0, 0);
+      } else {
+        dir.divideScalar(len);
+        quat.setFromUnitVectors(UP_AXIS, dir);
+        dummy.position.copy(mid);
+        dummy.quaternion.copy(quat);
+        dummy.scale.set(radius, len, radius);
+      }
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [edges, radius]);
+
+  if (edges.length === 0) return null;
+
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, edges.length]}>
+      <cylinderGeometry args={[1, 1, 1, 6, 1]} />
+      <meshStandardMaterial
+        color={color}
+        emissive={color}
+        emissiveIntensity={emissiveIntensity}
+        transparent
+        opacity={opacity}
+        toneMapped={false}
+      />
+    </instancedMesh>
+  );
+}
+
+export interface ExtendedEditionProps {
+  style:
+    | "sri-meru-yantra"
+    | "vector-equilibrium-64"
+    | "metatron-platonic"
+    | "biophysical-genome"
+    | "celestial-astrolabe";
+  palette: KeyAvatarPaletteConfig;
+  sing: KeyAvatarSingularityConfig;
+  explodeSpread: number;
+  explodeRef: React.MutableRefObject<number>;
+  audioEnergyRef: React.MutableRefObject<number>;
+  hot: boolean;
+  onClickPortal: () => void;
+  onHoverPortal: (hovered: boolean) => void;
+}
+
+/**
+ * V6 — 3D Sri Meru Yantra Keyhole:
+ * 9 interlocking 3D triangular Yantra tiers rising symmetrically in Z depth,
+ * framed by 8-petal & 16-petal holographic lotus rings and stepped Bhupura gateway.
+ */
+function SriMeruYantraAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const yantraRef = useRef<THREE.Group | null>(null);
+  const lotusRef = useRef<THREE.Group | null>(null);
+  const bhupuraRef = useRef<THREE.Group | null>(null);
+
+  const tiers = useMemo(
+    () => [
+      { r: 0.62, z: 0.22, rot: Math.PI / 2, primary: true },
+      { r: 0.72, z: -0.22, rot: -Math.PI / 2, primary: false },
+      { r: 0.84, z: 0.16, rot: Math.PI / 2, primary: true },
+      { r: 0.94, z: -0.16, rot: -Math.PI / 2, primary: false },
+      { r: 1.05, z: 0.1, rot: Math.PI / 2, primary: true },
+      { r: 1.14, z: -0.1, rot: -Math.PI / 2, primary: false },
+      { r: 1.24, z: 0.05, rot: Math.PI / 2, primary: true },
+      { r: 1.32, z: -0.05, rot: -Math.PI / 2, primary: false },
+      { r: 1.4, z: 0, rot: Math.PI / 2, primary: true },
+    ],
+    [],
+  );
+
+  const petals8 = useMemo(
+    () => Array.from({ length: 8 }, (_, i) => (i * Math.PI * 2) / 8),
+    [],
+  );
+  const petals16 = useMemo(
+    () => Array.from({ length: 16 }, (_, i) => (i * Math.PI * 2) / 16),
+    [],
+  );
+
+  useFrame((clockState) => {
+    const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (yantraRef.current) {
+      yantraRef.current.rotation.z = Math.sin(t * 0.22) * 0.12;
+      yantraRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.25 + audio * 0.06));
+    }
+    if (lotusRef.current) {
+      lotusRef.current.rotation.z = t * 0.12;
+      lotusRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.35));
+    }
+    if (bhupuraRef.current) {
+      bhupuraRef.current.rotation.z = -t * 0.05;
+      bhupuraRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.42));
+    }
+  });
+
+  return (
+    <group>
+      <SculptedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius * 0.85}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
+
+      {/* 9 Interlocking 3D Sri Meru Triangular Energy Tiers */}
+      <group ref={yantraRef}>
+        {tiers.map((tier, idx) => (
+          <mesh key={idx} position={[0, 0, tier.z]} rotation={[0, 0, tier.rot]}>
+            <torusGeometry args={[tier.r, 0.0065, 6, 3]} />
+            <meshStandardMaterial
+              color={tier.primary ? palette.core : palette.secondary}
+              emissive={tier.primary ? palette.primary : palette.secondary}
+              emissiveIntensity={1.85}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
+
+      {/* 8-Petal & 16-Petal Holographic Lotus Rings */}
+      <group ref={lotusRef}>
+        <mesh>
+          <torusGeometry args={[1.48, 0.006, 8, 96]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.65}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh>
+          <torusGeometry args={[1.68, 0.0065, 8, 96]} />
+          <meshStandardMaterial
+            color={palette.primary}
+            emissive={palette.primary}
+            emissiveIntensity={1.75}
+            toneMapped={false}
+          />
+        </mesh>
+        {petals8.map((a, i) => (
+          <mesh key={`p8-${i}`} position={[Math.cos(a) * 1.48, Math.sin(a) * 1.48, 0]} rotation={[0, 0, a]}>
+            <torusGeometry args={[0.16, 0.0045, 6, 20]} />
+            <meshStandardMaterial
+              color={palette.core}
+              emissive={palette.primary}
+              emissiveIntensity={1.6}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+        {petals16.map((a, i) => (
+          <mesh key={`p16-${i}`} position={[Math.cos(a) * 1.68, Math.sin(a) * 1.68, 0]}>
+            <sphereGeometry args={[0.02, 8, 8]} />
+            <meshStandardMaterial
+              color={palette.ivory}
+              emissive={i % 2 === 0 ? palette.primary : palette.secondary}
+              emissiveIntensity={2.3}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Outer Sacred Bhupura Square Enclosure (3D paired frame) */}
+      <group ref={bhupuraRef}>
+        <mesh rotation={[0, 0, Math.PI / 4]}>
+          <torusGeometry args={[2.12, 0.009, 6, 4]} />
+          <meshStandardMaterial
+            color={palette.core}
+            emissive={palette.primary}
+            emissiveIntensity={1.55}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh position={[0, 0, -0.06]} rotation={[0, 0, Math.PI / 4]}>
+          <torusGeometry args={[2.22, 0.006, 6, 4]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.45}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/**
+ * V7 — 64-Tetrahedron Vector Equilibrium Matrix:
+ * Nested cuboctahedral Isotropic Vector Matrix struts + glowing star-point vertices.
+ */
+function VectorEquilibrium64Assembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const outerRef = useRef<THREE.Group | null>(null);
+  const innerRef = useRef<THREE.Group | null>(null);
+
+  const { outerEdges, innerEdges, radialEdges, allNodes } = useMemo(() => {
+    const outerVerts = cuboctahedralSpherePositions(1.48)
+      .slice(1)
+      .map(([x, y, z]) => new THREE.Vector3(x, y, z));
+    const innerVerts = cuboctahedralSpherePositions(0.84)
+      .slice(1)
+      .map(([x, y, z]) => new THREE.Vector3(x, y, z));
+
+    const oEdges: [THREE.Vector3, THREE.Vector3][] = [];
+    const iEdges: [THREE.Vector3, THREE.Vector3][] = [];
+    const rEdges: [THREE.Vector3, THREE.Vector3][] = [];
+
+    for (let i = 0; i < outerVerts.length; i += 1) {
+      rEdges.push([innerVerts[i], outerVerts[i]]);
+      for (let j = i + 1; j < outerVerts.length; j += 1) {
+        if (outerVerts[i].distanceTo(outerVerts[j]) < 1.56) {
+          oEdges.push([outerVerts[i], outerVerts[j]]);
+        }
+        if (innerVerts[i].distanceTo(innerVerts[j]) < 0.9) {
+          iEdges.push([innerVerts[i], innerVerts[j]]);
+        }
+      }
+    }
+    return {
+      outerEdges: oEdges,
+      innerEdges: iEdges,
+      radialEdges: rEdges,
+      allNodes: [...outerVerts, ...innerVerts],
+    };
+  }, []);
+
+  useFrame((clockState) => {
+    const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (outerRef.current) {
+      outerRef.current.rotation.y = t * 0.18;
+      outerRef.current.rotation.x = t * 0.09;
+      outerRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.32 + audio * 0.07));
+    }
+    if (innerRef.current) {
+      innerRef.current.rotation.y = -t * 0.24;
+      innerRef.current.rotation.z = t * 0.14;
+      innerRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.18 + audio * 0.09));
+    }
+  });
+
+  return (
+    <group>
+      <SculptedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
+
+      <group ref={outerRef}>
+        <LatticeStruts edges={outerEdges} radius={0.006} color={palette.primary} emissiveIntensity={1.75} />
+        <LatticeStruts edges={radialEdges} radius={0.0045} color={palette.core} emissiveIntensity={1.5} opacity={0.72} />
+        {allNodes.map((v, idx) => (
+          <mesh key={idx} position={[v.x, v.y, v.z]}>
+            <sphereGeometry args={[idx < 12 ? 0.03 : 0.022, 10, 10]} />
+            <meshStandardMaterial
+              color={palette.ivory}
+              emissive={idx % 2 === 0 ? palette.primary : palette.secondary}
+              emissiveIntensity={2.35}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
+
+      <group ref={innerRef}>
+        <LatticeStruts edges={innerEdges} radius={0.0055} color={palette.secondary} emissiveIntensity={1.9} />
+        <mesh>
+          <octahedronGeometry args={[1.05, 0]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.65}
+            wireframe
+            transparent
+            opacity={0.68}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/**
+ * V8 — 3D Volumetric Metatron's Cube & Nested Platonic Solids:
+ * 13 Fruit-of-Life luminous crystal nodes + complete Metatron ray-web + nested Platonic solids.
+ */
+function MetatronPlatonicAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const cubeRef = useRef<THREE.Group | null>(null);
+  const platonicRef = useRef<THREE.Group | null>(null);
+
+  const { spheres, rayEdges } = useMemo(() => {
+    const pts = cuboctahedralSpherePositions(1.42).map(([x, y, z]) => new THREE.Vector3(x, y, z));
+    const edges: [THREE.Vector3, THREE.Vector3][] = [];
+    for (let i = 1; i < pts.length; i += 1) {
+      edges.push([pts[0], pts[i]]);
+      for (let j = i + 1; j < pts.length; j += 1) {
+        if (pts[i].distanceTo(pts[j]) < 2.08) {
+          edges.push([pts[i], pts[j]]);
+        }
+      }
+    }
+    return { spheres: pts.slice(1), rayEdges: edges };
+  }, []);
+
+  useFrame((clockState) => {
+    const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (cubeRef.current) {
+      cubeRef.current.rotation.y = t * 0.16;
+      cubeRef.current.rotation.x = Math.sin(t * 0.2) * 0.22;
+      cubeRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.3 + audio * 0.06));
+    }
+    if (platonicRef.current) {
+      platonicRef.current.rotation.y = -t * 0.24;
+      platonicRef.current.rotation.z = t * 0.14;
+      platonicRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.18 + audio * 0.08));
+    }
+  });
+
+  return (
+    <group>
+      <SculptedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius * 0.92}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
+
+      <group ref={cubeRef}>
+        <LatticeStruts edges={rayEdges} radius={0.0042} color={palette.core} emissiveIntensity={1.65} opacity={0.78} />
+        {spheres.map((v, idx) => (
+          <group key={idx} position={[v.x, v.y, v.z]}>
+            {/* Translucent Fruit-of-Life crystal orb */}
+            <mesh>
+              <sphereGeometry args={[0.24, 18, 18]} />
+              <meshStandardMaterial
+                color={idx % 2 === 0 ? palette.primary : palette.secondary}
+                emissive={idx % 2 === 0 ? palette.primary : palette.secondary}
+                emissiveIntensity={0.65}
+                transparent
+                opacity={0.22}
+                roughness={0.12}
+                metalness={0.2}
+                toneMapped={false}
+              />
+            </mesh>
+            {/* Bright central star vertex */}
+            <mesh>
+              <sphereGeometry args={[0.042, 10, 10]} />
+              <meshStandardMaterial
+                color={palette.ivory}
+                emissive={palette.ivory}
+                emissiveIntensity={2.5}
+                toneMapped={false}
+              />
+            </mesh>
+          </group>
+        ))}
+      </group>
+
+      {/* Nested Translucent Platonic Solid Wireframes */}
+      <group ref={platonicRef}>
+        <mesh>
+          <icosahedronGeometry args={[1.08, 0]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.75}
+            wireframe
+            transparent
+            opacity={0.72}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh>
+          <tetrahedronGeometry args={[0.92, 0]} />
+          <meshStandardMaterial
+            color={palette.primary}
+            emissive={palette.primary}
+            emissiveIntensity={1.85}
+            wireframe
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh rotation={[Math.PI, Math.PI / 3, 0]}>
+          <tetrahedronGeometry args={[0.92, 0]} />
+          <meshStandardMaterial
+            color={palette.core}
+            emissive={palette.primary}
+            emissiveIntensity={1.85}
+            wireframe
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/**
+ * V9 — Biophysical Living Genome & Neural-Endocrine Spirit Orb:
+ * Toroidal 3D double-helix DNA ribbons + base-pair rungs + pulsing synaptic star-nodes.
+ */
+function BiophysicalGenomeAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const dnaRef = useRef<THREE.Group | null>(null);
+  const webRef = useRef<THREE.Group | null>(null);
+
+  const { strandA, strandB, rungs, synapses } = useMemo(() => {
+    const R = 1.24;
+    const r = 0.24;
+    const twists = 8;
+    const segs = 180;
+    const ptsA: THREE.Vector3[] = [];
+    const ptsB: THREE.Vector3[] = [];
+    const rungEdges: [THREE.Vector3, THREE.Vector3][] = [];
+    const synPts: THREE.Vector3[] = [];
+
+    for (let i = 0; i < segs; i += 1) {
+      const u = (i / segs) * Math.PI * 2;
+      const vA = u * twists;
+      const vB = vA + Math.PI;
+      const pA = new THREE.Vector3(
+        (R + r * Math.cos(vA)) * Math.cos(u),
+        (R + r * Math.cos(vA)) * Math.sin(u),
+        r * Math.sin(vA),
+      );
+      const pB = new THREE.Vector3(
+        (R + r * Math.cos(vB)) * Math.cos(u),
+        (R + r * Math.cos(vB)) * Math.sin(u),
+        r * Math.sin(vB),
+      );
+      ptsA.push(pA);
+      ptsB.push(pB);
+      if (i % 5 === 0) {
+        rungEdges.push([pA, pB]);
+      }
+      if (i % 10 === 0) {
+        synPts.push(pA.clone().multiplyScalar(1.12));
+      }
+    }
+
+    const curveA = new THREE.CatmullRomCurve3(ptsA, true, "centripetal");
+    const curveB = new THREE.CatmullRomCurve3(ptsB, true, "centripetal");
+    return {
+      strandA: new THREE.TubeGeometry(curveA, 180, 0.011, 8, true),
+      strandB: new THREE.TubeGeometry(curveB, 180, 0.011, 8, true),
+      rungs: rungEdges,
+      synapses: synPts,
+    };
+  }, []);
+
+  useFrame((clockState) => {
+    const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (dnaRef.current) {
+      dnaRef.current.rotation.z = t * 0.16;
+      dnaRef.current.rotation.y = Math.sin(t * 0.25) * 0.28;
+      dnaRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.28 + audio * 0.08));
+    }
+    if (webRef.current) {
+      webRef.current.rotation.y = -t * 0.14;
+      webRef.current.rotation.x = t * 0.1;
+      webRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.36));
+    }
+  });
+
+  return (
+    <group>
+      <SculptedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
+
+      {/* Primary Toroidal Double-Helix DNA */}
+      <group ref={dnaRef}>
+        <mesh geometry={strandA}>
+          <meshStandardMaterial
+            color={palette.primary}
+            emissive={palette.primary}
+            emissiveIntensity={1.95}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh geometry={strandB}>
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.95}
+            toneMapped={false}
+          />
+        </mesh>
+        <LatticeStruts edges={rungs} radius={0.005} color={palette.core} emissiveIntensity={1.55} opacity={0.8} />
+        {synapses.map((p, idx) => (
+          <mesh key={idx} position={[p.x, p.y, p.z]}>
+            <sphereGeometry args={[0.022, 8, 8]} />
+            <meshStandardMaterial
+              color={palette.ivory}
+              emissive={idx % 2 === 0 ? palette.primary : palette.secondary}
+              emissiveIntensity={2.4}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Orthogonal Spherical Neural-Synapse Web */}
+      <group ref={webRef}>
+        <mesh rotation={[Math.PI / 2, 0.35, 0]} geometry={strandA}>
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.4}
+            transparent
+            opacity={0.55}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh rotation={[0, Math.PI / 2, 0.45]} geometry={strandB}>
+          <meshStandardMaterial
+            color={palette.primary}
+            emissive={palette.primary}
+            emissiveIntensity={1.4}
+            transparent
+            opacity={0.55}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+/**
+ * V10 — Sovereign Celestial Astrolabe & Sacred Runic Instrument:
+ * Precision concentric 3D gimbal rings + degree ticks + Vesica Piscis arcs.
+ */
+function CelestialAstrolabeAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const outerRingRef = useRef<THREE.Group | null>(null);
+  const gimbalARef = useRef<THREE.Group | null>(null);
+  const gimbalBRef = useRef<THREE.Group | null>(null);
+  const vesicaRef = useRef<THREE.Group | null>(null);
+
+  const tickEdges = useMemo(() => {
+    const edges: [THREE.Vector3, THREE.Vector3][] = [];
+    const count = 48;
+    for (let i = 0; i < count; i += 1) {
+      const a = (i / count) * Math.PI * 2;
+      const major = i % 4 === 0;
+      const rIn = major ? 1.46 : 1.52;
+      const rOut = 1.62;
+      edges.push([
+        new THREE.Vector3(Math.cos(a) * rIn, Math.sin(a) * rIn, 0),
+        new THREE.Vector3(Math.cos(a) * rOut, Math.sin(a) * rOut, 0),
+      ]);
+    }
+    return edges;
+  }, []);
+
+  useFrame((clockState) => {
+    const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (outerRingRef.current) {
+      outerRingRef.current.rotation.z = t * 0.08;
+      outerRingRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.34 + audio * 0.05));
+    }
+    if (gimbalARef.current) {
+      gimbalARef.current.rotation.y = t * 0.24;
+      gimbalARef.current.rotation.x = 0.42 + Math.sin(t * 0.2) * 0.12;
+      gimbalARef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.26));
+    }
+    if (gimbalBRef.current) {
+      gimbalBRef.current.rotation.x = -t * 0.21;
+      gimbalBRef.current.rotation.z = 0.55;
+      gimbalBRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.2));
+    }
+    if (vesicaRef.current) {
+      vesicaRef.current.rotation.z = -t * 0.12;
+      vesicaRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.14));
+    }
+  });
+
+  return (
+    <group>
+      <SculptedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
+
+      {/* Outer Graduated Astrolabe Ring with 48 Precision Degree Ticks */}
+      <group ref={outerRingRef}>
+        <mesh>
+          <torusGeometry args={[1.64, 0.012, 12, 128]} />
+          <meshStandardMaterial
+            color={palette.core}
+            emissive={palette.primary}
+            emissiveIntensity={1.65}
+            metalness={0.6}
+            roughness={0.2}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh>
+          <torusGeometry args={[1.44, 0.006, 10, 128]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.55}
+            toneMapped={false}
+          />
+        </mesh>
+        <LatticeStruts edges={tickEdges} radius={0.0045} color={palette.ivory} emissiveIntensity={1.7} />
+      </group>
+
+      {/* Tilted 3D Gimbal Ring A */}
+      <group ref={gimbalARef}>
+        <mesh>
+          <torusGeometry args={[1.34, 0.01, 12, 128]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.75}
+            toneMapped={false}
+          />
+        </mesh>
+        {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((a, i) => (
+          <mesh key={i} position={[Math.cos(a) * 1.34, Math.sin(a) * 1.34, 0]}>
+            <sphereGeometry args={[0.028, 10, 10]} />
+            <meshStandardMaterial
+              color={palette.ivory}
+              emissive={palette.primary}
+              emissiveIntensity={2.5}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Tilted 3D Gimbal Ring B */}
+      <group ref={gimbalBRef}>
+        <mesh>
+          <torusGeometry args={[1.18, 0.0085, 12, 128]} />
+          <meshStandardMaterial
+            color={palette.primary}
+            emissive={palette.primary}
+            emissiveIntensity={1.75}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+
+      {/* Inner Vesica Piscis Sacred Arcs */}
+      <group ref={vesicaRef}>
+        <mesh position={[-0.44, 0, 0]}>
+          <torusGeometry args={[0.88, 0.0055, 8, 96]} />
+          <meshStandardMaterial
+            color={palette.core}
+            emissive={palette.core}
+            emissiveIntensity={1.45}
+            transparent
+            opacity={0.78}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh position={[0.44, 0, 0]}>
+          <torusGeometry args={[0.88, 0.0055, 8, 96]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.45}
+            transparent
+            opacity={0.78}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+export function isExtendedEditionStyle(
+  style: KeyAvatarRenderStyle,
+): style is ExtendedEditionProps["style"] {
+  return (
+    style === "sri-meru-yantra" ||
+    style === "vector-equilibrium-64" ||
+    style === "metatron-platonic" ||
+    style === "biophysical-genome" ||
+    style === "celestial-astrolabe"
+  );
+}
+
+export function KeyExtendedEditionAssembly(props: ExtendedEditionProps) {
+  switch (props.style) {
+    case "sri-meru-yantra":
+      return <SriMeruYantraAssembly {...props} />;
+    case "vector-equilibrium-64":
+      return <VectorEquilibrium64Assembly {...props} />;
+    case "metatron-platonic":
+      return <MetatronPlatonicAssembly {...props} />;
+    case "biophysical-genome":
+      return <BiophysicalGenomeAssembly {...props} />;
+    case "celestial-astrolabe":
+      return <CelestialAstrolabeAssembly {...props} />;
+  }
+}

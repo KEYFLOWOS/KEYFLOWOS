@@ -6,6 +6,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
+import {
+  isExtendedEditionStyle,
+  KeyExtendedEditionAssembly,
+} from "@/components/ui/key-hologram-editions";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
@@ -1995,7 +1999,19 @@ export function KeySpiritCoreGroup({
       )}
 
       <group ref={hoverRootRef}>
-        {config.renderStyle === "pure-wave-rift" ? (
+        {isExtendedEditionStyle(config.renderStyle) ? (
+          <KeyExtendedEditionAssembly
+            style={config.renderStyle}
+            palette={palette}
+            sing={config.singularity}
+            explodeSpread={config.stage.explodeSpread}
+            explodeRef={explodeRef}
+            audioEnergyRef={audioEnergyRef}
+            hot={hovered === "nucleus"}
+            onClickPortal={() => handleOrganClick("nucleus")}
+            onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
+          />
+        ) : config.renderStyle === "pure-wave-rift" ? (
           <PureWaveRiftAssembly
             palette={palette}
             sing={config.singularity}
