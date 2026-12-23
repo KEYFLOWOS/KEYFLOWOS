@@ -18,6 +18,7 @@ import {
   type KeyAvatarPaletteConfig,
   type KeyAvatarPenteractConfig,
   type KeyAvatarPortalConfig,
+  type KeyAvatarSingularityConfig,
 } from "@/lib/key-avatar/key-avatar-config";
 import {
   PENTERACT_5D_BRIDGE_EDGES,
@@ -110,6 +111,388 @@ function writeStrutMatrix(
   dummy.quaternion.copy(quat);
   dummy.scale.set(radius, len, radius);
   dummy.updateMatrix();
+}
+
+/**
+ * Custom GLSL Black-Hole Keyhole Event-Horizon & Supernova Accretion Shader.
+ * Pitch-black gravitational singularity warped into a Keyhole silhouette with a
+ * blazing, non-conforming molten supernova corona rim.
+ */
+function createBlackHoleKeyholeMaterial(
+  palette: KeyAvatarPaletteConfig,
+  sing: KeyAvatarSingularityConfig,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+      uCore: { value: new THREE.Color(palette.core) },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uMelt: { value: sing.meltAmount },
+      uCorona: { value: sing.coronaIntensity },
+      uAudio: { value: 0 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uMelt;
+      uniform float uCorona;
+      uniform float uAudio;
+      varying vec2 vUv;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float a = hash(i);
+        float b = hash(i + vec2(1.0, 0.0));
+        float c = hash(i + vec2(0.0, 1.0));
+        float d = hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float amp = 0.5;
+        for (int i = 0; i < 4; i++) {
+          v += amp * noise(p);
+          p = p * 2.06 + vec2(1.7, 9.2);
+          amp *= 0.5;
+        }
+        return v;
+      }
+
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      // Exact tapered trapezoid SDF for the lower keyhole blade
+      float sdTrapezoid(vec2 p, float r1, float r2, float he) {
+        vec2 k1 = vec2(r2, he);
+        vec2 k2 = vec2(r2 - r1, 2.0 * he);
+        p.x = abs(p.x);
+        vec2 ca = vec2(p.x - min(p.x, (p.y < 0.0) ? r1 : r2), abs(p.y) - he);
+        vec2 cb = p - k1 + k2 * clamp(dot(k1 - p, k2) / dot(k2, k2), 0.0, 1.0);
+        float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
+        return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
+      }
+
+      float sdKeyhole(vec2 p) {
+        float head = length(p - vec2(0.0, 0.16)) - 0.20;
+        float stem = sdTrapezoid(p - vec2(0.0, -0.16), 0.155, 0.082, 0.25);
+        return smin(head, stem, 0.045);
+      }
+
+      void main() {
+        vec2 p = (vUv - 0.5) * 2.2;
+        float r = length(p);
+        float angle = atan(p.y, p.x);
+
+        // Swirling gravitational accretion distortion (melting/molding into the keyhole)
+        float t = uTime * (0.65 + uAudio * 0.9);
+        vec2 swirlUv = vec2(
+          p.x * cos(r * 2.4 - t) - p.y * sin(r * 2.4 - t),
+          p.x * sin(r * 2.4 - t) + p.y * cos(r * 2.4 - t)
+        );
+        float n1 = fbm(swirlUv * 3.4 + vec2(t * 0.4, -t * 0.3));
+        float n2 = fbm(p * 5.2 - vec2(0.0, t * 0.85));
+        float meltDisp = (n1 - 0.5) * 0.085 * uMelt + (n2 - 0.5) * 0.04 * uMelt;
+
+        float d = sdKeyhole(p) + meltDisp;
+
+        // Pure pitch-black gravitational singularity inside the keyhole
+        float insideMask = 1.0 - smoothstep(-0.015, 0.012, d);
+
+        // Blazing photon ring right along the event horizon rim
+        float photonRing = exp(-abs(d) * 34.0) * (1.25 + n2 * 0.65);
+
+        // Supernova accretion corona & gravitational lensing tendrils radiating outward
+        float outerD = max(0.0, d);
+        float corona = exp(-outerD * 5.2) * (0.65 + 0.75 * n1);
+        float lensingRing = exp(-pow(abs(r - 0.68 + (n1 - 0.5) * 0.08), 2.0) * 95.0) * 0.55;
+        float plasmaStreak = pow(max(0.0, 0.5 + 0.5 * sin(angle * 4.0 - t * 2.2 + n1 * 5.0)), 3.0) * exp(-outerD * 3.8) * 0.45;
+
+        // Color gradient: incandescent white-gold rim -> molten amber -> electric secondary corona
+        vec3 rimCol = mix(uPrimary, uIvory, clamp(photonRing * 0.95, 0.0, 1.0));
+        vec3 coronaCol = mix(uSecondary, uPrimary, clamp(exp(-outerD * 3.2) + n2 * 0.35, 0.0, 1.0));
+        vec3 light = (rimCol * photonRing * 1.9 + coronaCol * (corona + plasmaStreak) * 1.15 + uCore * lensingRing) * uCorona;
+
+        // Fade cleanly to zero at the quad perimeter so there is never a hard square edge
+        float edgeFade = 1.0 - smoothstep(0.76, 1.06, r);
+        light *= edgeFade;
+
+        // Inside the keyhole is pure pitch-black void (opaque) so it ominously swallows light
+        vec3 finalCol = mix(light, vec3(0.008, 0.005, 0.004), insideMask);
+        float glowAlpha = clamp(length(light) * 0.72, 0.0, 0.96);
+        float finalAlpha = max(insideMask, glowAlpha) * edgeFade;
+
+        if (finalAlpha < 0.004) discard;
+        gl_FragColor = vec4(finalCol, finalAlpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Smoked Obsidian-Crystal Fresnel Shader for the 7 Intersected Seed-of-Life Spheres.
+ * Smooth dark-glass sculptural mass with crisp vesica-piscis rim highlights & zero wireframe clutter.
+ */
+function createObsidianSphereGlassMaterial(
+  primaryHex: string,
+  secondaryHex: string,
+  tintOpacity: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.FrontSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uPrimary: { value: new THREE.Color(primaryHex) },
+      uSecondary: { value: new THREE.Color(secondaryHex) },
+      uOpacity: { value: tintOpacity },
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying vec3 vWorldPos;
+      void main() {
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mvPos.xyz);
+        vWorldPos = position;
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform float uOpacity;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying vec3 vWorldPos;
+      void main() {
+        float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
+        float fresnel = pow(1.0 - ndv, 3.4);
+        float shimmer = 0.5 + 0.5 * sin(vWorldPos.y * 3.5 - uTime * 1.1 + atan(vWorldPos.z, vWorldPos.x) * 2.0);
+        vec3 rim = mix(uPrimary, uSecondary, shimmer * 0.55);
+        // Dark smoked obsidian interior + vibrant grazing rim highlight
+        vec3 col = mix(vec3(0.025, 0.02, 0.018), rim * 1.45, fresnel);
+        float alpha = clamp(uOpacity * 0.22 + fresnel * (0.52 + uOpacity * 0.45), 0.0, 0.76);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Zero-Clutter Black-Hole Keyhole Singularity + 7 Intersected Seed-of-Life Spheres Vault Door
+ * + Quiet 6-Sentinel Deep-Space Constellation Halo.
+ */
+function SingularityVaultDoorAssembly({
+  palette,
+  sing,
+  domeCfg,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+  onClickSentinel,
+}: {
+  palette: KeyAvatarPaletteConfig;
+  sing: KeyAvatarSingularityConfig;
+  domeCfg: KeyAvatarDomeConfig;
+  explodeSpread: number;
+  explodeRef: React.MutableRefObject<number>;
+  audioEnergyRef: React.MutableRefObject<number>;
+  hot: boolean;
+  onClickPortal: () => void;
+  onHoverPortal: (hovered: boolean) => void;
+  onClickSentinel: (organ: KeyOrganId) => void;
+}) {
+  const vaultGroupRef = useRef<THREE.Group | null>(null);
+  const keyholePlaneRef = useRef<THREE.Mesh | null>(null);
+  const outerSphereRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const sentinelHaloRef = useRef<THREE.Group | null>(null);
+
+  const keyholeMat = useMemo(
+    () => createBlackHoleKeyholeMaterial(palette, sing),
+    [palette, sing],
+  );
+
+  const outerGlassMat = useMemo(
+    () => createObsidianSphereGlassMaterial(palette.primary, palette.secondary, sing.glassTintOpacity),
+    [palette.primary, palette.secondary, sing.glassTintOpacity],
+  );
+
+  const innerGlassMat = useMemo(
+    () => createObsidianSphereGlassMaterial(palette.core, palette.primary, sing.glassTintOpacity * 0.72),
+    [palette.core, palette.primary, sing.glassTintOpacity],
+  );
+
+  // Exact 6 equidistant Seed-of-Life outer sphere centers around the central sphere
+  const sixSphereAxes = useMemo(() => {
+    return Array.from({ length: 6 }, (_, i): [number, number, number] => {
+      const a = (i * Math.PI) / 3;
+      return [Math.cos(a), 0, Math.sin(a)];
+    });
+  }, []);
+
+  const R = domeCfg.radius * 0.94;
+  const subSphereR = R * 0.56;
+  const baseOffset = R * 0.44;
+
+  useFrame((clockState) => {
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    // Keep the Black-Hole Keyhole Singularity always ominously facing the viewer
+    if (keyholePlaneRef.current) {
+      keyholePlaneRef.current.quaternion.copy(clockState.camera.quaternion);
+      const portalScale = sing.lensingRadius * (hot ? 1.08 : 1.0) * (1 + ex * 0.16 + audio * 0.08);
+      keyholePlaneRef.current.scale.setScalar(portalScale);
+      const mat = keyholePlaneRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial) {
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uAudio.value = audio;
+      }
+    }
+
+    // Gently rotate the 7-Sphere Intersected Vault Door & part the 6 outer spheres in Exploded View
+    if (vaultGroupRef.current) {
+      vaultGroupRef.current.rotation.y = t * domeCfg.rotationSpeed * 0.85;
+      vaultGroupRef.current.rotation.x = Math.sin(t * 0.18) * 0.12;
+      vaultGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          const u = obj.material.uniforms.uTime;
+          if (u) u.value = t;
+        }
+      });
+    }
+
+    const partedOffset = baseOffset + ex * 0.68;
+    for (let i = 0; i < sixSphereAxes.length; i += 1) {
+      const m = outerSphereRefs.current[i];
+      if (!m) continue;
+      const [ax, ay, az] = sixSphereAxes[i];
+      m.position.set(ax * partedOffset, ay, az * partedOffset);
+    }
+
+    if (sentinelHaloRef.current) {
+      sentinelHaloRef.current.rotation.y = -t * 0.14;
+      sentinelHaloRef.current.rotation.z = Math.sin(t * 0.2) * 0.12;
+      sentinelHaloRef.current.scale.setScalar(1 + ex * 0.22);
+    }
+  });
+
+  return (
+    <group>
+      {/* 1. EPICENTER: Ominous Non-Conforming Black-Hole Keyhole Singularity */}
+      <mesh
+        ref={keyholePlaneRef}
+        material={keyholeMat}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          onHoverPortal(true);
+          fireSensory("detent");
+        }}
+        onPointerOut={() => onHoverPortal(false)}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClickPortal();
+        }}
+      >
+        <planeGeometry args={[2.1, 2.1]} />
+      </mesh>
+
+      {/* 2. SPHERICAL VAULT DOOR: 7 Clean Intersected Seed-of-Life Smoked Obsidian Spheres */}
+      {domeCfg.enabled && (
+        <group ref={vaultGroupRef}>
+          {/* Central containment sphere */}
+          <mesh material={outerGlassMat}>
+            <sphereGeometry args={[R, 48, 48]} />
+          </mesh>
+
+          {/* 6 Equidistant Intersected Seed-of-Life Spheres (part open like a vault door on Explode) */}
+          {sixSphereAxes.map(([ax, ay, az], idx) => (
+            <mesh
+              key={idx}
+              ref={(el) => {
+                outerSphereRefs.current[idx] = el;
+              }}
+              position={[ax * baseOffset, ay, az * baseOffset]}
+              material={innerGlassMat}
+            >
+              <sphereGeometry args={[subSphereR, 36, 36]} />
+            </mesh>
+          ))}
+        </group>
+      )}
+
+      {/* 3. QUIET DEEP-SPACE CONSTELLATION HALO: 1 Whisper-Thin Lensing Ring + 6 Pinpoint Sentinels */}
+      <group ref={sentinelHaloRef} rotation={[Math.PI / 10, 0, Math.PI / 14]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[R * 1.18, 0.0055, 12, 128]} />
+          <meshStandardMaterial
+            color={palette.primary}
+            emissive={palette.primary}
+            emissiveIntensity={1.2}
+            transparent
+            opacity={0.34}
+            toneMapped={false}
+          />
+        </mesh>
+        {ORGAN_CYCLE.map((organ, idx) => {
+          const a = (idx * Math.PI) / 3;
+          const sr = R * 1.18;
+          return (
+            <group
+              key={organ}
+              position={[Math.cos(a) * sr, Math.sin(a * 2) * 0.16, Math.sin(a) * sr]}
+              onClick={(e) => {
+                e.stopPropagation();
+                onClickSentinel(organ);
+              }}
+            >
+              <mesh>
+                <sphereGeometry args={[0.058, 16, 16]} />
+                <meshStandardMaterial
+                  color={palette.ivory}
+                  emissive={idx % 2 === 0 ? palette.primary : palette.secondary}
+                  emissiveIntensity={2.3}
+                  toneMapped={false}
+                />
+              </mesh>
+            </group>
+          );
+        })}
+      </group>
+    </group>
+  );
 }
 
 function createElectricLotusMaterial(
@@ -650,6 +1033,7 @@ export function KeySpiritCoreGroup({
   const explodeRef = useRef(0);
   const pulseRef = useRef(0);
   const lastPulseSeqRef = useRef(0);
+  const audioEnergyRef = useRef(0);
 
   const orbitals = useMemo(() => {
     const count = Math.max(1, Math.min(6, Math.round(config.orbitals.count)));
@@ -705,6 +1089,7 @@ export function KeySpiritCoreGroup({
     }
 
     const audioEnergy = Math.max(voiceLevel, outputLevel);
+    audioEnergyRef.current = audioEnergy;
     const dynamicScale = 1 + audioEnergy * 0.08 + pulseRef.current * 0.07;
 
     if (hoverRootRef.current) {
@@ -748,101 +1133,118 @@ export function KeySpiritCoreGroup({
       )}
 
       <group ref={hoverRootRef}>
-        <KeyholePortalEpicenter
-          palette={palette}
-          cfg={config.portal}
-          hot={hovered === "nucleus"}
-          onClick={() => handleOrganClick("nucleus")}
-          onHoverChange={(h) => setHovered(h ? "nucleus" : null)}
-        />
+        {config.renderStyle === "singularity-door" ? (
+          <SingularityVaultDoorAssembly
+            palette={palette}
+            sing={config.singularity}
+            domeCfg={config.dome}
+            explodeSpread={config.stage.explodeSpread}
+            explodeRef={explodeRef}
+            audioEnergyRef={audioEnergyRef}
+            hot={hovered === "nucleus"}
+            onClickPortal={() => handleOrganClick("nucleus")}
+            onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
+            onClickSentinel={(organ) => handleOrganClick(organ)}
+          />
+        ) : (
+          <>
+            <KeyholePortalEpicenter
+              palette={palette}
+              cfg={config.portal}
+              hot={hovered === "nucleus"}
+              onClick={() => handleOrganClick("nucleus")}
+              onHoverChange={(h) => setHovered(h ? "nucleus" : null)}
+            />
 
-        <VolumetricPenteract5D
-          palette={palette}
-          cfg={config.penteract}
-          speedMult={speedMult}
-          explodeSpread={config.stage.explodeSpread}
-          explodeRef={explodeRef}
-        />
+            <VolumetricPenteract5D
+              palette={palette}
+              cfg={config.penteract}
+              speedMult={speedMult}
+              explodeSpread={config.stage.explodeSpread}
+              explodeRef={explodeRef}
+            />
 
-        {orbCfg.enabled &&
-          orbitals.map((orb, orbIdx) => (
-            <group key={orb.id} rotation={orb.euler}>
-              <group
-                ref={(el) => {
-                  orbitalGroupRefs.current[orbIdx] = el;
-                }}
-              >
-                <mesh>
-                  <torusGeometry args={[orbCfg.radius, orbCfg.tubeRadius, 20, 144]} />
-                  <meshStandardMaterial
-                    color={orbIdx === 0 ? palette.primary : palette.secondary}
-                    emissive={orbIdx === 0 ? palette.primary : palette.secondary}
-                    emissiveIntensity={1.9}
-                    toneMapped={false}
-                  />
-                </mesh>
+            {orbCfg.enabled &&
+              orbitals.map((orb, orbIdx) => (
+                <group key={orb.id} rotation={orb.euler}>
+                  <group
+                    ref={(el) => {
+                      orbitalGroupRefs.current[orbIdx] = el;
+                    }}
+                  >
+                    <mesh>
+                      <torusGeometry args={[orbCfg.radius, orbCfg.tubeRadius, 20, 144]} />
+                      <meshStandardMaterial
+                        color={orbIdx === 0 ? palette.primary : palette.secondary}
+                        emissive={orbIdx === 0 ? palette.primary : palette.secondary}
+                        emissiveIntensity={1.9}
+                        toneMapped={false}
+                      />
+                    </mesh>
 
-                {orb.sentinels.map((sentinel, sIdx) => {
-                  const sx = Math.cos(sentinel.angle) * orbCfg.radius;
-                  const sy = Math.sin(sentinel.angle) * orbCfg.radius;
-                  const isHot = hovered === sentinel.id && sentinel.isPrimary;
-                  const r = sentinel.isPrimary ? orbCfg.sentinelRadius : orbCfg.sentinelRadius * 0.8;
-                  return (
-                    <group
-                      key={`${orb.id}-${sIdx}`}
-                      position={[sx, sy, 0]}
-                      scale={isHot ? 1.32 : 1}
-                      onPointerOver={(e) => {
-                        e.stopPropagation();
-                        setHovered(sentinel.id);
-                        fireSensory("detent");
-                      }}
-                      onPointerOut={() => setHovered(null)}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleOrganClick(sentinel.id);
-                      }}
-                    >
-                      <mesh>
-                        <sphereGeometry args={[r, 20, 20]} />
-                        <meshStandardMaterial
-                          color={palette.ivory}
-                          emissive={sentinel.isPrimary ? palette.primary : palette.secondary}
-                          emissiveIntensity={isHot ? 3.2 : 2.15}
-                          toneMapped={false}
-                        />
-                      </mesh>
-                      {orbCfg.showHalos && (
-                        <mesh rotation={[Math.PI / 3, sIdx === 0 ? 0.5 : -0.5, 0]}>
-                          <torusGeometry
-                            args={[
-                              sentinel.isPrimary ? orbCfg.haloRadius : orbCfg.haloRadius * 0.82,
-                              0.011,
-                              12,
-                              36,
-                            ]}
-                          />
-                          <meshStandardMaterial
-                            color={sentinel.isPrimary ? palette.secondary : palette.primary}
-                            emissive={sentinel.isPrimary ? palette.secondary : palette.primary}
-                            emissiveIntensity={1.5}
-                            toneMapped={false}
-                          />
-                        </mesh>
-                      )}
-                    </group>
-                  );
-                })}
-              </group>
-            </group>
-          ))}
+                    {orb.sentinels.map((sentinel, sIdx) => {
+                      const sx = Math.cos(sentinel.angle) * orbCfg.radius;
+                      const sy = Math.sin(sentinel.angle) * orbCfg.radius;
+                      const isHot = hovered === sentinel.id && sentinel.isPrimary;
+                      const r = sentinel.isPrimary ? orbCfg.sentinelRadius : orbCfg.sentinelRadius * 0.8;
+                      return (
+                        <group
+                          key={`${orb.id}-${sIdx}`}
+                          position={[sx, sy, 0]}
+                          scale={isHot ? 1.32 : 1}
+                          onPointerOver={(e) => {
+                            e.stopPropagation();
+                            setHovered(sentinel.id);
+                            fireSensory("detent");
+                          }}
+                          onPointerOut={() => setHovered(null)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleOrganClick(sentinel.id);
+                          }}
+                        >
+                          <mesh>
+                            <sphereGeometry args={[r, 20, 20]} />
+                            <meshStandardMaterial
+                              color={palette.ivory}
+                              emissive={sentinel.isPrimary ? palette.primary : palette.secondary}
+                              emissiveIntensity={isHot ? 3.2 : 2.15}
+                              toneMapped={false}
+                            />
+                          </mesh>
+                          {orbCfg.showHalos && (
+                            <mesh rotation={[Math.PI / 3, sIdx === 0 ? 0.5 : -0.5, 0]}>
+                              <torusGeometry
+                                args={[
+                                  sentinel.isPrimary ? orbCfg.haloRadius : orbCfg.haloRadius * 0.82,
+                                  0.011,
+                                  12,
+                                  36,
+                                ]}
+                              />
+                              <meshStandardMaterial
+                                color={sentinel.isPrimary ? palette.secondary : palette.primary}
+                                emissive={sentinel.isPrimary ? palette.secondary : palette.primary}
+                                emissiveIntensity={1.5}
+                                toneMapped={false}
+                              />
+                            </mesh>
+                          )}
+                        </group>
+                      );
+                    })}
+                  </group>
+                </group>
+              ))}
 
-        <VolumetricSeedOfLifeOuterDome
-          palette={palette}
-          cfg={config.dome}
-          explodeSpread={config.stage.explodeSpread}
-          explodeRef={explodeRef}
-        />
+            <VolumetricSeedOfLifeOuterDome
+              palette={palette}
+              cfg={config.dome}
+              explodeSpread={config.stage.explodeSpread}
+              explodeRef={explodeRef}
+            />
+          </>
+        )}
       </group>
     </group>
   );

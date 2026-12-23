@@ -81,11 +81,22 @@ export interface KeyAvatarConstellationConfig {
   wireframeOpacity: number;
 }
 
+export type KeyAvatarRenderStyle = "singularity-door" | "electric-lotus";
+
+export interface KeyAvatarSingularityConfig {
+  meltAmount: number;
+  coronaIntensity: number;
+  lensingRadius: number;
+  glassTintOpacity: number;
+}
+
 export interface KeyAvatarConfig {
   version: 1;
   presetId: string;
+  renderStyle: KeyAvatarRenderStyle;
   useCustomPalette: boolean;
   palette: KeyAvatarPaletteConfig;
+  singularity: KeyAvatarSingularityConfig;
   dome: KeyAvatarDomeConfig;
   penteract: KeyAvatarPenteractConfig;
   portal: KeyAvatarPortalConfig;
@@ -134,9 +145,16 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "meru-canonical",
+  presetId: "singularity-vault-door",
+  renderStyle: "singularity-door",
   useCustomPalette: false,
   palette: { ...MOOD_PALETTES.amber },
+  singularity: {
+    meltAmount: 0.42,
+    coronaIntensity: 1.55,
+    lensingRadius: 1.18,
+    glassTintOpacity: 0.46,
+  },
   dome: {
     enabled: true,
     radius: 1.96,
@@ -205,86 +223,63 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
-    id: "meru-canonical",
-    name: "Meru Canonical",
-    tagline: "Seed of Life Dome · 5D Penteract · Keyhole Portal · 3 Orbitals",
+    id: "singularity-vault-door",
+    name: "Singularity Vault Door",
+    tagline: "Zero-clutter Black-Hole Keyhole Portal inside 7 Intersected Seed-of-Life Spheres",
     config: DEFAULT_KEY_AVATAR_CONFIG,
   },
   {
-    id: "crystal-cathedral",
-    name: "Crystal Cathedral",
-    tagline: "Crisp ultra-clear dome with magnified 5D Penteract & vivid keyhole",
+    id: "molten-gargantua",
+    name: "Molten Gargantua",
+    tagline: "High-energy melting supernova keyhole plasma with vivid cyan/gold accretion rim",
     config: {
       ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "crystal-cathedral",
-      dome: {
-        ...DEFAULT_KEY_AVATAR_CONFIG.dome,
-        domeOpacity: 0.42,
-        petalOpacity: 0.24,
-        meridianOpacity: 0.46,
-      },
-      penteract: {
-        ...DEFAULT_KEY_AVATAR_CONFIG.penteract,
-        scale: 0.84,
-        strutRadius: 0.012,
-        innerEmissive: 1.55,
-      },
-      portal: {
-        ...DEFAULT_KEY_AVATAR_CONFIG.portal,
-        scale: 1.15,
-        rimIntensity: 1.8,
+      presetId: "molten-gargantua",
+      renderStyle: "singularity-door",
+      singularity: {
+        meltAmount: 0.78,
+        coronaIntensity: 2.05,
+        lensingRadius: 1.32,
+        glassTintOpacity: 0.34,
       },
       stage: {
         ...DEFAULT_KEY_AVATAR_CONFIG.stage,
-        bloomIntensity: 0.38,
-        bloomThreshold: 1.2,
+        bloomIntensity: 0.62,
+        bloomThreshold: 0.98,
       },
     },
   },
   {
-    id: "astral-teal",
-    name: "Astral Teal",
-    tagline: "Bioluminescent cyan/gold quantum lattice with 4 orbitals",
+    id: "electric-lotus-5d",
+    name: "Electric Lotus 5D",
+    tagline: "18-Meridian Electric Horn-Torus Lotus Dome · 5D Penteract · 3 Orbitals",
     config: {
       ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "astral-teal",
-      useCustomPalette: true,
-      palette: {
-        primary: "#14e6cc",
-        secondary: "#38bdf8",
-        core: "#fde047",
-        ivory: "#f0fdfa",
-        dome: "#5eead4",
-      },
-      orbitals: {
-        ...DEFAULT_KEY_AVATAR_CONFIG.orbitals,
-        count: 4,
-        orbitSpeed: 1.25,
-      },
+      presetId: "electric-lotus-5d",
+      renderStyle: "electric-lotus",
     },
   },
   {
-    id: "sovereign-violet",
-    name: "Sovereign Violet",
-    tagline: "Royal ultraviolet & molten gold dome with slower hypnotic 5D fold",
+    id: "sovereign-violet-door",
+    name: "Sovereign Violet Rift",
+    tagline: "Ultraviolet & molten-gold supernova keyhole inside smoked obsidian spheres",
     config: {
       ...DEFAULT_KEY_AVATAR_CONFIG,
-      presetId: "sovereign-violet",
+      presetId: "sovereign-violet-door",
+      renderStyle: "singularity-door",
       useCustomPalette: true,
       palette: {
         primary: "#c084fc",
-        secondary: "#f97316",
+        secondary: "#ff8c24",
         core: "#fef08a",
         ivory: "#faf5ff",
         dome: "#d8b4fe",
       },
-      penteract: {
-        ...DEFAULT_KEY_AVATAR_CONFIG.penteract,
-        foldSpeed: 0.22,
-      },
-      stage: {
-        ...DEFAULT_KEY_AVATAR_CONFIG.stage,
-        bloomIntensity: 0.58,
+      singularity: {
+        meltAmount: 0.55,
+        coronaIntensity: 1.75,
+        lensingRadius: 1.24,
+        glassTintOpacity: 0.52,
       },
     },
   },
@@ -310,6 +305,7 @@ function validHex(value: unknown, fallback: string): string {
 function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyAvatarConfig {
   if (!partial || typeof partial !== "object") return DEFAULT_KEY_AVATAR_CONFIG;
   const pal = (partial.palette ?? {}) as Partial<KeyAvatarPaletteConfig>;
+  const sing = (partial.singularity ?? {}) as Partial<KeyAvatarSingularityConfig>;
   const dome = (partial.dome ?? {}) as Partial<KeyAvatarDomeConfig>;
   const pent = (partial.penteract ?? {}) as Partial<KeyAvatarPenteractConfig>;
   const port = (partial.portal ?? {}) as Partial<KeyAvatarPortalConfig>;
@@ -324,6 +320,10 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
       typeof partial.presetId === "string" && partial.presetId.trim().length > 0
         ? partial.presetId.slice(0, 64)
         : d.presetId,
+    renderStyle:
+      partial.renderStyle === "electric-lotus" || partial.renderStyle === "singularity-door"
+        ? partial.renderStyle
+        : d.renderStyle,
     useCustomPalette: Boolean(partial.useCustomPalette),
     palette: {
       primary: validHex(pal.primary, d.palette.primary),
@@ -331,6 +331,12 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
       core: validHex(pal.core, d.palette.core),
       ivory: validHex(pal.ivory, d.palette.ivory),
       dome: validHex(pal.dome, d.palette.dome),
+    },
+    singularity: {
+      meltAmount: clampFinite(sing.meltAmount, d.singularity.meltAmount, 0, 1.5),
+      coronaIntensity: clampFinite(sing.coronaIntensity, d.singularity.coronaIntensity, 0.4, 3.2),
+      lensingRadius: clampFinite(sing.lensingRadius, d.singularity.lensingRadius, 0.7, 2.0),
+      glassTintOpacity: clampFinite(sing.glassTintOpacity, d.singularity.glassTintOpacity, 0.08, 0.9),
     },
     dome: {
       enabled: typeof dome.enabled === "boolean" ? dome.enabled : d.dome.enabled,

@@ -670,48 +670,118 @@ export function KeyAvatarStudio() {
 
             {tab === "portal" && (
               <div className="space-y-3">
-                <ToggleRow
-                  label="Keyhole Portal Epicenter"
-                  checked={config.portal.enabled}
-                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, enabled: v } }))}
-                />
-                <SliderRow
-                  label="Portal Scale"
-                  value={config.portal.scale}
-                  min={0.5}
-                  max={1.8}
-                  step={0.05}
-                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, scale: v } }))}
-                />
-                <SliderRow
-                  label="Portal Halo Radius"
-                  value={config.portal.haloRadius}
-                  min={0.2}
-                  max={0.65}
-                  step={0.02}
-                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, haloRadius: v } }))}
-                />
-                <SliderRow
-                  label="Halo Glow Intensity"
-                  value={config.portal.haloIntensity}
-                  min={0.4}
-                  max={3.2}
-                  step={0.05}
-                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, haloIntensity: v } }))}
-                />
-                <SliderRow
-                  label="Keyhole Rim Intensity"
-                  value={config.portal.rimIntensity}
-                  min={0.4}
-                  max={3.2}
-                  step={0.05}
-                  onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, rimIntensity: v } }))}
-                />
-                <ColorRow
-                  label="Portal Void Color"
-                  value={config.portal.voidColor}
-                  onChange={(hex) => patch((c) => ({ ...c, portal: { ...c.portal, voidColor: hex } }))}
-                />
+                <div className="grid grid-cols-2 gap-1.5 pb-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      fireSensory("rune");
+                      patch((c) => ({ ...c, renderStyle: "singularity-door" }));
+                    }}
+                    className={`rounded-xl px-2.5 py-2 text-[11px] font-semibold transition-all ${
+                      config.renderStyle === "singularity-door"
+                        ? "bg-[hsl(24_95%_53%)] text-white shadow-sm"
+                        : "border border-white/[0.08] bg-white/[0.03] text-white/70 hover:text-white"
+                    }`}
+                  >
+                    Black-Hole Door
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      fireSensory("rune");
+                      patch((c) => ({ ...c, renderStyle: "electric-lotus" }));
+                    }}
+                    className={`rounded-xl px-2.5 py-2 text-[11px] font-semibold transition-all ${
+                      config.renderStyle === "electric-lotus"
+                        ? "bg-[hsl(173_60%_42%)] text-white shadow-sm"
+                        : "border border-white/[0.08] bg-white/[0.03] text-white/70 hover:text-white"
+                    }`}
+                  >
+                    Electric Lotus 5D
+                  </button>
+                </div>
+
+                {config.renderStyle === "singularity-door" ? (
+                  <>
+                    <SliderRow
+                      label="Keyhole Molten Warp"
+                      value={config.singularity.meltAmount}
+                      min={0}
+                      max={1.4}
+                      step={0.04}
+                      onChange={(v) => patch((c) => ({ ...c, singularity: { ...c.singularity, meltAmount: v } }))}
+                    />
+                    <SliderRow
+                      label="Supernova Corona Rim"
+                      value={config.singularity.coronaIntensity}
+                      min={0.5}
+                      max={3.0}
+                      step={0.05}
+                      onChange={(v) => patch((c) => ({ ...c, singularity: { ...c.singularity, coronaIntensity: v } }))}
+                    />
+                    <SliderRow
+                      label="Event Horizon Scale"
+                      value={config.singularity.lensingRadius}
+                      min={0.75}
+                      max={1.85}
+                      step={0.04}
+                      onChange={(v) => patch((c) => ({ ...c, singularity: { ...c.singularity, lensingRadius: v } }))}
+                    />
+                    <SliderRow
+                      label="Smoked Obsidian Spheres"
+                      value={config.singularity.glassTintOpacity}
+                      min={0.1}
+                      max={0.85}
+                      step={0.03}
+                      onChange={(v) => patch((c) => ({ ...c, singularity: { ...c.singularity, glassTintOpacity: v } }))}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <ToggleRow
+                      label="Keyhole Portal Epicenter"
+                      checked={config.portal.enabled}
+                      onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, enabled: v } }))}
+                    />
+                    <SliderRow
+                      label="Portal Scale"
+                      value={config.portal.scale}
+                      min={0.5}
+                      max={1.8}
+                      step={0.05}
+                      onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, scale: v } }))}
+                    />
+                    <SliderRow
+                      label="Portal Halo Radius"
+                      value={config.portal.haloRadius}
+                      min={0.2}
+                      max={0.65}
+                      step={0.02}
+                      onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, haloRadius: v } }))}
+                    />
+                    <SliderRow
+                      label="Halo Glow Intensity"
+                      value={config.portal.haloIntensity}
+                      min={0.4}
+                      max={3.2}
+                      step={0.05}
+                      onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, haloIntensity: v } }))}
+                    />
+                    <SliderRow
+                      label="Keyhole Rim Intensity"
+                      value={config.portal.rimIntensity}
+                      min={0.4}
+                      max={3.2}
+                      step={0.05}
+                      onChange={(v) => patch((c) => ({ ...c, portal: { ...c.portal, rimIntensity: v } }))}
+                    />
+                    <ColorRow
+                      label="Portal Void Color"
+                      value={config.portal.voidColor}
+                      onChange={(hex) => patch((c) => ({ ...c, portal: { ...c.portal, voidColor: hex } }))}
+                    />
+                  </>
+                )}
               </div>
             )}
 
