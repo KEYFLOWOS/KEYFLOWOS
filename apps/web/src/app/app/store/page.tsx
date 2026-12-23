@@ -238,6 +238,8 @@ export default function StorePage() {
               onStoreStatusChange={s.handleStoreStatusChange}
               saving={s.statusSaving}
               busy={s.statusLocked}
+              onEditAppearance={() => handleTabChange("design")}
+              isDesignActive={activeTab === "design"}
             />
           </div>
         </Surface>
