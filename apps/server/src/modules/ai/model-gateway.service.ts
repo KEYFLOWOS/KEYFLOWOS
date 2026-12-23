@@ -59,6 +59,7 @@ import {
   type MeteredLlmInvocation,
   type MeteredLlmResult,
 } from './metered-ai-gateway.facade';
+import { applyNativeLocalFirstStrategy, buildNativePriorityHeaders, isNativeEnvConfigured } from './native-local-routing.helper';
 
 export type AiProvider = 'openai' | 'anthropic' | 'xai' | 'kimi' | 'google' | 'native' | 'opensource';
 
@@ -146,6 +147,10 @@ export interface GatewayRequest {
   correlationId?: string;
   /** RR-AI-TRACE-ATTEMPTS-CORRELATION: optional session id propagated to Langfuse spans as langfuse.session.id. */
   sessionId?: string;
+  /** Optional local compute-pool scheduling priority (0 = interactive KEY, 1 = background builder). */
+  priority?: 0 | 1;
+  /** Optional epigenetic cell profile label forwarded to self-hosted native pools. */
+  cellType?: string;
 }
 
 export interface ContractValidationResult {
@@ -850,9 +855,7 @@ export class ModelGatewayService {
     this.providerClients.set('kimi', {
       configured: !!process.env.KIMI_API_KEY,
     });
-    this.providerClients.set('native', {
-      configured: !!process.env.NATIVE_AI_API_KEY,
-    });
+    this.providerClients.set('native', { configured: isNativeEnvConfigured() });
     this.providerClients.set('opensource', {
       configured: !!process.env.OPENROUTER_API_KEY || !!process.env.OLLAMA_BASE_URL,
     });
@@ -2135,10 +2138,7 @@ export class ModelGatewayService {
     // "this endpoint does not want one" rather than "nobody configured this".
     const apiKey = byokKey || process.env.NATIVE_AI_API_KEY || 'no-key-required';
 
-    const client = new OpenAI({
-      apiKey,
-      baseURL,
-    });
+    const client = new OpenAI({ apiKey, baseURL, defaultHeaders: buildNativePriorityHeaders(request.priority, request.cellType) });
 
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
       model,
@@ -2517,6 +2517,9 @@ export class ModelGatewayService {
     // exactly the behaviour that existed before the preference was set. The
     // caller loop already skips unavailable candidates; this only changes the
     // order they are tried in.
+    const nativeFirst = applyNativeLocalFirstStrategy(strategy, this.isProviderAvailable('native', preferences));
+    if (nativeFirst !== strategy) return nativeFirst;
+
     const preferred = preferences.preferredProvider;
     if (!preferred || preferred === strategy.primary.provider) return strategy;
     if (!this.isProviderAvailable(preferred, preferences)) return strategy;
@@ -2585,7 +2588,7 @@ export class ModelGatewayService {
         process.env.GEMINI_API_KEY
       );
     } else if (provider === 'native') {
-      configured = !!(preferences.byokNative || process.env.NATIVE_AI_API_KEY || process.env.KEYFLOW_NATIVE_AI_URL);
+      configured = isNativeEnvConfigured(preferences.byokNative);
     } else if (provider === 'opensource') {
       configured = !!(process.env.OPENROUTER_API_KEY || process.env.OLLAMA_BASE_URL);
     }
@@ -3516,10 +3519,7 @@ export class ModelGatewayService {
     // "this endpoint does not want one" rather than "nobody configured this".
     const apiKey = byokKey || process.env.NATIVE_AI_API_KEY || 'no-key-required';
 
-    const client = new OpenAI({
-      apiKey,
-      baseURL,
-    });
+    const client = new OpenAI({ apiKey, baseURL, defaultHeaders: buildNativePriorityHeaders(request.priority, request.cellType) });
 
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
       model,

@@ -75,6 +75,15 @@ export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }
   'gpt-realtime': { input: 0.005, output: 0.020 },
   'tts-1': { input: 0.015, output: 0 },
   'whisper-1': { input: 0.006, output: 0 },
+
+  // Self-hosted / sovereign local GPU models routed via KEYFLOW_NATIVE_AI_URL.
+  // Explicitly priced at a minimal non-zero sovereign electricity floor ($0.001/1M
+  // input, $0.002/1M output) so local calls neither silently report $0 nor trigger
+  // the UNPRICED_FALLBACK_MODEL (gpt-4o) overstatement against customer budgets.
+  'key-mesh-auto': { input: 0.000001, output: 0.000002 },
+  'qwen3-8b-q4': { input: 0.000001, output: 0.000002 },
+  'qwen2.5-14b-q4': { input: 0.000001, output: 0.000002 },
+  'qwen2.5-coder-14b-q4': { input: 0.000001, output: 0.000002 },
 };
 
 /**
