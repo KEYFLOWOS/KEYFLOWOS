@@ -213,7 +213,7 @@ export function KeyAvatarStudio() {
   ];
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden bg-[hsl(20_14%_3%)] text-[hsl(30_20%_96%)] flex flex-col lg:flex-row">
+    <div className="relative min-h-dvh w-full overflow-hidden bg-[#000000] text-[hsl(30_20%_96%)] flex flex-col lg:flex-row">
       {/* Top Floating Bar */}
       <div className="fixed top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
         <Link
@@ -242,12 +242,8 @@ export function KeyAvatarStudio() {
         </button>
       </div>
 
-      {/* Live 3D Stage */}
-      <div className="relative flex-1 min-h-[54dvh] lg:min-h-dvh flex items-center justify-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,hsl(24_95%_53%/0.12)_0%,transparent_58%)]"
-        />
+      {/* Live 3D Stage — pure infinite deep space (#000000), zero muddy backdrop spotlight */}
+      <div className="relative flex-1 min-h-[54dvh] lg:min-h-dvh flex items-center justify-center bg-[#000000]">
 
         <div className="relative h-[54dvh] w-full lg:h-dvh">
           <KeyHologram3DLazy

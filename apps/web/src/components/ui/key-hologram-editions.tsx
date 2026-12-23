@@ -665,11 +665,9 @@ export function RevolvedKeyholeCore({
           varying vec3 vViewDir;
           void main() {
             float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
-            // Pitch-black #000000 interior + razor-sharp sunlit-ivory/aurora event-horizon rim
-            float sharpRim = pow(1.0 - ndv, 3.2);
-            float outerRim = pow(1.0 - ndv, 6.0);
-            vec3 rimCol = mix(uPrimary, uIvory, clamp(sharpRim * 1.2, 0.0, 1.0)) * sharpRim * 1.65
-              + mix(uSecondary, uIvory, 0.55) * outerRim * 1.35;
+            // Pure pitch-black #000000 event-horizon void (zero clay shading!) + razor-thin silhouette rim
+            float razorRim = pow(1.0 - ndv, 8.5);
+            vec3 rimCol = mix(uPrimary, uIvory, clamp(razorRim * 1.4, 0.0, 1.0)) * razorRim * 2.1;
             gl_FragColor = vec4(rimCol * uBoost, 1.0);
           }
         `,
@@ -1594,12 +1592,13 @@ function CrystalGeodesicRiftAssembly({
             vec3 n = normalize(vNormal);
             vec3 v = normalize(vViewDir);
             float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-            float fresnel = pow(1.0 - ndv, 2.2);
-            vec3 l1 = normalize(vec3(0.25, 0.9, 0.45));
-            float spec = pow(max(0.0, dot(n, normalize(l1 + v))), 36.0);
-            // Dark smoky crystal body + crisp bright liquid-glass specular edges
-            vec3 col = mix(vec3(0.08, 0.1, 0.14), uDome, fresnel * 0.85) + uIvory * spec * 1.4 + uSecondary * fresnel * 0.18;
-            float alpha = clamp(0.36 + fresnel * 0.52 + spec * 0.4, 0.0, 0.92);
+            // Pure zero-lamp space-crystal Fresnel edge (no fake studio ceiling spotlight!)
+            float fresnel = pow(1.0 - ndv, 2.8);
+            float sharpEdge = pow(1.0 - ndv, 6.0);
+            vec3 col = mix(vec3(0.02, 0.025, 0.035), uDome, fresnel * 0.72)
+              + uIvory * sharpEdge * 1.15
+              + uSecondary * fresnel * 0.16;
+            float alpha = clamp(0.18 + fresnel * 0.55 + sharpEdge * 0.35, 0.0, 0.88);
             gl_FragColor = vec4(col, alpha);
           }
         `,
@@ -1639,13 +1638,12 @@ function CrystalGeodesicRiftAssembly({
             vec3 n = normalize(vNormal);
             vec3 v = normalize(vViewDir);
             float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
-            float fresnel = pow(1.0 - ndv, 3.6);
-            vec3 l1 = normalize(vec3(0.2, 0.9, 0.45));
-            vec3 l2 = normalize(vec3(-0.6, -0.5, 0.5));
-            float spec1 = pow(max(0.0, dot(n, normalize(l1 + v))), 56.0);
-            float spec2 = pow(max(0.0, dot(n, normalize(l2 + v))), 28.0);
-            vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.85 + spec1, 0.0, 1.0)) + uSecondary * spec2 * 0.35;
-            float alpha = clamp(fresnel * 0.52 + spec1 * 0.62 + spec2 * 0.16 + 0.015, 0.0, 0.68);
+            // Pure space-optics Fresnel crystal rim (zero fake overhead spotlight glare blobs!)
+            float fresnel = pow(1.0 - ndv, 4.6);
+            float microRim = pow(1.0 - ndv, 9.0);
+            vec3 col = mix(uDome, uIvory, clamp(fresnel * 0.8 + microRim, 0.0, 1.0)) + uSecondary * fresnel * 0.22;
+            float alpha = clamp(fresnel * 0.48 + microRim * 0.52, 0.0, 0.65);
+            if (alpha < 0.004) discard;
             gl_FragColor = vec4(col, alpha);
           }
         `,
