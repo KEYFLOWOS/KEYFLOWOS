@@ -62,30 +62,30 @@
   "D307": {
    "holder": "live",
    "session": "session_live/author-D307r1",
-   "sinceUtc": "2026-12-23T08:07:12Z",
-   "expiresUtc": "2026-12-23T14:07:12Z",
-   "token": 1
+   "sinceUtc": "2026-12-23T14:47:38Z",
+   "expiresUtc": "2026-12-24T02:47:38Z",
+   "token": 2
   },
   "D308": {
    "holder": "live",
    "session": "session_live/author-D308r1",
-   "sinceUtc": "2026-12-23T08:07:12Z",
-   "expiresUtc": "2026-12-23T14:07:12Z",
-   "token": 1
+   "sinceUtc": "2026-12-23T14:47:38Z",
+   "expiresUtc": "2026-12-24T02:47:38Z",
+   "token": 2
   },
   "D309": {
    "holder": "live",
    "session": "session_live/author-D309r1",
-   "sinceUtc": "2026-12-23T08:07:12Z",
-   "expiresUtc": "2026-12-23T14:07:12Z",
-   "token": 1
+   "sinceUtc": "2026-12-23T14:47:38Z",
+   "expiresUtc": "2026-12-24T02:47:38Z",
+   "token": 2
   },
   "D310": {
    "holder": "live",
    "session": "session_live/author-D310r1",
-   "sinceUtc": "2026-12-23T08:07:13Z",
-   "expiresUtc": "2026-12-23T14:07:13Z",
-   "token": 1
+   "sinceUtc": "2026-12-23T14:47:38Z",
+   "expiresUtc": "2026-12-24T02:47:38Z",
+   "token": 2
   }
  },
  "fencing": {
@@ -110,9 +110,9 @@
   "D304": 1,
   "D305": 1,
   "D306": 1,
-  "D307": 1,
-  "D308": 1,
-  "D309": 1,
-  "D310": 1
+  "D307": 2,
+  "D308": 2,
+  "D309": 2,
+  "D310": 2
  }
 }
