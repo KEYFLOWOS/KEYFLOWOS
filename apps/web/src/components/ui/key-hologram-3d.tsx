@@ -115,201 +115,146 @@ function writeStrutMatrix(
 }
 
 /**
- * True 3D Volumetric Raymarched 5D Keyhole Rift Shader (NO 2D billboarding!).
- * Raymarches in object space through a bounding sphere (`side: THREE.BackSide`) so
- * the user can rotate 360° around it like a true 3D sphere:
- *  - Center: True 3D beveled pitch-black Keyhole Singularity with razor-sharp sunlit-ivory rim
- *  - Surrounding volume: Concentric undulating 3D spherical-harmonic 5D Flower-of-Life wave shells
- *    in KEYFLOWOS brand colours (Solar Amber, Electric Teal, Unlock Gold, Sunlit Ivory)
- *  - Zero outer glass globe: Volumetric density smoothly reaches 0.0 inside the bounding sphere.
+ * Crisp Animated Electromagnetic Spiral Filament Shader:
+ * Drives razor-sharp 3D sacred-geometry tubes (Torus/Lotus of Life spirals,
+ * 3D Seed of Life interlocking circles, Vector Equilibrium edges) with flowing
+ * brand-coloured magnetic current pulses and gentle 5D harmonic wave undulation.
+ * Zero cloudy blur — 100% crisp, high-definition 3D linework rotatable in 360°.
  */
-function createDimensionalRiftKeyholeMaterial(
-  palette: KeyAvatarPaletteConfig,
-  sing: KeyAvatarSingularityConfig,
+function createSpiralMagneticFilamentMaterial(
+  colorA: string,
+  colorB: string,
+  ivoryColor: string,
+  meltAmount: number,
+  coronaIntensity: number,
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    side: THREE.BackSide,
+    blending: THREE.AdditiveBlending,
     uniforms: {
       uTime: { value: 0 },
-      uLocalCam: { value: new THREE.Vector3(0, 0, 5.4) },
-      uPrimary: { value: new THREE.Color(palette.primary) },
-      uSecondary: { value: new THREE.Color(palette.secondary) },
-      uCore: { value: new THREE.Color(palette.core) },
-      uIvory: { value: new THREE.Color(palette.ivory) },
-      uMelt: { value: sing.meltAmount },
-      uCorona: { value: sing.coronaIntensity },
       uAudio: { value: 0 },
+      uColorA: { value: new THREE.Color(colorA) },
+      uColorB: { value: new THREE.Color(colorB) },
+      uIvory: { value: new THREE.Color(ivoryColor) },
+      uMelt: { value: meltAmount },
+      uCorona: { value: coronaIntensity },
     },
     vertexShader: `
-      varying vec3 vLocalPos;
+      uniform float uTime;
+      uniform float uAudio;
+      uniform float uMelt;
+      varying vec2 vUv;
+      varying vec3 vPos;
       void main() {
-        vLocalPos = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vUv = uv;
+        float t = uTime * (1.0 + uAudio * 0.9);
+        // Subtle harmonic magnetic-field ripple along the 3D geometry
+        float wave = sin(uv.x * 18.8495 - t * 2.8 + position.y * 4.5) * 0.018 * (0.4 + uMelt);
+        float wave2 = cos(uv.x * 12.5663 + t * 2.1 + position.x * 4.0) * 0.012 * (0.4 + uMelt);
+        vec3 displaced = position + normal * (wave + wave2);
+        vPos = displaced;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
       }
     `,
     fragmentShader: `
       uniform float uTime;
-      uniform vec3 uLocalCam;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform vec3 uCore;
-      uniform vec3 uIvory;
-      uniform float uMelt;
-      uniform float uCorona;
       uniform float uAudio;
-      varying vec3 vLocalPos;
-
-      const float BOUND_R = 1.65;
-
-      float smin(float a, float b, float k) {
-        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
-        return mix(b, a, h) - k * h * (1.0 - h);
-      }
-
-      float sdTrapezoid(vec2 p, float r1, float r2, float he) {
-        vec2 k1 = vec2(r2, he);
-        vec2 k2 = vec2(r2 - r1, 2.0 * he);
-        p.x = abs(p.x);
-        vec2 ca = vec2(p.x - min(p.x, (p.y < 0.0) ? r1 : r2), abs(p.y) - he);
-        vec2 cb = p - k1 + k2 * clamp(dot(k1 - p, k2) / dot(k2, k2), 0.0, 1.0);
-        float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
-        return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
-      }
-
-      float sdKeyhole2D(vec2 p) {
-        float head = length(p - vec2(0.0, 0.21)) - 0.22;
-        float stem = sdTrapezoid(p - vec2(0.0, -0.19), 0.17, 0.092, 0.295);
-        return smin(head, stem, 0.044);
-      }
-
-      // True 3D sculpted beveled Keyhole Singularity with real Z depth
-      float sdKeyhole3D(vec3 p) {
-        float d2 = sdKeyhole2D(p.xy);
-        vec2 w = vec2(d2, abs(p.z) - 0.14);
-        return min(max(w.x, w.y), 0.0) + length(max(w, 0.0)) - 0.045;
-      }
-
-      vec3 calcKeyholeNormal(vec3 p) {
-        vec2 e = vec2(0.004, -0.004);
-        return normalize(
-          e.xyy * sdKeyhole3D(p + e.xyy) +
-          e.yyx * sdKeyhole3D(p + e.yyx) +
-          e.yxy * sdKeyhole3D(p + e.yxy) +
-          e.xxx * sdKeyhole3D(p + e.xxx)
-        );
-      }
-
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      varying vec2 vUv;
+      varying vec3 vPos;
       void main() {
-        vec3 ro = uLocalCam;
-        vec3 rd = normalize(vLocalPos - uLocalCam);
-
-        // Analytical ray-sphere intersection with bounding volume
-        float b = dot(ro, rd);
-        float c = dot(ro, ro) - BOUND_R * BOUND_R;
-        float h = b * b - c;
-        if (h < 0.0) discard;
-        h = sqrt(h);
-        float tNear = max(0.0, -b - h);
-        float tFar = -b + h;
-        if (tFar <= tNear) discard;
-
-        float t = uTime * (1.0 + uAudio * 1.15);
-
-        const int STEPS = 36;
-        float dt = (tFar - tNear) / float(STEPS);
-        float marchT = tNear + dt * 0.5;
-
-        vec3 accum = vec3(0.0);
-        float transmittance = 1.0;
-        bool hitCore = false;
-        vec3 coreColor = vec3(0.0);
-
-        for (int i = 0; i < STEPS; i++) {
-          vec3 p = ro + rd * marchT;
-          float dKey = sdKeyhole3D(p);
-
-          // Check hit on the 3D sculpted pitch-black Keyhole Singularity
-          if (dKey < 0.012) {
-            // Refine surface intersection along ray for razor-sharp edge
-            float hitT = marchT + dKey * 0.85;
-            vec3 hitP = ro + rd * hitT;
-            vec3 n = calcKeyholeNormal(hitP);
-            float ndv = abs(dot(n, -rd));
-            float fresnelRim = pow(1.0 - ndv, 2.4);
-            // Crisp sunlit-ivory event-horizon rim around pitch-black void
-            coreColor = uIvory * fresnelRim * 1.85 + uCore * pow(1.0 - ndv, 5.0) * 0.85;
-            hitCore = true;
-            break;
-          }
-
-          float r = length(p);
-          float rn = r / BOUND_R;
-
-          // Zero-globe smooth radial envelope: vanishes cleanly before BOUND_R
-          float innerClear = smoothstep(0.02, 0.14, dKey);
-          float outerFade = pow(max(0.0, 1.0 - smoothstep(0.46, 0.96, rn)), 1.75);
-          float env = innerClear * outerFade;
-
-          if (env > 0.002) {
-            vec3 dir = p / max(r, 1e-4);
-            float az = atan(dir.z, dir.x);
-            float el = asin(clamp(dir.y, -1.0, 1.0));
-
-            // 3D spherical-harmonic 5D undulating warps (true 360° volumetric motion!)
-            float w1 = sin(az * 6.0 + el * 4.0 + t * 1.9 + r * 5.2) * 0.088 * (0.6 + uMelt);
-            float w2 = cos(az * 6.0 - el * 6.0 - t * 2.5 - r * 7.4) * 0.062 * (0.6 + uMelt);
-            float w3 = sin((dir.x * 5.0 + dir.y * 5.0 + dir.z * 5.0) + t * 1.5) * 0.052 * (0.5 + uMelt);
-
-            // Concentric undulating 3D spherical wave shells
-            float warpedR = r + w1 + w2;
-            float shellA = pow(max(0.0, 0.5 + 0.5 * cos(warpedR * 25.0 - t * 3.1)), 10.0);
-            float shellB = pow(max(0.0, 0.5 + 0.5 * cos((r - w1 * 1.15 + w3) * 19.0 - t * 2.4 + 1.5)), 8.0);
-            float shellC = pow(max(0.0, 0.5 + 0.5 * cos((r + w2 * 1.4) * 32.0 - t * 3.8 + 3.0)), 11.0);
-
-            // 3D Flower-of-Life spherical-harmonic filament modulation
-            float petal = 0.45 + 0.75 * pow(
-              max(0.0, 0.5 + 0.5 * cos(az * 6.0 + r * 4.0 - t * 1.4) * cos(el * 6.0 - r * 3.2 + t * 1.1)),
-              3.5
-            );
-
-            // Luminous keyhole-hugging aura right outside the 3D singularity
-            float rimAura = exp(-dKey * 9.5) * 0.85;
-
-            // Brand colour palette across 3D shells: Ivory/Gold inner -> Solar Amber <-> Electric Teal
-            vec3 colA = mix(uIvory, uCore, clamp(rn * 1.7, 0.0, 1.0));
-            vec3 colB = mix(
-              uPrimary,
-              uSecondary,
-              clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.85 + r * 3.2), 0.0, 1.0)
-            );
-            vec3 colC = mix(uSecondary, uPrimary, clamp(rn * 1.5, 0.0, 1.0));
-
-            vec3 sampleEmit = (
-              colA * shellA * 1.9 +
-              colB * shellB * 1.55 +
-              colC * shellC * 1.15
-            ) * petal + mix(uIvory, uPrimary, 0.45) * rimAura;
-
-            float density = env * dt * 1.15 * uCorona;
-            accum += transmittance * sampleEmit * density;
-            transmittance *= exp(-density * (shellA + shellB + rimAura) * 0.32);
-          }
-
-          marchT += dt;
-        }
-
-        vec3 finalCol = hitCore ? (accum * 0.16 + coreColor) : accum;
-        float glowAlpha = clamp(length(finalCol) * 0.92, 0.0, 0.98);
-        float finalAlpha = hitCore ? 1.0 : glowAlpha;
-
-        if (finalAlpha < 0.005) discard;
-        gl_FragColor = vec4(finalCol, finalAlpha);
+        float t = uTime * (1.0 + uAudio * 1.1);
+        // Crisp travelling electromagnetic current pulses along each sacred-geometry line
+        float pulse1 = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 18.8495 - t * 3.4 + vPos.y * 3.0)), 6.0);
+        float pulse2 = pow(max(0.0, 0.5 + 0.5 * cos(vUv.x * 12.5663 + t * 2.4 - vPos.x * 3.0)), 5.0);
+        float blend = clamp(0.5 + 0.5 * sin(vUv.x * 6.28318 + t * 0.8 + vPos.z * 1.8), 0.0, 1.0);
+        vec3 base = mix(uColorA, uColorB, blend);
+        vec3 col = mix(base, uIvory, clamp(pulse1 * 0.72, 0.0, 0.85)) * (0.68 + pulse1 * 0.95 + pulse2 * 0.45) * (0.65 + uCorona * 0.32);
+        float alpha = clamp(0.46 + pulse1 * 0.48 + pulse2 * 0.2, 0.0, 0.96);
+        gl_FragColor = vec4(col, alpha);
       }
     `,
   });
 }
+
+/**
+ * Generates a single mathematical 3D Horn-Torus / Lotus-of-Life spiral meridian curve
+ * sweeping 360° from pole to pole with golden twist around the central axis.
+ */
+function buildTorusLotusSpiralCurve(
+  meridianIndex: number,
+  totalMeridians: number,
+  majorRadius: number,
+  twistTurns: number,
+): THREE.CatmullRomCurve3 {
+  const basePhi = (meridianIndex / totalMeridians) * Math.PI * 2;
+  const pts: THREE.Vector3[] = [];
+  const segments = 64;
+  for (let i = 0; i < segments; i += 1) {
+    const theta = (i / segments) * Math.PI * 2;
+    const phi = basePhi + theta * twistTurns;
+    // Horn-Torus (Lotus of Life): R_major == R_minor => tight sacred vortex through center,
+    // widened slightly by innerClearance so the 3D Keyhole Singularity sits cleanly inside!
+    const r = majorRadius * (0.64 + 0.48 * Math.cos(theta));
+    const y = majorRadius * 0.94 * Math.sin(theta);
+    pts.push(new THREE.Vector3(r * Math.cos(phi), y, r * Math.sin(phi)));
+  }
+  return new THREE.CatmullRomCurve3(pts, true, "centripetal");
+}
+
+/**
+ * Builds a true 3D sculpted beveled Keyhole ExtrudeGeometry centered at (0,0,0).
+ */
+function buildSculptedKeyholeGeometry(): THREE.ExtrudeGeometry {
+  const shape = new THREE.Shape();
+  const headR = 0.24;
+  const headY = 0.21;
+  const neckHalfW = 0.095;
+  const baseHalfW = 0.185;
+  const baseY = -0.44;
+  const joinAngle = Math.asin(neckHalfW / headR);
+  const startAngle = -Math.PI / 2 + joinAngle;
+  const endAngle = (3 * Math.PI) / 2 - joinAngle;
+
+  shape.absarc(0, headY, headR, startAngle, endAngle, false);
+  shape.lineTo(-baseHalfW, baseY);
+  shape.lineTo(baseHalfW, baseY);
+  shape.closePath();
+
+  const geom = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.22,
+    bevelEnabled: true,
+    bevelThickness: 0.045,
+    bevelSize: 0.032,
+    bevelSegments: 5,
+    curveSegments: 36,
+  });
+  geom.translate(0, 0, -0.11);
+  return geom;
+}
+
+/**
+ * 12 equidistant cuboctahedral normal directions for a true 3D spherical Seed/Flower of Life.
+ */
+const SPHERICAL_SEED_NORMALS: readonly [number, number, number][] = [
+  [1, 1, 0],
+  [-1, 1, 0],
+  [1, -1, 0],
+  [-1, -1, 0],
+  [1, 0, 1],
+  [-1, 0, 1],
+  [1, 0, -1],
+  [-1, 0, -1],
+  [0, 1, 1],
+  [0, -1, 1],
+  [0, 1, -1],
+  [0, -1, -1],
+];
 
 const SEED_PETAL_ANGLES: readonly number[] = [
   0,
@@ -567,13 +512,70 @@ function GeodesicRiftAssembly({
   onHoverPortal: (hovered: boolean) => void;
 }) {
   const innerSanctumRef = useRef<THREE.Mesh | null>(null);
-  const riftVolumeRef = useRef<THREE.Mesh | null>(null);
-  const localCamScratch = useMemo(() => new THREE.Vector3(), []);
+  const torusFieldRef = useRef<THREE.Group | null>(null);
+  const seedSphereRef = useRef<THREE.Group | null>(null);
+  const merkabaRef = useRef<THREE.Group | null>(null);
+  const keyholeCoreRef = useRef<THREE.Group | null>(null);
 
-  const keyholeMat = useMemo(
-    () => createDimensionalRiftKeyholeMaterial(palette, sing),
-    [palette, sing],
+  const keyholeGeom = useMemo(() => buildSculptedKeyholeGeometry(), []);
+
+  // 18 crisp mathematical Horn-Torus / Lotus-of-Life magnetic spiral meridians (true 3D tubes!)
+  const spiralTubes = useMemo(() => {
+    const count = 18;
+    const majorR = 1.24;
+    return Array.from({ length: count }, (_, idx) => {
+      const curve = buildTorusLotusSpiralCurve(idx, count, majorR, 0.5);
+      return new THREE.TubeGeometry(curve, 72, 0.0085, 6, true);
+    });
+  }, []);
+
+  // 12 equidistant 3D spherical Seed-of-Life interlocking ring orientations
+  const seedRingQuats = useMemo(() => {
+    const zAxis = new THREE.Vector3(0, 0, 1);
+    return SPHERICAL_SEED_NORMALS.map(([nx, ny, nz]) => {
+      const dir = new THREE.Vector3(nx, ny, nz).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(zAxis, dir);
+      const pos = dir.clone().multiplyScalar(0.72);
+      return { q, pos };
+    });
+  }, []);
+
+  const primarySpiralMat = useMemo(
+    () =>
+      createSpiralMagneticFilamentMaterial(
+        palette.primary,
+        palette.core,
+        palette.ivory,
+        sing.meltAmount,
+        sing.coronaIntensity,
+      ),
+    [palette.primary, palette.core, palette.ivory, sing.meltAmount, sing.coronaIntensity],
   );
+
+  const secondarySpiralMat = useMemo(
+    () =>
+      createSpiralMagneticFilamentMaterial(
+        palette.secondary,
+        palette.primary,
+        palette.ivory,
+        sing.meltAmount,
+        sing.coronaIntensity,
+      ),
+    [palette.secondary, palette.primary, palette.ivory, sing.meltAmount, sing.coronaIntensity],
+  );
+
+  const seedRingMat = useMemo(
+    () =>
+      createSpiralMagneticFilamentMaterial(
+        palette.core,
+        palette.secondary,
+        palette.ivory,
+        sing.meltAmount * 0.6,
+        sing.coronaIntensity * 0.9,
+      ),
+    [palette.core, palette.secondary, palette.ivory, sing.meltAmount, sing.coronaIntensity],
+  );
+
   const innerGlassMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -627,18 +629,39 @@ function GeodesicRiftAssembly({
     const ex = explodeRef.current * explodeSpread;
     const audio = audioEnergyRef.current;
 
-    if (riftVolumeRef.current) {
-      const portalScale = sing.lensingRadius * (hot ? 1.06 : 1.0) * (1 + ex * 0.22 + audio * 0.08);
-      riftVolumeRef.current.scale.setScalar(portalScale);
-      // True 3D object-space raymarching: transform world camera into sphere's local space (NO billboarding!)
-      localCamScratch.copy(clockState.camera.position);
-      riftVolumeRef.current.worldToLocal(localCamScratch);
-      const mat = riftVolumeRef.current.material;
-      if (mat instanceof THREE.ShaderMaterial) {
-        mat.uniforms.uTime.value = t;
-        mat.uniforms.uAudio.value = audio;
-        (mat.uniforms.uLocalCam.value as THREE.Vector3).copy(localCamScratch);
-      }
+    // Update crisp electromagnetic spiral filament shaders
+    const updateShader = (grp: THREE.Group | null) => {
+      if (!grp) return;
+      grp.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
+    };
+
+    if (torusFieldRef.current) {
+      torusFieldRef.current.rotation.y = t * 0.18;
+      torusFieldRef.current.rotation.x = Math.sin(t * 0.24) * 0.14;
+      torusFieldRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.28 + audio * 0.07));
+      updateShader(torusFieldRef.current);
+    }
+
+    if (seedSphereRef.current) {
+      seedSphereRef.current.rotation.y = -t * 0.12;
+      seedSphereRef.current.rotation.z = t * 0.07;
+      seedSphereRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.42 + audio * 0.05));
+      updateShader(seedSphereRef.current);
+    }
+
+    if (merkabaRef.current) {
+      merkabaRef.current.rotation.y = t * 0.28;
+      merkabaRef.current.rotation.x = t * 0.16;
+      merkabaRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.18 + audio * 0.09));
+    }
+
+    if (keyholeCoreRef.current) {
+      keyholeCoreRef.current.scale.setScalar(sing.lensingRadius * (hot ? 1.07 : 1.0) * (1 + audio * 0.06));
     }
 
     if (innerSanctumRef.current) {
@@ -649,11 +672,9 @@ function GeodesicRiftAssembly({
 
   return (
     <group>
-      {/* 1. EPICENTER: True 3D Volumetric Raymarched Spherical 5D Keyhole Rift (full 360° rotatable!) */}
-      <mesh
-        ref={riftVolumeRef}
-        renderOrder={5}
-        material={keyholeMat}
+      {/* 1. EPICENTER: True 3D Sculpted Pitch-Black Keyhole Singularity with Razor-Sharp Ivory Rim */}
+      <group
+        ref={keyholeCoreRef}
         onPointerOver={(e) => {
           e.stopPropagation();
           onHoverPortal(true);
@@ -665,8 +686,74 @@ function GeodesicRiftAssembly({
           onClickPortal();
         }}
       >
-        <sphereGeometry args={[1.65, 48, 48]} />
-      </mesh>
+        {/* Solid pitch-black #000000 3D beveled keyhole core */}
+        <mesh geometry={keyholeGeom}>
+          <meshBasicMaterial color="#000000" />
+        </mesh>
+        {/* Razor-sharp sunlit-ivory event-horizon outline shell visible from all 360° angles */}
+        <mesh geometry={keyholeGeom} scale={[1.055, 1.04, 1.08]}>
+          <meshStandardMaterial
+            color={palette.ivory}
+            emissive={palette.ivory}
+            emissiveIntensity={hot ? 2.8 : 1.95}
+            side={THREE.BackSide}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+
+      {/* 2. INNER SACRED GEOMETRY: Crisp 3D Star Tetrahedron (Merkaba) framing the Keyhole */}
+      <group ref={merkabaRef}>
+        <mesh>
+          <tetrahedronGeometry args={[0.76, 0]} />
+          <meshStandardMaterial
+            color={palette.primary}
+            emissive={palette.primary}
+            emissiveIntensity={1.6}
+            wireframe
+            transparent
+            opacity={0.72}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh rotation={[Math.PI, Math.PI / 3, 0]}>
+          <tetrahedronGeometry args={[0.76, 0]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.6}
+            wireframe
+            transparent
+            opacity={0.72}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
+
+      {/* 3. VOLUMETRIC TORUS / LOTUS OF LIFE: 18 Crisp 3D Spiral Magnetic-Field Meridians */}
+      <group ref={torusFieldRef}>
+        {spiralTubes.map((geom, idx) => (
+          <mesh
+            key={idx}
+            geometry={geom}
+            material={idx % 2 === 0 ? primarySpiralMat : secondarySpiralMat}
+          />
+        ))}
+      </group>
+
+      {/* 4. VOLUMETRIC 3D SPHERICAL SEED OF LIFE: 12 Equidistant Cuboctahedral Sacred Rings */}
+      <group ref={seedSphereRef}>
+        {seedRingQuats.map(({ q, pos }, idx) => (
+          <mesh
+            key={idx}
+            position={[pos.x, pos.y, pos.z]}
+            quaternion={q}
+            material={seedRingMat}
+          >
+            <torusGeometry args={[0.68, 0.007, 8, 72]} />
+          </mesh>
+        ))}
+      </group>
 
       {/* 2. DEDICATED INNER OPTICAL-GLASS CRYSTAL CORE */}
       {domeCfg.enabled && (
