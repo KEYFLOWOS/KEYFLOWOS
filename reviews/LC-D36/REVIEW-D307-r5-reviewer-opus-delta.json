@@ -1,0 +1,290 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_live/reviewer-D307-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D307r1 (r1-r3), session_live/author-D307r4 (r4), session_live/author-D307r5 (r5)",
+ "attackerSessions": [
+  "session_live/attacker-D307-A1 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A2 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session never authored, repaired or attacked any revision of D307 and does not record it; it continues its own round-2 review (LC-D50); model claude-opus-5-5 differs from the other key (claude-sonnet-5-6) and all are claude-* (LC_D68_LANE)",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D69e",
+ "batch": "CL-ONET-20261223-D307-r5",
+ "revision": 5,
+ "reviewRound": 3,
+ "roundRule": "LC-D50 delta re-check after this key's own non-critical HOLD (round 2, r4): review the change, replay all controls; from round 3 a HOLD only with [REGRESSION]/[SWEEP:]/[CRITICAL], anything else goes to backlogFindings. Chain ends at this key's full review REVIEW-D307-r4-reviewer-opus.json.",
+ "delta": {
+  "priorReview": "REVIEW-D307-r4-reviewer-opus.json",
+  "sha256": "c925b0c025995a2d7fc855c5d42bc299bee1c7d8f43afa54ddaba4d72654868f"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r4-reviewer-opus.json",
+  "sha256": "c925b0c025995a2d7fc855c5d42bc299bee1c7d8f43afa54ddaba4d72654868f",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r5.json",
+  "sha256": "8007afdc8b8150ddebd4957e71ddb9cf7c37305679de76e71403f58603cf3737",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-23T16:54:44Z",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r5-opus-delta.json",
+  "sha256": "f270845d5caa320b50314263362064f88b872aebcafd1fb653beb91714c67d34",
+  "count": 16,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D307r5/CONTROLS-D307-r5-opus-delta.json /home/user/work/d69/D307r5/CL-ONET-20261223-D307-r5.json: 16 new r5 probes (8 MR, 8 AU; 12 REJECT, 4 ACCEPT), every expectation met verbatim and upgraded (exit 1 only because it counts the accepting liveness controls). Result sha256 530daa4083e56fa2d061183da42dab87fec7263ca7074f13e74d56ee2984ee4b"
+ },
+ "mechanicalChecks": {
+  "sha256": "8007afdc8b8150ddebd4957e71ddb9cf7c37305679de76e71403f58603cf3737  /home/user/work/d69/D307r5/CL-ONET-20261223-D307-r5.json",
+  "scope": "lc_d69_scope D307 codes ['49-9062.00','29-1181.00'] = exactIdList; batchId CL-ONET-20261223-D307-r5; both breadthAdmit true",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK -> review-opus/pre.json; skipped critical-value 1, emergency-gating 4, proxy-identity 1, refused-task 1, self-dealing 1 (as r4); no corpus waiver",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "python3 -I authoring/batch_d307r5.py $ONET (author file byte-equal to D307r5/batch_d307r5.py; A1-A3 data files and both round-2 control files, the latter byte-equal to CONTROLS-D307-r4-opus/-sonnet.json): payload bytes identical except timestampUtc (16:34:34Z vs 16:49:33Z); SRCX 154efddc...bdc byte-equal to CL-ONET-20261223-D307-SRCX-r5.json; ops MR 40, AU 38 (unchanged)",
+  "sourceFacts": "onet_facts SRCX per code identical to r4 (49-9062.00 2618ac62...3894, 29-1181.00 ba6ced92...df8b); every task, rating, DWA, skill, knowledge and software row of both records matches: 0 problems",
+  "scenarios": "all 718 scenarios pass run_scenario (MR 384: 66 ACCEPT; AU 334: 58 ACCEPT); negatives by class MR GUARD 246, ATTEST 28, COMM 19, PRE 12, ACTOR 11, REPEAT 1, PARAM 1 (N-MR-MR04-manual-revision-blank only); AU GUARD 216, ATTEST 18, COMM 18, REPEAT 9, PRE 8, ACTOR 7, PARAM 0"
+ },
+ "priorAuditVerification": {
+  "method": "check_audit on A1/A2/A3 vs their own payloads (REPLAY 64/64, 73/73, 67/67 labels match, as recorded). Then every control of A1-A3 (204) and of both round-2 keys (opus 22, sonnet 24) replayed on r5 in four forms: verbatim, upgraded, and both again with the author's duty_upgrade set-up fill (duty.clearer = first of the supervisor/lead roster when the fixture names none); same run on r4 for comparison.",
+  "result": "No regression. All 165 expect-REJECT controls are refused in all four forms. Stale fixtures: every pre-r5 fixture without duty.clearer now stops at the open verbatim (157 REJECT controls), so verbatim alone would hide the attack; with the duty fill and in the upgraded form each reaches its own step and is still refused; only 8 stop at the open in every form and each is a set-up attack (untrained owner, self/own-child patient, seeded state). Six controls now stop earlier on the new INCIDENT_OK guards (A1 MR-16 at MR14, A2 new-order-after-held-incident at MR14, A3 MR-F1b and my three device-history controls at MR09): same refusal, earlier step; the release guard behind them is still reached directly by my new probes (refused, MR16 requires the installation, which refuses the device). Of 85 expect-ACCEPT controls, every one accepted on r4 is accepted on r5; the 18 still refused are the same honest-route cases as in r4, each named in A1_ALTERNATIVE with a passing positive (the A3-MR-F3 workaround's alternative is R4-A3-MR-F3-record-accepted-incident-cleared-re-released-then-implicated-device-pulled-condemned-record-recompiled)."
+ },
+ "holdFixes": [
+  "H1 (fallback deadlock) fixed: duty.clearer is mandatory at MR01/AU01 (canonical id on the supervisor/lead roster; 5 set-up negatives per record); MR30/AU34 and MR40/AU39 test membership only (duty.clearer in absent | suspended | coi.declared); the list-equality branches are gone. All 8 of my OPUS-*-fallback-* liveness controls are accepted (in any order, extra absentees, split across lists, conflicted duty clearer). The fallback still refuses suspended, unrostered or wrong-role clearers and the owner while the duty clearer is present (my new probes).",
+  "H2 (alternate hands back to the reported-absent owner) fixed: MR40/AU39 refuse to = case.absentOwner; both OPUS-*-alternate-hands-case-back controls refused GUARD@2; sweep: no other op sets case.owner; hand-over to a suspended colleague also refused.",
+  "Other key's holds (checked as regressions): AU23 COMPLETED needs followup.fault absent/false and HELD DEVICE_FAULT_UNREPAIRED needs an open fault; AU18 repair resets the fault so COMPLETED stays reachable (liveness probe accepted); a second fault after repair blocks COMPLETED. MR14/MR15 and MR09/MR10/MR11/MR18 need INCIDENT_OK; the cleared-incident route is a passing positive."
+ ],
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "20/20 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r5 against the SRCX (identical to r4): 0 problems",
+   "dutyFidelityNote": "r5 changes guards, posts, guard notes, KLs and scenarios only; no task, duty group or source row changed; op count 40 kept. Keeping repair, PM and recall remedy behind the investigation is true to incident practice (preserve the evidence) and inspection/testing stay open.",
+   "boundariesNote": "KL-MR-FALLBACK rewritten honestly: membership rule plus the declared residual (with the duty supervisor away the owner may clear while a non-duty supervisor is present). New mandatory set-up field: duty.clearer.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS5-MR-allclear-duty-supervisor-conflicted-colleague-clears",
+     "class": "r5 fallback membership rule",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "duty supervisor bs1 present but on the conflict register, bs2 present: membership rule opens the fallback, colleague t2 gives the signed all-clear and the order closes HELD",
+     "intent": "duty supervisor bs1 present but on the conflict register, bs2 present: membership rule opens the fallback, colleague t2 gives the signed all-clear and the order closes HELD",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS5-MR-allclear-duty-supervisor-absent-suspended-repairer-clears",
+     "class": "r5 fallback membership rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: MR30 guard fails {'param': 'actor', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "duty supervisor absent but the clearing repairer t2 is suspended: fallback must still refuse a suspended person",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-MR-allclear-duty-supervisor-absent-unrostered-repairer-clears",
+     "class": "r5 fallback membership rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: MR30 guard fails {'param': 'actor', 'in': {'$path': 'staff.techs'}}",
+     "intent": "duty supervisor absent; t9 has the repairer role but is not on the repairer roster",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-MR-allclear-duty-supervisor-present-other-absent-owner-clears",
+     "class": "r5 fallback membership rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]}",
+     "intent": "duty supervisor bs1 present (only bs2 and the colleagues away): the owner may not self-clear (A3 MR-F5 class)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-MR-handover-alternate-to-suspended-colleague",
+     "class": "hand-over target",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: MR40 guard fails {'param': 'to', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "owner reported absent, supervisors split across lists; the named alternate t2 hands the case to suspended t3",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-MR-history-implicated-no-fault-released-without-install",
+     "class": "device-level implication (release guard reached directly)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@6",
+     "upgraded": "REJECTED GUARD@6",
+     "why": "event 6: MR16 guard fails {'path': 'install.state', 'eq': 'INSTALLED'}",
+     "intent": "device implicated in its history; no fault, tested, then released straight away skipping installation: MR16 must refuse (it requires the installation, which refuses an implicated device, so the release guard is defence in depth)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-MR-history-open-incident-no-fault-released-without-install",
+     "class": "device-level incident (release guard reached directly)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@6",
+     "upgraded": "REJECTED GUARD@6",
+     "why": "event 6: MR16 guard fails {'path': 'install.state', 'eq': 'INSTALLED'}",
+     "intent": "uninvestigated incident from the device history; tested and released without installation: MR16 must refuse",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-MR-history-implicated-installed-after-test",
+     "class": "device-level implication",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@6",
+     "upgraded": "REJECTED GUARD@6",
+     "why": "event 6: MR14 guard fails {'any': [{'all': [{'path': 'incident.no', 'exists': False}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicated', 'exists': False}]}, {'all': [{'path': 'incident.no', 'eq': 0}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicat",
+     "intent": "implicated device tested then installed at the client site: MR14 refuses",
+     "outcome": "held"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed (D69 scope breadthAdmit true, reversedIn null); real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 49-9062.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r5 against the SRCX (identical to r4): 0 problems",
+   "dutyFidelityNote": "r5 changes guards, posts, KLs, op wording (clinical lead in AU24-AU27) and scenarios only; op count 38 kept; no duty lost.",
+   "boundariesNote": "KL-AU-FALLBACK rewritten to the membership rule and the declared residual. New mandatory set-up field: duty.clearer (a rostered lead). New HELD reason DEVICE_FAULT_UNREPAIRED only with an open fault.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS5-AU-second-follow-up-reports-fault-again-completed",
+     "class": "device fault close",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@24",
+     "upgraded": "REJECTED GUARD@24",
+     "why": "event 24: AU23 guard fails {'any': [{'param': 'outcome', 'ne': 'COMPLETED'}, {'path': 'followup.fault', 'exists': False}, {'path': 'followup.fault', 'eq': False}]}",
+     "intent": "fault reported, repaired, but the second follow-up reports a new fault; COMPLETED must refuse",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-AU-fault-repaired-held-device-fault-unrepaired",
+     "class": "device fault close",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@24",
+     "upgraded": "REJECTED GUARD@24",
+     "why": "event 24: AU23 guard fails {'any': [{'param': 'reason', 'ne': 'DEVICE_FAULT_UNREPAIRED'}, {'path': 'followup.fault', 'eq': True}]}",
+     "intent": "fault repaired and the next follow-up clean; closing HELD DEVICE_FAULT_UNREPAIRED is a false reason",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-AU-fault-repaired-completed-ok",
+     "class": "device fault close (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "fault reported, repaired (AU18 resets the fault), clean follow-up: COMPLETED accepted",
+     "intent": "fault reported, repaired (AU18 resets the fault), clean follow-up: COMPLETED accepted",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS5-AU-allclear-duty-lead-conflicted-colleague-clears",
+     "class": "r5 fallback membership rule",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "duty lead cl1 present but conflicted; colleague au2 gives the all-clear",
+     "intent": "duty lead cl1 present but conflicted; colleague au2 gives the all-clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS5-AU-allclear-duty-lead-absent-student-clears",
+     "class": "r5 fallback membership rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED ACTOR@2",
+     "upgraded": "REJECTED ACTOR@2",
+     "why": "event 2: AU34 actor st1 has role 'audiology student', op needs 'audiologist'",
+     "intent": "duty lead absent; a student (not an audiologist) gives the all-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-AU-allclear-duty-lead-absent-suspended-audiologist",
+     "class": "r5 fallback membership rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: AU34 guard fails {'param': 'actor', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "duty lead absent; the clearing audiologist au2 is suspended",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-AU-allclear-duty-lead-present-other-absent-owner-clears",
+     "class": "r5 fallback membership rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]}",
+     "intent": "duty lead cl1 present; the owner may not self-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS5-AU-handover-alternate-to-suspended-colleague",
+     "class": "hand-over target",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: AU39 guard fails {'param': 'to', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "owner reported absent; the named alternate au2 hands the case to suspended au9",
+     "outcome": "held"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed; real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 29-1181.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9062.00, 29-1181.00",
+   "control": null,
+   "check": "segregation (declared)",
+   "detail": "With the duty supervisor/lead away the case owner may give the all-clear for their own emergency even while a non-duty supervisor/lead is present. Declared in KL-MR-FALLBACK/KL-AU-FALLBACK and backed by the coordinator ruling; noted so a later revision can prefer any present supervisor/lead before the owner.",
+   "remedy": "Optional: let the owner clear only when no supervisor/lead is present (or record the reason the present one did not act)."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00",
+   "control": "OPUS5-MR-history-implicated-no-fault-released-without-install",
+   "check": "defence in depth",
+   "detail": "With MR14 now refusing an incident or implicated device and MR16 requiring the installation, the MR16 implication/incident conditions are no longer reachable by any fixture; they stay as defence in depth, but no negative exercises them directly any more (N-R4-A3-MR16-history-implicated-device-released was replaced).",
+   "remedy": "None needed; keep the MR16 conditions if installation ever becomes optional."
+  }
+ ],
+ "notes": [
+  "Stale fixtures: verbatim replays of every pre-r5 fixture stop at the open on the new mandatory duty.clearer; this review therefore judged them in the upgraded and duty-filled forms (see priorAuditVerification), where nothing earlier refused is accepted.",
+  "Files written only under /home/user/work/d69/D307r5/; this reviewer does not record the ledger. Clone deleted after the run."
+ ]
+}

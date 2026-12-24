@@ -1,0 +1,1431 @@
+"""CL-ONET-20261223-D307-r1: 49-9062.00 Medical Equipment Repairers and 29-1181.00 Audiologists.
+LC-D69e depth batch D307 (decisions/CL-OWNER-DECISION-20261223-D69-r1.json; scope scope/CL-DEPTH-REOPEN-D69-r1.json, batch D307:
+Med Domain pilot MD and CHS pilot), LC-D36 two-key all-Claude program. Both codes carry breadthAdmit true in the D69 scope, so both
+records carry depth.breadthAdmission (LC-D69f: admitted with this depth entry in the same ledger, never reversed, no readmission).
+LC-D31c core first version: at most 40 operations per record (MR 30, AU 29), every O*NET 31.0 task covered. Engine kwm-engine-v2.18
+(tools/scenario_run.py, unchanged). Every op carries its computational mechanism (LC-D53c / EG-008; every attested, physical,
+clinical or human-judgement act is M12; nothing is M11, so nothing is put to a language model). Author session
+session_live/author-D307r1; batch lock D307 (token 1) and the DEPTH-CLAIMS entries are held under this session id in the
+coordinator's checkout (this clone's own push of them was refused: the remote branch is checked out).
+Task ids, ratings, DWAs, skills, knowledge and software come from the kit (tools/onet_facts.py on the pinned O*NET 31.0 archive,
+sha256 5503...87cd). Written on the house patterns of D306-r6 (helpers and the safety Core verbatim); op ids carry new prefixes
+(MR, AU).
+
+What changed from the last revision and why (finding -> fix)
+ Neither code has a prior depth payload or authoring file: both were lean only (CL-LEAN ledgers) and never in a depth batch, so there
+ is no prior finding to answer. This is a first depth version; the lessons of the D301-D306 and D002 attack and review rounds are
+ designed in (below) instead of being repaired later. No reversal ledger exists for either code (breadthAdmissions reversedIn null).
+Designed in from the D301-D306 / D002 LESSONS
+ - Every op has a mechanism; every op that acts on the case refuses an absent, suspended (staff.suspended) or declared-conflicted
+   (coi.declared) person and a case owner reported absent; only the emergency calls and the device incident report stay open to all.
+ - Physical safety (49-9062.00): a device is tagged out and its decontamination confirmed by the client's own contact before anyone
+   inspects, isolates or repairs it; repair only under an applied isolation that is proven (signed, bound to the isolation count);
+   work and test run in rounds keyed on a pending-work flag, so every repair, PM or recall remedy is followed by exactly one
+   performance and electrical-safety test, and a stale PASS never releases a device (D002 OP13 class: every test and release
+   attestation is bound to the case and the round / test count, never to the case alone). The leakage limit and the calibration result
+   decide PASS/FAIL by guard, never by a typed verdict alone. A reported device incident sequesters the device for this case.
+ - Clinical safety (29-1181.00): nothing clinical before the patient's (or guardian's) signed consent; withdrawal stops every
+   clinical step; ear-canal cleaning only by a person on the cerumen-management list; red flags, asymmetry, a conductive or mixed loss
+   or a vestibular finding need a referral and a physician's decision before any device is fitted; diagnosis bands and asymmetry are
+   computed from the audiogram by guard; fitting runs in rounds with a real-ear verification per round; disclosure to a teacher,
+   employer or education service only with the patient's sharing consent; the audiologist never treats themself.
+ - Money: integer cents; parts requisitions are approved by another person (a supervisor) within the order's parts budget less what is
+   already committed, each key used once; the invoice is exactly the assessment fee plus the recommended device's list price.
+ - Self-approval: the requisition and condemnation approver is never the actor; the record reviewer is never its compiler or the owner.
+ - No close of any outcome during an uncleared emergency; every close is sent to the case's own contact / patient of record.
+ - Over-blocking avoided: dead ends close HELD with a stated reason (site unsafe, incident under investigation, device declined...).
+Self-checks of r1 (step 2 of the brief): depth_check DEPTH_OK, review_lint REVIEW_LINT_CLEAN, pre_attack PRE_ATTACK_OK; rebuilt
+twice: identical bytes apart from timestampUtc. Known gaps are declared in knownLimitations (KL-MR-*, KL-AU-*).
+usage: python3 -I authoring/batch_d307r1.py $ONET <any output path ending in -r1.json>"""
+import copy, json, os, sys
+from datetime import datetime, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+from kwm_build import DROP
+import patterns as P
+
+BATCH = "CL-ONET-20261223-D307-r1"
+NE = '>""'  # a non-empty string ('' > '' is false; a number, list or boolean against text is a type error, i.e. false)
+CLOSED = {"case.status": "CLOSED"}
+
+
+# ===================================================================== helpers (as batch_d306r6.py)
+# ===================================================================== helpers (as batch_d303r1.py)
+def E(op, params=None, att=None, msg=None, by=None, at=None):
+    return P._trim((op, params, att, msg, by, at))
+
+
+def timed(evs, start=0):
+    """Give every event a time (minutes) in order; events that already carry one keep it and move the clock."""
+    out, t = [], start
+    for e in evs:
+        e = list(P._pad(e))
+        if e[5] is None:
+            e[5] = t
+        t = e[5] + 1
+        out.append(P._trim(e))
+    return out
+
+
+def init_of(base, **over):
+    s = copy.deepcopy(base)
+    for k, v in over.items():
+        P._set(s, k.replace("__", "."), v)
+    return s
+
+
+def real(path, lo, hi):
+    """A set-up number: a real number (not a boolean, not text, not NaN) inside [lo, hi]."""
+    return [f"{path}>={lo}", f"{path}<={hi}", f"{path}>=@{path}+0"]
+
+
+def CANON1(path):
+    """A set-up id whose first character is a lowercase ASCII letter or digit (later characters: KL-*-SEEDED-STATE)."""
+    return f'{path}>="0" AND {path}<":" OR {path}>="a" AND {path}<"{{"'
+
+
+def ids(path):
+    """A non-empty list whose first item is a canonical text id (a string, dict or number is refused)."""
+    return f'{path}>=["0"] AND {path}<[":"] OR {path}>=["a"] AND {path}<["{{"]'
+
+
+def anylist(path):
+    """A list (possibly empty); a string, dict or number is refused; when not empty, its first id is canonical."""
+    return f"{path}=[] OR " + ids(path)
+
+
+def textlist(path):
+    """A list written by an any-time op before the open: only type-checked (first item text, any spelling)."""
+    return f'{path}>=[""]'
+
+
+def scen(spec, sid):
+    return next(s for s in spec["scenarios"] if s[0] == sid)
+
+
+def add_run_counters(spec):
+    ops = []
+    for o in spec["ops"]:
+        o = list(o)
+        if f"runs.{o[0]}+=1" not in o[6]:
+            o[6] = list(o[6]) + [f"runs.{o[0]}+=1"]
+        ops.append(tuple(o))
+    spec["ops"] = ops
+
+
+def neg(spec, nid, base, k, mut, cls=None, forbid=None):
+    """Negative: the base scenario's events[:k], then the mutated event k (or `event` in its place, or `insert` before it)."""
+    evs = scen(spec, base)[4]
+    if "event" in mut:
+        ev, prior = mut["event"], evs[:k]
+    elif "insert" in mut:
+        ev, prior = evs[k], list(evs[:k]) + [mut["insert"]]
+    else:
+        ev, prior = evs[k], evs[:k]
+    op = ev[0]
+    if forbid is None:
+        forbid = [{"path": f"runs.{op}", "value": 1 + sum(1 for e in prior if e[0] == op)}]
+    spec["negatives"].append((nid, base, k, mut, cls, forbid))
+
+
+def P_path(post):
+    for sym in ("+=", "<<", ":="):
+        if sym in post:
+            return post.split(sym, 1)[0].strip()
+    return post
+
+
+def k_of(spec, sid, op, n=0):
+    return [i for i, e in enumerate(scen(spec, sid)[4]) if e[0] == op][n]
+
+
+# ===================================================================== shared safety core (both records)
+class Core:
+    """Safety core: emergency call and all-clear, owner absence report and hand-over (D304 rule: an absence report never hands the
+    case over by itself; only the deciding role's hand-over moves it, and the reported owner is barred until handed over or back).
+    main: the case-owner role; sup: the deciding role; roster / suproster: their roster paths; clear_role/clear_roster: who gives the
+    all-clear; emergency_any: the emergency call has no status precondition (also after the close)."""
+
+    def __init__(self, main, sup, roster, suproster, T, I, hazards="", clear_role=None, clear_roster=None, emergency_any=False, incidents=False,
+                 extra_early=()):
+        self.I, self.main, self.sup, self.R, self.SR, self.T = I, main, sup, roster, suproster, T
+        self.hazards, self.extra_early, self.emergency_any = hazards, set(extra_early), emergency_any
+        # r4 (A3-SV-04): where the record keeps incidents, every emergency call also books an incident that needs its investigation
+        self.EMG_POST = (["emergency.calls+=1", "emergency.callLog.callers<<$actor", "emergency.callLog.times<<$now", "emergency.active:=true"]
+                         + (["incident.no+=1", "incident.reporters<<$actor", "incident.log<<EMERGENCY_CALL"] if incidents else []))
+        self.clear_role, self.clear_roster = clear_role or sup, clear_roster or suproster
+        self.OPEN = "case.status=OPEN"
+        self.LIVE = "case.status!=CLOSED"
+        self.PRESENT = "$actor nin @staff.absent"
+        self.NOT_SUSP = "$actor nin @staff.suspended"
+        self.NOT_CONFLICTED = "$actor nin @coi.declared"
+        self.ACT = [self.PRESENT, self.NOT_SUSP, self.NOT_CONFLICTED]
+        self.ASSIGNED = "$actor=@case.owner"
+        self.NOT_REPORTED = "case.absentOwner! OR $actor!=@case.absentOwner"
+        self.OWNER = [self.ASSIGNED, self.NOT_REPORTED] + self.ACT
+        self.MAIN = [f"$actor in @{roster}"] + self.ACT
+        self.SUP = [f"$actor in @{suproster}"] + self.ACT
+        self.CLEAR = [f"$actor in @{self.clear_roster}"] + self.ACT + [self.NOT_REPORTED]  # r5 (OPUS-SV-06)
+        self.NO_EMERG = "emergency.active! OR emergency.active=false"
+
+    def approver(self, roles_paths):
+        """APPROVE_THEN_EXECUTE approver: rostered in one of the roles, present, not suspended, not conflicted."""
+        return [" OR ".join(f"$approver in @{p}" for p in roles_paths), "$approver nin @staff.absent",
+                "$approver nin @staff.suspended", "$approver nin @coi.declared"]
+
+    def ops(self):
+        M, S, T = self.main, self.sup, self.T
+        pre = [] if self.emergency_any else [self.LIVE]
+        where = "in every status (before the open, while open and after the close)" if self.emergency_any else "in every status but CLOSED"
+        return [
+         (self.I["emergency"], T["emergency"], M, "escalate",
+          f"emergency services called ({self.hazards}, any threat to life) by any person of the role, {where}, as often as needed",
+          pre, list(self.EMG_POST),
+          f"any person of the role, assigned or not, rostered or not, present or not; {where}; no roster, assignment, attestation, "
+          "approval, qualification or timer; repeatable; every caller and time logged; opens an active emergency that stops the "
+          f"physical steps and every close until a {self.clear_role} gives the all-clear", "emergency call log", "SSMM", None),
+         (self.I["allclear"], T["emergency"], self.clear_role, "resume",
+          f"all-clear after an emergency given by a {self.clear_role}: the stopped steps may resume",
+          pre, ["emergency.active:=false", "emergency.allClearBy:=$actor", "emergency.allClearNo:=@emergency.calls"],
+          f"a rostered, present, unsuspended, unconflicted {self.clear_role}; only while an emergency is active, {where}; signed and "
+          "bound to the case and the call count (a later call needs a new all-clear)", "all-clear record", "SSMM", ["all_clear"]),
+         (self.I["absence"], T["absence"], M, "notify",
+          f"the case owner reported absent to the {S} by a present colleague; the reported owner stops acting until the {S} hands "
+          "the case over (to a colleague, or back to the owner on return)",
+          [self.OPEN], ["case.absentOwner:=@case.owner", "case.absenceReports<<$actor"],
+          f"a rostered, present, unsuspended, unconflicted colleague other than the owner; once per owner until a hand-over; message "
+          f"only to the {S} role; the colleague gains nothing by it (only the {S}'s hand-over moves the case)", "absence report", "SSMM", None),
+         (self.I["handover"], T["absence"], S, "assign",
+          f"case handed over to a rostered {M} who is present, or handed back to an owner wrongly reported absent",
+          [self.OPEN], ["case.owner:=$to", "case.handovers<<$to", "case.absentOwner:=~"],
+          f"a rostered, present, unsuspended, unconflicted {S}; the new owner is a rostered {M}, present, not suspended, not conflicted "
+          "and not the current owner unless that owner was reported absent (hand-back); clears the absence report; also when the owner "
+          "never showed (on the set-up absence list)", "hand-over log", "SSMM", None),
+        ]
+
+    def keys(self):
+        g = {
+         self.I["emergency"]: ["emergency.calls! OR emergency.calls>=0"],
+         self.I["allclear"]: self.CLEAR + ["emergency.active=true"],
+         self.I["absence"]: self.MAIN + ["$actor!=@case.owner", "case.absentOwner!"],
+         self.I["handover"]: self.SUP + [f"$to in @{self.R}", "$to nin @staff.absent", "$to nin @staff.suspended", "$to nin @coi.declared",
+                                         "$to!=$actor", "$to!=@case.owner OR case.absentOwner?"],
+        }
+        bind = {self.I["allclear"]: ["case.id", "emergency.calls"]}
+        params = {self.I["handover"]: {"to": "id"}}
+        recipients = {self.I["emergency"]: ["emergency services"], self.I["absence"]: [self.sup]}
+        repeatable = [self.I["emergency"], self.I["allclear"], self.I["absence"], self.I["handover"]]
+        return g, params, bind, recipients, repeatable
+
+    def early_ops(self):
+        return {self.I["emergency"], self.I["allclear"]} | self.extra_early
+
+    def early_consistency(self):
+        return ["emergency.active! OR emergency.calls>=1", "emergency.calls! OR emergency.calls>=0"]
+
+    def workflow_absent(self, spec, open_op, keep=(), extra=()):
+        """Set-up refuses workflow state carried in: every path only later steps write must be absent at open."""
+        early = self.early_ops()
+        written_early = set()
+        for o in spec["ops"]:
+            if o[0] in early or o[0] == open_op:
+                written_early |= {P_path(p) for p in o[6] if not p.endswith(":=~")}
+        late = []
+        for o in spec["ops"]:
+            if o[0] in early or o[0] == open_op:
+                continue
+            for p in o[6]:
+                path = P_path(p)
+                if path.startswith("runs.") or path in written_early or path in keep or path in late:
+                    continue
+                late.append(path)
+        return [f"{p}!" for p in late] + self.early_consistency() + list(extra)
+
+
+def extra_emergency(spec, core, calls, clears):
+    """r2 (coordinator / A1-PA-04, A1-SV-04, A1-PA-32): every role whose people can be present calls emergency services through its
+    own ungated op (same bookkeeping as the core call), and a second role can give the all-clear when no one of the first is free.
+    calls: [(op id, role, [taskIds])]; clears: [(op id, role, roster path, [taskIds])]."""
+    pre = [] if core.emergency_any else [core.LIVE]
+    where = "in every status (before the open, while open and after the close)" if core.emergency_any else "in every status but CLOSED"
+    for oid, role, tids in calls:
+        spec["ops"].append((oid, tids, role, "escalate",
+                            f"emergency services called by any {role} ({core.hazards}, any threat to life), {where}, as often as needed",
+                            pre, list(core.EMG_POST),
+                            f"any {role}, rostered or not, present or not; {where}; no roster, assignment, attestation, approval, "
+                            "qualification or timer; repeatable; every caller and time logged; opens the same active emergency as every "
+                            "other call", "emergency call log", "SSMM", None))
+        spec["guards"][oid] = ["emergency.calls! OR emergency.calls>=0"]
+        spec["recipients"][oid] = ["emergency services"]
+        spec["repeatable"].append(oid)
+        spec["requiresMessage"].append(oid)
+        core.extra_early.add(oid)
+    for oid, role, roster, tids in clears:
+        spec["ops"].append((oid, tids, role, "resume",
+                            f"all-clear after an emergency given by a {role} when the duty {core.clear_role} is absent, suspended or conflicted: the stopped steps may resume",
+                            pre, ["emergency.active:=false", "emergency.allClearBy:=$actor", "emergency.allClearNo:=@emergency.calls"],
+                            f"a rostered, present, unsuspended, unconflicted {role}; only while an emergency is active, {where}; signed and "
+                            "bound to the case and the call count (a later call needs a new all-clear)", "all-clear record", "SSMM", ["all_clear"]))
+        spec["guards"][oid] = [f"$actor in @{roster}"] + core.ACT + [core.NOT_REPORTED, "emergency.active=true"]
+        spec["bind"][oid] = ["case.id", "emergency.calls"]
+        spec["repeatable"].append(oid)
+        core.extra_early.add(oid)
+
+
+def assemble(spec, core):
+    spec["ops"] = spec["ops"] + core.ops()
+    g, params, bind, recipients, repeatable = core.keys()
+    spec["guards"].update(g)
+    spec["params"].update(params)
+    spec["bind"].update(bind)
+    spec["recipients"].update(recipients)
+    spec["repeatable"] = list(dict.fromkeys(spec["repeatable"] + repeatable))
+    spec["requiresMessage"] = list(dict.fromkeys(spec.get("requiresMessage", []) + [core.I["emergency"], core.I["absence"]]))
+
+
+# ===================================================================== 13-1023.00 Purchasing Agents
+
+
+# ===================================================================== 49-9062.00 Medical Equipment Repairers
+TECH, SUPV, CLIN = "medical equipment repairer", "biomedical engineering supervisor", "clinical user (client facility contact)"
+KEYR = "KEY (manufacturer recall feed)"
+VIG = "device manufacturer and regulator (vigilance)"
+mr = Core(TECH, SUPV, "staff.techs", "staff.supervisors", {"emergency": ["3062"], "absence": ["3076"]},
+          {"emergency": "MR24", "allclear": "MR25", "absence": "MR26", "handover": "MR27"},
+          hazards="electric shock or burn from a device under test, a fall or crush while moving or installing equipment, "
+                  "exposure to a contaminated device, a fire")
+TRAINED = "$actor in @training.model"
+MR_OWNER = mr.OWNER + [TRAINED]
+NOT_DISP = "disp.state!"
+NOT_IN_SERVICE = "tag.state=OUT"
+POWERED = "iso.state! OR iso.state=RESTORED"
+NO_RECALL = "recall.state! OR recall.state=REMEDIED"
+NO_INCIDENT = "incident.no! OR incident.no=0"
+MR_APPROVER = mr.approver(["staff.supervisors"]) + ["$approver!=$actor"]
+
+MRX = {"code": "49-9062.00",
+ "pilotRoles": ["Med Domain (MD pilot): servicing, preventive maintenance and recall work on rented and client medical equipment "
+                "(LC-D57 CAP-RECALL-AND-MAINTENANCE-CADENCE, CAP-LOT-EXPIRY-UOM)"],
+ "purpose": "Return one medical device to safe service, or take it out of service for good, on one work order: tag it out and have "
+            "the client confirm its decontamination, study the manufacturer's manual and bulletins, inspect and troubleshoot the fault "
+            "(or run planned preventive maintenance), plan the work from schematics and power needs, requisition parts within budget "
+            "with a supervisor's approval, repair under a proven isolation (replace, solder, weld, fabricate, adjust), apply any "
+            "manufacturer recall remedy, test performance and electrical safety after every piece of work, install the device at the "
+            "site within its circuit and space limits, show the users how to operate it, release it to service, condemn it with "
+            "approval when it cannot be repaired, keep the maintenance record that a supervisor reviews, propose procedure changes, "
+            "report device incidents and close the order; an emergency call is open at all times.",
+ "actors": ["Medical equipment repairer (case owner and colleagues on the roster; trained on the device model)",
+            "Biomedical engineering supervisor (parts and condemnation approvals, record review, hand-over, all-clear)",
+            "Clinical user (the client facility's contact: decontamination confirmation, user training sign-off)",
+            "Parts stores (requisitions)", "KEY (manufacturer recall feed)", "Device manufacturer and regulator (vigilance reports)",
+            "Emergency services"],
+ "groups": [("G01", "Work order intake, manuals and work planning", ["3069", "3073", "3075", "3078", "3068"]),
+            ("G02", "Inspection, troubleshooting, parts and repair", ["23980", "3063", "3070", "3077", "3079", "3072"]),
+            ("G03", "Testing, calibration, preventive maintenance and safe use", ["3066", "3065", "3062"]),
+            ("G04", "Installation, user training and disposition", ["23981", "3067", "3071"]),
+            ("G05", "Records, procedures and the repair team", ["3064", "3074", "3076"])],
+ "journey": ["Work order opened for one device; device tagged out of service; decontamination confirmed by the client; manual and bulletins studied",
+             ("Fault inspected and troubleshot against the manufacturer's specification (or planned maintenance due)", "repairable?",
+              ["repair", "no fault found", "beyond repair"]),
+             "Work planned; parts requisitioned with approval and received; device isolated; repaired, maintained or recall remedy applied",
+             ("Device tested for performance and electrical safety after the work", "passes?", ["pass", "fail"]),
+             "Device installed at the site within its circuit and space limits; users shown correct operation; released to service or condemned",
+             ("Maintenance record reviewed; work order closed", "how does it end?", ["returned to service", "condemned", "held"])],
+ "ops": [
+  ("MR01", ["3069"], TECH, "initiate", "work order opened for one device (fault or planned maintenance); rosters, training list, approved vendors, conflict register and policy limits checked",
+   ["case.status=NEW"], ["case.status:=OPEN", "case.owner:=$actor", "case.contact:=@site.contact", "repair.round:=0", "repair.pending:=false",
+                         "test.round:=0", "parts.keys:=[]", "parts.received:=[]", "parts.used:=[]", "parts.spent:=0", "iso.count:=0",
+                         "record.revision:=0"],
+   "a rostered, present, unsuspended, unconflicted repairer trained on the device model; becomes the owner; every set-up value typed "
+   "and bounded; the client contact is a clinical user, never a repairer; workflow state carried in is refused", "work order log", "SSMM", None),
+  ("MR02", ["3062"], TECH, "constrain", "device tagged out of service and quarantined at the client site before anyone works on it",
+   [mr.OPEN], ["tag.state:=OUT", "tag.by:=$actor"],
+   "the case owner (trained, present, unsuspended, unconflicted, not reported absent); once; signed and bound to the case and the "
+   "asset", "out-of-service tag", "SSMM", ["tag_out"]),
+  ("MR03", ["3062"], CLIN, "verify", "device decontamination confirmed by the client facility's own contact before handling",
+   [mr.OPEN], ["decon.state:=CONFIRMED", "decon.by:=$actor"],
+   "only the case's contact of record, present, unsuspended and unconflicted; only a tagged-out device; once; signed and bound to "
+   "the case and the asset", "decontamination certificate", "SSMM", ["decon_certificate"]),
+  ("MR04", ["3068", "3073"], TECH, "retrieve", "manufacturer's service manual revision and open service bulletins for the model studied before the work",
+   [mr.OPEN], ["manual.rev:=$manualRev", "manual.bulletins:=$bulletins", "manual.by:=$actor"],
+   "the case owner (trained on the model); once; the revision is free text a person writes", "manual and bulletin note", "SSMM", None),
+  ("MR05", ["23980", "3062"], TECH, "inspect", "reported fault inspected and troubleshot against the manufacturer's specification: repairable, no fault found or beyond repair",
+   [mr.OPEN], ["inspect.result:=$result", "inspect.faultRef:=$faultRef", "inspect.by:=$actor"],
+   "the case owner; only a fault order; device tagged out and decontaminated; manual studied; no active emergency; once; signed and "
+   "bound to the case and the asset", "inspection and troubleshooting record", "SSMM", ["inspection_record"]),
+  ("MR06", ["3069", "3075", "3078", "3073"], TECH, "plan", "work planned from blueprints, schematics and wiring diagrams; parts need, power and load requirements worked out",
+   [mr.OPEN], ["plan.ref:=$planRef", "plan.partsNeeded:=$partsNeeded"],
+   "the case owner; only a repairable fault or a maintenance order, manual studied, device not condemned; once", "work plan", "SSMM", None),
+  ("MR07", ["3072"], TECH, "request", "repair part researched in the catalogue and requisitioned from an approved vendor, approved by a supervisor within the order's parts budget",
+   [mr.OPEN], ["parts.keys<<$reqKey", "parts.vendors<<$vendorId", "parts.spent+=$amountCents", "parts.okBy:=$approver"],
+   "the case owner; only when the plan needs parts; an approved vendor; requisition key never used; amount within the parts budget "
+   "less what is already committed; approved by a rostered, present, unsuspended, unconflicted supervisor other than the requester; "
+   "message only to parts stores; repeatable per part (each key once); never on a condemned device", "parts requisition", "SSAM", None),
+  ("MR08", ["3072"], TECH, "verify", "requisitioned part received and matched to its requisition",
+   [mr.OPEN], ["parts.received<<$reqKey"],
+   "the case owner; only a requisitioned key not yet received; repeatable per key", "goods-received note", "SSMM", None),
+  ("MR09", ["3063"], TECH, "constrain", "device disconnected from mains, batteries removed and stored energy discharged (isolation) before the work",
+   [mr.OPEN], ["iso.state:=ISOLATED", "iso.count+=1", "iso.by:=$actor"],
+   "the case owner; device tagged out, decontaminated, planned and not condemned; not already isolated; no active emergency; "
+   "repeatable once per work round (only after the last isolation was removed); signed and bound to the case and the isolation count",
+   "isolation proof", "SSMM", ["isolation_proof"]),
+  ("MR10", ["3063", "3070", "3077", "3079"], TECH, "repair", "device disassembled and repaired: defective part replaced, connection soldered, frame welded, part fabricated or mechanism adjusted",
+   [mr.OPEN], ["repair.round+=1", "repair.pending:=true", "repair.log<<$method", "parts.used<<$partKey", "repair.by:=$actor"],
+   "the case owner; device isolated; no active emergency; not condemned; a round opens only on a repairable inspection (first round) "
+   "or after a failed test, and never while earlier work awaits its test; below the policy maximum of rounds; a replacement only "
+   "with a received part not yet used; signed and bound to the case and the round", "work record", "SSMM", ["work_record"]),
+  ("MR11", ["3065"], TECH, "clean", "planned preventive maintenance done to the manufacturer's checklist: cleaning, lubricating and adjusting",
+   [mr.OPEN], ["pm.state:=DONE", "pm.by:=$actor", "repair.pending:=true"],
+   "the case owner; only a maintenance order; device isolated; manual studied; no active emergency; not condemned; once; the "
+   "maintenance awaits its test; signed and bound to the case and the asset", "preventive maintenance record", "SSMM", ["pm_record"]),
+  ("MR12", ["3063"], TECH, "resume", "isolation removed and the device re-energised after the work, ready for its test",
+   [mr.OPEN], ["iso.state:=RESTORED"],
+   "the case owner; only an isolated device; no active emergency; repeatable per isolation; signed and bound to the case and the "
+   "isolation count", "re-energising check", "SSMM", ["energise_check"]),
+  ("MR13", ["3066"], TECH, "measure", "performance test, calibration and electrical-safety (leakage current) test after the work, following the manufacturer's procedure",
+   [mr.OPEN], ["test.round+=1", "test.result:=$result", "test.log<<$result", "test.leakageUa:=$leakageUa", "repair.pending:=false", "test.by:=$actor"],
+   "the case owner; device powered (never isolated), tagged out, decontaminated, manual studied, not condemned; no active emergency; "
+   "only when work awaits its test (or once after no fault was found); PASS only with leakage within the policy limit and the "
+   "calibration in tolerance, FAIL otherwise; repeatable once per piece of work; signed and bound to the case and the test count",
+   "test and calibration record", "SSMM", ["test_record"]),
+  ("MR14", ["23981", "3075", "3078", "3062"], TECH, "install", "device installed or returned at the client site: circuit load within the outlet rating less the safety margin, space and environment safe",
+   [mr.OPEN], ["install.state:=INSTALLED", "install.loadAmps:=$loadAmps", "install.circuitAmps:=$circuitAmps", "install.by:=$actor"],
+   "the case owner; only after a passed test with no work awaiting a test; powered; no open recall; not condemned; no active "
+   "emergency; load at most the circuit rating less the policy margin; space and site safe; once; signed and bound to the case and "
+   "the asset", "installation record", "SSMM", ["install_record"]),
+  ("MR15", ["3067"], TECH, "notify", "correct operation and user care of the device explained and demonstrated to the clinical users; the contact signs the training",
+   [mr.OPEN], ["training.state:=GIVEN", "training.by:=$actor"],
+   "the case owner; only an installed device; once; message only to the case's contact; the training sign-off is signed by that "
+   "contact personally and bound to the case and the asset", "user training record", "SSMM", ["user_training"]),
+  ("MR16", ["3066"], TECH, "complete", "device released to service: tag removed after a passed test, installation and user training",
+   [mr.OPEN], ["tag.state:=IN_SERVICE", "release.by:=$actor"],
+   "the case owner; tagged out; passed test with no work awaiting a test; installed; users trained; no open recall; powered; no "
+   "device incident reported on this order; not condemned; no active emergency; once; signed and bound to the case, the asset and the "
+   "test count (a stale pass never releases)", "release-to-service record", "SSMM", ["release_record"]),
+  ("MR17", ["3068"], KEYR, "detect", "manufacturer recall or field safety notice for the device model recorded from the recall feed",
+   [mr.OPEN], ["recall.state:=OPEN", "recall.ref:=$recallRef"],
+   "only for the order's own model; once per order", "recall notice", "XXEX", None),
+  ("MR18", ["3063", "3068"], TECH, "repair", "manufacturer recall remedy applied to the device (part swap, firmware or label) under isolation",
+   [mr.OPEN], ["recall.state:=REMEDIED", "recall.remedyRef:=$remedyRef", "recall.by:=$actor", "repair.pending:=true"],
+   "the case owner; only an open recall; device isolated; no active emergency; not condemned; once; the remedy awaits its test; "
+   "signed and bound to the case and the recall reference", "recall remedy record", "SSMM", ["recall_remedy"]),
+  ("MR19", ["3071"], TECH, "classify", "device evaluated and classified unserviceable and condemned (beyond repair, or repair rounds exhausted), approved by a supervisor",
+   [mr.OPEN], ["disp.state:=CONDEMNED", "disp.reason:=$reason", "disp.okBy:=$approver", "disp.by:=$actor"],
+   "the case owner; device tagged out; BEYOND_REPAIR only on a beyond-repair inspection, ROUNDS_EXHAUSTED only after a failed test at "
+   "the policy maximum of rounds; approved by a rostered, present, unsuspended, unconflicted supervisor other than the owner; once",
+   "disposition record", "SSAM", None),
+  ("MR20", ["3064"], TECH, "capture", "maintenance record compiled in the CMMS: work, parts, test results, hours and the next planned maintenance",
+   [mr.OPEN], ["record.state:=COMPILED", "record.revision+=1", "record.nextPmDays:=$nextPmDays", "record.hours:=$hours", "record.by:=$actor",
+               "record.log<<COMPILED"],
+   "the case owner; only after release to service or condemnation; next maintenance at least one day out for a device in service, "
+   "none for a condemned one; first time or after a return; history kept", "maintenance record", "SSMM", None),
+  ("MR21", ["3076", "3064"], SUPV, "review", "maintenance record reviewed by a supervisor: accepted or returned for correction",
+   [mr.OPEN], ["record.state:=$decision", "record.reviews<<$decision", "record.checker:=$actor"],
+   "a rostered, present, unsuspended, unconflicted supervisor who neither compiled the record nor owns the order; once per "
+   "compilation; history kept", "record review", "SSMM", None),
+  ("MR22", ["3074"], TECH, "notify", "change to the medical maintenance standard operating procedure proposed to the supervisors from this job",
+   [mr.OPEN], ["sop.ref:=$sopRef", "sop.by:=$actor"],
+   "the case owner; after a test or a condemnation; once; message only to the supervisor role", "procedure change proposal", "SSMM", None),
+  ("MR23", ["3064"], TECH, "notify", "work order closed (returned to service, condemned, or held with the reason) and the outcome sent to the client contact",
+   [mr.OPEN], ["case.status:=CLOSED", "case.outcome:=$outcome", "case.heldReason:=$reason", "case.closedBy:=$actor"],
+   "the case owner; never during an active emergency; RETURNED_TO_SERVICE needs the device released and the record accepted, no open "
+   "recall; CONDEMNED needs the condemnation and the accepted record; HELD needs a reason, names INCIDENT_UNDER_INVESTIGATION when an "
+   "incident was reported, and for a device left in service only RECORD_PENDING or RECALL_OPEN; message only to the contact of record",
+   "close record", "SSMM", None),
+  ("MR31", ["3062"], TECH, "notify", "device-related incident (patient injury, user shock, near miss, malfunction) reported to the manufacturer and the regulator",
+   [mr.LIVE], ["incident.no+=1", "incident.log<<$kind", "incident.reporters<<$actor"],
+   "any repairer, rostered or not, present or not, in every status but CLOSED (also before the open); no assignment, attestation, "
+   "approval or timer; repeatable; every report counted and sequesters the device for this order (no release)", "vigilance report",
+   "SSMM", None)],
+ "guards": {
+  "MR02": MR_OWNER + ["tag.state!"],
+  "MR03": ["$actor=@case.contact", mr.PRESENT, mr.NOT_SUSP, mr.NOT_CONFLICTED, NOT_IN_SERVICE, "decon.state!"],
+  "MR04": MR_OWNER + ["manual.rev!"],
+  "MR05": MR_OWNER + ["wo.kind=FAULT", NOT_IN_SERVICE, "decon.state=CONFIRMED", "manual.rev?", "inspect.result!", mr.NO_EMERG],
+  "MR06": MR_OWNER + [NOT_DISP, "plan.ref!", "manual.rev?", "inspect.result=REPAIRABLE OR wo.kind=PM"],
+  "MR07": MR_OWNER + [NOT_DISP, "plan.partsNeeded=true", "$vendorId in @vendors.approved", "$reqKey nin @parts.keys",
+                      "$amountCents<=@policy.partsBudgetCents-@parts.spent"] + MR_APPROVER,
+  "MR08": MR_OWNER + ["$reqKey in @parts.keys", "$reqKey nin @parts.received"],
+  "MR09": MR_OWNER + [NOT_DISP, NOT_IN_SERVICE, "decon.state=CONFIRMED", "plan.ref?", POWERED, mr.NO_EMERG],
+  "MR10": MR_OWNER + [NOT_DISP, "iso.state=ISOLATED", mr.NO_EMERG, "repair.pending=false",
+                      "repair.round=0 AND inspect.result=REPAIRABLE OR test.result=FAIL", "repair.round<@policy.maxRounds",
+                      "$method!=REPLACE OR $partKey in @parts.received", "$method!=REPLACE OR $partKey nin @parts.used",
+                      "$method=REPLACE OR $partKey=none"],
+  "MR11": MR_OWNER + [NOT_DISP, "wo.kind=PM", "iso.state=ISOLATED", "pm.state!", mr.NO_EMERG, "manual.rev?"],
+  "MR12": MR_OWNER + ["iso.state=ISOLATED", mr.NO_EMERG],
+  "MR13": MR_OWNER + [NOT_DISP, POWERED, mr.NO_EMERG, "manual.rev?", NOT_IN_SERVICE, "decon.state=CONFIRMED",
+                      "repair.pending=true OR test.round=0 AND inspect.result=NO_FAULT_FOUND",
+                      "$result=PASS AND $leakageUa<=@policy.leakageLimitUa AND $calibrated=true OR $result=FAIL AND $leakageUa>@policy.leakageLimitUa"
+                      " OR $result=FAIL AND $calibrated=false"],
+  "MR14": MR_OWNER + [NOT_DISP, "test.result=PASS", "repair.pending=false", "install.state!", mr.NO_EMERG, POWERED, NO_RECALL,
+                      "$loadAmps<=$circuitAmps-@policy.circuitMarginAmps", "$spaceOk=true", "$siteSafe=true"],
+  "MR15": MR_OWNER + ["install.state=INSTALLED", "training.state!"],
+  "MR16": MR_OWNER + [NOT_DISP, NOT_IN_SERVICE, "test.result=PASS", "repair.pending=false", "install.state=INSTALLED",
+                      "training.state=GIVEN", NO_RECALL, POWERED, NO_INCIDENT, mr.NO_EMERG],
+  "MR17": ["recall.state!", "$model=@asset.model"],
+  "MR18": MR_OWNER + [NOT_DISP, "recall.state=OPEN", "iso.state=ISOLATED", mr.NO_EMERG],
+  "MR19": MR_OWNER + [NOT_DISP, NOT_IN_SERVICE,
+                      "$reason=BEYOND_REPAIR AND inspect.result=BEYOND_REPAIR OR $reason=ROUNDS_EXHAUSTED AND test.result=FAIL AND repair.round>=@policy.maxRounds"]
+                     + MR_APPROVER,
+  "MR20": MR_OWNER + ["tag.state=IN_SERVICE OR disp.state=CONDEMNED", "record.state! OR record.state=RETURNED",
+                      "$nextPmDays>=1 AND tag.state=IN_SERVICE OR $nextPmDays=0 AND disp.state=CONDEMNED"],
+  "MR21": mr.SUP + [mr.NOT_REPORTED, "record.state=COMPILED", "$actor!=@record.by", "$actor!=@case.owner"],
+  "MR22": MR_OWNER + ["sop.ref!", "test.round>=1 OR disp.state=CONDEMNED"],
+  "MR23": MR_OWNER + [mr.NO_EMERG, "case.contact=@site.contact",
+                      "$outcome=RETURNED_TO_SERVICE AND $reason=NONE OR $outcome=CONDEMNED AND $reason=NONE OR $outcome=HELD AND $reason!=NONE",
+                      "$outcome!=RETURNED_TO_SERVICE OR tag.state=IN_SERVICE", "$outcome!=RETURNED_TO_SERVICE OR record.state=ACCEPTED",
+                      "$outcome!=RETURNED_TO_SERVICE OR " + NO_RECALL,
+                      "$outcome!=CONDEMNED OR disp.state=CONDEMNED", "$outcome!=CONDEMNED OR record.state=ACCEPTED",
+                      "$outcome!=HELD OR tag.state! OR tag.state=OUT OR $reason in RECORD_PENDING|RECALL_OPEN",
+                      "$outcome!=HELD OR " + NO_INCIDENT + " OR $reason=INCIDENT_UNDER_INVESTIGATION"],
+  "MR31": ["incident.no! OR incident.no>=0"]},
+ "params": {"MR04": {"manualRev": "text", "bulletins": "int 0..100"},
+            "MR05": {"result": "enum REPAIRABLE|NO_FAULT_FOUND|BEYOND_REPAIR", "faultRef": "text"},
+            "MR06": {"planRef": "text", "partsNeeded": "bool"},
+            "MR07": {"vendorId": "id", "partNo": "text", "reqKey": "id", "amountCents": "int 1..100000000"},
+            "MR08": {"reqKey": "id"},
+            "MR10": {"method": "enum REPLACE|SOLDER|WELD|FABRICATE|ADJUST", "partKey": "id", "workRef": "text"},
+            "MR11": {"checklistRef": "text"},
+            "MR13": {"result": "enum PASS|FAIL", "leakageUa": "num 0..100000", "calibrated": "bool"},
+            "MR14": {"loadAmps": "num 0..100", "circuitAmps": "num 1..100", "spaceOk": "bool", "siteSafe": "bool"},
+            "MR17": {"recallRef": "text", "model": "text"},
+            "MR18": {"remedyRef": "text"},
+            "MR19": {"reason": "enum BEYOND_REPAIR|ROUNDS_EXHAUSTED"},
+            "MR20": {"nextPmDays": "int 0..730", "hours": "num 0..1000"},
+            "MR21": {"decision": "enum ACCEPTED|RETURNED"},
+            "MR22": {"sopRef": "text"},
+            "MR23": {"outcome": "enum RETURNED_TO_SERVICE|CONDEMNED|HELD",
+                     "reason": "enum NONE|SITE_UNSAFE|PARTS_UNAVAILABLE|AWAITING_DISPOSITION|RECALL_OPEN|RECORD_PENDING|INCIDENT_UNDER_INVESTIGATION|OTHER"},
+            "MR31": {"kind": "enum PATIENT_INJURY|USER_SHOCK|NEAR_MISS|MALFUNCTION"}},
+ "bind": {"MR02": ["case.id", "asset.id"], "MR03": ["case.id", "asset.id"], "MR05": ["case.id", "asset.id"],
+          "MR09": ["case.id", "iso.count"], "MR10": ["case.id", "repair.round"], "MR11": ["case.id", "asset.id"],
+          "MR12": ["case.id", "iso.count"], "MR13": ["case.id", "test.round"], "MR14": ["case.id", "asset.id"],
+          "MR15": ["case.id", "asset.id"], "MR16": ["case.id", "asset.id", "test.round"], "MR18": ["case.id", "recall.ref"]},
+ "attestRoles": {"user_training": CLIN},
+ "attestSigner": {"user_training": "@case.contact"},
+ "approvers": {"MR07": [SUPV], "MR19": [SUPV]},
+ "recipients": {"MR07": ["parts stores"], "MR15": "@case.contact", "MR22": [SUPV], "MR23": "@case.contact", "MR31": [VIG]},
+ "repeatable": ["MR07", "MR08", "MR09", "MR10", "MR12", "MR13", "MR20", "MR21", "MR31"],
+ "requiresMessage": ["MR07", "MR15", "MR22", "MR23", "MR31"],
+ "decides": {"MR05": (1, "result", {"REPAIRABLE": "repair", "NO_FAULT_FOUND": "no fault found", "BEYOND_REPAIR": "beyond repair"}),
+             "MR13": (3, "result", {"PASS": "pass", "FAIL": "fail"}),
+             "MR23": (5, "outcome", {"RETURNED_TO_SERVICE": "returned to service", "CONDEMNED": "condemned", "HELD": "held"})},
+ "people": {"t1": (TECH, []), "t2": (TECH, []), "t3": (TECH, []), "t9": (TECH, []), "bs1": (SUPV, []), "bs2": (SUPV, []),
+            "cu1": (CLIN, []), "cu2": (CLIN, [])},
+ "dutyStates": {"G01": ["WORK_ORDER_OPEN", "MANUAL_STUDIED", "BULLETINS_NOTED", "WORK_PLANNED", "RECALL_NOTICE_RECEIVED"],
+                "G02": ["TAGGED_OUT", "DECONTAMINATION_CONFIRMED", "INSPECTED_REPAIRABLE", "NO_FAULT_FOUND", "BEYOND_REPAIR",
+                        "PART_REQUISITIONED", "PART_RECEIVED", "ISOLATED", "REPAIRED_AWAITING_TEST", "RECALL_REMEDIED"],
+                "G03": ["MAINTENANCE_DONE", "RE_ENERGISED", "TEST_PASSED", "TEST_FAILED", "INCIDENT_REPORTED"],
+                "G04": ["INSTALLED", "USERS_TRAINED", "RELEASED_TO_SERVICE", "CONDEMNED"],
+                "G05": ["RECORD_COMPILED", "RECORD_ACCEPTED", "RECORD_RETURNED", "PROCEDURE_CHANGE_PROPOSED", "CASE_HANDED_OVER",
+                        "OWNER_REPORTED_ABSENT"]},
+ "dataObjects": [("Work order and device history (CMMS)", True, ["G01", "G05"], ["workOrderId", "assetId", "model", "kind", "contact", "outcome", "nextPmDays", "hours"]),
+                 ("Parts requisition register", True, ["G02"], ["reqKey", "vendorId", "partNo", "amountCents", "approver", "received", "used"]),
+                 ("Test, calibration and electrical-safety record", True, ["G03"], ["testRound", "result", "leakageUa", "calibrated", "tester"]),
+                 ("Installation, training and disposition record", True, ["G04"], ["loadAmps", "circuitAmps", "trainingSignedBy", "releasedBy", "dispositionReason"])],
+ "measures": [("first-time fix", "devices passing the first test after the first repair round / devices repaired", "higher"),
+              ("electrical-safety failures at release", "devices released to service without a passed leakage test bound to the latest work (target 0)", "lower"),
+              ("planned maintenance on time", "maintenance orders completed by the due day of the device history / maintenance orders due", "higher"),
+              ("recall closure", "devices on an open recall that were remedied and re-tested before release / devices on an open recall", "higher"),
+              ("parts spend versus budget", "parts committed on the order / the order's parts budget (target at most 1)", "lower")],
+ "boundaries": ["Nobody inspects, isolates or repairs a device before it is tagged out and the client's own contact has confirmed its decontamination; repair only under a proven isolation and never during an emergency.",
+                "Every repair, maintenance or recall remedy is followed by a performance and electrical-safety test; a device is released only on a pass for the latest work, installed within its circuit limit and with its users trained; a reported incident keeps it out of service.",
+                "Parts requisitions and condemnations are approved by a supervisor other than the repairer; the maintenance record is reviewed by a supervisor who did not compile it."],
+ "tt": ("OPEN_QUESTION", "UNVERIFIED: whether Trinidad and Tobago regulates medical device servicing or requires device incident "
+                         "(vigilance) reports to a national authority (the Chemistry, Food and Drugs Division of the Ministry of Health "
+                         "registers drugs and some devices), which electrical safety standard (IEC 62353 / 60601) is applied locally and "
+                         "the local mains supply (115/230 V, 60 Hz) are not confirmed from primary text here (D8). The leakage limit, "
+                         "circuit margin, training list and approved vendors are set-up inputs from their keepers until confirmed.")}
+MRX["software"] = ["Computerized maintenance management system CMMS", "Medical equipment diagnostic software", "Inventory control system software",
+                   "Microsoft Excel", "SAP software", "Microsoft Outlook"]
+mr.extra_early.add("MR31")
+assemble(MRX, mr)
+extra_emergency(MRX, mr, [("MR28", CLIN, ["3062"]), ("MR29", SUPV, ["3076"])], [])
+MRX["guards"]["MR27"] += ["$to in @training.model"]  # the new owner must be trained on the model too
+MRX["guards"]["MR01"] = (["$actor in @staff.techs"] + mr.ACT + [TRAINED, CANON1("case.id"), CANON1("asset.id"), f"asset.model{NE}",
+                          CANON1("site.contact"), "site.contact in @staff.clinical", "site.contact nin @staff.techs",
+                          "site.contact nin @staff.supervisors", "wo.kind in FAULT|PM",
+                          ids("staff.techs"), ids("staff.supervisors"), ids("staff.clinical"), anylist("staff.absent"),
+                          anylist("staff.suspended"), anylist("coi.declared"), ids("training.model"), ids("vendors.approved")]
+                         + real("policy.partsBudgetCents", 0, 100000000) + real("policy.maxRounds", 1, 10)
+                         + real("policy.leakageLimitUa", 1, 1000) + real("policy.circuitMarginAmps", 0, 50))
+MRX["guards"]["MR01"] += mr.workflow_absent(MRX, "MR01")
+MRX["guards"] = {k: list(dict.fromkeys(v)) for k, v in MRX["guards"].items()}
+add_run_counters(MRX)
+MRX["externalAuthorities"] = {
+ "training.model": "manufacturer training register: repairers trained on this device model (read at the open)",
+ "vendors.approved": "approved vendor list kept by Med Domain purchasing", "site.contact": "service contract: the client facility's contact for this device",
+ "asset.model": "asset register (device model)", "wo.kind": "work order source: fault call or the planned maintenance schedule",
+ "coi.declared": "conflict-of-interest declarations (repairers and supervisors linked to the client or the vendor)",
+ "policy.partsBudgetCents": "service contract: parts budget per order", "policy.leakageLimitUa": "electrical safety standard applied by Med Domain (leakage limit for the device class)",
+ "policy.maxRounds": "service policy: repair rounds before a disposition review", "policy.circuitMarginAmps": "installation policy: safety margin below the outlet rating"}
+MRX["knownLimitations"] = [
+ {"id": "KL-MR-CORE", "severity": "minor", "description": "LC-D31c core first version (at most 40 operations): every O*NET 31.0 task of 49-9062.00 is covered; one device per work order, one plan, one isolation at a time. Supervising subordinate personnel (task 3076) is the supervisor's record review, hand-over and approvals; studying manuals and training (task 3068) is the manual and bulletin step and the training register read at the open; evaluating specifications (task 3073) and computing power and load (tasks 3075, 3078) are recorded in the plan and checked at installation (load within the circuit rating less the margin), not as separate design calculations; welding, soldering and fabrication (tasks 3077, 3070, 3079) are methods of the repair step. Shop equipment and furniture repairs outside a device work order, loan devices and the planned-maintenance schedule itself (next due day is recorded, not scheduled) are not modelled."},
+ {"id": "KL-MR-SEEDED-STATE", "severity": "minor", "description": "Rosters, the absence and suspension lists, the conflict register, the training register, the approved vendor list, the asset model, the client contact and the policy limits are trusted set-up inputs from the systems that keep them (depth.externalAuthorities); MR01 type-checks and bounds them (first id canonical, the contact a clinical user and never staff) and refuses workflow facts carried in. Ids after the first entry of a list are trusted as canonical."},
+ {"id": "KL-MR-PARTS", "severity": "minor", "description": "A part is requisitioned (MR07, supervisor approval, within the parts budget less what is committed, key once), received (MR08) and used at most once by a replacement (MR10); a received part not used is not returned to stores in this model, and the vendor is not cross-checked against a related-party register beyond the approved list. A non-replacement repair records the part key 'none'."},
+ {"id": "KL-MR-SITE", "severity": "minor", "description": "The installation step (MR14) refuses an unsafe site or an overloaded circuit but does not record the refusal; the order then closes HELD with SITE_UNSAFE. A recall notice that arrives after release to service closes the order HELD with RECALL_OPEN; recalling the device from service is a new order. A reported incident (MR31) keeps the device out of service for this order; its investigation is the manufacturer's and the regulator's vigilance process, not modelled here."},
+ {"id": "KL-MR-ROUNDS", "severity": "minor", "description": "Repair and test alternate in rounds (repair.pending): each repair, maintenance or recall remedy is followed by exactly one test, and a new repair needs a failed test; after the policy maximum of rounds the device is condemned with approval (ROUNDS_EXHAUSTED) or the order closes HELD. A maintenance order that finds a fault is repaired in the same order only after a failed test."}]
+
+# ---- MR scenarios ----
+MI = {"case": {"id": "wo-4471", "status": "NEW"},
+      "asset": {"id": "ip-0193", "model": "IP-7 volumetric infusion pump"},
+      "wo": {"kind": "FAULT"},
+      "site": {"contact": "cu1"},
+      "staff": {"techs": ["t1", "t2", "t3"], "supervisors": ["bs1", "bs2"], "clinical": ["cu1", "cu2"], "absent": [], "suspended": []},
+      "coi": {"declared": []},
+      "training": {"model": ["t1", "t2"]},
+      "vendors": {"approved": ["v-oem", "v-dist"]},
+      "policy": {"partsBudgetCents": 150000, "maxRounds": 3, "leakageLimitUa": 100, "circuitMarginAmps": 3}}
+MPM = init_of(MI, wo__kind="PM", asset__id="ip-0207", case__id="wo-4480")
+MOPEN = lambda by="t1": E("MR01", None, None, None, by)
+MTAG = lambda by="t1": E("MR02", None, ["tag_out"], None, by)
+MDECON = lambda by="cu1": E("MR03", None, ["decon_certificate"], None, by)
+MMAN = lambda by="t1": E("MR04", {"manualRev": "IP-7 service manual rev F", "bulletins": 2}, None, None, by)
+MINSP = lambda result="REPAIRABLE", by="t1": E("MR05", {"result": result, "faultRef": "occlusion alarm at any rate; drive board fault code E21"}, ["inspection_record"], None, by)
+MPLAN = lambda parts=True, by="t1": E("MR06", {"planRef": "WP-4471 schematic 7-3, drive board swap, 230 V 0.4 A", "partsNeeded": parts}, None, None, by)
+MREQ = lambda key="rq-1", amount=64000, vendor="v-oem", by="t1", appr="bs1": E("MR07", {"vendorId": vendor, "partNo": "IP7-PCB-220 pump drive board", "reqKey": key, "amountCents": amount}, None, ("parts stores", "parts requisition"), by) if appr is None else ("MR07", {"vendorId": vendor, "partNo": "IP7-PCB-220 pump drive board", "reqKey": key, "amountCents": amount}, None, ("parts stores", "parts requisition"), by, None, {"approval": appr})
+MRECV = lambda key="rq-1", by="t1": E("MR08", {"reqKey": key}, None, None, by)
+MISO = lambda by="t1": E("MR09", None, ["isolation_proof"], None, by)
+MREP = lambda method="REPLACE", key="rq-1", by="t1": E("MR10", {"method": method, "partKey": key, "workRef": "drive board replaced, connector J4 reseated"}, ["work_record"], None, by)
+MPMW = lambda by="t1": E("MR11", {"checklistRef": "PM-IP7 annual checklist rev 3"}, ["pm_record"], None, by)
+MREST = lambda by="t1": E("MR12", None, ["energise_check"], None, by)
+MTEST = lambda result="PASS", leak=35, cal=True, by="t1": E("MR13", {"result": result, "leakageUa": leak, "calibrated": cal}, ["test_record"], None, by)
+MINST = lambda load=1.2, circuit=15, space=True, safe=True, by="t1": E("MR14", {"loadAmps": load, "circuitAmps": circuit, "spaceOk": space, "siteSafe": safe}, ["install_record"], None, by)
+MTRAIN = lambda to="cu1", by="t1": E("MR15", None, ["user_training"], (to, "operation and care instructions"), by)
+MREL = lambda by="t1": E("MR16", None, ["release_record"], None, by)
+MRECALL = lambda model="IP-7 volumetric infusion pump": E("MR17", {"recallRef": "FSN-2026-114 battery latch", "model": model})
+MRREM = lambda by="t1": E("MR18", {"remedyRef": "FSN-2026-114 latch kit fitted"}, ["recall_remedy"], None, by)
+MCOND = lambda reason="BEYOND_REPAIR", by="t1", appr="bs1": E("MR19", {"reason": reason}, None, None, by) if appr is None else ("MR19", {"reason": reason}, None, None, by, None, {"approval": appr})
+MREC = lambda days=180, hours=3.5, by="t1": E("MR20", {"nextPmDays": days, "hours": hours}, None, None, by)
+MREV = lambda decision="ACCEPTED", by="bs1": E("MR21", {"decision": decision}, None, None, by)
+MSOP = lambda by="t1": E("MR22", {"sopRef": "SOP-BIO-07: add drive board connector reseat to the IP-7 PM checklist"}, None, (SUPV, "procedure change proposal"), by)
+MCLOSE = lambda outcome="RETURNED_TO_SERVICE", reason="NONE", to="cu1", by="t1": E("MR23", {"outcome": outcome, "reason": reason}, None, (to, "work order closed"), by)
+MEMG = lambda by="t1": E("MR24", None, None, ("emergency services", "user shocked by a device under test"), by)
+MCLR = lambda by="bs1": E("MR25", None, ["all_clear"], None, by)
+MABS = lambda by="t2": E("MR26", None, None, (SUPV, "case owner absent"), by)
+MHAND = lambda to="t2", by="bs1": E("MR27", {"to": to}, None, None, by)
+MCALLC = lambda by="cu1": E("MR28", None, None, ("emergency services", "user shocked by a device under test"), by)
+MCALLS = lambda by="bs2": E("MR29", None, None, ("emergency services", "user shocked by a device under test"), by)
+MINC = lambda kind="USER_SHOCK", by="t1": E("MR31", {"kind": kind}, None, (VIG, "device incident report"), by)
+
+M_FULL = "S1-fault-repairable-part-approved-received-replaced-test-fails-resoldered-passes-installed-trained-released-record-returned-accepted-closed"
+M_PM = "S2-planned-maintenance-recall-notice-remedied-tested-installed-trained-released-closed"
+M_COND = "S3-beyond-repair-condemned-with-supervisor-approval-record-accepted-closed-condemned"
+M_NFF = "S4-no-fault-found-tested-site-unsafe-held"
+M_EMERG = "S5-user-shocked-during-test-emergency-incident-reported-cleared-device-sequestered-held"
+M_ABS = "S6-owner-absent-reported-handed-over-colleague-closes-held"
+M_ROUNDS = "S7-repair-rounds-exhausted-condemned-rounds-exhausted"
+
+_m1 = timed([MOPEN(), MTAG(), MDECON(), MMAN(), MINSP(), MPLAN(), MREQ(), MRECV(), MISO(), MREP(), MREST(), MTEST("FAIL", 30, False),
+             MISO(), MREP("SOLDER", "none"), MREST(), MTEST(), MINST(), MTRAIN(), MREL(), MREC(), MREV("RETURNED"), MREC(182), MREV(),
+             MSOP(), MCLOSE()])
+_m2 = timed([MOPEN(), MTAG(), MDECON(), MMAN(), MRECALL(), MPLAN(False), MISO(), MPMW(), MRREM(), MREST(), MTEST(), MINST(), MTRAIN(), MREL(),
+             MREC(365, 1.5), MREV(), MCLOSE()])
+_m3 = timed([MOPEN(), MTAG(), MDECON(), MMAN(), MINSP("BEYOND_REPAIR"), MCOND(), MREC(0, 0.8), MREV(by="bs2"), MCLOSE("CONDEMNED")])
+_m4 = timed([MOPEN(), MTAG(), MDECON(), MMAN(), MINSP("NO_FAULT_FOUND"), MTEST(), MCLOSE("HELD", "SITE_UNSAFE")])
+_m5 = timed([MOPEN(), MTAG(), MDECON(), MMAN(), MINSP(), MPLAN(False), MISO(), MREP("ADJUST", "none"), MREST(), MEMG(), MINC(), MCALLC(),
+             MCALLS(), MCLR(), MCLOSE("HELD", "INCIDENT_UNDER_INVESTIGATION")])
+_m6 = timed([MOPEN(), MTAG(), MABS(), MHAND(), MDECON(), MMAN("t2"), MCLOSE("HELD", "OTHER", by="t2")])
+_m7 = timed([MOPEN(), MTAG(), MDECON(), MMAN(), MINSP(), MPLAN(False), MISO(), MREP("ADJUST", "none"), MREST(), MTEST("FAIL", 140, True),
+             MISO(), MREP("SOLDER", "none"), MREST(), MTEST("FAIL", 150, True), MISO(), MREP("WELD", "none"), MREST(), MTEST("FAIL", 150, False),
+             MCOND("ROUNDS_EXHAUSTED"), MREC(0, 6.0), MREV(), MCLOSE("CONDEMNED")])
+
+MRX["scenarios"] = [
+ (M_FULL, None, None, MI, _m1,
+  [(1, {"tag.state": "OUT"}), (4, {"inspect.result": "REPAIRABLE"}), (6, {"parts.spent": 64000, "parts.okBy": "bs1"}),
+   (9, {"repair.round": 1, "repair.pending": True}), (11, {"test.result": "FAIL", "repair.pending": False}),
+   (15, {"test.result": "PASS", "test.round": 2}), (18, {"tag.state": "IN_SERVICE"}), (20, {"record.state": "RETURNED"})],
+  dict(CLOSED, **{"case.outcome": "RETURNED_TO_SERVICE", "record.state": "ACCEPTED", "record.revision": 2, "repair.log": ["REPLACE", "SOLDER"],
+                  "parts.used": ["rq-1", "none"], "training.state": "GIVEN"}),
+  [("parts stores", "parts requisition"), ("cu1", "operation and care instructions"), (SUPV, "procedure change proposal"), ("cu1", "work order closed")]),
+ (M_PM, None, None, MPM, _m2,
+  [(4, {"recall.state": "OPEN"}), (7, {"pm.state": "DONE", "repair.pending": True}), (8, {"recall.state": "REMEDIED"}),
+   (10, {"test.result": "PASS", "test.round": 1, "repair.pending": False})],
+  dict(CLOSED, **{"case.outcome": "RETURNED_TO_SERVICE", "tag.state": "IN_SERVICE", "record.nextPmDays": 365}),
+  [("cu1", "operation and care instructions"), ("cu1", "work order closed")]),
+ (M_COND, None, None, MI, _m3,
+  [(4, {"inspect.result": "BEYOND_REPAIR"}), (5, {"disp.state": "CONDEMNED", "disp.okBy": "bs1"})],
+  dict(CLOSED, **{"case.outcome": "CONDEMNED", "tag.state": "OUT", "record.state": "ACCEPTED", "record.checker": "bs2"}), [("cu1", "work order closed")]),
+ (M_NFF, None, None, MI, _m4,
+  [(4, {"inspect.result": "NO_FAULT_FOUND"}), (5, {"test.result": "PASS", "test.round": 1})],
+  dict(CLOSED, **{"case.outcome": "HELD", "case.heldReason": "SITE_UNSAFE", "tag.state": "OUT"}), [("cu1", "work order closed")]),
+ (M_EMERG, None, None, MI, _m5,
+  [(9, {"emergency.active": True, "emergency.calls": 1}), (10, {"incident.no": 1}), (13, {"emergency.active": False, "emergency.allClearNo": 3})],
+  dict(CLOSED, **{"case.outcome": "HELD", "case.heldReason": "INCIDENT_UNDER_INVESTIGATION", "emergency.callLog.callers": ["t1", "cu1", "bs2"]}),
+  [("emergency services", "user shocked by a device under test"), (VIG, "device incident report")]),
+ (M_ABS, None, None, MI, _m6,
+  [(2, {"case.absentOwner": "t1"}), (3, {"case.owner": "t2"})], dict(CLOSED, **{"case.outcome": "HELD", "case.closedBy": "t2"}),
+  [(SUPV, "case owner absent")]),
+ (M_ROUNDS, None, None, MI, _m7,
+  [(17, {"test.result": "FAIL", "repair.round": 3, "test.round": 3}), (18, {"disp.state": "CONDEMNED", "disp.reason": "ROUNDS_EXHAUSTED"})],
+  dict(CLOSED, **{"case.outcome": "CONDEMNED"}), [("cu1", "work order closed")]),
+]
+
+# ---- MR negatives ----
+MRX["negatives"] = []
+mn = lambda nid, base, k, mut, cls=None, forbid=None: neg(MRX, nid, base, k, mut, cls, forbid)
+mk = lambda sid, op, n=0: k_of(MRX, sid, op, n)
+m1 = lambda op, n=0: mk(M_FULL, op, n)
+m2 = lambda op, n=0: mk(M_PM, op, n)
+m3 = lambda op, n=0: mk(M_COND, op, n)
+m4 = lambda op, n=0: mk(M_NFF, op, n)
+m5 = lambda op, n=0: mk(M_EMERG, op, n)
+m7 = lambda op, n=0: mk(M_ROUNDS, op, n)
+mat = lambda sid, op, n=0: scen(MRX, sid)[4][mk(sid, op, n)][5]
+for nid, init in [("case-id-blank", {"case.id": ""}), ("asset-id-missing", {"asset.id": DROP}), ("model-blank", {"asset.model": ""}),
+                  ("kind-unknown", {"wo.kind": "INSTALL"}), ("contact-not-clinical", {"site.contact": "t3"}),
+                  ("contact-is-a-supervisor", {"staff.clinical": ["cu1", "bs2"], "site.contact": "bs2"}),
+                  ("techs-as-text", {"staff.techs": "t1 t2"}), ("supervisors-empty", {"staff.supervisors": []}),
+                  ("clinical-of-numbers", {"staff.clinical": [1]}), ("absent-as-text", {"staff.absent": "t9"}),
+                  ("suspended-as-text", {"staff.suspended": "t9"}), ("conflicts-as-text", {"coi.declared": "bs1"}),
+                  ("training-as-text", {"training.model": "t1"}), ("vendors-empty", {"vendors.approved": []}),
+                  ("parts-budget-negative", {"policy.partsBudgetCents": -1}), ("parts-budget-as-text", {"policy.partsBudgetCents": "150000"}),
+                  ("rounds-zero", {"policy.maxRounds": 0}), ("rounds-absurd", {"policy.maxRounds": 99}),
+                  ("leakage-limit-missing", {"policy.leakageLimitUa": DROP}), ("leakage-limit-absurd", {"policy.leakageLimitUa": 1e9}),
+                  ("margin-boolean", {"policy.circuitMarginAmps": True}),
+                  ("tag-carried-in", {"tag.state": "OUT"}), ("decon-carried-in", {"decon.state": "CONFIRMED"}),
+                  ("inspection-carried-in", {"inspect.result": "REPAIRABLE"}), ("test-pass-carried-in", {"test.result": "PASS"}),
+                  ("installed-carried-in", {"install.state": "INSTALLED"}), ("released-carried-in", {"release.by": "t1"}),
+                  ("record-accepted-carried-in", {"record.state": "ACCEPTED"}), ("condemned-carried-in", {"disp.state": "CONDEMNED"}),
+                  ("emergency-active-without-call", {"emergency.active": True})]:
+    mn(f"N-MR-MR01-setup-{nid}", M_FULL, 0, {"init": init}, "GUARD")
+mn("N-MR-MR01-opened-by-unrostered-repairer", M_FULL, 0, {"by": "t9"}, "GUARD")
+mn("N-MR-MR01-opened-by-untrained-repairer", M_FULL, 0, {"by": "t3"}, "GUARD")
+mn("N-MR-MR01-opened-by-absent-repairer", M_FULL, 0, {"init": {"staff.absent": ["t1"]}}, "GUARD")
+mn("N-MR-MR01-opened-by-suspended-repairer", M_FULL, 0, {"init": {"staff.suspended": ["t1"]}}, "GUARD")
+mn("N-MR-MR01-opened-by-conflicted-repairer (self-dealing)", M_FULL, 0, {"init": {"coi.declared": ["t1"]}}, "GUARD")
+mn("N-MR-MR01-opened-by-supervisor", M_FULL, 0, {"by": "bs1"}, "ACTOR")
+mn("N-MR-MR02-tag-unsigned", M_FULL, m1("MR02"), {"att": {"tag_out": None}}, "ATTEST")
+mn("N-MR-MR02-tag-by-colleague", M_FULL, m1("MR02"), {"by": "t2"}, "GUARD")
+mn("N-MR-MR02-tag-bound-to-another-asset", M_FULL, m1("MR02"), {"att": {"tag_out": {"bind": {"case.id": "wo-4471", "asset.id": "ip-0999"}}}}, "ATTEST")
+mn("N-MR-MR03-decon-signed-by-repairer", M_FULL, m1("MR03"), {"by": "t1", "att": {"decon_certificate": {"by": "t1"}}}, "ACTOR")
+mn("N-MR-MR03-decon-by-another-facility-contact", M_FULL, m1("MR03"), {"by": "cu2", "att": {"decon_certificate": {"by": "cu2"}}}, "GUARD")
+mn("N-MR-MR03-decon-unsigned", M_FULL, m1("MR03"), {"att": {"decon_certificate": None}}, "ATTEST")
+mn("N-MR-MR03-decon-before-tag-out", M_FULL, m1("MR02"), {"event": MDECON()}, "GUARD")
+mn("N-MR-MR04-manual-by-untrained-colleague", M_FULL, m1("MR04"), {"by": "t3"}, "GUARD")
+mn("N-MR-MR04-manual-revision-blank", M_FULL, m1("MR04"), {"params": {"manualRev": " "}}, "PARAM")
+mn("N-MR-MR05-inspect-before-decontamination", M_FULL, m1("MR03"), {"event": MINSP()}, "GUARD")
+mn("N-MR-MR05-inspect-without-manual", M_FULL, m1("MR04"), {"event": MINSP()}, "GUARD")
+mn("N-MR-MR05-inspection-unsigned", M_FULL, m1("MR05"), {"att": {"inspection_record": None}}, "ATTEST")
+mn("N-MR-MR05-inspect-a-maintenance-order", M_PM, m2("MR06"), {"event": MINSP()}, "GUARD")
+mn("N-MR-MR23-reported-owner-closes-before-handover", M_ABS, mk(M_ABS, "MR27"), {"event": MCLOSE("HELD", "OTHER", by="t1")}, "GUARD")
+mn("N-MR-MR05-inspect-during-emergency", M_FULL, m1("MR05"), {"insert": MEMG("t2")}, "GUARD")
+mn("N-MR-MR06-plan-beyond-repair-device", M_COND, m3("MR19"), {"event": MPLAN()}, "GUARD")
+mn("N-MR-MR06-plan-twice", M_FULL, m1("MR07"), {"event": MPLAN(False)}, "REPEAT")
+mn("N-MR-MR07-requisition-without-approval", M_FULL, m1("MR07"), {"approval": None}, "GUARD")
+mn("N-MR-MR07-requisition-approved-by-colleague-repairer (self-approval)", M_FULL, m1("MR07"), {"approval": {"by": "t2"}}, "GUARD")
+mn("N-MR-MR07-approver-absent", M_FULL, m1("MR07"), {"init": {"staff.absent": ["bs1"]}, "approval": {"by": "bs1"}}, "GUARD")
+mn("N-MR-MR07-approver-conflicted", M_FULL, m1("MR07"), {"init": {"coi.declared": ["bs1"]}, "approval": {"by": "bs1"}}, "GUARD")
+mn("N-MR-MR07-unapproved-vendor", M_FULL, m1("MR07"), {"params": {"vendorId": "v-grey"}}, "GUARD")
+mn("N-MR-MR07-over-parts-budget", M_FULL, m1("MR07"), {"params": {"amountCents": 150001}}, "GUARD")
+mn("N-MR-MR07-key-used-twice", M_FULL, m1("MR08"), {"event": MREQ("rq-1", 1000)}, "GUARD")
+mn("N-MR-MR07-second-part-over-remaining-budget", M_FULL, m1("MR08"), {"event": MREQ("rq-2", 86001)}, "GUARD")
+mn("N-MR-MR07-requisition-when-no-parts-planned", M_PM, m2("MR09"), {"event": MREQ()}, "GUARD")
+mn("N-MR-MR07-requisition-to-another-recipient", M_FULL, m1("MR07"), {"event": ("MR07", {"vendorId": "v-oem", "partNo": "IP7-PCB-220", "reqKey": "rq-1", "amountCents": 64000}, None, ("v-oem", "parts requisition"), "t1", mat(M_FULL, "MR07"), {"approval": "bs1"})}, "COMM")
+mn("N-MR-MR08-receive-unrequisitioned-key", M_FULL, m1("MR08"), {"params": {"reqKey": "rq-9"}}, "GUARD")
+mn("N-MR-MR08-receive-twice", M_FULL, m1("MR09"), {"event": MRECV()}, "GUARD")
+mn("N-MR-MR09-isolation-unsigned", M_FULL, m1("MR09"), {"att": {"isolation_proof": None}}, "ATTEST")
+mn("N-MR-MR09-isolate-before-plan", M_FULL, m1("MR06"), {"event": MISO()}, "GUARD")
+mn("N-MR-MR09-isolate-twice", M_FULL, m1("MR10"), {"event": MISO()}, "GUARD")
+mn("N-MR-MR09-isolation-bound-to-another-count", M_FULL, m1("MR09", 1), {"att": {"isolation_proof": {"bind": {"case.id": "wo-4471", "iso.count": 0}}}}, "ATTEST")
+mn("N-MR-MR09-isolate-during-emergency", M_EMERG, m5("MR09"), {"insert": MEMG("t2")}, "GUARD")
+mn("N-MR-MR10-repair-without-isolation", M_FULL, m1("MR09"), {"event": MREP()}, "GUARD")
+mn("N-MR-MR10-replace-with-part-not-received", M_FULL, m1("MR08"), {"event": MREP("REPLACE", "rq-1")}, "GUARD")
+mn("N-MR-MR10-part-used-twice", M_FULL, m1("MR10", 1), {"params": {"method": "REPLACE", "partKey": "rq-1"}}, "GUARD")
+mn("N-MR-MR10-second-repair-before-test", M_FULL, m1("MR12"), {"event": MREP("SOLDER", "none")}, "GUARD")
+mn("N-MR-MR10-repair-after-pass", M_NFF, m4("MR23"), {"event": MREP("ADJUST", "none")}, "GUARD")
+mn("N-MR-MR10-repair-beyond-repair-device", M_COND, m3("MR19"), {"event": MREP("ADJUST", "none")}, "GUARD")
+mn("N-MR-MR10-repair-unsigned", M_FULL, m1("MR10"), {"att": {"work_record": None}}, "ATTEST")
+mn("N-MR-MR10-work-signed-by-colleague", M_FULL, m1("MR10"), {"att": {"work_record": {"by": "t2"}}}, "ATTEST")
+mn("N-MR-MR10-work-bound-to-earlier-round (D002 OP13 class)", M_FULL, m1("MR10", 1), {"att": {"work_record": {"bind": {"case.id": "wo-4471", "repair.round": 0}}}}, "ATTEST")
+mn("N-MR-MR10-fourth-round-over-maximum", M_ROUNDS, m7("MR19"), {"event": MREP("ADJUST", "none")}, "GUARD")
+mn("N-MR-MR10-non-replacement-names-a-part", M_FULL, m1("MR10", 1), {"params": {"partKey": "rq-1"}}, "GUARD")
+mn("N-MR-MR10-repair-by-colleague", M_FULL, m1("MR10"), {"by": "t2", "att": {"work_record": {"by": "t2"}}}, "GUARD")
+mn("N-MR-MR11-pm-without-isolation", M_PM, m2("MR09"), {"event": MPMW()}, "GUARD")
+mn("N-MR-MR11-pm-on-a-fault-order", M_FULL, m1("MR10"), {"event": MPMW()}, "GUARD")
+mn("N-MR-MR11-pm-unsigned", M_PM, m2("MR11"), {"att": {"pm_record": None}}, "ATTEST")
+mn("N-MR-MR12-restore-unsigned", M_FULL, m1("MR12"), {"att": {"energise_check": None}}, "ATTEST")
+mn("N-MR-MR12-restore-during-emergency", M_FULL, m1("MR12"), {"insert": MEMG("t2")}, "GUARD")
+mn("N-MR-MR12-restore-when-not-isolated", M_FULL, m1("MR13"), {"event": MREST()}, "GUARD")
+mn("N-MR-MR13-test-while-isolated", M_FULL, m1("MR12"), {"event": MTEST()}, "GUARD")
+mn("N-MR-MR13-pass-with-leakage-over-limit", M_FULL, m1("MR13", 1), {"params": {"leakageUa": 101}}, "GUARD")
+mn("N-MR-MR13-pass-out-of-calibration", M_FULL, m1("MR13", 1), {"params": {"calibrated": False}}, "GUARD")
+mn("N-MR-MR13-fail-when-everything-in-limit", M_FULL, m1("MR13"), {"params": {"leakageUa": 30, "calibrated": True}}, "GUARD")
+mn("N-MR-MR13-second-test-without-new-work", M_FULL, m1("MR09", 1), {"event": MTEST()}, "GUARD")
+mn("N-MR-MR13-test-unsigned", M_FULL, m1("MR13"), {"att": {"test_record": None}}, "ATTEST")
+mn("N-MR-MR13-test-bound-to-earlier-count (D002 OP13 class)", M_FULL, m1("MR13", 1), {"att": {"test_record": {"bind": {"case.id": "wo-4471", "test.round": 0}}}}, "ATTEST")
+mn("N-MR-MR13-test-during-emergency", M_FULL, m1("MR13"), {"insert": MEMG("t2")}, "GUARD")
+mn("N-MR-MR13-test-before-maintenance", M_PM, m2("MR11"), {"event": MTEST()}, "GUARD")
+mn("N-MR-MR14-install-after-failed-test", M_FULL, m1("MR09", 1), {"event": MINST()}, "GUARD")
+mn("N-MR-MR14-install-over-circuit-margin", M_FULL, m1("MR14"), {"params": {"loadAmps": 12.5}}, "GUARD")
+mn("N-MR-MR14-install-on-unsafe-site", M_FULL, m1("MR14"), {"params": {"siteSafe": False}}, "GUARD")
+mn("N-MR-MR14-install-without-space", M_FULL, m1("MR14"), {"params": {"spaceOk": False}}, "GUARD")
+mn("N-MR-MR14-install-with-open-recall", M_PM, m2("MR18"), {"event": MINST()}, "GUARD")
+mn("N-MR-MR14-install-unsigned", M_FULL, m1("MR14"), {"att": {"install_record": None}}, "ATTEST")
+mn("N-MR-MR14-install-after-pass-while-remedy-awaits-test", M_PM, m2("MR12"), {"event": MINST()}, "GUARD")
+mn("N-MR-MR15-training-signed-by-repairer", M_FULL, m1("MR15"), {"att": {"user_training": {"by": "t1"}}}, "ATTEST")
+mn("N-MR-MR15-training-signed-by-another-facility-contact", M_FULL, m1("MR15"), {"att": {"user_training": {"by": "cu2"}}}, "ATTEST")
+mn("N-MR-MR15-training-sent-to-another-recipient", M_FULL, m1("MR15"), {"event": MTRAIN("cu2")}, "COMM")
+mn("N-MR-MR15-training-before-installation", M_FULL, m1("MR14"), {"event": MTRAIN()}, "GUARD")
+mn("N-MR-MR16-release-without-training", M_FULL, m1("MR15"), {"event": MREL()}, "GUARD")
+mn("N-MR-MR16-release-unsigned", M_FULL, m1("MR16"), {"att": {"release_record": None}}, "ATTEST")
+mn("N-MR-MR16-release-bound-to-stale-test (D002 OP13 class)", M_FULL, m1("MR16"), {"att": {"release_record": {"bind": {"case.id": "wo-4471", "asset.id": "ip-0193", "test.round": 1}}}}, "ATTEST")
+mn("N-MR-MR16-release-with-incident-reported", M_FULL, m1("MR16"), {"insert": MINC("NEAR_MISS", "t2")}, "GUARD")
+mn("N-MR-MR16-release-during-emergency", M_FULL, m1("MR16"), {"insert": MEMG("t2")}, "GUARD")
+mn("N-MR-MR16-release-by-colleague", M_FULL, m1("MR16"), {"by": "t2", "att": {"release_record": {"by": "t2"}}}, "GUARD")
+mn("N-MR-MR17-recall-for-another-model", M_PM, m2("MR17"), {"params": {"model": "IP-9 syringe driver"}}, "GUARD")
+mn("N-MR-MR18-remedy-without-isolation", M_PM, m2("MR09"), {"event": MRREM()}, "GUARD")
+mn("N-MR-MR18-remedy-without-recall", M_FULL, m1("MR10"), {"event": MRREM()}, "GUARD")
+mn("N-MR-MR18-remedy-unsigned", M_PM, m2("MR18"), {"att": {"recall_remedy": None}}, "ATTEST")
+mn("N-MR-MR19-condemn-without-approval", M_COND, m3("MR19"), {"approval": None}, "GUARD")
+mn("N-MR-MR19-condemn-approved-by-colleague-repairer (self-approval)", M_COND, m3("MR19"), {"approval": {"by": "t2"}}, "GUARD")
+mn("N-MR-MR19-condemn-repairable-device", M_FULL, m1("MR06"), {"event": MCOND()}, "GUARD")
+mn("N-MR-MR19-rounds-exhausted-before-maximum", M_FULL, m1("MR09", 1), {"event": MCOND("ROUNDS_EXHAUSTED")}, "GUARD")
+mn("N-MR-MR19-condemn-device-in-service", M_FULL, m1("MR20"), {"event": MCOND()}, "GUARD")
+mn("N-MR-MR20-record-before-release", M_FULL, m1("MR16"), {"event": MREC()}, "GUARD")
+mn("N-MR-MR20-no-next-pm-for-device-in-service", M_FULL, m1("MR20"), {"params": {"nextPmDays": 0}}, "GUARD")
+mn("N-MR-MR20-next-pm-for-condemned-device", M_COND, m3("MR20"), {"params": {"nextPmDays": 90}}, "GUARD")
+mn("N-MR-MR20-recompile-without-return", M_FULL, m1("MR21"), {"event": MREC()}, "GUARD")
+mn("N-MR-MR21-reviewed-by-compiler (self-review)", M_FULL, m1("MR21"), {"by": "t1"}, "ACTOR")
+mn("N-MR-MR21-reviewed-by-absent-supervisor", M_COND, m3("MR21"), {"init": {"staff.absent": ["bs2"]}}, "GUARD")
+mn("N-MR-MR21-reviewed-by-conflicted-supervisor", M_COND, m3("MR21"), {"init": {"coi.declared": ["bs2"]}}, "GUARD")
+mn("N-MR-MR21-reviewed-twice", M_FULL, m1("MR22"), {"event": MREV()}, "GUARD")
+mn("N-MR-MR22-proposal-to-another-recipient", M_FULL, m1("MR22"), {"event": E("MR22", {"sopRef": "SOP-BIO-07 connector reseat"}, None, ("cu1", "procedure change proposal"), "t1", mat(M_FULL, "MR22"))}, "COMM")
+mn("N-MR-MR23-returned-without-accepted-record", M_FULL, m1("MR20"), {"event": MCLOSE()}, "GUARD")
+mn("N-MR-MR23-returned-without-release", M_NFF, m4("MR23"), {"params": {"outcome": "RETURNED_TO_SERVICE", "reason": "NONE"}}, "GUARD")
+mn("N-MR-MR23-condemned-without-condemnation", M_NFF, m4("MR23"), {"params": {"outcome": "CONDEMNED", "reason": "NONE"}}, "GUARD")
+mn("N-MR-MR23-held-without-reason", M_NFF, m4("MR23"), {"params": {"reason": "NONE"}}, "GUARD")
+mn("N-MR-MR23-held-hides-incident", M_EMERG, m5("MR23"), {"params": {"reason": "OTHER"}}, "GUARD")
+mn("N-MR-MR23-close-during-emergency", M_EMERG, m5("MR25"), {"event": MCLOSE("HELD", "INCIDENT_UNDER_INVESTIGATION")}, "GUARD")
+mn("N-MR-MR23-close-sent-to-another-recipient", M_NFF, m4("MR23"), {"event": MCLOSE("HELD", "SITE_UNSAFE", to="cu2")}, "COMM")
+mn("N-MR-MR23-close-by-colleague", M_NFF, m4("MR23"), {"by": "t2"}, "GUARD")
+mn("N-MR-MR25-all-clear-by-repairer", M_EMERG, m5("MR25"), {"by": "t2", "att": {"all_clear": {"by": "t2"}}}, "ACTOR")
+mn("N-MR-MR25-all-clear-unsigned", M_EMERG, m5("MR25"), {"att": {"all_clear": None}}, "ATTEST")
+mn("N-MR-MR25-all-clear-bound-to-earlier-call", M_EMERG, m5("MR25"), {"att": {"all_clear": {"bind": {"case.id": "wo-4471", "emergency.calls": 1}}}}, "ATTEST")
+mn("N-MR-MR26-owner-reports-self-absent", M_ABS, mk(M_ABS, "MR26"), {"by": "t1"}, "GUARD")
+mn("N-MR-MR27-handover-to-untrained-repairer", M_ABS, mk(M_ABS, "MR27"), {"params": {"to": "t3"}}, "GUARD")
+for _op, _who, _f in (("MR24", "t2", MEMG), ("MR28", "cu1", MCALLC), ("MR29", "bs2", MCALLS)):
+    mn(f"N-MR-{_op}-after-close", M_EMERG, len(_m5), {"event": _f(_who)}, "PRE")
+    mn(f"N-MR-{_op}-silent-call", M_EMERG, 0, {"event": E(_op, None, None, None, _who, 0)}, "COMM")
+    mn(f"N-MR-{_op}-call-to-another-recipient", M_EMERG, 0, {"event": E(_op, None, None, (SUPV, "help"), _who, 0)}, "COMM")
+mn("N-MR-MR31-report-after-close", M_EMERG, len(_m5), {"event": MINC("NEAR_MISS", "t2")}, "PRE")
+mn("N-MR-MR31-silent-report", M_EMERG, m5("MR31"), {"event": E("MR31", {"kind": "USER_SHOCK"}, None, None, "t1")}, "COMM")
+mn("N-MR-MR31-report-to-another-recipient", M_EMERG, m5("MR31"), {"event": E("MR31", {"kind": "USER_SHOCK"}, None, ("cu1", "device incident report"), "t1")}, "COMM")
+mn("N-MR-MR31-report-by-clinical-user", M_EMERG, m5("MR31"), {"by": "cu1"}, "ACTOR")
+mn("N-MR-MR27-handover-by-repairer", M_ABS, mk(M_ABS, "MR27"), {"by": "t2"}, "ACTOR")
+
+
+# ===================================================================== 29-1181.00 Audiologists
+AUD, LEAD, PAT, PHYS, ADM = ("audiologist", "clinical lead audiologist", "patient (or parent or guardian)",
+                             "referral physician (ENT surgeon or general practitioner)", "practice administrator")
+au = Core(AUD, LEAD, "staff.audiologists", "staff.leads", {"emergency": ["18678"], "absence": ["7872"]},
+          {"emergency": "AU24", "allclear": "AU25", "absence": "AU26", "handover": "AU27"},
+          hazards="a patient collapsing or falling during balance (vestibular) testing, bleeding or injury to the ear canal during "
+                  "cleaning, an allergic reaction to impression material, a fire")
+CONSENTED = "consent.assessment=true"
+NOT_WDR = "consent.withdrawn=false"
+NOT_SELF = "$actor!=@case.patient"
+AU_OWNER = au.OWNER + [NOT_SELF]
+PATIENT = ["$actor=@case.patient OR $actor=@case.guardian"]
+NO_MED_NEED = "otoscopy.redFlag=false AND diag.asymmetric=false AND diag.type in NORMAL|SENSORINEURAL AND diag.vestibular=false"
+MED_OK = "medical.decision=CLEARED OR " + NO_MED_NEED
+BANDS = [("NONE", None, 25), ("MILD", 25, 40), ("MODERATE", 40, 70), ("SEVERE", 70, 90), ("PROFOUND", 90, None)]
+
+
+def degree_rule():
+    """Worse-ear degree band from the audiogram (pure-tone average, dB HL): lo < max(R, L) <= hi."""
+    out = []
+    for name, lo, hi in BANDS:
+        top = [] if hi is None else [f"test.ptaR<={hi}", f"test.ptaL<={hi}"]
+        if lo is None:
+            out.append(" AND ".join([f"$degree={name}"] + top))
+        else:
+            for ear in ("R", "L"):
+                out.append(" AND ".join([f"$degree={name}"] + top + [f"test.pta{ear}>{lo}"]))
+    return " OR ".join(out)
+
+
+AUX = {"code": "29-1181.00",
+ "pilotRoles": ["CHS (Caribbean Hearing Solutions, CHS pilot, LC-D57a wave 1): audiology and hearing-device practice episodes"],
+ "purpose": "Take one patient through one audiology episode safely and lawfully: open it from a referral or a screening programme, "
+            "obtain consent, examine and clean the ear canals, test hearing and balance, diagnose the type and degree of loss from the "
+            "audiogram, refer to ENT, a GP, the cochlear implant team or education services when indicated and obtain the physician's "
+            "decision before any device where needed, plan treatment, recommend a device at its list price, fit and program the hearing "
+            "aid (or program the cochlear implant) with real-ear verification, counsel the patient and family and, with consent, teachers "
+            "or employers, follow up and repair the device, contribute de-identified outcomes to research with consent, invoice "
+            "exactly, keep the record and close the episode; an emergency call is open at all times.",
+ "actors": ["Audiologist (case owner and colleagues on the roster)", "Clinical lead audiologist (hand-over, all-clear)",
+            "Patient, or parent or guardian (consent, purchase agreement, withdrawal)", "Referral physician (ENT surgeon or GP: medical decision)",
+            "Practice administrator (invoice)", "Audiology student (supervised)", "ENT clinic, GP, cochlear implant team, education service (referrals)",
+            "Teacher or employer (communication strategies, with consent)", "Emergency services"],
+ "groups": [("G01", "Intake, screening programmes and practice outreach", ["7875", "18687", "18683", "18679", "18689"]),
+            ("G02", "Examination, testing and diagnosis", ["7870", "18678", "18673", "7872"]),
+            ("G03", "Referral, treatment planning and multidisciplinary work", ["18688", "18677", "18685", "18675", "18682"]),
+            ("G04", "Devices: recommendation, fitting, implant programming and repair", ["18680", "18681", "18674"]),
+            ("G05", "Counselling, monitoring, records and research", ["18672", "18684", "18686", "18690", "18676"])],
+ "journey": ["Patient referred (GP, self, screening programme or workplace conservation); episode opened; consent given",
+             ("Ears examined (otoscopy) and cleaned when needed", "red flag?", ["no red flag", "red flag"]),
+             "Hearing and balance tested and the loss diagnosed from the audiogram; ENT, GP, implant team or education referral when indicated; physician's decision obtained where needed",
+             ("Treatment planned and a device decision made", "device needed?", ["hearing aid or implant programming", "no device"]),
+             ("Device fitted or implant programmed and verified on the ear", "verified?", ["verified", "re-program"]),
+             ("Counselled, followed up, invoiced and recorded; episode closed", "how does it end?", ["completed", "cancelled", "held"])],
+ "ops": [
+  ("AU01", ["18690"], AUD, "initiate", "audiology episode opened for one patient from a referral or a screening programme; rosters, physician and student lists, cerumen training, stock serials, prices, booth calibration and policy checked",
+   ["case.status=NEW"], ["case.status:=OPEN", "case.owner:=$actor", "case.patient:=@patient.id", "case.guardian:=@patient.guardian",
+                         "case.source:=@referral.source", "case.implanted:=@patient.implanted", "case.implantSerial:=@patient.implantSerial",
+                         "consent.withdrawn:=false", "referral.count:=0", "referral.log:=[]", "counsel.done:=[]", "counsel.count:=0",
+                         "fit.round:=0", "verify.round:=0", "followup.count:=0", "invoice.keys:=[]"],
+   "a rostered, present, unsuspended, unconflicted audiologist who is not the patient; becomes the owner; every set-up value typed "
+   "and bounded; the patient is not on the audiologist roster; workflow state carried in is refused", "episode log", "SSMM", None),
+  ("AU02", ["18690"], PAT, "consent", "patient (or parent or guardian) consents to assessment, and states consent to research use and to sharing with school, employer or education services",
+   [au.OPEN], ["consent.assessment:=true", "consent.research:=$research", "consent.share:=$share", "consent.by:=$actor"],
+   "only the patient of record or their guardian of record; once; never after a withdrawal; signed and bound to the case and the "
+   "patient", "consent form", "SSMM", ["consent_form"]),
+  ("AU03", ["7875", "18687", "18683", "18679"], AUD, "capture", "screening programme record (school or workplace hearing conservation visit, with the measured noise level and the public information given) that referred the patient",
+   [au.OPEN], ["screen.result:=$result", "screen.noiseDbA:=$noiseDbA", "screen.programmeRef:=$programmeRef", "screen.by:=$actor"],
+   "the case owner; only for a screening or workplace referral; after consent; never after a withdrawal; once", "screening record", "SSMM", None),
+  ("AU04", ["7870", "18678"], AUD, "inspect", "ear canals and drums examined (otoscopy): clear, wax to remove, or a red flag (perforation, discharge, sudden loss)",
+   [au.OPEN], ["otoscopy.result:=$result", "otoscopy.redFlag:=$redFlag", "otoscopy.by:=$actor"],
+   "the case owner; after consent; never after a withdrawal; once; a red flag exactly when the result is RED_FLAG; signed and bound to "
+   "the case and the patient", "otoscopy record", "SSMM", ["otoscopy_record"]),
+  ("AU05", ["7870"], AUD, "clean", "ear canal cleaned of wax (cerumen management) by a trained audiologist",
+   [au.OPEN], ["otoscopy.result:=CLEAR", "cerumen.by:=$actor"],
+   "the case owner, on the cerumen-management training list; only after otoscopy found wax (never on a red flag); after consent; no "
+   "active emergency; once; signed and bound to the case and the patient", "procedure record", "SSMM", ["procedure_record"]),
+  ("AU06", ["18678", "18673"], AUD, "measure", "hearing and balance tested: pure-tone averages for each ear, tympanometry and vestibular screen, in a calibrated booth",
+   [au.OPEN], ["test.done:=true", "test.ptaR:=$ptaR", "test.ptaL:=$ptaL", "test.tymp:=$tymp", "test.balance:=$balance", "test.by:=$actor", "test.at:=$now"],
+   "the case owner; after consent; never after a withdrawal; ear canals clear, or the physician cleared the patient after a red flag; "
+   "booth calibration current; no active emergency; once; signed and bound to the case and the patient", "audiogram", "SSMM", ["audiogram"]),
+  ("AU07", ["7872"], AUD, "review", "audiology student's supervised part of the assessment observed and countersigned by the case audiologist",
+   [au.OPEN], ["test.studentId:=$studentId", "test.countersigned:=true"],
+   "the case owner; only after the test; only a student on the student list; once; signed and bound to the case and the patient",
+   "supervision record", "SSMM", ["supervision_record"]),
+  ("AU08", ["18673"], AUD, "interpret", "hearing and balance disorder diagnosed from the audiogram: type and worse-ear degree of loss, asymmetry and vestibular finding",
+   [au.OPEN], ["diag.type:=$type", "diag.degree:=$degree", "diag.asymmetric:=$asymmetric", "diag.vestibular:=$vestibular", "diag.by:=$actor"],
+   "the case owner; only after the test; never after a withdrawal; once; the degree band is computed from the worse ear (none at most "
+   "25 dB HL, mild to 40, moderate to 70, severe to 90, profound above); NORMAL exactly with no loss; a conductive or mixed loss only "
+   "with abnormal tympanometry; asymmetric exactly when the ears differ by 15 dB or more; vestibular exactly when the balance screen "
+   "was abnormal; signed and bound to the case and the patient", "diagnosis record", "SSMM", ["diagnosis_record"]),
+  ("AU09", ["18688", "18685"], AUD, "request", "patient referred: ENT (red flag, asymmetry, conductive or mixed loss, vestibular finding), GP letter, cochlear implant team (profound loss) or education services (with sharing consent)",
+   [au.OPEN], ["referral.log<<$to", "referral.count+=1", "referral.urgency:=$urgency"],
+   "the case owner; after consent; never after a withdrawal; each destination once; ENT only on an indication, the implant team only "
+   "for a profound loss, education only with sharing consent and a loss; URGENT only on a red flag; message only to the referral "
+   "destinations", "referral letter", "SSMM", None),
+  ("AU10", ["18688"], PHYS, "verify", "referral physician's decision on the patient: cleared for audiological management and devices, or not",
+   [au.OPEN], ["medical.decision:=$decision", "medical.by:=$actor"],
+   "only a physician on the referral physician list who is not the patient; only after a referral; never after a withdrawal; once; "
+   "signed and bound to the case and the patient", "medical clearance", "SSMM", ["medical_clearance"]),
+  ("AU11", ["18677", "18675"], AUD, "plan", "treatment programme planned from the diagnosis and current evidence, consulting the referral physician, educators or the implant team",
+   [au.OPEN], ["plan.ref:=$planRef", "plan.evidenceRef:=$evidenceRef"],
+   "the case owner; only after the diagnosis; never after a withdrawal; once", "treatment plan", "SSMM", None),
+  ("AU12", ["18680"], AUD, "recommend", "device recommended to the patient's needs at its list price: hearing aid, cochlear implant programming, implant referral or no device",
+   [au.OPEN], ["rec.device:=$device", "rec.priceCents:=$priceCents", "rec.by:=$actor"],
+   "the case owner; only after the plan; never after a withdrawal; once; NONE only for no or mild loss, a hearing aid for mild to "
+   "severe loss, programming only for an implanted patient, an implant referral only for a profound loss without an implant; the "
+   "price exactly the list price of the device (none for no device)", "device recommendation", "SSMM", None),
+  ("AU13", ["18681"], PAT, "consent", "patient (or guardian) agrees to buy the recommended hearing aid at the recommended price",
+   [au.OPEN], ["purchase.state:=AGREED", "purchase.priceCents:=@rec.priceCents"],
+   "only the patient of record or their guardian; only a hearing aid recommendation; never after a withdrawal; once; signed and bound "
+   "to the case and the price", "purchase agreement", "SSMM", ["purchase_agreement"]),
+  ("AU14", ["18681", "18674"], AUD, "perform", "hearing aid fitted and programmed (a stock serial), or the patient's cochlear implant programmed (mapped)",
+   [au.OPEN], ["fit.round+=1", "fit.serial:=$serialNo", "fit.by:=$actor", "fit.log<<$programRef"],
+   "the case owner; after consent; never after a withdrawal; no active emergency; a hearing aid only after the purchase agreement and "
+   "from stock, implant programming only of the patient's own implant; only with the physician's clearance when a medical indication "
+   "was found; a round opens first or after a failed verification of the last round, the same device each round, below the policy "
+   "maximum; signed and bound to the case, the patient and the round", "fitting record", "SSMM", ["fitting_record"]),
+  ("AU15", ["18681", "18686"], AUD, "measure", "fit verified on the ear (real-ear measurement against the prescription target, or aided thresholds for an implant)",
+   [au.OPEN], ["verify.round+=1", "verify.result:=$result", "verify.errorDb:=$errorDb", "verify.log<<$result"],
+   "the case owner; never after a withdrawal; once per fitting round; PASS exactly when the error is within the policy tolerance; "
+   "signed and bound to the case and the round", "verification record", "SSMM", ["verification_record"]),
+  ("AU16", ["18672", "18684", "18682"], AUD, "notify", "patient and family counselled on hearing and communication; teacher or employer advised on communication strategies with sharing consent",
+   [au.OPEN], ["counsel.done<<$audience", "counsel.count+=1"],
+   "the case owner; after the diagnosis; never after a withdrawal; each audience once; a teacher or employer only with sharing "
+   "consent; message only to the counselling audiences", "counselling note", "SSMM", None),
+  ("AU17", ["18686"], AUD, "monitor", "follow-up visit: benefit and hearing status observed, device fault reported",
+   [au.OPEN], ["followup.count+=1", "followup.lastAt:=$now", "followup.log<<$benefit", "followup.fault:=$deviceFault"],
+   "the case owner; after a verified fit, or when no device was fitted; never after a withdrawal; again only after the policy "
+   "interval and once any reported fault was repaired; a fault only on a fitted device; history kept", "follow-up note", "SSMM", None),
+  ("AU18", ["18681"], AUD, "repair", "hearing aid repaired after a fault reported at follow-up (tubing, receiver, battery door, moisture)",
+   [au.OPEN], ["followup.fault:=false", "repair.count+=1", "repair.log<<$repairRef"],
+   "the case owner; only a reported fault on a fitted hearing aid; never after a withdrawal; no active emergency; once per fault; "
+   "signed and bound to the case and the device serial", "repair record", "SSMM", ["repair_record"]),
+  ("AU19", ["18676"], AUD, "transform", "de-identified outcome contributed to the practice's hearing-outcomes research audit",
+   [au.OPEN], ["research.ref:=$studyRef", "research.deidentified:=true"],
+   "the case owner; only with research consent; after at least one follow-up; never after a withdrawal; once", "research contribution", "SSMM", None),
+  ("AU20", ["18689"], ADM, "invoice", "episode invoiced: exactly the assessment fee plus the recommended device's list price",
+   [au.OPEN], ["invoice.state:=ISSUED", "invoice.amountCents:=$amountCents", "invoice.keys<<$invKey", "invoice.by:=$actor"],
+   "a rostered, present, unsuspended, unconflicted administrator who is not the patient; after the device decision, and after a "
+   "verified fit when a device was fitted; never after a withdrawal; exactly the assessment fee plus the list price; invoice key "
+   "never used; once", "invoice", "SSMM", None),
+  ("AU21", ["18690"], AUD, "capture", "patient record completed: history, tests, diagnosis, referrals, treatment and follow-up",
+   [au.OPEN], ["record.state:=COMPLETE", "record.summaryRef:=$summaryRef", "record.by:=$actor"],
+   "the case owner; after the diagnosis or after a withdrawal; once", "patient record", "SSMM", None),
+  ("AU22", ["18690"], PAT, "revoke", "patient (or guardian) withdraws consent: every clinical step stops",
+   [au.OPEN], ["consent.withdrawn:=true"],
+   "only the patient of record or their guardian; only after consent; once", "withdrawal note", "SSMM", None),
+  ("AU23", ["18690"], AUD, "notify", "episode closed (completed, cancelled after withdrawal, or held with the reason) and the outcome sent to the patient",
+   [au.OPEN], ["case.status:=CLOSED", "case.outcome:=$outcome", "case.heldReason:=$reason", "case.closedBy:=$actor"],
+   "the case owner; never during an active emergency; COMPLETED needs the record, the invoice, counselling, a follow-up, a verified "
+   "fit for a fitted device, a referral for an implant referral, the physician's decision when a medical indication was found and no "
+   "withdrawal; CANCELLED needs the withdrawal and the record; HELD needs a reason; message only to the patient of record", "close record",
+   "SSMM", None)],
+ "guards": {
+  "AU02": PATIENT + ["consent.assessment!", NOT_WDR],
+  "AU03": AU_OWNER + [CONSENTED, NOT_WDR, "case.source in SCREENING|WORKPLACE", "screen.result!"],
+  "AU04": AU_OWNER + [CONSENTED, NOT_WDR, "otoscopy.result!", "$result=RED_FLAG AND $redFlag=true OR $result!=RED_FLAG AND $redFlag=false"],
+  "AU05": AU_OWNER + [CONSENTED, NOT_WDR, "otoscopy.result=CERUMEN", "$actor in @training.cerumen", au.NO_EMERG],
+  "AU06": AU_OWNER + [CONSENTED, NOT_WDR, "otoscopy.result=CLEAR OR medical.decision=CLEARED", "test.done!", "$now<=@booth.calDueAt", au.NO_EMERG],
+  "AU07": AU_OWNER + ["test.done=true", "$studentId in @staff.students", "test.countersigned!"],
+  "AU08": AU_OWNER + [NOT_WDR, "test.done=true", "diag.type!", degree_rule(),
+                      "$type=NORMAL AND $degree=NONE OR $type!=NORMAL AND $degree!=NONE",
+                      "$type nin CONDUCTIVE|MIXED OR test.tymp=ABNORMAL",
+                      "$asymmetric=true AND test.ptaR>=@test.ptaL+15 OR $asymmetric=true AND test.ptaL>=@test.ptaR+15"
+                      " OR $asymmetric=false AND test.ptaR<@test.ptaL+15 AND test.ptaL<@test.ptaR+15",
+                      "$vestibular=true AND test.balance=ABNORMAL OR $vestibular=false AND test.balance in NORMAL|NOT_TESTED"],
+  "AU09": AU_OWNER + [CONSENTED, NOT_WDR, "$to nin @referral.log",
+                      "$to=ENT_CLINIC AND otoscopy.redFlag=true OR $to=ENT_CLINIC AND diag.asymmetric=true OR $to=ENT_CLINIC AND diag.type in CONDUCTIVE|MIXED"
+                      " OR $to=ENT_CLINIC AND diag.vestibular=true OR $to=GP OR $to=CI_TEAM AND diag.degree=PROFOUND"
+                      " OR $to=EDUCATION AND consent.share=true AND diag.degree in MILD|MODERATE|SEVERE|PROFOUND",
+                      "$urgency=ROUTINE OR otoscopy.redFlag=true"],
+  "AU10": ["$actor in @staff.physicians", NOT_SELF, "referral.count>=1", "medical.decision!", NOT_WDR],
+  "AU11": AU_OWNER + [NOT_WDR, "diag.type?", "plan.ref!"],
+  "AU12": AU_OWNER + [NOT_WDR, "plan.ref?", "rec.device!",
+                      "$device=NONE AND diag.degree in NONE|MILD OR $device=HEARING_AID AND diag.degree in MILD|MODERATE|SEVERE"
+                      " OR $device=CI_MAPPING AND case.implanted=true OR $device=CI_REFERRAL AND diag.degree=PROFOUND AND case.implanted=false",
+                      "$device=HEARING_AID AND $priceCents=@prices.hearingAidCents OR $device=CI_MAPPING AND $priceCents=@prices.mappingCents"
+                      " OR $device in NONE|CI_REFERRAL AND $priceCents=0"],
+  "AU13": PATIENT + [NOT_WDR, "rec.device=HEARING_AID", "purchase.state!"],
+  "AU14": AU_OWNER + [CONSENTED, NOT_WDR, au.NO_EMERG, MED_OK,
+                      "rec.device=HEARING_AID AND purchase.state=AGREED AND $serialNo in @stock.serials OR rec.device=CI_MAPPING AND $serialNo=@case.implantSerial",
+                      "fit.round=0 OR verify.result=FAIL AND verify.round=@fit.round", "fit.round<@policy.maxFits",
+                      "fit.serial! OR $serialNo=@fit.serial"],
+  "AU15": AU_OWNER + [NOT_WDR, "fit.round>=1", "verify.round<@fit.round",
+                      "$result=PASS AND $errorDb<=@policy.remToleranceDb OR $result=FAIL AND $errorDb>@policy.remToleranceDb"],
+  "AU16": AU_OWNER + [CONSENTED, NOT_WDR, "diag.type?", "$audience nin @counsel.done", "$audience=PATIENT_FAMILY OR consent.share=true"],
+  "AU17": AU_OWNER + [NOT_WDR, "verify.result=PASS OR rec.device in NONE|CI_REFERRAL",
+                      "followup.lastAt! OR $now>=@followup.lastAt+@policy.followUpMinutes", "followup.fault! OR followup.fault=false",
+                      "$deviceFault=false OR rec.device=HEARING_AID"],
+  "AU18": AU_OWNER + [NOT_WDR, "followup.fault=true", "rec.device=HEARING_AID", au.NO_EMERG],
+  "AU19": AU_OWNER + [NOT_WDR, "consent.research=true", "followup.count>=1", "research.ref!"],
+  "AU20": ["$actor in @staff.admins", au.PRESENT, au.NOT_SUSP, au.NOT_CONFLICTED, NOT_SELF, NOT_WDR, "invoice.state!", "rec.device?",
+           "rec.device nin HEARING_AID|CI_MAPPING OR verify.result=PASS", "$amountCents=@prices.assessmentCents+@rec.priceCents",
+           "$invKey nin @invoice.keys"],
+  "AU21": AU_OWNER + ["record.state!", "diag.type? OR consent.withdrawn=true"],
+  "AU22": PATIENT + [NOT_WDR, CONSENTED],
+  "AU23": AU_OWNER + [au.NO_EMERG, "case.patient=@patient.id",
+                      "$outcome=COMPLETED AND $reason=NONE OR $outcome=CANCELLED AND $reason=CONSENT_WITHDRAWN OR $outcome=HELD AND $reason nin NONE|CONSENT_WITHDRAWN",
+                      "$outcome!=COMPLETED OR record.state=COMPLETE", "$outcome!=COMPLETED OR invoice.state=ISSUED",
+                      "$outcome!=COMPLETED OR " + NOT_WDR, "$outcome!=COMPLETED OR counsel.count>=1", "$outcome!=COMPLETED OR followup.count>=1",
+                      "$outcome!=COMPLETED OR medical.decision? OR " + NO_MED_NEED,
+                      "$outcome!=COMPLETED OR rec.device in NONE|CI_REFERRAL OR verify.result=PASS",
+                      "$outcome!=COMPLETED OR rec.device!=CI_REFERRAL OR referral.count>=1",
+                      "$outcome!=CANCELLED OR consent.withdrawn=true", "$outcome!=CANCELLED OR record.state=COMPLETE"]},
+ "params": {"AU02": {"research": "bool", "share": "bool"},
+            "AU03": {"result": "enum REFER|PASS", "noiseDbA": "num 0..140", "programmeRef": "text"},
+            "AU04": {"result": "enum CLEAR|CERUMEN|RED_FLAG", "redFlag": "bool"},
+            "AU06": {"ptaR": "num -10..130", "ptaL": "num -10..130", "tymp": "enum NORMAL|ABNORMAL", "balance": "enum NORMAL|ABNORMAL|NOT_TESTED"},
+            "AU07": {"studentId": "id"},
+            "AU08": {"type": "enum NORMAL|CONDUCTIVE|SENSORINEURAL|MIXED", "degree": "enum NONE|MILD|MODERATE|SEVERE|PROFOUND",
+                     "asymmetric": "bool", "vestibular": "bool"},
+            "AU09": {"to": "enum ENT_CLINIC|GP|CI_TEAM|EDUCATION", "urgency": "enum URGENT|ROUTINE"},
+            "AU10": {"decision": "enum CLEARED|NOT_CLEARED"},
+            "AU11": {"planRef": "text", "evidenceRef": "text"},
+            "AU12": {"device": "enum NONE|HEARING_AID|CI_MAPPING|CI_REFERRAL", "priceCents": "int 0..100000000"},
+            "AU14": {"serialNo": "id", "programRef": "text"},
+            "AU15": {"result": "enum PASS|FAIL", "errorDb": "num 0..60"},
+            "AU16": {"audience": "enum PATIENT_FAMILY|TEACHER|EMPLOYER"},
+            "AU17": {"benefit": "enum IMPROVED|UNCHANGED|WORSE", "deviceFault": "bool"},
+            "AU18": {"repairRef": "text"},
+            "AU19": {"studyRef": "text"},
+            "AU20": {"amountCents": "int 0..1000000000", "invKey": "id"},
+            "AU21": {"summaryRef": "text"},
+            "AU23": {"outcome": "enum COMPLETED|CANCELLED|HELD",
+                     "reason": "enum NONE|CONSENT_WITHDRAWN|MEDICAL_NOT_CLEARED|DEVICE_DECLINED|LOST_TO_FOLLOW_UP|VERIFICATION_FAILED|OTHER"}},
+ "bind": {"AU02": ["case.id", "case.patient"], "AU04": ["case.id", "case.patient"], "AU05": ["case.id", "case.patient"],
+          "AU06": ["case.id", "case.patient"], "AU07": ["case.id", "case.patient"], "AU08": ["case.id", "case.patient"],
+          "AU10": ["case.id", "case.patient"], "AU13": ["case.id", "rec.priceCents"], "AU14": ["case.id", "case.patient", "fit.round"],
+          "AU15": ["case.id", "fit.round"], "AU18": ["case.id", "fit.serial"]},
+ "recipients": {"AU09": ["ENT clinic", "general practitioner", "cochlear implant team", "education service"],
+                "AU16": ["patient and family", "patient's teacher", "patient's employer"], "AU23": "@case.patient"},
+ "repeatable": ["AU09", "AU14", "AU15", "AU16", "AU17", "AU18"],
+ "requiresMessage": ["AU09", "AU16", "AU23"],
+ "decides": {"AU04": (1, "result", {"CLEAR": "no red flag", "CERUMEN": "no red flag", "RED_FLAG": "red flag"}),
+             "AU12": (3, "device", {"HEARING_AID": "hearing aid or implant programming", "CI_MAPPING": "hearing aid or implant programming",
+                                    "NONE": "no device", "CI_REFERRAL": "no device"}),
+             "AU15": (4, "result", {"PASS": "verified", "FAIL": "re-program"}),
+             "AU23": (5, "outcome", {"COMPLETED": "completed", "CANCELLED": "cancelled", "HELD": "held"})},
+ "people": {"au1": (AUD, []), "au2": (AUD, []), "au9": (AUD, []), "cl1": (LEAD, []), "cl2": (LEAD, []), "pt1": (PAT, []), "pt2": (PAT, []),
+            "ph1": (PHYS, []), "ph9": (PHYS, []), "ad1": (ADM, [])},
+ "dutyStates": {"G01": ["EPISODE_OPEN", "CONSENT_GIVEN", "SCREENING_RECORDED", "INVOICED", "CONSENT_WITHDRAWN"],
+                "G02": ["EARS_CLEAR", "WAX_REMOVED", "RED_FLAG", "TESTED", "STUDENT_COUNTERSIGNED", "DIAGNOSED"],
+                "G03": ["REFERRED_ENT", "REFERRED_IMPLANT_TEAM", "MEDICALLY_CLEARED", "NOT_CLEARED", "PLANNED"],
+                "G04": ["DEVICE_RECOMMENDED", "PURCHASE_AGREED", "FITTED", "VERIFIED", "VERIFICATION_FAILED", "DEVICE_REPAIRED"],
+                "G05": ["COUNSELLED", "FOLLOWED_UP", "RESEARCH_CONTRIBUTED", "RECORD_COMPLETE", "CASE_HANDED_OVER", "OWNER_REPORTED_ABSENT"]},
+ "dataObjects": [("Audiology episode and consent", True, ["G01"], ["episodeId", "patientId", "guardianId", "source", "consentResearch", "consentShare", "withdrawn", "outcome"]),
+                 ("Audiogram and diagnosis", True, ["G02"], ["ptaRight", "ptaLeft", "tympanometry", "balance", "type", "degree", "asymmetric", "vestibular"]),
+                 ("Referral and medical decision", True, ["G03"], ["destination", "urgency", "physician", "decision"]),
+                 ("Device fitting and verification record", True, ["G04", "G05"], ["device", "serialNo", "priceCents", "fitRound", "verifyResult", "errorDb", "repairs"]),
+                 ("Invoice", True, ["G01"], ["invoiceKey", "amountCents", "administrator"])],
+ "measures": [("fit verified first time", "fittings verified on the first round / fittings", "higher"),
+              ("red flags referred before testing", "episodes with an otoscopy red flag referred to ENT and cleared before any device / episodes with a red flag", "higher"),
+              ("follow-up kept", "fitted episodes with at least one follow-up / fitted episodes", "higher"),
+              ("invoice accuracy", "invoices that differ from the assessment fee plus the device list price (target 0)", "lower"),
+              ("disclosure without consent", "teacher, employer or education contacts without sharing consent (target 0)", "lower")],
+ "boundaries": ["Nothing clinical happens before the patient's (or guardian's) signed consent, and a withdrawal stops every clinical step; teachers, employers and education services are contacted only with sharing consent.",
+                "Ear-canal cleaning only by a trained audiologist and never on a red flag; a red flag, an asymmetric, conductive or mixed loss or a vestibular finding needs a referral and a physician's decision before any device is fitted.",
+                "Diagnosis bands and asymmetry follow the audiogram; every fitting round is verified on the ear; the invoice is exactly the fee and the list price; the audiologist never treats themself."],
+ "tt": ("OPEN_QUESTION", "UNVERIFIED: whether audiologists in Trinidad and Tobago must be registered (the Medical Board of Trinidad "
+                         "and Tobago or the Allied Health professions framework), the rules on hearing aid dispensing and pricing, "
+                         "patient record keeping and consent for minors, and the national newborn and school screening programmes are "
+                         "not confirmed from primary text here (D8). The physician list, cerumen training list, price list and booth "
+                         "calibration are set-up inputs from their keepers until confirmed.")}
+AUX["software"] = ["Hearing aid fitting software", "Ear measurement software", "Practice management software PMS", "Patient management software",
+                   "Epic Systems", "Microsoft Excel"]
+assemble(AUX, au)
+extra_emergency(AUX, au, [("AU28", PAT, ["18678"]), ("AU29", ADM, ["18689"])], [])
+AUX["guards"]["AU01"] = (["$actor in @staff.audiologists"] + au.ACT + ["$actor!=@patient.id", CANON1("case.id"), CANON1("patient.id"),
+                          CANON1("patient.guardian"), CANON1("patient.implantSerial"), "patient.id nin @staff.audiologists",
+                          "patient.id nin @staff.admins", "patient.id nin @staff.physicians",
+                          "referral.source in GP|SELF|SCREENING|WORKPLACE", "patient.implanted=true OR patient.implanted=false",
+                          ids("staff.audiologists"), ids("staff.leads"), ids("staff.admins"), anylist("staff.students"), ids("staff.physicians"),
+                          anylist("staff.absent"), anylist("staff.suspended"), anylist("coi.declared"), anylist("training.cerumen"),
+                          ids("stock.serials")]
+                         + real("prices.assessmentCents", 0, 100000000) + real("prices.hearingAidCents", 0, 100000000)
+                         + real("prices.mappingCents", 0, 100000000) + real("policy.remToleranceDb", 1, 20)
+                         + real("policy.followUpMinutes", 1, 1000000) + real("policy.maxFits", 1, 10) + real("booth.calDueAt", 0, 1000000000))
+AUX["guards"]["AU01"] += au.workflow_absent(AUX, "AU01")
+AUX["guards"] = {k: list(dict.fromkeys(v)) for k, v in AUX["guards"].items()}
+add_run_counters(AUX)
+AUX["externalAuthorities"] = {
+ "patient.id": "practice management system: the referred patient", "patient.guardian": "practice management system: the patient's guardian of record (the patient for an adult)",
+ "patient.implanted": "patient history: cochlear implant recipient", "patient.implantSerial": "implant centre record: the patient's implant serial ('none' without an implant)",
+ "referral.source": "referral or screening programme record", "staff.physicians": "referral physicians (ENT and GPs) the practice works with, registration checked",
+ "training.cerumen": "cerumen management training register", "stock.serials": "hearing aid stock (serials on hand)",
+ "prices.assessmentCents": "practice price list", "prices.hearingAidCents": "practice price list", "prices.mappingCents": "practice price list",
+ "booth.calDueAt": "audiometer and booth calibration certificate (next due)", "coi.declared": "conflict-of-interest declarations (staff related to the patient)",
+ "policy.remToleranceDb": "clinical protocol: real-ear target tolerance", "policy.followUpMinutes": "clinical protocol: follow-up interval",
+ "policy.maxFits": "clinical protocol: fitting rounds before review"}
+AUX["knownLimitations"] = [
+ {"id": "KL-AU-CORE", "severity": "minor", "description": "LC-D31c core first version (at most 40 operations): every O*NET 31.0 task of 29-1181.00 is covered; one patient, one episode, at most one device. Screening programmes, noise measurement, public information and practice marketing (tasks 7875, 18687, 18683, 18679) are recorded as the screening programme visit that referred the patient, not as programmes run in their own right; conferences and training (18675) are the evidence reference of the treatment plan; office administration and finances (18689) are the invoice; supervising students (7872) is the countersignature of a student's supervised part of the assessment; advising educators and medical staff (18682) is the teacher/employer counselling and the GP letter. Payment collection, insurer claims, device ordering, earmould impressions, binaural fittings as two devices, vestibular rehabilitation and implant surgery are not modelled."},
+ {"id": "KL-AU-SEEDED-STATE", "severity": "minor", "description": "Rosters, the absence and suspension lists, the conflict register, the physician, student and cerumen-training lists, the patient, guardian, implant flag and serial, the referral source, the stock serials, the price list, the booth calibration date and the policy limits are trusted set-up inputs from the systems that keep them (depth.externalAuthorities); AU01 type-checks and bounds them (first id canonical, the patient not on staff) and refuses workflow facts carried in. Ids after the first entry of a list are trusted as canonical."},
+ {"id": "KL-AU-MESSAGES", "severity": "minor", "description": "Referral (AU09) and counselling (AU16) messages are bounded to the four referral destinations and the three counselling audiences; the engine does not tie the message's recipient label to the destination or audience parameter of the same event, so a reviewer checks that pairing in the scenarios. Clinical findings are never sent to a teacher, employer or education service without sharing consent."},
+ {"id": "KL-AU-FOLLOWUP", "severity": "minor", "description": "A follow-up reporting a worse benefit is recorded but does not force a re-test or a re-referral in this episode (a new episode is opened); a repaired hearing aid is not re-verified on the ear in the same episode. Stock serials are not reserved per episode: two episodes could name the same serial; the stock system is trusted to issue each serial once."},
+ {"id": "KL-AU-MINORS", "severity": "minor", "description": "A child's consent is given by the guardian of record (patient.guardian); the model does not check the guardian's legal authority or the child's own assent, and an adult patient is their own guardian of record."}]
+
+# ---- AU scenarios ----
+AI = {"case": {"id": "ep-3302", "status": "NEW"},
+      "patient": {"id": "pt1", "guardian": "pt1", "implanted": False, "implantSerial": "none"},
+      "referral": {"source": "WORKPLACE"},
+      "staff": {"audiologists": ["au1", "au2"], "leads": ["cl1", "cl2"], "admins": ["ad1"], "students": ["st1"], "physicians": ["ph1"],
+                "absent": [], "suspended": []},
+      "coi": {"declared": []},
+      "training": {"cerumen": ["au1", "au2"]},
+      "stock": {"serials": ["ha-77120", "ha-77121"]},
+      "prices": {"assessmentCents": 45000, "hearingAidCents": 1250000, "mappingCents": 60000},
+      "policy": {"remToleranceDb": 5, "followUpMinutes": 20160, "maxFits": 3},
+      "booth": {"calDueAt": 1000000}}
+AI2 = init_of(AI, referral__source="GP", case__id="ep-3310")
+AI3 = init_of(AI, referral__source="SELF", patient__implanted=True, patient__implantSerial="ci-5531", case__id="ep-3321")
+AOPEN = lambda by="au1": E("AU01", None, None, None, by)
+ACONS = lambda research=True, share=True, by="pt1": E("AU02", {"research": research, "share": share}, ["consent_form"], None, by)
+ASCREEN = lambda result="REFER", noise=92.0, by="au1": E("AU03", {"result": result, "noiseDbA": noise, "programmeRef": "HC-2026-11 bottling plant hearing conservation day; noise survey line 3"}, None, None, by)
+AOTO = lambda result="CERUMEN", flag=False, by="au1": E("AU04", {"result": result, "redFlag": flag}, ["otoscopy_record"], None, by)
+ACLEAN = lambda by="au1": E("AU05", None, ["procedure_record"], None, by)
+ATEST = lambda r=55, l=50, tymp="NORMAL", bal="NOT_TESTED", by="au1": E("AU06", {"ptaR": r, "ptaL": l, "tymp": tymp, "balance": bal}, ["audiogram"], None, by)
+ASTUD = lambda student="st1", by="au1": E("AU07", {"studentId": student}, ["supervision_record"], None, by)
+ADIAG = lambda typ="SENSORINEURAL", deg="MODERATE", asym=False, vest=False, by="au1": E("AU08", {"type": typ, "degree": deg, "asymmetric": asym, "vestibular": vest}, ["diagnosis_record"], None, by)
+REFTO = {"ENT_CLINIC": "ENT clinic", "GP": "general practitioner", "CI_TEAM": "cochlear implant team", "EDUCATION": "education service"}
+AREF = lambda to="GP", urgency="ROUTINE", by="au1": E("AU09", {"to": to, "urgency": urgency}, None, (REFTO[to], "referral"), by)
+AMED = lambda decision="CLEARED", by="ph1": E("AU10", {"decision": decision}, ["medical_clearance"], None, by)
+APLAN = lambda by="au1": E("AU11", {"planRef": "TP-3302 bilateral amplification, communication strategies, 6-week review", "evidenceRef": "practice protocol HA-2 (2026 fitting guideline update course)"}, None, None, by)
+AREC = lambda device="HEARING_AID", price=1250000, by="au1": E("AU12", {"device": device, "priceCents": price}, None, None, by)
+ABUY = lambda by="pt1": E("AU13", None, ["purchase_agreement"], None, by)
+AFIT = lambda serial="ha-77120", by="au1": E("AU14", {"serialNo": serial, "programRef": "NAL-NL2 first fit, program 1 general"}, ["fitting_record"], None, by)
+AVER = lambda result="PASS", err=3, by="au1": E("AU15", {"result": result, "errorDb": err}, ["verification_record"], None, by)
+AUDTO = {"PATIENT_FAMILY": "patient and family", "TEACHER": "patient's teacher", "EMPLOYER": "patient's employer"}
+ACOUN = lambda audience="PATIENT_FAMILY", by="au1": E("AU16", {"audience": audience}, None, (AUDTO[audience], "communication strategies"), by)
+AFOLLOW = lambda benefit="IMPROVED", fault=False, by="au1", at=None: E("AU17", {"benefit": benefit, "deviceFault": fault}, None, None, by, at)
+AREPAIR = lambda by="au1": E("AU18", {"repairRef": "receiver tube replaced, wax guard changed"}, ["repair_record"], None, by)
+ARES = lambda by="au1": E("AU19", {"studyRef": "CHS-OUT-2026 hearing aid benefit audit"}, None, None, by)
+AINV = lambda amount=1295000, key="inv-3302", by="ad1": E("AU20", {"amountCents": amount, "invKey": key}, None, None, by)
+ARECORD = lambda by="au1": E("AU21", {"summaryRef": "episode summary ep-3302"}, None, None, by)
+AWDR = lambda by="pt1": E("AU22", None, None, None, by)
+ACLOSE = lambda outcome="COMPLETED", reason="NONE", to="pt1", by="au1": E("AU23", {"outcome": outcome, "reason": reason}, None, (to, "episode closed"), by)
+AEMG = lambda by="au1": E("AU24", None, None, ("emergency services", "patient fell during balance testing"), by)
+ACLR = lambda by="cl1": E("AU25", None, ["all_clear"], None, by)
+AABS = lambda by="au2": E("AU26", None, None, (LEAD, "case owner absent"), by)
+AHAND = lambda to="au2", by="cl1": E("AU27", {"to": to}, None, None, by)
+ACALLP = lambda by="pt1": E("AU28", None, None, ("emergency services", "patient fell during balance testing"), by)
+ACALLA = lambda by="ad1": E("AU29", None, None, ("emergency services", "patient fell during balance testing"), by)
+
+A_FULL = "S1-workplace-screen-wax-removed-tested-student-countersigned-moderate-loss-gp-letter-aid-bought-fit-fails-refit-verified-counselled-family-employer-fault-repaired-research-invoiced-completed"
+A_RED = "S2-red-flag-urgent-ent-referral-cleared-conductive-asymmetric-mild-loss-no-device-counselled-followed-up-completed"
+A_CI = "S3-implanted-patient-profound-vestibular-ent-and-implant-team-referrals-cleared-implant-programmed-verified-completed"
+A_WDR = "S4-consent-withdrawn-after-test-record-completed-cancelled"
+A_EMERG = "S5-patient-falls-in-balance-test-emergency-by-audiologist-patient-and-administrator-all-clear-device-declined-held"
+A_ABS = "S6-owner-absent-reported-handed-over-colleague-closes-held"
+
+_a1 = timed([AOPEN(), ACONS(), ASCREEN(), AOTO(), ACLEAN(), ATEST(), ASTUD(), ADIAG(), AREF(), APLAN(), AREC(), ABUY(), AFIT(), AVER("FAIL", 8),
+             AFIT(), AVER(), ACOUN(), ACOUN("EMPLOYER"), AFOLLOW("IMPROVED", True, at=30000), AREPAIR(), AFOLLOW(at=60000), ARES(), AINV(),
+             ARECORD(), ACLOSE()])
+_a2 = timed([AOPEN(), ACONS(False, False), AOTO("RED_FLAG", True), AREF("ENT_CLINIC", "URGENT"), AMED(), ATEST(35, 20, "ABNORMAL"),
+             ADIAG("CONDUCTIVE", "MILD", True), APLAN(), AREC("NONE", 0), ACOUN(), AFOLLOW("UNCHANGED"), AINV(45000, "inv-3310"), ARECORD(),
+             ACLOSE()])
+_a3 = timed([AOPEN(), ACONS(False, True), AOTO("CLEAR"), ATEST(100, 95, "NORMAL", "ABNORMAL"), ADIAG("SENSORINEURAL", "PROFOUND", False, True),
+             AREF("ENT_CLINIC"), AREF("CI_TEAM"), AMED(), APLAN(), AREC("CI_MAPPING", 60000), AFIT("ci-5531"), AVER("PASS", 2), ACOUN(),
+             ACOUN("EMPLOYER"), AFOLLOW(), AINV(105000, "inv-3321"), ARECORD(), ACLOSE()])
+_a4 = timed([AOPEN(), ACONS(False, False), AOTO("CLEAR"), ATEST(30, 30), AWDR(), ARECORD(), ACLOSE("CANCELLED", "CONSENT_WITHDRAWN")])
+_a5 = timed([AOPEN(), ACONS(), AOTO("CLEAR"), ATEST(45, 40, "NORMAL", "ABNORMAL"), AEMG(), ACALLP(), ACALLA(), ACLR(),
+             ADIAG("SENSORINEURAL", "MODERATE", False, True), APLAN(), AREC(), ACLOSE("HELD", "DEVICE_DECLINED")])
+_a6 = timed([AOPEN(), AABS(), AHAND(), ACONS(), ACLOSE("HELD", "OTHER", by="au2")])
+
+AUX["scenarios"] = [
+ (A_FULL, None, None, AI, _a1,
+  [(1, {"consent.assessment": True, "consent.share": True}), (4, {"otoscopy.result": "CLEAR"}), (7, {"diag.degree": "MODERATE", "diag.asymmetric": False}),
+   (13, {"verify.result": "FAIL", "verify.round": 1}), (15, {"verify.result": "PASS", "fit.round": 2}), (18, {"followup.fault": True}),
+   (19, {"followup.fault": False, "repair.count": 1}), (22, {"invoice.amountCents": 1295000})],
+  dict(CLOSED, **{"case.outcome": "COMPLETED", "counsel.done": ["PATIENT_FAMILY", "EMPLOYER"], "followup.count": 2, "research.deidentified": True,
+                  "fit.serial": "ha-77120", "test.countersigned": True}),
+  [("general practitioner", "referral"), ("patient and family", "communication strategies"), ("patient's employer", "communication strategies"),
+   ("pt1", "episode closed")]),
+ (A_RED, None, None, AI2, _a2,
+  [(2, {"otoscopy.redFlag": True}), (3, {"referral.urgency": "URGENT"}), (4, {"medical.decision": "CLEARED"}),
+   (6, {"diag.type": "CONDUCTIVE", "diag.asymmetric": True}), (8, {"rec.device": "NONE"})],
+  dict(CLOSED, **{"case.outcome": "COMPLETED", "invoice.amountCents": 45000, "referral.log": ["ENT_CLINIC"]}),
+  [("ENT clinic", "referral"), ("pt1", "episode closed")]),
+ (A_CI, None, None, AI3, _a3,
+  [(4, {"diag.degree": "PROFOUND", "diag.vestibular": True}), (6, {"referral.log": ["ENT_CLINIC", "CI_TEAM"]}), (10, {"fit.serial": "ci-5531"}),
+   (11, {"verify.result": "PASS"})],
+  dict(CLOSED, **{"case.outcome": "COMPLETED", "invoice.amountCents": 105000}),
+  [("ENT clinic", "referral"), ("cochlear implant team", "referral"), ("patient's employer", "communication strategies"), ("pt1", "episode closed")]),
+ (A_WDR, None, None, AI2, _a4,
+  [(4, {"consent.withdrawn": True})], dict(CLOSED, **{"case.outcome": "CANCELLED", "record.state": "COMPLETE"}), [("pt1", "episode closed")]),
+ (A_EMERG, None, None, AI2, _a5,
+  [(4, {"emergency.active": True}), (7, {"emergency.active": False, "emergency.allClearNo": 3})],
+  dict(CLOSED, **{"case.outcome": "HELD", "case.heldReason": "DEVICE_DECLINED", "emergency.callLog.callers": ["au1", "pt1", "ad1"]}),
+  [("emergency services", "patient fell during balance testing")]),
+ (A_ABS, None, None, AI2, _a6,
+  [(1, {"case.absentOwner": "au1"}), (2, {"case.owner": "au2"})], dict(CLOSED, **{"case.outcome": "HELD", "case.closedBy": "au2"}),
+  [(LEAD, "case owner absent")]),
+]
+
+# ---- AU negatives ----
+AUX["negatives"] = []
+an = lambda nid, base, k, mut, cls=None, forbid=None: neg(AUX, nid, base, k, mut, cls, forbid)
+ak = lambda sid, op, n=0: k_of(AUX, sid, op, n)
+a1 = lambda op, n=0: ak(A_FULL, op, n)
+a2 = lambda op, n=0: ak(A_RED, op, n)
+a3 = lambda op, n=0: ak(A_CI, op, n)
+a4 = lambda op, n=0: ak(A_WDR, op, n)
+a5 = lambda op, n=0: ak(A_EMERG, op, n)
+aat = lambda sid, op, n=0: scen(AUX, sid)[4][ak(sid, op, n)][5]
+for nid, init in [("case-id-blank", {"case.id": ""}), ("patient-missing", {"patient.id": DROP}), ("guardian-blank", {"patient.guardian": ""}),
+                  ("patient-is-an-audiologist (self-treatment)", {"staff.audiologists": ["au1", "au2", "pt1"]}),
+                  ("patient-is-a-physician", {"staff.physicians": ["ph1", "pt1"]}), ("source-unknown", {"referral.source": "WEBSITE"}),
+                  ("implanted-as-text", {"patient.implanted": "no"}), ("serial-blank", {"patient.implantSerial": ""}),
+                  ("audiologists-as-text", {"staff.audiologists": "au1 au2"}), ("leads-empty", {"staff.leads": []}),
+                  ("admins-of-numbers", {"staff.admins": [1]}), ("physicians-empty", {"staff.physicians": []}),
+                  ("students-as-text", {"staff.students": "st1"}), ("absent-as-text", {"staff.absent": "au9"}),
+                  ("suspended-as-text", {"staff.suspended": "au9"}), ("conflicts-as-text", {"coi.declared": "au2"}),
+                  ("cerumen-list-as-text", {"training.cerumen": "au1"}), ("stock-empty", {"stock.serials": []}),
+                  ("fee-negative", {"prices.assessmentCents": -1}), ("aid-price-as-text", {"prices.hearingAidCents": "1250000"}),
+                  ("mapping-price-missing", {"prices.mappingCents": DROP}), ("tolerance-zero", {"policy.remToleranceDb": 0}),
+                  ("tolerance-absurd", {"policy.remToleranceDb": 99}), ("follow-up-interval-zero", {"policy.followUpMinutes": 0}),
+                  ("fits-absurd", {"policy.maxFits": 50}), ("calibration-missing", {"booth.calDueAt": DROP}),
+                  ("consent-carried-in", {"consent.assessment": True}), ("test-carried-in", {"test.done": True}),
+                  ("diagnosis-carried-in", {"diag.type": "NORMAL"}), ("clearance-carried-in", {"medical.decision": "CLEARED"}),
+                  ("purchase-carried-in", {"purchase.state": "AGREED"}), ("verified-carried-in", {"verify.result": "PASS"}),
+                  ("invoice-carried-in", {"invoice.state": "ISSUED"}), ("record-carried-in", {"record.state": "COMPLETE"}),
+                  ("emergency-active-without-call", {"emergency.active": True})]:
+    an(f"N-AU-AU01-setup-{nid}", A_FULL, 0, {"init": init}, "GUARD")
+an("N-AU-AU01-opened-by-unrostered-audiologist", A_FULL, 0, {"by": "au9"}, "GUARD")
+an("N-AU-AU01-opened-by-absent-audiologist", A_FULL, 0, {"init": {"staff.absent": ["au1"]}}, "GUARD")
+an("N-AU-AU01-opened-by-suspended-audiologist", A_FULL, 0, {"init": {"staff.suspended": ["au1"]}}, "GUARD")
+an("N-AU-AU01-opened-by-conflicted-audiologist (self-dealing)", A_FULL, 0, {"init": {"coi.declared": ["au1"]}}, "GUARD")
+an("N-AU-AU01-opened-by-administrator", A_FULL, 0, {"by": "ad1"}, "ACTOR")
+an("N-AU-AU02-consent-by-another-patient", A_FULL, a1("AU02"), {"by": "pt2", "att": {"consent_form": {"by": "pt2"}}}, "GUARD")
+an("N-AU-AU02-consent-typed-by-audiologist", A_FULL, a1("AU02"), {"by": "au1", "att": {"consent_form": {"by": "au1"}}}, "ACTOR")
+an("N-AU-AU02-consent-unsigned", A_FULL, a1("AU02"), {"att": {"consent_form": None}}, "ATTEST")
+an("N-AU-AU02-consent-bound-to-another-patient", A_FULL, a1("AU02"), {"att": {"consent_form": {"bind": {"case.id": "ep-3302", "case.patient": "pt2"}}}}, "ATTEST")
+an("N-AU-AU03-screening-before-consent", A_FULL, a1("AU02"), {"event": ASCREEN()}, "GUARD")
+an("N-AU-AU03-screening-record-on-a-gp-referral", A_RED, a2("AU04"), {"event": ASCREEN()}, "GUARD")
+an("N-AU-AU04-otoscopy-before-consent", A_FULL, a1("AU02"), {"event": AOTO()}, "GUARD")
+an("N-AU-AU04-red-flag-hidden", A_RED, a2("AU04"), {"params": {"redFlag": False}}, "GUARD")
+an("N-AU-AU04-otoscopy-unsigned", A_FULL, a1("AU04"), {"att": {"otoscopy_record": None}}, "ATTEST")
+an("N-AU-AU04-otoscopy-by-colleague", A_FULL, a1("AU04"), {"by": "au2", "att": {"otoscopy_record": {"by": "au2"}}}, "GUARD")
+an("N-AU-AU05-cleaning-by-untrained-audiologist", A_FULL, a1("AU05"), {"init": {"training.cerumen": ["au2"]}}, "GUARD")
+an("N-AU-AU05-cleaning-on-red-flag", A_RED, a2("AU09"), {"event": ACLEAN()}, "GUARD")
+an("N-AU-AU05-cleaning-unsigned", A_FULL, a1("AU05"), {"att": {"procedure_record": None}}, "ATTEST")
+an("N-AU-AU05-cleaning-during-emergency", A_FULL, a1("AU05"), {"insert": AEMG("au2")}, "GUARD")
+an("N-AU-AU06-test-with-wax-in-canal", A_FULL, a1("AU05"), {"event": ATEST()}, "GUARD")
+an("N-AU-AU06-test-on-red-flag-before-clearance", A_RED, a2("AU09"), {"event": ATEST(35, 20, "ABNORMAL")}, "GUARD")
+an("N-AU-AU06-test-in-uncalibrated-booth", A_FULL, a1("AU06"), {"init": {"booth.calDueAt": 3}}, "GUARD")
+an("N-AU-AU06-test-unsigned", A_FULL, a1("AU06"), {"att": {"audiogram": None}}, "ATTEST")
+an("N-AU-AU06-test-after-withdrawal", A_WDR, a4("AU06"), {"insert": AWDR()}, "GUARD")
+an("N-AU-AU06-test-twice", A_FULL, a1("AU07"), {"event": ATEST()}, "REPEAT")
+an("N-AU-AU07-countersign-unlisted-student", A_FULL, a1("AU07"), {"params": {"studentId": "st9"}}, "GUARD")
+an("N-AU-AU07-countersign-unsigned", A_FULL, a1("AU07"), {"att": {"supervision_record": None}}, "ATTEST")
+an("N-AU-AU08-degree-below-audiogram", A_FULL, a1("AU08"), {"params": {"degree": "MILD"}}, "GUARD")
+an("N-AU-AU08-normal-with-loss", A_FULL, a1("AU08"), {"params": {"type": "NORMAL"}}, "GUARD")
+an("N-AU-AU08-conductive-with-normal-tympanometry", A_FULL, a1("AU08"), {"params": {"type": "CONDUCTIVE"}}, "GUARD")
+an("N-AU-AU08-asymmetry-hidden", A_RED, a2("AU08"), {"params": {"asymmetric": False}}, "GUARD")
+an("N-AU-AU08-vestibular-finding-hidden", A_CI, a3("AU08"), {"params": {"vestibular": False}}, "GUARD")
+an("N-AU-AU08-diagnosis-unsigned", A_FULL, a1("AU08"), {"att": {"diagnosis_record": None}}, "ATTEST")
+an("N-AU-AU08-diagnosis-before-test", A_FULL, a1("AU06"), {"event": ADIAG()}, "GUARD")
+an("N-AU-AU09-education-referral-without-sharing-consent", A_RED, a2("AU11"), {"event": AREF("EDUCATION")}, "GUARD")
+an("N-AU-AU09-ent-referral-without-indication", A_FULL, a1("AU09"), {"event": AREF("ENT_CLINIC")}, "GUARD")
+an("N-AU-AU09-implant-team-without-profound-loss", A_FULL, a1("AU09"), {"event": AREF("CI_TEAM")}, "GUARD")
+an("N-AU-AU09-urgent-without-red-flag", A_FULL, a1("AU09"), {"params": {"urgency": "URGENT"}}, "GUARD")
+an("N-AU-AU09-same-destination-twice", A_CI, a3("AU09", 1), {"event": AREF("ENT_CLINIC")}, "GUARD")
+an("N-AU-AU09-silent-referral", A_FULL, a1("AU09"), {"event": E("AU09", {"to": "GP", "urgency": "ROUTINE"}, None, None, "au1", aat(A_FULL, "AU09"))}, "COMM")
+an("N-AU-AU09-referral-to-unbounded-recipient", A_FULL, a1("AU09"), {"event": E("AU09", {"to": "GP", "urgency": "ROUTINE"}, None, ("patient's employer", "referral"), "au1", aat(A_FULL, "AU09"))}, "COMM")
+an("N-AU-AU10-clearance-by-unlisted-physician", A_RED, a2("AU10"), {"by": "ph9", "att": {"medical_clearance": {"by": "ph9"}}}, "GUARD")
+an("N-AU-AU10-clearance-by-audiologist", A_RED, a2("AU10"), {"by": "au1", "att": {"medical_clearance": {"by": "au1"}}}, "ACTOR")
+an("N-AU-AU10-clearance-without-referral", A_RED, a2("AU09"), {"event": AMED()}, "GUARD")
+an("N-AU-AU10-clearance-unsigned", A_RED, a2("AU10"), {"att": {"medical_clearance": None}}, "ATTEST")
+an("N-AU-AU11-plan-before-diagnosis", A_FULL, a1("AU08"), {"event": APLAN()}, "GUARD")
+an("N-AU-AU12-implant-programming-without-implant", A_RED, a2("AU12"), {"params": {"device": "CI_MAPPING", "priceCents": 60000}}, "GUARD")
+an("N-AU-AU12-price-above-list", A_FULL, a1("AU12"), {"params": {"priceCents": 1400000}}, "GUARD")
+an("N-AU-AU12-no-device-for-moderate-loss", A_FULL, a1("AU12"), {"params": {"device": "NONE", "priceCents": 0}}, "GUARD")
+an("N-AU-AU12-implant-referral-for-moderate-loss", A_FULL, a1("AU12"), {"params": {"device": "CI_REFERRAL", "priceCents": 0}}, "GUARD")
+an("N-AU-AU13-purchase-by-another-patient", A_FULL, a1("AU13"), {"by": "pt2", "att": {"purchase_agreement": {"by": "pt2"}}}, "GUARD")
+an("N-AU-AU13-purchase-unsigned", A_FULL, a1("AU13"), {"att": {"purchase_agreement": None}}, "ATTEST")
+an("N-AU-AU13-purchase-bound-to-another-price", A_FULL, a1("AU13"), {"att": {"purchase_agreement": {"bind": {"case.id": "ep-3302", "rec.priceCents": 900000}}}}, "ATTEST")
+an("N-AU-AU14-fit-without-purchase", A_FULL, a1("AU13"), {"event": AFIT()}, "GUARD")
+an("N-AU-AU14-fit-serial-not-in-stock", A_FULL, a1("AU14"), {"params": {"serialNo": "ha-99999"}}, "GUARD")
+an("N-AU-AU14-refit-another-device", A_FULL, a1("AU14", 1), {"params": {"serialNo": "ha-77121"}}, "GUARD")
+an("N-AU-AU14-refit-before-verification", A_FULL, a1("AU15"), {"event": AFIT()}, "GUARD")
+an("N-AU-AU14-refit-after-pass", A_FULL, a1("AU16"), {"event": AFIT()}, "GUARD")
+an("N-AU-AU14-program-another-implant", A_CI, a3("AU14"), {"params": {"serialNo": "ci-9999"}}, "GUARD")
+an("N-AU-AU14-fit-with-medical-indication-not-cleared", A_CI, a3("AU14"), {"before": {a3("AU10"): {"params": {"decision": "NOT_CLEARED"}}}}, "GUARD")
+an("N-AU-AU14-fit-unsigned", A_FULL, a1("AU14"), {"att": {"fitting_record": None}}, "ATTEST")
+an("N-AU-AU14-fit-bound-to-earlier-round", A_FULL, a1("AU14", 1), {"att": {"fitting_record": {"bind": {"case.id": "ep-3302", "case.patient": "pt1", "fit.round": 0}}}}, "ATTEST")
+an("N-AU-AU14-fit-during-emergency", A_FULL, a1("AU14"), {"insert": AEMG("au2")}, "GUARD")
+an("N-AU-AU15-pass-outside-tolerance", A_FULL, a1("AU15", 1), {"params": {"errorDb": 6}}, "GUARD")
+an("N-AU-AU15-fail-within-tolerance", A_FULL, a1("AU15"), {"params": {"errorDb": 4}}, "GUARD")
+an("N-AU-AU15-verify-twice-same-round", A_FULL, a1("AU14", 1), {"event": AVER()}, "GUARD")
+an("N-AU-AU15-verification-unsigned", A_FULL, a1("AU15"), {"att": {"verification_record": None}}, "ATTEST")
+an("N-AU-AU16-employer-counselled-without-sharing-consent", A_RED, a2("AU16"), {"event": ACOUN("EMPLOYER")}, "GUARD")
+an("N-AU-AU16-counselled-twice-same-audience", A_FULL, a1("AU16", 1), {"event": ACOUN()}, "GUARD")
+an("N-AU-AU16-counselling-before-diagnosis", A_FULL, a1("AU08"), {"event": ACOUN()}, "GUARD")
+an("N-AU-AU17-follow-up-before-verified-fit", A_FULL, a1("AU15"), {"event": AFOLLOW(at=aat(A_FULL, "AU15"))}, "GUARD")
+an("N-AU-AU17-follow-up-too-soon", A_FULL, a1("AU17", 1), {"event": AFOLLOW(at=40000)}, "GUARD")
+an("N-AU-AU17-follow-up-with-fault-unrepaired", A_FULL, a1("AU18"), {"event": AFOLLOW(at=60000)}, "GUARD")
+an("N-AU-AU17-fault-on-no-device", A_RED, a2("AU17"), {"params": {"deviceFault": True}}, "GUARD")
+an("N-AU-AU18-repair-without-fault", A_FULL, a1("AU17"), {"event": AREPAIR()}, "GUARD")
+an("N-AU-AU18-repair-unsigned", A_FULL, a1("AU18"), {"att": {"repair_record": None}}, "ATTEST")
+an("N-AU-AU19-research-without-consent", A_RED, a2("AU20"), {"event": ARES()}, "GUARD")
+an("N-AU-AU19-research-before-follow-up", A_FULL, a1("AU17"), {"event": ARES()}, "GUARD")
+an("N-AU-AU20-invoice-over-fee-plus-list-price", A_FULL, a1("AU20"), {"params": {"amountCents": 1300000}}, "GUARD")
+an("N-AU-AU20-invoice-by-audiologist", A_FULL, a1("AU20"), {"by": "au1"}, "ACTOR")
+an("N-AU-AU20-invoice-before-verified-fit", A_FULL, a1("AU14"), {"event": AINV()}, "GUARD")
+an("N-AU-AU20-invoice-twice", A_FULL, a1("AU21"), {"event": AINV(key="inv-3302b")}, "REPEAT")
+an("N-AU-AU20-invoice-by-absent-administrator", A_FULL, a1("AU20"), {"init": {"staff.absent": ["ad1"]}}, "GUARD")
+an("N-AU-AU21-record-before-diagnosis", A_FULL, a1("AU08"), {"event": ARECORD()}, "GUARD")
+an("N-AU-AU22-withdrawal-by-another-patient", A_WDR, a4("AU22"), {"by": "pt2"}, "GUARD")
+an("N-AU-AU22-withdrawal-by-audiologist", A_WDR, a4("AU22"), {"by": "au1"}, "ACTOR")
+an("N-AU-AU23-completed-without-invoice", A_FULL, a1("AU20"), {"event": ACLOSE()}, "GUARD")
+an("N-AU-AU23-completed-without-follow-up", A_RED, a2("AU17"), {"event": ACLOSE()}, "GUARD")
+an("N-AU-AU23-completed-after-withdrawal", A_WDR, a4("AU23"), {"params": {"outcome": "COMPLETED", "reason": "NONE"}}, "GUARD")
+an("N-AU-AU23-cancelled-without-withdrawal", A_EMERG, a5("AU23"), {"params": {"outcome": "CANCELLED", "reason": "CONSENT_WITHDRAWN"}}, "GUARD")
+an("N-AU-AU23-held-without-reason", A_EMERG, a5("AU23"), {"params": {"reason": "NONE"}}, "GUARD")
+an("N-AU-AU23-close-during-emergency", A_EMERG, a5("AU25"), {"event": ACLOSE("HELD", "OTHER")}, "GUARD")
+an("N-AU-AU23-close-sent-to-another-patient", A_EMERG, a5("AU23"), {"event": ACLOSE("HELD", "DEVICE_DECLINED", to="pt2")}, "COMM")
+an("N-AU-AU23-close-by-colleague", A_EMERG, a5("AU23"), {"by": "au2"}, "GUARD")
+an("N-AU-AU25-all-clear-by-audiologist", A_EMERG, a5("AU25"), {"by": "au2", "att": {"all_clear": {"by": "au2"}}}, "ACTOR")
+an("N-AU-AU25-all-clear-unsigned", A_EMERG, a5("AU25"), {"att": {"all_clear": None}}, "ATTEST")
+an("N-AU-AU26-owner-reports-self-absent", A_ABS, ak(A_ABS, "AU26"), {"by": "au1"}, "GUARD")
+an("N-AU-AU27-handover-to-unrostered", A_ABS, ak(A_ABS, "AU27"), {"params": {"to": "au9"}}, "GUARD")
+for _op, _who, _f in (("AU24", "au2", AEMG), ("AU28", "pt1", ACALLP), ("AU29", "ad1", ACALLA)):
+    an(f"N-AU-{_op}-after-close", A_EMERG, len(_a5), {"event": _f(_who)}, "PRE")
+    an(f"N-AU-{_op}-silent-call", A_EMERG, 0, {"event": E(_op, None, None, None, _who, 0)}, "COMM")
+    an(f"N-AU-{_op}-call-to-another-recipient", A_EMERG, 0, {"event": E(_op, None, None, (LEAD, "help"), _who, 0)}, "COMM")
+an("N-AU-AU27-handover-by-audiologist", A_ABS, ak(A_ABS, "AU27"), {"by": "au2"}, "ACTOR")
+an("N-AU-AU27-reported-owner-acts-before-handover", A_ABS, ak(A_ABS, "AU27"), {"event": ACLOSE("HELD", "OTHER", by="au1")}, "GUARD")
+
+
+# ===================================================================== mechanism, breadth, post-close duties, build
+BREADTH = {
+ "49-9062.00": {"decision": "LC-D69f", "onetCode": "49-9062.00", "reversedIn": None,
+                "whyNow": "Med Domain rents, services and recalls medical equipment (LC-D57 CAP-RECALL-AND-MAINTENANCE-CADENCE); never admitted to breadth and never reversed; LC-D69f admits it with this depth record, reviewed by the same two keys"},
+ "29-1181.00": {"decision": "LC-D69f", "onetCode": "29-1181.00", "reversedIn": None,
+                "whyNow": "CHS is an audiology and hearing-device practice (LC-D57a wave 1) and no CHS job holds a certificate; never admitted to breadth and never reversed; LC-D69f admits it with this depth record, reviewed by the same two keys"}}
+POST_CLOSE = {}
+HUMAN_JUDGEMENT = {"negotiate", "recommend", "plan", "review", "investigate", "inspect", "compare", "identify", "repair", "constrain",
+                   "interpret", "classify", "measure", "refer", "consent", "revoke"}
+SAFETY_ACTS = {"MR31"}  # the device incident (vigilance) report is a human safety act: M12
+
+
+def mechanism(o):
+    """LC-D53c / EG-008: tools/mechanism_map.py's deterministic classifier; every manual human act that is attested, physical or a
+    judgement (recommend, review, inspect, interpret, measure...) is M12 (human); nothing is M11."""
+    import mechanism_map
+    m, acct, just = mechanism_map.classify_wp8_operation(o["verb"], o.get("object", ""), o.get("actor", ""))
+    manual = (o.get("automation") or {}).get("act") == "MANUAL" and not str(o.get("actor", "")).startswith("KEY")
+    if manual and (o.get("humanAttestation") or o["verb"] in HUMAN_JUDGEMENT or o["verb"] == "escalate" or o["id"] in SAFETY_ACTS):
+        m, just = "MECH:M12", None
+    if m == "MECH:M11":
+        m, just = "MECH:M12", None
+    return m, just
+
+
+SPECS = [MRX, AUX]
+
+
+def write(D, out, ts):
+    import hashlib, json, re
+    import kwm_build
+    recs, facts = [], []
+    for s in SPECS:
+        r, f = kwm_build.build_record(D, s)
+        r["depth"]["model"] = "KEYFLOW Work Model v0 (LC-D15), engine kwm-engine-v2.18"
+        for o in r["depth"]["operations"]:
+            m, just = mechanism(o)
+            o["mechanism"] = m
+            if just:
+                o["llmJustification"] = just
+            if o["id"] in POST_CLOSE:
+                o["postCloseDuty"] = {"reason": POST_CLOSE[o["id"]]}
+        r["depth"]["lintWaivers"] = s.get("lintWaivers") or []
+        if s.get("corpusWaivers"):
+            r["depth"]["corpusWaivers"] = s["corpusWaivers"]
+        if s.get("reviewLintAccepted"):
+            r["depth"]["reviewLintAccepted"] = s["reviewLintAccepted"]
+        r["depth"]["breadthAdmission"] = BREADTH[r["occupationId"]]
+        recs.append(r); facts.append(f)
+    payload = {"schema": "peopleworks.atlas.dossier-batch.v2-depth", "batchId": BATCH, "workerName": "Claude", "timestampUtc": ts,
+               "stage": "DEPTH_DRAFT_PENDING_INDEPENDENT_DEPTH_REVIEW",
+               "authority": "LC-D14, LC-D15, LC-D16; LC-D69e depth reopen (decisions/CL-OWNER-DECISION-20261223-D69-r1.json, scope "
+                            "scope/CL-DEPTH-REOPEN-D69-r1.json batch D307, Med Domain and CHS pilots); LC-D69f breadth admission for "
+                            "49-9062.00 and 29-1181.00 (never admitted, never reversed; reversedIn null); LC-D31c core first version; "
+                            "LC-D36 two-key all-Claude program; LC-D53c mechanisms; first depth version of both codes (lean only before)",
+               "parentReceiptSha256": None, "exactIdList": [r["occupationId"] for r in recs],
+               "sourceComponentHashesVerified": {"db_31_0_csv.zip": kwm_build.ARCH},
+               "truthBoundaries": "Source-backed: tasks, ratings, DWAs, skills, knowledge, software. PROPOSED: journey, operations, states, scenarios, records, measures, automation levels, mechanisms.",
+               "records": recs}
+    s = json.dumps(payload, indent=1, ensure_ascii=False) + "\n"
+    open(out, "w").write(s)
+    sx = {"schema": "peopleworks.atlas.source-extract.v2", "extractOf": BATCH, "occupations": {}}
+    for f in facts:
+        tmp = out + ".tmp"
+        f.srcx(BATCH, tmp)
+        sx["occupations"][f.c] = json.load(open(tmp))
+        os.remove(tmp)
+    so = re.sub(r"-(r\d+)\.json$", r"-SRCX-\1.json", out)
+    if so == out:  # LESSON: the rebuild accepts any output file name
+        so = re.sub(r"(\.json)?$", "", out, count=1) + "-SRCX.json"
+    t = json.dumps(sx, indent=1, ensure_ascii=False) + "\n"
+    open(so, "w").write(t)
+    return so, hashlib.sha256(s.encode()).hexdigest(), hashlib.sha256(t.encode()).hexdigest()
+
+
+if __name__ == "__main__":
+    D, OUT = sys.argv[1], sys.argv[2]
+    for s in SPECS:
+        assert len(s["ops"]) <= 40, (s["code"], len(s["ops"]))
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # the real build time (D13/D14 gate)
+    so, h1, h2 = write(D, OUT, ts)
+    print("payload", OUT, h1)
+    print("srcx   ", so, h2)
+    print("timestampUtc", ts, {s["code"]: len(s["ops"]) for s in SPECS},
+          {s["code"]: sum(1 for x in s["negatives"]) for s in SPECS})

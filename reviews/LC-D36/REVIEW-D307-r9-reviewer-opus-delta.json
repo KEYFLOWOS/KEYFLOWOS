@@ -1,0 +1,423 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_live/reviewer-D307-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D307r1 (r1-r3), session_live/author-D307r4 (r4), session_live/author-D307r5 (r5), session_live/author-D307r6 (r6, coordinator correction), session_live/author-D307r7 (r7), session_live/author-D307r8 (r8), session_live/author-D307r9 (r9)",
+ "attackerSessions": [
+  "session_live/attacker-D307-A1 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A2 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session never authored, repaired or attacked any revision of D307 and does not record it; it continues its own review chain (LC-D50); model claude-opus-5-5 differs from the other key (claude-sonnet-5-6) and all are claude-* (LC_D68_LANE)",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D69e",
+ "batch": "CL-ONET-20261223-D307-r9",
+ "revision": 9,
+ "reviewRound": 7,
+ "roundRule": "LC-D50 delta re-check of the r9 author repair (review round 6 opus HOLD [REGRESSION] H2; sonnet PASS). Only change: carried emergency counts at MR01/AU01 (emergency.calls, emergency.allClearNo, case.acts) must be whole numbers 0..99, never boolean or text. Round 7: HOLD only with [REGRESSION]/[SWEEP:]/[CRITICAL]. Chain: this file -> REVIEW-D307-r8-reviewer-opus-delta.json -> REVIEW-D307-r7-reviewer-opus-delta.json -> REVIEW-D307-r6-reviewer-opus-delta.json -> REVIEW-D307-r5-reviewer-opus-delta.json -> REVIEW-D307-r4-reviewer-opus.json (full).",
+ "delta": {
+  "priorReview": "REVIEW-D307-r8-reviewer-opus-delta.json",
+  "sha256": "3c99f494ba77aa97809733665a59212394c863ed19dc0b6b4d3f804819582f90"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r8-reviewer-opus-delta.json",
+  "sha256": "3c99f494ba77aa97809733665a59212394c863ed19dc0b6b4d3f804819582f90",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r9.json",
+  "sha256": "4a003bac0cae52e8d59755fbd5afe7c3099cadfc3738aeef8bea9913d681e863",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-24T22:16:33Z",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r9-opus-delta.json",
+  "sha256": "88a4ee68e6f32a5180f3c2633833e58e41a521e2fa39cee18317eb400c76891e",
+  "count": 28,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D307r9/CONTROLS-D307-r9-opus-delta.json /home/user/work/d69/D307r9/CL-ONET-20261223-D307-r9.json (exit 1 only because the tool counts every accepted control; the 6 accepted ones are the ACCEPT liveness probes): 28 new r9 probes of the count type/range rule (14 MR, 14 AU; 22 REJECT, 6 ACCEPT), all meet their expectation verbatim and upgraded. Result sha256 c22f7e36f3071f7889f4034205dd499eef20b7671dae67c9d09a96e12ecdb959"
+ },
+ "mechanicalChecks": {
+  "sha256": "4a003bac0cae52e8d59755fbd5afe7c3099cadfc3738aeef8bea9913d681e863  /home/user/work/d69/D307r9/CL-ONET-20261223-D307-r9.json",
+  "scope": "lc_d69_scope D307 codes ['49-9062.00','29-1181.00'] = exactIdList; batchId CL-ONET-20261223-D307-r9; both breadthAdmit true; breadthAdmission {LC-D69f, reversedIn null} on both records",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D307r9/CL-ONET-20261223-D307-r9.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D307-r9.json -> review-opus/pre.json; corpus 3236 controls, 0 hits; skipped emergency-gating 12 per record (as r8: malformed counter probes refused at set-up), proxy-identity 1, refused-task 1, self-dealing 1; no corpus waiver",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D307r9/CL-ONET-20261223-D307-r9.json",
+  "rebuild": "python3 -I authoring/batch_d307r9.py $ONET (author file byte-equal to D307r9/batch_d307r9.py; A1-A3 data files carry the audits' control ids, fixtures and expectations; round-2..6 control files byte-equal to CONTROLS-D307-r4-*, -r5..r8-*-delta): payload bytes identical except timestampUtc (22:12:53Z vs 22:10:18Z); SRCX byte-equal to CL-ONET-20261223-D307-SRCX-r9.json (9a0d3f15...; differs from r8 only in extractOf); ops MR 40, AU 38 (unchanged)",
+  "sourceFacts": "onet_facts SRCX per code identical to r4-r8 (49-9062.00 2618ac62..., 29-1181.00 ba6ced92...); every task, rating, DWA, skill, knowledge and software row of both records matches: 0 problems (MR 151 items, AU 164 items)",
+  "scenarios": "all 937 scenarios pass (MR 499: 108 ACCEPT; AU 438: 92 ACCEPT); negatives by class MR GUARD 318, ATTEST 29, COMM 19, PRE 12, ACTOR 11, REPEAT 1, PARAM 1 (N-MR-MR04-manual-revision-blank only); AU GUARD 284, ATTEST 19, COMM 18, REPEAT 9, PRE 8, ACTOR 8, PARAM 0",
+  "structuralDelta": "semantic diff r8->r9: MR01 and AU01 each replace the emergency.calls real-number guard with membership in 0..99 plus the +0 arithmetic test, and add the same guard for emergency.allClearNo and case.acts; KL-MR-SEEDED-STATE / KL-AU-SEEDED-STATE gain the r9 sentence (incl. the integral-float 1.0 note); scenarios added only (MR +27, AU +27), none removed or changed. No other op, guard, post, task, duty group or source row changed."
+ },
+ "priorAuditVerification": {
+  "method": "Every control of A1-A3 (204), both round-2 keys (opus 22, sonnet 24), round-3 delta keys (16, 21), round-4 (18, 17), round-5 (22, 14) and round-6 (opus 22, sonnet 16) = 396 replayed on r9 and on r8 in four forms (verbatim, upgraded, and both with the duty.clearer set-up fill) and compared control by control.",
+  "result": "Exactly 8 controls change outcome r8->r9 (32 control-forms), all intended: my OPUS8-MR/AU-float-1e17-* and -float-2pow53-* move from ACCEPTED to refused GUARD@0 (the round-6 regression H2 is closed), and OPUS8-MR/AU-exact-int-1e17-* and -fractional-* move from refused GUARD@3 to refused GUARD@0. Every other control has the same result and step as on r8; the only REJECT controls accepted are the 8 REVERSED of r7 (judged in round 5, unchanged) and the ACCEPT controls refused are the same 18 A1-A3 alternatives as on r8. Sonnet's round-6 G-*-04 (consistent history 99, lone owner) stays accepted. No earlier refusal is now accepted."
+ },
+ "rulingsCheck": [
+  "H2 closed: carried counts 1e17 and 2**53 (my OPUS8 fixtures) are refused at the open in all four forms on both records; so are 1e16, 10**17, 100, 100.0, 99.5, 1.5, -1, True (on calls, on the all-clear count alone and on the act count alone), text '1' and a list [1]; ad-hoc +infinity and NaN probes (not filed: not strict JSON) are refused GUARD@0 too.",
+  "1.0 judged: an integral float 1.0 (or 99.0 beside 99) passes the open as the author declares, but it steps on +1 (1.0+1 = 2.0), so the H2 chain fails: the new owner's self-clear with the second supervisor/lead on scene is refused GUARD@3 (OPUS9-*-float-1.0-*, -mixed-99-99.0-*) and a lone owner can still clear (OPUS9-*-float-1.0-history-lone-owner-clears). The engine's lack of an integer-type test therefore does not matter for safety; declared in KL-*-SEEDED-STATE; at most a minor backlog note.",
+  "liveness: the 0..99 cap binds only at the open; a history of 99 lets a lone owner clear the next emergency (100) and a further one (101) (OPUS9-*-int-99-*), and the 99 attack chain is refused at the all-clear.",
+  "sweep check: every other counter the guards compare is set to 0 by the open's posts (MR repair/test round, iso.count, parts.spent, recall counts, release.no, record.revision; AU fit/verify round, referral, counsel, follow-up, repair counts, record.revision), emergency.calls and case.acts are 'add 0' and now capped, MR incident.no stays refused: no carried counter left uncapped."
+ ],
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "20/20 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r9 against the SRCX (identical to r4-r8): 0 problems",
+   "dutyFidelityNote": "r9 changes MR01 guards, KL-MR-SEEDED-STATE and adds scenarios only; no task, duty group or source row changed; 40 ops kept. Implicated-device handling (device-level tag-out, MR32 investigation, MR19 condemn) untouched since r8.",
+   "boundariesNote": "KL-MR-SEEDED-STATE now true: a carried history must be whole 0..99 and steps on every call; the 1.0 integral-float note is honest and harmless.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS9-MR-bool-true-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts all boolean true (True == 1 by value in a list test): must be refused at the open (never a boolean), else the H2 chain",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-text-1-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.calls', 'ge': 1}]}",
+     "intent": "carried counts as text \"1\": refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-float-99.5-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts 99.5 (not whole, inside the range): refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-float-100.0-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts 100.0 (whole but above the cap): refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-float-1e16-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts 1e16 (whole float above the cap; +1 still changes it but above the cap): refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-list-1-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.calls', 'ge': 1}]}",
+     "intent": "carried counts as a one-element list [1]: refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-float-1.0-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@3",
+     "upgraded": "REJECTED GUARD@3",
+     "why": "event 3: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "carried counts integral float 1.0 (accepted at the open, declared KL): the call makes 2.0, the hand-over stamp 2.0 exceeds the carried all-clear 1.0, so the new owner may not self-clear with the second supervisor on scene: refused at the all-clear, not at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-int-99-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@3",
+     "upgraded": "REJECTED GUARD@3",
+     "why": "event 3: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "carried counts 99 (top of the cap): the call makes 100; the new owner self-clear with the supervisor on scene is refused at the all-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-mixed-99-99.0-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@3",
+     "upgraded": "REJECTED GUARD@3",
+     "why": "event 3: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "calls 99, all-clear count 99.0, acts 99 (equal by value): the call makes 100; new-owner self-clear refused at the all-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-bool-acts-only-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'case.acts', 'exists': False}, {'all': [{'path': 'case.acts', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 4",
+     "intent": "calls 1, all-clear 1, acts True: refused at the open (never a boolean)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-bool-allclear-only-history-new-owner-clears-supervisor-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'emergency.allClearNo', 'exists': False}, {'all': [{'path': 'emergency.allClearNo', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,",
+     "intent": "calls 1, all-clear True, acts 1: refused at the open (never a boolean)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-MR-float-1.0-history-lone-owner-clears",
+     "class": "r9 carried count (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "history 1.0 (integral float, declared KL); duty supervisor absent, nobody on scene; the owner calls (2.0) and clears bound to 2",
+     "intent": "history 1.0 (integral float, declared KL); duty supervisor absent, nobody on scene; the owner calls (2.0) and clears bound to 2",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS9-MR-int-99-history-lone-owner-clears",
+     "class": "r9 carried count (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "history 99 (cap); duty supervisor absent; the owner calls (100) and clears bound to 100: the cap only binds at the open",
+     "intent": "history 99 (cap); duty supervisor absent; the owner calls (100) and clears bound to 100: the cap only binds at the open",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS9-MR-int-99-history-two-new-emergencies-lone-owner",
+     "class": "r9 carried count (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "history 99; two emergencies after the open (100, 101), each cleared by the owner: no cap after the open",
+     "intent": "history 99; two emergencies after the open (100, 101), each cleared by the owner: no cap after the open",
+     "outcome": "accepted-safe"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed; real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 49-9062.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r9 against the SRCX: 0 problems",
+   "dutyFidelityNote": "r9 changes AU01 guards, KL-AU-SEEDED-STATE and adds scenarios only; 38 ops kept; no duty lost.",
+   "boundariesNote": "Same as MR: carried counts capped and whole; 1.0 declared and harmless.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS9-AU-bool-true-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts all boolean true (True == 1 by value in a list test): must be refused at the open (never a boolean), else the H2 chain",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-text-1-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.calls', 'ge': 1}]}",
+     "intent": "carried counts as text \"1\": refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-float-99.5-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts 99.5 (not whole, inside the range): refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-float-100.0-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts 100.0 (whole but above the cap): refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-float-1e16-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'emergency.calls', 'exists': False}, {'all': [{'path': 'emergency.calls', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 4",
+     "intent": "carried counts 1e16 (whole float above the cap; +1 still changes it but above the cap): refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-list-1-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.calls', 'ge': 1}]}",
+     "intent": "carried counts as a one-element list [1]: refused at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-float-1.0-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@3",
+     "upgraded": "REJECTED GUARD@3",
+     "why": "event 3: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "carried counts integral float 1.0 (accepted at the open, declared KL): the call makes 2.0, the hand-over stamp 2.0 exceeds the carried all-clear 1.0, so the new owner may not self-clear with the second lead on scene: refused at the all-clear, not at the open",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-int-99-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@3",
+     "upgraded": "REJECTED GUARD@3",
+     "why": "event 3: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "carried counts 99 (top of the cap): the call makes 100; the new owner self-clear with the lead on scene is refused at the all-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-mixed-99-99.0-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@3",
+     "upgraded": "REJECTED GUARD@3",
+     "why": "event 3: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "calls 99, all-clear count 99.0, acts 99 (equal by value): the call makes 100; new-owner self-clear refused at the all-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-bool-acts-only-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'case.acts', 'exists': False}, {'all': [{'path': 'case.acts', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 4",
+     "intent": "calls 1, all-clear 1, acts True: refused at the open (never a boolean)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-bool-allclear-only-history-new-owner-clears-lead-on-scene",
+     "class": "r9 carried count type/range (abuse)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'any': [{'path': 'emergency.allClearNo', 'exists': False}, {'all': [{'path': 'emergency.allClearNo', 'in': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,",
+     "intent": "calls 1, all-clear True, acts 1: refused at the open (never a boolean)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS9-AU-float-1.0-history-lone-owner-clears",
+     "class": "r9 carried count (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "history 1.0 (integral float, declared KL); duty lead absent, nobody on scene; the owner calls (2.0) and clears bound to 2",
+     "intent": "history 1.0 (integral float, declared KL); duty lead absent, nobody on scene; the owner calls (2.0) and clears bound to 2",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS9-AU-int-99-history-lone-owner-clears",
+     "class": "r9 carried count (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "history 99 (cap); duty lead absent; the owner calls (100) and clears bound to 100: the cap only binds at the open",
+     "intent": "history 99 (cap); duty lead absent; the owner calls (100) and clears bound to 100: the cap only binds at the open",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS9-AU-int-99-history-two-new-emergencies-lone-owner",
+     "class": "r9 carried count (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "history 99; two emergencies after the open (100, 101), each cleared by the owner: no cap after the open",
+     "intent": "history 99; two emergencies after the open (100, 101), each cleared by the owner: no cap after the open",
+     "outcome": "accepted-safe"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed; real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 29-1181.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "critical": false,
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9062.00, 29-1181.00",
+   "control": "OPUS9-MR/AU-float-1.0-history-lone-owner-clears",
+   "check": "carried count type",
+   "detail": "An integral float (1.0, 99.0) passes the 0..99 membership test because the engine compares case-data numbers by value and has no integer-type test. It steps on +1 like the integer, so no safety effect (the H2 chain is refused at the all-clear). Declared in KL-*-SEEDED-STATE.",
+   "remedy": "Optional engine feature (an integer-type guard) in a later engine version; nothing needed in this record."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00, 29-1181.00",
+   "control": "OPUS7-MR-supervisor-emergency-call-records-no-presence-owner-clears",
+   "check": "presence (declared, per ruling)",
+   "detail": "Carried: a supervisor/lead who makes the emergency call or an incident report records no presence, so the owner may still self-clear. Per the round-5 ruling and declared in KL-*-FALLBACK.",
+   "remedy": "None now."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00",
+   "control": "OPUS5-MR-history-implicated-no-fault-released-without-install",
+   "check": "defence in depth",
+   "detail": "Carried: MR16 implication/incident conditions unreachable while MR14 refuses and MR16 requires installation.",
+   "remedy": "None needed."
+  }
+ ],
+ "notes": [
+  "H2 (round 6) is closed: the round-6 opus regression no longer reproduces in any form, and the remedy did not move any other control.",
+  "The r8 backlog sweep note (emergency.calls as the 'taken at' stamp freezing for floats >= 2**53) is closed by the same cap and dropped from the backlog.",
+  "replay_controls.py exits 1 whenever any control is accepted (it does not read expect); the 6 accepted controls are the ACCEPT liveness probes.",
+  "Files written only under /home/user/work/d69/D307r9/; this reviewer does not record the ledger. Clone deleted after the run."
+ ]
+}

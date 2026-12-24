@@ -1,0 +1,109 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D307-r7",
+ "revision": "7",
+ "reviewRound": 5,
+ "roundRule": "round 5 delta re-check (LC-D50): HOLD only on [REGRESSION], [SWEEP:] or [CRITICAL]",
+ "delta": {
+  "priorReview": "REVIEW-D307-r6-reviewer-sonnet-delta.json",
+  "sha256": "69f737fa761b0f876aa37e25e62d73799457ac7130a042c2cbdab41647520096"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r6-reviewer-sonnet-delta.json",
+  "sha256": "69f737fa761b0f876aa37e25e62d73799457ac7130a042c2cbdab41647520096",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r7.json",
+  "sha256": "29de1fdcbc11ee165910a56be54461d665c716ea14c89e6c68746bb685181b0c",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D307-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D307r7",
+ "attackerSessions": [
+  "AUDIT-A1-D307-r1 auditor",
+  "AUDIT-A2-D307-r2 auditor",
+  "AUDIT-A3-D307-r3 auditor"
+ ],
+ "independence": "Same sonnet key as round 2; never authored or attacked any D307 revision and will not record it.",
+ "timestampUtc": "2026-12-24T21:42:58Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r7-sonnet-delta.json",
+  "sha256": "1603c3739674463ba260d8cf4835daabf0763c865f093649121b0e5ce7c43ac3",
+  "count": 14,
+  "replay": "all 14 as expected on r7, including on-scene blocking after an emergency raised and cleared before the open."
+ },
+ "mechanicalChecks": {
+  "sha256sum": "29de1fdcbc11ee165910a56be54461d665c716ea14c89e6c68746bb685181b0c",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "identical apart from timestampUtc; SRCX sha256 048ffff652e2fdeb3f3bf89fa8354ef77588fc310c5693cf750a48b9017ee970"
+ },
+ "priorAuditVerification": {
+  "method": "336 controls (A1-A3 audits, both keys rounds 2-4, this round) replayed on r6 and r7, verbatim, upgraded and duty-filled.",
+  "result": "The only REJECT controls now accepted are the 8 listed as reversed by the coordinator rulings (D-MR-10, D-AU-05, E-MR-06, E-AU-06, four OPUS6 owner-clears). E-MR/AU-01..03 and both A2 all-clear fixtures accepted again. No other earlier result changed; ACCEPT controls still refused are the same as on r6."
+ },
+ "result": "PASS",
+ "holdFixes": [
+  "Round-4 [REGRESSION] fixed: the owner branch uses scalar membership and one on-scene counter; extra, reordered and split lists no longer strand a lone owner."
+ ],
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "Rebuild reproduces payload and SRCX; against r6 only the open op guards, the hand-over post, the fallback all-clear guard, scenarios and knownLimitations changed.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Lone owner clears on any order, split or superset of absence lists; refused once a supervisor/lead hand-over is recorded during the current emergency.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "F-MR-01-onscene-blocks-owner",
+    "F-MR-02-lone-owner-clears",
+    "F-MR-03-handover-before-emergency-no-block",
+    "F-MR-04-second-emergency-onscene-blocks",
+    "F-MR-05-preopen-call-cleared-then-onscene-blocks",
+    "F-MR-07-preopen-call-cleared-lone-owner",
+    "F-MR-06-preopen-call-uncleared-open-refused"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "Rebuild reproduces payload and SRCX; against r6 only the open op guards, the hand-over post, the fallback all-clear guard, scenarios and knownLimitations changed.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Lone owner clears on any order, split or superset of absence lists; refused once a supervisor/lead hand-over is recorded during the current emergency.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "F-AU-01-onscene-blocks-owner",
+    "F-AU-02-lone-owner-clears",
+    "F-AU-03-handover-before-emergency-no-block",
+    "F-AU-04-second-emergency-onscene-blocks",
+    "F-AU-05-preopen-call-cleared-then-onscene-blocks",
+    "F-AU-07-preopen-call-cleared-lone-owner",
+    "F-AU-06-preopen-call-uncleared-open-refused"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "Presence is recorded only by MR27/AU27, which changes the owner; with no other eligible repairer a supervisor cannot record presence but can give the all-clear directly. Consistent with the round-5 ruling."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

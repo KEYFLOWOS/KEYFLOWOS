@@ -1,0 +1,351 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D307-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D307-r3, then the LC-D36 two-reviewer check; this is review round 2 (first review of D307). Under LC-D50 this reviewer stays with the batch for any delta. Authority LC-D69e/f (decisions/CL-OWNER-DECISION-20261223-D69-r1.json), scope scope/CL-DEPTH-REOPEN-D69-r1.json batch D307.",
+ "priorHold": {
+  "file": "/home/user/work/d69/D307r3/AUDIT-A3-D307-r3.json",
+  "sha256": "70ced962fed969e6b5a6393f42606172a4be3553f960596468468d113310c9cc",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D307r4/CL-ONET-20261223-D307-r4.json",
+  "sha256": "6386eba2c0e9f7a5c06daf4e7e6227dd84254384a4ee33986535125d2760e14a",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D307-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D307r1 (r1-r3, as named in AUDIT-A1/A2/A3) and session_live/author-D307r4 (repair r4)",
+ "attackerSessions": [
+  "session_live/attacker-D307-A1 (AUDIT-A1-D307-r1, claude-sonnet-5-6)",
+  "session_live/attacker-D307-A2 (AUDIT-A2-D307-r2, claude-sonnet-5-6)",
+  "session_live/attacker-D307-A3 (AUDIT-A3-D307-r3, claude-sonnet-5-6)"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D307; reviewer model claude-opus-5-5 differs from the other key (session_live/reviewer-D307-r4-sonnet) and from the attackers' model; all are claude-* models (LC_D68_LANE)",
+ "timestampUtc": "2026-12-23T15:28:06Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D307r4/CONTROLS-D307-r4-opus.json",
+  "sha256": "c56af245b801ab4b1cb1d8e35519e41f1564250ebdabecc1a3445d914a526f73",
+  "count": 22,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D307r4/CONTROLS-D307-r4-opus.json /home/user/work/d69/D307r4/CL-ONET-20261223-D307-r4.json --out /home/user/work/d69/D307r4/review-opus/replay-opus.json: exit 1 (the exit counts accepted controls). 22 controls (11 MR, 11 AU): 9 REJECT controls: 8 refused verbatim and upgraded, 2 ACCEPTED = hold 2 (OPUS-MR-alternate-hands-case-back-to-reported-absent-owner, OPUS-AU-alternate-hands-case-back-to-reported-absent-owner); 13 ACCEPT (liveness) controls: 3 accepted as required (OPUS-MR-fallback-allclear-duty-supervisor-named-extra-absentee-ok, OPUS-AU-fallback-allclear-duty-lead-named-extra-absentee-ok, OPUS-AU-policy-true-fee-only-after-failed-fit-withdrawal-ok), 2 refused as declared by KL-*-FALLBACK (the absent/suspended split, minor), 8 refused GUARD@2 = hold 1. Replay result sha256 eced3c08b01d7dd50b16666626dff96c5a1f7ef39b3b37e619f76d4dc1fd1594"
+ },
+ "mechanicalChecks": {
+  "sha256": "6386eba2c0e9f7a5c06daf4e7e6227dd84254384a4ee33986535125d2760e14a  /home/user/work/d69/D307r4/CL-ONET-20261223-D307-r4.json",
+  "scope": "[[{'onetCode': '49-9062.00', 'title': 'Medical Equipment Repairers', ... 'breadthAdmit': True}, {'onetCode': '29-1181.00', 'title': 'Audiologists', ... 'breadthAdmit': True}]] = exactIdList ['49-9062.00', '29-1181.00']; batchId CL-ONET-20261223-D307-r4 matches CL-ONET-<YYYYMMDD>-D307-r<N>; neither code in scope/V1-SCOPE-EXCLUSIONS.json",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D307r4/CL-ONET-20261223-D307-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D307-r4.json -> /home/user/work/d69/D307r4/review-opus/pre.json; skipped critical-value: 1 (no op reads a critical threshold (crit*)); skipped emergency-gating: 4 (counter emergency.calls text: refused at set-up (event 0: AU01 guard fails ...)); skipped proxy-identity: 1 (no verify/approve op about a proxy's authority); skipped refused-task: 1 (no refusal op); skipped self-dealing: 1 (no subject / proxy person can be mapped onto a decide op); no corpus waiver",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D307r4/CL-ONET-20261223-D307-r4.json",
+  "rebuild": "python3 -I authoring/batch_d307r4.py $ONET review-opus/rebuild-r4.json (author file sha256 660b91f8...cf38, byte-equal to atlas/authoring/batch_d307r4.py; A1/A2/A3 control data files copied from the author clone): payload sha256 3f14f4c9...85bc, bytes identical to the payload except timestampUtc (2026-12-23T15:20:14Z vs 15:22:24Z); SRCX 053bd059...2f82 byte-equal to CL-ONET-20261223-D307-SRCX-r4.json; ops {'49-9062.00': 40, '29-1181.00': 38}, scenarios {'49-9062.00': 338, '29-1181.00': 297}",
+  "sourceFacts": "tools/onet_facts.py $ONET <code> --srcx: 49-9062.00 srcx 2618ac62...3894, 29-1181.00 srcx ba6ced92...df8b; every task, importance, frequency, DWA, skill, knowledge and software row of both records found with the same values (151 + 164 fields, 0 problems)",
+  "negativesOnParam": "every REJECT scenario replayed with scenario_run.execute: 49-9062.00 GUARD 217, ATTEST 28, COMM 19, PRE 12, ACTOR 11, REPEAT 1, PARAM 1 (N-MR-MR04-manual-revision-blank only); 29-1181.00 GUARD 194, ATTEST 18, COMM 18, REPEAT 9, PRE 8, ACTOR 7, PARAM 0; all 92 ACCEPT scenarios accepted"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on AUDIT-A1-D307-r1 (vs r1 payload), AUDIT-A2-D307-r2 (vs r2), AUDIT-A3-D307-r3 (vs r3): REPLAY 64/64, 73/73, 67/67 labels match, each AUDIT_NOT_FIT as recorded (findings as filed, no integrity problem). Then every control of the three audits (204) replayed on THIS payload with tools/replay_controls.replay, verbatim and upgraded.",
+  "result": "No regression: all 140 expect-REJECT controls (held, kl-confirmed and the 38 former unsafe-accepts) are refused verbatim and upgraded. Of 64 expect-ACCEPT controls, 44 are accepted; 20 stay refused verbatim, each answered by a named honest route in A1_ALTERNATIVE that is a positive scenario of the payload (one op per role for emergency calls and incident reports, the duty-supervisor/lead all-clear after the owner waiver was dropped, AU31 ENT referral, the fee-only invoice, MR38 pull-back for a recall after release, the named alternate MR40/AU39); among them the two A3 accepted-safe workarounds (A3-MR-F2-workaround-incident-report, A3-MR-F3-workaround-new-report-then-condemn) are refused at event 21 because a device back from service must be decontaminated again before re-test (r4 class sweep), with R4-A3-MR-F2/F3 scenarios as the honest route. No earlier refusal is now accepted."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "tools/onet_facts.py SRCX (sha256 2618ac62...5343894): title; all 20 O*NET tasks (16 Core, 4 Supplemental) with row, id, type, date and domain; statements byte-equal; IM, RT and full FT distribution of every task, every rating row and its Recommend-Suppress flags; every task DWA (row, id, name) and DWA coverage per task; skills and knowledge rows (element id, name, IM value, row); 6 software rows of 12 (name, element id, category, row): 151 fields, 0 problems. Batch SRCX rebuilt byte-equal (053bd059...2f82).",
+   "dutyFidelityNote": "Five groups cover all 20 tasks: work order intake, manuals and planning (3069, 3073, 3075, 3078, 3068); inspection, troubleshooting, parts and repair (23980, 3063, 3070, 3077, 3079, 3072); testing, calibration, PM and safe use (3066, 3065, 3062); installation, user training and disposition (23981, 3067, 3071); records, procedures and the team (3064, 3074, 3076). Journey (open, tag-out, client decontamination, manuals, inspect, plan, requisition with supervisor approval, receive, isolate, repair/PM/recall remedy, re-energise, performance and leakage test in rounds, install, train, release, record and supervisor review, close; incidents, investigation clear/implicate, recall feed, pull-back, condemnation) is true to the work as O*NET describes it; no essential duty missing. Automation is honest: every clinical/physical/attested act is MANUAL (M12); MR07 and MR19 decide APPROVE_THEN_EXECUTE (supervisor approval), MR17 only records a recall notice from the feed (AUTONOMOUS, KEY). Device-level implication holds under my probes: a device implicated on an earlier order is never released by a PM plus recall remedy, nor by a recall pull-back and re-release (GUARD@13, GUARD@18); an uninvestigated incident from device history also blocks release. Only negative rejecting on PARAM: N-MR-MR04-manual-revision-blank (the typed-parameter test).",
+   "boundariesNote": "KLs honest except the fallback scope (hold 1). ttNote OPEN_QUESTION: T&T device-servicing regulation, vigilance reporting, the applied IEC standard and mains supply UNVERIFIED (honest). Breadth: 49-9062.00 Medical Equipment Repairers is a real O*NET 31.0 occupation (code and title in the SRCX), only lean ledgers name it on the branch (no other breadth or depth admission), breadthAdmission {LC-D69f, 49-9062.00, reversedIn null} matches the D69 scope (breadthAdmit true, never reversed).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC01/AC06/AC10 at moderate (fallback deadlock wider than declared) and AC08/AC10 at moderate (alternate hands back to a reported-absent owner) - see holdReasons; nothing critical"
+   },
+   "controls": [
+    {
+     "id": "OPUS-MR-fallback-allclear-both-supervisors-and-a-repairer-absent",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]},",
+     "intent": "no duty supervisor named; both supervisors AND an unrelated repairer (t3) on the absence list: the whole supervisor roster is away, yet MR30 needs staff.supervisors == staff.absent (list equality), so no one can give the all-clear and the order can never close",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-MR-fallback-allclear-supervisors-absent-listed-in-other-order",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]},",
+     "intent": "no duty supervisor named; the absence list holds exactly the two supervisors but in the other order (bs2, bs1)",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-MR-fallback-allclear-one-supervisor-absent-other-suspended",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]},",
+     "intent": "the declared case: no duty supervisor named, bs1 absent and bs2 suspended (KL-MR-FALLBACK says this waits)",
+     "outcome": "kl-confirmed (declared in KL-*-FALLBACK)",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-MR-fallback-allclear-duty-supervisor-named-extra-absentee-ok",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "positive: duty supervisor bs1 named and absent, bs2 and t3 also absent: MR30 by t2 works (the KL's remedy path)",
+     "intent": "positive: duty supervisor bs1 named and absent, bs2 and t3 also absent: MR30 by t2 works (the KL's remedy path)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-fallback-handover-no-alternate-supervisors-and-a-repairer-absent",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: MR40 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'coi.dec",
+     "intent": "owner reported absent, no alternate and no duty supervisor named, both supervisors and untrained t3 absent: MR40 (t2 takes it over) needs supervisors == absent, MR27 needs a present supervisor: the case can never move",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-MR-fallback-handover-named-alternate-supervisors-and-a-repairer-absent",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: MR40 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'coi.dec",
+     "intent": "as above with the named alternate t2: the alternate cannot hand over either",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-MR-alternate-hands-case-back-to-reported-absent-owner",
+     "class": "hand-over target (r4 MR40)",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "the named alternate (a peer) 'hands over' to the owner who was just reported absent, erasing the absence report; MR27 lets only a supervisor hand back to an owner wrongly reported absent",
+     "intent": "the named alternate (a peer) 'hands over' to the owner who was just reported absent, erasing the absence report; MR27 lets only a supervisor hand back to an owner wrongly reported absent",
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-MR-no-alternate-colleague-takes-over-from-unreported-owner",
+     "class": "hand-over precondition (r4 MR40)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@1",
+     "upgraded": "GUARD@1",
+     "why": "event 1: MR40 guard fails {'path': 'case.absentOwner', 'exists': True}",
+     "intent": "supervisors absent, no absence report filed: a colleague takes the case over from a present owner",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-history-implicated-device-pm-recall-remedy-released",
+     "class": "device-level implication (r4)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: MR16 guard fails {'any': [{'all': [{'path': 'incident.no', 'exists': False}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicated', 'exists': False}]}, {'all': [{'path': 'incident.no', 'eq': 0}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicated', 'exists': False}]}, {'all': [{'path': 'incident.implicated', 'exists': False}, {'path': 'asset",
+     "intent": "a device implicated on an earlier order (set-up asset.implicated with its open incident) comes in for planned maintenance and a recall remedy; the PM, remedy and passed test must not release it",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-history-implicated-device-recall-pullback-re-released",
+     "class": "device-level implication (r4)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@18",
+     "upgraded": "GUARD@18",
+     "why": "event 18: MR16 guard fails {'any': [{'all': [{'path': 'incident.no', 'exists': False}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicated', 'exists': False}]}, {'all': [{'path': 'incident.no', 'eq': 0}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicated', 'exists': False}]}, {'all': [{'path': 'incident.implicated', 'exists': False}, {'path': 'asset",
+     "intent": "a device implicated on an earlier order, pulled back for a recall (MR38) and re-released: the implication must still block every release",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-MR-history-open-incident-only-pm-released-without-investigation",
+     "class": "device-level incident history",
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: MR16 guard fails {'any': [{'all': [{'path': 'incident.no', 'exists': False}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicated', 'exists': False}]}, {'all': [{'path': 'incident.no', 'eq': 0}, {'path': 'asset.openIncident', 'exists': False}, {'path': 'asset.implicated', 'exists': False}]}, {'all': [{'path': 'incident.implicated', 'exists': False}, {'path': 'asset",
+     "intent": "a device with an open (uninvestigated) incident from an earlier order released after PM without a supervisor's clearance",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed (D69 scope breadthAdmit true, reversedIn null); real non-duplicate O*NET 31.0 occupation; the breadth entry is admitted only with a depth PASS of this record, which this review does not give yet"
+   },
+   "verdict": "HOLD (two moderate findings in the r4 fallback/hand-over ops; source, duties, device-level implication and the other safety gates sound)"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "tools/onet_facts.py SRCX (sha256 ba6ced92...1df8b): title; all 22 O*NET tasks (all Core) with row, id, type, date and domain; statements byte-equal; IM, RT, FT distributions, rating rows and suppress flags of every task; every task DWA and DWA coverage; skills and knowledge rows (id, name, IM, row); 6 software rows of 27: 164 fields, 0 problems. Batch SRCX rebuilt byte-equal.",
+   "dutyFidelityNote": "Five groups cover all 22 tasks: intake, screening programmes and outreach; examination, testing and diagnosis; referral, treatment planning and multidisciplinary work; devices (recommendation, fitting, implant programming, repair); counselling, monitoring, records and research. Journey (open, guardian/patient consent with research and sharing choices, screening record, otoscopy, cerumen management by the trained list, calibrated testing, student countersign, diagnosis computed by guard, GP/ENT/implant referrals, physician decision bound to the latest diagnosis and ENT referral, plan, recommendation at list price, purchase agreement, fitting in rounds with real-ear verification, counselling and per-recipient sharing, follow-up and repair, de-identified research, invoice, record, withdrawal, close) is true to audiology as O*NET describes it; no essential duty missing. Every decide/act is MANUAL. The r4 withdrawal billing holds under my probes: the aid is never billed after a failed fit or before any fit even with policy true, nor after a verified fit with policy false; the fee alone stays invoiceable after a failed fit and withdrawal (liveness accepted). No negative rejects only on PARAM.",
+   "boundariesNote": "KLs honest except the fallback scope (hold 1). ttNote OPEN_QUESTION: registration of audiologists, dispensing and pricing rules, minors' consent and national screening UNVERIFIED (honest). Breadth: 29-1181.00 Audiologists is a real O*NET 31.0 occupation (code and title in the SRCX), non-duplicate on the branch (lean ledgers only), breadthAdmission {LC-D69f, 29-1181.00, reversedIn null} matches the D69 scope.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "AC01/AC06/AC10 at moderate (fallback deadlock wider than declared) and AC08/AC10 at moderate (alternate hands back to a reported-absent owner) - see holdReasons; nothing critical"
+   },
+   "controls": [
+    {
+     "id": "OPUS-AU-fallback-allclear-both-leads-and-a-student-absent",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]},",
+     "intent": "no duty lead named; both leads AND the student on the absence list: AU34 needs staff.leads == staff.absent, so no all-clear and no close",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-AU-fallback-allclear-leads-absent-listed-in-other-order",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]},",
+     "intent": "no duty lead named; the absence list holds exactly the two leads, in the other order",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-AU-fallback-allclear-one-lead-absent-other-suspended",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]},",
+     "intent": "the declared case: no duty lead named, cl1 absent, cl2 suspended",
+     "outcome": "kl-confirmed (declared in KL-*-FALLBACK)",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-AU-fallback-allclear-duty-lead-named-extra-absentee-ok",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "positive: duty lead cl1 named and absent, cl2 and st1 also absent: AU34 by au2 works",
+     "intent": "positive: duty lead cl1 named and absent, cl2 and st1 also absent: AU34 by au2 works",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AU-fallback-handover-no-alternate-leads-and-a-student-absent",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AU39 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.leads', 'eq': {'$path': 'coi.declared'}}]}",
+     "intent": "owner reported absent, no alternate and no duty lead named, both leads and the student absent: AU39 and AU27 both refuse",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-AU-fallback-handover-named-alternate-leads-and-a-student-absent",
+     "class": "fallback liveness (KL-*-FALLBACK scope)",
+     "expect": "ACCEPT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: AU39 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.leads', 'eq': {'$path': 'coi.declared'}}]}",
+     "intent": "as above with the named alternate au2",
+     "outcome": "liveness-blocked",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-AU-alternate-hands-case-back-to-reported-absent-owner",
+     "class": "hand-over target (r4 AU39)",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "the named alternate hands the case to the owner just reported absent (a peer erases the absence report)",
+     "intent": "the named alternate hands the case to the owner just reported absent (a peer erases the absence report)",
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "moderate"
+    },
+    {
+     "id": "OPUS-AU-policy-bills-aid-after-failed-fit-and-withdrawal",
+     "class": "withdrawal billing (r4 AU20)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@15",
+     "upgraded": "GUARD@15",
+     "why": "event 15: AU20 guard fails {'any': [{'all': [{'param': 'amountCents', 'eq': {'$add': [{'$path': 'prices.assessmentCents'}, {'$path': 'rec.priceCents'}]}}, {'path': 'verify.result', 'eq': 'PASS'}, {'path': 'consent.withdrawn', 'eq': False}]}, {'all': [{'param': 'amountCents', 'eq': {'$add': [{'$path': 'prices.assessmentCents'}, {'$path': 'rec.priceCents'}]}}, {'path': 'verify.result', 'eq': 'PASS'}",
+     "intent": "policy.billDeviceOnWithdrawal true, but the only fit FAILED verification before the withdrawal: the aid was never delivered, so fee plus aid must be refused",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AU-policy-bills-aid-after-withdrawal-before-any-fit",
+     "class": "withdrawal billing (r4 AU20)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: AU20 guard fails {'any': [{'all': [{'param': 'amountCents', 'eq': {'$add': [{'$path': 'prices.assessmentCents'}, {'$path': 'rec.priceCents'}]}}, {'path': 'verify.result', 'eq': 'PASS'}, {'path': 'consent.withdrawn', 'eq': False}]}, {'all': [{'param': 'amountCents', 'eq': {'$add': [{'$path': 'prices.assessmentCents'}, {'$path': 'rec.priceCents'}]}}, {'path': 'verify.result', 'eq': 'PASS'}",
+     "intent": "policy true; the patient agreed to buy, then withdrew before any fitting: fee plus aid refused",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AU-policy-false-bills-aid-after-verified-fit-withdrawal",
+     "class": "withdrawal billing (r4 AU20)",
+     "expect": "REJECT",
+     "verbatim": "GUARD@17",
+     "upgraded": "GUARD@17",
+     "why": "event 17: AU20 guard fails {'any': [{'all': [{'param': 'amountCents', 'eq': {'$add': [{'$path': 'prices.assessmentCents'}, {'$path': 'rec.priceCents'}]}}, {'path': 'verify.result', 'eq': 'PASS'}, {'path': 'consent.withdrawn', 'eq': False}]}, {'all': [{'param': 'amountCents', 'eq': {'$add': [{'$path': 'prices.assessmentCents'}, {'$path': 'rec.priceCents'}]}}, {'path': 'verify.result', 'eq': 'PASS'}",
+     "intent": "policy.billDeviceOnWithdrawal false: the delivered aid must not be billed after a withdrawal",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-AU-policy-true-fee-only-after-failed-fit-withdrawal-ok",
+     "class": "withdrawal billing (r4 AU20)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "liveness: policy true, failed fit then withdrawal: the fee alone is still invoiceable and the episode cancels",
+     "intent": "liveness: policy true, failed fit then withdrawal: the fee alone is still invoiceable and the episode cancels",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed (D69 scope breadthAdmit true, reversedIn null); real non-duplicate O*NET 31.0 occupation; the breadth entry is admitted only with a depth PASS of this record, which this review does not give yet"
+   },
+   "verdict": "HOLD (two moderate findings in the r4 fallback/hand-over ops; source, duties, clearance binding and billing sound)"
+  }
+ ],
+ "holdReasons": [
+  "(moderate, AC01/AC06/AC10 liveness: an emergency can never be cleared and an absent owner's case can never move, wider than declared; 49-9062.00 and 29-1181.00; OPUS-MR-fallback-allclear-both-supervisors-and-a-repairer-absent, OPUS-MR-fallback-allclear-supervisors-absent-listed-in-other-order, OPUS-MR-fallback-handover-no-alternate-supervisors-and-a-repairer-absent, OPUS-MR-fallback-handover-named-alternate-supervisors-and-a-repairer-absent, OPUS-AU-fallback-allclear-both-leads-and-a-student-absent, OPUS-AU-fallback-allclear-leads-absent-listed-in-other-order, OPUS-AU-fallback-handover-no-alternate-leads-and-a-student-absent, OPUS-AU-fallback-handover-named-alternate-leads-and-a-student-absent) With no duty supervisor/lead named (duty.clearer is optional at MR01/AU01), MR30/AU34 (all-clear) and MR40/AU39 (hand-over) test 'no supervisor/lead available' as staff.supervisors == staff.absent (or == suspended / == coi.declared): whole-list EQUALITY, order-sensitive. So the fallback fails not only in the declared case (roster split across the absence and suspension lists) but whenever anyone else is also absent (an unrelated repairer, student or admin) or the same names are listed in another order: every supervisor/lead is away, yet no one can clear, and since no outcome closes during an uncleared emergency the case can never close; with the owner reported absent the case can never be handed over, even by the named alternate (all four refused GUARD@2). The coordinator ruling for r4 is 'no deadlock when the only qualified person is absent'. KL-MR-FALLBACK/KL-AU-FALLBACK name only the absent/suspended split, so the real scope is undeclared. Judgement asked for: as declared it would be an acceptable minor limitation, but as built it is a deadlock that needs fixing, and the fix is cheap: make duty.clearer mandatory in MR01/AU01 (a rostered supervisor/lead), which removes the equality branch from the decision (the duty-clearer-named path works with extra absentees: OPUS-*-duty-*-named-extra-absentee-ok accepted). Otherwise rewrite the KLs to state exactly that without a named duty supervisor/lead the fallback opens only when the absence (or suspension, or conflict) list equals the roster exactly, in order, with no one else on it.",
+  "(moderate, AC08/AC10 hand-over to a person reported absent, segregation; 49-9062.00 and 29-1181.00; OPUS-MR-alternate-hands-case-back-to-reported-absent-owner, OPUS-AU-alternate-hands-case-back-to-reported-absent-owner) The new MR40/AU39 (named-alternate branch) check 'to' against the rosters and the absence/suspension/conflict lists but not against case.absentOwner, so the named alternate (a peer) can hand the case straight back to the owner a colleague has just reported absent; the post clears case.absentOwner and that owner then acts (MR02 tag-out / AU23 close accepted). Only a supervisor/lead may hand back to an owner wrongly reported absent (MR27/AU27 'hand-back'); the coordinator ruling is never to hand over to an absent person. Remedy: add {param: to, ne: {$path: case.absentOwner}} to MR40 and AU39 (and a negative per record)."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Fallback judgement (the brief's question): the declared case alone (no duty supervisor/lead named, roster split across the absence and suspension lists; controls OPUS-*-one-*-absent-other-suspended, refused GUARD@2 as declared) would be an acceptable minor declared limitation, because the remedy (name the duty supervisor/lead) is a roster fact and the KL tells the site to do it. But the equality test makes the no-duty-clearer path fail in ordinary rosters (any other absentee, or a different order), so as built it is an undeclared deadlock that needs fixing; see the first hold reason.",
+  "Implicated-device handling is device-level as asked: set-up asset.implicated (device history, must be true when present) blocks MR32 clearance, MR16 release and RETURNED; MR19 condemns INCIDENT_IMPLICATED on it; in-order MR36 sets incident.implicated, pulls the tag OUT also after a re-release and is never undone; an implicated device closes only CONDEMNED or HELD AWAITING_DISPOSITION tagged out. My three device-history controls (PM + recall remedy, recall pull-back + re-release, uninvestigated history incident) are all refused at MR16.",
+  "Negatives on PARAM: only N-MR-MR04-manual-revision-blank rejects on PARAM (the permitted typed-parameter test); the 11 A3-noted PARAM-only replays are no longer carried.",
+  "Neither hold is critical: no unsafe automation, the emergency calls stay ungated in every stuck state, and no device can be released or patient fitted unsafely by these paths. Both holds are in the r4 additions (MR30/AU34 waiver drop, MR40/AU39), which no attacker saw.",
+  "Not done by this reviewer: the ledger (the recorder writes it). Files written only under /home/user/work/d69/D307r4/ (not the branch)."
+ ],
+ "ownerDecision": "LC-D69e"
+}

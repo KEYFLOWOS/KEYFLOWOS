@@ -1,0 +1,113 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D307-r8",
+ "revision": "8",
+ "reviewRound": 6,
+ "roundRule": "round 6 delta re-check (LC-D50): HOLD only on [REGRESSION], [SWEEP:] or [CRITICAL]",
+ "delta": {
+  "priorReview": "REVIEW-D307-r7-reviewer-sonnet-delta.json",
+  "sha256": "88a007ac749a5761348d10ca66d368541a4a0b80ff8ba99bbb6bbca89c624866"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r7-reviewer-sonnet-delta.json",
+  "sha256": "88a007ac749a5761348d10ca66d368541a4a0b80ff8ba99bbb6bbca89c624866",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r8.json",
+  "sha256": "9f5adf9d97100a7eab00a56ada267d9ee3ec432eb8ef997f0f1dd79a3a96a014",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D307-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D307r8",
+ "attackerSessions": [
+  "AUDIT-A1-D307-r1 auditor",
+  "AUDIT-A2-D307-r2 auditor",
+  "AUDIT-A3-D307-r3 auditor"
+ ],
+ "independence": "Same sonnet key as round 2; never authored or attacked any D307 revision and will not record it.",
+ "timestampUtc": "2026-12-24T22:02:12Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r8-sonnet-delta.json",
+  "sha256": "7477db26b9fd2f7d07e4a37ea6404fd19328dcd381a8c6667bc629022e5c2994",
+  "count": 16,
+  "replay": "all 16 as expected on r8, verbatim and upgraded (the tool exits 1 only because it counts the 2 ACCEPT controls, which are accepted)."
+ },
+ "mechanicalChecks": {
+  "sha256sum": "9f5adf9d97100a7eab00a56ada267d9ee3ec432eb8ef997f0f1dd79a3a96a014",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "identical apart from timestampUtc; SRCX sha256 2532b1597e0133797a1b8797b39407593af7c669b25a242b6342b79f270216cf"
+ },
+ "priorAuditVerification": {
+  "method": "358 controls (A1-A3 audits and both keys through round 5) replayed on r7 and r8, verbatim, upgraded and duty-filled; plus a sweep of carried-in call count, all-clear count, act count and signer/log/flag values at MR01/AU01.",
+  "result": "The only results that changed are the 4 round-5 opus seeded-all-clear controls, accepted on r7 and refused on r8. The 8 accepted REJECT controls and the refused ACCEPT controls are the same as on r7. Every value set the open accepted still refused the new-owner self-clear with a supervisor/lead on scene and let the lone owner clear."
+ },
+ "result": "PASS",
+ "holdFixes": [
+  "Round-5 opus [REGRESSION] closed: a carried-in all-clear count that does not equal a signed, numeric call count is refused at the open; a consistent history is outrun by the next call, so it cannot enable the takeover."
+ ],
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "Rebuild reproduces payload and SRCX; against r7 only the MR01/AU01 guards, scenarios and knownLimitations changed.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Set-up carries only a consistent, cleared emergency history; on-scene stamp, active flag and (MR) incident count refused. Takeover refused and lone owner clears after any accepted history.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "G-MR-01-seeded-allclear99-takeover",
+    "G-MR-02-allclear-without-count-takeover",
+    "G-MR-03-large-consistent-history-takeover",
+    "G-MR-04-large-consistent-history-lone-owner",
+    "G-MR-05-history-stale-bound-clear",
+    "G-MR-06-history-no-new-call-no-clear",
+    "G-MR-07-seeded-onscene-refused",
+    "G-MR-08-acts-off-count"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "Rebuild reproduces payload and SRCX; against r7 only the MR01/AU01 guards, scenarios and knownLimitations changed.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Set-up carries only a consistent, cleared emergency history; on-scene stamp, active flag and (MR) incident count refused. Takeover refused and lone owner clears after any accepted history.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "G-AU-01-seeded-allclear99-takeover",
+    "G-AU-02-allclear-without-count-takeover",
+    "G-AU-03-large-consistent-history-takeover",
+    "G-AU-04-large-consistent-history-lone-owner",
+    "G-AU-05-history-stale-bound-clear",
+    "G-AU-06-history-no-new-call-no-clear",
+    "G-AU-07-seeded-onscene-refused",
+    "G-AU-08-acts-off-count"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "A carried-in emergency.calls 0 without case.acts 0 is refused, as the act-count ruling requires.",
+  "Null or boolean junk in some emergency fields still opens; in the sweep none of these enabled the takeover or stranded a lone owner.",
+  "No guard reads emergency.allClearBy, so the signer identity is trusted as declared in KL-MR/AU-SEEDED-STATE."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

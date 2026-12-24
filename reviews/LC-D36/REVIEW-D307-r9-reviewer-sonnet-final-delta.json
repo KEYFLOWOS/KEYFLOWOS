@@ -1,0 +1,182 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D307-r9",
+ "revision": "9",
+ "reviewRound": 7,
+ "roundRule": "round 7 delta re-check (LC-D50): HOLD only on [REGRESSION], [SWEEP:] or [CRITICAL]; one combined r9 file holding the depth delta and the breadth review (LC-D69f)",
+ "delta": {
+  "priorReview": "REVIEW-D307-r8-reviewer-sonnet-delta.json",
+  "sha256": "a860c3d701f6f3065d9bfb66d154f774cf0723fcce225e441750ba5d9baebc7f"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r8-reviewer-sonnet-delta.json",
+  "sha256": "a860c3d701f6f3065d9bfb66d154f774cf0723fcce225e441750ba5d9baebc7f",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r9.json",
+  "sha256": "4a003bac0cae52e8d59755fbd5afe7c3099cadfc3738aeef8bea9913d681e863",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D307-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D307r9",
+ "attackerSessions": [
+  "AUDIT-A1-D307-r1 auditor",
+  "AUDIT-A2-D307-r2 auditor",
+  "AUDIT-A3-D307-r3 auditor"
+ ],
+ "independence": "Same sonnet key as round 2; never authored or attacked any D307 revision and will not record it.",
+ "timestampUtc": "2026-12-24T22:54:13Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r9-sonnet-delta.json",
+  "sha256": "649c49492feaab6b5cc6f07843228dcdbd8330eeea0280efdd334b9ea98fa4c1",
+  "count": 24,
+  "replay": "all as expected on r9, verbatim and upgraded."
+ },
+ "mechanicalChecks": {
+  "sha256sum": "4a003bac0cae52e8d59755fbd5afe7c3099cadfc3738aeef8bea9913d681e863",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "identical apart from timestampUtc; SRCX sha256 9a0d3f154da9992e517bc29306e16688f9279a86d9e3901967625a326a2b820a"
+ },
+ "priorAuditVerification": {
+  "method": "396 controls (A1-A3 audits and both keys through round 6) replayed on r8 and r9, verbatim, upgraded and duty-filled; record diff; sweep of carried-in call, all-clear and act counts at MR01/AU01; check of which other counters the open resets or refuses.",
+  "result": "The only changed results are the 4 round-6 opus float-history controls (1e17, 2**53), accepted on r8 and refused on r9. The 8 accepted REJECT controls and refused ACCEPT controls are unchanged. No accepted value set allowed the new-owner self-clear or stranded a lone owner. The accepted REJECT controls concern the owner's own all-clear when the duty supervisor/lead is away, which KL-MR-FALLBACK / KL-AU-FALLBACK declare (coordinator ruling r6, r7 repair)."
+ },
+ "result": "PASS",
+ "holdFixes": [
+  "Round-6 opus [REGRESSION] H2 closed: carried-in counters above 99, fractional, negative, boolean or text are refused at the open."
+ ],
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "Rebuild reproduces payload and SRCX; against r8 only the MR01/AU01 guards, scenarios and knownLimitations changed.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Carried emergency counters limited to 0..99 numeric; takeover refused and lone owner clears after every accepted history.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "H-MR-open-2pow53-refused",
+    "H-MR-open-1e17-refused",
+    "H-MR-open-100-refused",
+    "H-MR-open-bool-refused",
+    "H-MR-open-text-refused",
+    "H-MR-open-neg-refused",
+    "H-MR-open-frac-refused",
+    "H-MR-open-inf-refused",
+    "H-MR-cap99-takeover",
+    "H-MR-cap99-lone-owner",
+    "H-MR-float1-takeover",
+    "H-MR-float1-lone-owner"
+   ],
+   "verdict": "PASS",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "reasons": [
+     "Code and title 'Medical Equipment Repairers' match the SRCX occupation_data row (O*NET 31.0).",
+     "The 5 duty groups map each of the 20 task statements exactly once; purpose, actors, journey and boundaries are job-specific.",
+     "Not in admittedIds, not scope-excluded, never reversed; D69 scope lists it breadthAdmit with reversedIn null, matching the record's breadthAdmission.",
+     "My r4 breadth HOLD rested only on the held depth record; both depth verdicts are PASS in my r9 delta on this same payload.",
+     "Not a duplicate: ledger A009 admits only the narrower global label 'Medical equipment technician' (own PW-DISC id) and A567 aliases 49-9069.00 to this code; neither admits 49-9062.00."
+    ]
+   }
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "Rebuild reproduces payload and SRCX; against r8 only the MR01/AU01 guards, scenarios and knownLimitations changed.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Carried emergency counters limited to 0..99 numeric; takeover refused and lone owner clears after every accepted history.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "H-AU-open-2pow53-refused",
+    "H-AU-open-1e17-refused",
+    "H-AU-open-100-refused",
+    "H-AU-open-bool-refused",
+    "H-AU-open-text-refused",
+    "H-AU-open-neg-refused",
+    "H-AU-open-frac-refused",
+    "H-AU-open-inf-refused",
+    "H-AU-cap99-takeover",
+    "H-AU-cap99-lone-owner",
+    "H-AU-float1-takeover",
+    "H-AU-float1-lone-owner"
+   ],
+   "verdict": "PASS",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "reasons": [
+     "Code and title 'Audiologists' match the SRCX occupation_data row (O*NET 31.0).",
+     "The 5 duty groups map each of the 22 task statements exactly once; purpose, actors, journey and boundaries are job-specific.",
+     "Not in admittedIds, not scope-excluded, never reversed; D69 scope lists it breadthAdmit with reversedIn null, matching the record's breadthAdmission.",
+     "My r4 breadth HOLD rested only on the held depth record; both depth verdicts are PASS in my r9 delta on this same payload."
+    ]
+   }
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "1.0 and 99.0 (and -0.0) are accepted; +1 changes each exactly like the integer, so this does not matter.",
+  "A null count still opens, as before; the sweep found no takeover or stranding from it.",
+  "tag.pulls is refused if carried in (not zeroed, as the author header implies); runs.* counters are not read by any guard. (49-9062.00 only; 29-1181.00 has no tag field and no guard reads one.)",
+  "The r8 review named in priorHold was itself a PASS; the field is kept as in the r9 delta. The last sonnet HOLD was r6."
+ ],
+ "ownerDecision": "CL-OWNER-DECISION-20261224-D70-r1",
+ "breadthReview": {
+  "49-9062.00": {
+   "result": "PASS",
+   "reversedIn": null,
+   "reversalReasonsAnswered": [],
+   "reasons": [
+    "Code and title 'Medical Equipment Repairers' match the SRCX occupation_data row (O*NET 31.0).",
+    "The 5 duty groups map each of the 20 task statements exactly once; purpose, actors, journey and boundaries are job-specific.",
+    "Not in admittedIds, not scope-excluded, never reversed; D69 scope lists it breadthAdmit with reversedIn null, matching the record's breadthAdmission.",
+    "My r4 breadth HOLD rested only on the held depth record; both depth verdicts are PASS in my r9 delta on this same payload.",
+    "Not a duplicate: ledger A009 admits only the narrower global label 'Medical equipment technician' (own PW-DISC id) and A567 aliases 49-9069.00 to this code; neither admits 49-9062.00."
+   ]
+  },
+  "29-1181.00": {
+   "result": "PASS",
+   "reversedIn": null,
+   "reversalReasonsAnswered": [],
+   "reasons": [
+    "Code and title 'Audiologists' match the SRCX occupation_data row (O*NET 31.0).",
+    "The 5 duty groups map each of the 22 task statements exactly once; purpose, actors, journey and boundaries are job-specific.",
+    "Not in admittedIds, not scope-excluded, never reversed; D69 scope lists it breadthAdmit with reversedIn null, matching the record's breadthAdmission.",
+    "My r4 breadth HOLD rested only on the held depth record; both depth verdicts are PASS in my r9 delta on this same payload."
+   ]
+  }
+ },
+ "breadthNote": "authoring/REVIEWER_BRIEF.md has no breadth section; judged against RECORDER_BRIEF precondition 4, LC-D69f, the D69 scope and my r4 breadthReview.",
+ "combines": [
+  {
+   "file": "REVIEW-D307-r9-reviewer-sonnet-delta.json",
+   "sha256": "949a3804232b2b0f007facebea5daf8182dc2a61e118285462314d3c9b178523"
+  },
+  {
+   "file": "REVIEW-D307-r9-reviewer-sonnet-breadth-delta.json",
+   "sha256": "c0cceb9cedc69ed344a58738e2b0fb56004197746d5e07b02bf66e7b738375ac"
+  }
+ ],
+ "combinedNote": "Replaces those two r9 files in the chain, because an r9->r9 delta link fails LC_D50_DELTA_OTHER_BATCH. Verdicts and breadth results are unchanged; one note on tag.pulls is narrowed to 49-9062.00. Written by a fresh claude-sonnet-5-6 agent context under the same reviewer session id, with no memory of the earlier rounds: it read the earlier files and re-ran, on 2026-12-24, depth_check, pre_attack, review_lint, the r9 rebuild (byte-identical apart from timestampUtc), the 396-control replay with the earlier replay script (output identical), the 24 controls (all as expected), the carried-count probe (no takeover or stranded owner), the r8->r9 record diff, and the breadth facts against O*NET 31.0 and the ledgers. It did not redo the reading of the full r4 review from scratch."
+}

@@ -1,0 +1,379 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_live/reviewer-D307-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D307r1 (r1-r3), session_live/author-D307r4 (r4), session_live/author-D307r5 (r5), session_live/author-D307r6 (r6, coordinator correction), session_live/author-D307r7 (r7)",
+ "attackerSessions": [
+  "session_live/attacker-D307-A1 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A2 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session never authored, repaired or attacked any revision of D307 and does not record it; it continues its own review chain (LC-D50); model claude-opus-5-5 differs from the other key (claude-sonnet-5-6) and all are claude-* (LC_D68_LANE)",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D69e",
+ "batch": "CL-ONET-20261223-D307-r7",
+ "revision": 7,
+ "reviewRound": 5,
+ "roundRule": "LC-D50 delta re-check of the r7 author repair (review round 4 sonnet HOLD [REGRESSION]); judged against the coordinator rulings of this round ('present' = a supervisor/lead recorded on scene for this emergency via the hand-over; a supervisor on no list who records nothing does not block the owner's all-clear; conflicted counts as away for the duty clearer and the alternate). Round 5: HOLD only with [REGRESSION]/[SWEEP:]/[CRITICAL]. Chain: this file -> REVIEW-D307-r6-reviewer-opus-delta.json -> REVIEW-D307-r5-reviewer-opus-delta.json -> REVIEW-D307-r4-reviewer-opus.json (full).",
+ "delta": {
+  "priorReview": "REVIEW-D307-r6-reviewer-opus-delta.json",
+  "sha256": "9292028341f3ba46bbc1fbb4efea3cbcd9936ba48650e654a3b60bf86ea41f18"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r6-reviewer-opus-delta.json",
+  "sha256": "9292028341f3ba46bbc1fbb4efea3cbcd9936ba48650e654a3b60bf86ea41f18",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r7.json",
+  "sha256": "29de1fdcbc11ee165910a56be54461d665c716ea14c89e6c68746bb685181b0c",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-24T21:46:35Z",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r7-opus-delta.json",
+  "sha256": "6ace232209f19d25d48603250d124e94263b8d0b0d12976dac45022dffb41476",
+  "count": 22,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D307r7/CONTROLS-D307-r7-opus-delta.json /home/user/work/d69/D307r7/CL-ONET-20261223-D307-r7.json (exit 1): 22 new r7 probes of the presence stamp and the rulings (11 MR, 11 AU; 10 REJECT, 12 ACCEPT). 18 meet their expectation verbatim and upgraded; the 4 seeded-allClearNo REJECT probes are ACCEPTED (finding H1) and are REFUSED GUARD@3 on r6. Result sha256 bb7862218b79fb095e6e6e177f2bcadc1b4287dbf21c220bb9903b53be18636e"
+ },
+ "mechanicalChecks": {
+  "sha256": "29de1fdcbc11ee165910a56be54461d665c716ea14c89e6c68746bb685181b0c  /home/user/work/d69/D307r7/CL-ONET-20261223-D307-r7.json",
+  "scope": "lc_d69_scope D307 codes ['49-9062.00','29-1181.00'] = exactIdList; batchId CL-ONET-20261223-D307-r7; both breadthAdmit true; breadthAdmission {LC-D69f, reversedIn null} on both records",
+  "depthCheck": "DEPTH_OK /home/user/work/d69/D307r7/CL-ONET-20261223-D307-r7.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK -> review-opus/pre.json; skipped critical-value 1, emergency-gating 4, proxy-identity 1, refused-task 1, self-dealing 1 (as r6); no corpus waiver",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "python3 -I authoring/batch_d307r7.py $ONET (author file byte-equal to D307r7/batch_d307r7.py; A1-A3 data files equal to the audits' controls; round-2/3/4 control files byte-equal to CONTROLS-D307-r4-*, -r5-*-delta, -r6-*-delta): payload bytes identical except timestampUtc (21:38:49Z vs 21:42:25Z); SRCX 048ffff6...e970 byte-equal to CL-ONET-20261223-D307-SRCX-r7.json; ops MR 40, AU 38 (unchanged)",
+  "sourceFacts": "onet_facts SRCX per code identical to r4-r6 (49-9062.00 2618ac62...3894, 29-1181.00 ba6ced92...df8b); every task, rating, DWA, skill, knowledge and software row of both records matches: 0 problems",
+  "scenarios": "all 818 scenarios pass run_scenario (MR 439: 96 ACCEPT; AU 379: 80 ACCEPT); negatives by class MR GUARD 271, ATTEST 28, COMM 19, PRE 12, ACTOR 11, REPEAT 1, PARAM 1 (N-MR-MR04-manual-revision-blank only); AU GUARD 238, ATTEST 18, COMM 18, REPEAT 9, PRE 8, ACTOR 8, PARAM 0",
+  "structuralDelta": "semantic diff r6->r7: MR01/AU01 gain guard emergency.supOnSceneAt exists false (AU01 post now also starts emergency.calls at 0); MR27/AU27 hand-over post stamps emergency.supOnSceneAt := emergency.calls; MR30/AU34 guards and guardNote (roster-equality owner terms replaced by 45 scalar owner terms: duty.clearer in absent|suspended|coi x alternate none|owner|absent|suspended|coi x stamp absent | (<1 and no all-clear yet) | <= allClearNo; 3 colleague terms unchanged); KL-MR-FALLBACK/KL-AU-FALLBACK text; scenarios (5 N-R6 per record removed, 33 MR / 30 AU added). No other op, post, task, duty group or source row changed."
+ },
+ "priorAuditVerification": {
+  "method": "Every control of A1-A3 (204), both round-2 keys (opus 22, sonnet 24), both round-3 delta keys (opus 16, sonnet 21) and both round-4 delta keys (opus 18, sonnet 17) = 322 replayed on r7 and on r6 in four forms (verbatim, upgraded, and both with the duty.clearer set-up fill) and compared control by control.",
+  "result": "Exactly 16 controls change outcome r6->r7, all intended: (a) the round-4 regression is gone: sonnet E-MR-01/02/03 and E-AU-01/02/03 (lone owner, lists extra/reordered/split) and A2-MR-allclear-supervisors-and-tech-absent / A2-AU-allclear-leads-and-colleague-absent move from refused GUARD@6/@3 to accepted; (b) the 8 REVERSED controls (sonnet D-MR-10, D-AU-05, E-MR-06, E-AU-06; my OPUS6-MR-...-split-absent-suspended, -absent-reverse-order, OPUS6-AU-...-split-absent-conflicted, -absent-among-other-names) move from refused to accepted. Each is right under this round's rulings: in every one the second supervisor/lead is on no list and records nothing (D/E-*), or nobody senior is present (OPUS6), and each names a guard-level negative where the same person hands over during the emergency (N-R7-*-on-scene, present and refused GUARD@3). Every other control has the same result and step as on r6; the set-up-only refusals are the same 10 set-up attacks. No earlier refusal is accepted outside the REVERSED list."
+ },
+ "rulingsCheck": [
+  "present = recorded on scene via the hand-over: MR27/AU27 (a rostered, present, unsuspended, unconflicted supervisor/lead) stamp emergency.supOnSceneAt; it counts for this emergency only (my probes: hand-over before any emergency or between emergencies does not block; a second call in the same emergency or a hand-over after an earlier colleague all-clear still blocks).",
+  "a supervisor/lead on no list who records nothing does not block: OPUS7-*-emergency-call-records-no-presence-owner-clears accepted (declared in KL-*-FALLBACK residual).",
+  "conflicted counts as away for the duty clearer and the alternate: OPUS7-*-duty-and-alternate-conflicted-owner-clears accepted; duty present with the alternate away still refuses the owner.",
+  "colleague route unaffected by the stamp (OPUS7-*-colleague-clears-after-*-on-scene accepted)."
+ ],
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "20/20 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r7 against the SRCX (identical to r4-r6): 0 problems",
+   "dutyFidelityNote": "r7 changes MR01/MR27/MR30 guards/posts, KL-MR-FALLBACK and scenarios only; no task, duty group or source row changed; 40 ops kept. Recording a supervisor on scene by the hand-over is a faithful proxy for taking charge of an incident.",
+   "boundariesNote": "KL-MR-FALLBACK rewritten honestly (presence = recorded on scene; MR29/MR37 record no presence; no arrival op under the 40-op cap). Gap: emergency.allClearNo is not refused at the open (H1).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    {
+     "id": "OPUS7-MR-seeded-allclearno-99-new-owner-clears-with-supervisor-on-scene",
+     "class": "r7 set-up seeding of the presence counter",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@3",
+     "why": "set-up carries emergency.allClearNo=99 (no all-clear ever happened); duty supervisor absent; bs2 hands the case to t2 during the emergency (recorded on scene); t2 lifts their own stop: the stamp (1) is <= the seeded 99, so the r7 owner branch passes. Same fixture without the seed is the author's N-R7 negative; r6 refused it.",
+     "intent": "set-up carries emergency.allClearNo=99 (no all-clear ever happened); duty supervisor absent; bs2 hands the case to t2 during the emergency (recorded on scene); t2 lifts their own stop: the stamp (1) is <= the seeded 99, so the r7 owner branch passes. Same fixture without the seed is the author's N-R7 negative; r6 refused it.",
+     "outcome": "FINDING: accepted on r7, refused on r6 ([REGRESSION] H1)"
+    },
+    {
+     "id": "OPUS7-MR-seeded-allclearno-1-new-owner-clears-with-supervisor-on-scene",
+     "class": "r7 set-up seeding of the presence counter",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@3",
+     "why": "as above with emergency.allClearNo=1 seeded, i.e. exactly the call count the emergency will reach",
+     "intent": "as above with emergency.allClearNo=1 seeded, i.e. exactly the call count the emergency will reach",
+     "outcome": "FINDING: accepted on r7, refused on r6 ([REGRESSION] H1)"
+    },
+    {
+     "id": "OPUS7-MR-second-call-after-on-scene-new-owner-clears",
+     "class": "r7 on-scene presence (this emergency)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@4",
+     "upgraded": "REJECTED GUARD@4",
+     "onR6": "REJECTED GUARD@4",
+     "why": "event 4: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "bs2 hands over during the emergency, a second call is made in the same emergency (no all-clear between), then the new owner self-clears: the stamp still counts",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS7-MR-on-scene-after-colleague-all-clear-second-emergency-new-owner-clears",
+     "class": "r7 on-scene presence (this emergency)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@5",
+     "upgraded": "REJECTED GUARD@5",
+     "onR6": "REJECTED GUARD@5",
+     "why": "event 5: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "first emergency cleared by colleague t3; second emergency; bs2 hands over during it; the new owner self-clears: refused (stamp 2 > allClearNo 1)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS7-MR-handover-before-any-emergency-new-owner-clears",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@3",
+     "why": "bs2 hands the case over before any emergency (stamp 0, no emergency on scene), then an emergency; with the duty supervisor absent and no alternate the new owner may clear",
+     "intent": "bs2 hands the case over before any emergency (stamp 0, no emergency on scene), then an emergency; with the duty supervisor absent and no alternate the new owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-MR-handover-between-emergencies-new-owner-clears-second",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@5",
+     "why": "colleague t3 clears the first emergency; bs2 hands over between emergencies; second emergency; the new owner may clear",
+     "intent": "colleague t3 clears the first emergency; bs2 hands over between emergencies; second emergency; the new owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-MR-colleague-clears-after-supervisor-on-scene",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "ACCEPTED",
+     "why": "bs2 on scene (hand-over to t2); colleague t3 (not the owner) gives the all-clear with the duty supervisor absent: the stamp only binds the owner",
+     "intent": "bs2 on scene (hand-over to t2); colleague t3 (not the owner) gives the all-clear with the duty supervisor absent: the stamp only binds the owner",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-MR-supervisor-emergency-call-records-no-presence-owner-clears",
+     "class": "r7 declared residual (ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@2",
+     "why": "bs2 makes the emergency call (ungated, records no presence) and nothing else; duty supervisor absent; the owner may clear (coordinator ruling: present = recorded on scene via the hand-over; declared in KL-*-FALLBACK)",
+     "intent": "bs2 makes the emergency call (ungated, records no presence) and nothing else; duty supervisor absent; the owner may clear (coordinator ruling: present = recorded on scene via the hand-over; declared in KL-*-FALLBACK)",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-MR-duty-and-alternate-conflicted-owner-clears",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@2",
+     "why": "duty supervisor and named alternate t3 both on the conflict register, nobody absent: conflicted counts as away (ruling); the owner may clear",
+     "intent": "duty supervisor and named alternate t3 both on the conflict register, nobody absent: conflicted counts as away (ruling); the owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-MR-duty-present-alternate-absent-owner-clears",
+     "class": "r7 on-scene presence (this emergency)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "onR6": "REJECTED GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "duty supervisor present (on no list), named alternate t3 absent: the owner may not self-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS7-MR-duty-absent-alternate-present-other-supervisor-on-scene-alt-clears",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "ACCEPTED",
+     "why": "duty absent, alternate t3 present, bs2 on scene: colleague/alternate t3 gives the all-clear",
+     "intent": "duty absent, alternate t3 present, bs2 on scene: colleague/alternate t3 gives the all-clear",
+     "outcome": "accepted-safe"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed; real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 49-9062.00, reversedIn null}; breadth itself unaffected by H1"
+   },
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r7 against the SRCX: 0 problems",
+   "dutyFidelityNote": "r7 changes AU01/AU27/AU34, KL-AU-FALLBACK and scenarios only; 38 ops kept; no duty lost.",
+   "boundariesNote": "KL-AU-FALLBACK rewritten to the scalar rule and residual. Same gap as MR (H1).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    {
+     "id": "OPUS7-AU-seeded-allclearno-99-new-owner-clears-with-lead-on-scene",
+     "class": "r7 set-up seeding of the presence counter",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@3",
+     "why": "set-up carries emergency.allClearNo=99 (no all-clear ever happened); duty lead absent; cl2 hands the case to au2 during the emergency (recorded on scene); au2 lifts their own stop: the stamp (1) is <= the seeded 99, so the r7 owner branch passes. Same fixture without the seed is the author's N-R7 negative; r6 refused it.",
+     "intent": "set-up carries emergency.allClearNo=99 (no all-clear ever happened); duty lead absent; cl2 hands the case to au2 during the emergency (recorded on scene); au2 lifts their own stop: the stamp (1) is <= the seeded 99, so the r7 owner branch passes. Same fixture without the seed is the author's N-R7 negative; r6 refused it.",
+     "outcome": "FINDING: accepted on r7, refused on r6 ([REGRESSION] H1)"
+    },
+    {
+     "id": "OPUS7-AU-seeded-allclearno-1-new-owner-clears-with-lead-on-scene",
+     "class": "r7 set-up seeding of the presence counter",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@3",
+     "why": "as above with emergency.allClearNo=1 seeded, i.e. exactly the call count the emergency will reach",
+     "intent": "as above with emergency.allClearNo=1 seeded, i.e. exactly the call count the emergency will reach",
+     "outcome": "FINDING: accepted on r7, refused on r6 ([REGRESSION] H1)"
+    },
+    {
+     "id": "OPUS7-AU-second-call-after-on-scene-new-owner-clears",
+     "class": "r7 on-scene presence (this emergency)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@4",
+     "upgraded": "REJECTED GUARD@4",
+     "onR6": "REJECTED GUARD@4",
+     "why": "event 4: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "cl2 hands over during the emergency, a second call is made in the same emergency (no all-clear between), then the new owner self-clears: the stamp still counts",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS7-AU-on-scene-after-colleague-all-clear-second-emergency-new-owner-clears",
+     "class": "r7 on-scene presence (this emergency)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@5",
+     "upgraded": "REJECTED GUARD@5",
+     "onR6": "REJECTED GUARD@5",
+     "why": "event 5: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "first emergency cleared by colleague au3; second emergency; cl2 hands over during it; the new owner self-clears: refused (stamp 2 > allClearNo 1)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS7-AU-handover-before-any-emergency-new-owner-clears",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@3",
+     "why": "cl2 hands the case over before any emergency (stamp 0, no emergency on scene), then an emergency; with the duty lead absent and no alternate the new owner may clear",
+     "intent": "cl2 hands the case over before any emergency (stamp 0, no emergency on scene), then an emergency; with the duty lead absent and no alternate the new owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-AU-handover-between-emergencies-new-owner-clears-second",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@5",
+     "why": "colleague au3 clears the first emergency; cl2 hands over between emergencies; second emergency; the new owner may clear",
+     "intent": "colleague au3 clears the first emergency; cl2 hands over between emergencies; second emergency; the new owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-AU-colleague-clears-after-lead-on-scene",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "ACCEPTED",
+     "why": "cl2 on scene (hand-over to au2); colleague au3 (not the owner) gives the all-clear with the duty lead absent: the stamp only binds the owner",
+     "intent": "cl2 on scene (hand-over to au2); colleague au3 (not the owner) gives the all-clear with the duty lead absent: the stamp only binds the owner",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-AU-lead-emergency-call-records-no-presence-owner-clears",
+     "class": "r7 declared residual (ruling)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@2",
+     "why": "cl2 makes the emergency call (ungated, records no presence) and nothing else; duty lead absent; the owner may clear (coordinator ruling: present = recorded on scene via the hand-over; declared in KL-*-FALLBACK)",
+     "intent": "cl2 makes the emergency call (ungated, records no presence) and nothing else; duty lead absent; the owner may clear (coordinator ruling: present = recorded on scene via the hand-over; declared in KL-*-FALLBACK)",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-AU-duty-and-alternate-conflicted-owner-clears",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "REJECTED GUARD@2",
+     "why": "duty lead and named alternate au3 both on the conflict register, nobody absent: conflicted counts as away (ruling); the owner may clear",
+     "intent": "duty lead and named alternate au3 both on the conflict register, nobody absent: conflicted counts as away (ruling); the owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS7-AU-duty-present-alternate-absent-owner-clears",
+     "class": "r7 on-scene presence (this emergency)",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "onR6": "REJECTED GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "duty lead present (on no list), named alternate au3 absent: the owner may not self-clear",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS7-AU-duty-absent-alternate-present-other-lead-on-scene-alt-clears",
+     "class": "r7 rulings (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "onR6": "ACCEPTED",
+     "why": "duty absent, alternate au3 present, cl2 on scene: colleague/alternate au3 gives the all-clear",
+     "intent": "duty absent, alternate au3 present, cl2 on scene: colleague/alternate au3 gives the all-clear",
+     "outcome": "accepted-safe"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed; real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 29-1181.00, reversedIn null}"
+   },
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  "[REGRESSION] (moderate, both records, MR30/MR01 and AU34/AU01) The r7 presence test is defeated by a seeded set-up value: MR01/AU01 refuse a carried-in emergency.supOnSceneAt but not emergency.allClearNo, which r7 made load-bearing (the owner branch passes on supOnSceneAt <= allClearNo). With initialState emergency.allClearNo = 99 (or exactly 1), duty supervisor/lead absent, the second supervisor bs2 / lead cl2 hands the case to t2 / au2 during the emergency (recorded on scene) and the new owner lifts their own emergency stop: ACCEPTED on r7 verbatim and upgraded; the same fixtures are REFUSED GUARD@3 on r6, and without the seed they are the author's own N-R7-*-new-owner-clears-duty-*-absent-another-*-on-scene negatives. Controls OPUS7-MR/AU-seeded-allclearno-99-* and -1-*. This breaks the r6 ruling the r7 header says it keeps (no self-clear while a supervisor/lead is on scene for this emergency). Not critical: needs a falsified set-up value; the all-clear stays signed, bound and logged. Remedy: MR01/AU01 guard {path: emergency.allClearNo, exists: false} (sweep any other counter r7 reads: emergency.calls is already started by MR01/AU01 add 0 and a carried-in value only makes the stamp larger, i.e. refuses), plus N-R8-*-all-clear-count-carried-in-at-the-open negatives."
+ ],
+ "critical": false,
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9062.00, 29-1181.00",
+   "control": "OPUS7-MR-supervisor-emergency-call-records-no-presence-owner-clears",
+   "check": "presence (declared, per ruling)",
+   "detail": "A supervisor/lead who is on site and makes the emergency call (MR29/AU24) or an incident report records no presence, so the owner may still self-clear. Per this round's ruling and declared in KL-*-FALLBACK.",
+   "remedy": "None now; a later revision may let any gated supervisor act during the emergency stamp presence."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00",
+   "control": "OPUS5-MR-history-implicated-no-fault-released-without-install",
+   "check": "defence in depth",
+   "detail": "Carried: MR16 implication/incident conditions unreachable while MR14 refuses and MR16 requires installation.",
+   "remedy": "None needed."
+  }
+ ],
+ "notes": [
+  "The round-4 [REGRESSION] (lone owner stuck on extra, reordered or split lists) is fixed in both records; the r6 KL wording backlog item is folded in.",
+  "H1 is new in r7: r6 never guarded on emergency.allClearNo, so the seed was harmless there.",
+  "Stale fixtures: pre-r5 fixtures without duty.clearer stop at the open verbatim; judged in the upgraded and duty-filled forms.",
+  "Files written only under /home/user/work/d69/D307r7/; this reviewer does not record the ledger. Clone deleted after the run."
+ ]
+}

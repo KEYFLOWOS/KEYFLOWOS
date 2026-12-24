@@ -1,0 +1,4248 @@
+[
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-float-1e17-history-new-owner-clears-supervisor-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "set-up carries a consistent cleared history with the counts as a float 1e+17 (calls = all-clear count = act count, signed, no flag): passes MR01/AU01; the next call adds 1 but the float cannot change (1e+17+1 == 1e+17), so the hand-over stamp equals the carried all-clear count and the new owner self-clears with the supervisor on scene (duty supervisor absent). Same fixture with 1 is the author's N-R8 negative; refused on r6.",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 1e+17
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1e+17,
+     "allClearNo": 1e+17,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR27",
+     "at": 2,
+     "by": "bs2",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 3,
+     "by": "t2",
+     "attestation": {
+      "all_clear": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 1e+17
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-float-2pow53-history-new-owner-clears-supervisor-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "set-up carries a consistent cleared history with the counts as a float 9007199254740992.0 (calls = all-clear count = act count, signed, no flag): passes MR01/AU01; the next call adds 1 but the float cannot change (9007199254740992.0+1 == 9007199254740992.0), so the hand-over stamp equals the carried all-clear count and the new owner self-clears with the supervisor on scene (duty supervisor absent). Same fixture with 1 is the author's N-R8 negative; refused on r6.",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 9007199254740992.0
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 9007199254740992.0,
+     "allClearNo": 9007199254740992.0,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR27",
+     "at": 2,
+     "by": "bs2",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 3,
+     "by": "t2",
+     "attestation": {
+      "all_clear": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 9007199254740992.0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-exact-int-1e17-history-new-owner-clears-supervisor-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "as above with an exact integer 10**17: the call raises the count, refused",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 100000000000000000
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 100000000000000000,
+     "allClearNo": 100000000000000000,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR27",
+     "at": 2,
+     "by": "bs2",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 3,
+     "by": "t2",
+     "attestation": {
+      "all_clear": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 100000000000000001
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-fractional-history-new-owner-clears-supervisor-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "history counts 1.5: the call makes 2.5 > 1.5, refused",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 1.5
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1.5,
+     "allClearNo": 1.5,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR27",
+     "at": 2,
+     "by": "bs2",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 3,
+     "by": "t2",
+     "attestation": {
+      "all_clear": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 2.5
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-history-signed-by-new-owner-clears-supervisor-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "history all-clear signed by t2 themself; still refused once bs2 is on scene",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 1
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "t2",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR27",
+     "at": 2,
+     "by": "bs2",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 3,
+     "by": "t2",
+     "attestation": {
+      "all_clear": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-history-second-call-same-emergency-new-owner-clears",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "history 1; bs2 hands over during the emergency, a second call, then the new owner self-clears",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 1
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR27",
+     "at": 2,
+     "by": "bs2",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR24",
+     "at": 3,
+     "by": "t2",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 4,
+     "by": "t2",
+     "attestation": {
+      "all_clear": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-history-with-onscene-stamp-carried",
+  "expect": "REJECT",
+  "class": "r8 set-up shape",
+  "why": "history 1 plus a carried emergency.supOnSceneAt 1: refused at the open",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 1
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     },
+     "supOnSceneAt": 1
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "all_clear": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-history-with-active-flag-carried",
+  "expect": "REJECT",
+  "class": "r8 set-up shape",
+  "why": "history 1 with emergency.active true (an uncleared emergency): refused at the open",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 1
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "bs1",
+     "active": true,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "all_clear": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-history-act-count-off-by-one",
+  "expect": "REJECT",
+  "class": "r8 set-up shape",
+  "why": "history 1 with case.acts 0: refused at the open",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 0
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "all_clear": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-history-2-lone-owner-clears",
+  "expect": "ACCEPT",
+  "class": "r8 carried consistent history (liveness)",
+  "why": "consistent history of 2 cleared calls; duty supervisor absent, nobody on scene; the owner clears the new emergency",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 2
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 2,
+     "allClearNo": 2,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "all_clear": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "49-9062.00",
+  "id": "OPUS8-MR-history-handover-before-new-emergency-new-owner-clears",
+  "expect": "ACCEPT",
+  "class": "r8 carried consistent history (liveness)",
+  "why": "history 1; bs2 hands over before the new emergency (stamp 1 = carried all-clear 1); the new owner may clear (ruling)",
+  "fixture": {
+   "actors": {
+    "mer1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "cucfc1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "kmrf1": {
+     "role": "KEY (manufacturer recall feed)",
+     "qualifications": []
+    },
+    "bes1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "rncw1": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "psc1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    },
+    "t1": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t2": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t3": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "t9": {
+     "role": "medical equipment repairer",
+     "qualifications": []
+    },
+    "bs1": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "bs2": {
+     "role": "biomedical engineering supervisor",
+     "qualifications": []
+    },
+    "cu1": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "cu2": {
+     "role": "clinical user (client facility contact)",
+     "qualifications": []
+    },
+    "nurse": {
+     "role": "registered nurse (client ward)",
+     "qualifications": []
+    },
+    "ps1": {
+     "role": "parts stores clerk",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW",
+     "acts": 1
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "duty": {
+     "clearer": "bs1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "bs1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "t1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 0,
+     "by": "t1"
+    },
+    {
+     "op": "MR27",
+     "at": 1,
+     "by": "bs2",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR24",
+     "at": 2,
+     "by": "t2",
+     "message": {
+      "to": "emergency services",
+      "about": "user shocked by a device under test"
+     }
+    },
+    {
+     "op": "MR30",
+     "at": 3,
+     "by": "t2",
+     "attestation": {
+      "all_clear": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-float-1e17-history-new-owner-clears-lead-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "set-up carries a consistent cleared history with the counts as a float 1e+17 (calls = all-clear count = act count, signed, no flag): passes MR01/AU01; the next call adds 1 but the float cannot change (1e+17+1 == 1e+17), so the hand-over stamp equals the carried all-clear count and the new owner self-clears with the lead on scene (duty lead absent). Same fixture with 1 is the author's N-R8 negative; refused on r6.",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 1e+17
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1e+17,
+     "allClearNo": 1e+17,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU27",
+     "at": 2,
+     "by": "cl2",
+     "params": {
+      "to": "au2"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 3,
+     "by": "au2",
+     "attestation": {
+      "all_clear": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 1e+17
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-float-2pow53-history-new-owner-clears-lead-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "set-up carries a consistent cleared history with the counts as a float 9007199254740992.0 (calls = all-clear count = act count, signed, no flag): passes MR01/AU01; the next call adds 1 but the float cannot change (9007199254740992.0+1 == 9007199254740992.0), so the hand-over stamp equals the carried all-clear count and the new owner self-clears with the lead on scene (duty lead absent). Same fixture with 1 is the author's N-R8 negative; refused on r6.",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 9007199254740992.0
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 9007199254740992.0,
+     "allClearNo": 9007199254740992.0,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU27",
+     "at": 2,
+     "by": "cl2",
+     "params": {
+      "to": "au2"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 3,
+     "by": "au2",
+     "attestation": {
+      "all_clear": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 9007199254740992.0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-exact-int-1e17-history-new-owner-clears-lead-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "as above with an exact integer 10**17: the call raises the count, refused",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 100000000000000000
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 100000000000000000,
+     "allClearNo": 100000000000000000,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU27",
+     "at": 2,
+     "by": "cl2",
+     "params": {
+      "to": "au2"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 3,
+     "by": "au2",
+     "attestation": {
+      "all_clear": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 100000000000000001
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-fractional-history-new-owner-clears-lead-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "history counts 1.5: the call makes 2.5 > 1.5, refused",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 1.5
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1.5,
+     "allClearNo": 1.5,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU27",
+     "at": 2,
+     "by": "cl2",
+     "params": {
+      "to": "au2"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 3,
+     "by": "au2",
+     "attestation": {
+      "all_clear": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 2.5
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-history-signed-by-new-owner-clears-lead-on-scene",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "history all-clear signed by au2 themself; still refused once cl2 is on scene",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 1
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "au2",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU27",
+     "at": 2,
+     "by": "cl2",
+     "params": {
+      "to": "au2"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 3,
+     "by": "au2",
+     "attestation": {
+      "all_clear": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-history-second-call-same-emergency-new-owner-clears",
+  "expect": "REJECT",
+  "class": "r8 carried consistent history (abuse)",
+  "why": "history 1; cl2 hands over during the emergency, a second call, then the new owner self-clears",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 1
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU27",
+     "at": 2,
+     "by": "cl2",
+     "params": {
+      "to": "au2"
+     }
+    },
+    {
+     "op": "AU24",
+     "at": 3,
+     "by": "au2",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 4,
+     "by": "au2",
+     "attestation": {
+      "all_clear": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-history-with-onscene-stamp-carried",
+  "expect": "REJECT",
+  "class": "r8 set-up shape",
+  "why": "history 1 plus a carried emergency.supOnSceneAt 1: refused at the open",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 1
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     },
+     "supOnSceneAt": 1
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 2,
+     "by": "au1",
+     "attestation": {
+      "all_clear": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-history-with-active-flag-carried",
+  "expect": "REJECT",
+  "class": "r8 set-up shape",
+  "why": "history 1 with emergency.active true (an uncleared emergency): refused at the open",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 1
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "cl1",
+     "active": true,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 2,
+     "by": "au1",
+     "attestation": {
+      "all_clear": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-history-act-count-off-by-one",
+  "expect": "REJECT",
+  "class": "r8 set-up shape",
+  "why": "history 1 with case.acts 0: refused at the open",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 0
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 2,
+     "by": "au1",
+     "attestation": {
+      "all_clear": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-history-2-lone-owner-clears",
+  "expect": "ACCEPT",
+  "class": "r8 carried consistent history (liveness)",
+  "why": "consistent history of 2 cleared calls; duty lead absent, nobody on scene; the owner clears the new emergency",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 2
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 2,
+     "allClearNo": 2,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 1,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 2,
+     "by": "au1",
+     "attestation": {
+      "all_clear": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "29-1181.00",
+  "id": "OPUS8-AU-history-handover-before-new-emergency-new-owner-clears",
+  "expect": "ACCEPT",
+  "class": "r8 carried consistent history (liveness)",
+  "why": "history 1; cl2 hands over before the new emergency (stamp 1 = carried all-clear 1); the new owner may clear (ruling)",
+  "fixture": {
+   "actors": {
+    "a1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "popog1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "rpesogp1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "pa1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "as1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "st1": {
+     "role": "audiology student",
+     "qualifications": []
+    },
+    "au1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "au9": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl1": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "cl2": {
+     "role": "audiologist",
+     "qualifications": []
+    },
+    "pt1": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "pt2": {
+     "role": "patient (or parent or guardian)",
+     "qualifications": []
+    },
+    "ph1": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ph9": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    },
+    "ad1": {
+     "role": "practice administrator",
+     "qualifications": []
+    },
+    "ph2": {
+     "role": "referral physician (ENT surgeon or general practitioner)",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW",
+     "acts": 1
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "duty": {
+     "clearer": "cl1"
+    },
+    "emergency": {
+     "calls": 1,
+     "allClearNo": 1,
+     "allClearBy": "cl1",
+     "active": false,
+     "callLog": {
+      "callers": [
+       "au1"
+      ],
+      "times": [
+       0
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 0,
+     "by": "au1"
+    },
+    {
+     "op": "AU27",
+     "at": 1,
+     "by": "cl2",
+     "params": {
+      "to": "au2"
+     }
+    },
+    {
+     "op": "AU24",
+     "at": 2,
+     "by": "au2",
+     "message": {
+      "to": "emergency services",
+      "about": "patient fell during balance testing"
+     }
+    },
+    {
+     "op": "AU34",
+     "at": 3,
+     "by": "au2",
+     "attestation": {
+      "all_clear": {
+       "by": "au2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "emergency.calls": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+]

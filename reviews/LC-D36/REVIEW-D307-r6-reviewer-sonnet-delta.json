@@ -1,0 +1,137 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D307-r6",
+ "revision": "6",
+ "reviewRound": 4,
+ "roundRule": "round 4 delta re-check (LC-D50): HOLD only on [REGRESSION], [SWEEP:] or [CRITICAL]",
+ "delta": {
+  "priorReview": "REVIEW-D307-r5-reviewer-sonnet-delta.json",
+  "sha256": "fa71329348f6e8cf4762965ec537e3a753255569d01b407d5bae3344c8523cfa"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r4-reviewer-sonnet.json",
+  "sha256": "c7a7c80deaa3428d5c4dd81f7097b457dbad516325d261421cff7dcfea27af68",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r6.json",
+  "sha256": "eb0cdb18ae0e7655b69c2a45f49cee8253212359416cf5ed7d65ce717e9f01f1",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D307-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D307r6",
+ "attackerSessions": [
+  "AUDIT-A1-D307-r1 auditor",
+  "AUDIT-A2-D307-r2 auditor",
+  "AUDIT-A3-D307-r3 auditor"
+ ],
+ "independence": "Same sonnet key as round 2; never authored or attacked any D307 revision and will not record it.",
+ "timestampUtc": "2026-12-24T21:27:20Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r6-sonnet-delta.json",
+  "sha256": "fe65712706c09b8ddd274ce4674edcfd457b0ad2d3f4a52f15987638815d49a5",
+  "count": 17,
+  "replay": "on r6: all REJECT controls refused; ACCEPT controls E-MR-01/02/03 and E-AU-01/02/03 refused unless the exact supervisor list matches; see finding. r5 accepted them."
+ },
+ "mechanicalChecks": {
+  "sha256sum": "eb0cdb18ae0e7655b69c2a45f49cee8253212359416cf5ed7d65ce717e9f01f1",
+  "scope": "D307 = 49-9062.00, 29-1181.00",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK, CORPUS_CLEAR, unwaivedHits 0",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "identical apart from timestampUtc (control files regenerated from the audits and reviews)"
+ },
+ "priorAuditVerification": {
+  "method": "287 controls (A1-A3 audits, both keys round 2 and 3) replayed on r5 and r6, verbatim, upgraded and duty-filled.",
+  "result": "Four changes only: D-MR-10 and D-AU-05 now refused (intended); A2-MR-allclear-supervisors-and-tech-absent and A2-AU-allclear-leads-and-colleague-absent (ACCEPT) now refused."
+ },
+ "result": "HOLD",
+ "holdFixes": [
+  "Ruling applied: D-MR-10 and D-AU-05 refused; owner cannot clear while a supervisor/lead or the named alternate is present."
+ ],
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "onet_facts SRCX re-extracted; rebuild reproduces payload and SRCX; only knownLimitations, scenarios and the fallback all-clear op differ from r5.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Owner self-clear refused with a supervisor/lead or alternate present; also refused in some rosters where none is present.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "E-MR-01-owner-alone-everyone-else-absent",
+    "E-MR-02-owner-supervisors-absent-listed-other-order",
+    "E-MR-03-owner-supervisors-split-absent-suspended",
+    "E-MR-04-owner-exact-supervisor-list",
+    "E-MR-05-colleague-supervisors-and-others-absent",
+    "E-MR-06-owner-other-supervisor-present-duty-suspended",
+    "E-MR-07-owner-alternate-present",
+    "E-MR-08-owner-supervisors-conflicted-alternate-absent",
+    "E-MR-09-owner-duty-present"
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "onet_facts SRCX re-extracted; rebuild reproduces payload and SRCX; only knownLimitations, scenarios and the fallback all-clear op differ from r5.",
+   "dutyFidelityNote": "Operations and counts unchanged.",
+   "boundariesNote": "Owner self-clear refused with a supervisor/lead or alternate present; also refused in some rosters where none is present.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "E-AU-01-owner-alone-everyone-else-absent",
+    "E-AU-02-owner-supervisors-absent-listed-other-order",
+    "E-AU-03-owner-supervisors-split-absent-suspended",
+    "E-AU-04-owner-exact-supervisor-list",
+    "E-AU-06-owner-other-supervisor-present-duty-suspended",
+    "E-AU-07-owner-alternate-present",
+    "E-AU-08-owner-supervisors-conflicted-alternate-absent",
+    "E-AU-09-owner-duty-present"
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  {
+   "severity": "moderate",
+   "record": "49-9062.00, 29-1181.00",
+   "text": "[REGRESSION] (moderate) MR30/AU34 test \"no supervisor/lead present\" for the owner by exact list equality (staff.supervisors / leads = absent | suspended | coi.declared). With every supervisor/lead away, the owner is refused if any other name is on that list, the order differs or the roster is split. An owner whose colleagues are also absent then has nobody who can clear the emergency, so the case can never proceed or close. This brings back the round-2 H1 defect and refuses again the A2 ACCEPT fixtures A2-MR-allclear-supervisors-and-tech-absent and A2-AU-allclear-leads-and-colleague-absent (accepted in r5). The ruling permits the owner all-clear when none is present. The batch_d307r6 note that those fixtures have one supervisor/lead present is wrong: both are on the absent list.",
+   "controls": [
+    "E-MR-01-owner-alone-everyone-else-absent",
+    "E-MR-02-owner-supervisors-absent-listed-other-order",
+    "E-MR-03-owner-supervisors-split-absent-suspended",
+    "E-AU-01-owner-alone-everyone-else-absent",
+    "E-AU-02-owner-supervisors-absent-listed-other-order",
+    "E-AU-03-owner-supervisors-split-absent-suspended"
+   ],
+   "remedy": "Keep the refusal with any supervisor/lead present but test absence order- and superset-independently: an engine subset test, or a set-up fact stating that no supervisor/lead is present. Restore both A2 positives, add extra-name, reordered and split positives, correct the note and KLs. If the coordinator accepts the fail-safe refusal instead, that needs an explicit ruling."
+  }
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9062.00",
+   "control": "D-MR-04",
+   "check": "route after clearance",
+   "detail": "MR32 clearance sets work pending, so a test (MR13) must precede any repair still to be done; the positive scenarios seen for incident-before-installation have the incident after repair.",
+   "remedy": "Add a positive for incident before first repair."
+  }
+ ],
+ "notes": [
+  "KL-MR-FALLBACK / KL-AU-FALLBACK declare the refusal; it is held because it returns a previously fixed finding."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

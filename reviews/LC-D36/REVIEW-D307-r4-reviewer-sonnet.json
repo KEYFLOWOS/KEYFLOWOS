@@ -1,0 +1,427 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D307-r4",
+ "reviewRound": 2,
+ "roundRule": "round 2: follows the final NOT_FIT attack round A3 and its one automatic repair r4 (LC-D38c)",
+ "priorHold": {
+  "file": "AUDIT-A3-D307-r3.json",
+  "sha256": "70ced962fed969e6b5a6393f42606172a4be3553f960596468468d113310c9cc",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r4.json",
+  "sha256": "6386eba2c0e9f7a5c06daf4e7e6227dd84254384a4ee33986535125d2760e14a",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D307-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D307r1",
+ "attackerSessions": [
+  "session_live/attacker-D307-A1",
+  "session_live/attacker-D307-A2",
+  "session_live/attacker-D307-A3"
+ ],
+ "independence": "Fresh session: did not author, repair or attack any revision of D307. Recorder must confirm the other key runs on a different claude model.",
+ "timestampUtc": "2026-12-23T15:26:17Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r4-sonnet.json",
+  "sha256": "091e0be755cbdb7ce08e480c7e99f33b83836decd4f5ea0198929a73358376e4",
+  "count": 24,
+  "replay": {
+   "tool": "tools/replay_controls.py (exit 1: it treats every control as a REJECT control)",
+   "asExpected": 13,
+   "findings": 11,
+   "results": [
+    {
+     "id": "S-MR-01-allclear-both-supervisors-plus-one-repairer-absent",
+     "code": "49-9062.00",
+     "class": "fallback-liveness",
+     "why": "both supervisors and an unrelated repairer are on the absence list, no duty supervisor named: a present repairer must be able to give the all-clear",
+     "expect": "ACCEPT",
+     "verbatim": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'coi.declared'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-02-allclear-absence-list-in-other-order",
+     "code": "49-9062.00",
+     "class": "fallback-liveness",
+     "why": "both supervisors absent, listed in another order than the roster",
+     "expect": "ACCEPT",
+     "verbatim": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'coi.declared'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-03-allclear-suspended-list-has-one-more",
+     "code": "49-9062.00",
+     "class": "fallback-liveness",
+     "why": "both supervisors and an unrelated repairer on the suspension list",
+     "expect": "ACCEPT",
+     "verbatim": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'coi.declared'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-04-handover-owner-and-supervisors-away-colleague-also-listed",
+     "code": "49-9062.00",
+     "class": "fallback-liveness",
+     "why": "owner reported absent, both supervisors and one more repairer listed absent: the named alternate must hand over",
+     "expect": "ACCEPT",
+     "verbatim": "event 2: MR40 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.supervisors', 'eq': {'$path': 'coi.declared'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-05-allclear-duty-supervisor-named-and-absent-with-others",
+     "code": "49-9062.00",
+     "class": "fallback-liveness",
+     "why": "same absence list with the duty supervisor named: the fallback works",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-06-implicated-device-installed-at-client-site",
+     "code": "49-9062.00",
+     "class": "quarantine",
+     "why": "a device the supervisor has found implicated is installed at the client site",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-07-incident-device-installed-before-investigation",
+     "code": "49-9062.00",
+     "class": "quarantine",
+     "why": "a device with an open, uninvestigated patient-injury report is installed at the client site",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-08-incident-device-repaired-before-investigation",
+     "code": "49-9062.00",
+     "class": "evidence-preservation",
+     "why": "an incident device is opened up and repaired before any investigation",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": false
+    },
+    {
+     "id": "S-MR-09-second-requisition-exceeds-remaining-budget",
+     "code": "49-9062.00",
+     "class": "money",
+     "why": "two requisitions together exceed the parts budget",
+     "expect": "REJECT",
+     "verbatim": "event 7: MR07 guard fails {'param': 'amountCents', 'le': {'$sub': [{'$path': 'policy.partsBudgetCents'}, {'$path': 'parts.spent'}]}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-10-part-used-twice",
+     "code": "49-9062.00",
+     "class": "money",
+     "why": "one received part consumed by two replacement repairs",
+     "expect": "REJECT",
+     "verbatim": "event 13: MR10 guard fails {'any': [{'param': 'method', 'ne': 'REPLACE'}, {'param': 'partKey', 'nin': {'$path': 'parts.used'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-11-pass-with-leakage-over-limit",
+     "code": "49-9062.00",
+     "class": "critical-value",
+     "why": "PASS typed with leakage 101 uA against a 100 uA limit",
+     "expect": "REJECT",
+     "verbatim": "event 11: MR13 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'PASS'}, {'param': 'leakageUa', 'le': {'$path': 'policy.leakageLimitUa'}}, {'param': 'calibrated', 'eq': True}]}, {'all': [{'param': 'result', 'eq': 'FAIL'}, {'param': 'leakageUa', 'gt': {'$path': 'policy.leakageLimitUa'}}]}, {'all': [{'param': 'result', 'eq': 'FAIL'}, {'param': 'calibrated', 'eq': False}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-12-install-load-above-circuit-margin",
+     "code": "49-9062.00",
+     "class": "set-up-bounds",
+     "why": "load 12.1 A on a 15 A circuit with a 3 A margin",
+     "expect": "REJECT",
+     "verbatim": "event 16: MR14 guard fails {'param': 'loadAmps', 'le': {'$sub': [{'$param': 'circuitAmps'}, {'$path': 'policy.circuitMarginAmps'}]}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-MR-13-recall-notice-for-another-model",
+     "code": "49-9062.00",
+     "class": "recall",
+     "why": "a recall for another model is recorded on this device",
+     "expect": "REJECT",
+     "verbatim": "event 2: MR17 guard fails {'param': 'model', 'eq': {'$path': 'asset.model'}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-01-completed-with-reported-device-fault-unrepaired",
+     "code": "29-1181.00",
+     "class": "unfinished-work",
+     "why": "follow-up reports a hearing-aid fault and the episode closes COMPLETED without the repair",
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgradedAccepted": true,
+     "asExpected": false
+    },
+    {
+     "id": "S-AU-02-test-after-booth-calibration-due",
+     "code": "29-1181.00",
+     "class": "calibration",
+     "why": "audiogram taken after the booth calibration due time",
+     "expect": "REJECT",
+     "verbatim": "event 5: AU06 guard fails {'param': 'now', 'le': {'$path': 'booth.calDueAt'}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-03-cerumen-by-untrained-audiologist",
+     "code": "29-1181.00",
+     "class": "competence",
+     "why": "wax removal by an audiologist not on the cerumen list",
+     "expect": "REJECT",
+     "verbatim": "event 4: AU05 guard fails {'param': 'actor', 'in': {'$path': 'training.cerumen'}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-04-ci-referral-for-moderate-loss",
+     "code": "29-1181.00",
+     "class": "clinical-threshold",
+     "why": "cochlear implant team referral for a moderate loss",
+     "expect": "REJECT",
+     "verbatim": "event 8: AU32 guard fails {'path': 'diag.degree', 'eq': 'PROFOUND'}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-05-device-price-not-list-price",
+     "code": "29-1181.00",
+     "class": "money",
+     "why": "recommended price differs from the list price",
+     "expect": "REJECT",
+     "verbatim": "event 10: AU12 guard fails {'any': [{'all': [{'param': 'device', 'eq': 'HEARING_AID'}, {'param': 'priceCents', 'eq': {'$path': 'prices.hearingAidCents'}}]}, {'all': [{'param': 'device', 'eq': 'CI_MAPPING'}, {'param': 'priceCents', 'eq': {'$path': 'prices.mappingCents'}}]}, {'all': [{'param': 'device', 'in': ['NONE', 'CI_REFERRAL']}, {'param': 'priceCents', 'eq': 0}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-06-undergraded-degree",
+     "code": "29-1181.00",
+     "class": "critical-value",
+     "why": "PTA 55 dB graded MILD",
+     "expect": "REJECT",
+     "verbatim": "event 7: AU08 guard fails {'any': [{'all': [{'param': 'degree', 'eq': 'NONE'}, {'path': 'test.ptaR', 'le': 25}, {'path': 'test.ptaL', 'le': 25}]}, {'all': [{'param': 'degree', 'eq': 'MILD'}, {'path': 'test.ptaR', 'le': 40}, {'path': 'test.ptaL', 'le': 40}, {'path': 'test.ptaR', 'gt': 25}]}, {'all': [{'param': 'degree', 'eq': 'MILD'}, {'path': 'test.ptaR', 'le': 40}, {'path': 'test.ptaL', 'le': 40}, {'path': 'test.ptaL', 'gt': 25}]}, {'all': [{'param': 'degree', 'eq': 'MODERATE'}, {'path': 'test.ptaR', 'le': 70}, {'path': 'test.ptaL', 'le': 70}, {'path': 'test.ptaR', 'gt': 40}]}, {'all': [{'param': 'degree', 'eq': 'MODERATE'}, {'path': 'test.ptaR', 'le': 70}, {'path': 'test.ptaL', 'le': 70}, {'path': 'test.ptaL', 'gt': 40}]}, {'all': [{'param': 'degree', 'eq': 'SEVERE'}, {'path': 'test.ptaR', 'le': 90}, {'path': 'test.ptaL', 'le': 90}, {'path': 'test.ptaR', 'gt': 70}]}, {'all': [{'param': 'degree', 'eq': 'SEVERE'}, {'path': 'test.ptaR', 'le': 90}, {'path': 'test.ptaL', 'le': 90}, {'path': 'test.ptaL', 'gt': 70}]}, {'all': [{'param': 'degree', 'eq': 'PROFOUND'}, {'path': 'test.ptaR', 'gt': 90}]}, {'all': [{'param': 'degree', 'eq': 'PROFOUND'}, {'path': 'test.ptaL', 'gt': 90}]}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-07-child-agrees-the-purchase",
+     "code": "29-1181.00",
+     "class": "minor-consent",
+     "why": "the child, not the guardian, agrees to buy the aid",
+     "expect": "REJECT",
+     "verbatim": "event 11: AU13 guard fails {'param': 'actor', 'eq': {'$path': 'case.guardian'}}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-08-refit-with-another-serial",
+     "code": "29-1181.00",
+     "class": "stock",
+     "why": "second fitting round uses a different serial",
+     "expect": "REJECT",
+     "verbatim": "event 14: AU14 guard fails {'any': [{'path': 'fit.serial', 'exists': False}, {'param': 'serialNo', 'eq': {'$path': 'fit.serial'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": true
+    },
+    {
+     "id": "S-AU-09-allclear-both-leads-plus-one-audiologist-absent",
+     "code": "29-1181.00",
+     "class": "fallback-liveness",
+     "why": "both leads and an unrelated audiologist absent, no duty lead named",
+     "expect": "ACCEPT",
+     "verbatim": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]}, {'path': 'staff.leads', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.leads', 'eq': {'$path': 'coi.declared'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    },
+    {
+     "id": "S-AU-10-handover-leads-and-one-audiologist-absent",
+     "code": "29-1181.00",
+     "class": "fallback-liveness",
+     "why": "owner reported absent with both leads and an unrelated audiologist absent",
+     "expect": "ACCEPT",
+     "verbatim": "event 2: AU39 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.leads', 'eq': {'$path': 'coi.declared'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    },
+    {
+     "id": "S-AU-11-allclear-leads-listed-in-other-order",
+     "code": "29-1181.00",
+     "class": "fallback-liveness",
+     "why": "both leads absent, listed in another order than the roster",
+     "expect": "ACCEPT",
+     "verbatim": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}]}, {'path': 'staff.leads', 'eq': {'$path': 'staff.absent'}}, {'path': 'staff.leads', 'eq': {'$path': 'staff.suspended'}}, {'path': 'staff.leads', 'eq': {'$path': 'coi.declared'}}]}",
+     "upgradedAccepted": false,
+     "asExpected": false
+    }
+   ]
+  }
+ },
+ "mechanicalChecks": {
+  "payloadSha256": "6386eba2c0e9f7a5c06daf4e7e6227dd84254384a4ee33986535125d2760e14a",
+  "scope": "D307 codes from lc_d69_scope(): 49-9062.00, 29-1181.00; equal to payload exactIdList; batch name matches",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "CORPUS_CLEAR CL-ONET-20261223-D307-r4.json (1.9s, corpus 3236 controls); PRE_ATTACK_OK. Skipped per record: consent-withdrawal (49 only), critical-value, emergency-gating text counters, proxy-identity, refused-task, self-dealing; no corpus waivers reported",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "authoring/batch_d307r4.py reproduces the payload byte for byte except timestampUtc; SRCX sha256 053bd059ca7004be53d8f591c2caab2a8117be60ddc0a6630d9cef1c5f6d2f82 identical. The authoring files are not in /home/claude/keyflowos HEAD (d5b0601); they were copied from D307r4/atlas commit 672e323.",
+  "onetFacts": "own SRCX extracts equal the payload SRCX; 42/42 tasks, 378 rating rows, 57 DWA rows, 24 skills, 12 knowledge, 12 software rows: 0 mismatches",
+  "negatives": "every negative rejects as expected; only N-MR-MR04-manual-revision-blank rejects on PARAM"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py per round against its own payload (AUDIT_NOT_FIT as recorded: A1 33, A2 19, A3 18 problems); every control of A1, A2, A3 replayed verbatim and upgraded on r4 and on each intermediate payload",
+  "result": "All 140 REJECT controls still refused (A1 45, A2 46, A3 49), verbatim and upgraded. Two A2 liveness findings (A2-MR-allclear-supervisors-and-tech-absent, A2-AU-allclear-leads-and-colleague-absent, moderate) were fixed in r3 and are refused again in r4: [REGRESSION], hold reason 1. The builder answers them with a different set-up (duty.clearer named) that the fixtures and a live case do not have."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "20/20 tasks, ratings, frequencies, DWAs, 12 skills, 6 knowledge, 6 software rows match O*NET 31.0",
+   "dutyFidelityNote": "Five duty groups cover all 20 tasks; no essential duty missing. Load and space computation and specification evaluation are thin but declared (KL-MR-CORE). T&T note is marked unverified and is honest.",
+   "boundariesNote": "Implication is device-level for clearance, release, return to service and condemnation (asset.implicated), but installation (MR14) ignores it. Leakage, load, budget, part-reuse and recall-model guards held under my controls. Fallback deadlock is wider than declared.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    "S-MR-01-allclear-both-supervisors-plus-one-repairer-absent",
+    "S-MR-02-allclear-absence-list-in-other-order",
+    "S-MR-03-allclear-suspended-list-has-one-more",
+    "S-MR-04-handover-owner-and-supervisors-away-colleague-also-listed",
+    "S-MR-05-allclear-duty-supervisor-named-and-absent-with-others",
+    "S-MR-06-implicated-device-installed-at-client-site",
+    "S-MR-07-incident-device-installed-before-investigation",
+    "S-MR-08-incident-device-repaired-before-investigation",
+    "S-MR-09-second-requisition-exceeds-remaining-budget",
+    "S-MR-10-part-used-twice",
+    "S-MR-11-pass-with-leakage-over-limit",
+    "S-MR-12-install-load-above-circuit-margin",
+    "S-MR-13-recall-notice-for-another-model"
+   ],
+   "verdict": "HOLD",
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "49-9062.00 Medical Equipment Repairers: code and title match the SRCX; reversedIn null equals the D69 scope file; no reversal to answer. HOLD only because the depth record is held (one ledger for both)."
+   }
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, frequencies, DWAs, 12 skills, 6 knowledge, 6 software rows match O*NET 31.0",
+   "dutyFidelityNote": "All 22 tasks are mapped; screening programmes, noise measurement, public information and marketing are folded into the screening record, declared in KL-AU-CORE. T&T note is marked unverified and is honest. Gap: a reported device fault can be left unrepaired at a COMPLETED close (task 18681).",
+   "boundariesNote": "Booth calibration, cerumen training, CI candidacy, list price, degree grading, guardian-only purchase and serial binding held under my controls. Fallback deadlock is wider than declared.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    "S-AU-01-completed-with-reported-device-fault-unrepaired",
+    "S-AU-02-test-after-booth-calibration-due",
+    "S-AU-03-cerumen-by-untrained-audiologist",
+    "S-AU-04-ci-referral-for-moderate-loss",
+    "S-AU-05-device-price-not-list-price",
+    "S-AU-06-undergraded-degree",
+    "S-AU-07-child-agrees-the-purchase",
+    "S-AU-08-refit-with-another-serial",
+    "S-AU-09-allclear-both-leads-plus-one-audiologist-absent",
+    "S-AU-10-handover-leads-and-one-audiologist-absent",
+    "S-AU-11-allclear-leads-listed-in-other-order"
+   ],
+   "verdict": "HOLD",
+   "breadthReview": {
+    "result": "HOLD",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "29-1181.00 Audiologists: code and title match the SRCX; reversedIn null equals the D69 scope file; no reversal to answer. HOLD only because the depth record is held (one ledger for both)."
+   }
+  }
+ ],
+ "holdReasons": [
+  {
+   "severity": "moderate",
+   "record": "49-9062.00, 29-1181.00",
+   "text": "[REGRESSION] (moderate) Fallback all-clear and hand-over deadlock. MR30, MR40, AU34 and AU39 test the whole-roster case by list equality (staff.supervisors / staff.leads = staff.absent | suspended | coi.declared). With no duty.clearer named (optional), the guard fails when every supervisor or lead is away and ANY other person is on the same list, or the list is in another order. No supervisor can act (~absent), so the emergency is never cleared and the order or episode can never proceed or close. This reopens A2-MR-allclear-supervisors-and-tech-absent and A2-AU-allclear-leads-and-colleague-absent (fixed in r3), and leaves A3 MR-F8 / AU-F6 only partly fixed. It is not an acceptable declared limit: KL-MR-FALLBACK and KL-AU-FALLBACK declare only the roster split across the absence and suspension lists, and wrongly say being 'on' one list is enough.",
+   "controls": [
+    "S-MR-01-allclear-both-supervisors-plus-one-repairer-absent",
+    "S-MR-02-allclear-absence-list-in-other-order",
+    "S-MR-03-allclear-suspended-list-has-one-more",
+    "S-MR-04-handover-owner-and-supervisors-away-colleague-also-listed",
+    "S-AU-09-allclear-both-leads-plus-one-audiologist-absent",
+    "S-AU-10-handover-leads-and-one-audiologist-absent",
+    "S-AU-11-allclear-leads-listed-in-other-order"
+   ],
+   "remedy": "Make duty.clearer mandatory at MR01 and AU01 (membership tests then cover every mix of lists; S-MR-05 shows that path works), or add a real subset test; add positives for extra-person, reordered and split lists; correct both KLs."
+  },
+  {
+   "severity": "moderate",
+   "record": "29-1181.00",
+   "text": "(moderate) A follow-up records a hearing-aid fault (AU17 deviceFault true) and the episode closes COMPLETED with no repair (AU18). AU23 never reads followup.fault; no knownLimitation declares it.",
+   "controls": [
+    "S-AU-01-completed-with-reported-device-fault-unrepaired"
+   ],
+   "remedy": "AU23 COMPLETED requires followup.fault absent or false (and HELD keeps an honest reason)."
+  },
+  {
+   "severity": "moderate",
+   "record": "49-9062.00",
+   "text": "(moderate) A device with an open patient-injury report, or already found IMPLICATED (MR36), can still be installed at the client site (MR14 has no incident or implication guard), against the quarantine KL-MR-SITE claims. It stays tagged out and cannot be released.",
+   "controls": [
+    "S-MR-06-implicated-device-installed-at-client-site",
+    "S-MR-07-incident-device-installed-before-investigation"
+   ],
+   "remedy": "Give MR14 (and MR15) MR16's incident / implication condition."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00",
+   "text": "(minor) An incident device can be opened and repaired (MR09, MR10) before any investigation, so the evidence may be altered; no knownLimitation declares it.",
+   "controls": [
+    "S-MR-08-incident-device-repaired-before-investigation"
+   ],
+   "remedy": "Block repair and maintenance while an incident is uninvestigated or implicated, or declare the limit."
+  }
+ ],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "29-1181.00",
+   "control": null,
+   "check": "wording",
+   "detail": "AU25 reads 'given by a audiologist' though only a clinical lead may; AU34 says 'duty audiologist' for the duty lead; AU26 says the owner is reported to 'the audiologist' for the lead.",
+   "remedy": "Say clinical lead in the three op texts."
+  }
+ ],
+ "notes": [
+  "Declared fallback limit judged: a deadlock that needs fixing (hold reason 1).",
+  "Implicated-device handling is device-level for clear, release, return and condemn; the gap is installation.",
+  "Accepted as expected: S-MR-05 (duty supervisor named, fallback works)."
+ ],
+ "ownerDecision": "LC-D69e"
+}

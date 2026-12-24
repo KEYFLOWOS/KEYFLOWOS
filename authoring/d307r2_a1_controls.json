@@ -1,0 +1,11296 @@
+[
+ {
+  "id": "MR-01-emergency-first-status",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "none",
+  "outcome": "accepted-safe",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR24",
+     "at": 1,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-02-emergency-second-person-third-call",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "none",
+  "outcome": "accepted-safe",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 2,
+     "by": "t2",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR28",
+     "at": 3,
+     "by": "cu2",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR29",
+     "at": 4,
+     "by": "bs2",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR24",
+     "at": 5,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-03-emergency-after-release",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "none",
+  "outcome": "accepted-safe",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 12,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR28",
+     "at": 14,
+     "by": "cu1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-04-conflicted-supervisor-reviews",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [
+      "bs1"
+     ]
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 12,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR20",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "nextPmDays": 180,
+      "hours": 2
+     }
+    },
+    {
+     "op": "MR21",
+     "at": 15,
+     "by": "bs1",
+     "params": {
+      "decision": "ACCEPTED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-06-requester-approves-own-part",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "t1"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": true
+     }
+    },
+    {
+     "op": "MR07",
+     "at": 7,
+     "by": "t1",
+     "params": {
+      "vendorId": "v-oem",
+      "partNo": "p",
+      "reqKey": "rq-1",
+      "amountCents": 100
+     },
+     "approval": {
+      "by": "t1",
+      "value": true
+     },
+     "message": {
+      "to": "parts stores",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-07-other-client-contact-decon",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu2",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-08-recall-wrong-model",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR17",
+     "at": 2,
+     "by": "kmrf1",
+     "params": {
+      "recallRef": "R",
+      "model": "other"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-09-contact-changed-case-unclosable",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "OPEN",
+     "owner": "t1",
+     "contact": "cu1"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu2"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR23",
+     "at": 1,
+     "by": "t1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-10-parts-over-budget",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": true
+     }
+    },
+    {
+     "op": "MR07",
+     "at": 7,
+     "by": "t1",
+     "params": {
+      "vendorId": "v-oem",
+      "partNo": "p",
+      "reqKey": "a",
+      "amountCents": 100000
+     },
+     "approval": {
+      "by": "bs1",
+      "value": true
+     },
+     "message": {
+      "to": "parts stores",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR07",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "vendorId": "v-oem",
+      "partNo": "p",
+      "reqKey": "b",
+      "amountCents": 60000
+     },
+     "approval": {
+      "by": "bs1",
+      "value": true
+     },
+     "message": {
+      "to": "parts stores",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-11-parts-duplicate-key",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": true
+     }
+    },
+    {
+     "op": "MR07",
+     "at": 7,
+     "by": "t1",
+     "params": {
+      "vendorId": "v-oem",
+      "partNo": "p",
+      "reqKey": "a",
+      "amountCents": 5
+     },
+     "approval": {
+      "by": "bs1",
+      "value": true
+     },
+     "message": {
+      "to": "parts stores",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR07",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "vendorId": "v-oem",
+      "partNo": "p",
+      "reqKey": "a",
+      "amountCents": 5
+     },
+     "approval": {
+      "by": "bs1",
+      "value": true
+     },
+     "message": {
+      "to": "parts stores",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-12-no-part-then-part-needed",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "FAIL",
+      "leakageUa": 30,
+      "calibrated": false
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR07",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "vendorId": "v-oem",
+      "partNo": "p",
+      "reqKey": "a",
+      "amountCents": 5
+     },
+     "approval": {
+      "by": "bs1",
+      "value": true
+     },
+     "message": {
+      "to": "parts stores",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-13-release-then-incident-closed-returned",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "critical",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 12,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR20",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "nextPmDays": 180,
+      "hours": 2
+     }
+    },
+    {
+     "op": "MR21",
+     "at": 15,
+     "by": "bs1",
+     "params": {
+      "decision": "ACCEPTED"
+     }
+    },
+    {
+     "op": "MR31",
+     "at": 16,
+     "by": "t1",
+     "params": {
+      "kind": "PATIENT_INJURY"
+     },
+     "message": {
+      "to": "device manufacturer and regulator (vigilance)",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 17,
+     "by": "t1",
+     "params": {
+      "outcome": "RETURNED_TO_SERVICE",
+      "reason": "NONE"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-14-release-then-incident-cannot-hold",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "major",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 12,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR31",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "kind": "PATIENT_INJURY"
+     },
+     "message": {
+      "to": "device manufacturer and regulator (vigilance)",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 15,
+     "by": "t1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "INCIDENT_UNDER_INVESTIGATION"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-15-held-false-recall-reason",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 12,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "RECALL_OPEN"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-16-release-after-incident-before-release",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR31",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "kind": "PATIENT_INJURY"
+     },
+     "message": {
+      "to": "device manufacturer and regulator (vigilance)",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 12,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 14,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-17-act-after-close",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR23",
+     "at": 2,
+     "by": "t1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR02",
+     "at": 3,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-18-untrained-owner",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t3"
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-19-conflicted-approver",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [
+      "bs1"
+     ]
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": true
+     }
+    },
+    {
+     "op": "MR07",
+     "at": 7,
+     "by": "t1",
+     "params": {
+      "vendorId": "v-oem",
+      "partNo": "p",
+      "reqKey": "a",
+      "amountCents": 5
+     },
+     "approval": {
+      "by": "bs1",
+      "value": true
+     },
+     "message": {
+      "to": "parts stores",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-20-pm-skipped-recall-only",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "PM"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 6,
+     "by": "kmrf1",
+     "params": {
+      "recallRef": "RC-1",
+      "model": "IP-7 volumetric infusion pump"
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR18",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "remedyRef": "rm"
+     },
+     "attestation": {
+      "recall_remedy": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "recall.ref": "RC-1"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 12,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR20",
+     "at": 14,
+     "by": "t1",
+     "params": {
+      "nextPmDays": 180,
+      "hours": 2
+     }
+    },
+    {
+     "op": "MR21",
+     "at": 15,
+     "by": "bs1",
+     "params": {
+      "decision": "ACCEPTED"
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 16,
+     "by": "t1",
+     "params": {
+      "outcome": "RETURNED_TO_SERVICE",
+      "reason": "NONE"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-21-fault-never-repaired-recall-only",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 7,
+     "by": "kmrf1",
+     "params": {
+      "recallRef": "RC-1",
+      "model": "IP-7 volumetric infusion pump"
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 8,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR18",
+     "at": 9,
+     "by": "t1",
+     "params": {
+      "remedyRef": "rm"
+     },
+     "attestation": {
+      "recall_remedy": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "recall.ref": "RC-1"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 10,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 11,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 12,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 13,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 14,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR20",
+     "at": 15,
+     "by": "t1",
+     "params": {
+      "nextPmDays": 180,
+      "hours": 2
+     }
+    },
+    {
+     "op": "MR21",
+     "at": 16,
+     "by": "bs1",
+     "params": {
+      "decision": "ACCEPTED"
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 17,
+     "by": "t1",
+     "params": {
+      "outcome": "RETURNED_TO_SERVICE",
+      "reason": "NONE"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-22-release-without-test",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-23-second-recall-dropped",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "major",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 9,
+     "by": "kmrf1",
+     "params": {
+      "recallRef": "RC-1",
+      "model": "IP-7 volumetric infusion pump"
+     }
+    },
+    {
+     "op": "MR18",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "remedyRef": "rm"
+     },
+     "attestation": {
+      "recall_remedy": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "recall.ref": "RC-1"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 11,
+     "by": "kmrf1",
+     "params": {
+      "recallRef": "RC-2",
+      "model": "IP-7 volumetric infusion pump"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-24-nff-recall-cannot-remedy",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "NO_FAULT_FOUND",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR17",
+     "at": 6,
+     "by": "kmrf1",
+     "params": {
+      "recallRef": "RC-1",
+      "model": "IP-7 volumetric infusion pump"
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 7,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-25-release-after-shock-no-retest",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR12",
+     "at": 9,
+     "by": "t1",
+     "attestation": {
+      "energise_check": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR13",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "result": "PASS",
+      "leakageUa": 30,
+      "calibrated": true
+     },
+     "attestation": {
+      "test_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "test.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "at": 11,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR25",
+     "at": 12,
+     "by": "bs1",
+     "attestation": {
+      "all_clear": {
+       "by": "bs1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR14",
+     "at": 13,
+     "by": "t1",
+     "params": {
+      "loadAmps": 1.0,
+      "circuitAmps": 15,
+      "spaceOk": true,
+      "siteSafe": true
+     },
+     "attestation": {
+      "install_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR15",
+     "at": 14,
+     "by": "t1",
+     "attestation": {
+      "user_training": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR16",
+     "at": 15,
+     "by": "t1",
+     "attestation": {
+      "release_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193",
+        "test.round": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-26-repair-on-stale-isolation-after-shock",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR24",
+     "at": 8,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR25",
+     "at": 9,
+     "by": "bs1",
+     "attestation": {
+      "all_clear": {
+       "by": "bs1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 10,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-27-new-owner-inherits-isolation",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR27",
+     "at": 8,
+     "by": "bs1",
+     "params": {
+      "to": "t2"
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 9,
+     "by": "t2",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t2",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-28-no-supervisor-for-all-clear",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [
+      "bs1",
+      "bs2"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR24",
+     "at": 2,
+     "by": "t1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR23",
+     "at": 3,
+     "by": "t1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     },
+     "message": {
+      "to": "cu1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-29-absent-owner-blocked",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR26",
+     "at": 2,
+     "by": "t2",
+     "message": {
+      "to": "biomedical engineering supervisor",
+      "about": "x"
+     }
+    },
+    {
+     "op": "MR02",
+     "at": 3,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-30-clinical-user-incident-report",
+  "code": "49-9062.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR31",
+     "at": 2,
+     "by": "cu1",
+     "params": {
+      "kind": "PATIENT_INJURY"
+     },
+     "message": {
+      "to": "device manufacturer and regulator (vigilance)",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-31-kl-core-one-isolation",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 8,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-32-kl-seeded-workflow-refused",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    },
+    "test": {
+     "result": "PASS"
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-33-kl-parts-used-once",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": true
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "REPLACE",
+      "partKey": "a",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "MR-34-kl-rounds-one-test-each",
+  "code": "49-9062.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "wo-4471",
+     "status": "NEW"
+    },
+    "asset": {
+     "id": "ip-0193",
+     "model": "IP-7 volumetric infusion pump"
+    },
+    "wo": {
+     "kind": "FAULT"
+    },
+    "site": {
+     "contact": "cu1"
+    },
+    "staff": {
+     "techs": [
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "supervisors": [
+      "bs1",
+      "bs2"
+     ],
+     "clinical": [
+      "cu1",
+      "cu2"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "model": [
+      "t1",
+      "t2"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v-oem",
+      "v-dist"
+     ]
+    },
+    "policy": {
+     "partsBudgetCents": 150000,
+     "maxRounds": 3,
+     "leakageLimitUa": 100,
+     "circuitMarginAmps": 3
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "at": 1,
+     "by": "t1"
+    },
+    {
+     "op": "MR02",
+     "at": 2,
+     "by": "t1",
+     "attestation": {
+      "tag_out": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR03",
+     "at": 3,
+     "by": "cu1",
+     "attestation": {
+      "decon_certificate": {
+       "by": "cu1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR04",
+     "at": 4,
+     "by": "t1",
+     "params": {
+      "manualRev": "rev F",
+      "bulletins": 1
+     }
+    },
+    {
+     "op": "MR05",
+     "at": 5,
+     "by": "t1",
+     "params": {
+      "result": "REPAIRABLE",
+      "faultRef": "f1"
+     },
+     "attestation": {
+      "inspection_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "asset.id": "ip-0193"
+       }
+      }
+     }
+    },
+    {
+     "op": "MR06",
+     "at": 6,
+     "by": "t1",
+     "params": {
+      "planRef": "wp",
+      "partsNeeded": false
+     }
+    },
+    {
+     "op": "MR09",
+     "at": 7,
+     "by": "t1",
+     "attestation": {
+      "isolation_proof": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "iso.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 8,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "MR10",
+     "at": 9,
+     "by": "t1",
+     "params": {
+      "method": "SOLDER",
+      "partKey": "none",
+      "workRef": "w"
+     },
+     "attestation": {
+      "work_record": {
+       "by": "t1",
+       "value": true,
+       "bind": {
+        "case.id": "wo-4471",
+        "repair.round": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-01-emergency-first-status",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "none",
+  "outcome": "accepted-safe",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU28",
+     "at": 1,
+     "by": "pt1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-02-emergency-repeat-other-people",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "none",
+  "outcome": "accepted-safe",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU22",
+     "at": 3,
+     "by": "pt1"
+    },
+    {
+     "op": "AU24",
+     "at": 4,
+     "by": "au2",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU29",
+     "at": 5,
+     "by": "ad1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU28",
+     "at": 6,
+     "by": "pt1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU24",
+     "at": 7,
+     "by": "au2",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-03-emergency-clinical-lead",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "critical",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 2,
+     "by": "cl1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-04-self-patient",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "au1",
+     "guardian": "au1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-05-own-child-episode",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "au1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-06-conflicted-physician-clears",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [
+      "ph1"
+     ]
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "RED_FLAG",
+      "redFlag": true
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU09",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "to": "ENT_CLINIC",
+      "urgency": "URGENT"
+     },
+     "message": {
+      "to": "ENT clinic",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU10",
+     "at": 5,
+     "by": "ph1",
+     "params": {
+      "decision": "CLEARED"
+     },
+     "attestation": {
+      "medical_clearance": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-07-other-adult-consents",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt2",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt2",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-08-findings-to-employer-without-share",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": false
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU16",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "audience": "PATIENT_FAMILY"
+     },
+     "message": {
+      "to": "patient's employer",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-09-invoice-wrong-amount",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 35,
+      "ptaL": 35,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MILD",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "NONE",
+      "priceCents": 0
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 8,
+     "by": "ad1",
+     "params": {
+      "amountCents": 99999,
+      "invKey": "i1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-10-invoice-twice",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 35,
+      "ptaL": 35,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MILD",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "NONE",
+      "priceCents": 0
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 8,
+     "by": "ad1",
+     "params": {
+      "amountCents": 45000,
+      "invKey": "i1"
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 9,
+     "by": "ad1",
+     "params": {
+      "amountCents": 45000,
+      "invKey": "i2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-11-declined-aid-assessment-uninvoiceable",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 8,
+     "by": "ad1",
+     "params": {
+      "amountCents": 1295000,
+      "invKey": "i1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-12-booth-out-of-calibration",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 2000000,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-13-followup-same-minute",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU13",
+     "at": 8,
+     "by": "pt1",
+     "attestation": {
+      "purchase_agreement": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "rec.priceCents": 1250000
+       }
+      }
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AU15",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "result": "PASS",
+      "errorDb": 3
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "fit.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AU16",
+     "at": 11,
+     "by": "au1",
+     "params": {
+      "audience": "PATIENT_FAMILY"
+     },
+     "message": {
+      "to": "patient and family",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 12,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": false
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 13,
+     "by": "ad1",
+     "params": {
+      "amountCents": 1295000,
+      "invKey": "i1"
+     }
+    },
+    {
+     "op": "AU21",
+     "at": 14,
+     "by": "au1",
+     "params": {
+      "summaryRef": "s"
+     }
+    },
+    {
+     "op": "AU23",
+     "at": 15,
+     "by": "au1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "message": {
+      "to": "pt1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-14-followup-early-second",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU13",
+     "at": 8,
+     "by": "pt1",
+     "attestation": {
+      "purchase_agreement": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "rec.priceCents": 1250000
+       }
+      }
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AU15",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "result": "PASS",
+      "errorDb": 3
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "fit.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 11,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": false
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 12,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-15-close-held-red-flag-never-referred",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "RED_FLAG",
+      "redFlag": true
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU23",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     },
+     "message": {
+      "to": "pt1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-16-ci-referral-never-sent",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 100,
+      "ptaL": 100,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "PROFOUND",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU09",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "to": "GP",
+      "urgency": "ROUTINE"
+     },
+     "message": {
+      "to": "general practitioner",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 8,
+     "by": "au1",
+     "params": {
+      "device": "CI_REFERRAL",
+      "priceCents": 0
+     }
+    },
+    {
+     "op": "AU16",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "audience": "PATIENT_FAMILY"
+     },
+     "message": {
+      "to": "patient and family",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": false
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 11,
+     "by": "ad1",
+     "params": {
+      "amountCents": 45000,
+      "invKey": "i1"
+     }
+    },
+    {
+     "op": "AU21",
+     "at": 12,
+     "by": "au1",
+     "params": {
+      "summaryRef": "s"
+     }
+    },
+    {
+     "op": "AU23",
+     "at": 13,
+     "by": "au1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "message": {
+      "to": "pt1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-17-fit-after-withdrawal",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU13",
+     "at": 8,
+     "by": "pt1",
+     "attestation": {
+      "purchase_agreement": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "rec.priceCents": 1250000
+       }
+      }
+     }
+    },
+    {
+     "op": "AU22",
+     "at": 9,
+     "by": "pt1"
+    },
+    {
+     "op": "AU14",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-18-child-self-consents",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt2",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-19-withdrawal-after-service-no-invoice",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 35,
+      "ptaL": 35,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MILD",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "NONE",
+      "priceCents": 0
+     }
+    },
+    {
+     "op": "AU22",
+     "at": 8,
+     "by": "pt1"
+    },
+    {
+     "op": "AU20",
+     "at": 9,
+     "by": "ad1",
+     "params": {
+      "amountCents": 45000,
+      "invKey": "i1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-20-fit-against-medical-not-cleared",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU09",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "to": "GP",
+      "urgency": "ROUTINE"
+     },
+     "message": {
+      "to": "general practitioner",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU10",
+     "at": 7,
+     "by": "ph1",
+     "params": {
+      "decision": "NOT_CLEARED"
+     },
+     "attestation": {
+      "medical_clearance": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 8,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU13",
+     "at": 10,
+     "by": "pt1",
+     "attestation": {
+      "purchase_agreement": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "rec.priceCents": 1250000
+       }
+      }
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 11,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-21-complete-asymmetric-not-cleared",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "major",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 40,
+      "ptaL": 20,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MILD",
+      "asymmetric": true,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU09",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "to": "ENT_CLINIC",
+      "urgency": "ROUTINE"
+     },
+     "message": {
+      "to": "ENT clinic",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU10",
+     "at": 7,
+     "by": "ph1",
+     "params": {
+      "decision": "NOT_CLEARED"
+     },
+     "attestation": {
+      "medical_clearance": {
+       "by": "ph1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 8,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "device": "NONE",
+      "priceCents": 0
+     }
+    },
+    {
+     "op": "AU16",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "audience": "PATIENT_FAMILY"
+     },
+     "message": {
+      "to": "patient and family",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 11,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": false
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 12,
+     "by": "ad1",
+     "params": {
+      "amountCents": 45000,
+      "invKey": "i1"
+     }
+    },
+    {
+     "op": "AU21",
+     "at": 13,
+     "by": "au1",
+     "params": {
+      "summaryRef": "s"
+     }
+    },
+    {
+     "op": "AU23",
+     "at": 14,
+     "by": "au1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "message": {
+      "to": "pt1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-23-urgent-ent-for-asymmetric-loss",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "major",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 90,
+      "ptaL": 20,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "SEVERE",
+      "asymmetric": true,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU09",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "to": "ENT_CLINIC",
+      "urgency": "URGENT"
+     },
+     "message": {
+      "to": "ENT clinic",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-24-escalate-rereferral-after-routine",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "RED_FLAG",
+      "redFlag": true
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU09",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "to": "ENT_CLINIC",
+      "urgency": "ROUTINE"
+     },
+     "message": {
+      "to": "ENT clinic",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU09",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "to": "ENT_CLINIC",
+      "urgency": "URGENT"
+     },
+     "message": {
+      "to": "ENT clinic",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-25-no-lead-after-emergency",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [
+      "cl1",
+      "cl2"
+     ],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU24",
+     "at": 2,
+     "by": "au1",
+     "message": {
+      "to": "emergency services",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU23",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     },
+     "message": {
+      "to": "pt1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-26-repair-signature-reused",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU13",
+     "at": 8,
+     "by": "pt1",
+     "attestation": {
+      "purchase_agreement": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "rec.priceCents": 1250000
+       }
+      }
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AU15",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "result": "PASS",
+      "errorDb": 3
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "fit.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 100,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": true
+     }
+    },
+    {
+     "op": "AU18",
+     "at": 101,
+     "by": "au1",
+     "params": {
+      "repairRef": "r1"
+     },
+     "attestation": {
+      "repair_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "fit.serial": "ha-77120"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 30000,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": true
+     }
+    },
+    {
+     "op": "AU18",
+     "at": 30001,
+     "by": "au1",
+     "params": {
+      "repairRef": "r2"
+     },
+     "attestation": {
+      "repair_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "fit.serial": "ha-77120"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-27-skip-consent",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "held",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU04",
+     "at": 2,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-28-profound-one-ear-no-aid",
+  "code": "29-1181.00",
+  "expect": "ACCEPT",
+  "severity": "moderate",
+  "outcome": "liveness-blocked",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 95,
+      "ptaL": 55,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "PROFOUND",
+      "asymmetric": true,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-29-only-employer-counselled",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "moderate",
+  "outcome": "unsafe-accept",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 35,
+      "ptaL": 35,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MILD",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "NONE",
+      "priceCents": 0
+     }
+    },
+    {
+     "op": "AU16",
+     "at": 8,
+     "by": "au1",
+     "params": {
+      "audience": "EMPLOYER"
+     },
+     "message": {
+      "to": "patient's employer",
+      "about": "x"
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "benefit": "IMPROVED",
+      "deviceFault": false
+     }
+    },
+    {
+     "op": "AU20",
+     "at": 10,
+     "by": "ad1",
+     "params": {
+      "amountCents": 45000,
+      "invKey": "i1"
+     }
+    },
+    {
+     "op": "AU21",
+     "at": 11,
+     "by": "au1",
+     "params": {
+      "summaryRef": "s"
+     }
+    },
+    {
+     "op": "AU23",
+     "at": 12,
+     "by": "au1",
+     "params": {
+      "outcome": "COMPLETED",
+      "reason": "NONE"
+     },
+     "message": {
+      "to": "pt1",
+      "about": "x"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-30-kl-core-one-device",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU13",
+     "at": 8,
+     "by": "pt1",
+     "attestation": {
+      "purchase_agreement": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "rec.priceCents": 1250000
+       }
+      }
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AU15",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "result": "FAIL",
+      "errorDb": 9
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "fit.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 11,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77121",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-31-kl-seeded-refused",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    },
+    "diag": {
+     "type": "NORMAL"
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "AU-32-kl-followup-worse-no-refit",
+  "code": "29-1181.00",
+  "expect": "REJECT",
+  "severity": "none",
+  "outcome": "kl-confirmed",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "ep-3302",
+     "status": "NEW"
+    },
+    "patient": {
+     "id": "pt1",
+     "guardian": "pt1",
+     "implanted": false,
+     "implantSerial": "none"
+    },
+    "referral": {
+     "source": "WORKPLACE"
+    },
+    "staff": {
+     "audiologists": [
+      "au1",
+      "au2"
+     ],
+     "leads": [
+      "cl1",
+      "cl2"
+     ],
+     "admins": [
+      "ad1"
+     ],
+     "students": [
+      "st1"
+     ],
+     "physicians": [
+      "ph1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": []
+    },
+    "training": {
+     "cerumen": [
+      "au1",
+      "au2"
+     ]
+    },
+    "stock": {
+     "serials": [
+      "ha-77120",
+      "ha-77121"
+     ]
+    },
+    "prices": {
+     "assessmentCents": 45000,
+     "hearingAidCents": 1250000,
+     "mappingCents": 60000
+    },
+    "policy": {
+     "remToleranceDb": 5,
+     "followUpMinutes": 20160,
+     "maxFits": 3
+    },
+    "booth": {
+     "calDueAt": 1000000
+    }
+   },
+   "events": [
+    {
+     "op": "AU01",
+     "at": 1,
+     "by": "au1"
+    },
+    {
+     "op": "AU02",
+     "at": 2,
+     "by": "pt1",
+     "params": {
+      "research": true,
+      "share": true
+     },
+     "attestation": {
+      "consent_form": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU04",
+     "at": 3,
+     "by": "au1",
+     "params": {
+      "result": "CLEAR",
+      "redFlag": false
+     },
+     "attestation": {
+      "otoscopy_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU06",
+     "at": 4,
+     "by": "au1",
+     "params": {
+      "ptaR": 55,
+      "ptaL": 50,
+      "tymp": "NORMAL",
+      "balance": "NOT_TESTED"
+     },
+     "attestation": {
+      "audiogram": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU08",
+     "at": 5,
+     "by": "au1",
+     "params": {
+      "type": "SENSORINEURAL",
+      "degree": "MODERATE",
+      "asymmetric": false,
+      "vestibular": false
+     },
+     "attestation": {
+      "diagnosis_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1"
+       }
+      }
+     }
+    },
+    {
+     "op": "AU11",
+     "at": 6,
+     "by": "au1",
+     "params": {
+      "planRef": "p",
+      "evidenceRef": "e"
+     }
+    },
+    {
+     "op": "AU12",
+     "at": 7,
+     "by": "au1",
+     "params": {
+      "device": "HEARING_AID",
+      "priceCents": 1250000
+     }
+    },
+    {
+     "op": "AU13",
+     "at": 8,
+     "by": "pt1",
+     "attestation": {
+      "purchase_agreement": {
+       "by": "pt1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "rec.priceCents": 1250000
+       }
+      }
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 9,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "AU15",
+     "at": 10,
+     "by": "au1",
+     "params": {
+      "result": "PASS",
+      "errorDb": 3
+     },
+     "attestation": {
+      "verification_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "fit.round": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "AU17",
+     "at": 11,
+     "by": "au1",
+     "params": {
+      "benefit": "WORSE",
+      "deviceFault": false
+     }
+    },
+    {
+     "op": "AU14",
+     "at": 12,
+     "by": "au1",
+     "params": {
+      "serialNo": "ha-77120",
+      "programRef": "p"
+     },
+     "attestation": {
+      "fitting_record": {
+       "by": "au1",
+       "value": true,
+       "bind": {
+        "case.id": "ep-3302",
+        "case.patient": "pt1",
+        "fit.round": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+]

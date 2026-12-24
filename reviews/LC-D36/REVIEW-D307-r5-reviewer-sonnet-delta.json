@@ -1,0 +1,139 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D307-r5",
+ "revision": "5",
+ "reviewRound": 3,
+ "roundRule": "round 3 delta re-check (LC-D50): HOLD only on [REGRESSION], [SWEEP:] or [CRITICAL]; anything else is backlog",
+ "delta": {
+  "priorReview": "REVIEW-D307-r4-reviewer-sonnet.json",
+  "sha256": "c7a7c80deaa3428d5c4dd81f7097b457dbad516325d261421cff7dcfea27af68"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r4-reviewer-sonnet.json",
+  "sha256": "c7a7c80deaa3428d5c4dd81f7097b457dbad516325d261421cff7dcfea27af68",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r5.json",
+  "sha256": "8007afdc8b8150ddebd4957e71ddb9cf7c37305679de76e71403f58603cf3737",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D307-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D307r5 (r1: session_live/author-D307r1)",
+ "attackerSessions": [
+  "AUDIT-A1-D307-r1 auditor",
+  "AUDIT-A2-D307-r2 auditor",
+  "AUDIT-A3-D307-r3 auditor"
+ ],
+ "independence": "Same sonnet key as round 2; never authored or attacked any D307 revision and will not record it.",
+ "timestampUtc": "2026-12-23T16:52:53Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r5-sonnet-delta.json",
+  "sha256": "1dbaa2137f11f6a120f5c314232c5f8b9be7d8a6d78ea6ce0e3decb1d61f4fbd",
+  "count": 21,
+  "replay": "verbatim on r5: every control as expected except D-MR-10 and D-AU-05 (owner self-clear, see backlog). The same file on r4 for comparison."
+ },
+ "mechanicalChecks": {
+  "sha256sum": "8007afdc8b8150ddebd4957e71ddb9cf7c37305679de76e71403f58603cf3737",
+  "scope": "lc_d69_scope D307 = 49-9062.00, 29-1181.00 = exactIdList",
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK; unwaivedHits 0",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d307r5.py with the five control files: bytes identical apart from timestampUtc"
+ },
+ "priorAuditVerification": {
+  "method": "A1, A2, A3 audit controls replayed on r4 and r5, verbatim, upgraded, and verbatim with duty.clearer filled from the supervisor/lead roster; same for both round-2 keys (46 controls).",
+  "result": "No REJECT control is accepted in the duty-filled or upgraded form. 18 ACCEPT controls stay refused (6 A1, 5 A2, 7 A3), all listed in A1_ALTERNATIVE and refused on r4 too; the two A2 all-clear fixtures are now accepted. All 24 sonnet and 22 opus controls behave as expected."
+ },
+ "result": "PASS",
+ "holdFixes": [
+  "H1 fallback deadlock fixed: duty.clearer mandatory at MR01/AU01, fallback by membership; S-MR-01..04, S-AU-09..11 and the opus fallback controls accepted.",
+  "H2 fixed: AU23 COMPLETED refused with an open device fault (S-AU-01; D-AU-02/03); AU18 repair then COMPLETED works (D-AU-01).",
+  "H3 fixed: MR14 and MR15 need no open or implicated incident (S-MR-06/07; D-MR-03).",
+  "H4 fixed: MR09/10/11/18 wait for the investigation (S-MR-08; D-MR-05); repair still reachable after clearance through a re-test (D-MR-04/06/06b/08).",
+  "Opus H2 fixed: MR40/AU39 refuse the owner reported absent. Round-2 wording backlog fixed."
+ ],
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "onet_facts SRCX for this code re-extracted; SRCX r5 equals r4 apart from the extractOf label; occupation-facing record fields outside operations, scenarios, knownLimitations and externalAuthorities are unchanged from r4; rebuild reproduces the payload.",
+   "dutyFidelityNote": "Operations and counts unchanged (40); the stricter guards delay repair until investigation and keep inspection and testing open.",
+   "boundariesNote": "Duty supervisor is a new mandatory set-up fact; implicated devices cannot be installed, trained on, released or returned.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "D-MR-01-release-after-incident-reported-post-install",
+    "D-MR-02-incident-post-install-cleared-retested-released",
+    "D-MR-03-training-after-uninvestigated-incident",
+    "D-MR-05-repair-with-incident-open",
+    "D-MR-07-implicated-while-isolated-held-disposition",
+    "D-MR-09-history-implicated-condemned",
+    "D-MR-10-owner-clears-duty-away-other-supervisor-present",
+    "D-MR-11-owner-reported-absent-clears",
+    "D-MR-12-duty-suspended-colleague-clears",
+    "D-MR-13-duty-is-a-repairer",
+    "D-MR-04-incident-before-isolation-cleared-tested-repair-proceeds",
+    "D-MR-06-incident-while-isolated-cleared-restored-tested-repair",
+    "D-MR-06b-same-with-passing-pre-repair-test",
+    "D-MR-08-history-open-incident-cleared-first-full-order"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "onet_facts SRCX for this code re-extracted; SRCX r5 equals r4 apart from the extractOf label; occupation-facing record fields outside operations, scenarios, knownLimitations and externalAuthorities are unchanged from r4; rebuild reproduces the payload.",
+   "dutyFidelityNote": "Operations and counts unchanged (38); an unrepaired hearing-aid fault now blocks COMPLETED and has an honest HELD reason.",
+   "boundariesNote": "Duty clinical lead is a new mandatory set-up fact; the owner reported absent cannot clear or be handed the case by the alternate.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    "D-AU-01-fault-repaired-completed",
+    "D-AU-02-completed-open-fault",
+    "D-AU-03-later-followup-erases-fault",
+    "D-AU-04-held-fault-after-repair",
+    "D-AU-05-owner-clears-duty-away-other-lead-present",
+    "D-AU-06-owner-reported-absent-clears",
+    "D-AU-07-duty-is-not-a-lead"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "both",
+   "control": "D-MR-10, D-AU-05",
+   "check": "declared limit that relaxes an r4 refusal",
+   "detail": "With the duty supervisor/lead away, the case owner may now give the all-clear while another, non-duty supervisor/lead is present; r4 refused this. Declared in KL-MR-FALLBACK/KL-AU-FALLBACK. Judged not a return of A3 MR-F5/AU-F5 (those are still refused with the duty holder present). The removed negatives N-R2-MR30/AU34 one-supervisor/lead-left covered the colleague form of the same opening, which follows from the mandatory duty field.",
+   "remedy": "Owner of the rule to confirm that \"the qualified person\" means the duty supervisor/lead; if not, keep the owner out of the membership branch when others are present."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00",
+   "control": "D-MR-04",
+   "check": "route after clearance",
+   "detail": "MR32 clearance sets work pending, so a test (MR13) must precede any repair still to be done; the positive scenarios seen for incident-before-installation have the incident after repair.",
+   "remedy": "Add a positive for incident before first repair."
+  }
+ ],
+ "notes": [
+  "New mandatory set-up field: duty.clearer (MR01, AU01). Pre-r5 fixtures replayed verbatim stop at event 0, so REJECT results from that form prove nothing; the duty-filled and upgraded forms were used.",
+  "Some replayed negatives now stop earlier (MR14 or MR09) and no longer reach the MR16 release guard; D-MR-01 exercises that guard directly. Every payload scenario except the two missing-duty negatives names duty.clearer; no negative with more than one event is refused at event 0."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

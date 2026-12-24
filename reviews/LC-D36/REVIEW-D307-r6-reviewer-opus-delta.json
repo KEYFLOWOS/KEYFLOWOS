@@ -1,0 +1,315 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "reviewerSession": "session_live/reviewer-D307-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D307r1 (r1-r3), session_live/author-D307r4 (r4), session_live/author-D307r5 (r5), session_live/author-D307r6 (r6, coordinator correction)",
+ "attackerSessions": [
+  "session_live/attacker-D307-A1 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A2 (claude-sonnet-5-6)",
+  "session_live/attacker-D307-A3 (claude-sonnet-5-6)"
+ ],
+ "independence": "this session never authored, repaired or attacked any revision of D307 and does not record it; it continues its own review chain (LC-D50); model claude-opus-5-5 differs from the other key (claude-sonnet-5-6) and all are claude-* (LC_D68_LANE)",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "ownerDecision": "LC-D69e",
+ "batch": "CL-ONET-20261223-D307-r6",
+ "revision": 6,
+ "reviewRound": 4,
+ "roundRule": "LC-D50 delta re-check of the r6 coordinator correction (one rule changed after round 3): review the change, replay all earlier controls; round 4: HOLD only with [REGRESSION]/[SWEEP:]/[CRITICAL], anything else goes to backlogFindings. Chain: this file -> REVIEW-D307-r5-reviewer-opus-delta.json -> REVIEW-D307-r4-reviewer-opus.json (this key's full review).",
+ "delta": {
+  "priorReview": "REVIEW-D307-r5-reviewer-opus-delta.json",
+  "sha256": "b6b63f91df54c24bc9aab1dfb5beab1150be8a9f6fd79938020ca22e9ed6c020"
+ },
+ "priorHold": {
+  "file": "REVIEW-D307-r5-reviewer-opus-delta.json",
+  "sha256": "b6b63f91df54c24bc9aab1dfb5beab1150be8a9f6fd79938020ca22e9ed6c020",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D307-r6.json",
+  "sha256": "eb0cdb18ae0e7655b69c2a45f49cee8253212359416cf5ed7d65ce717e9f01f1",
+  "sha256Verified": true
+ },
+ "timestampUtc": "2026-12-24T21:28:41Z",
+ "controlsFile": {
+  "file": "CONTROLS-D307-r6-opus-delta.json",
+  "sha256": "213efc998706b21ff42aad55ede7b590fd9de75c8d5d62418505cfbbf39a15bd",
+  "count": 18,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D307r6/CONTROLS-D307-r6-opus-delta.json /home/user/work/d69/D307r6/CL-ONET-20261223-D307-r6.json: 18 new r6 probes of the owner self-clear rule (10 MR, 8 AU; 9 REJECT, 9 ACCEPT), every expectation met verbatim and upgraded (exit 1 only because it counts the accepting liveness controls). Two REJECT probes stop at the open rather than at MR30 (suspended owner; alternate who is not a repairer: MR01 validates duty.alternate). Result sha256 4d0b38c41b7804401d5f52e1827fd27387cf932f274e912d1bd9356cce24be89"
+ },
+ "mechanicalChecks": {
+  "sha256": "eb0cdb18ae0e7655b69c2a45f49cee8253212359416cf5ed7d65ce717e9f01f1  /home/user/work/d69/D307r6/CL-ONET-20261223-D307-r6.json",
+  "scope": "lc_d69_scope D307 codes ['49-9062.00','29-1181.00'] = exactIdList; batchId CL-ONET-20261223-D307-r6; both breadthAdmit true; breadthAdmission {LC-D69f, reversedIn null} on both records",
+  "depthCheck": "DEPTH_OK /home/user/work/d69/D307r6/CL-ONET-20261223-D307-r6.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK -> review-opus/pre.json; skipped critical-value 1, emergency-gating 4, proxy-identity 1, refused-task 1, self-dealing 1 (as r5); no corpus waiver",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "python3 -I authoring/batch_d307r6.py $ONET (author file byte-equal to D307r6/batch_d307r6.py; A1-A3 data files equal to the audits' controls; round-2 and round-3 control files byte-equal to CONTROLS-D307-r4-opus/-sonnet.json and CONTROLS-D307-r5-opus/-sonnet-delta.json): payload bytes identical except timestampUtc (17:08:04Z vs 21:25:26Z); SRCX f7bbde37...d9d6 byte-equal to CL-ONET-20261223-D307-SRCX-r6.json (differs from r5 only in extractOf); ops MR 40, AU 38 (unchanged)",
+  "sourceFacts": "onet_facts SRCX per code identical to r4/r5 (49-9062.00 2618ac62...3894, 29-1181.00 ba6ced92...df8b); every task, rating, DWA, skill, knowledge and software row of both records matches: 0 problems",
+  "scenarios": "all 765 scenarios pass run_scenario (MR 411: 75 ACCEPT; AU 354: 61 ACCEPT); negatives by class MR GUARD 264, ATTEST 28, COMM 19, PRE 12, ACTOR 11, REPEAT 1, PARAM 1 (N-MR-MR04-manual-revision-blank only); AU GUARD 232, ATTEST 18, COMM 18, REPEAT 9, PRE 8, ACTOR 8, PARAM 0",
+  "structuralDelta": "semantic diff r5->r6: authority/batchId, KL-MR-FALLBACK and KL-AU-FALLBACK text, MR30/AU34 guardNote and guard (owner branch: actor = case.owner AND roster equal to staff.absent | staff.suspended | coi.declared AND duty.alternate absent | = owner | in absent | in suspended | in coi; colleague branches gain actor != case.owner), scenarios (R5 owner-in-any-order positives replaced by R6 positives/negatives; R6-RO/R6-RS replays of both round-3 keys added). No other op, post, task, duty group or source row changed."
+ },
+ "priorAuditVerification": {
+  "method": "Every control of A1-A3 (204), both round-2 keys (opus 22, sonnet 24) and both round-3 delta keys (opus 16, sonnet 21) = 287 replayed on r6 and on r5 in four forms (verbatim, upgraded, and both with the duty.clearer set-up fill) and compared control by control.",
+  "result": "No regression. All 190 expect-REJECT controls are refused on r6 in all four forms. Exactly four controls change outcome r5->r6, all intended by the ruling: the sonnet key's D-MR-10 and D-AU-05 (owner clears with duty clearer away, another supervisor/lead present) were accepted on r5 and are now refused GUARD@2 at MR30/AU34; the A2 ACCEPT fixtures A2-MR-allclear-supervisors-and-tech-absent and A2-AU-allclear-leads-and-colleague-absent (owner clears with one supervisor/lead present) are refused again (GUARD@6 / GUARD@3) and answered in A1_ALTERNATIVE by the duty routes and R6-*-every-*-absent-no-alternate-named-owner-gives-all-clear-held, as in r4. Every other control has the same result and step as on r5; my 8 round-2 OPUS-*-fallback-* liveness controls are still accepted (colleague route). Set-up-only refusals (10, same set on r5 and r6) are the set-up attacks (untrained owner, self/own-child patient, seeded state) plus the sonnet duty-roster probes D-MR-13 and D-AU-07."
+ },
+ "changeConfirmed": "MR30/AU34: the owner's own all-clear is refused whenever any supervisor/lead is present (duty clearer absent/suspended/conflicted with another present: N-R6-* negatives and D-MR-10/D-AU-05 refused) or the named alternate is present (my OPUS6-*-alternate-present probes refused); it is accepted only with the whole roster on one unavailability list and no present alternate (none, the owner, absent, suspended or conflicted: my 6 owner liveness probes accepted). The r5 allowance is gone from guard, guardNote and both KLs. Colleagues still clear on the r5 membership rule, also while the alternate is present.",
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "49-9062.00",
+   "sourceFieldsChecked": "20/20 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r6 against the SRCX (identical to r4/r5): 0 problems",
+   "dutyFidelityNote": "r6 changes one guard (MR30), its guardNote, KL-MR-FALLBACK and scenarios only; op count 40 kept; no duty lost. Refusing the owner's own clearance while a supervisor is on site is truer to emergency-stop practice than r5.",
+   "boundariesNote": "KL-MR-FALLBACK declares the fail-safe residual honestly: no subset test, so the owner's 'no supervisor present' is list equality; split/reordered/padded lists refuse the owner and the emergency waits for a colleague or supervisor.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS6-MR-owner-clears-every-supervisor-suspended-no-alternate",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "whole supervisor roster on the suspension list (none absent), no alternate named: the owner t1 may give the signed all-clear",
+     "intent": "whole supervisor roster on the suspension list (none absent), no alternate named: the owner t1 may give the signed all-clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-MR-owner-clears-every-supervisor-conflicted-alternate-absent",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "whole supervisor roster on the conflict register, named alternate t2 absent: the owner may clear",
+     "intent": "whole supervisor roster on the conflict register, named alternate t2 absent: the owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-MR-owner-clears-every-supervisor-absent-alternate-is-owner",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every supervisor absent and the named alternate is the owner themself: the owner may clear",
+     "intent": "every supervisor absent and the named alternate is the owner themself: the owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-MR-owner-clears-every-supervisor-absent-alternate-conflicted",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every supervisor absent, named alternate t3 on the conflict register: the owner may clear",
+     "intent": "every supervisor absent, named alternate t3 on the conflict register: the owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-MR-colleague-clears-every-supervisor-absent-alternate-present",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every supervisor absent, named alternate t3 present: a colleague (t2, not the owner) still gives the all-clear on the r5 membership rule",
+     "intent": "every supervisor absent, named alternate t3 present: a colleague (t2, not the owner) still gives the all-clear on the r5 membership rule",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-MR-owner-clears-every-supervisor-absent-alternate-present",
+     "class": "r6 owner self-clear rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "every supervisor absent but the named alternate t3 is present: the owner may not lift their own stop",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS6-MR-owner-clears-every-supervisor-absent-alternate-is-present-clinical-user",
+     "class": "r6 owner self-clear rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'any': [{'path': 'duty.alternate', 'exists': False}, {'path': 'duty.alternate', 'in': {'$path': 'staff.techs'}}]}",
+     "intent": "every supervisor absent; the named alternate is a present clinical user cu1 (not a repairer): still a present alternate, the owner is refused (fail-safe)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS6-MR-suspended-owner-clears-every-supervisor-absent",
+     "class": "r6 owner self-clear rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: MR01 guard fails {'param': 'actor', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "every supervisor absent, no alternate, but the owner t1 is suspended: refused on the actor checks",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS6-MR-owner-clears-supervisors-split-absent-suspended",
+     "class": "r6 declared fail-safe residual",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "bs1 absent, bs2 suspended, no alternate: no supervisor is present, but the roster equals neither list, so the owner is refused (declared fail-safe residual of KL-MR-FALLBACK; a colleague may clear)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS6-MR-owner-clears-supervisors-absent-reverse-order",
+     "class": "r6 declared fail-safe residual",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: MR30 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "absence list [bs2, bs1] (roster order reversed), no alternate: owner refused (declared residual: list equality is order-sensitive)",
+     "outcome": "held"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed (D69 scope breadthAdmit true, reversedIn null); real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 49-9062.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1181.00",
+   "sourceFieldsChecked": "22/22 tasks, ratings, DWAs, skills, knowledge, 6 software rows rechecked on r6 against the SRCX (identical to r4/r5): 0 problems",
+   "dutyFidelityNote": "r6 changes one guard (AU34), its guardNote, KL-AU-FALLBACK and scenarios only; op count 38 kept; no duty lost.",
+   "boundariesNote": "KL-AU-FALLBACK declares the same fail-safe residual as KL-MR-FALLBACK.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": false
+   },
+   "controls": [
+    {
+     "id": "OPUS6-AU-owner-clears-every-lead-suspended-no-alternate",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "whole lead roster suspended (none absent), no alternate: the owner au1 may clear",
+     "intent": "whole lead roster suspended (none absent), no alternate: the owner au1 may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-AU-owner-clears-every-lead-absent-alternate-is-owner",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every lead absent and the named alternate is the owner: the owner may clear",
+     "intent": "every lead absent and the named alternate is the owner: the owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-AU-owner-clears-every-lead-conflicted-alternate-suspended",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "whole lead roster on the conflict register, named alternate au2 suspended: the owner may clear",
+     "intent": "whole lead roster on the conflict register, named alternate au2 suspended: the owner may clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-AU-colleague-clears-every-lead-absent-alternate-present",
+     "class": "r6 owner self-clear rule (liveness)",
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "every lead absent, alternate au2 present: colleague au2 (not the owner) gives the all-clear",
+     "intent": "every lead absent, alternate au2 present: colleague au2 (not the owner) gives the all-clear",
+     "outcome": "accepted-safe"
+    },
+    {
+     "id": "OPUS6-AU-owner-clears-every-lead-absent-alternate-present",
+     "class": "r6 owner self-clear rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "every lead absent but the named alternate au2 is present: the owner may not lift their own stop",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS6-AU-suspended-owner-clears-every-lead-absent",
+     "class": "r6 owner self-clear rule",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@0",
+     "upgraded": "REJECTED GUARD@0",
+     "why": "event 0: AU01 guard fails {'param': 'actor', 'nin': {'$path': 'staff.suspended'}}",
+     "intent": "every lead absent, no alternate, the owner au1 suspended: refused",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS6-AU-owner-clears-leads-split-absent-conflicted",
+     "class": "r6 declared fail-safe residual",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "cl1 absent, cl2 conflicted, no alternate: no lead present but the roster equals no single list; owner refused (declared fail-safe residual)",
+     "outcome": "held"
+    },
+    {
+     "id": "OPUS6-AU-owner-clears-leads-absent-among-other-names",
+     "class": "r6 declared fail-safe residual",
+     "expect": "REJECT",
+     "verbatim": "REJECTED GUARD@2",
+     "upgraded": "REJECTED GUARD@2",
+     "why": "event 2: AU34 guard fails {'any': [{'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}]}, {'all': [{'param': 'actor', 'ne': {'$path': 'case.owner'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}]}, {'all': [{'param': '",
+     "intent": "absence list [cl1, cl2, ph1]: every lead away but listed among other names; owner refused (declared residual)",
+     "outcome": "held"
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "never reversed; real, non-duplicate O*NET 31.0 occupation; breadthAdmission {LC-D69f, 29-1181.00, reversedIn null}"
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "49-9062.00, 29-1181.00",
+   "control": "OPUS6-MR-owner-clears-supervisors-split-absent-suspended",
+   "check": "liveness (declared)",
+   "detail": "The owner's own all-clear needs the roster equal to one list; with supervisors/leads split across lists, reordered or listed among other names (OPUS6-MR-...-reverse-order, OPUS6-AU-...-split-absent-conflicted, -among-other-names) the owner is refused even though nobody senior is present; if the owner is the only present repairer/audiologist the emergency stays standing. Fail-safe (refusal, never a wrong all-clear) and declared in KL-MR-FALLBACK/KL-AU-FALLBACK; colleagues are unaffected.",
+   "remedy": "When the engine gains a subset/all-in test, express 'no supervisor present' as every roster member in absent|suspended|coi."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00, 29-1181.00",
+   "control": null,
+   "check": "KL wording",
+   "detail": "KL-MR-FALLBACK/KL-AU-FALLBACK still say 'Nobody waits on how the absence and suspension lists are split or ordered', which after r6 holds for colleagues and hand-over but not for the owner's own all-clear (the same KLs' residual sentence says so).",
+   "remedy": "Scope that sentence to colleagues and the hand-over in a later revision."
+  },
+  {
+   "severity": "minor",
+   "record": "49-9062.00",
+   "control": "OPUS5-MR-history-implicated-no-fault-released-without-install",
+   "check": "defence in depth",
+   "detail": "Carried from round 3: the MR16 implication/incident conditions are unreachable while MR14 refuses and MR16 requires installation.",
+   "remedy": "None needed."
+  }
+ ],
+ "notes": [
+  "Stale fixtures: as in round 3, pre-r5 fixtures without duty.clearer stop at the open verbatim; they were judged in the upgraded and duty-filled forms, where nothing earlier refused is accepted.",
+  "Files written only under /home/user/work/d69/D307r6/; this reviewer does not record the ledger. Clone deleted after the run."
+ ]
+}
