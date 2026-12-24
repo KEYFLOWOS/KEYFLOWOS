@@ -1,6 +1,6 @@
 /**
- * SPATIAL-01A (KEY-GENESIS-001) — Pure Deterministic Spatial Topology Query &
- * Self-Model Projection Engine.
+ * SPATIAL-01 / SPATIAL-02 (KEY-GENESIS-001) — Pure Deterministic Spatial Topology,
+ * Omnidirectional Constellation Graph & Self-Model Projection Engine.
  *
  * Browser + Node safe (zero Node stdlib imports, zero third-party deps, zero LLM calls).
  * Consumes `SPATIAL-TOPOLOGY-MANIFEST.json` produced by
@@ -76,6 +76,39 @@ export interface SpatialModuleNode {
   sccSize: number;
 }
 
+export interface SpatialKeyToolEntry {
+  name: string;
+  family: string;
+  effectClass: string;
+  riskLevel: string;
+  riskTier: number;
+  manualEquivalentRoute: string | null;
+  targetModule: string | null;
+  sourcePath: string;
+}
+
+export interface SpatialConnectorEntry {
+  key: string;
+  name: string;
+  kind: 'EXTERNAL' | 'INTERNAL';
+  category: string;
+  authType: string;
+  capabilityCount: number;
+  targetModule: string | null;
+  sourcePath: string;
+}
+
+export interface SpatialEngineEntry {
+  ccaId: string;
+  engineId: string;
+  name: string;
+  mechanism: string;
+  status: string;
+  zeroAi: boolean;
+  codePaths: string[];
+  proofPaths: string[];
+}
+
 export interface SpatialGraphMetrics {
   moduleCount: number;
   totalModuleEdges: number;
@@ -100,6 +133,9 @@ export interface SpatialTopologySummary {
   totalLines: number;
   moduleCount: number;
   moduleEdgeCount: number;
+  keyToolCount: number;
+  connectorCount: number;
+  engineCount: number;
   webRouteCount: number;
   prismaModelCount: number;
   zoneStats: Record<string, SpatialZoneSummary>;
@@ -111,6 +147,9 @@ export interface SpatialTopologyManifest {
   summary: SpatialTopologySummary;
   graphMetrics: SpatialGraphMetrics;
   modules: SpatialModuleNode[];
+  keyTools: SpatialKeyToolEntry[];
+  connectors: SpatialConnectorEntry[];
+  engines: SpatialEngineEntry[];
   webRoutes: SpatialWebRouteEntry[];
   prismaModels: SpatialPrismaModelEntry[];
   folders: SpatialFolderNode[];
@@ -129,7 +168,15 @@ export interface SpatialTreeNode {
   truncatedChildrenCount: number;
 }
 
-export type SpatialSearchMatchKind = 'FOLDER' | 'FILE' | 'MODULE' | 'WEB_ROUTE' | 'PRISMA_MODEL';
+export type SpatialSearchMatchKind =
+  | 'FOLDER'
+  | 'FILE'
+  | 'MODULE'
+  | 'TOOL'
+  | 'CONNECTOR'
+  | 'ENGINE'
+  | 'WEB_ROUTE'
+  | 'PRISMA_MODEL';
 
 export interface SpatialSearchHit {
   kind: SpatialSearchMatchKind;
@@ -160,6 +207,8 @@ export interface SpatialBlastRadiusResult {
   directDependents: string[];
   transitiveDependentCount: number;
   transitiveDependents: string[];
+  relatedTools: SpatialKeyToolEntry[];
+  relatedConnectors: SpatialConnectorEntry[];
   relatedWebRoutes: SpatialWebRouteEntry[];
   relatedPrismaModels: SpatialPrismaModelEntry[];
 }
@@ -170,6 +219,65 @@ export interface SpatialSelfModelProjection {
   structuralEntityCount: number;
   spatialEntityCount: number;
   edgeCount: number;
+}
+
+export type ConstellationNodeLayer =
+  | 'MODULE'
+  | 'TOOL'
+  | 'CONNECTOR'
+  | 'ENGINE'
+  | 'WEB_ROUTE'
+  | 'PRISMA_MODEL';
+
+export type ConstellationEdgeRelation =
+  | 'DEPENDS_ON'
+  | 'INVOKES_MODULE'
+  | 'CONNECTS_MODULE'
+  | 'POWERS_ROUTE'
+  | 'ENFORCES_MODULE'
+  | 'PERSISTS_MODEL';
+
+export interface ConstellationNode {
+  id: string;
+  layer: ConstellationNodeLayer;
+  label: string;
+  subtitle: string;
+  sourcePath: string;
+  degree: number;
+  inDegree: number;
+  outDegree: number;
+  highlight?: 'cycle' | 'high-risk' | 'external' | 'proven' | 'normal';
+  metadata: Record<string, unknown>;
+}
+
+export interface ConstellationEdge {
+  id: string;
+  from: string;
+  to: string;
+  relation: ConstellationEdgeRelation;
+}
+
+export interface OmnidirectionalConstellationGraph {
+  nodes: ConstellationNode[];
+  edges: ConstellationEdge[];
+  nodeById: Record<string, ConstellationNode>;
+  outgoingById: Record<string, ConstellationEdge[]>;
+  incomingById: Record<string, ConstellationEdge[]>;
+  layerCounts: Record<ConstellationNodeLayer, number>;
+}
+
+export type TraversalDirection = 'in' | 'out' | 'both';
+
+export interface ConstellationNeighborhood {
+  centerId: string;
+  center: ConstellationNode;
+  direction: TraversalDirection;
+  depth: number;
+  nodes: ConstellationNode[];
+  edges: ConstellationEdge[];
+  incomingIds: string[];
+  outgoingIds: string[];
+  distances: Record<string, number>;
 }
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
@@ -187,6 +295,9 @@ export function computeSpatialManifestHash(
     schema: manifest.schema,
     summary: manifest.summary,
     modules: manifest.modules.map((m) => [m.name, m.fileCount, m.dependencies]),
+    keyTools: manifest.keyTools.map((t) => [t.name, t.effectClass, t.riskTier, t.targetModule]),
+    connectors: manifest.connectors.map((c) => [c.key, c.kind, c.targetModule]),
+    engines: manifest.engines.map((e) => [e.ccaId, e.engineId, e.status]),
     webRoutes: manifest.webRoutes.map((r) => [r.route, r.kind, r.sourcePath]),
     prismaModels: manifest.prismaModels.map((p) => [p.name, p.fieldCount, p.hasBusinessId]),
     folders: manifest.folders.map((f) => [f.path, f.directFileCount, f.totalLines]),
@@ -216,6 +327,9 @@ export function parseSpatialTopologyManifest(
   }
   if (
     !Array.isArray(raw.modules) ||
+    !Array.isArray(raw.keyTools) ||
+    !Array.isArray(raw.connectors) ||
+    !Array.isArray(raw.engines) ||
     !Array.isArray(raw.webRoutes) ||
     !Array.isArray(raw.prismaModels) ||
     !Array.isArray(raw.folders)
@@ -230,6 +344,9 @@ export function parseSpatialTopologyManifest(
       summary: manifest.summary,
       graphMetrics: manifest.graphMetrics,
       modules: manifest.modules,
+      keyTools: manifest.keyTools,
+      connectors: manifest.connectors,
+      engines: manifest.engines,
       webRoutes: manifest.webRoutes,
       prismaModels: manifest.prismaModels,
       folders: manifest.folders,
@@ -322,8 +439,9 @@ function scoreMatch(haystack: string, needle: string, tokens: string[]): number 
 }
 
 /**
- * Deterministic ranked search across folders, files, NestJS modules, Next.js UI
- * routes, and Prisma schema models.
+ * Deterministic ranked search across folders, files, NestJS modules, KEY AI
+ * tools, external & internal connectors, specialist engines, Next.js UI routes,
+ * and Prisma schema models.
  */
 export function searchSpatialTopology(
   manifest: SpatialTopologyManifest,
@@ -336,7 +454,6 @@ export function searchSpatialTopology(
 
   const tokens = needle.split(/[\s/_-]+/).filter(Boolean);
   const hits: SpatialSearchHit[] = [];
-
   const wantKind = (kind: SpatialSearchMatchKind) => !options?.kind || options.kind === kind;
 
   if (wantKind('MODULE') && (!options?.zone || options.zone === 'server')) {
@@ -352,12 +469,90 @@ export function searchSpatialTopology(
           label: mod.name,
           path: mod.sourcePath,
           zone: 'server',
-          score: s + 8,
+          score: s + 10,
           metadata: {
             fileCount: mod.fileCount,
             dependencies: mod.dependencies.length,
             dependents: mod.dependents.length,
             inCycle: mod.inCycle,
+          },
+        });
+      }
+    }
+  }
+
+  if (wantKind('CONNECTOR') && (!options?.zone || options.zone === 'server')) {
+    for (const conn of manifest.connectors) {
+      const s = Math.max(
+        scoreMatch(conn.key, needle, tokens),
+        scoreMatch(conn.name, needle, tokens),
+        scoreMatch(conn.category, needle, tokens),
+      );
+      if (s > 0) {
+        hits.push({
+          kind: 'CONNECTOR',
+          key: `connector:${conn.key}`,
+          label: conn.name,
+          path: conn.sourcePath,
+          zone: 'server',
+          role: conn.kind.toLowerCase(),
+          score: s + 9,
+          metadata: {
+            kind: conn.kind,
+            category: conn.category,
+            authType: conn.authType,
+            targetModule: conn.targetModule,
+          },
+        });
+      }
+    }
+  }
+
+  if (wantKind('TOOL') && (!options?.zone || options.zone === 'server')) {
+    for (const tool of manifest.keyTools) {
+      const s = Math.max(
+        scoreMatch(tool.name, needle, tokens),
+        tool.targetModule ? scoreMatch(tool.targetModule, needle, tokens) : 0,
+      );
+      if (s > 0) {
+        hits.push({
+          kind: 'TOOL',
+          key: `tool:${tool.name}`,
+          label: tool.name,
+          path: tool.sourcePath,
+          zone: 'server',
+          role: tool.effectClass,
+          score: s + 8,
+          metadata: {
+            family: tool.family,
+            riskTier: tool.riskTier,
+            targetModule: tool.targetModule,
+          },
+        });
+      }
+    }
+  }
+
+  if (wantKind('ENGINE') && (!options?.zone || options.zone === 'architecture')) {
+    for (const eng of manifest.engines) {
+      const s = Math.max(
+        scoreMatch(eng.ccaId, needle, tokens),
+        scoreMatch(eng.engineId, needle, tokens),
+        scoreMatch(eng.name, needle, tokens),
+      );
+      if (s > 0) {
+        hits.push({
+          kind: 'ENGINE',
+          key: `engine:${eng.ccaId}`,
+          label: `${eng.engineId} · ${eng.name}`,
+          path: eng.codePaths[0] ?? 'architecture/cca/CCA-REGISTRY.json',
+          zone: 'architecture',
+          role: eng.status,
+          score: s + 8,
+          metadata: {
+            ccaId: eng.ccaId,
+            engineId: eng.engineId,
+            zeroAi: eng.zeroAi,
           },
         });
       }
@@ -458,7 +653,7 @@ export function searchSpatialTopology(
 
 /**
  * Computes O(V+E) reverse-dependency blast radius for any NestJS module name
- * or server file path, enriched with domain-matching UI routes and Prisma models.
+ * or server file path, enriched with KEY tools, connectors, UI routes, and Prisma models.
  */
 export function computeSpatialBlastRadius(
   manifest: SpatialTopologyManifest,
@@ -508,6 +703,9 @@ export function computeSpatialBlastRadius(
     .split(/[-_]+/)
     .filter((t) => t.length >= 3);
 
+  const relatedTools = manifest.keyTools.filter((t) => t.targetModule === rootMod.name);
+  const relatedConnectors = manifest.connectors.filter((c) => c.targetModule === rootMod.name);
+
   const relatedWebRoutes = manifest.webRoutes.filter((r) => {
     const low = r.route.toLowerCase();
     return low.includes(rootMod.name.toLowerCase()) || domainTokens.some((t) => low.includes(`/${t}`));
@@ -529,8 +727,321 @@ export function computeSpatialBlastRadius(
     directDependents: [...rootMod.dependents].sort(),
     transitiveDependentCount: transitiveDependents.length,
     transitiveDependents,
+    relatedTools,
+    relatedConnectors,
     relatedWebRoutes,
     relatedPrismaModels,
+  };
+}
+
+/**
+ * Builds the unified 6-layer Omnidirectional Constellation Graph connecting
+ * NestJS Modules <-> KEY AI Tools <-> External/Internal Connectors <->
+ * Specialist Engines E01-E10 <-> Next.js UI Routes <-> Prisma Models.
+ */
+export function buildOmnidirectionalConstellationGraph(
+  manifest: SpatialTopologyManifest,
+): OmnidirectionalConstellationGraph {
+  const nodeById: Record<string, ConstellationNode> = {};
+  const outgoingById: Record<string, ConstellationEdge[]> = {};
+  const incomingById: Record<string, ConstellationEdge[]> = {};
+  const edgeDedup = new Set<string>();
+  const edges: ConstellationEdge[] = [];
+
+  const layerCounts: Record<ConstellationNodeLayer, number> = {
+    MODULE: 0,
+    TOOL: 0,
+    CONNECTOR: 0,
+    ENGINE: 0,
+    WEB_ROUTE: 0,
+    PRISMA_MODEL: 0,
+  };
+
+  const addNode = (node: Omit<ConstellationNode, 'degree' | 'inDegree' | 'outDegree'>) => {
+    if (nodeById[node.id]) return;
+    nodeById[node.id] = {
+      ...node,
+      degree: 0,
+      inDegree: 0,
+      outDegree: 0,
+    };
+    outgoingById[node.id] = [];
+    incomingById[node.id] = [];
+    layerCounts[node.layer] += 1;
+  };
+
+  const addEdge = (from: string, to: string, relation: ConstellationEdgeRelation) => {
+    if (!nodeById[from] || !nodeById[to] || from === to) return;
+    const id = `${from}|${relation}|${to}`;
+    if (edgeDedup.has(id)) return;
+    edgeDedup.add(id);
+    const edge: ConstellationEdge = { id, from, to, relation };
+    edges.push(edge);
+    outgoingById[from].push(edge);
+    incomingById[to].push(edge);
+    nodeById[from].outDegree += 1;
+    nodeById[from].degree += 1;
+    nodeById[to].inDegree += 1;
+    nodeById[to].degree += 1;
+  };
+
+  // 1. NestJS Modules
+  for (const mod of manifest.modules) {
+    addNode({
+      id: `module:${mod.name}`,
+      layer: 'MODULE',
+      label: mod.name,
+      subtitle: `${mod.fileCount} files · ${mod.dependencies.length} out / ${mod.dependents.length} in`,
+      sourcePath: mod.sourcePath,
+      highlight: mod.inCycle ? 'cycle' : 'normal',
+      metadata: {
+        fileCount: mod.fileCount,
+        forwardRefs: mod.forwardRefs,
+        inCycle: mod.inCycle,
+        sccSize: mod.sccSize,
+      },
+    });
+  }
+  for (const mod of manifest.modules) {
+    for (const dep of mod.dependencies) {
+      addEdge(`module:${mod.name}`, `module:${dep}`, 'DEPENDS_ON');
+    }
+  }
+
+  // 2. Next.js UI Routes
+  const routeByPath = new Map<string, string>();
+  for (const route of manifest.webRoutes) {
+    const id = `route:${route.kind}:${route.route}`;
+    routeByPath.set(route.route, id);
+    addNode({
+      id,
+      layer: 'WEB_ROUTE',
+      label: route.route,
+      subtitle: route.kind === 'API_ROUTE' ? 'Next.js API route' : 'Next.js UI surface',
+      sourcePath: route.sourcePath,
+      highlight: 'normal',
+      metadata: { kind: route.kind },
+    });
+  }
+
+  // 3. KEY AI Tools (link Tool -> Target Module AND Tool -> Manual UI Route)
+  for (const tool of manifest.keyTools) {
+    const id = `tool:${tool.name}`;
+    addNode({
+      id,
+      layer: 'TOOL',
+      label: tool.name,
+      subtitle: `${tool.effectClass} · Tier ${tool.riskTier} (${tool.family})`,
+      sourcePath: tool.sourcePath,
+      highlight: tool.riskTier >= 3 || tool.effectClass === 'MONEY' || tool.effectClass === 'DESTRUCTIVE' ? 'high-risk' : 'normal',
+      metadata: {
+        family: tool.family,
+        effectClass: tool.effectClass,
+        riskLevel: tool.riskLevel,
+        riskTier: tool.riskTier,
+        manualEquivalentRoute: tool.manualEquivalentRoute,
+      },
+    });
+    if (tool.targetModule) {
+      addEdge(id, `module:${tool.targetModule}`, 'INVOKES_MODULE');
+    }
+    if (tool.manualEquivalentRoute) {
+      const routeId = routeByPath.get(tool.manualEquivalentRoute);
+      if (routeId) {
+        addEdge(id, routeId, 'POWERS_ROUTE');
+      }
+    }
+  }
+
+  // 4. External & Internal Connectors
+  for (const conn of manifest.connectors) {
+    const id = `connector:${conn.key}`;
+    addNode({
+      id,
+      layer: 'CONNECTOR',
+      label: conn.name,
+      subtitle: `${conn.kind} · ${conn.authType} · ${conn.capabilityCount} capabilities`,
+      sourcePath: conn.sourcePath,
+      highlight: conn.kind === 'EXTERNAL' ? 'external' : 'normal',
+      metadata: {
+        kind: conn.kind,
+        category: conn.category,
+        authType: conn.authType,
+        capabilityCount: conn.capabilityCount,
+      },
+    });
+    if (conn.targetModule) {
+      addEdge(id, `module:${conn.targetModule}`, 'CONNECTS_MODULE');
+    }
+    if (nodeById['module:key-connector']) {
+      addEdge('module:key-connector', id, 'CONNECTS_MODULE');
+    }
+  }
+
+  // 5. Specialist Engines E01-E10
+  for (const eng of manifest.engines) {
+    const id = `engine:${eng.ccaId}`;
+    addNode({
+      id,
+      layer: 'ENGINE',
+      label: `${eng.engineId} · ${eng.name}`,
+      subtitle: `${eng.ccaId} · ${eng.status}${eng.zeroAi ? ' · Zero-LLM' : ''}`,
+      sourcePath: eng.codePaths[0] ?? 'architecture/cca/CCA-REGISTRY.json',
+      highlight: eng.status === 'PROVEN' ? 'proven' : 'normal',
+      metadata: {
+        ccaId: eng.ccaId,
+        engineId: eng.engineId,
+        mechanism: eng.mechanism,
+        status: eng.status,
+        zeroAi: eng.zeroAi,
+        codePaths: eng.codePaths,
+        proofPaths: eng.proofPaths,
+      },
+    });
+    for (const cp of eng.codePaths) {
+      const m = cp.match(/apps\/server\/src\/modules\/([^/]+)\//);
+      if (m && nodeById[`module:${m[1]}`]) {
+        addEdge(id, `module:${m[1]}`, 'ENFORCES_MODULE');
+      }
+    }
+  }
+
+  // 6. Prisma Data Models (link to matching NestJS domain modules)
+  const moduleNames = manifest.modules.map((m) => m.name);
+  for (const model of manifest.prismaModels) {
+    const id = `prisma:${model.name}`;
+    addNode({
+      id,
+      layer: 'PRISMA_MODEL',
+      label: model.name,
+      subtitle: `${model.fieldCount} fields · ${model.hasBusinessId ? 'Tenant-scoped' : 'Platform/Shared'}`,
+      sourcePath: `${model.sourcePath}:${model.line}`,
+      highlight: 'normal',
+      metadata: {
+        line: model.line,
+        fieldCount: model.fieldCount,
+        hasBusinessId: model.hasBusinessId,
+      },
+    });
+    const lowerModel = model.name.toLowerCase();
+    for (const modName of moduleNames) {
+      const compactMod = modName.replace(/-/g, '').toLowerCase();
+      if (
+        compactMod.length >= 4 &&
+        (lowerModel === compactMod ||
+          lowerModel.startsWith(compactMod) ||
+          compactMod.startsWith(lowerModel))
+      ) {
+        addEdge(`module:${modName}`, id, 'PERSISTS_MODEL');
+      }
+    }
+  }
+
+  // Link Next.js UI routes to matching NestJS domain modules by URL segment
+  for (const route of manifest.webRoutes) {
+    const routeId = `route:${route.kind}:${route.route}`;
+    const segs = route.route.toLowerCase().split('/').filter(Boolean);
+    for (const seg of segs) {
+      if (seg === 'app' || seg === 'admin' || seg.startsWith('[')) continue;
+      if (nodeById[`module:${seg}`]) {
+        addEdge(routeId, `module:${seg}`, 'POWERS_ROUTE');
+      }
+    }
+  }
+
+  const nodes = Object.values(nodeById).sort(
+    (a, b) => b.degree - a.degree || a.id.localeCompare(b.id),
+  );
+
+  return {
+    nodes,
+    edges,
+    nodeById,
+    outgoingById,
+    incomingById,
+    layerCounts,
+  };
+}
+
+/**
+ * Omnidirectional BFS neighborhood query from any Constellation node.
+ * Supports `direction: 'both' | 'in' | 'out'` and bounded `depth` (1..3).
+ */
+export function getConstellationNeighborhood(
+  graph: OmnidirectionalConstellationGraph,
+  centerId: string,
+  options?: { depth?: number; direction?: TraversalDirection; maxNodes?: number },
+): ConstellationNeighborhood {
+  const center = graph.nodeById[centerId];
+  if (!center) {
+    throw new Error(`Unknown constellation node "${centerId}"`);
+  }
+  const maxDepth = Math.max(1, Math.min(options?.depth ?? 1, 3));
+  const direction: TraversalDirection = options?.direction ?? 'both';
+  const maxNodes = Math.max(8, Math.min(options?.maxNodes ?? 72, 200));
+
+  const distances: Record<string, number> = { [centerId]: 0 };
+  const incomingSet = new Set<string>();
+  const outgoingSet = new Set<string>();
+  const activeEdgesMap = new Map<string, ConstellationEdge>();
+  const queue: Array<{ id: string; dist: number }> = [{ id: centerId, dist: 0 }];
+
+  while (queue.length > 0 && Object.keys(distances).length < maxNodes) {
+    const cur = queue.shift() as { id: string; dist: number };
+    if (cur.dist >= maxDepth) continue;
+
+    if (direction === 'out' || direction === 'both') {
+      for (const edge of graph.outgoingById[cur.id] ?? []) {
+        if (Object.keys(distances).length >= maxNodes && distances[edge.to] === undefined) {
+          continue;
+        }
+        activeEdgesMap.set(edge.id, edge);
+        outgoingSet.add(edge.to);
+        if (distances[edge.to] === undefined) {
+          distances[edge.to] = cur.dist + 1;
+          queue.push({ id: edge.to, dist: cur.dist + 1 });
+        }
+      }
+    }
+
+    if (direction === 'in' || direction === 'both') {
+      for (const edge of graph.incomingById[cur.id] ?? []) {
+        if (Object.keys(distances).length >= maxNodes && distances[edge.from] === undefined) {
+          continue;
+        }
+        activeEdgesMap.set(edge.id, edge);
+        incomingSet.add(edge.from);
+        if (distances[edge.from] === undefined) {
+          distances[edge.from] = cur.dist + 1;
+          queue.push({ id: edge.from, dist: cur.dist + 1 });
+        }
+      }
+    }
+  }
+
+  incomingSet.delete(centerId);
+  outgoingSet.delete(centerId);
+
+  const nodes = Object.keys(distances)
+    .map((id) => graph.nodeById[id])
+    .filter((n): n is ConstellationNode => Boolean(n))
+    .sort((a, b) => (distances[a.id] ?? 99) - (distances[b.id] ?? 99) || b.degree - a.degree);
+
+  const includedSet = new Set(nodes.map((n) => n.id));
+  const edges = Array.from(activeEdgesMap.values()).filter(
+    (e) => includedSet.has(e.from) && includedSet.has(e.to),
+  );
+
+  return {
+    centerId,
+    center,
+    direction,
+    depth: maxDepth,
+    nodes,
+    edges,
+    incomingIds: Array.from(incomingSet).sort(),
+    outgoingIds: Array.from(outgoingSet).sort(),
+    distances,
   };
 }
 

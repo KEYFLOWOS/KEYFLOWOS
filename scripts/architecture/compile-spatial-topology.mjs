@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 /**
- * SPATIAL-01A (KEY-GENESIS-001) — Deterministic Monorepo Spatial Topology Compiler.
+ * SPATIAL-01 (KEY-GENESIS-001) — Deterministic Monorepo Spatial Topology &
+ * Omnidirectional Constellation Compiler.
  *
- * Scans the KEYFLOWOS monorepo (apps/server/src, apps/web/src, packages/*, scripts,
- * architecture) without external dependencies (D-403) and emits a compact,
- * content-hashed manifest at:
+ * Scans the KEYFLOWOS monorepo without external dependencies (D-403) and emits
+ * a compact, content-hashed manifest at:
  *   packages/shared/self-model/SPATIAL-TOPOLOGY-MANIFEST.json
  *
- * The compiled manifest ships inside the production Docker `server` runtime stage
- * so KEY's Persistent Self-Model (KeySelfModelDiscoveryService) and spatial
- * diagnostics know the exact folder/file tree, Next.js UI routes, Prisma data
- * models, NestJS module graph, Tarjan SCC cycles, and O(V+E) blast radius in both
- * development and production containers.
+ * Captures all 7 interconnected architectural layers:
+ *   1. Folders & Files (11 monorepo zones with line counts and roles)
+ *   2. NestJS Modules (dependency graph, Tarjan SCC cycles, Lakos NCCD, forwardRefs)
+ *   3. KEY AI Tools (FLOW_TOOLS registry: family, effectClass, riskTier, route, module)
+ *   4. External & Internal Connectors (provider catalogs: authType, category, capabilities)
+ *   5. Specialist Engines E01-E10 (CCA-REGISTRY.json capabilities & codePaths)
+ *   6. Next.js UI Routes & API Routes (apps/web/src/app)
+ *   7. Prisma Data Models (packages/db/prisma/schema.prisma with tenant businessId flag)
  *
  * Usage:
  *   node scripts/architecture/compile-spatial-topology.mjs            # write manifest
@@ -81,7 +84,14 @@ function toPosix(p) {
 function classifyFileRole(relPath) {
   const lower = relPath.toLowerCase();
   const base = posix.basename(lower);
-  if (base.endsWith('.spec.ts') || base.endsWith('.test.ts') || base.endsWith('.spec.tsx') || base.endsWith('.test.tsx') || base.endsWith('.spec.mjs') || base.endsWith('.test.mjs')) {
+  if (
+    base.endsWith('.spec.ts') ||
+    base.endsWith('.test.ts') ||
+    base.endsWith('.spec.tsx') ||
+    base.endsWith('.test.tsx') ||
+    base.endsWith('.spec.mjs') ||
+    base.endsWith('.test.mjs')
+  ) {
     return 'test';
   }
   if (base.endsWith('.controller.ts')) return 'controller';
@@ -145,7 +155,6 @@ function scanZoneFolders(repoRoot, zoneName, zoneRelRoot) {
       } else if (entry.isFile()) {
         const ext = extname(entry.name).toLowerCase();
         if (!ALLOWED_EXTENSIONS.has(ext)) continue;
-        // Avoid self-referential manifest hashing loops.
         const fileAbs = join(absDir, entry.name);
         const fileRel = toPosix(relative(repoRoot, fileAbs));
         if (fileRel === DEFAULT_OUT_REL) continue;
@@ -202,7 +211,6 @@ function extractNextJsRoutes(folders) {
       const segments = relDir
         .split('/')
         .filter(Boolean)
-        // Strip Next.js route groups like `(marketing)` from canonical URL path.
         .filter((seg) => !(seg.startsWith('(') && seg.endsWith(')')));
       const routePath = `/${segments.join('/')}`;
       routes.push({
@@ -252,6 +260,261 @@ function extractPrismaModels(repoRoot) {
   }
 
   return models.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function inferToolModule(toolName, manualRoute, knownModules) {
+  const prefixAliases = {
+    crm: 'crm',
+    contact: 'crm',
+    client: 'crm',
+    deals: 'crm',
+    commerce: 'commerce',
+    invoice: 'commerce',
+    quote: 'commerce',
+    payment: 'commerce',
+    bookings: 'bookings',
+    booking: 'bookings',
+    schedule: 'bookings',
+    calendar: 'calendar',
+    expenses: 'expenses',
+    expense: 'expenses',
+    finance: 'finance',
+    ledger: 'finance',
+    statement: 'finance',
+    inventory: 'inventory',
+    supplier: 'procurement',
+    purchase: 'procurement',
+    procurement: 'procurement',
+    storefront: 'store',
+    store: 'store',
+    project: 'projects',
+    projects: 'projects',
+    task: 'projects',
+    social: 'social',
+    campaign: 'email-marketing',
+    marketing: 'email-marketing',
+    retainer: 'retainers',
+    contract: 'contracts',
+    contracts: 'contracts',
+    asset: 'assets',
+    assets: 'assets',
+    call: 'communications',
+    message: 'communications',
+    followup: 'communications',
+    helpdesk: 'helpdesk',
+    portal: 'portal',
+    people: 'team',
+    staff: 'team',
+    payroll: 'payroll',
+    goal: 'goals',
+    goals: 'goals',
+    report: 'reports',
+    reports: 'reports',
+    governance: 'compliance',
+    compliance: 'compliance',
+    obligation: 'obligations',
+    flow: 'flow',
+    autopilot: 'autopilot',
+  };
+
+  const firstToken = toolName.split('_')[0]?.toLowerCase() ?? '';
+  if (prefixAliases[firstToken] && knownModules.has(prefixAliases[firstToken])) {
+    return prefixAliases[firstToken];
+  }
+  for (const token of toolName.toLowerCase().split('_')) {
+    if (prefixAliases[token] && knownModules.has(prefixAliases[token])) {
+      return prefixAliases[token];
+    }
+    if (knownModules.has(token)) {
+      return token;
+    }
+  }
+  if (manualRoute) {
+    const segs = manualRoute.toLowerCase().split('/').filter(Boolean);
+    for (const seg of segs) {
+      if (seg === 'app') continue;
+      if (knownModules.has(seg)) return seg;
+      if (prefixAliases[seg] && knownModules.has(prefixAliases[seg])) {
+        return prefixAliases[seg];
+      }
+    }
+  }
+  return knownModules.has('ai') ? 'ai' : null;
+}
+
+function extractKeyTools(repoRoot, knownModules) {
+  const registryPath = resolve(repoRoot, 'apps/server/src/modules/ai/flow-tool-registry.ts');
+  if (!existsSync(registryPath)) return [];
+  const src = readFileSync(registryPath, 'utf8');
+  const startIdx = src.indexOf('export const FLOW_TOOLS');
+  if (startIdx === -1) return [];
+  const body = src.slice(startIdx);
+
+  const tools = [];
+  const seen = new Set();
+  const nameRe = /^\s{2,4}name:\s*'([a-z0-9_]+)'/gm;
+  const matches = [];
+  let m;
+  while ((m = nameRe.exec(body)) !== null) {
+    matches.push({ name: m[1], index: m.index });
+  }
+
+  for (let i = 0; i < matches.length; i++) {
+    const cur = matches[i];
+    if (seen.has(cur.name)) continue;
+    seen.add(cur.name);
+    const end = i + 1 < matches.length ? matches[i + 1].index : body.length;
+    const chunk = body.slice(cur.index, Math.min(end, cur.index + 1600));
+
+    const family = chunk.match(/family:\s*'([^']+)'/)?.[1] ?? 'read';
+    const effectClass = chunk.match(/effectClass:\s*'([^']+)'/)?.[1] ?? 'READ';
+    const riskLevel = chunk.match(/riskLevel:\s*'([^']+)'/)?.[1] ?? 'low';
+    const riskTierRaw = chunk.match(/riskTier:\s*(\d+)/)?.[1];
+    const riskTier = riskTierRaw ? Number(riskTierRaw) : 1;
+    const manualEquivalentRoute =
+      chunk.match(/manualEquivalentRoute:\s*'([^']+)'/)?.[1] ?? null;
+
+    tools.push({
+      name: cur.name,
+      family,
+      effectClass,
+      riskLevel,
+      riskTier,
+      manualEquivalentRoute,
+      targetModule: inferToolModule(cur.name, manualEquivalentRoute, knownModules),
+      sourcePath: 'apps/server/src/modules/ai/flow-tool-registry.ts',
+    });
+  }
+
+  return tools.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function inferExternalConnectorModule(key, category, knownModules) {
+  const direct = {
+    google_forms: 'connect',
+    google_contacts: 'connect',
+    google_business: 'connect',
+    google_calendar: 'calendar',
+    google_drive: 'drive',
+    gmail: 'gmail',
+    outlook_contacts: 'connect',
+    outlook_calendar: 'calendar',
+    whatsapp_business: 'communications',
+    stripe: 'payments',
+    wipay: 'payments',
+    paypal: 'payments',
+    shopify: 'shopify',
+    meta: 'social',
+    facebook: 'social',
+    instagram: 'social',
+    linkedin: 'social',
+    twitter: 'social',
+    typeform: 'lead-forms',
+    twilio: 'communications',
+    livekit: 'voice',
+  };
+  if (direct[key] && knownModules.has(direct[key])) return direct[key];
+  if (category === 'payment' && knownModules.has('payments')) return 'payments';
+  if (category === 'communication' && knownModules.has('communications')) return 'communications';
+  if (category === 'google' && knownModules.has('connect')) return 'connect';
+  if (category === 'microsoft' && knownModules.has('connect')) return 'connect';
+  return knownModules.has('key-connector') ? 'key-connector' : null;
+}
+
+function extractConnectors(repoRoot, knownModules) {
+  const connectors = [];
+  const extPath = resolve(
+    repoRoot,
+    'apps/server/src/modules/key-connector/providers/catalog/external-providers.catalog.ts',
+  );
+  if (existsSync(extPath)) {
+    const src = readFileSync(extPath, 'utf8');
+    const blocks = src.split(/register\(\s*\{/);
+    for (let i = 1; i < blocks.length; i++) {
+      const chunk = blocks[i];
+      const key = chunk.match(/^\s*key:\s*'([^']+)'/m)?.[1];
+      if (!key) continue;
+      const name = chunk.match(/^\s*name:\s*'([^']+)'/m)?.[1] ?? key;
+      const category = chunk.match(/^\s*category:\s*'([^']+)'/m)?.[1] ?? 'external';
+      const authType = chunk.match(/^\s*authType:\s*'([^']+)'/m)?.[1] ?? 'api_key';
+      const capMatches = chunk.match(/type:\s*'(?:read|write|sync|webhook|trigger)'/g) ?? [];
+      connectors.push({
+        key,
+        name,
+        kind: 'EXTERNAL',
+        category,
+        authType,
+        capabilityCount: capMatches.length,
+        targetModule: inferExternalConnectorModule(key, category, knownModules),
+        sourcePath:
+          'apps/server/src/modules/key-connector/providers/catalog/external-providers.catalog.ts',
+      });
+    }
+  }
+
+  const intPath = resolve(
+    repoRoot,
+    'apps/server/src/modules/key-connector/providers/catalog/internal-providers.catalog.ts',
+  );
+  if (existsSync(intPath)) {
+    const src = readFileSync(intPath, 'utf8');
+    const entryRe = /^\s{6}\{\s*\n\s*key:\s*'([^']+)'/gm;
+    const matches = [];
+    let m;
+    while ((m = entryRe.exec(src)) !== null) {
+      matches.push({ key: m[1], index: m.index });
+    }
+    const internalModuleMap = {
+      inbox: 'key-inbox',
+      temporal: 'temporal-flow',
+      genome: 'business-genome',
+      content: 'content-ops',
+    };
+    for (let i = 0; i < matches.length; i++) {
+      const cur = matches[i];
+      const end = i + 1 < matches.length ? matches[i + 1].index : src.length;
+      const chunk = src.slice(cur.index, end);
+      const name = chunk.match(/^\s*name:\s*'([^']+)'/m)?.[1] ?? cur.key;
+      const actionsBlock = chunk.match(/actions:\s*\[([\s\S]*?)\]/)?.[1] ?? '';
+      const queriesBlock = chunk.match(/queries:\s*\[([\s\S]*?)\]/)?.[1] ?? '';
+      const actionCount = (actionsBlock.match(/'[^']+'/g) ?? []).length;
+      const queryCount = (queriesBlock.match(/'[^']+'/g) ?? []).length;
+      const mappedMod = internalModuleMap[cur.key] ?? cur.key;
+      connectors.push({
+        key: `internal:${cur.key}`,
+        name: `${name} (Internal Organ)`,
+        kind: 'INTERNAL',
+        category: 'internal',
+        authType: 'internal_bus',
+        capabilityCount: actionCount + queryCount,
+        targetModule: knownModules.has(mappedMod) ? mappedMod : 'key-connector',
+        sourcePath:
+          'apps/server/src/modules/key-connector/providers/catalog/internal-providers.catalog.ts',
+      });
+    }
+  }
+
+  return connectors.sort((a, b) => a.key.localeCompare(b.key));
+}
+
+function extractSpecialistEngines(repoRoot) {
+  const ccaPath = resolve(repoRoot, 'architecture/cca/CCA-REGISTRY.json');
+  if (!existsSync(ccaPath)) return [];
+  const raw = JSON.parse(readFileSync(ccaPath, 'utf8'));
+  const capabilities = Array.isArray(raw.capabilities) ? raw.capabilities : [];
+  return capabilities
+    .map((cap) => ({
+      ccaId: String(cap.ccaId ?? cap.id ?? ''),
+      engineId: String(cap.engineId ?? cap.engine ?? 'E00'),
+      name: String(cap.name ?? cap.ccaId ?? ''),
+      mechanism: String(cap.mechanism ?? ''),
+      status: String(cap.status ?? 'UNKNOWN'),
+      zeroAi: Boolean(cap.zeroAi),
+      codePaths: Array.isArray(cap.codePaths) ? cap.codePaths.map(String) : [],
+      proofPaths: Array.isArray(cap.proofPaths) ? cap.proofPaths.map(String) : [],
+    }))
+    .filter((e) => e.ccaId.length > 0)
+    .sort((a, b) => a.ccaId.localeCompare(b.ccaId));
 }
 
 function buildModuleEntries(repoRoot) {
@@ -319,6 +582,10 @@ export function compileSpatialTopology(repoRoot = DEFAULT_REPO_ROOT) {
   const webRoutes = extractNextJsRoutes(folders);
   const prismaModels = extractPrismaModels(repoRoot);
   const { modules, graphMetrics } = buildModuleEntries(repoRoot);
+  const knownModules = new Set(modules.map((m) => m.name));
+  const keyTools = extractKeyTools(repoRoot, knownModules);
+  const connectors = extractConnectors(repoRoot, knownModules);
+  const engines = extractSpecialistEngines(repoRoot);
 
   let totalFiles = 0;
   let totalLines = 0;
@@ -343,22 +610,30 @@ export function compileSpatialTopology(repoRoot = DEFAULT_REPO_ROOT) {
       totalLines,
       moduleCount: modules.length,
       moduleEdgeCount: graphMetrics.totalModuleEdges,
+      keyToolCount: keyTools.length,
+      connectorCount: connectors.length,
+      engineCount: engines.length,
       webRouteCount: webRoutes.length,
       prismaModelCount: prismaModels.length,
       zoneStats,
     },
     graphMetrics,
     modules,
+    keyTools,
+    connectors,
+    engines,
     webRoutes,
     prismaModels,
     folders,
   };
 
-  // Deterministic structural fingerprint over summary + sorted modules/routes/models/folder paths.
   const fingerprintInput = JSON.stringify({
     schema: body.schema,
     summary: body.summary,
     modules: modules.map((m) => [m.name, m.fileCount, m.dependencies]),
+    keyTools: keyTools.map((t) => [t.name, t.effectClass, t.riskTier, t.targetModule]),
+    connectors: connectors.map((c) => [c.key, c.kind, c.targetModule]),
+    engines: engines.map((e) => [e.ccaId, e.engineId, e.status]),
     webRoutes: webRoutes.map((r) => [r.route, r.kind, r.sourcePath]),
     prismaModels: prismaModels.map((p) => [p.name, p.fieldCount, p.hasBusinessId]),
     folders: folders.map((f) => [f.path, f.directFileCount, f.totalLines]),
@@ -385,18 +660,18 @@ function main() {
 
   if (checkOnly) {
     if (!existsSync(outPath)) {
-      console.error(`SPATIAL-01A CHECK FAILED: missing manifest at ${outPath}`);
+      console.error(`SPATIAL-01 CHECK FAILED: missing manifest at ${outPath}`);
       process.exit(1);
     }
     const existing = JSON.parse(readFileSync(outPath, 'utf8'));
     if (existing.contentHash !== manifest.contentHash) {
       console.error(
-        `SPATIAL-01A CHECK FAILED: stale manifest (existing=${existing.contentHash}, fresh=${manifest.contentHash}). Run: node scripts/architecture/compile-spatial-topology.mjs`,
+        `SPATIAL-01 CHECK FAILED: stale manifest (existing=${existing.contentHash}, fresh=${manifest.contentHash}). Run: node scripts/architecture/compile-spatial-topology.mjs`,
       );
       process.exit(1);
     }
     console.log(
-      `SPATIAL-01A CHECK PASS: ${manifest.summary.folderCount} folders, ${manifest.summary.fileCount} files, ${manifest.summary.moduleCount} modules, ${manifest.summary.webRouteCount} routes, ${manifest.summary.prismaModelCount} prisma models (sha256=${manifest.contentHash.slice(0, 12)})`,
+      `SPATIAL-01 CHECK PASS: ${manifest.summary.folderCount} folders, ${manifest.summary.fileCount} files, ${manifest.summary.moduleCount} modules, ${manifest.summary.keyToolCount} KEY tools, ${manifest.summary.connectorCount} connectors, ${manifest.summary.engineCount} engines, ${manifest.summary.webRouteCount} routes, ${manifest.summary.prismaModelCount} prisma models (sha256=${manifest.contentHash.slice(0, 12)})`,
     );
     return;
   }
@@ -404,7 +679,7 @@ function main() {
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, serialized, 'utf8');
   console.log(
-    `Compiled ${toPosix(relative(DEFAULT_REPO_ROOT, outPath))}: ${manifest.summary.folderCount} folders, ${manifest.summary.fileCount} files, ${manifest.summary.moduleCount} NestJS modules (${manifest.summary.moduleEdgeCount} edges), ${manifest.summary.webRouteCount} Next.js routes, ${manifest.summary.prismaModelCount} Prisma models (sha256=${manifest.contentHash.slice(0, 12)})`,
+    `Compiled ${toPosix(relative(DEFAULT_REPO_ROOT, outPath))}: ${manifest.summary.folderCount} folders, ${manifest.summary.fileCount} files, ${manifest.summary.moduleCount} modules (${manifest.summary.moduleEdgeCount} edges), ${manifest.summary.keyToolCount} KEY tools, ${manifest.summary.connectorCount} connectors, ${manifest.summary.engineCount} engines, ${manifest.summary.webRouteCount} routes, ${manifest.summary.prismaModelCount} Prisma models (sha256=${manifest.contentHash.slice(0, 12)})`,
   );
 }
 

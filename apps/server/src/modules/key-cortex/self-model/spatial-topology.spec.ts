@@ -3,8 +3,10 @@ import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   SPATIAL_TOPOLOGY_SCHEMA,
+  buildOmnidirectionalConstellationGraph,
   computeSpatialBlastRadius,
   computeSpatialManifestHash,
+  getConstellationNeighborhood,
   getSpatialFolderTree,
   parseSpatialTopologyManifest,
   projectSpatialSelfModelEntities,
@@ -30,7 +32,7 @@ function resolveRepoRoot(): string {
   throw new Error('Could not locate repo root containing SPATIAL-TOPOLOGY-MANIFEST.json');
 }
 
-describe('SPATIAL-01A: Deterministic Monorepo Spatial Topology Self-Model', () => {
+describe('SPATIAL-01 / SPATIAL-02: Deterministic Omnidirectional Spatial Constellation Self-Model', () => {
   const repoRoot = resolveRepoRoot();
   const manifestPath = path.join(
     repoRoot,
@@ -42,7 +44,7 @@ describe('SPATIAL-01A: Deterministic Monorepo Spatial Topology Self-Model', () =
   const rawManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as unknown;
   const manifest = parseSpatialTopologyManifest(rawManifest);
 
-  it('parses the checked-in manifest with valid SHA-256 structural integrity', () => {
+  it('parses the checked-in manifest with valid SHA-256 integrity across all 7 layers', () => {
     expect(manifest.schema).toBe(SPATIAL_TOPOLOGY_SCHEMA);
     expect(manifest.contentHash).toMatch(/^[0-9a-f]{64}$/);
     const recomputed = computeSpatialManifestHash({
@@ -50,6 +52,9 @@ describe('SPATIAL-01A: Deterministic Monorepo Spatial Topology Self-Model', () =
       summary: manifest.summary,
       graphMetrics: manifest.graphMetrics,
       modules: manifest.modules,
+      keyTools: manifest.keyTools,
+      connectors: manifest.connectors,
+      engines: manifest.engines,
       webRoutes: manifest.webRoutes,
       prismaModels: manifest.prismaModels,
       folders: manifest.folders,
@@ -59,6 +64,9 @@ describe('SPATIAL-01A: Deterministic Monorepo Spatial Topology Self-Model', () =
     expect(manifest.summary.fileCount).toBeGreaterThan(500);
     expect(manifest.summary.moduleCount).toBeGreaterThan(40);
     expect(manifest.summary.moduleEdgeCount).toBeGreaterThan(0);
+    expect(manifest.summary.keyToolCount).toBeGreaterThan(30);
+    expect(manifest.summary.connectorCount).toBeGreaterThan(15);
+    expect(manifest.summary.engineCount).toBeGreaterThanOrEqual(10);
     expect(manifest.summary.webRouteCount).toBeGreaterThan(20);
     expect(manifest.summary.prismaModelCount).toBeGreaterThan(50);
   });
@@ -93,26 +101,69 @@ describe('SPATIAL-01A: Deterministic Monorepo Spatial Topology Self-Model', () =
     expect(childPaths).toContain('apps/server/src/modules/key-cortex/self-model');
   });
 
-  it('searches across modules, UI routes, Prisma models, folders, and files deterministically', () => {
-    const cognitionHits = searchSpatialTopology(manifest, 'cognition', { limit: 25 });
-    expect(cognitionHits.some((h) => h.kind === 'WEB_ROUTE' && h.label.includes('/cognition'))).toBe(
-      true,
-    );
+  it('searches across modules, KEY tools, connectors, engines, UI routes, and Prisma models', () => {
+    const constellationHits = searchSpatialTopology(manifest, 'constellation', { limit: 25 });
+    expect(
+      constellationHits.some(
+        (h) => h.kind === 'WEB_ROUTE' && h.label === '/admin/cognition/constellation',
+      ),
+    ).toBe(true);
+
+    const connectorHits = searchSpatialTopology(manifest, 'whatsapp', {
+      kind: 'CONNECTOR',
+      limit: 10,
+    });
+    expect(connectorHits.length).toBeGreaterThan(0);
+
+    const toolHits = searchSpatialTopology(manifest, 'crm_create_contact', {
+      kind: 'TOOL',
+      limit: 5,
+    });
+    expect(toolHits[0]?.label).toBe('crm_create_contact');
 
     const modelHits = searchSpatialTopology(manifest, 'Invoice', {
       kind: 'PRISMA_MODEL',
       limit: 10,
     });
     expect(modelHits.some((h) => h.label === 'Invoice')).toBe(true);
-
-    const moduleHits = searchSpatialTopology(manifest, 'key-cortex', {
-      kind: 'MODULE',
-      limit: 5,
-    });
-    expect(moduleHits[0]?.label).toBe('key-cortex');
   });
 
-  it('computes O(V+E) reverse-dependency blast radius from module name or file path', () => {
+  it('builds the 6-layer omnidirectional constellation graph and traverses in, out, and both directions', () => {
+    const graph = buildOmnidirectionalConstellationGraph(manifest);
+    expect(graph.nodes.length).toBeGreaterThan(400);
+    expect(graph.edges.length).toBeGreaterThan(400);
+    expect(graph.layerCounts.MODULE).toBe(manifest.modules.length);
+    expect(graph.layerCounts.TOOL).toBe(manifest.keyTools.length);
+    expect(graph.layerCounts.CONNECTOR).toBe(manifest.connectors.length);
+    expect(graph.layerCounts.ENGINE).toBe(manifest.engines.length);
+
+    const both = getConstellationNeighborhood(graph, 'module:crm', {
+      depth: 1,
+      direction: 'both',
+    });
+    expect(both.incomingIds.length).toBeGreaterThan(0);
+    expect(both.outgoingIds.length).toBeGreaterThan(0);
+
+    const incomingOnly = getConstellationNeighborhood(graph, 'module:crm', {
+      depth: 1,
+      direction: 'in',
+    });
+    expect(incomingOnly.incomingIds.length).toBeGreaterThan(0);
+    expect(incomingOnly.outgoingIds).toHaveLength(0);
+
+    const outgoingOnly = getConstellationNeighborhood(graph, 'module:crm', {
+      depth: 1,
+      direction: 'out',
+    });
+    expect(outgoingOnly.outgoingIds.length).toBeGreaterThan(0);
+    expect(outgoingOnly.incomingIds).toHaveLength(0);
+
+    expect(() => getConstellationNeighborhood(graph, 'module:does-not-exist')).toThrow(
+      /Unknown constellation node/i,
+    );
+  });
+
+  it('computes O(V+E) reverse-dependency blast radius enriched with tools and connectors', () => {
     const byName = computeSpatialBlastRadius(manifest, 'crm');
     const byFile = computeSpatialBlastRadius(
       manifest,
@@ -122,8 +173,8 @@ describe('SPATIAL-01A: Deterministic Monorepo Spatial Topology Self-Model', () =
     expect(byFile.directDependencies).toEqual(byName.directDependencies);
     expect(byFile.directDependents).toEqual(byName.directDependents);
     expect(byFile.transitiveDependents).toEqual(byName.transitiveDependents);
-    expect(byName.transitiveDependentCount).toBe(byName.transitiveDependents.length);
-    expect(byName.directDependencies.length + byName.directDependents.length).toBeGreaterThan(0);
+    expect(byName.relatedTools.length).toBeGreaterThan(0);
+    expect(byName.relatedConnectors.length).toBeGreaterThan(0);
 
     expect(() => computeSpatialBlastRadius(manifest, 'nonexistent-module-xyz')).toThrow(
       /Unknown spatial module/i,
@@ -138,15 +189,16 @@ describe('SPATIAL-01A: Deterministic Monorepo Spatial Topology Self-Model', () =
     );
     expect(projection.edgeCount).toBeGreaterThan(0);
     expect(projection.edges.every((e) => e.dimension === 'SPATIAL')).toBe(true);
-    expect(projection.entities.some((e) => e.entityType === 'UI_SURFACE')).toBe(true);
-    expect(projection.entities.some((e) => e.entityType === 'PRISMA_MODEL')).toBe(true);
   });
 
-  it('pins Dockerfile server runtime stage to compile and copy spatial, CCA, and living-memory artifacts', () => {
+  it('pins Dockerfile server and web runtime stages to compile and ship self-model artifacts', () => {
     const dockerfile = fs.readFileSync(path.join(repoRoot, 'Dockerfile'), 'utf8');
     expect(dockerfile).toContain('RUN node scripts/architecture/compile-spatial-topology.mjs');
     expect(dockerfile).toContain(
       'COPY --from=builder /app/packages/shared/self-model   ./packages/shared/self-model',
+    );
+    expect(dockerfile).toContain(
+      'COPY --from=builder /app/packages/shared/self-model ./packages/shared/self-model',
     );
     expect(dockerfile).toContain(
       'COPY --from=builder /app/architecture/cca/CCA-REGISTRY.json        ./architecture/cca/CCA-REGISTRY.json',

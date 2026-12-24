@@ -205,6 +205,7 @@ COPY --from=builder /app/apps/web/next.config.ts ./apps/web/
 COPY --from=builder /app/apps/web/src/lib/env.ts ./apps/web/src/lib/env.ts
 COPY --from=builder /app/packages/ui/src ./packages/ui/src
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
+COPY --from=builder /app/packages/shared/self-model ./packages/shared/self-model
 # Build identity — see the note on the server stage. This is the one /healthz
 # actually reads, since /api/healthz is served by the web app.
 ARG GIT_COMMIT=unknown

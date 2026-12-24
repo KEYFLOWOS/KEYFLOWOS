@@ -20,6 +20,7 @@ import {
   Flame,
   Sparkles,
   Wrench,
+  Network,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { adminSignOut, canOpenOwnerConsole } from "@/lib/workspace";
@@ -33,6 +34,7 @@ const navItems = [
   { label: "Overview", href: "/admin", icon: Home },
   { label: "Evolution Studio", href: "/admin/evolution-studio", icon: Wrench },
   { label: "Cognition Centre", href: "/admin/cognition", icon: Sparkles },
+  { label: "System Constellation", href: "/admin/cognition/constellation", icon: Network },
   { label: "Users", href: "/admin/users", icon: Users },
   { label: "Businesses", href: "/admin/businesses", icon: Building2 },
   { label: "Analytics", href: "/admin/analytics", icon: Activity },
