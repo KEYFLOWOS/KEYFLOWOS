@@ -415,7 +415,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     businessId: string,
     type: 'booking_confirmed' | 'booking_reminder' | 'booking_rescheduled' | 'booking_cancelled' | 'booking_created' | 'booking_completed' | 'booking_no_show' | 'invoice_sent' | 'invoice_overdue' | 'invoice_due_soon' | 'payment_receipt' | 'payment_failed' | 'quote_sent',
     contact: { id?: string; firstName?: string | null; lastName?: string | null; email?: string | null } | undefined,
-    templateData: Record<string, any>,
+    templateData: Record<string, unknown>,
     dedupeKey?: string,
   ) {
     if (!contact?.email) return;
@@ -435,9 +435,27 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     }
   }
 
+  private extractBookingLocation(booking: unknown): {
+    location: string | null;
+    locationPlaceId: string | null;
+    locationLatLng: unknown;
+  } {
+    const b = booking as {
+      location?: string | null;
+      locationPlaceId?: string | null;
+      locationLatLng?: unknown;
+    };
+    return {
+      location: b.location ?? null,
+      locationPlaceId: b.locationPlaceId ?? null,
+      locationLatLng: b.locationLatLng ?? null,
+    };
+  }
+
   @OnEvent('booking.created')
   async handleBookingCreatedCustomerNotif(payload: BookingCreatedPayload) {
     const booking = payload.booking;
+    const { location } = this.extractBookingLocation(booking);
     const service = await this.prisma.client.service.findUnique({ where: { id: booking.serviceId } }).catch(() => null);
     const staff = booking.staffId
       ? await this.prisma.client.staffMember.findUnique({ where: { id: booking.staffId } }).catch(() => null)
@@ -448,13 +466,14 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       endTime: booking.endTime,
       staffName: staff?.name,
       bookingId: booking.id,
-      location: (booking as any).location ?? null,
+      location,
     });
   }
 
   @OnEvent('booking.confirmed')
   async handleBookingConfirmedCustomerNotif(payload: BookingConfirmedPayload) {
     const booking = payload.booking;
+    const { location, locationPlaceId, locationLatLng } = this.extractBookingLocation(booking);
     const service = await this.prisma.client.service.findUnique({ where: { id: booking.serviceId } }).catch(() => null);
     const staff = booking.staffId
       ? await this.prisma.client.staffMember.findUnique({ where: { id: booking.staffId } }).catch(() => null)
@@ -465,9 +484,9 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       endTime: booking.endTime,
       staffName: staff?.name,
       bookingId: booking.id,
-      location: (booking as any).location ?? null,
-      locationPlaceId: (booking as any).locationPlaceId ?? null,
-      locationLatLng: (booking as any).locationLatLng ?? null,
+      location,
+      locationPlaceId,
+      locationLatLng,
     });
   }
 
@@ -484,6 +503,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
   @OnEvent('booking.rescheduled')
   async handleBookingRescheduledCustomerNotif(payload: BookingRescheduledPayload) {
     const booking = payload.booking;
+    const { location, locationPlaceId, locationLatLng } = this.extractBookingLocation(booking);
     const service = await this.prisma.client.service.findUnique({ where: { id: booking.serviceId } }).catch(() => null);
     const staff = booking.staffId
       ? await this.prisma.client.staffMember.findUnique({ where: { id: booking.staffId } }).catch(() => null)
@@ -494,9 +514,9 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       newEndTime: booking.endTime,
       previousStartTime: payload.previousStartTime,
       staffName: staff?.name,
-      location: (booking as any).location ?? null,
-      locationPlaceId: (booking as any).locationPlaceId ?? null,
-      locationLatLng: (booking as any).locationLatLng ?? null,
+      location,
+      locationPlaceId,
+      locationLatLng,
     });
   }
 
@@ -612,15 +632,16 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
           });
           if (alreadySent) return;
 
+          const { location, locationPlaceId, locationLatLng } = this.extractBookingLocation(booking);
           await this.sendCustomerNotification(booking.businessId, 'booking_reminder', booking.contact, {
             serviceName: booking.service?.name ?? 'Appointment',
             startTime: booking.startTime,
             endTime: booking.endTime,
             staffName: booking.staff?.name,
             bookingId: booking.id,
-            location: (booking as any).location ?? null,
-            locationPlaceId: (booking as any).locationPlaceId ?? null,
-            locationLatLng: (booking as any).locationLatLng ?? null,
+            location,
+            locationPlaceId,
+            locationLatLng,
           }, dedupeKey);
 
           await this.prisma.client.booking
@@ -737,14 +758,22 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
 
   @OnEvent('quote.sent')
   async handleQuoteSentCustomerNotif(payload: QuoteSentPayload) {
-    const quote = payload.quote as any;
+    const quote = payload.quote as {
+      id: string;
+      quoteNumber?: string | null;
+      total?: unknown;
+      currency?: string | null;
+      expiryDate?: Date | string | null;
+      contact?: { id?: string; firstName?: string | null; lastName?: string | null; email?: string | null } | null;
+      items?: Array<{ description?: string | null; quantity?: number | null; unitPrice?: unknown; total?: unknown }>;
+    };
     const base = appUrl();
     const quoteUrl = base ? `${base}/quotes/${quote.id}` : undefined;
-    await this.sendCustomerNotification(payload.businessId, 'quote_sent', quote.contact, {
+    await this.sendCustomerNotification(payload.businessId, 'quote_sent', quote.contact ?? undefined, {
       quoteNumber: quote.quoteNumber ?? quote.id.slice(-6).toUpperCase(),
       total: Number(quote.total ?? 0),
       currency: quote.currency ?? 'TTD',
-      items: quote.items?.map((i: any) => ({
+      items: quote.items?.map((i) => ({
         description: i.description ?? 'Item',
         quantity: i.quantity ?? 1,
         unitPrice: Number(i.unitPrice ?? 0),

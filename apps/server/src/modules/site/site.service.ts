@@ -1,6 +1,7 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Optional, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
+import type { Prisma } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { AiUsageService } from '../ai/ai-usage.service';
@@ -16,6 +17,21 @@ interface StorefrontEvent {
   type: string;
   itemId: string | null;
   timestamp: string;
+}
+
+interface StorefrontConfigBag extends Record<string, unknown> {
+  faqEntries?: unknown[];
+  sections?: unknown[];
+  merchandising?: { featuredItemIds?: unknown[] } & Record<string, unknown>;
+  seo?: { metaTitle?: string; metaDescription?: string; ogImage?: string; keywords?: unknown[] } & Record<string, unknown>;
+  policies?: Record<string, unknown>;
+  storeSettings?: Record<string, unknown>;
+  contactOptions?: Record<string, unknown>;
+}
+
+interface BusinessMetaRecord extends Record<string, unknown> {
+  storefront?: StorefrontConfigBag;
+  storefrontEvents?: StorefrontEvent[];
 }
 
 /** The newest storefront events Business.metaData.storefrontEvents keeps. */
@@ -88,7 +104,7 @@ export class SiteService {
       select: { metaData: true },
     });
     if (!business) throw new NotFoundException('Business not found');
-    const meta = (business.metaData as Record<string, any>) ?? {};
+    const meta = (business.metaData as BusinessMetaRecord | null) ?? {};
     return meta.storefront ?? {};
   }
 
@@ -97,27 +113,30 @@ export class SiteService {
    * (lockBusinessMeta), so a metaData write that commits meanwhile (an owner's
    * cleared payment secret, a storefront event) is not undone by this one's copy.
    */
-  async updateStorefrontConfig(businessId: string, config: Record<string, any>) {
+  async updateStorefrontConfig(businessId: string, config: Record<string, unknown>) {
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId, { live: true });
       if (!business) throw new NotFoundException('Business not found');
 
-      const meta = (business.metaData as Record<string, any>) ?? {};
-      const existing = meta.storefront ?? {};
+      const meta = (business.metaData as BusinessMetaRecord | null) ?? {};
+      const existing: StorefrontConfigBag = meta.storefront ?? {};
 
       const ARRAY_KEYS = new Set(['sections', 'faqEntries']);
       const DIRECT_REPLACE_KEYS = new Set(['policies', 'storeSettings', 'contactOptions']);
 
-      const merged: Record<string, any> = { ...existing };
+      const merged: StorefrontConfigBag = { ...existing };
       for (const key of Object.keys(config)) {
-        if (ARRAY_KEYS.has(key) || Array.isArray(config[key])) {
-          merged[key] = config[key];
-        } else if (DIRECT_REPLACE_KEYS.has(key)) {
-          merged[key] = { ...(existing[key] ?? {}), ...config[key] };
-        } else if (config[key] && typeof config[key] === 'object' && !Array.isArray(config[key])) {
-          merged[key] = { ...(existing[key] ?? {}), ...config[key] };
+        const incoming = config[key];
+        const prevVal = existing[key];
+        const prevObj = prevVal && typeof prevVal === 'object' && !Array.isArray(prevVal) ? (prevVal as Record<string, unknown>) : {};
+        if (ARRAY_KEYS.has(key) || Array.isArray(incoming)) {
+          merged[key] = incoming;
+        } else if (DIRECT_REPLACE_KEYS.has(key) && incoming && typeof incoming === 'object') {
+          merged[key] = { ...prevObj, ...(incoming as Record<string, unknown>) };
+        } else if (incoming && typeof incoming === 'object' && !Array.isArray(incoming)) {
+          merged[key] = { ...prevObj, ...(incoming as Record<string, unknown>) };
         } else {
-          merged[key] = config[key];
+          merged[key] = incoming;
         }
       }
 
@@ -134,11 +153,11 @@ export class SiteService {
       const updated = await tx.business.update({
         where: { id: businessId },
         data: {
-          metaData: { ...meta, storefront: merged },
+          metaData: { ...meta, storefront: merged } as unknown as Prisma.InputJsonValue,
         },
         select: { metaData: true },
       });
-      return ((updated.metaData as Record<string, any>) ?? {}).storefront ?? {};
+      return ((updated.metaData as BusinessMetaRecord | null) ?? {}).storefront ?? {};
     });
   }
 
@@ -173,7 +192,7 @@ export class SiteService {
     if (!business) throw new NotFoundException('Storefront not found');
     if (!business.storeEnabled) throw new NotFoundException('Storefront not found');
 
-    const meta = (business.metaData as Record<string, any>) ?? {};
+    const meta = (business.metaData as BusinessMetaRecord | null) ?? {};
     const storefront = meta.storefront ?? {};
     const storefrontEvents: StorefrontEvent[] = meta.storefrontEvents ?? [];
     const completedOrdersCount = storefrontEvents.filter((e) => e.type === 'checkout_complete').length;
@@ -274,6 +293,7 @@ export class SiteService {
       : [];
 
     const { metaData: _meta, currency, ...publicBusiness } = business;
+    void _meta;
 
     return {
       business: publicBusiness,
@@ -418,7 +438,7 @@ export class SiteService {
       readsRevenue ? this.financeAnalytics(businessId, since) : Promise.resolve(null),
     ]);
 
-    const meta = (business.metaData as Record<string, any>) ?? {};
+    const meta = (business.metaData as BusinessMetaRecord | null) ?? {};
     const storefrontEvents: StorefrontEvent[] = meta.storefrontEvents ?? [];
     const eventsInPeriod = storefrontEvents.filter(
       (e) => new Date(e.timestamp) >= since,
@@ -477,7 +497,7 @@ export class SiteService {
     });
     if (!business) throw new NotFoundException('Business not found');
 
-    const meta = (business.metaData as Record<string, any>) ?? {};
+    const meta = (business.metaData as BusinessMetaRecord | null) ?? {};
     const allEvents: StorefrontEvent[] = meta.storefrontEvents ?? [];
     const now = new Date();
 
@@ -763,7 +783,7 @@ export class SiteService {
     });
     if (!business) throw new NotFoundException('Business not found');
 
-    const meta = (business.metaData as Record<string, any>) ?? {};
+    const meta = (business.metaData as BusinessMetaRecord | null) ?? {};
     const storefront = meta.storefront ?? {};
     const seo = storefront.seo ?? {};
 
@@ -857,7 +877,6 @@ export class SiteService {
           checks.push({ category: 'images', status: 'pass', message: `${imgCoverage}% of products have images.` });
         }
 
-        const productsWithAltText = products.filter(p => p.imageUrl && p.name && p.name.trim().length > 0).length;
         const productsNeedingAlt = products.filter(p => p.imageUrl && (!p.name || p.name.trim().length === 0)).length;
         if (productsNeedingAlt > 0) {
           checks.push({ category: 'alt_text', status: 'warn', message: `${productsNeedingAlt} product image${productsNeedingAlt > 1 ? 's lack' : ' lacks'} descriptive alt text. Alt text improves accessibility and search image rankings.`, fix: { action: 'navigate', target: 'products' } });
@@ -1103,8 +1122,8 @@ export class SiteService {
         },
         usage: result.usage,
       };
-    } catch (error: any) {
-      this.logger.error(`AI conversion advice failed: ${(error as Error).message}`);
+    } catch (error: unknown) {
+      this.logger.error(`AI conversion advice failed: ${error instanceof Error ? error.message : String(error)}`);
       return {
         recommendations: [],
         dataSnapshot: {
@@ -1313,7 +1332,7 @@ export class SiteService {
     status?: string;
     rating?: number;
   }) {
-    const where: any = { businessId };
+    const where: Prisma.ProductReviewWhereInput = { businessId };
     if (filters?.status) where.status = filters.status;
     if (filters?.rating) where.rating = filters.rating;
 
@@ -1345,7 +1364,7 @@ export class SiteService {
     });
     if (!review) throw new NotFoundException('Review not found');
 
-    const updateData: any = {};
+    const updateData: Prisma.ProductReviewUpdateInput = {};
     if (data.status && ['APPROVED', 'HIDDEN', 'PENDING'].includes(data.status)) {
       updateData.status = data.status;
     }

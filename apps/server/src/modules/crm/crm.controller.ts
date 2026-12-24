@@ -1,5 +1,4 @@
-import { BadRequestException, Body, Controller, Delete, Get, HttpException, Inject, NotFoundException, Param, Patch, Post, Put, Query, Req, Res, Sse, UnauthorizedException, UploadedFile, UseGuards, UseInterceptors, Logger } from '@nestjs/common';
-import type { Response } from 'express';
+import { BadRequestException, Body, Controller, Delete, Get, HttpException, Inject, NotFoundException, Param, Patch, Post, Put, Query, Req, Sse, UnauthorizedException, UploadedFile, UseGuards, UseInterceptors, Logger } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Observable } from 'rxjs';
 import { CrmActionsService } from './crm-actions.service';
@@ -49,7 +48,6 @@ import {
 } from './dto/crm-actions.dto';
 import {
   CONTACT_RELATIONSHIP_HEALTH_VALUES,
-  ContactRelationshipHealth,
   RelationshipHealthThresholds,
 } from '@keyflow/shared';
 import { BestChannelService } from './best-channel.service';
@@ -86,6 +84,18 @@ import {
 import { contactWhereBase } from './crm.helpers';
 
 type FlowHighlights = Awaited<ReturnType<CrmStatsService['flowHighlights']>>;
+
+interface CrmAuthRequest {
+  user?: {
+    id?: string;
+    email?: string;
+    role?: string;
+    [key: string]: unknown;
+  };
+  headers?: Record<string, string | string[] | undefined>;
+  ip?: string;
+  socket?: { remoteAddress?: string };
+}
 
 /**
  * W8-MONEY-SIGNALS review repair SEC-W8MS-3 (owner ruling D-100): GET
@@ -494,7 +504,7 @@ export class CrmController {
     try {
       await this.crm.healthPing();
       dbOk = true;
-    } catch (err: any) {
+    } catch (err: unknown) {
         this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
       }
     const cacheMetrics = this.crmStats.getCacheMetrics();
@@ -540,9 +550,10 @@ export class CrmController {
     @Query('sortOrder') sortOrder?: string,
     @Query('ownedByMe') ownedByMe?: string,
     @Query('minRevenue') minRevenue?: string,
-    @Req() req?: any,
+    @Req() req?: CrmAuthRequest,
   ) {
-    const validSortBy = ['name', 'newest', 'oldest', 'revenue', 'score', 'lastInteraction'];
+    const validSortBy = ['name', 'newest', 'oldest', 'revenue', 'score', 'lastInteraction'] as const;
+    type ContactSortBy = (typeof validSortBy)[number];
     const validSortOrder = ['asc', 'desc'];
     const toArr = (v?: string | string[]) => (Array.isArray(v) ? v : v ? [v] : undefined);
     const wantBestTimeNow = bestTimeNow === 'true';
@@ -577,7 +588,7 @@ export class CrmController {
       take: take ? Number(take) : undefined,
       cursor: cursor || undefined,
       includeStats: includeStats === 'true',
-      sortBy: sortBy && validSortBy.includes(sortBy) ? sortBy as any : undefined,
+      sortBy: sortBy && (validSortBy as readonly string[]).includes(sortBy) ? (sortBy as ContactSortBy) : undefined,
       sortOrder: sortOrder && validSortOrder.includes(sortOrder) ? sortOrder as 'asc' | 'desc' : undefined,
       minRevenue: minRevenue ? Number(minRevenue) : undefined,
     });
@@ -647,7 +658,7 @@ export class CrmController {
   @Get('businesses/:businessId/contacts/unread-counts')
   async unreadCounts(
     @Param('businessId') businessId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const userId = req?.user?.id;
     if (!userId) return { counts: {} };
@@ -717,7 +728,7 @@ export class CrmController {
   bulkUpdateContacts(
     @Param('businessId') businessId: string,
     @Body() body: BulkUpdateContactsDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     if (!Array.isArray(body.contactIds) || body.contactIds.length > 100) {
       throw new HttpException('contactIds must be an array of at most 100 items', 400);
@@ -745,7 +756,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: UpdateContactDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const audit = this.userAuditContext(req);
     return this.crm.updateContact({ ...body, businessId,
@@ -763,7 +774,7 @@ export class CrmController {
   bulkReassignContacts(
     @Param('businessId') businessId: string,
     @Body() body: BulkReassignContactsDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     if (!Array.isArray(body.contactIds) || body.contactIds.length === 0 || body.contactIds.length > 200) {
       throw new HttpException('contactIds must be an array of 1..200 items', 400);
@@ -786,7 +797,7 @@ export class CrmController {
   bulkDeleteContacts(
     @Param('businessId') businessId: string,
     @Body() body: CrmContactIdsDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     if (!Array.isArray(body.contactIds) || body.contactIds.length > 100) {
       throw new HttpException('contactIds must be an array of at most 100 items', 400);
@@ -804,7 +815,7 @@ export class CrmController {
   softDeleteContact(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const audit = this.userAuditContext(req);
     return this.crm.softDeleteContact({ businessId, contactId, actorUserId: req?.user?.id }, audit);
@@ -819,7 +830,7 @@ export class CrmController {
     @Param('contactId') contactId: string,
     @Param('duplicateId') duplicateId: string,
     @Body() body: MergeContactFieldOverridesDto | undefined,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     // Both contacts: a merge reads the duplicate into the primary and deletes it.
     await this.assertVisibleContact(businessId, contactId, req);
@@ -867,7 +878,7 @@ export class CrmController {
   revertMerge(
     @Param('businessId') businessId: string,
     @Param('mergeId') mergeId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     return this.crm.revertMerge(
       {
@@ -1047,7 +1058,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: CreateNoteDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
     return this.timeline.addNote(
@@ -1176,7 +1187,7 @@ export class CrmController {
   recomputeRelationshipHealth(
     @Param('businessId') businessId: string,
     @Body() body?: { dryRun?: boolean },
-    @Req() req?: any,
+    @Req() req?: CrmAuthRequest,
   ) {
     return this.relationshipHealth.recomputeForBusiness(businessId, {
       dryRun: !!body?.dryRun,
@@ -1192,7 +1203,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: SetRelationshipHealthDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     if (
       body?.value !== null &&
@@ -1216,7 +1227,7 @@ export class CrmController {
   async clearRelationshipHealthOverride(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
     return this.relationshipHealth.setManualOverride({
@@ -1284,7 +1295,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: CreateTaskDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
     return this.timeline.addTask(
@@ -1334,7 +1345,7 @@ export class CrmController {
   async completeContactNextAction(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
     return this.crm.completeNextAction(
@@ -1355,7 +1366,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: SnoozeCrmItemDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
     return this.crm.snoozeNextAction(
@@ -1509,8 +1520,11 @@ export class CrmController {
     if (!file || !file.buffer) {
       throw new BadRequestException('File is required');
     }
-    const allowed: Array<'csv' | 'xlsx' | 'pdf' | 'image' | 'vcf'> = ['csv', 'xlsx', 'pdf', 'image', 'vcf'];
-    const sourceType = allowed.includes(type as any) ? (type as 'csv' | 'xlsx' | 'pdf' | 'image' | 'vcf') : 'csv';
+    const allowed = ['csv', 'xlsx', 'pdf', 'image', 'vcf'] as const;
+    const sourceType: (typeof allowed)[number] =
+      type && (allowed as readonly string[]).includes(type)
+        ? (type as (typeof allowed)[number])
+        : 'csv';
     // The importing member's edit scope and visibility apply to every row.
     return this.crmImport.createFileImport({
       businessId,
@@ -1680,7 +1694,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: CrmLogOutreachDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     if (!body.channelType || !body.outcome) {
       throw new BadRequestException('channelType and outcome are required');
@@ -1705,7 +1719,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: LogContactEventDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
     return this.crm.logContactEvent({
@@ -1878,7 +1892,7 @@ export class CrmController {
   @Get('businesses/:businessId/saved-views')
   listSavedViews(
     @Param('businessId') businessId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const userId = req?.user?.id;
     if (!userId) throw new BadRequestException('Authenticated user required');
@@ -1892,7 +1906,7 @@ export class CrmController {
   createSavedView(
     @Param('businessId') businessId: string,
     @Body() body: CreateSavedViewDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const userId = req?.user?.id;
     if (!userId) throw new BadRequestException('Authenticated user required');
@@ -1907,7 +1921,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('viewId') viewId: string,
     @Body() body: UpdateSavedViewDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const userId = req?.user?.id;
     if (!userId) throw new BadRequestException('Authenticated user required');
@@ -1921,7 +1935,7 @@ export class CrmController {
   deleteSavedView(
     @Param('businessId') businessId: string,
     @Param('viewId') viewId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const userId = req?.user?.id;
     if (!userId) throw new BadRequestException('Authenticated user required');
@@ -2272,7 +2286,7 @@ export class CrmController {
   async markConversationRead(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const userId = req?.user?.id;
     if (!userId) throw new BadRequestException('Authenticated user required');
@@ -2289,7 +2303,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Body() body: CrmSendQuickMessageDto,
-    @Req() req: any,
+    @Req() req: CrmAuthRequest,
   ) {
     const validChannels: ConversationChannel[] = ['whatsapp', 'email', 'sms', 'call', 'meeting', 'note'];
     if (!body?.channel || !validChannels.includes(body.channel as ConversationChannel)) {
