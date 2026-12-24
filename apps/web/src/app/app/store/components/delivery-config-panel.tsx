@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Truck, MapPin, Download, Calendar, Save, Loader2 } from "lucide-react";
 import { apiGet, apiPut } from "@/lib/api";
+import { DeliveryZoneQuotePanel } from "./delivery-zone-quote-panel";
 
 type DeliveryConfig = {
   shipping: { enabled: boolean };
@@ -211,6 +212,8 @@ export function DeliveryConfigPanel({ businessId }: { businessId: string }) {
           />
         </div>
       )}
+
+      <DeliveryZoneQuotePanel />
     </div>
   );
 }
