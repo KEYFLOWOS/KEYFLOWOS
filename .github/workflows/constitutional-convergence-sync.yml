@@ -1,0 +1,112 @@
+name: CCCE Post-Merge Constitutional Convergence Sync
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'scripts/ci/convergence-write-set-guard.mjs'
+      - 'scripts/agent-memory/tests/ccce-sync-workflow.spec.mjs'
+      - '.github/workflows/constitutional-convergence-sync.yml'
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run convergence recomputation and write-set check without opening/updating PR'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ccce-post-merge-convergence-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  convergence-guard-proofs:
+    name: CCCE Zero-Loop & Write-Set Containment Proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Run CC-02 zero-loop & bot write-set negative-control specs
+        run: LLM_DISABLED=1 node --test scripts/agent-memory/tests/ccce-sync-workflow.spec.mjs
+
+  post-merge-convergence-sync:
+    name: Post-Merge Single-Truth Epoch Sync (Idempotent Short-Circuit)
+    if: github.repository == 'KEYFLOWOS/KEYFLOWOS' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: convergence-guard-proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Recompute derived constitutional & burn-down truth (idempotent)
+        run: |
+          set -euo pipefail
+          node scripts/constitution/compile-constitution.mjs --write
+          if [ -f scripts/ci/compile-burndown-ledger.mjs ]; then
+            node scripts/ci/compile-burndown-ledger.mjs --write
+          fi
+          if [ -f scripts/ci/converge-living-truth.mjs ]; then
+            node scripts/ci/converge-living-truth.mjs --write
+          fi
+
+      - name: Enforce strict bot write-set containment & zero-loop short-circuit
+        id: check_diff
+        run: |
+          set -euo pipefail
+          node scripts/ci/convergence-write-set-guard.mjs
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "CCCE_SHORT_CIRCUIT: derived truth is already byte-identical to main HEAD (0 commits, 0 infinite loops)."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short
+          fi
+
+      - name: Update single rolling convergence sync PR (auto-converge)
+        if: steps.check_diff.outputs.changed == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BRANCH="chore/convergence-epoch-sync"
+          git config user.name "keyflow-convergence-bot[bot]"
+          git config user.email "keyflow-convergence-bot[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A
+          node scripts/ci/convergence-write-set-guard.mjs
+          git commit -m "chore(convergence): sync single-truth epoch & derived ledgers"
+          git push --force-with-lease origin "$BRANCH"
+          EXISTING="$(gh pr list --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --label "auto-converge" \
+              --title "chore(convergence): sync single-truth epoch & derived ledgers" \
+              --body "Automated single-truth convergence sync generated after main merge. Write-set strictly verified by scripts/ci/convergence-write-set-guard.mjs (derived artifacts only)."
+          fi
