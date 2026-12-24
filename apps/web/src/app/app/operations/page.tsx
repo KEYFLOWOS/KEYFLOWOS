@@ -47,6 +47,7 @@ import {
   AiExecutionStats,
 } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { ImpactGraphBlastRadiusPanel } from "./impact-graph-blast-radius-panel";
 
 export default function OperationsPage() {
   const router = useRouter();
@@ -509,6 +510,7 @@ export default function OperationsPage() {
                 )}
               </div>
             </div>
+            <ImpactGraphBlastRadiusPanel />
           </>
         )}
       </div>
