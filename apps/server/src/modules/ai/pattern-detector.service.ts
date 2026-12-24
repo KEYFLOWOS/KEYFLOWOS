@@ -26,6 +26,47 @@ export interface PatternScanResult {
   entitiesScanned: number;
 }
 
+interface RecentSupportTicket {
+  id: string;
+  title: string;
+  status: string;
+  priority: string;
+  orgUnitId: string | null;
+  createdAt: Date;
+}
+
+interface RecentBookingRow {
+  id: string;
+  status: string;
+  startTime: Date;
+  orgUnitId: string | null;
+  contactId: string | null;
+}
+
+interface RecentContactEventRow {
+  id: string;
+  type: string;
+  contactId: string;
+}
+
+interface RecentInvoiceRow {
+  id: string;
+  total: unknown;
+  status: string;
+  dueDate: Date | null;
+  contactId: string | null;
+  createdAt: Date;
+}
+
+interface AiRawPattern {
+  category?: string;
+  severity?: 'critical' | 'warning' | 'info';
+  title?: string;
+  description?: string;
+  confidence?: number;
+  suggestedAction?: string;
+}
+
 @Injectable()
 export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(PatternDetectorService.name);
@@ -66,8 +107,8 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
     for (const biz of businesses) {
       try {
         await this.scanBusiness(biz.id);
-      } catch (err: any) {
-        this.logger.error(`Pattern scan failed for ${biz.id}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.error(`Pattern scan failed for ${biz.id}: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
   }
@@ -126,7 +167,7 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
-  private async fetchRecentSupportTickets(businessId: string) {
+  private async fetchRecentSupportTickets(businessId: string): Promise<RecentSupportTicket[]> {
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
     return this.prisma.client.supportTicket.findMany({
       where: { businessId, createdAt: { gte: since } },
@@ -143,7 +184,7 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  private async fetchRecentBookings(businessId: string) {
+  private async fetchRecentBookings(businessId: string): Promise<RecentBookingRow[]> {
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
     return this.prisma.client.booking.findMany({
       where: { businessId, createdAt: { gte: since } },
@@ -159,7 +200,7 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  private async fetchRecentContactEvents(businessId: string) {
+  private async fetchRecentContactEvents(businessId: string): Promise<RecentContactEventRow[]> {
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
     // D-280 (SEC-WAW-1): exclude pasted WhatsApp events from the automatic pattern scan
     // and never select the unused `data` payload column.
@@ -179,7 +220,7 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  private async fetchRecentInvoices(businessId: string) {
+  private async fetchRecentInvoices(businessId: string): Promise<RecentInvoiceRow[]> {
     const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
     return this.prisma.client.invoice.findMany({
       where: { businessId, createdAt: { gte: since }, deletedAt: null },
@@ -189,6 +230,7 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
         status: true,
         dueDate: true,
         contactId: true,
+        createdAt: true,
       },
       orderBy: { createdAt: 'desc' },
       take: 100,
@@ -196,16 +238,16 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
   }
 
   private detectLocalPatterns(
-    businessId: string,
-    tickets: any[],
-    bookings: any[],
-    contacts: any[],
-    invoices: any[],
+    _businessId: string,
+    tickets: RecentSupportTicket[],
+    bookings: RecentBookingRow[],
+    _contacts: RecentContactEventRow[],
+    invoices: RecentInvoiceRow[],
   ): DetectedPattern[] {
     const patterns: DetectedPattern[] = [];
 
     // Pattern: Multiple support tickets about same subject (cluster by keyword)
-    const subjectGroups = new Map<string, any[]>();
+    const subjectGroups = new Map<string, RecentSupportTicket[]>();
     for (const ticket of tickets) {
       const key = ticket.title?.toLowerCase().trim() ?? 'unknown';
       if (!subjectGroups.has(key)) subjectGroups.set(key, []);
@@ -229,13 +271,13 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
 
     // Pattern: Multiple missed/cancelled bookings at same org unit
     const cancelledBookings = bookings.filter((b) => b.status === 'CANCELLED' || b.status === 'NO_SHOW');
-    const orgUnitGroups = new Map<string, any[]>();
+    const orgUnitGroups = new Map<string, RecentBookingRow[]>();
     for (const b of cancelledBookings) {
       const key = b.orgUnitId ?? 'unassigned';
       if (!orgUnitGroups.has(key)) orgUnitGroups.set(key, []);
       orgUnitGroups.get(key)!.push(b);
     }
-    for (const [orgUnitId, group] of orgUnitGroups.entries()) {
+    for (const [, group] of orgUnitGroups.entries()) {
       if (group.length >= 3) {
         patterns.push({
           id: `booking_cluster_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
@@ -254,13 +296,13 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
     // Pattern: Multiple overdue invoices from same contact
     const now = new Date();
     const overdueInvoices = invoices.filter((inv) => inv.status !== 'PAID' && inv.dueDate && new Date(inv.dueDate) < now);
-    const contactInvoiceGroups = new Map<string, any[]>();
+    const contactInvoiceGroups = new Map<string, RecentInvoiceRow[]>();
     for (const inv of overdueInvoices) {
       const key = inv.contactId ?? 'unknown';
       if (!contactInvoiceGroups.has(key)) contactInvoiceGroups.set(key, []);
       contactInvoiceGroups.get(key)!.push(inv);
     }
-    for (const [contactId, group] of contactInvoiceGroups.entries()) {
+    for (const [, group] of contactInvoiceGroups.entries()) {
       if (group.length >= 2) {
         const total = group.reduce((sum, inv) => sum + Number(inv.total ?? 0), 0);
         patterns.push({
@@ -310,9 +352,9 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
 
   private async detectAiPatterns(
     businessId: string,
-    tickets: any[],
-    bookings: any[],
-    contacts: any[],
+    tickets: RecentSupportTicket[],
+    bookings: RecentBookingRow[],
+    contacts: RecentContactEventRow[],
   ): Promise<DetectedPattern[]> {
     if (tickets.length < 2 && bookings.length < 2) return [];
 
@@ -356,10 +398,10 @@ Respond with JSON only: { "patterns": [...] }`;
       const jsonMatch = content.match(/\{[\s\S]*\}/);
       if (!jsonMatch) return [];
 
-      const parsed = JSON.parse(jsonMatch[0]);
+      const parsed = JSON.parse(jsonMatch[0]) as { patterns?: AiRawPattern[] };
       const rawPatterns = Array.isArray(parsed.patterns) ? parsed.patterns : [];
 
-      return rawPatterns.map((p: any) => ({
+      return rawPatterns.map((p) => ({
         id: `ai_pattern_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
         category: p.category ?? 'operational_gap',
         severity: p.severity ?? 'info',
@@ -369,8 +411,8 @@ Respond with JSON only: { "patterns": [...] }`;
         confidence: Math.min(Math.max(p.confidence ?? 0.5, 0), 1),
         suggestedAction: p.suggestedAction ?? 'Review the data manually',
       }));
-    } catch (err: any) {
-      this.logger.warn(`AI pattern detection failed: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.warn(`AI pattern detection failed: ${err instanceof Error ? err.message : String(err)}`);
       return [];
     }
   }
