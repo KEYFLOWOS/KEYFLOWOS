@@ -17,6 +17,7 @@ import type { Request } from 'express';
 import type { SovereignRailAdapterKey } from '@keyflow/shared';
 import { AuthGuard } from '../../../core/auth/auth.guard';
 import { BusinessGuard } from '../../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../../core/auth/module-scope.guard';
 import { GuardedBusinessId } from '../../../core/auth/request-business-id';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { ValidateSovereignRailConfigDto } from '../dto';
@@ -54,11 +55,11 @@ const SOVEREIGN_RAIL_PORTS = [
 /**
  * UH-08 — Sovereign Rail Canonical Ports Controller.
  *
- * Mounted at `/key-connector/sovereign-rails` behind AuthGuard + BusinessGuard.
+ * Mounted at `/key-connector/sovereign-rails` behind AuthGuard + BusinessGuard + ModuleScopeGuard.
  * Every handler binds `@GuardedBusinessId()` and enforces `requireGuardedTenant`;
- * config validation requires OWNER/ADMIN authority and never echoes secrets.
+ * config validation requires OWNER/ADMIN authority + `settings:admin` scope and never echoes secrets.
  */
-@UseGuards(AuthGuard, BusinessGuard)
+@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
 @Controller('key-connector/sovereign-rails')
 export class SovereignRailsController {
   constructor(
@@ -97,6 +98,7 @@ export class SovereignRailsController {
   }
 
   @Get()
+  @RequireModuleScope('settings', 'read')
   async getSovereignRails(
     @GuardedBusinessId() guardedBusinessId: string | undefined,
     @Query('port') port?: string,
@@ -117,6 +119,7 @@ export class SovereignRailsController {
   }
 
   @Post(':adapterKey/validate-config')
+  @RequireModuleScope('settings', 'admin')
   @HttpCode(HttpStatus.OK)
   async validateSovereignRailConfig(
     @GuardedBusinessId() guardedBusinessId: string | undefined,
