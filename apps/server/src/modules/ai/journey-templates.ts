@@ -1,11 +1,38 @@
 import { BusinessRole } from './role-engine.service';
 
+export interface JourneyEventPayload {
+  businessId?: string;
+  contactId?: string;
+  contactName?: string;
+  bookingId?: string;
+  serviceName?: string;
+  amount?: number;
+  status?: string;
+  quoteId?: string;
+  invoiceId?: string;
+  invoiceNumber?: string;
+  daysOverdue?: number;
+  channel?: string;
+  orderId?: string;
+  orderNumber?: string;
+  total?: number;
+  date?: string;
+  [key: string]: unknown;
+}
+
+export interface JourneyStepPreviousResult {
+  toolName?: string;
+  body?: string;
+  result?: { utilizationPct?: number; [key: string]: unknown };
+  [key: string]: unknown;
+}
+
 export interface JourneyStep {
   role: BusinessRole;
   toolName: string;
   description: string;
-  condition?: (payload: Record<string, any>, previousResults: Record<string, any>[]) => boolean;
-  inputMapping: (payload: Record<string, any>, previousResults: Record<string, any>[]) => Record<string, any>;
+  condition?: (payload: JourneyEventPayload, previousResults: JourneyStepPreviousResult[]) => boolean;
+  inputMapping: (payload: JourneyEventPayload, previousResults: JourneyStepPreviousResult[]) => Record<string, unknown>;
   delayMinutes?: number;
 }
 

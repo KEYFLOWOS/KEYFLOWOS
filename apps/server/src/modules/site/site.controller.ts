@@ -118,7 +118,7 @@ export class SiteController {
   @Put('businesses/:businessId/storefront')
   updateStorefrontConfig(
     @Param('businessId') businessId: string,
-    @Body() config: Record<string, any>,
+    @Body() config: Record<string, unknown>,
   ) {
     return this.siteService.updateStorefrontConfig(businessId, config);
   }
@@ -510,7 +510,7 @@ export class SiteController {
   updatePromoCode(
     @Param('businessId') businessId: string,
     @Param('promoId') promoId: string,
-    @Body() body: Record<string, any>,
+    @Body() body: Parameters<PromoCodeService['update']>[2],
   ) {
     return this.promoCodeService.update(businessId, promoId, body);
   }
@@ -654,7 +654,7 @@ export class SiteController {
   @Put('businesses/:businessId/qualification-config')
   updateQualificationConfig(
     @Param('businessId') businessId: string,
-    @Body() config: Record<string, any>,
+    @Body() config: Record<string, unknown>,
   ) {
     return this.qualificationService.updateQualificationConfig(businessId, config);
   }
@@ -719,9 +719,13 @@ export class SiteController {
   @Post('storefront/public/qualification/:journeyId/intake')
   qualificationIntake(
     @Param('journeyId') journeyId: string,
-    @Body() body: Record<string, any>,
+    @Body() body: Record<string, unknown>,
   ) {
-    const { _hp: _hp, _t: _t, website_url: _wu, company_url: _cu, ...rest } = body ?? {};
+    const rest: Record<string, unknown> = { ...(body ?? {}) };
+    delete rest._hp;
+    delete rest._t;
+    delete rest.website_url;
+    delete rest.company_url;
     const cleanBody = sanitizeObject(rest, 5000);
     return this.qualificationService.submitAssetIntake(journeyId, cleanBody);
   }

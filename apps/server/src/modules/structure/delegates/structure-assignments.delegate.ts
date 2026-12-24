@@ -11,7 +11,7 @@ import { REFUSED_MEMBER_PHONE, copyOf, holdsCopy, touchesAuthority, type Authori
 export interface StructureAssignmentsHost {
   readonly prisma: PrismaService;
   requireRequester(requesterId: string | undefined): string;
-  membersByPhone(businessId: string, phone: string): any;
+  membersByPhone(businessId: string, phone: string): ReturnType<typeof membersByPhone>;
   assertAssignmentRefs(businessId: string, refs: {
       membershipId?: string;
       userId?: string;
@@ -27,11 +27,11 @@ export interface StructureAssignmentsHost {
   assertMayChangePosition(bound: AuthorityEnvelope | null, position: { holder: AuthorityEnvelope | null; jobRole: JobRoleGrant | null }): Promise<void>;
   assertMayCopy(bound: AuthorityEnvelope | null, target: AuthorityEnvelope | null, copy: MembershipCopy): Promise<MembershipCopy | null>;
   writeCopy(businessId: string, requesterId: string, membershipId: string, copy: MembershipCopy, source: { reason: 'assigned' | 'position_ended' | 'position_deleted' | 'job_role_deleted'; assignmentId?: string; jobRoleId?: string | null }): Promise<void>;
-  holderMembershipHere(businessId: string, assignment: Parameters<typeof holderMembershipHere>[2]): any;
-  getAssignment(businessId: string, id: string): Promise<any>;
+  holderMembershipHere(businessId: string, assignment: Parameters<typeof holderMembershipHere>[2]): ReturnType<typeof holderMembershipHere>;
+  getAssignment(businessId: string, id: string): ReturnType<StructureAssignmentsDelegate['getAssignment']>;
   recomputedCopy(businessId: string, membershipId: string, without: { assignmentId?: string; jobRoleId?: string }): Promise<MembershipCopy>;
   assertActiveAssignment(businessId: string, id: string, label: string): Promise<void>;
-  getDelegationRule(businessId: string, id: string): Promise<any>;
+  getDelegationRule(businessId: string, id: string): ReturnType<StructureAssignmentsDelegate['getDelegationRule']>;
 }
 
 export class StructureAssignmentsDelegate {

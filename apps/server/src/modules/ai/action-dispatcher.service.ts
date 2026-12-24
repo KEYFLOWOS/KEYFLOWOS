@@ -14,7 +14,7 @@ import { KeyIdempotencyService, fingerprintToolRequest } from '../key-cortex/key
 export interface DispatchContext {
   businessId: string;
   toolName: string;
-  args: Record<string, any>;
+  args: Record<string, unknown>;
   idempotencyKey?: string;
   planId?: string;
   planStepId?: string;
@@ -26,7 +26,7 @@ export interface DispatchContext {
 
 export interface DispatchResult {
   success: boolean;
-  result?: any;
+  result?: unknown;
   error?: string;
   dispatchId: string;
   durationMs: number;
@@ -382,7 +382,7 @@ export class ActionDispatcherService {
         );
         succeeded = true;
         break;
-      } catch (err: any) {
+      } catch (err: unknown) {
         lastError =
           err instanceof Error
             ? err.message

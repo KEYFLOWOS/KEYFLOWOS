@@ -25,9 +25,11 @@ export class MerchantSubscriptionService {
       where: { id: productId, businessId },
       select: { executionMeta: true },
     });
-    if (!product?.executionMeta) return null;
-    const meta = product.executionMeta as Record<string, any>;
-    return meta.subscriptionConfig as SubscriptionConfig | undefined ?? null;
+    if (!product?.executionMeta || typeof product.executionMeta !== 'object' || Array.isArray(product.executionMeta)) {
+      return null;
+    }
+    const meta = product.executionMeta as Record<string, unknown>;
+    return (meta.subscriptionConfig as SubscriptionConfig | undefined) ?? null;
   }
 
   async setSubscriptionConfig(
@@ -41,7 +43,10 @@ export class MerchantSubscriptionService {
     });
     if (!product) throw new Error('Product not found');
 
-    const meta = (product.executionMeta as Record<string, any>) ?? {};
+    const meta =
+      product.executionMeta && typeof product.executionMeta === 'object' && !Array.isArray(product.executionMeta)
+        ? (product.executionMeta as Record<string, unknown>)
+        : {};
     await this.catalog.updateProduct({
       businessId,
       productId,
@@ -57,17 +62,20 @@ export class MerchantSubscriptionService {
 
     return products
       .filter((p) => {
-        const meta = p.executionMeta as Record<string, any>;
+        const meta =
+          p.executionMeta && typeof p.executionMeta === 'object' && !Array.isArray(p.executionMeta)
+            ? (p.executionMeta as { subscriptionConfig?: SubscriptionConfig })
+            : null;
         return meta?.subscriptionConfig?.enabled === true;
       })
       .map((p) => {
-        const meta = p.executionMeta as Record<string, any>;
+        const meta = p.executionMeta as unknown as { subscriptionConfig: SubscriptionConfig };
         return {
           id: p.id,
           name: p.name,
           price: Number(p.price),
           currency: p.currency,
-          config: meta.subscriptionConfig as SubscriptionConfig,
+          config: meta.subscriptionConfig,
         };
       });
   }

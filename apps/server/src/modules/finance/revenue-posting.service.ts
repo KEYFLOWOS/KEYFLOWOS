@@ -9,8 +9,10 @@ import { fromCents, toCents } from '../../core/commerce/money';
 
 export type AccountingBasis = 'CASH' | 'ACCRUAL';
 
+type PostingDbClient = PrismaService['client'];
+
 interface PostingOpts {
-  tx?: any;
+  tx?: Prisma.TransactionClient | PrismaService['client'];
   /** Override the basis (used by backfill to replay accrual flows). */
   basis?: AccountingBasis;
   createdById?: string | null;
@@ -153,8 +155,8 @@ export class RevenuePostingService {
     return 'CASH';
   }
 
-  private db(opts: PostingOpts): any {
-    return opts.tx ?? this.prisma.client;
+  private db(opts: PostingOpts): PostingDbClient {
+    return (opts.tx as unknown as PostingDbClient | undefined) ?? this.prisma.client;
   }
 
   private async getBasis(
@@ -243,7 +245,7 @@ export class RevenuePostingService {
         createdById: opts.createdById ?? null,
         entries,
       },
-      opts.tx,
+      opts.tx as Prisma.TransactionClient | undefined,
     );
     this.timeline.recordEvent({
       businessId: invoice.businessId,
@@ -351,7 +353,7 @@ export class RevenuePostingService {
       invoice.businessId,
       original.id,
       { reason: 'Invoice voided', createdById: opts.createdById ?? null },
-      opts.tx,
+      opts.tx as Prisma.TransactionClient | undefined,
     );
   }
 
@@ -427,7 +429,7 @@ export class RevenuePostingService {
         createdById: opts.createdById ?? null,
         entries,
       },
-      opts.tx,
+      opts.tx as Prisma.TransactionClient | undefined,
     );
     // W3-V1-55c review (SEC-V55C-3, D-90): a payment already posted already
     // has its one feed row; a re-run (scripts/finance-backfill-revenue.ts)
@@ -467,7 +469,7 @@ export class RevenuePostingService {
       // that rolls back leaves none, and a failed insert fails the payment
       // instead of leaving one no feed row names (not caught; the best-effort
       // TimelineService swallows every error, so it is not used here).
-      await opts.tx.activity.create({
+      await this.db(opts).activity.create({
         data: {
           businessId: entry.businessId,
           module: entry.module,
@@ -597,7 +599,7 @@ export class RevenuePostingService {
               { accountId: accounts.depositId, credit: refund.amount, memo: 'Refund paid out' },
             ],
           },
-          opts.tx,
+          opts.tx as Prisma.TransactionClient | undefined,
         );
         partlyPosted = true;
       } else {
@@ -605,7 +607,7 @@ export class RevenuePostingService {
           payment.businessId,
           original.id,
           { reason: 'Payment refunded', createdById: opts.createdById ?? null },
-          opts.tx,
+          opts.tx as Prisma.TransactionClient | undefined,
         );
         reversed = true;
         // Review CRR-V29C-2: the partial refunds are taken back by their own
@@ -617,7 +619,7 @@ export class RevenuePostingService {
             payment.businessId,
             partial.id,
             { reason: 'Payment refunded in full', createdById: opts.createdById ?? null },
-            opts.tx,
+            opts.tx as Prisma.TransactionClient | undefined,
           );
           partialsReversed += 1;
         }
@@ -688,7 +690,7 @@ export class RevenuePostingService {
    * their numbered keys (see PARTIAL_REFUND_KIND).
    */
   private async partialRefundsOf(
-    db: Prisma.TransactionClient,
+    db: PostingDbClient,
     businessId: string,
     paymentId: string,
   ): Promise<Array<{ id: string; externalRef: string; status: string | null; cents: number; refundPaymentId: string | null }>> {
@@ -718,7 +720,7 @@ export class RevenuePostingService {
    * refund door and payments-ops refundCharge all link so), posted or not.
    */
   private async linkedRefundCents(
-    db: Prisma.TransactionClient,
+    db: PostingDbClient,
     payment: { businessId: string; invoiceId: string; providerPaymentId: string },
   ): Promise<number> {
     const rows = await db.payment.findMany({
@@ -741,7 +743,7 @@ export class RevenuePostingService {
    * calls onPaymentRefunded, under the invoice lock.
    */
   private async newestLinkedRefund(
-    db: Prisma.TransactionClient,
+    db: PostingDbClient,
     payment: { businessId: string; invoiceId: string; providerPaymentId: string },
   ): Promise<{ paymentId: string; amount: number } | null> {
     const row = await db.payment.findFirst({
@@ -792,7 +794,7 @@ export class RevenuePostingService {
   async safePost<T>(label: string, fn: () => Promise<T>): Promise<T | null> {
     try {
       return await fn();
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
         `RevenuePostingService.${label} failed: ${err instanceof Error ? err.message : String(err)}`,
       );

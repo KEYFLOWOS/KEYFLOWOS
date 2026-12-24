@@ -41,7 +41,7 @@ export class ReferralRewardService {
 
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  private getConfig(businessId: string): ReferralRewardConfig | null {
+  private getConfig(_businessId: string): ReferralRewardConfig | null {
     // In production this would read from Business.metaData or a dedicated config table
     // Default: enabled with $10/$10 TTD rewards
     return {
@@ -63,18 +63,20 @@ export class ReferralRewardService {
    */
   @OnEvent('invoice.paid')
   async onInvoicePaid(payload: InvoicePaidPayload) {
-    const inv = payload.invoice as any;
+    const inv = payload.invoice;
     if (!inv?.contactId || !inv?.id || !payload?.businessId) return;
+    const invoiceId = inv.id;
+    const contactId = inv.contactId;
     const businessId = payload.businessId;
     await runForTenant(businessId, async () => {
     try {
-      if ((await this.invoiceStatus(businessId, inv.id)) !== 'PAID') return;
-      const awarded = await this.checkAndAwardReward(businessId, inv.contactId, Number(inv.total ?? 0), inv.id);
-      if (awarded && (await this.invoiceStatus(businessId, inv.id)) !== 'PAID') {
-        await this.reverseRewardOfInvoice(businessId, inv.id);
+      if ((await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') return;
+      const awarded = await this.checkAndAwardReward(businessId, contactId, Number(inv.total ?? 0), invoiceId);
+      if (awarded && (await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') {
+        await this.reverseRewardOfInvoice(businessId, invoiceId);
       }
     } catch (err) {
-      this.logger.warn(`referral reward award failed for invoice ${inv.id}: ${(err as Error).message}`);
+      this.logger.warn(`referral reward award failed for invoice ${invoiceId}: ${(err as Error).message}`);
     }
     });
   }
@@ -194,15 +196,19 @@ export class ReferralRewardService {
 
   @OnEvent('booking.completed')
   async onBookingCompleted(payload: BookingCompletedPayload) {
-    const booking = payload.booking as any;
-    if (!booking.contactId || !payload?.businessId) return;
+    const booking = payload.booking as { contactId?: string | null; serviceId?: string | null } | undefined;
+    if (!booking?.contactId || !payload?.businessId) return;
+    const contactId = booking.contactId;
+    const serviceId = booking.serviceId;
     await runForTenant(payload.businessId, async () => {
       // Use service price as proxy for order value
-      const service = await this.prisma.client.service.findUnique({
-        where: { id: booking.serviceId },
-        select: { price: true },
-      }).catch(() => null);
-      await this.checkAndAwardReward(payload.businessId, booking.contactId, Number(service?.price ?? 0));
+      const service = serviceId
+        ? await this.prisma.client.service.findUnique({
+            where: { id: serviceId },
+            select: { price: true },
+          }).catch(() => null)
+        : null;
+      await this.checkAndAwardReward(payload.businessId, contactId, Number(service?.price ?? 0));
     });
   }
 
@@ -275,7 +281,7 @@ export class ReferralRewardService {
     });
     if (!contact) return null;
 
-    const custom = (contact.custom as Record<string, any>) ?? {};
+    const custom = (contact.custom as Record<string, unknown> | null) ?? {};
     const referredCount = await this.prisma.client.contact.count({
       where: {
         businessId,
@@ -285,8 +291,8 @@ export class ReferralRewardService {
 
     return {
       referralCode: custom.referralCode as string | undefined,
-      rewardsEarned: custom.referralRewardsEarned ?? 0,
-      rewardBalance: custom.referralRewardBalance ?? 0,
+      rewardsEarned: Number(custom.referralRewardsEarned ?? 0),
+      rewardBalance: Number(custom.referralRewardBalance ?? 0),
       referredCount,
       currency: 'TTD',
     };

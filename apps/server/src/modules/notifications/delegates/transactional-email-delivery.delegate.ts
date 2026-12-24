@@ -160,11 +160,13 @@ export class TransactionalEmailDeliveryDelegate {
       );
     }
 
+    const renderTemplate = <P>(fn: (arg: P) => { subject: string; html: string }, payload: Record<string, unknown>) =>
+      fn(payload as unknown as P);
     let rendered: { subject: string; html: string };
     try {
       switch (params.type) {
         case 'booking_confirmed':
-          rendered = bookingConfirmedTemplate({
+          rendered = renderTemplate(bookingConfirmedTemplate, {
             ...baseCtx,
             serviceName: data.serviceName,
             startTime: data.startTime,
@@ -178,7 +180,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'booking_reminder':
-          rendered = bookingReminderTemplate({
+          rendered = renderTemplate(bookingReminderTemplate, {
             ...baseCtx,
             serviceName: data.serviceName,
             startTime: data.startTime,
@@ -191,7 +193,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'booking_rescheduled':
-          rendered = bookingRescheduledTemplate({
+          rendered = renderTemplate(bookingRescheduledTemplate, {
             ...baseCtx,
             serviceName: data.serviceName,
             newStartTime: data.newStartTime,
@@ -204,14 +206,14 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'booking_cancelled':
-          rendered = bookingCancelledTemplate({
+          rendered = renderTemplate(bookingCancelledTemplate, {
             ...baseCtx,
             serviceName: data.serviceName,
             startTime: data.startTime,
           });
           break;
         case 'booking_created':
-          rendered = bookingCreatedTemplate({
+          rendered = renderTemplate(bookingCreatedTemplate, {
             ...baseCtx,
             serviceName: data.serviceName,
             startTime: data.startTime,
@@ -223,7 +225,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'invoice_sent':
-          rendered = invoiceSentTemplate({
+          rendered = renderTemplate(invoiceSentTemplate, {
             ...baseCtx,
             invoiceNumber: data.invoiceNumber,
             total: data.total,
@@ -234,7 +236,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'invoice_overdue':
-          rendered = invoiceOverdueTemplate({
+          rendered = renderTemplate(invoiceOverdueTemplate, {
             ...baseCtx,
             invoiceNumber: data.invoiceNumber,
             total: data.total,
@@ -245,7 +247,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'payment_receipt':
-          rendered = paymentReceiptTemplate({
+          rendered = renderTemplate(paymentReceiptTemplate, {
             ...baseCtx,
             invoiceNumber: data.invoiceNumber,
             total: data.total,
@@ -255,7 +257,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'order_confirmed':
-          rendered = orderConfirmedTemplate({
+          rendered = renderTemplate(orderConfirmedTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             items: data.items,
@@ -269,7 +271,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'order_shipped':
-          rendered = orderShippedTemplate({
+          rendered = renderTemplate(orderShippedTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             carrier: data.carrier,
@@ -280,7 +282,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'order_delivered':
-          rendered = orderDeliveredTemplate({
+          rendered = renderTemplate(orderDeliveredTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             deliveredAt: data.deliveredAt,
@@ -288,7 +290,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'order_refunded':
-          rendered = orderRefundedTemplate({
+          rendered = renderTemplate(orderRefundedTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             refundAmount: data.refundAmount,
@@ -298,7 +300,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'order_cancelled':
-          rendered = orderCancelledTemplate({
+          rendered = renderTemplate(orderCancelledTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             reason: data.reason,
@@ -306,7 +308,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'seller_new_order':
-          rendered = sellerNewOrderTemplate({
+          rendered = renderTemplate(sellerNewOrderTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             customerName: data.customerName,
@@ -316,7 +318,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'seller_low_stock':
-          rendered = sellerLowStockTemplate({
+          rendered = renderTemplate(sellerLowStockTemplate, {
             ...baseCtx,
             productName: data.productName,
             currentStock: data.currentStock,
@@ -324,7 +326,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'document_generated':
-          rendered = documentGeneratedTemplate({
+          rendered = renderTemplate(documentGeneratedTemplate, {
             ...baseCtx,
             documentTitle: data.documentTitle,
             documentTypeName: data.documentTypeName,
@@ -337,14 +339,14 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'review_request':
-          rendered = reviewRequestTemplate({
+          rendered = renderTemplate(reviewRequestTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             productNames: data.productNames,
           });
           break;
         case 'preorder_delay_notice':
-          rendered = preorderDelayNoticeTemplate({
+          rendered = renderTemplate(preorderDelayNoticeTemplate, {
             ...baseCtx,
             productName: data.productName,
             originalExpectedDate: data.originalExpectedDate,
@@ -353,7 +355,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'reorder_prompt':
-          rendered = reorderPromptTemplate({
+          rendered = renderTemplate(reorderPromptTemplate, {
             ...baseCtx,
             orderNumber: data.orderNumber,
             productNames: data.productNames,
@@ -361,7 +363,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'quote_viewed_owner':
-          rendered = quoteViewedOwnerTemplate({
+          rendered = renderTemplate(quoteViewedOwnerTemplate, {
             ...baseCtx,
             quoteNumber: data.quoteNumber,
             contactDisplayName: data.contactDisplayName,
@@ -372,7 +374,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'quote_accepted_owner':
-          rendered = quoteAcceptedOwnerTemplate({
+          rendered = renderTemplate(quoteAcceptedOwnerTemplate, {
             ...baseCtx,
             quoteNumber: data.quoteNumber,
             contactDisplayName: data.contactDisplayName,
@@ -383,7 +385,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'quote_rejected_owner':
-          rendered = quoteRejectedOwnerTemplate({
+          rendered = renderTemplate(quoteRejectedOwnerTemplate, {
             ...baseCtx,
             quoteNumber: data.quoteNumber,
             contactDisplayName: data.contactDisplayName,
@@ -395,7 +397,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'quote_accepted_customer':
-          rendered = quoteAcceptedCustomerTemplate({
+          rendered = renderTemplate(quoteAcceptedCustomerTemplate, {
             ...baseCtx,
             quoteNumber: data.quoteNumber,
             total: data.total,
@@ -405,7 +407,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'quote_rejected_customer':
-          rendered = quoteRejectedCustomerTemplate({
+          rendered = renderTemplate(quoteRejectedCustomerTemplate, {
             ...baseCtx,
             quoteNumber: data.quoteNumber,
             total: data.total,
@@ -416,7 +418,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'quote_sent':
-          rendered = quoteSentTemplate({
+          rendered = renderTemplate(quoteSentTemplate, {
             ...baseCtx,
             quoteNumber: data.quoteNumber,
             total: data.total,
@@ -427,7 +429,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'booking_completed':
-          rendered = bookingCompletedTemplate({
+          rendered = renderTemplate(bookingCompletedTemplate, {
             ...baseCtx,
             serviceName: data.serviceName,
             startTime: data.startTime,
@@ -436,7 +438,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'booking_no_show':
-          rendered = bookingNoShowTemplate({
+          rendered = renderTemplate(bookingNoShowTemplate, {
             ...baseCtx,
             serviceName: data.serviceName,
             startTime: data.startTime,
@@ -446,7 +448,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'payment_failed':
-          rendered = paymentFailedTemplate({
+          rendered = renderTemplate(paymentFailedTemplate, {
             ...baseCtx,
             invoiceNumber: data.invoiceNumber,
             total: data.total,
@@ -456,7 +458,7 @@ export class TransactionalEmailDeliveryDelegate {
           });
           break;
         case 'invoice_due_soon':
-          rendered = invoiceDueSoonTemplate({
+          rendered = renderTemplate(invoiceDueSoonTemplate, {
             ...baseCtx,
             invoiceNumber: data.invoiceNumber,
             total: data.total,

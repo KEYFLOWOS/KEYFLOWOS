@@ -206,7 +206,7 @@ export interface TransactionalSendParams {
   recipientEmail: string;
   recipientName: string;
   contactId?: string;
-  templateData: Record<string, any>;
+  templateData: Record<string, unknown>;
   dedupeKey?: string;
 }
 
@@ -317,7 +317,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
   private async maybeAttachReferralInvite(
     businessId: string,
     recipientEmail: string,
-    templateData: Record<string, any>,
+    templateData: Record<string, unknown>,
     contactId?: string,
   ): Promise<boolean> {
     return this.deliveryDelegate.maybeAttachReferralInvite(businessId, recipientEmail, templateData, contactId);
@@ -351,7 +351,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
           sentAt: params.status === 'SENT' ? new Date() : null,
         },
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       // SEC-C2-1: the error class only; a Prisma validation error quotes the row.
       this.logger.error(
         `Failed to log notification (${params.status} ${params.type} to ${recipientForLog(params.contactId)}): ${errorClassForLog(err)}`,
@@ -673,7 +673,7 @@ export class TransactionalEmailService implements OnModuleInit, OnModuleDestroy 
           });
           sent++;
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Queue drain failed for entry ${entry.id}: ${redactForLog(String((err as Error)?.message ?? err))}`);
       }
     }
