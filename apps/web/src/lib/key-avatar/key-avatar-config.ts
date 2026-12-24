@@ -82,6 +82,7 @@ export interface KeyAvatarConstellationConfig {
 }
 
 export type KeyAvatarRenderStyle =
+  | "sentient-brain-key-lotus"
   | "celestial-5d-majesty"
   | "omniscient-eye-keyhole"
   | "crystal-geodesic-rift"
@@ -158,8 +159,8 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "celestial-5d-majesty",
-  renderStyle: "celestial-5d-majesty",
+  presetId: "sentient-brain-key-lotus",
+  renderStyle: "sentient-brain-key-lotus",
   useCustomPalette: true,
   palette: {
     primary: "#ff8c24",
@@ -242,10 +243,20 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
+    id: "sentient-brain-key-lotus",
+    name: "Sacred Sentient Brain-Key (Lotus of Life)",
+    tagline: "3D sculpted neural Brain-Key with Pineal Keyhole core, obsidian-gold sacred shaft & 3D holographic Lotus of Life",
+    config: DEFAULT_KEY_AVATAR_CONFIG,
+  },
+  {
     id: "celestial-5d-majesty",
     name: "Celestial 5D Majesty (Ephemeral)",
     tagline: "Gossamer 5D Penteract hyper-folding in deep space · 3D revolved Keyhole · celestial halo rings · 160 twinkling star-motes",
-    config: DEFAULT_KEY_AVATAR_CONFIG,
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "celestial-5d-majesty",
+      renderStyle: "celestial-5d-majesty",
+    },
   },
   {
     id: "omniscient-eye-keyhole",
@@ -435,7 +446,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   },
 ];
 
-const STORAGE_KEY = "kf.key-avatar-config.v6";
+const STORAGE_KEY = "kf.key-avatar-config.v7";
 const CHANGE_EVENT = "kf:key-avatar-config";
 
 let cachedRaw: string | null | undefined;
@@ -471,6 +482,7 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
         ? partial.presetId.slice(0, 64)
         : d.presetId,
     renderStyle:
+      partial.renderStyle === "sentient-brain-key-lotus" ||
       partial.renderStyle === "celestial-5d-majesty" ||
       partial.renderStyle === "omniscient-eye-keyhole" ||
       partial.renderStyle === "crystal-geodesic-rift" ||

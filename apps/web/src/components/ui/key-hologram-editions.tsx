@@ -163,6 +163,7 @@ function LatticeStruts({
 
 export interface ExtendedEditionProps {
   style:
+    | "sentient-brain-key-lotus"
     | "celestial-5d-majesty"
     | "omniscient-eye-keyhole"
     | "crystal-geodesic-rift"
@@ -2575,10 +2576,346 @@ function Celestial5DMajestyAssembly({
   );
 }
 
+/**
+ * Sentient 3D Cortical Brain Hemisphere Shader:
+ * Displaces a high-res sphere into authentic organic gyri/sulci brain folds while
+ * firing cascading Solar-Amber, Unlock-Gold & Electric-Teal neural action potentials
+ * across the translucent cosmic cortex.
+ */
+function createSentientBrainMaterial(
+  palette: KeyAvatarPaletteConfig,
+  coronaIntensity: number,
+  hemiSign: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: true,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uHemi: { value: hemiSign },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+      uCore: { value: new THREE.Color(palette.core) },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uCorona: { value: coronaIntensity },
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform float uHemi;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying vec3 vLocalPos;
+      varying float vFold;
+
+      float gyriPattern(vec3 p) {
+        float g1 = sin(p.x * 11.5 + sin(p.y * 8.0 + p.z * 7.0) * 1.4);
+        float g2 = cos(p.y * 13.0 + cos(p.z * 9.5 - p.x * 6.5) * 1.3);
+        float g3 = sin(p.z * 12.0 - sin(p.x * 9.0 + p.y * 7.5) * 1.2);
+        return (g1 + g2 + g3) / 3.0;
+      }
+
+      void main() {
+        vec3 p = position;
+        // Organic cerebral hemisphere shaping (slightly elongated front-to-back & flat along medial fissure)
+        p.x *= 0.84;
+        p.y *= 1.02;
+        p.z *= 1.12;
+        // Flatten inner medial fissure where the two hemispheres meet around the Pineal Keyhole
+        if (p.x * uHemi < 0.0) {
+          p.x *= 0.32;
+        }
+        float fold = gyriPattern(p * 1.55);
+        vFold = fold;
+        float breath = 1.0 + sin(uTime * 1.4 + uHemi) * 0.015 + uAudio * 0.05;
+        vec3 displaced = (p + normalize(position + vec3(0.0001)) * fold * 0.048) * breath;
+        vLocalPos = displaced;
+
+        vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      varying vec3 vLocalPos;
+      varying float vFold;
+
+      void main() {
+        vec3 n = normalize(vNormal);
+        vec3 v = normalize(vViewDir);
+        float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
+        float t = uTime * (1.2 + uAudio * 1.5);
+
+        // Translucent cosmic-crystal cortex shading with crisp gyri crests & deep sulci valleys
+        float fresnel = pow(1.0 - ndv, 2.6);
+        float crest = smoothstep(-0.35, 0.55, vFold);
+        float sulcus = 1.0 - smoothstep(-0.55, -0.05, vFold);
+
+        // Cascading sentient neural action-potentials racing along the sulci & gyri!
+        float waveA = pow(max(0.0, 0.5 + 0.5 * sin(vLocalPos.y * 14.0 - t * 3.2 + vLocalPos.z * 9.0)), 8.0);
+        float waveB = pow(max(0.0, 0.5 + 0.5 * cos(vLocalPos.x * 16.0 + t * 2.4 - vLocalPos.y * 10.0)), 7.0);
+        float spark = (waveA * 1.3 + waveB * 0.9) * (0.45 + sulcus * 1.25);
+
+        vec3 baseCortex = mix(vec3(0.03, 0.07, 0.11), uSecondary * 0.55, crest * 0.72 + fresnel * 0.5);
+        vec3 neuralFire = mix(uPrimary, uCore, clamp(waveA, 0.0, 1.0)) * spark * 1.65
+          + uIvory * pow(spark, 2.2) * 0.85;
+        vec3 rimGlow = mix(uSecondary, uIvory, 0.65) * fresnel * 0.95;
+
+        vec3 col = (baseCortex + neuralFire + rimGlow) * (0.76 + uCorona * 0.24);
+        float alpha = clamp(0.72 + fresnel * 0.24 + spark * 0.18, 0.0, 0.96);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Sacred Sentient Brain-Key Encapsulated by a 3D Lotus of Life:
+ *  - Bow: Two 3D sculpted sentient neural Brain hemispheres firing cascading brand synapses,
+ *    cradling a dark 3D Pineal Keyhole Singularity right at the corpus-callosum center
+ *  - Shaft & Wards: Precision dark-obsidian & brushed liquid-gold sacred key shaft with
+ *    symmetrical stepped geometric key-teeth and glowing Electric-Teal circuit inlays
+ *  - Encapsulation: 18 gossamer 3D Horn-Torus / Lotus-of-Life petal arcs + 12 star-nodes
+ */
+function SentientBrainKeyLotusAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const brainGroupRef = useRef<THREE.Group | null>(null);
+  const shaftGroupRef = useRef<THREE.Group | null>(null);
+  const lotusGroupRef = useRef<THREE.Group | null>(null);
+  const synapseInstRef = useRef<THREE.InstancedMesh | null>(null);
+
+  const leftBrainMat = useMemo(
+    () => createSentientBrainMaterial(palette, sing.coronaIntensity, -1),
+    [palette, sing.coronaIntensity],
+  );
+  const rightBrainMat = useMemo(
+    () => createSentientBrainMaterial(palette, sing.coronaIntensity, 1),
+    [palette, sing.coronaIntensity],
+  );
+
+  const lotusPetalMatA = useMemo(
+    () => createCelestialHaloMaterial(palette.secondary, palette.core, palette.ivory, sing.coronaIntensity, 0),
+    [palette.secondary, palette.core, palette.ivory, sing.coronaIntensity],
+  );
+  const lotusPetalMatB = useMemo(
+    () => createCelestialHaloMaterial(palette.primary, palette.secondary, palette.ivory, sing.coronaIntensity, 2.4),
+    [palette.primary, palette.secondary, palette.ivory, sing.coronaIntensity],
+  );
+
+  // 18 symmetric 3D Lotus-of-Life meridian petal angles
+  const lotusAngles = useMemo(() => Array.from({ length: 18 }, (_, i) => (i * Math.PI * 2) / 18), []);
+  // 12 outer Lotus intersection starlight nodes
+  const lotusStars = useMemo(() => cuboctahedralSpherePositions(1.72), []);
+  // 32 glowing cortical synapse star-nodes distributed across the left & right brain hemispheres
+  const brainSynapses = useMemo(() => {
+    const pts = fibonacciSphereOffsets(32, 0.56);
+    return pts.map(([x, y, z], idx) => ({
+      pos: new THREE.Vector3(x + (x >= 0 ? 0.24 : -0.24), y * 0.85 + 0.44, z * 0.88),
+      phase: idx * PHI * 1.9,
+    }));
+  }, []);
+
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  useFrame((clockState) => {
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    if (brainGroupRef.current) {
+      brainGroupRef.current.position.y = ex * 0.28;
+      brainGroupRef.current.scale.setScalar(sing.lensingRadius * (1 + audio * 0.06));
+      brainGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
+    }
+
+    if (shaftGroupRef.current) {
+      shaftGroupRef.current.position.y = -ex * 0.24;
+      shaftGroupRef.current.scale.setScalar(sing.lensingRadius);
+    }
+
+    if (lotusGroupRef.current) {
+      lotusGroupRef.current.rotation.y = t * 0.1;
+      lotusGroupRef.current.rotation.z = Math.sin(t * 0.15) * 0.06;
+      lotusGroupRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.42 + audio * 0.05));
+      lotusGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
+    }
+
+    if (synapseInstRef.current) {
+      for (let i = 0; i < brainSynapses.length; i += 1) {
+        const s = brainSynapses[i];
+        const fire = 0.5 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(t * (2.8 + audio * 3.5) + s.phase), 4.0);
+        dummy.position.copy(s.pos);
+        dummy.scale.setScalar(0.016 * fire * (1 + audio * 0.35));
+        dummy.updateMatrix();
+        synapseInstRef.current.setMatrixAt(i, dummy.matrix);
+      }
+      synapseInstRef.current.instanceMatrix.needsUpdate = true;
+    }
+  });
+
+  return (
+    <group>
+      {/* 1. SENTIENT 3D NEURAL BRAIN BOW + PINEAL KEYHOLE CORE */}
+      <group ref={brainGroupRef}>
+        {/* Left & Right 3D Sculpted Cerebral Hemispheres */}
+        <mesh position={[-0.36, 0.44, 0]} material={leftBrainMat}>
+          <sphereGeometry args={[0.52, 48, 48]} />
+        </mesh>
+        <mesh position={[0.36, 0.44, 0]} material={rightBrainMat}>
+          <sphereGeometry args={[0.52, 48, 48]} />
+        </mesh>
+
+        {/* Pineal Keyhole Singularity nestled directly at the brain's center */}
+        <group position={[0, 0.44, 0.22]}>
+          <RevolvedKeyholeCore
+            palette={palette}
+            scale={0.62}
+            hot={hot}
+            onClickPortal={onClickPortal}
+            onHoverPortal={onHoverPortal}
+          />
+        </group>
+
+        {/* 32 Firing Cortical Synapse Star-Nodes */}
+        <instancedMesh ref={synapseInstRef} args={[undefined, undefined, brainSynapses.length]}>
+          <octahedronGeometry args={[1, 0]} />
+          <meshStandardMaterial
+            color={palette.ivory}
+            emissive={palette.core}
+            emissiveIntensity={2.8}
+            toneMapped={false}
+          />
+        </instancedMesh>
+      </group>
+
+      {/* 2. SACRED OBSIDIAN & LIQUID-GOLD KEY SHAFT + SYMMETRICAL GEOMETRIC TEETH */}
+      <group ref={shaftGroupRef}>
+        {/* Brain-Stem Ornate Gold Collar Rings */}
+        <mesh position={[0, -0.04, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.17, 0.032, 12, 36]} />
+          <meshStandardMaterial color="#d4a038" emissive={palette.primary} emissiveIntensity={0.45} metalness={0.85} roughness={0.22} />
+        </mesh>
+        <mesh position={[0, -0.14, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.13, 0.024, 12, 36]} />
+          <meshStandardMaterial color="#d4a038" emissive={palette.core} emissiveIntensity={0.35} metalness={0.85} roughness={0.22} />
+        </mesh>
+
+        {/* Central Sculpted Obsidian & Gold Sacred Key Shaft */}
+        <mesh position={[0, -0.68, 0]}>
+          <cylinderGeometry args={[0.095, 0.088, 1.12, 24]} />
+          <meshStandardMaterial color="#101318" metalness={0.7} roughness={0.25} />
+        </mesh>
+        {/* Glowing Electric-Teal Central Spine Inlay */}
+        <mesh position={[0, -0.68, 0.092]}>
+          <boxGeometry args={[0.024, 0.96, 0.015]} />
+          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.9} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, -0.68, -0.092]}>
+          <boxGeometry args={[0.024, 0.96, 0.015]} />
+          <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.9} toneMapped={false} />
+        </mesh>
+
+        {/* Lower Gold Tip Collar & Pointed Finial */}
+        <mesh position={[0, -1.24, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.11, 0.022, 10, 28]} />
+          <meshStandardMaterial color="#d4a038" emissive={palette.primary} emissiveIntensity={0.4} metalness={0.85} roughness={0.22} />
+        </mesh>
+        <mesh position={[0, -1.36, 0]} rotation={[Math.PI, 0, 0]}>
+          <coneGeometry args={[0.092, 0.16, 16]} />
+          <meshStandardMaterial color="#d4a038" metalness={0.88} roughness={0.2} />
+        </mesh>
+
+        {/* Symmetrical Sacred Geometric Key Teeth (Left & Right Stepped Wards) */}
+        {[-1, 1].map((side) => (
+          <group key={side} position={[side * 0.24, -1.02, 0]}>
+            <mesh position={[0, 0.11, 0]}>
+              <boxGeometry args={[0.32, 0.075, 0.07]} />
+              <meshStandardMaterial color="#d4a038" emissive={palette.primary} emissiveIntensity={0.35} metalness={0.85} roughness={0.22} />
+            </mesh>
+            <mesh position={[side * 0.06, 0, 0]}>
+              <boxGeometry args={[0.2, 0.065, 0.065]} />
+              <meshStandardMaterial color="#141820" metalness={0.75} roughness={0.25} />
+            </mesh>
+            <mesh position={[0, -0.11, 0]}>
+              <boxGeometry args={[0.32, 0.075, 0.07]} />
+              <meshStandardMaterial color="#d4a038" emissive={palette.primary} emissiveIntensity={0.35} metalness={0.85} roughness={0.22} />
+            </mesh>
+            <mesh position={[side * 0.15, 0, 0]}>
+              <boxGeometry args={[0.022, 0.28, 0.076]} />
+              <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.65} toneMapped={false} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+
+      {/* 3. VOLUMETRIC 3D HOLOGRAPHIC LOTUS OF LIFE ENCAPSULATION (18 Petal Meridians + 12 Nodal Stars) */}
+      <group ref={lotusGroupRef}>
+        {lotusAngles.map((angle, idx) => (
+          <mesh
+            key={idx}
+            position={[Math.cos(angle) * 0.72, -0.12, Math.sin(angle) * 0.72]}
+            rotation={[0, -angle, Math.PI / 10]}
+            material={idx % 2 === 0 ? lotusPetalMatA : lotusPetalMatB}
+          >
+            <torusGeometry args={[1.04, 0.0052, 8, 96]} />
+          </mesh>
+        ))}
+        {/* Outer Equatorial Sacred Halo Ring */}
+        <mesh position={[0, -0.12, 0]} material={lotusPetalMatA}>
+          <torusGeometry args={[1.76, 0.006, 10, 128]} />
+        </mesh>
+        {/* 12 Sparkling Lotus Intersection Star-Nodes */}
+        {lotusStars.map(([x, y, z], idx) => (
+          <mesh key={idx} position={[x, y - 0.12, z]}>
+            <octahedronGeometry args={[0.028, 0]} />
+            <meshStandardMaterial
+              color={palette.ivory}
+              emissive={idx % 2 === 0 ? palette.core : palette.secondary}
+              emissiveIntensity={2.6}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
 export function isExtendedEditionStyle(
   style: KeyAvatarRenderStyle,
 ): style is ExtendedEditionProps["style"] {
   return (
+    style === "sentient-brain-key-lotus" ||
     style === "celestial-5d-majesty" ||
     style === "omniscient-eye-keyhole" ||
     style === "crystal-geodesic-rift" ||
@@ -2593,6 +2930,8 @@ export function isExtendedEditionStyle(
 
 export function KeyExtendedEditionAssembly(props: ExtendedEditionProps) {
   switch (props.style) {
+    case "sentient-brain-key-lotus":
+      return <SentientBrainKeyLotusAssembly {...props} />;
     case "celestial-5d-majesty":
       return <Celestial5DMajestyAssembly {...props} />;
     case "omniscient-eye-keyhole":
