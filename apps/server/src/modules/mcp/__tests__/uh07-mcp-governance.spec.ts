@@ -1,5 +1,12 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, afterAll } from 'vitest';
 import { ForbiddenException } from '@nestjs/common';
+
+vi.hoisted(() => {
+  vi.resetModules();
+});
+afterAll(() => {
+  vi.resetModules();
+});
 import {
   buildMcpOAuthAuthorizeUrl,
   classifyMcpToolRisk,

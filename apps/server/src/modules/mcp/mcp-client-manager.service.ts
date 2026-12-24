@@ -176,7 +176,7 @@ export class McpClientManagerService implements OnModuleDestroy {
   }
 
   private getPinnedHash(businessId: string, config: McpServerConfig, toolName: string): string | null {
-    const dynamicPin = this.tenantToolPins.get(this.pinKey(businessId, config.key, toolName));
+    const dynamicPin = this.tenantToolPins?.get(this.pinKey(businessId, config.key, toolName));
     if (dynamicPin) return dynamicPin;
     const staticPin = config.pinnedToolHashes?.[toolName];
     return typeof staticPin === 'string' && staticPin.length === 64 ? staticPin.toLowerCase() : null;
