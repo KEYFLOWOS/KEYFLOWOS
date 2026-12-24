@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import {
+  MAX_GRAPHQL_PR_PAGE_SIZE,
   classifyFailureLog,
   computeSprtVerdict,
   evaluateRetryDecision,
+  fetchOpenPrsPaginated,
   findEjectedCleanPrs,
+  normalizeGraphqlPrNode,
 } from '../../orchestration/flake-classifier.mjs';
 
 describe('ORCH-02: Wald SPRT Flake Classifier & Anti-Fake-Green Bounded Queue Keeper', () => {
@@ -92,5 +96,137 @@ describe('ORCH-02: Wald SPRT Flake Classifier & Anti-Fake-Green Bounded Queue Ke
       { number: 718, title: 'Failing', state: 'OPEN', isDraft: false, mergeStateStatus: 'CLEAN', autoMergeRequest: null, labels: [], statusCheckRollup: red },
     ]);
     assert.deepEqual(eligible.map((p) => p.number), [714]);
+  });
+
+  it('fetchOpenPrsPaginated paginates cursor pages, clamps pageSize <= 25, and retries transient HTTP 502 once', () => {
+    const seen = [];
+    let transientFailed = false;
+    const prs = fetchOpenPrsPaginated({
+      pageSize: 100, // must clamp to MAX_GRAPHQL_PR_PAGE_SIZE (25)
+      maxRetries: 2,
+      execGraphql: ({ first, after }) => {
+        seen.push({ first, after });
+        if (!after && !transientFailed) {
+          transientFailed = true;
+          throw new Error('HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)');
+        }
+        if (!after) {
+          return {
+            data: {
+              repository: {
+                pullRequests: {
+                  pageInfo: { hasNextPage: true, endCursor: 'cursor_p1' },
+                  nodes: [
+                    {
+                      number: 1001,
+                      title: 'Page 1 Clean PR',
+                      state: 'OPEN',
+                      isDraft: false,
+                      mergeStateStatus: 'CLEAN',
+                      autoMergeRequest: null,
+                      labels: { nodes: [] },
+                      commits: {
+                        nodes: [
+                          {
+                            commit: {
+                              statusCheckRollup: {
+                                state: 'SUCCESS',
+                                contexts: {
+                                  nodes: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }],
+                                },
+                              },
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+            },
+          };
+        }
+        return {
+          data: {
+            repository: {
+              pullRequests: {
+                pageInfo: { hasNextPage: false, endCursor: null },
+                nodes: [
+                  {
+                    number: 1002,
+                    title: 'Page 2 Clean PR',
+                    state: 'OPEN',
+                    isDraft: false,
+                    mergeStateStatus: 'CLEAN',
+                    autoMergeRequest: null,
+                    labels: { nodes: [] },
+                    commits: {
+                      nodes: [
+                        {
+                          commit: {
+                            statusCheckRollup: {
+                              state: 'SUCCESS',
+                              contexts: {
+                                nodes: [{ __typename: 'StatusContext', state: 'SUCCESS' }],
+                              },
+                            },
+                          },
+                        },
+                      ],
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        };
+      },
+    });
+
+    assert.equal(seen[0].first, MAX_GRAPHQL_PR_PAGE_SIZE);
+    assert.equal(seen.length, 3); // 1 transient 502 retry + page 1 + page 2
+    assert.deepEqual(findEjectedCleanPrs(prs).map((p) => p.number), [1001, 1002]);
+  });
+
+  it('NEGATIVE CONTROL: rollup.state FAILURE fails closed even when visible contexts all passed, and non-transient GraphQL errors never retry', () => {
+    const normalized = normalizeGraphqlPrNode({
+      number: 1003,
+      title: 'Overflow failure outside last 50 contexts',
+      state: 'OPEN',
+      isDraft: false,
+      mergeStateStatus: 'CLEAN',
+      autoMergeRequest: null,
+      labels: { nodes: [] },
+      commits: {
+        nodes: [
+          {
+            commit: {
+              statusCheckRollup: {
+                state: 'FAILURE',
+                contexts: {
+                  nodes: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }],
+                },
+              },
+            },
+          },
+        ],
+      },
+    });
+    assert.deepEqual(findEjectedCleanPrs([normalized]), []);
+
+    let attempts = 0;
+    assert.throws(() => {
+      fetchOpenPrsPaginated({
+        maxRetries: 2,
+        execGraphql: () => {
+          attempts += 1;
+          throw new Error('HTTP 401: Bad credentials');
+        },
+      });
+    }, /HTTP 401/);
+    assert.equal(attempts, 1);
+
+    const src = fs.readFileSync(new URL('../../orchestration/flake-classifier.mjs', import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /--limit['",\s]+100/, 'flake-classifier must never run monolithic --limit 100 GraphQL PR list');
   });
 });
