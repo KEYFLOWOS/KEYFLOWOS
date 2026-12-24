@@ -1224,10 +1224,6 @@ EXTRACTED: archetype=service_provider`;
     };
   }
 
-  async seedDemoData(businessId: string) {
-    return this.demoSeeder.seedDemoData(businessId);
-  }
-
   /**
    * Owner ruling D-03 (2026-10-31): onboarding completes on a manual minimal
    * profile — business name, currency and timezone — without AI. The

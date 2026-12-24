@@ -14660,11 +14660,21 @@
    "change": "AMEND (owner ruling D-243): the input literal \"usd\" becomes \"USD\" on lines 281, 467 and 497; no case added, removed or renamed, no expectation changed. Upper-casing of a stored lower-case currency stays pinned by manual-setup-currency.test.tsx."
   },
   {
-    "packet": "FU-L-098 / FU-L-099",
-    "r0_case": "apps/server/test/onboarding-manual-complete.integration.test.ts (onboarding-manual-complete.json), two V1-FU-BLUEPRINT-CONCURRENT-SEED race cases",
-    "change": "AMEND (owner ruling D-409, #273 7436361548, OQ-R0-RACE-BARRIER-MECHANICS): mechanics only \u2014 replace Prisma SQL text regex and hand-written pg_blocking_pids/pg_stat_activity probe with pg-lock-probe.js lock-mode waiter (waitForLockWaiter) and size each race case timeout via raceBudget; case titles, assertions, and onboarding-manual-complete.json manifest unchanged."
+   "packet": "FU-L-098 / FU-L-099",
+   "r0_case": "apps/server/test/onboarding-manual-complete.integration.test.ts (onboarding-manual-complete.json), two V1-FU-BLUEPRINT-CONCURRENT-SEED race cases",
+   "change": "AMEND (owner ruling D-409, #273 7436361548, OQ-R0-RACE-BARRIER-MECHANICS): mechanics only — replace Prisma SQL text regex and hand-written pg_blocking_pids/pg_stat_activity probe with pg-lock-probe.js lock-mode waiter (waitForLockWaiter) and size each race case timeout via raceBudget; case titles, assertions, and onboarding-manual-complete.json manifest unchanged."
+  },
+  {
+   "packet": "V1-E4-POLICY-STATES",
+   "r0_case": "apps/server/test/shadowed-routes-live.integration.test.ts (R0-13f-ROUTE-SHADOWING-SIBLINGS, shadowed-routes-live.json), approval siblings tenant-binding case",
+   "change": "AMEND (owner ruling D-415, #273#issuecomment-7922216420, under D-402 (1)): under D-414 (OQ-E4-01) self-approval is blocked fail-closed in every policy state, so approve/reject/delegate/escalate now seed distinct requesterId (ID.owner) and approverId (ID.approver) while cancel uses a separate request with requesterId: ID.approver (keeping non-vacuity on every verb). No case added, renamed or removed; requiredCases in shadowed-routes-live.json and every cross-tenant 404/no-write/no-emit assertion stay unchanged."
+  },
+  {
+   "packet": "FU-TLP-CENSUS-WAIT-EVENT-PROBES",
+   "r0_case": "d11-sibling-writes.json D11-S14 and D11-S15 (apps/server/test/d11-sibling-writes.integration.test.ts)",
+   "change": "AMEND (owner ruling D-409, #273 7436361548, OQ-TLP-D11-BOUND): mechanics only — raise D11-S14 and D11-S15 timeouts via raceBudget and release the draft row lock in finally; titles, assertions and manifest unchanged."
   }
-],
+ ],
  "ruling_sensitive": [
   {
    "decision": "hubs",

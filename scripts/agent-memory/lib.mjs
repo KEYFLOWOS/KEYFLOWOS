@@ -347,11 +347,30 @@ export function subjectNamesPacket(subject, id) {
 }
 
 /** An alias token must look like an id: upper-case words joined by "-", at least three characters (review 1, F1). */
-const ALIAS_TOKEN_RE = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$/;
+export const ALIAS_TOKEN_RE = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$/;
 // Words that appear upper-case in ordinary subjects ("P161 FIX", "RED for ..."): never an alias (review 3, F3).
-const ALIAS_TOKEN_DENY = new Set(['RED', 'GREEN', 'FIX', 'FEAT', 'WIP', 'TEST', 'TESTS', 'DOCS', 'DOC', 'CHORE', 'REFACTOR', 'PERF', 'MERGE', 'REVERT', 'WEB', 'SERVER', 'API', 'TODO', 'DONE', 'NOTE', 'PR', 'CI', 'UI', 'BUG', 'HOTFIX', 'RELEASE', 'REVIEW', 'ROUND', 'WAVE', 'PACKET', 'GATE', 'BOTH', 'ALL', 'AND', 'THE', 'FOR', 'NEW', 'OLD', 'TDD', 'E2E']);
+export const ALIAS_TOKEN_DENY = new Set(['RED', 'GREEN', 'FIX', 'FEAT', 'WIP', 'TEST', 'TESTS', 'DOCS', 'DOC', 'CHORE', 'REFACTOR', 'PERF', 'MERGE', 'REVERT', 'WEB', 'SERVER', 'API', 'TODO', 'DONE', 'NOTE', 'PR', 'CI', 'UI', 'BUG', 'HOTFIX', 'RELEASE', 'REVIEW', 'ROUND', 'WAVE', 'PACKET', 'GATE', 'BOTH', 'ALL', 'AND', 'THE', 'FOR', 'NEW', 'OLD', 'TDD', 'E2E']);
 /** An id-shaped token in a subject: hyphenated upper-case words (FU-L-099, D-399, V1-X-ROW) or a P-number (P161). */
 const SUBJECT_ID_RE = /^(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|P\d{2,})$/;
+
+/**
+ * FU-STATUS-ALIAS-GUARDS (RND-STATUS-ID-ALIAS section 6, Option E): extract `Packet: <ID>` git trailers
+ * from a commit body. Only valid id-shaped tokens (non-denied, at least 3 chars) are returned.
+ */
+export function packetTrailers(body) {
+  if (typeof body !== 'string' || !body.includes('Packet:')) return [];
+  const out = [];
+  const seen = new Set();
+  for (const line of body.split(/\r?\n/)) {
+    const m = /^Packet:\s*([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\s*$/.exec(line);
+    if (!m) continue;
+    const tok = m[1];
+    if (tok.length < 3 || ALIAS_TOKEN_DENY.has(tok) || seen.has(tok)) continue;
+    seen.add(tok);
+    out.push(tok);
+  }
+  return out;
+}
 
 /**
  * STATUS-ID-ALIAS (RND-STATUS-ID-ALIAS section 5, option B): the other ids a plan packet's work carries, read from
@@ -466,7 +485,7 @@ export function subjectType(subject) {
   return m ?? 'other';
 }
 
-const CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf']);
+export const CODE_TYPES = new Set(['fix', 'feat', 'refactor', 'perf']);
 
 /**
  * Strictly normalize a repo-relative POSIX path, rejecting leading `/` and any `..` traversal
@@ -631,7 +650,7 @@ const UNREVERT_SUBJECT_RE = /^(?:Revert|Reapply)\s+"(.+)"(?:\s*\(#\d+\))?\s*$/;
 const GH_REVERTS_PR_RE = /^Reverts\s+\S+#(\d+)\b/gim;
 const stripPrSuffix = (s) => String(s ?? '').replace(/\s*\(#\d+\)\s*$/, '');
 
-function isRevertCommit(commit) {
+export function isRevertCommit(commit) {
   if (REVERT_SUBJECT_RE.test(commit?.subject ?? '')) return true;
   REVERT_TRAILER_RE.lastIndex = 0;
   return REVERT_TRAILER_RE.test(commit?.body ?? '');
@@ -864,17 +883,26 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   const named = commits.filter((c) => !isRevertCommit(c) && subjectNamesPacket(c.subject, id));
   const isReverted = (c) => revertedBy.has(String(c.sha ?? '').toLowerCase());
   const siblingPackets = (ids) => ids.map((s) => packetById?.get(s)).filter(Boolean);
-  // STATUS-ID-ALIAS option B: a fix or feat commit naming a ledger alias of the packet. A shared token of a two-plan
-  // row counts only through a write-set path no sibling holds.
-  const aliasRoute = (c) =>
-    aliases.filter((a) => subjectNamesPacket(c.subject, a.token) && (!a.siblings.length || (packet && touchesOwnWritePath(c, packet, siblingPackets(a.siblings))))).map((a) => `ledger:${a.row}`);
+  // STATUS-ID-ALIAS option B & option E (Packet: trailer): a fix or feat commit naming a ledger alias of the packet
+  // in its subject or in a `Packet: <id>` body trailer. A shared token of a two-plan row counts only through a
+  // write-set path no sibling holds.
+  const aliasRoute = (c) => {
+    const trailers = packetTrailers(c.body);
+    return aliases
+      .filter((a) => (subjectNamesPacket(c.subject, a.token) || trailers.includes(a.token)) && (!a.siblings.length || (packet && touchesOwnWritePath(c, packet, siblingPackets(a.siblings)))))
+      .map((a) => `ledger:${a.row}`);
+  };
+  // Option E (RND-STATUS-ID-ALIAS section 6): direct `Packet: <plan id>` trailer in commit body.
+  const trailerMatchesId = (c) => packetTrailers(c.body).includes(id);
   // Option D (D-404, OQ-ALIAS-04): a reviewed commit of an admitted wave merge whose record lists the packet (or an
   // alias of it), counted only through a path of the packet's path-form write set.
   const waveRoute = (c) => {
     if (!packet) return [];
     // D-404 counts a commit that names no id: one naming another plan packet (or a token only of others) is its work,
-    // and one naming any other id-shaped token (a follow-up, a non-plan row, a P-number, a ruling) is not counted either
-    // (review 3, F1). Over-skipping only loses wave evidence, so it fails closed.
+    // and one naming any other id-shaped token (a follow-up, a non-plan row, a P-number, a ruling, or a foreign
+    // Packet: trailer) is not counted either (review 3, F1). Over-skipping only loses wave evidence, so it fails closed.
+    const trailers = packetTrailers(c.body);
+    if (trailers.some((t) => t !== id && !aliases.some((a) => a.token === t))) return [];
     if (plansNamedBy && [...plansNamedBy(c.subject)].some((x) => x !== id)) return [];
     if (plansNamedBy?.foreignIds && plansNamedBy.foreignIds(c.subject, id)) return [];
     const key = String(c.sha ?? '').toLowerCase();
@@ -884,6 +912,10 @@ export function commitEvidence(id, commits, packet = null, precomputedReverted =
   const allCode = commits.filter((c) => {
     if (isRevertCommit(c) || !CODE_TYPES.has(subjectType(c.subject))) return false;
     if (subjectNamesPacket(c.subject, id)) return true;
+    if (trailerMatchesId(c)) {
+      viaBySha.set(c.sha, ['trailer:Packet']);
+      return true;
+    }
     const routes = aliasRoute(c);
     const via = routes.length ? routes : waveRoute(c);
     if (via.length) viaBySha.set(c.sha, via);
@@ -1195,6 +1227,59 @@ export function readyList(packets, statusById, criticalPath, options = {}) {
 }
 
 /** Build the whole status document from parsed inputs. Deterministic for the same inputs. */
+const REWORK_REPAIR_RE = /\b(repair|review|codex)\b/i;
+
+/**
+ * RR-STATUS-REVIEW-CYCLES (REC-COORDINATION-METRICS):
+ * Count review-repair commits and post-merge fix commits visible on main for one packet.
+ * - repair_commits: non-revert code commits (fix/feat/refactor/perf) naming `id` as a whole token
+ *   whose subject (excluding the packet id token itself and excluding compacted commits) matches
+ *   /\b(repair|review|codex)\b/i.
+ * - post_merge_fixes: non-revert code commits naming `id` as a whole token that appear newer
+ *   (lower index in newest-first git log order) than the packet's compacted commit.
+ * Purely per-packet from commit subjects; never reads author or session metadata.
+ * Lower bound only: wave compaction squashes branch review rounds and GitHub PR/#80 verdicts
+ * live outside local git.
+ */
+export function computePacketRework(id, commits = []) {
+  const idTokenRe = new RegExp(`(?<![A-Za-z0-9-])${escapeRe(id)}(?![A-Za-z0-9-])`, 'g');
+  const redCompactedRe = new RegExp(`^test(\\([^)]*\\))?: RED for pkt/V1-${escapeRe(id)} \\(compacted\\)$`);
+  const isCompacted = (c) => {
+    if (isRevertCommit(c)) return false;
+    const subj = String(c.subject ?? '');
+    if (CODE_TYPES.has(subjectType(subj)) && subj.includes(`pkt/V1-${id} (compacted)`)) return true;
+    return redCompactedRe.test(subj);
+  };
+
+  let compactedIdx = -1;
+  for (let i = 0; i < commits.length; i += 1) {
+    if (isCompacted(commits[i])) {
+      compactedIdx = i;
+      break;
+    }
+  }
+
+  let repair_commits = 0;
+  let post_merge_fixes = 0;
+  for (let i = 0; i < commits.length; i += 1) {
+    const c = commits[i];
+    if (isRevertCommit(c)) continue;
+    const subj = String(c.subject ?? '');
+    if (!CODE_TYPES.has(subjectType(subj))) continue;
+    if (!subjectNamesPacket(subj, id)) continue;
+    if (isCompacted(c)) continue;
+
+    const subjectWithoutId = subj.replace(idTokenRe, '');
+    if (REWORK_REPAIR_RE.test(subjectWithoutId)) {
+      repair_commits += 1;
+    }
+    if (compactedIdx >= 0 && i < compactedIdx) {
+      post_merge_fixes += 1;
+    }
+  }
+  return { repair_commits, post_merge_fixes };
+}
+
 export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate, baseSha, verification = null, census = null, commitsAfterRun = null, ledger = null, waves = null, buildMap = null, recordedMerges = null, recordedCommits = [] }) {
   // STATUS-RECORDED-DELIVERY part 1: the ruled rows of the build map's section (g), for MOOT checks that cite one.
   const rulings = sectionGRulings(buildMap);
@@ -1266,6 +1351,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       ...(d.ruling ? { ruling: d.ruling } : {}),
       ...(d.journey_red ? { journey_red: d.journey_red } : {}),
       ...(d.journey_unproven ? { journey_unproven: d.journey_unproven } : {}),
+      rework: computePacketRework(p.id, commits),
       depends_on: p.depends_on ?? [],
       title: p.title,
     };
@@ -1306,6 +1392,23 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
     stallBudgetDays: STALL_BUDGET_DAYS,
   });
   const readyLaunch = ready.filter((r) => r.track === 'launch');
+  const reworkPackets = rows
+    .filter((r) => r.rework.repair_commits > 0 || r.rework.post_merge_fixes > 0)
+    .map((r) => ({
+      id: r.id,
+      repair_commits: r.rework.repair_commits,
+      post_merge_fixes: r.rework.post_merge_fixes,
+    }))
+    .sort(
+      (a, b) =>
+        b.repair_commits + b.post_merge_fixes - (a.repair_commits + a.post_merge_fixes) ||
+        a.id.localeCompare(b.id),
+    );
+  const reworkSummary = {
+    repair_commits: reworkPackets.reduce((s, r) => s + r.repair_commits, 0),
+    post_merge_fixes: reworkPackets.reduce((s, r) => s + r.post_merge_fixes, 0),
+    packets_with_rework: reworkPackets,
+  };
   return {
     _generated: {
       by: 'scripts/agent-memory/status.mjs',
@@ -1344,6 +1447,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
         'journey-red': 'in-progress, as the suffix "+journey-red" on any done derivation: the packet owns a journey step that JOURNEY-STEP-CENSUS.json records red at the latest recorded e2e-live run on main (journey_red lists the steps). Certain. G1 of RND-D-V1-JOURNEYS; the census is committed, never fetched.',
         'journey-red(stale-run)': 'in-progress, as the suffix "+journey-red(stale-run)": as journey-red, but a commit the done evidence names landed after the recorded run (or the run\'s commit is not in this clone), so the run did not test it. UNCERTAIN: record a newer run on main before fixing code.',
         'journey-unproven': 'done, as the suffix "+journey-unproven": the packet owns a journey step the census records not-run or unrecorded, so no run shows it green. UNCERTAIN (journey_unproven lists the steps).',
+        rework: 'informational per-packet lower bound (RR-STATUS-REVIEW-CYCLES): repair_commits counts fix/feat/refactor/perf commits naming the packet as a whole token whose subject matches /\\b(repair|review|codex)\\b/i; post_merge_fixes counts code commits naming the packet newer than its compacted commit. Lower bound only: wave compaction squashes a branch\'s review rounds and verdicts live in PR bodies and #80, which this local-git script does not read. Status derivation is unchanged.',
       },
       limits: [
         'Work on wave PRs, unpushed worktrees and child sessions is invisible here: see ORCHESTRATOR-STATE.md section 3.',
@@ -1365,6 +1469,7 @@ export function buildStatus({ plan, prior, commits, branches, mainSha, mainDate,
       todo_with_dependencies_met_launch: readyLaunch.length,
       stalled_ready: ready.filter((r) => r.stalled).length,
       stalled_ready_launch: readyLaunch.filter((r) => r.stalled).length,
+      rework: reworkSummary,
     },
     critical_path: {
       plan_recorded_remaining: planCritical.filter((id) => statusById[id] !== 'done'),
@@ -1435,6 +1540,22 @@ export function renderStatusMd(status, { readyLimit = 25 } = {}) {
   if (inprog.length) {
     L.push('', '## In progress (as far as git shows)', '');
     for (const p of inprog) L.push(`- ${p.id} (${p.derived_from}${p.evidence.length ? ': ' + p.evidence.join(', ') : ''})`);
+  }
+  const rw = s.rework;
+  if (rw) {
+    L.push('', `## Rework visible on main (${rw.packets_with_rework.length} packets; ${rw.repair_commits} repair commits, ${rw.post_merge_fixes} post-merge fixes)`, '');
+    L.push('Lower bound from main commit subjects alone (wave compaction squashes branch review rounds, and PR/#80 verdicts live outside local git). Per packet only; never scores an agent or author.', '');
+    if (!rw.packets_with_rework.length) {
+      L.push('(none)');
+    } else {
+      L.push('| Packet | Repair commits | Post-merge fixes |', '|---|---|---|');
+      for (const r of rw.packets_with_rework.slice(0, readyLimit)) {
+        L.push(`| ${r.id} | ${r.repair_commits} | ${r.post_merge_fixes} |`);
+      }
+      if (rw.packets_with_rework.length > readyLimit) {
+        L.push('', `(${rw.packets_with_rework.length - readyLimit} more in the JSON file, \`summary.rework.packets_with_rework\`.)`);
+      }
+    }
   }
   return L.join('\n') + '\n';
 }

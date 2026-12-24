@@ -129,7 +129,8 @@ ENV PORT=3001
 COPY --from=builder /app/apps/server/dist        ./apps/server/dist
 COPY --from=builder /app/packages/db/dist        ./packages/db/dist
 COPY --from=builder /app/packages/api/dist       ./packages/api/dist
-COPY --from=builder /app/packages/shared/dist    ./packages/shared/dist
+COPY --from=builder /app/packages/shared/dist         ./packages/shared/dist
+COPY --from=builder /app/packages/shared/constitution ./packages/shared/constitution
 # Build identity. getReleaseVersion() (packages/shared/src/release-version.ts:57)
 # resolves GIT_COMMIT -> SOURCE_COMMIT -> .deploy-version -> `git rev-parse HEAD`
 # -> "unknown". In a container the last two can never work: .dockerignore:16

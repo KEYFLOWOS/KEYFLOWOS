@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { RoleEngineService, BusinessRole } from './role-engine.service';
@@ -7,7 +8,7 @@ export interface GoalAction {
   id: string;
   title: string;
   toolName: string;
-  args: Record<string, any>;
+  args: Record<string, unknown>;
   role: BusinessRole;
   priority: number;
   executed: boolean;
@@ -42,7 +43,7 @@ export class GoalTrackerService {
     deadline?: Date;
     role?: BusinessRole;
     autoActions?: boolean;
-  }): Promise<any> {
+  }) {
     const goal = await this.prisma.client.businessGoal.create({
       data: {
         businessId,
@@ -64,8 +65,8 @@ export class GoalTrackerService {
     return goal;
   }
 
-  async getGoals(businessId: string, filters?: { status?: string; category?: string; role?: string }): Promise<any[]> {
-    const where: any = { businessId };
+  async getGoals(businessId: string, filters?: { status?: string; category?: string; role?: string }) {
+    const where: Prisma.BusinessGoalWhereInput = { businessId };
     if (filters?.status) where.status = filters.status;
     if (filters?.category) where.category = filters.category;
     if (filters?.role) where.role = filters.role;
@@ -81,7 +82,7 @@ export class GoalTrackerService {
     }));
   }
 
-  async getGoal(businessId: string, goalId: string): Promise<any | null> {
+  async getGoal(businessId: string, goalId: string) {
     const goal = await this.prisma.client.businessGoal.findFirst({
       where: { id: goalId, businessId },
     });
@@ -103,7 +104,7 @@ export class GoalTrackerService {
     priority: number;
     role: string;
     autoActions: boolean;
-  }>): Promise<any> {
+  }>) {
     // businessId was taken as an argument and then used only for the event
     // emit — the write itself resolved a bare goalId against every business, so
     // any authenticated caller could edit any business's goal by id. deleteGoal,
@@ -115,7 +116,7 @@ export class GoalTrackerService {
     // isolation one.
     const result = await this.prisma.client.businessGoal.updateMany({
       where: { id: goalId, businessId },
-      data: data as any,
+      data: data as Prisma.BusinessGoalUpdateManyMutationInput,
     });
 
     if (result.count === 0) {
@@ -137,7 +138,7 @@ export class GoalTrackerService {
     this.events.emit('goal.deleted', { businessId, goalId });
   }
 
-  async updateProgress(businessId: string, goalId: string): Promise<any> {
+  async updateProgress(businessId: string, goalId: string) {
     const goal = await this.prisma.client.businessGoal.findFirst({
       where: { id: goalId, businessId },
     });
@@ -297,14 +298,14 @@ export class GoalTrackerService {
     // mutate.
     const stored = await this.prisma.client.businessGoal.updateMany({
       where: { id: goalId, businessId },
-      data: { actions: actions as any },
+      data: { actions: actions as unknown as Prisma.InputJsonValue },
     });
     if (stored.count === 0) return [];
 
     return actions;
   }
 
-  async getActiveGoalsWithActions(businessId: string): Promise<any[]> {
+  async getActiveGoalsWithActions(businessId: string) {
     const goals = await this.getGoals(businessId, { status: 'active' });
     const result = [];
 

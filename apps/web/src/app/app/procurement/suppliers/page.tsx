@@ -8,6 +8,7 @@ import { getStoredBusinessId } from "@/lib/workspace";
 import { fetchProcurementSuppliers } from "@/lib/client";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { Card } from "@keyflow/ui";
+import { FefoUomPanel } from "./fefo-uom-panel";
 
 interface Supplier {
   id: string;
@@ -98,6 +99,8 @@ export default function ProcurementSuppliersPage() {
           ))}
         </div>
       )}
+
+      <FefoUomPanel />
     </WorkspaceShell>
   );
 }

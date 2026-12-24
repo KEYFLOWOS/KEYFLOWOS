@@ -475,14 +475,16 @@ describe("TODAY-4BLOCK repair round 1 (acceptance reviews at e9e05754)", () => {
     expect(document.body.textContent ?? "").not.toMatch(/\d\.\d{2}/);
   }, CASE_MS);
 
-  it("[T4B-15] (SEC-T4B-3, COR-4; D-295) a member without operations (queue read 403) with GET .../today answering 200 sees all four blocks", async () => {
+  it("[T4B-15] (SEC-T4B-3, COR-4; D-295, D-414) a member without operations (queue read 403) with GET .../today answering 200 sees all four blocks and no Command Queue section", async () => {
     serve({
       today: [ok(freshToday())],
       items: { status: 403, body: { statusCode: 403, message: "Insufficient permissions: operations requires read access (you have none)", error: "Forbidden" } },
     });
     await renderToday();
-    await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
+    await waitFor(() => expect(document.querySelector('[data-queue-read="settled"]')).toBeTruthy(), { timeout: 10_000 });
     await screen.findByRole("heading", { level: 2, name: /^get set up$/i });
+    expect(screen.queryByText(/Command Queue/i)).toBeNull();
+    expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.trim())).toEqual(["Needs you", "Today", "Pulse", "Get set up"]);
   }, CASE_MS);
 

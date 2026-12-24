@@ -132,7 +132,7 @@ export class XeroConnector implements IConnector {
         account: first?.tenantName ?? undefined,
         detail: `${data.length} tenant(s)${first?.tenantType ? ` • ${first.tenantType}` : ''}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
   }
@@ -276,7 +276,7 @@ export class XeroConnector implements IConnector {
       const id = data.Contacts?.[0]?.ContactID;
       if (!id) return { success: false, error: 'Xero response missing ContactID' };
       externalId = id;
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
 
@@ -335,7 +335,7 @@ export class XeroConnector implements IConnector {
       const id = data.Invoices?.[0]?.InvoiceID;
       if (!id) return { success: false, error: 'Xero response missing InvoiceID' };
       externalId = id;
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
 
@@ -366,7 +366,7 @@ export class XeroConnector implements IConnector {
       }));
       await this.trackActivity(businessId);
       return { success: true, accounts };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
   }

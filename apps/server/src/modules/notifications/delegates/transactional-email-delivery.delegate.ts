@@ -20,8 +20,8 @@ export interface TransactionalEmailDeliveryHost {
     messageId?: string;
     error?: string;
     templateData?: Record<string, unknown>;
-  }): Promise<any>;
-  maybeAttachReferralInvite(businessId: string, recipientEmail: string, templateData: Record<string, any>, contactId?: string): Promise<boolean>;
+  }): Promise<unknown>;
+  maybeAttachReferralInvite(businessId: string, recipientEmail: string, templateData: Record<string, unknown>, contactId?: string): Promise<boolean>;
 }
 
 export class TransactionalEmailDeliveryDelegate {
@@ -77,7 +77,7 @@ export class TransactionalEmailDeliveryDelegate {
   async maybeAttachReferralInvite(
     businessId: string,
     recipientEmail: string,
-    templateData: Record<string, any>,
+    templateData: Record<string, unknown>,
     contactId?: string,
   ): Promise<boolean> {
     if (!recipientEmail) return false;
@@ -116,7 +116,7 @@ export class TransactionalEmailDeliveryDelegate {
       const url = `${base}/me/refer?slug=${encodeURIComponent(slug)}&email=${encodeURIComponent(normalizedEmail)}`;
       templateData.referUrl = url;
       return true;
-    } catch (err: any) {
+    } catch (err: unknown) {
       // SEC-C2-1: the contact by id; a lookup error that quotes the marker key is redacted.
       this.host.logger.warn(
         `Referral CTA injection skipped for ${recipientForLog(contactId)} in business ${businessId}: ${redactForLog(String((err as Error)?.message ?? err))}`,
@@ -469,7 +469,7 @@ export class TransactionalEmailDeliveryDelegate {
           this.host.logger.warn(`Unknown notification type: ${params.type}`);
           return { status: 'FAILED' };
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.host.logger.error(
         `Template rendering failed for ${params.type} to ${recipientForLog(params.contactId)}: ${redactForLog(String((err as Error)?.message ?? err))}`,
       );
@@ -525,7 +525,7 @@ export class TransactionalEmailDeliveryDelegate {
         // SEC-C2-1: the contact by id, never the address (IA-044, CF-029).
         this.host.logger.log(`Sent ${params.type} to ${recipientForLog(params.contactId)} for business ${params.businessId}`);
         return { status: 'SENT', messageId: result.messageId };
-      } catch (err: any) {
+      } catch (err: unknown) {
         lastError = err as Error;
         this.host.logger.warn(
           `Attempt ${attempt}/${MAX_RETRIES} failed for ${params.type} to ${recipientForLog(params.contactId)}: ${redactForLog(String(lastError?.message ?? err), rendered.subject)}`,

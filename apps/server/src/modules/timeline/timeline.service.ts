@@ -1,4 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
   activityPrefilter,
@@ -55,7 +56,7 @@ export class TimelineService {
 
   async recordEvent(input: RecordEventInput) {
     try {
-      return await (this.prisma.client as any).activity.create({
+      return await this.prisma.client.activity.create({
         data: {
           businessId: input.businessId,
           module: input.module,
@@ -66,7 +67,7 @@ export class TimelineService {
           detail: input.detail,
           icon: input.icon,
           tone: input.tone,
-          data: input.data as any,
+          data: input.data as Prisma.InputJsonValue | undefined,
           contactId: input.contactId,
           category: input.category,
           type: input.type,
@@ -170,7 +171,7 @@ export class TimelineService {
    * viewer may read (V1-84: canReadActivityRow and contact visibility).
    */
   async queryTimeline(businessId: string, filters: TimelineFilters, viewer: TimelineViewer) {
-    const where: any = { businessId };
+    const where: Prisma.ActivityWhereInput = { businessId };
     if (filters.category) where.category = filters.category;
     if (filters.contactId) where.contactId = filters.contactId;
     if (filters.entityType) where.entityType = filters.entityType;
@@ -179,17 +180,18 @@ export class TimelineService {
     if (filters.status) where.status = filters.status;
     if (filters.priority) where.priority = filters.priority;
     if (filters.minRevenueImpact !== undefined) where.revenueImpact = { gte: filters.minRevenueImpact };
-    if (filters.from || filters.to) {
-      where.occurredAt = {};
-      if (filters.from) where.occurredAt.gte = filters.from;
-      if (filters.to) where.occurredAt.lte = filters.to;
+    if (filters.from || filters.to || filters.cursor) {
+      const occurredAt: Prisma.DateTimeFilter<'Activity'> = {};
+      if (filters.from) occurredAt.gte = filters.from;
+      if (filters.to) occurredAt.lte = filters.to;
+      if (filters.cursor) occurredAt.lt = new Date(filters.cursor);
+      where.occurredAt = occurredAt;
     }
-    if (filters.cursor) where.occurredAt = { ...where.occurredAt, lt: new Date(filters.cursor) };
     const prefilter = activityPrefilter(viewer);
-    if (prefilter.length) where.AND = prefilter;
+    if (prefilter.length) where.AND = prefilter as Prisma.ActivityWhereInput[];
 
     return readVisibleActivityPage(this.prisma, viewer, filters.limit ?? 50, (skip, take) =>
-      (this.prisma.client as any).activity.findMany({
+      this.prisma.client.activity.findMany({
         where,
         orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }],
         skip,
@@ -210,8 +212,12 @@ export class TimelineService {
     end.setHours(23, 59, 59, 999);
 
     const prefilter = activityPrefilter(viewer);
-    const rows: Array<{ revenueImpact?: number | { toNumber(): number } | null }> = await (this.prisma.client as any).activity.findMany({
-      where: { businessId, occurredAt: { gte: start, lte: end }, ...(prefilter.length ? { AND: prefilter } : {}) },
+    const rows = await this.prisma.client.activity.findMany({
+      where: {
+        businessId,
+        occurredAt: { gte: start, lte: end },
+        ...(prefilter.length ? { AND: prefilter as Prisma.ActivityWhereInput[] } : {}),
+      },
       orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }],
     });
     const events = await filterVisibleActivity(this.prisma, viewer, rows);
@@ -229,14 +235,14 @@ export class TimelineService {
   async getUpcomingActions(businessId: string, opts: { limit?: number; from?: Date }, viewer: TimelineViewer) {
     const from = opts.from ?? new Date();
     const prefilter = activityPrefilter(viewer);
-    const where = {
+    const where: Prisma.ActivityWhereInput = {
       businessId,
       status: 'SCHEDULED',
       startsAt: { gte: from },
-      ...(prefilter.length ? { AND: prefilter } : {}),
+      ...(prefilter.length ? { AND: prefilter as Prisma.ActivityWhereInput[] } : {}),
     };
     return readVisibleActivityPage(this.prisma, viewer, opts.limit ?? 50, (skip, take) =>
-      (this.prisma.client as any).activity.findMany({
+      this.prisma.client.activity.findMany({
         where,
         orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
         skip,

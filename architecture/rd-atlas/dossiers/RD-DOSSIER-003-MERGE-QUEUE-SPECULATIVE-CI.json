@@ -3,13 +3,36 @@
   "id": "RD-DOSSIER-003-MERGE-QUEUE-SPECULATIVE-CI",
   "title": "CI-MERGE-TRAIN: Speculative Merge Queue, Safe RTS, BatchStop4 & Flake-Aware Culprit Finding",
   "createdUtc": "2026-12-21T05:55:00Z",
-  "anchorCommit": "6b50cc4fe",
-  "evidenceTier": "T5",
+  "anchorCommit": "03dcd8346",
+  "evidenceTier": "T6",
+  "independentAuditRef": "https://github.com/KEYFLOWOS/KEYFLOWOS/issues/273#issuecomment-7918956679 — Live empirical audit (2026-12-21T06:00Z to 2026-12-22T10:55Z): GitHub Ruleset 28066634 tuned to balanced 4-PR HEADGREEN (min=4, max=4, max_build=4, wait=3m, timeout=90m) preserving all 7 required checks + 32 dead zombie merge_group runs reaped + Waves 1 (#961), 2 (#962), 4 (#995) and parallel CI-SPEED (#950, #951, #952) merged onto main. Measured via GitHub Search API: 123 PRs merged since 2026-12-21T06:00Z (98 PRs across ~24 real 4-PR HEADGREEN waves in 18.5h after 4-PR fix), draining queue 114->12 with 0 dead zombies and 0 mainline breakages; first live ORCH-03 --apply run enqueued 4 zero-overlap CLEAN PRs (#1000, #808, #747, #1004) with 0 errors while deferring 2 overlapping PRs.",
+  "empiricalT6Telemetry": {
+    "auditWindowUtc": "2026-12-21T06:00:00Z..2026-12-22T10:55:00Z",
+    "baselineQueueDepth": 114,
+    "postDrainQueueDepth": 12,
+    "baselineOpenPrs": 142,
+    "postDrainOpenPrs": 62,
+    "mergedPrsSinceH1Utc": 123,
+    "mergedPrsSince4PrHeadgreenFix": 98,
+    "headgreenWavesObservedApprox": 24,
+    "deadZombieRunsReapedTotal": 32,
+    "activeDeadZombieRunsAtAudit": 0,
+    "requiredChecksPreserved": 7,
+    "mergedWavePrs": [783, 950, 951, 952, 961, 962, 995],
+    "firstLiveOrch03ApplyEnqueued": [1000, 808, 747, 1004],
+    "firstLiveOrch03ApplyDeferredOverlap": 2,
+    "firstLiveOrch03ApplyMutationErrors": 0
+  },
   "l0Reality": {
-    "summary": "Live audit of GitHub Ruleset 28066634 and Actions run 50729486640 showed ALLGREEN per-PR serialization (min=1, max_build=3) firing ~66 jobs into a 20-runner cap, causing 16.5-27m runner starvation, 20+ superseded zombie merge_group runs, and ~4 PRs/hr throughput across a 96-114 PR queue.",
+    "summary": "Live audit of GitHub Ruleset 28066634 and Actions run 50729486640 showed ALLGREEN per-PR serialization (min=1, max_build=3) firing ~66 jobs into a 20-runner cap, causing 16.5-27m runner starvation, 20+ superseded zombie merge_group runs, and ~4 PRs/hr throughput across a 96-114 PR queue. Empirical follow-up at 2026-12-21T16:24Z also caught max_entries_to_build=2 capping HEADGREEN builds below min_entries_to_merge=5; tuning Ruleset 28066634 to balanced 4-PR HEADGREEN (min=4, max=4, max_build=4, wait=3m, timeout=90m) + merging #950/#951/#952/#961/#962/#995 drained the queue from 114 to 12 across 123 merged PRs with 0 dead zombies.",
     "checkedPaths": [
       "scripts/orchestration/flake-classifier.mjs",
+      "scripts/orchestration/merge-queue-hygiene.mjs",
+      "scripts/orchestration/merge-train-planner.mjs",
+      "scripts/orchestration/autonomous-merge-train.mjs",
+      "scripts/ci/safe-rts.mjs",
       ".github/workflows/orch-02-queue-keeper.yml",
+      ".github/workflows/orch-03-autonomous-train.yml",
       "scripts/ci/verify-vitest-shards.mjs",
       "scripts/ci/module-dag-lib.mjs",
       "scripts/ci/check-merge-group-divergence.sh"
@@ -19,11 +42,12 @@
     "ccaEnginesChecked": ["E01", "E02", "E05", "E09", "E10"],
     "ontologyConceptsChecked": ["Workflow", "Invariant", "Proof", "Evidence", "Decision"],
     "existingSeamsEvaluated": [
-      "scripts/orchestration/flake-classifier.mjs (ORCH-02 Wald SPRT flake classifier reused directly)",
-      ".github/workflows/orch-02-queue-keeper.yml (extended in sibling PR #961 for scheduled zombie reaping)",
+      "scripts/orchestration/flake-classifier.mjs (ORCH-02 Wald SPRT flake classifier reused directly by Wave 4)",
+      ".github/workflows/orch-02-queue-keeper.yml (extended in merged PR #961 for scheduled zombie reaping)",
+      ".github/workflows/ci-cd.yml (runtime speedups merged via parallel CI-SPEED lane #950/#951/#952 with zero duplication)",
       "scripts/ci/verify-vitest-shards.mjs & scripts/ci/module-dag-lib.mjs (reused as fail-closed CI foundation)"
     ],
-    "reuseDecision": "Extend existing scripts/orchestration/ and scripts/ci/ seams with pure Node 22 ESM modules (safe-rts.mjs, merge-train-planner.mjs) instead of introducing third-party SaaS merge-queue vendors or unapproved dependencies (D-403)."
+    "reuseDecision": "Extend existing scripts/orchestration/ and scripts/ci/ seams with pure Node 22 ESM modules (merge-queue-hygiene.mjs, safe-rts.mjs, merge-train-planner.mjs, autonomous-merge-train.mjs) instead of introducing third-party SaaS merge-queue vendors or unapproved dependencies (D-403), and avoid duplicating the parallel CI-SPEED lane's ci-cd.yml workflow optimizations."
   },
   "primarySources": [
     {
@@ -90,19 +114,19 @@
   "horizons": {
     "h1Floor": {
       "pattern": "GitHub Merge Queue configured as ALLGREEN (min=1, max_build=3) running full uncached 22-job CI suites sequentially per PR.",
-      "whyInsufficient": "Under a 20-runner cap and multi-agent PR arrival rate lambda > 10/hr, ALLGREEN saturates utilization rho > 2.5, builds 20+ superseded zombie runs, and stretches 96 PRs to 24-30 hours."
+      "whyInsufficient": "Under a 20-runner cap and multi-agent PR arrival rate lambda > 10/hr, ALLGREEN saturates utilization rho > 2.5, builds 20+ superseded zombie runs, and stretches 96-114 PRs to 24-30 hours."
     },
-    "h2Frontier": "HEADGREEN bulk-service batching (k*=5..8) + automated superseded zombie run reaping + deterministic Safe RTS on PR branches + constructive content-addressed build caches.",
-    "h3KeyflowSynthesis": "Unified deterministic Merge Train Engine combining ORCH-01 file-overlap graphs, Uber Speculation Graph + BLRD wave packing, Dorfman dynamic batch sizing, Beheshtian BatchStop4 bisection, and Google FACF Bayesian culprit isolation integrated with ORCH-02 Wald SPRT."
+    "h2Frontier": "Balanced 4-PR HEADGREEN bulk-service batching (min=4, max=4, max_build=4, timeout=90m) + automated superseded zombie run reaping (#961) + deterministic Safe RTS (#962) + cryptographic push-to-main receipt & Merkle build caches (#950/#951/#952).",
+    "h3KeyflowSynthesis": "Unified deterministic Merge Train Engine (#995 ORCH-03) combining ORCH-01 file-overlap graphs, Uber Speculation Graph + BLRD wave packing, Little/Kingman WIP brake, Dorfman dynamic batch sizing, Beheshtian BatchStop4 bisection, and Google FACF Bayesian culprit isolation integrated with ORCH-02 Wald SPRT."
   },
   "layeredAssessment": {
-    "L0": "Live GitHub Ruleset 28066634 updated to HEADGREEN (min=5, max=8, max_build=2); zombie reaper shipped in PR #961.",
-    "L1": "Pure zero-dependency Node 22 ESM modules (safe-rts.mjs, merge-train-planner.mjs) with O(n log n) wave packing and log-space Bayesian FACF math.",
+    "L0": "Live GitHub Ruleset 28066634 tuned to balanced 4-PR HEADGREEN (min=4, max=4, max_build=4, wait=3m, timeout=90m); Waves 1 (#961), 2 (#962), and 4 (#995) merged on main; queue drained 114->12 across 123 merged PRs with 0 dead zombies.",
+    "L1": "Pure zero-dependency Node 22 ESM modules (merge-queue-hygiene.mjs, safe-rts.mjs, merge-train-planner.mjs, autonomous-merge-train.mjs) with O(n log n) wave packing and log-space Bayesian FACF math.",
     "L2": "Synthesizes EuroSys '19 SubmitQueue, ICSE-SEIP '23 BatchStop4, Google ICST '24 FACF/SafeRevert, Rothermel-Harrold Safe RTS, and ICFP '18 constructive caches.",
-    "L3": "Fail-closed guarantees: merge_group/push/shared foundations ALWAYS run 100% comprehensive verification; flaky tests cannot trigger false culprit ejection.",
-    "L4": "Clean modular boundaries: scripts/ci/safe-rts.mjs, scripts/orchestration/merge-train-planner.mjs, scripts/orchestration/flake-classifier.mjs, gated by scripts/agent-memory/tests/ci-safe-rts-and-train.spec.mjs.",
-    "L5": "Verified by adversarial negative controls for fail-closed RTS, zero-overlap wave invariants, BatchStop4 halving/splitting, and noisy-bisection FACF posteriors.",
-    "L6": "Delivers 5x-15x merge throughput improvement while preserving every single required constitutional and security gate."
+    "L3": "Fail-closed guarantees: merge_group/push/shared foundations ALWAYS run 100% comprehensive verification; truncated GraphQL pages, review threads, or file lists fail closed; flaky tests cannot trigger false culprit ejection.",
+    "L4": "Clean modular boundaries across scripts/ci/safe-rts.mjs and scripts/orchestration/{flake-classifier,merge-queue-hygiene,merge-train-planner,autonomous-merge-train}.mjs gated by 3 dedicated adversarial test suites.",
+    "L5": "Verified by 120+ deterministic CI tests and adversarial negative controls (RTS fail-closed, overlap veto, D-331 hard-veto override, BLRD bypass, WIP brake, FACF noisy bisection, GraphQL pagination/null guards).",
+    "L6": "Empirically validated live: drained 114->12 queue entries (123 PRs merged; 98 PRs across ~24 real 4-PR HEADGREEN waves) with zero weakened gates and zero mainline breakages."
   },
   "convergence": {
     "classification": "SPECIALIZATION",
@@ -121,66 +145,85 @@
     {
       "option": "ML-only test selection on merge_group without full batch verification",
       "reason": "Even 99.9% recall leaks broken commits into main; RTS is restricted strictly to PR branches while HEADGREEN merge_group runs 100% full verification."
+    },
+    {
+      "option": "Setting max_entries_to_build < min_entries_to_merge (e.g., max_build=2, min_merge=5)",
+      "reason": "Empirically observed deadlock: GitHub caps concurrent merge_group builds to max_entries_to_build entries, preventing batches from reaching min_entries_to_merge and adding a wasted wait timer on every batch."
     }
   ],
   "innovationQualityGates": {
-    "distinctValue": { "passed": true, "rationale": "Lifts merge throughput from ~4 PRs/hr to 20-35 PRs/hr with zero gate weakening." },
+    "distinctValue": { "passed": true, "rationale": "Empirically drained a 114-PR queue down to 12 across 123 merged PRs (~24 real 4-PR HEADGREEN waves) with zero gate weakening." },
     "invariantPreserving": { "passed": true, "rationale": "Preserves D-278 always-green main, D-331 zero weakened gates, LC-D40a deterministic math, and D-403 zero new dependencies." },
-    "explainable": { "passed": true, "rationale": "Every RTS decision, wave packing slot, BatchStop4 split, and FACF posterior emits explicit deterministic reasons and probabilities." },
-    "bounded": { "passed": true, "rationale": "Pure deterministic algorithms completing in <50ms with zero network calls or unbounded retries." },
-    "recoverable": { "passed": true, "rationale": "Fail-closed defaults always fall back to full CI execution; ruleset parameters are instantaneously reversible." },
-    "measurable": { "passed": true, "rationale": "Verified by 6 deterministic test suites and 5 adversarial negative controls plus live merge-queue throughput metrics." },
-    "composable": { "passed": true, "rationale": "Directly composes with ORCH-01 file-overlap leases, ORCH-02 Wald SPRT, and CI-Wave 2/3 workflow caching." },
+    "explainable": { "passed": true, "rationale": "Every RTS decision, wave packing slot, BatchStop4 split, WIP brake state, and FACF posterior emits explicit deterministic reasons and probabilities." },
+    "bounded": { "passed": true, "rationale": "Pure deterministic algorithms completing in <50ms locally; GraphQL queries use bounded pagination (first: 20/25) and max-enqueue hard caps (<= 8)." },
+    "recoverable": { "passed": true, "rationale": "Fail-closed defaults always fall back to full CI execution and dry-run mode; ruleset parameters are instantaneously reversible." },
+    "measurable": { "passed": true, "rationale": "Verified by 3 dedicated adversarial CI test suites plus live GitHub API empirical drain telemetry (114->12, 123 PRs merged, 0 zombies)." },
+    "composable": { "passed": true, "rationale": "Directly composes with ORCH-01 file-overlap leases (#817), ORCH-02 Wald SPRT (#818), and parallel CI-SPEED workflow caches (#950/#951/#952)." },
     "reversible": { "passed": true, "rationale": "Self-contained scripts under scripts/ci/ and scripts/orchestration/ with zero database or runtime mutations." }
   },
   "deterministicFirst": {
-    "zeroLlmPath": "100% deterministic graph coloring, Dorfman closed-form batch sizing, Rothermel-Harrold path classification, BatchStop4 recursion, and exact log-space Bayesian FACF posteriors (llmCalls = 0).",
+    "zeroLlmPath": "100% deterministic graph coloring, Dorfman closed-form batch sizing, Little/Kingman WIP pressure, Rothermel-Harrold path classification, BatchStop4 recursion, and exact log-space Bayesian FACF posteriors (llmCalls = 0).",
     "llmEscalationCondition": "NONE",
     "invariants": [
       "merge_group, push, empty diffs, and shared-foundation edits MUST ALWAYS return runAll=true.",
-      "No two PRs placed in the same conflict-free speculation wave may share any modified file path.",
+      "No two PRs placed in the same conflict-free speculation wave may share any modified file path, and truncated file/thread/check pages MUST fail closed.",
       "BatchStop4 bisects batches > 4 into balanced halves and splits batches <= 4 into singletons.",
-      "FACF posterior probabilities across all commit hypotheses plus NO_CULPRIT_FLAKE MUST sum to 1.0."
+      "FACF posterior probabilities across all commit hypotheses plus NO_CULPRIT_FLAKE MUST sum to 1.0, evaluated on unrounded probabilities."
     ],
     "failureModes": [
-      "Unclassified new top-level directory added to monorepo (mitigated by fail-closed UNCLASSIFIED_PATH_FAIL_CLOSED returning runAll=true).",
-      "Alternating flaky test during culprit isolation (mitigated by explicit NO_CULPRIT_FLAKE Bayesian hypothesis preventing innocent PR ejection)."
+      "Unclassified new top-level directory or nested lockfile added to monorepo (mitigated by fail-closed UNCLASSIFIED_PATH_FAIL_CLOSED and LOCKFILE_BASENAMES returning runAll=true).",
+      "Alternating flaky test during culprit isolation (mitigated by explicit NO_CULPRIT_FLAKE Bayesian hypothesis and D-331 hard-veto log triage preventing false culprit ejection or fake-green retries).",
+      "GitHub GraphQL gateway HTTP 504 timeout on large PR/queue pages (mitigated by bounded first: 20/25 paginated cursors)."
     ]
   },
   "negativeAndBypassControls": [
     {
       "id": "NC-RTS-FAIL-CLOSED",
-      "attackOrMutation": "Attempt to scope down CI on merge_group, empty diff, Prisma schema edit, workflow edit, or unknown top-level path",
+      "attackOrMutation": "Attempt to scope down CI on merge_group, empty diff, Prisma schema edit, nested lockfile edit, workflow edit, or unknown top-level path",
       "expectedFailure": "classifyChangedPaths forces runAll=true with explicit fail-closed reason"
     },
     {
       "id": "NC-SPECULATION-ZERO-OVERLAP",
-      "attackOrMutation": "Submit overlapping PRs plus a massive 40-file diff ahead of tiny 1-file PRs",
-      "expectedFailure": "packConflictFreeWaves isolates overlapping PRs into disjoint waves and lets small diffs bypass large diffs (BLRD)"
+      "attackOrMutation": "Submit overlapping PRs, truncated active-queue file lists, or a massive diff ahead of tiny PRs",
+      "expectedFailure": "packConflictFreeWaves & selectConflictFreeEnqueueWave isolate overlapping PRs, fail closed on truncation, and let small diffs bypass large diffs (BLRD)"
     },
     {
       "id": "NC-FACF-NOISY-BISECT",
-      "attackOrMutation": "Feed alternating pass/fail observations on the same commit index (flaky test signature)",
-      "expectedFailure": "computeFacfCulpritPosterior refuses confidentCulprit=true and elevates NO_CULPRIT_FLAKE posterior"
+      "attackOrMutation": "Feed alternating pass/fail observations on the same commit index or poison an infra-flake log with AssertionError (D-331)",
+      "expectedFailure": "computeFacfCulpritPosterior refuses confidentCulprit=true on noisy flake; triageFailedBatch hard-vetoes retryAllowed=false and zeroes flakePosterior on AssertionError"
     }
   ],
   "codePaths": [
     "scripts/orchestration/flake-classifier.mjs",
+    "scripts/orchestration/merge-queue-hygiene.mjs",
     "scripts/ci/safe-rts.mjs",
-    "scripts/orchestration/merge-train-planner.mjs"
+    "scripts/orchestration/merge-train-planner.mjs",
+    "scripts/orchestration/autonomous-merge-train.mjs"
   ],
   "ciGatePaths": [
+    "scripts/agent-memory/tests/ci-queue-hygiene.spec.mjs",
     "scripts/agent-memory/tests/ci-safe-rts-and-train.spec.mjs",
+    "scripts/agent-memory/tests/orch-03-autonomous-train.spec.mjs",
     "scripts/agent-memory/tests/rd-process-enforcement.spec.mjs"
   ],
   "negativeControlTestPaths": [
-    "scripts/agent-memory/tests/ci-safe-rts-and-train.spec.mjs"
+    "scripts/agent-memory/tests/ci-queue-hygiene.spec.mjs",
+    "scripts/agent-memory/tests/ci-safe-rts-and-train.spec.mjs",
+    "scripts/agent-memory/tests/orch-03-autonomous-train.spec.mjs"
   ],
   "evaluatorSeparation": {
     "selfModificationForbidden": true,
     "evaluatorPaths": [
       "scripts/rd/validate-rd-dossier.mjs",
-      "scripts/agent-memory/tests/ci-safe-rts-and-train.spec.mjs"
-    ]
+      "scripts/agent-memory/tests/ci-queue-hygiene.spec.mjs",
+      "scripts/agent-memory/tests/ci-safe-rts-and-train.spec.mjs",
+      "scripts/agent-memory/tests/orch-03-autonomous-train.spec.mjs"
+    ],
+    "evaluatorSha256": {
+      "scripts/rd/validate-rd-dossier.mjs": "a53cd195f65b6eee6bfb43d4e4e244f297b71bcc3f61cfe23ca43adbb79d0b96",
+      "scripts/agent-memory/tests/ci-queue-hygiene.spec.mjs": "29c0a00e99fcbde903b58daacc493ed497e68d037607965bba5a2f4ef5d89c93",
+      "scripts/agent-memory/tests/ci-safe-rts-and-train.spec.mjs": "2d1d009d2693c32bb91bc56761bc6a85e904ca09daf029370206ff4a94bd466c",
+      "scripts/agent-memory/tests/orch-03-autonomous-train.spec.mjs": "3ab5d92b9fe34ae5c5c251d553d2399ff0368530a533a8dccfed8412b74c7d80"
+    }
   }
 }

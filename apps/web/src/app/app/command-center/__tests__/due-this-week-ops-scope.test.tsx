@@ -17,7 +17,7 @@
  * toaster are stubbed. Every read not under test answers 503.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, act } from "@testing-library/react";
+import { render, screen, waitFor, cleanup, act } from "@testing-library/react";
 import { GenomeProvider } from "@/contexts/genome-context";
 import type { CommandItem, DueObligation } from "@/lib/api/command";
 import { selectBusiness } from "@/lib/workspace";
@@ -156,26 +156,30 @@ afterEach(() => {
 });
 
 describe("FU-WEB-TODAY-DUE-PERMISSION: Today's Due this week follows the member's operations level", () => {
-  it("[DTW-1] RED-BEFORE: a member without operations read (queue read 403, you have none) is shown no Due this week block, no permission error, and the due read is never sent", async () => {
+  it("[DTW-1] RED-BEFORE: a member without operations read (queue read 403, you have none) is shown neither Due this week nor Command Queue (D-414), no permission error, and the due read is never sent", async () => {
     const api = serve({ items: (path) => forbidden(path, "none"), due: (path) => forbidden(path, "none") });
     await renderToday();
-    // The queue's own "no operations access" state: the page has learned the level.
-    await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
+    // Wait until the queue read settles (403 naming "you have none"): both sections stay hidden.
+    await waitFor(() => expect(document.querySelector('[data-queue-read="settled"]')).toBeTruthy(), { timeout: 10_000 });
     await settle();
 
     expect(api.queueReads().length).toBeGreaterThan(0);
     expect(api.dueReads()).toHaveLength(0);
+    expect(screen.queryByText(/Command Queue/i)).toBeNull();
+    expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
+    expect(screen.queryByText(/No operations access/i)).toBeNull();
     expect(screen.queryByText("Due this week")).toBeNull();
     expect(screen.queryByText("Checking what is due…")).toBeNull();
     expect(screen.queryByText(/Could not load what is due/)).toBeNull();
     expect(screen.queryByText(/Insufficient permissions/)).toBeNull();
   }, PAGE_CASE_MS);
 
-  it("[DTW-2] a member with operations read (the queue read succeeds): Due this week is drawn with what is due, read once", async () => {
+  it("[DTW-2] a member with operations read (the queue read succeeds): Due this week and Command Queue are drawn, due read once", async () => {
     const api = serve({ items: () => listed, due: () => dueThisWeek([RETURN_DUE]) });
     await renderToday();
     await screen.findByText(RETURN_DUE.title, {}, { timeout: 10_000 });
     expect(screen.getByText("Due this week")).toBeTruthy();
+    expect(screen.getByText("Command Queue (0)")).toBeTruthy();
     await settle();
     expect(api.dueReads()).toHaveLength(1);
     expect(screen.queryByText(/Could not load what is due/)).toBeNull();
@@ -199,7 +203,7 @@ describe("FU-WEB-TODAY-DUE-PERMISSION: Today's Due this week follows the member'
     expect(api.dueReads().length).toBeGreaterThan(0);
   }, PAGE_CASE_MS);
 
-  it("[DTW-5] a switch from a business where the member reads operations (A) to one where they hold none (B): B's due read is never sent, no refusal, load error or loading state of the due panel ever shows while B's queue read is out, A's rows are gone, and switching back to A brings the block back", async () => {
+  it("[DTW-5] a switch from a business where the member reads operations (A) to one where they hold none (B): B's due read is never sent, no Command Queue, No operations access note, refusal, load error or loading state of the due panel ever shows while B's queue read is out or after it lands, A's rows are gone, and switching back to A brings both blocks back", async () => {
     const A = BIZ;
     const B = "biz_fu_today_due_b";
     const A_DUE = obligation("ci_fu_due_a", "File the quarterly return", A);
@@ -232,9 +236,10 @@ describe("FU-WEB-TODAY-DUE-PERMISSION: Today's Due this week follows the member'
     await renderToday();
     await screen.findByText(A_DUE.title, {}, { timeout: 10_000 });
     expect(screen.getByText("Due this week")).toBeTruthy();
+    expect(screen.getByText("Command Queue (0)")).toBeTruthy();
 
     // Watch every change to the page from the switch until B's refusal has landed.
-    const FORBIDDEN_TEXT = /Insufficient permissions|Could not load what is due|Checking what is due/;
+    const FORBIDDEN_TEXT = /Insufficient permissions|Could not load what is due|Checking what is due|No operations access|Command Queue/;
     const seen: string[] = [];
     const check = () => {
       const text = document.body.textContent ?? "";
@@ -252,7 +257,7 @@ describe("FU-WEB-TODAY-DUE-PERMISSION: Today's Due this week follows the member'
       check();
       expect(reads(B, "items").length).toBeGreaterThan(0);
       // B's refusal lands, and anything it would start has time to go out and answer.
-      await screen.findByTestId("command-actions-withheld", {}, { timeout: 10_000 });
+      await waitFor(() => expect(document.querySelector('[data-queue-read="settled"]')).toBeTruthy(), { timeout: 10_000 });
       await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
       check();
     } finally {
@@ -261,12 +266,15 @@ describe("FU-WEB-TODAY-DUE-PERMISSION: Today's Due this week follows the member'
     expect(reads(B, "due")).toHaveLength(0);
     expect(seen).toEqual([]);
     expect(screen.queryByText("Due this week")).toBeNull();
+    expect(screen.queryByText(/Command Queue/i)).toBeNull();
+    expect(screen.queryByTestId("command-actions-withheld")).toBeNull();
 
-    // Back to A: the block, and A's rows, return.
+    // Back to A: both blocks, and A's rows, return.
     const aDueBefore = reads(A, "due").length;
     act(() => { selectBusiness(A); });
     await screen.findByText(A_DUE.title, {}, { timeout: 10_000 });
     expect(screen.getByText("Due this week")).toBeTruthy();
+    expect(screen.getByText("Command Queue (0)")).toBeTruthy();
     expect(reads(A, "due").length).toBeGreaterThan(aDueBefore);
     expect(reads(B, "due")).toHaveLength(0);
   }, PAGE_CASE_MS);

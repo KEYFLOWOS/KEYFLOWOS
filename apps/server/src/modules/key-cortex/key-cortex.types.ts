@@ -17,7 +17,10 @@ export type CortexProvider =
   | 'anthropic'
   | 'xai'
   | 'kimi'
+  | 'google'
   | 'native'
+  | 'ollama'
+  | 'openrouter'
   | 'opensource';
 
 export type CortexPersona =

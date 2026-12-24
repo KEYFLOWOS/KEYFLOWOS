@@ -124,7 +124,6 @@ const PROFILE_MESSAGE = 'Only the business owner can edit the business profile';
 const PROFILE_CODE = 'BUSINESS_PROFILE_OWNER_ONLY';
 const SLUG_CODE = 'PRESENCE_SLUG_OWNER_ONLY';
 const COMPLETE_CODE = 'ONBOARDING_COMPLETE_FORBIDDEN';
-const SEED_CODE = 'DEMO_SEED_OWNER_ONLY';
 
 let db: any;
 let profileApp: any;
@@ -815,28 +814,26 @@ describe('POST /onboarding-concierge/businesses/:id/complete (OnboardingConcierg
   });
 });
 
-describe('POST /onboarding-concierge/businesses/:id/seed-demo (DemoDataSeederService.resolveSeedOwner, D-84): owner rulings D-116, D-125', () => {
-  it('[ORP-18] RED-BEFORE (D-116): the recorded owner holding STAFF or ADMIN is refused 403 DEMO_SEED_OWNER_ONLY and nothing is written (no demo contact, invoice, contact audit or activity row)', async () => {
+describe('POST /onboarding-concierge/businesses/:id/seed-demo removed (FU-L-030 DEMO-SEED-DOOR-REMOVE, D-157)', () => {
+  it('[ORP-18] non-owner actors calling POST .../seed-demo receive 404 and nothing is written (no demo contact, invoice, contact audit or activity row)', async () => {
     for (const a of REFUSED) {
       await resetBusiness(a.biz);
       const before = await businessRowText(a.biz);
       const res = await concierge(a.id, a.biz, 'seed-demo');
+      expect(res.status, `${a.label}: ${JSON.stringify(res.body)}`).toBe(404);
       expect(await demoFootprint(a.biz), `${a.label}: seed ${res.status}: nothing written`).toEqual(NOTHING_WRITTEN);
       expect(await businessRowText(a.biz), `${a.label}: the Business row is byte-identical`).toBe(before);
-      expectCode(res, SEED_CODE, a.label);
     }
   });
 
-  it('[ORP-19] controls (D-84, D-116, D-125): the co-owner and the recorded owner holding OWNER seed the demo data (201): one demo contact and one DRAFT invoice, audited against them', async () => {
+  it('[ORP-19] owner and co-owner calling POST .../seed-demo also receive 404 and nothing is written (D-157)', async () => {
     for (const a of ADMITTED) {
       await resetBusiness(a.biz);
+      const before = await businessRowText(a.biz);
       const res = await concierge(a.id, a.biz, 'seed-demo');
-      expect(res.status, `${a.label}: ${JSON.stringify(res.body)}`).toBe(201);
-      expect(res.body).toMatchObject({ alreadySeeded: false });
-      expect(await db.contact.count({ where: { businessId: a.biz, source: 'demo' } }), a.label).toBe(1);
-      expect(await db.invoice.count({ where: { businessId: a.biz, status: 'DRAFT' } }), a.label).toBe(1);
-      const seeded = await db.teamActivityLog.findMany({ where: { businessId: a.biz, action: 'demo_data_seeded' }, select: { userId: true } });
-      expect(seeded, a.label).toEqual([{ userId: a.id }]);
+      expect(res.status, `${a.label}: ${JSON.stringify(res.body)}`).toBe(404);
+      expect(await demoFootprint(a.biz), `${a.label}: nothing written`).toEqual(NOTHING_WRITTEN);
+      expect(await businessRowText(a.biz), `${a.label}: the Business row is byte-identical`).toBe(before);
     }
   });
 });

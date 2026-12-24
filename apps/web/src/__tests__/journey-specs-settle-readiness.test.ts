@@ -198,13 +198,13 @@ describe("journey-helpers.ts readiness helpers wait web-first and fail when the 
     const checking = waitAt(body, /^main\.getByText\("Checking what is due…"/, ".toHaveCount(0)");
     expect(checking, "Due this week has answered, once Today is drawn").toBeGreaterThan(drawn);
     expect(waitAt(body, /^main\.getByText\(\/\^Could not load what is due\/\)/, ".toHaveCount(0)"), "the Due error is rejected once Due has answered").toBeGreaterThan(checking);
-    const refresh = waitAt(body, /^needsYou\.getByRole\("button",\s*\{\s*name:\s*"Refresh",\s*exact:\s*true,\s*disabled:\s*false\s*\}\)/, ".toBeVisible()");
-    expect(refresh, "the queue's Refresh is disabled while its read is out").toBeGreaterThanOrEqual(0);
+    const queueSettled = waitAt(body, /^main\.locator\('\[data-queue-read="settled"\]'\)/, ".toBeAttached()");
+    expect(queueSettled, "the command queue read settles via data-queue-read (works both with and without operations access per D-414)").toBeGreaterThanOrEqual(0);
     const queueErrors = allWaitsAt(body, /^main\.getByTestId\("command-queue-unavailable"\)/, ".toHaveCount(0)");
     expect(queueErrors, "every command-queue-unavailable wait is awaited with .toHaveCount(0) (N19)").toHaveLength(2);
-    expect(queueErrors[0], "a queue error is named before the Refresh wait (on an error Refresh is replaced by Retry)").toBeLessThan(refresh);
-    expect(queueErrors[1], "and checked again after the Refresh wait").toBeGreaterThan(refresh);
-            expect(waitAt(body, /^main\.locator\('\[data-key-read="settled"\]'\)/, ".toBeAttached()")).toBeGreaterThanOrEqual(0);
+    expect(queueErrors[0], "a queue error is named before the settled wait").toBeLessThan(queueSettled);
+    expect(queueErrors[1], "and checked again after the settled wait").toBeGreaterThan(queueSettled);
+    expect(waitAt(body, /^main\.locator\('\[data-key-read="settled"\]'\)/, ".toBeAttached()")).toBeGreaterThanOrEqual(0);
   });
 
   it("expectStorePageLoaded waits for the page's h1, then rejects the error boundary, not-found and offline h1s", () => {
@@ -364,8 +364,7 @@ const APP_MARKERS: Array<{ helper: string; file: string; marker: string }> = [
   { helper: "expectTodayLoaded", file: "app/app/command-center/today/today-blocks.tsx", marker: 'data-testid="today-unavailable"' },
   { helper: "expectTodayLoaded", file: "app/app/command-center/page.tsx", marker: 'data-testid="command-queue-unavailable"' },
   { helper: "expectTodayLoaded", file: "app/app/command-center/page.tsx", marker: "data-key-read={keyReadSettled ? \"settled\"" },
-  { helper: "expectTodayLoaded", file: "components/command/command-queue-v2.tsx", marker: "Refresh" },
-  { helper: "expectTodayLoaded", file: "components/command/command-queue-v2.tsx", marker: "disabled={loading}" },
+  { helper: "expectTodayLoaded", file: "app/app/command-center/page.tsx", marker: "data-queue-read={queueReadSettled ? \"settled\"" },
   { helper: "expectTodayLoaded", file: "app/app/command-center/components/due-obligations-panel.tsx", marker: "Checking what is due…" },
   { helper: "expectTodayLoaded", file: "app/app/command-center/components/due-obligations-panel.tsx", marker: "Could not load what is due" },
   { helper: "expectStorePageLoaded", file: "app/book/[slug]/error.tsx", marker: "Something went wrong" },

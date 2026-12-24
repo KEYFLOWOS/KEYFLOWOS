@@ -125,10 +125,10 @@ export class AutopilotAiService {
       ? Math.round((now.getTime() - new Date(contact.lastInteractionAt).getTime()) / (24 * 60 * 60 * 1000))
       : null;
 
-    const paidInvoices = contact?.invoices?.filter((i: any) => i.status === 'PAID') || [];
-    const unpaidInvoices = contact?.invoices?.filter((i: any) => i.status !== 'PAID') || [];
-    const lifetimeRevenue = paidInvoices.reduce((sum: number, i: any) => sum + (Number(i.total) || 0), 0);
-    const completedBookings = contact?.bookings?.filter((b: any) => b.status === 'COMPLETED') || [];
+    const paidInvoices = contact?.invoices?.filter((i) => i.status === 'PAID') || [];
+    const unpaidInvoices = contact?.invoices?.filter((i) => i.status !== 'PAID') || [];
+    const lifetimeRevenue = paidInvoices.reduce((sum: number, i) => sum + (Number(i.total) || 0), 0);
+    const completedBookings = contact?.bookings?.filter((b) => b.status === 'COMPLETED') || [];
 
     const contactContext = [
       `Contact: ${action.contactName}`,
@@ -198,8 +198,8 @@ export class AutopilotAiService {
         tone: parsed.tone || 'warm',
         suggestedChannel: preferredChannel as 'whatsapp' | 'email',
       };
-    } catch (error: any) {
-      this.logger.warn(`AI draft generation failed, using fallback: ${(error as Error).message}`);
+    } catch (error: unknown) {
+      this.logger.warn(`AI draft generation failed, using fallback: ${error instanceof Error ? error.message : String(error)}`);
       return this.fallbackDraft(action, contactFirstName, ctx);
     }
   }

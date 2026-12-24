@@ -21,10 +21,10 @@ export interface IdempotencyStoreLike {
         idempotencyKey: string;
         status: string;
         requestHash?: string | null;
-        response?: any;
+        response?: unknown;
         error?: string | null;
       };
-    }): Promise<any>;
+    }): Promise<unknown>;
     findUnique(args: {
       where: {
         businessId_idempotencyKey: {
@@ -36,15 +36,15 @@ export interface IdempotencyStoreLike {
       id: string;
       status: string;
       requestHash?: string | null;
-      response?: any;
+      response?: unknown;
       error?: string | null;
     } | null>;
     updateMany(args: {
-      where: Record<string, any>;
-      data: Record<string, any>;
+      where: Record<string, unknown>;
+      data: Record<string, unknown>;
     }): Promise<{ count: number }>;
     deleteMany(args: {
-      where: Record<string, any>;
+      where: Record<string, unknown>;
     }): Promise<{ count: number }>;
   };
 }
@@ -69,6 +69,12 @@ export interface SemanticDedupResult {
   intentHash: string;
   windowBucket: number;
   existingAgentId?: string;
+}
+
+function asResponseRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
 }
 
 function isUniqueConstraintError(err: unknown): boolean {
@@ -143,13 +149,14 @@ export class SemanticConnectorDedup {
           },
         },
       });
+      const existingResp = asResponseRecord(existing?.response);
       return {
         acquired: false,
         deduplicated: true,
         dedupKey,
         intentHash,
         windowBucket,
-        existingAgentId: existing?.response?.agentId,
+        existingAgentId: typeof existingResp?.agentId === 'string' ? existingResp.agentId : undefined,
       };
     }
   }
@@ -181,9 +188,9 @@ export class SemanticConnectorDedup {
   }
 }
 
-export interface SagaStepDefinition<TCtx = Record<string, any>, TOut = any> {
+export interface SagaStepDefinition<TCtx = Record<string, unknown>, TOut = unknown> {
   name: string;
-  execute(ctx: TCtx, priorOutputs: Record<string, any>): Promise<TOut>;
+  execute(ctx: TCtx, priorOutputs: Record<string, unknown>): Promise<TOut>;
   compensate(output: TOut, ctx: TCtx): Promise<void>;
 }
 
@@ -197,7 +204,7 @@ export interface SagaExecutionReport {
   failedStep?: string;
   error?: string;
   compensationErrors: Array<{ step: string; error: string }>;
-  outputs: Record<string, any>;
+  outputs: Record<string, unknown>;
 }
 
 /**
@@ -211,10 +218,10 @@ export class DurableSagaCoordinator {
     return `saga:${sagaId}:s${stepIndex}:${stepName}`;
   }
 
-  async execute<TCtx = Record<string, any>>(
+  async execute<TCtx = Record<string, unknown>>(
     businessId: string,
     sagaId: string,
-    steps: Array<SagaStepDefinition<TCtx, any>>,
+    steps: Array<SagaStepDefinition<TCtx, unknown>>,
     ctx: TCtx,
     fencingEpoch = 1,
   ): Promise<SagaExecutionReport> {
@@ -225,10 +232,10 @@ export class DurableSagaCoordinator {
       throw new RangeError('DurableSagaCoordinator: fencingEpoch must be a positive integer');
     }
 
-    const outputs: Record<string, any> = {};
+    const outputs: Record<string, unknown> = {};
     const completedSteps: string[] = [];
     const replayedSteps: string[] = [];
-    const executedStack: Array<{ index: number; step: SagaStepDefinition<TCtx, any>; output: any }> = [];
+    const executedStack: Array<{ index: number; step: SagaStepDefinition<TCtx, unknown>; output: unknown }> = [];
 
     for (let i = 0; i < steps.length; i++) {
       const step = steps[i];
@@ -240,13 +247,14 @@ export class DurableSagaCoordinator {
       });
 
       if (existing?.status === 'completed') {
-        const storedEpoch = Number(existing.response?.fencingEpoch ?? 0);
+        const existingResp = asResponseRecord(existing.response);
+        const storedEpoch = Number(existingResp?.fencingEpoch ?? 0);
         if (storedEpoch > fencingEpoch) {
           throw new Error(
             `STALE_FENCING_EPOCH: worker epoch ${fencingEpoch} < committed epoch ${storedEpoch} on saga ${sagaId}`,
           );
         }
-        const out = existing.response?.output;
+        const out = existingResp?.output;
         outputs[step.name] = out;
         completedSteps.push(step.name);
         replayedSteps.push(step.name);

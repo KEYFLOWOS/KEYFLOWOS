@@ -595,6 +595,18 @@ export function validateWaveReviewRecord({ yamlText, expectedBranch, headSha, ba
     }
   }
 
+  let waveKind = 'code';
+  if (doc.kind !== undefined) {
+    const exactKind = requireExactString(doc.kind);
+    if (exactKind !== 'docs' && exactKind !== 'code') {
+      return {
+        ok: false,
+        reason: `WAVE_KIND_INVALID: kind must be "docs" or "code" when present (got "${String(doc.kind)}")`,
+      };
+    }
+    waveKind = exactKind;
+  }
+
   const lineage = git.verifyFirstParentTail({
     reviewedHead,
     targetSha: headSha,
@@ -609,6 +621,7 @@ export function validateWaveReviewRecord({ yamlText, expectedBranch, headSha, ba
   return {
     ok: true,
     mode: 'wave',
+    kind: waveKind,
     waveBranch,
     recordPath,
     reviewedHead,

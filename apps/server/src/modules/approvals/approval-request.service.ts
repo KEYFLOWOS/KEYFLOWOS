@@ -1,10 +1,20 @@
 import { Injectable, Inject, Optional, NotFoundException, BadRequestException, ForbiddenException, Logger, forwardRef } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { Prisma, type ApprovalRequest } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { NON_MONEY_APPROVAL_REQUEST_TYPES } from '../key-autonomy/proposal-money-tag';
 import { KeyCortexApprovalOrchestratorService } from '../key-autonomy/key-approval-orchestrator.service';
 import { AuthorityMatrixService } from '../governance/authority-matrix.service';
+import {
+  AI_APPROVER_REFUSAL_MESSAGE,
+  SELF_APPROVAL_REFUSAL_MESSAGE,
+  isNonHumanApprovalActorId,
+} from '../governance/authority-matrix.types';
+
+export { AI_APPROVER_REFUSAL_MESSAGE, SELF_APPROVAL_REFUSAL_MESSAGE, isNonHumanApprovalActorId };
+
+type ApprovalDbClient = Parameters<Parameters<PrismaService['client']['$transaction']>[0]>[0];
 
 /**
  * P206 (FU-TODAY-APPROVALS-STAFF, D-298 / D-71 / D-96): lowercase allowlist
@@ -23,46 +33,6 @@ const APPROVAL_CREATE_MODULE_BY_TYPE: Readonly<Record<string, 'expenses' | 'reve
   time_off: 'operations',
   general: 'operations',
 };
-
-export const AI_APPROVER_REFUSAL_MESSAGE = "KEY can't approve. A person must decide.";
-
-const NON_HUMAN_EXACT_IDS = new Set([
-  'key_ai',
-  'key-ai',
-  'key',
-  'system',
-  'ai',
-  'bot',
-  'assistant',
-  'autopilot',
-  'auto',
-]);
-
-const NON_HUMAN_PREFIXES = [
-  'key_ai:',
-  'key-ai:',
-  'system:',
-  'system_',
-  'ai:',
-  'ai_',
-  'bot:',
-  'bot_',
-];
-
-/**
- * FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (E4 sites 19 & 20): returns true for any
- * AI, automation, or system actor identifier. Such identities may propose an
- * approval request for human review, but may NEVER be named as a step approver,
- * receive a delegated step, decide a step, or trigger threshold auto-approval
- * regardless of Authority Matrix policy state.
- */
-export function isNonHumanApprovalActorId(actorId: string | null | undefined): boolean {
-  if (typeof actorId !== 'string') return false;
-  const normalized = actorId.trim().toLowerCase();
-  if (!normalized) return false;
-  if (NON_HUMAN_EXACT_IDS.has(normalized)) return true;
-  return NON_HUMAN_PREFIXES.some((prefix) => normalized.startsWith(prefix));
-}
 
 export interface CreateApprovalRequestInput {
   businessId: string;
@@ -191,9 +161,10 @@ export class ApprovalRequestService {
       seenOrders.add(s.stepOrder);
     }
 
-    const requesterIsNonHuman = isNonHumanApprovalActorId(normalizedRequesterId);
+    const requesterIsNonHuman =
+      isNonHumanApprovalActorId(normalizedRequesterId) || input.payload?.filedByAi === true;
 
-    const persistRequest = async (dbClient: any) => {
+    const persistRequest = async (dbClient: ApprovalDbClient) => {
       let amount = this.extractAmount(input.payload);
       // E4 site 20: requests filed by an AI/system identity never auto-approve in any policy state.
       let canAutoApprove = !requesterIsNonHuman && input.allowAutoApprove !== false;
@@ -214,26 +185,32 @@ export class ApprovalRequestService {
             payload: effectivePayload ?? undefined,
             steps: sortedSteps,
           },
-          dbClient,
+          dbClient as unknown as Parameters<AuthorityMatrixService['evaluateRequest']>[2],
         );
+        // Universal fail-closed rules (AI approver, AI auto-approve, self-approval) apply
+        // in EVERY policy state (unconfigured, DRAFT, CONFIRMED, ACTIVE).
+        if (!evaluation.allowed) {
+          throw new ForbiddenException({
+            message: evaluation.violations.map((v) => v.message).join('; '),
+            code: 'AUTHORITY_MATRIX_VIOLATION',
+            violations: evaluation.violations,
+            antiSplitting: evaluation.antiSplitting,
+            reservedMatter: evaluation.reservedMatter,
+          });
+        }
+        if (!evaluation.autoApproveAllowed) {
+          canAutoApprove = false;
+        }
         if (evaluation.policyEnabled) {
-          if (!evaluation.allowed) {
-            throw new ForbiddenException({
-              message: evaluation.violations.map((v) => v.message).join('; '),
-              code: 'AUTHORITY_MATRIX_VIOLATION',
-              violations: evaluation.violations,
-              antiSplitting: evaluation.antiSplitting,
-              reservedMatter: evaluation.reservedMatter,
-            });
-          }
-          if (!evaluation.autoApproveAllowed) {
-            canAutoApprove = false;
-          }
           amount = evaluation.amount ?? undefined;
           effectivePayload = {
             ...(effectivePayload ?? {}),
             _authorityAudit: {
               evaluatedAt: new Date().toISOString(),
+              decisionId: evaluation.decisionId,
+              policyState: evaluation.policyState,
+              policyVersionId: evaluation.policyVersionId,
+              policyVersionNumber: evaluation.policyVersionNumber,
               requiredApprovals: evaluation.requiredApprovals,
               autoApproveAllowed: evaluation.autoApproveAllowed,
               reasons: evaluation.reasons,
@@ -243,6 +220,8 @@ export class ApprovalRequestService {
             },
           };
         }
+      } else if (sortedSteps.some((s) => s.approverId === normalizedRequesterId)) {
+        throw new ForbiddenException(SELF_APPROVAL_REFUSAL_MESSAGE);
       }
 
       if (canAutoApprove && input.threshold !== undefined && amount !== undefined && amount <= input.threshold) {
@@ -253,7 +232,7 @@ export class ApprovalRequestService {
             requesterId: normalizedRequesterId,
             title: input.title,
             description: input.description,
-            payload: effectivePayload as any,
+            payload: effectivePayload !== null ? (effectivePayload as Prisma.InputJsonValue) : Prisma.JsonNull,
             threshold: input.threshold ?? null,
             status: 'approved',
             currentStep: sortedSteps.length,
@@ -283,7 +262,7 @@ export class ApprovalRequestService {
           requesterId: normalizedRequesterId,
           title: input.title,
           description: input.description,
-          payload: effectivePayload as any,
+          payload: effectivePayload !== null ? (effectivePayload as Prisma.InputJsonValue) : Prisma.JsonNull,
           threshold: input.threshold ?? null,
           status: 'pending',
           currentStep: initialStepOrder,
@@ -348,6 +327,10 @@ export class ApprovalRequestService {
 
     if (!actorId || !isAuthorizedForStep) {
       throw new BadRequestException('You are not authorized to decide this step');
+    }
+
+    if (request.requesterId && request.requesterId.trim() === actorId) {
+      throw new ForbiddenException(SELF_APPROVAL_REFUSAL_MESSAGE);
     }
 
     if (this.authorityMatrix) {
@@ -435,6 +418,9 @@ export class ApprovalRequestService {
     if (isNonHumanApprovalActorId(normalizedDelegatedTo)) {
       throw new ForbiddenException(AI_APPROVER_REFUSAL_MESSAGE);
     }
+    if (request.requesterId && request.requesterId.trim() === normalizedDelegatedTo) {
+      throw new ForbiddenException(SELF_APPROVAL_REFUSAL_MESSAGE);
+    }
 
     if (this.authorityMatrix) {
       await this.authorityMatrix.assertDelegationAllowed(request, currentStep.stepOrder, normalizedDelegatedTo);
@@ -495,7 +481,7 @@ export class ApprovalRequestService {
     businessId: string,
     options?: { status?: string; requestType?: string; limit?: number; offset?: number },
   ) {
-    const where: any = { businessId };
+    const where: Prisma.ApprovalRequestWhereInput = { businessId };
     if (options?.status) where.status = options.status;
     if (options?.requestType) where.requestType = options.requestType;
 
@@ -609,7 +595,7 @@ export class ApprovalRequestService {
   private emitEvent(
     businessId: string,
     eventType: string,
-    request: any,
+    request: Pick<ApprovalRequest, 'id' | 'requestType' | 'status' | 'title'>,
     extra?: Record<string, unknown>,
   ) {
     this.emitter.emit(eventType, {
@@ -628,7 +614,7 @@ export class ApprovalRequestService {
    * visible in the unified governance ledger.
    */
   private async shadowMigrateToProposal(
-    request: any,
+    request: ApprovalRequest,
     input: CreateApprovalRequestInput,
   ): Promise<void> {
     if (!this.proposalOrchestrator) return;

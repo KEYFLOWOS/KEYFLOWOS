@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "8273808dfee463fc786e52f90a84401c33e2c9a8"
+  "v1_main_sha": "176833a9e16d01a376751bf1bcac0f43a262e42f"
  },
  "actions": {
   "claude": {
@@ -160,93 +160,7 @@
   }
  },
  "owner": {
-  "blocking": [
-   {
-    "id": "OQ-ATTACHED-ASSETS-DRIVE",
-    "blocks": [
-     "FU-ATTACHED-ASSETS-DRIVE-REVIEW"
-    ],
-    "default": "no change until ruled: nothing in attached_assets/ is moved, untracked or deleted; no recommended answer (the owner's material)"
-   },
-   {
-    "id": "OQ-E3-01",
-    "blocks": [
-     "H1-E3-DISPATCH-SCHEMA",
-     "KP2-PORTAL-LOCATIONS-SERVER"
-    ],
-    "default": "Branch OrgUnit: it already exists, bookings already point at it and filter by it."
-   },
-   {
-    "id": "OQ-E3-02",
-    "blocks": [
-     "H1-E3-DISPATCH-SCHEMA"
-    ],
-    "default": "Yes, optional, at most one staff member per membership per business."
-   },
-   {
-    "id": "OQ-E3-03",
-    "blocks": [
-     "H1-E3-DISPATCH-SCHEMA"
-    ],
-    "default": "List it; create nothing. The owner links or adds staff by hand."
-   },
-   {
-    "id": "OQ-E4-01",
-    "blocks": [
-     "H1-E4-POLICY-SCHEMA"
-    ],
-    "default": "Accept 4.3."
-   },
-   {
-    "id": "OQ-E4-02",
-    "blocks": [
-     "H1-E4-HOLD-RELEASE-CORE"
-    ],
-    "default": "Hold."
-   },
-   {
-    "id": "OQ-E4-03",
-    "blocks": [
-     "H1-E4-ENFORCE-REFUNDS"
-    ],
-    "default": "No: refunds have their own tiers and no window in the beta."
-   },
-   {
-    "id": "OQ-E4-04",
-    "blocks": [
-     "H1-E4-ENFORCE-AUTHORITY-GRANTS"
-    ],
-    "default": "Only when configured; listed in both starter tables."
-   },
-   {
-    "id": "OQ-RND-P-01",
-    "blocks": [
-     "FU-KEY-DIRECT-GATEWAY-METERING"
-    ],
-    "default": "permits spend, so it waits for the owner (blocks packet B of RND-P; packet A may proceed once P443 R3 is merged). Recommended answer: yes, one charge, with extra calls as system rows under bounds (a) and (b) of RND-P; both labels get weight 1"
-   },
-   {
-    "id": "OQ-RND-P-02",
-    "blocks": [
-     "FU-KEY-DIRECT-GATEWAY-METERING"
-    ],
-    "default": "permits spend, so it waits for the owner (blocks packet B of RND-P). Recommended answer: keep running at the credit limit, under the ceiling of bound (c) of RND-P, and stop at the business's own spend cap (D-400)"
-   },
-   {
-    "id": "OQ-SPEND-BATCH4",
-    "blocks": [
-     "V1-E4-POLICY-STATES"
-    ],
-    "default": null
-   },
-   {
-    "id": "OQ-TODAY-QUEUE-SECTION-SCOPE",
-    "blocks": [
-     "FU-WEB-TODAY-QUEUE-SECTION-SCOPE"
-    ],
-    "default": "unchanged until ruled: the note stays as D-40 and D-96 rule; recommended answer: hide the section for a member without operations read, as Due this week now is (FU-WEB-TODAY-DUE-PERMISSION)"
-   }
-  ],
+  "blocking": [],
   "on_default": [
    "OQ-A1-MKT-00",
    "OQ-A1-R0",
@@ -280,124 +194,13 @@
    "OQ-TG18C-TITLE-MANIFEST",
    "OQ-WORKFLOW-TEMPLATE-TOOLS"
   ],
-  "no_default": [
-   "OQ-HB-03",
-   "OQ-HB-10",
-   "OQ-HB-11",
-   "OQ-HB-12",
-   "OQ-STATE-19"
-  ]
+  "no_default": []
  },
  "capacity": {
   "claude": 2,
   "antigravity": 5
  },
  "pull": {
-  "claude": [
-   {
-    "id": "SWEEP-RERUN-S3",
-    "lane": "gate",
-    "priority": "P1",
-    "source": "v1"
-   },
-   {
-    "id": "FU-OVERLAY-LAYER-TABLE",
-    "lane": "web",
-    "priority": "P2",
-    "source": "v1"
-   },
-   {
-    "id": "FU-L-067",
-    "lane": "gate",
-    "priority": "P0",
-    "source": "follow-up",
-    "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
-   },
-   {
-    "id": "FU-L-030",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove the door (phase 1 batch 1)"
-   },
-   {
-    "id": "FU-L-076",
-    "lane": "docs",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Scrub the production server address and owner email addresses from tracked files on main (DEPLOYMENT.md, deploy-prod.ps1 (move to an env var), render.yaml, a mockup); git history keeps them (owner told)"
-   },
-   {
-    "id": "FU-L-091",
-    "lane": "web",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Automations: updateCrossModuleWorkflow uses the wrong path prefix (/flow/ instead of /api/flows/), so every workflow save errors (RND-C rule E, live door)"
-   },
-   {
-    "id": "FU-STATUS-ALIAS-GUARDS",
-    "lane": "gate",
-    "priority": "P1",
-    "source": "follow-up",
-    "title": "Guards G-ALIAS-1 to 4 in next.mjs --check (every merged wave record's packets resolve, a closed row's plan ids read done, alias tokens unique and id-shaped, stale PARTIAL warned), and the gate side of OQ-ALIAS-02: docs-wave records carry kind: docs and the wave-record validator accepts it. status.mjs today only throws on a bad token on a row that aliases a plan id, and skips kind: docs records; no existing docs-wave record carries the field; and option E (record section 6, going forward): finish-squash.sh and compact.sh write a \"Packet: <plan id>\" trailer that commitEvidence reads from the body"
-   },
-   {
-    "id": "FU-L-002",
-    "lane": "gate",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "Preflight that checks the Production environment settings"
-   },
-   {
-    "id": "FU-L-004",
-    "lane": "gate",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "Pin actions/checkout by commit"
-   },
-   {
-    "id": "FU-L-009",
-    "lane": "gate",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "Dependabot moderate and low advisories (triage)"
-   },
-   {
-    "id": "FU-L-021",
-    "lane": "gate",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "socket.io-adapter 2.5.9 advisory follow-up"
-   },
-   {
-    "id": "FU-L-058",
-    "lane": "web",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "MOUNT-QUOTES follow-ups: repoint the bare ?tab=pipeline buttons; remove FinancePipeline and the unmounted payment-record modal (D-394, OQ-STATE-28, OQ-STATE-30)"
-   },
-   {
-    "id": "FU-L-059",
-    "lane": "both",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "Rename continental-ops to trade-ops (option A of TENANT-NAMED-SURFACES.md), old routes and module key kept as aliases, business_events rows never rewritten (D-394, OQ-HB-13, D-388)"
-   },
-   {
-    "id": "FU-L-075",
-    "lane": "web",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "Custom domain panel says custom domains come with the KeyFlow plan; the plan table has none (plan-table build)"
-   },
-   {
-    "id": "FU-L-083",
-    "lane": "web",
-    "priority": "P2",
-    "source": "follow-up",
-    "title": "Tests for the save paths in invoices-panel, quotes-panel and the composer's invoice save, and an edit page load of 2.5 (DECIMALS-WEB review DEC-3)"
-   }
-  ],
   "antigravity": [
    {
     "id": "RR-DB-CRYPTO-PROD-GUARD",
@@ -502,6 +305,112 @@
     "priority": "P2",
     "source": "follow-up",
     "title": "Campaign and ticket checkout closed answers pinned at unit level only"
+   }
+  ],
+  "claude": [
+   {
+    "id": "FU-OVERLAY-LAYER-TABLE",
+    "lane": "web",
+    "priority": "P2",
+    "source": "v1"
+   },
+   {
+    "id": "FU-L-067",
+    "lane": "gate",
+    "priority": "P0",
+    "source": "follow-up",
+    "title": "Add the e2e-live journeys to the gating CI verdict once green (D-392 product truth)"
+   },
+   {
+    "id": "FU-L-030",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "DEMO-PREVIEW residual: KEY onboarding card 'Seed sample contact' still reaches the owner-only seed-demo route; remove the door (phase 1 batch 1)"
+   },
+   {
+    "id": "FU-L-076",
+    "lane": "docs",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Scrub the production server address and owner email addresses from tracked files on main (DEPLOYMENT.md, deploy-prod.ps1 (move to an env var), render.yaml, a mockup); git history keeps them (owner told)"
+   },
+   {
+    "id": "FU-L-091",
+    "lane": "web",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Automations: updateCrossModuleWorkflow uses the wrong path prefix (/flow/ instead of /api/flows/), so every workflow save errors (RND-C rule E, live door)"
+   },
+   {
+    "id": "FU-STATUS-ALIAS-GUARDS",
+    "lane": "gate",
+    "priority": "P1",
+    "source": "follow-up",
+    "title": "Guards G-ALIAS-1 to 4 in next.mjs --check (every merged wave record's packets resolve, a closed row's plan ids read done, alias tokens unique and id-shaped, stale PARTIAL warned), and the gate side of OQ-ALIAS-02: docs-wave records carry kind: docs and the wave-record validator accepts it. status.mjs today only throws on a bad token on a row that aliases a plan id, and skips kind: docs records; no existing docs-wave record carries the field; and option E (record section 6, going forward): finish-squash.sh and compact.sh write a \"Packet: <plan id>\" trailer that commitEvidence reads from the body"
+   },
+   {
+    "id": "FU-L-002",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Preflight that checks the Production environment settings"
+   },
+   {
+    "id": "FU-L-004",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Pin actions/checkout by commit"
+   },
+   {
+    "id": "FU-L-009",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Dependabot moderate and low advisories (triage)"
+   },
+   {
+    "id": "FU-L-021",
+    "lane": "gate",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "socket.io-adapter 2.5.9 advisory follow-up"
+   },
+   {
+    "id": "FU-L-058",
+    "lane": "web",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "MOUNT-QUOTES follow-ups: repoint the bare ?tab=pipeline buttons; remove FinancePipeline and the unmounted payment-record modal (D-394, OQ-STATE-28, OQ-STATE-30)"
+   },
+   {
+    "id": "FU-L-059",
+    "lane": "both",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Rename continental-ops to trade-ops (option A of TENANT-NAMED-SURFACES.md), old routes and module key kept as aliases, business_events rows never rewritten (D-394, OQ-HB-13, D-388)"
+   },
+   {
+    "id": "FU-L-075",
+    "lane": "web",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Custom domain panel says custom domains come with the KeyFlow plan; the plan table has none (plan-table build)"
+   },
+   {
+    "id": "FU-L-083",
+    "lane": "web",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Tests for the save paths in invoices-panel, quotes-panel and the composer's invoice save, and an edit page load of 2.5 (DECIMALS-WEB review DEC-3)"
+   },
+   {
+    "id": "FU-L-085",
+    "lane": "web",
+    "priority": "P2",
+    "source": "follow-up",
+    "title": "Sign-up and login marketing panels promise 'AI Assistant: drafts replies' and 'Smart Analytics' while KEY is off for v1 (plan-table delta review NOTE-1)"
    }
   ]
  },
@@ -1185,6 +1094,6 @@
  "counts": {
   "in_flight_open": 22,
   "follow_ups_todo": 174,
-  "owner_open": 48
+  "owner_open": 31
  }
 }

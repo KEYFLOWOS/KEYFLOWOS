@@ -90,7 +90,6 @@ const NAMED_OWNER_CHECKS: ReadonlyArray<{
   { file: 'apps/server/src/modules/subscriptions/subscriptions.service.ts', name: 'assertPlanChangeAuthority', mode: 'helper' },
   { file: 'apps/server/src/modules/key-connector/key-connector.controller.ts', name: 'requireConnectorWriter', mode: 'membership-only' },
   { file: 'apps/server/src/modules/finance/accounting-period.service.ts', name: 'assertMayGate', mode: 'membership-only' },
-  { file: 'apps/server/src/modules/onboarding-concierge/demo-data-seeder.service.ts', name: 'resolveSeedOwner', mode: 'helper' },
   { file: 'apps/server/src/modules/ai/agent-trigger.service.ts', name: 'isBusinessOwner', mode: 'helper' },
   { file: 'apps/server/src/modules/key-cortex/key-cortex-planner.service.ts', name: 'isBusinessOwner', mode: 'helper' },
   { file: 'apps/server/src/modules/ai/plan-step-authority.ts', name: 'memberToolRunAuthority', mode: 'membership-only' },

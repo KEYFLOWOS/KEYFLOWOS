@@ -24,6 +24,77 @@ interface RawBodyRequest extends Request {
   rawBody?: Buffer;
 }
 
+interface OAuthTokenResponse {
+  access_token?: string;
+  refresh_token?: string;
+  expires_in?: number;
+  open_id?: string;
+  error?: { message?: string } | string;
+  error_description?: string;
+  message?: string;
+}
+
+interface MetaPageEntry {
+  id: string;
+  name?: string;
+  access_token: string;
+  tasks?: string[];
+  picture?: { data?: { url?: string } };
+}
+
+interface MetaPagesResponse {
+  data?: MetaPageEntry[];
+}
+
+interface MetaProfileResponse {
+  id?: string;
+  name?: string;
+  picture?: { data?: { url?: string } };
+  error?: { message?: string };
+}
+
+interface MetaIgAccountResponse {
+  instagram_business_account?: { id?: string };
+}
+
+interface MetaIgProfileResponse {
+  id?: string;
+  name?: string;
+  username?: string;
+  profile_picture_url?: string;
+}
+
+interface LinkedInProfileResponse {
+  sub?: string;
+  name?: string;
+  given_name?: string;
+  family_name?: string;
+  picture?: string;
+}
+
+interface TwitterProfileResponse {
+  data?: {
+    id?: string;
+    username?: string;
+    profile_image_url?: string;
+  };
+  errors?: Array<{ message?: string }>;
+}
+
+interface TikTokProfileResponse {
+  data?: {
+    user?: {
+      open_id?: string;
+      display_name?: string;
+      avatar_url?: string;
+    };
+  };
+  error?: {
+    code?: string;
+    message?: string;
+  };
+}
+
 @HiddenModuleWrites('social', 'content')
 @Controller('social')
 export class SocialController {
@@ -193,7 +264,7 @@ export class SocialController {
         responseBody: JSON.stringify(response),
       });
       return response;
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       const statusCode = err instanceof HttpException ? err.getStatus() : 500;
       await this.webhookLogger.log({
@@ -538,23 +609,24 @@ export class SocialController {
     const platformUpper = platform.toUpperCase();
 
     try {
-      let tokenData: any;
+      let tokenData: OAuthTokenResponse;
 
       switch (platformUpper) {
         case 'FACEBOOK':
         case 'INSTAGRAM': {
           const tokenUrl = `https://graph.facebook.com/v19.0/oauth/access_token?client_id=${creds.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&client_secret=${creds.clientSecret}&code=${body.code}`;
           const tokenRes = await fetch(tokenUrl);
-          tokenData = await tokenRes.json() as any;
+          tokenData = (await tokenRes.json()) as OAuthTokenResponse;
 
           if (tokenData.error) {
-            throw new Error(tokenData.error.message || 'Failed to exchange code');
+            const errMsg = typeof tokenData.error === 'object' ? tokenData.error.message : tokenData.error;
+            throw new Error(errMsg || 'Failed to exchange code');
           }
 
           if (platformUpper === 'FACEBOOK') {
             const pagesRes = await fetch(`https://graph.facebook.com/v19.0/me/accounts?fields=id,name,access_token,tasks,picture&access_token=${tokenData.access_token}`);
-            const pagesData = await pagesRes.json() as any;
-            const pages: any[] = Array.isArray(pagesData?.data) ? pagesData.data : [];
+            const pagesData = (await pagesRes.json()) as MetaPagesResponse;
+            const pages: MetaPageEntry[] = Array.isArray(pagesData?.data) ? pagesData.data : [];
 
             if (pages.length === 0) {
               throw new Error('No Facebook Pages found for this account. Make sure you are a Page admin and granted "Show a list of the Pages you manage".');
@@ -581,22 +653,22 @@ export class SocialController {
           }
 
           const profileRes = await fetch(`https://graph.facebook.com/v19.0/me?access_token=${tokenData.access_token}&fields=id,name,picture`);
-          const profile = await profileRes.json() as any;
+          const profile = (await profileRes.json()) as MetaProfileResponse;
 
           if (platformUpper === 'INSTAGRAM') {
             const pagesRes = await fetch(`https://graph.facebook.com/v19.0/me/accounts?fields=id,name,access_token&access_token=${tokenData.access_token}`);
-            const pagesData = await pagesRes.json() as any;
-            const pages: any[] = Array.isArray(pagesData?.data) ? pagesData.data : [];
+            const pagesData = (await pagesRes.json()) as MetaPagesResponse;
+            const pages: MetaPageEntry[] = Array.isArray(pagesData?.data) ? pagesData.data : [];
 
             const saved = [];
             for (const page of pages) {
               const igRes = await fetch(`https://graph.facebook.com/v19.0/${page.id}?fields=instagram_business_account&access_token=${page.access_token}`);
-              const igData = await igRes.json() as any;
+              const igData = (await igRes.json()) as MetaIgAccountResponse;
               const igAccountId = igData?.instagram_business_account?.id;
               if (!igAccountId) continue;
 
               const igProfileRes = await fetch(`https://graph.facebook.com/v19.0/${igAccountId}?fields=id,name,username,profile_picture_url&access_token=${page.access_token}`);
-              const igProfile = await igProfileRes.json() as any;
+              const igProfile = (await igProfileRes.json()) as MetaIgProfileResponse;
 
               const connection = await this.connections.upsertConnection(businessId, {
                 platform: 'INSTAGRAM',
@@ -620,7 +692,7 @@ export class SocialController {
             platformId: profile.id,
             accountName: profile.name,
             profilePicture: profile.picture?.data?.url,
-            token: tokenData.access_token,
+            token: tokenData.access_token ?? '',
             expiresAt: tokenData.expires_in ? new Date(Date.now() + tokenData.expires_in * 1000) : undefined,
             scopes: platformUpper === 'FACEBOOK' ? 'pages_manage_posts,pages_read_engagement' : 'instagram_basic,instagram_content_publish',
           });
@@ -639,7 +711,7 @@ export class SocialController {
               client_secret: creds.clientSecret,
             }).toString(),
           });
-          tokenData = await tokenRes.json() as any;
+          tokenData = (await tokenRes.json()) as OAuthTokenResponse;
 
           if (tokenData.error) {
             throw new Error(tokenData.error_description || 'Failed to exchange code');
@@ -648,14 +720,14 @@ export class SocialController {
           const profileRes = await fetch('https://api.linkedin.com/v2/userinfo', {
             headers: { 'Authorization': `Bearer ${tokenData.access_token}` },
           });
-          const profile = await profileRes.json() as any;
+          const profile = (await profileRes.json()) as LinkedInProfileResponse;
 
           const connection = await this.connections.upsertConnection(businessId, {
             platform: 'LINKEDIN',
             platformId: profile.sub ? `urn:li:person:${profile.sub}` : undefined,
             accountName: profile.name || `${profile.given_name || ''} ${profile.family_name || ''}`.trim(),
             profilePicture: profile.picture,
-            token: tokenData.access_token,
+            token: tokenData.access_token ?? '',
             refreshToken: tokenData.refresh_token,
             expiresAt: tokenData.expires_in ? new Date(Date.now() + tokenData.expires_in * 1000) : undefined,
             scopes: 'w_member_social',
@@ -680,7 +752,7 @@ export class SocialController {
               code_verifier: codeVerifier,
             }).toString(),
           });
-          tokenData = await tokenRes.json() as any;
+          tokenData = (await tokenRes.json()) as OAuthTokenResponse;
 
           if (tokenData.error) {
             throw new Error(tokenData.error_description || 'Failed to exchange code');
@@ -689,14 +761,14 @@ export class SocialController {
           const profileRes = await fetch('https://api.twitter.com/2/users/me', {
             headers: { 'Authorization': `Bearer ${tokenData.access_token}` },
           });
-          const twitterProfile = await profileRes.json() as any;
+          const twitterProfile = (await profileRes.json()) as TwitterProfileResponse;
 
           const connection = await this.connections.upsertConnection(businessId, {
             platform: 'TWITTER',
             platformId: twitterProfile.data?.id,
             accountName: twitterProfile.data?.username ? `@${twitterProfile.data.username}` : undefined,
             profilePicture: twitterProfile.data?.profile_image_url,
-            token: tokenData.access_token,
+            token: tokenData.access_token ?? '',
             refreshToken: tokenData.refresh_token,
             expiresAt: tokenData.expires_in ? new Date(Date.now() + tokenData.expires_in * 1000) : undefined,
             scopes: 'tweet.write tweet.read users.read',
@@ -716,7 +788,7 @@ export class SocialController {
               redirect_uri: redirectUri,
             }).toString(),
           });
-          tokenData = await tokenRes.json() as any;
+          tokenData = (await tokenRes.json()) as OAuthTokenResponse;
 
           if (tokenData.error || !tokenData.access_token) {
             throw new Error(tokenData.error_description || tokenData.message || 'Failed to exchange TikTok code');
@@ -725,7 +797,7 @@ export class SocialController {
           const profileRes = await fetch('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,avatar_url', {
             headers: { 'Authorization': `Bearer ${tokenData.access_token}` },
           });
-          const profileData = await profileRes.json() as any;
+          const profileData = (await profileRes.json()) as TikTokProfileResponse;
           const tiktokUser = profileData?.data?.user;
 
           const connection = await this.connections.upsertConnection(businessId, {
@@ -744,8 +816,8 @@ export class SocialController {
         default:
           throw new BadRequestException(`Unsupported platform: ${platform}`);
       }
-    } catch (err: any) {
-      return { success: false, error: (err as Error).message };
+    } catch (err: unknown) {
+      return { success: false, error: err instanceof Error ? err.message : String(err) };
     }
   }
 
@@ -780,13 +852,13 @@ export class SocialController {
       switch (platformUpper) {
         case 'FACEBOOK': {
           const res = await fetch(`https://graph.facebook.com/v19.0/me?access_token=${conn.token}&fields=id,name`);
-          const data = await res.json() as any;
+          const data = (await res.json()) as MetaProfileResponse;
           if (data.error) return { success: false, error: data.error.message, status: 'EXPIRED' };
           return { success: true, account: { id: data.id, name: data.name }, status: 'CONNECTED' };
         }
         case 'INSTAGRAM': {
           const res = await fetch(`https://graph.facebook.com/v19.0/me?access_token=${conn.token}&fields=id,name`);
-          const data = await res.json() as any;
+          const data = (await res.json()) as MetaProfileResponse;
           if (data.error) return { success: false, error: data.error.message, status: 'EXPIRED' };
           return { success: true, account: { id: data.id, name: data.name }, status: 'CONNECTED' };
         }
@@ -795,17 +867,17 @@ export class SocialController {
             headers: { 'Authorization': `Bearer ${conn.token}` },
           });
           if (!res.ok) {
-            const errText = await res.text();
+            await res.text();
             return { success: false, error: `LinkedIn API error: ${res.status}`, status: 'EXPIRED' };
           }
-          const data = await res.json() as any;
+          const data = (await res.json()) as LinkedInProfileResponse;
           return { success: true, account: { id: data.sub, name: data.name }, status: 'CONNECTED' };
         }
         case 'TWITTER': {
           const res = await fetch('https://api.twitter.com/2/users/me', {
             headers: { 'Authorization': `Bearer ${conn.token}` },
           });
-          const data = await res.json() as any;
+          const data = (await res.json()) as TwitterProfileResponse;
           if (data.errors || !data.data) return { success: false, error: data.errors?.[0]?.message || 'Invalid token', status: 'EXPIRED' };
           return { success: true, account: { id: data.data.id, name: `@${data.data.username}` }, status: 'CONNECTED' };
         }
@@ -813,7 +885,7 @@ export class SocialController {
           const res = await fetch('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name', {
             headers: { 'Authorization': `Bearer ${conn.token}` },
           });
-          const data = await res.json() as any;
+          const data = (await res.json()) as TikTokProfileResponse;
           if (data.error?.code !== 'ok' && data.error?.code) {
             return { success: false, error: data.error.message || 'Token invalid', status: 'EXPIRED' };
           }
@@ -823,8 +895,8 @@ export class SocialController {
         default:
           return { success: false, error: `Unsupported platform: ${platform}` };
       }
-    } catch (err: any) {
-      return { success: false, error: (err as Error).message, status: 'ERROR' };
+    } catch (err: unknown) {
+      return { success: false, error: err instanceof Error ? err.message : String(err), status: 'ERROR' };
     }
   }
 

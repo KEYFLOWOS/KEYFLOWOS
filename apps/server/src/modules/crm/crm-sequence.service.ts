@@ -96,6 +96,37 @@ function erf(x: number): number {
   return sign * y;
 }
 
+type SequenceRow = {
+  id: string;
+  businessId: string;
+  name: string;
+  description: string | null;
+  steps: Prisma.JsonValue;
+  graph: Prisma.JsonValue | null;
+  status: string;
+  createdAt: Date;
+  updatedAt: Date;
+  _count?: { enrollments: number };
+};
+
+type SequenceWithEnrollments = SequenceRow & {
+  enrollments: Array<{ metadata: Prisma.JsonValue | null }>;
+};
+
+type EnrollmentStepEventsMeta = {
+  stepEvents?: Record<
+    string,
+    {
+      variantId?: string | null;
+      sentAt?: string;
+      openedAt?: string;
+      clickedAt?: string;
+      repliedAt?: string;
+      convertedAt?: string;
+    }
+  >;
+};
+
 @Injectable()
 export class CrmSequenceService {
   constructor(
@@ -104,10 +135,10 @@ export class CrmSequenceService {
   ) {}
 
   private get db() {
-    return this.prisma.client as any;
+    return this.prisma.client;
   }
 
-  private toClientSequence(s: any) {
+  private toClientSequence(s: SequenceRow) {
     const graph = ensureGraph({ graph: s.graph, steps: s.steps });
     return {
       id: s.id,
@@ -132,7 +163,7 @@ export class CrmSequenceService {
       orderBy: { createdAt: 'desc' },
     });
 
-    return sequences.map((s: any) => this.toClientSequence(s));
+    return sequences.map((s) => this.toClientSequence(s));
   }
 
   private validateSteps(steps: unknown): void {
@@ -174,7 +205,7 @@ export class CrmSequenceService {
     }
     if (payload.steps !== undefined) {
       this.validateSteps(payload.steps);
-      const graph = legacyStepsToGraph(payload.steps as any);
+      const graph = legacyStepsToGraph(payload.steps);
       return { graph, steps: payload.steps };
     }
     return { graph: null, steps: undefined };
@@ -197,8 +228,8 @@ export class CrmSequenceService {
         businessId,
         name: data.name,
         description: data.description ?? null,
-        steps: steps as any,
-        graph: graph as any,
+        steps: steps as unknown as Prisma.InputJsonValue,
+        graph: graph as unknown as Prisma.InputJsonValue,
         status,
       },
     });
@@ -228,7 +259,7 @@ export class CrmSequenceService {
     const base = this.toClientSequence(sequence);
     return {
       ...base,
-      enrollments: sequence.enrollments.map((e: any) => ({
+      enrollments: sequence.enrollments.map((e) => ({
         id: e.id,
         contactId: e.contactId,
         contactName: [e.contact.firstName, e.contact.lastName].filter(Boolean).join(' ') || e.contact.email || 'Unknown',
@@ -253,20 +284,20 @@ export class CrmSequenceService {
       throw new HttpException('Sequence not found', HttpStatus.NOT_FOUND);
     }
 
-    const updateData: Record<string, unknown> = {};
+    const updateData: Prisma.CrmSequenceUpdateInput = {};
     if (data.name !== undefined) updateData.name = data.name;
     if (data.description !== undefined) updateData.description = data.description;
     const effectiveStatus = data.status ?? existing.status;
     if (data.graph !== undefined || data.steps !== undefined) {
       const { graph, steps } = this.resolveGraphAndSteps({ ...data, status: effectiveStatus });
-      if (graph !== null) updateData.graph = graph;
-      if (steps !== undefined) updateData.steps = steps;
+      if (graph !== null) updateData.graph = graph as unknown as Prisma.InputJsonValue;
+      if (steps !== undefined) updateData.steps = steps as unknown as Prisma.InputJsonValue;
     }
     if (data.status !== undefined) updateData.status = data.status;
 
     const updated = await this.db.crmSequence.update({
       where: { id },
-      data: updateData as any,
+      data: updateData,
     });
 
     return this.toClientSequence(updated);
@@ -336,7 +367,7 @@ export class CrmSequenceService {
         actorType: 'system',
         source: 'sequence',
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.warn('[CrmSequenceService] Failed to log event %s for contact %s:', String(type), String(contactId), err);
     }
   }
@@ -379,7 +410,7 @@ export class CrmSequenceService {
       select: { contactId: true },
     });
 
-    const alreadyEnrolled = new Set(existingEnrollments.map((e: any) => e.contactId));
+    const alreadyEnrolled = new Set(existingEnrollments.map((e) => e.contactId));
     const newContactIds = contactIds.filter((id) => !alreadyEnrolled.has(id));
 
     if (newContactIds.length === 0) {
@@ -399,7 +430,7 @@ export class CrmSequenceService {
             currentNodeId: startNodeId,
             status: 'active',
             nextStepAt,
-            metadata: { variantAssignments } as any,
+            metadata: { variantAssignments } as unknown as Prisma.InputJsonValue,
           },
         });
       }),
@@ -502,8 +533,8 @@ export class CrmSequenceService {
         businessId,
         name: `${existing.name} (Copy)`,
         description: existing.description,
-        steps: existing.steps as any,
-        graph: existing.graph as any,
+        steps: existing.steps as unknown as Prisma.InputJsonValue,
+        graph: (existing.graph ?? undefined) as Prisma.InputJsonValue | undefined,
         status: 'draft',
       },
     });
@@ -546,7 +577,7 @@ export class CrmSequenceService {
     return out;
   }
 
-  private buildSequenceReports(sequence: any): VariantStepReport[] {
+  private buildSequenceReports(sequence: SequenceWithEnrollments): VariantStepReport[] {
     const graph = ensureGraph({ graph: sequence.graph, steps: sequence.steps });
     const sendNodes = graph.nodes.filter((n: SequenceNode) => isSendNode(n));
     const reports: VariantStepReport[] = [];
@@ -569,7 +600,7 @@ export class CrmSequenceService {
       }
 
       for (const enr of sequence.enrollments) {
-        const meta = (enr.metadata ?? {}) as any;
+        const meta = (enr.metadata ?? {}) as EnrollmentStepEventsMeta;
         const stepEv = meta?.stepEvents?.[node.id];
         if (!stepEv) continue;
         const vid = stepEv.variantId ?? '__default__';
@@ -668,7 +699,10 @@ export class CrmSequenceService {
 
     await this.db.crmSequence.update({
       where: { id: sequenceId },
-      data: { graph: graph as any, steps: graphToLegacySteps(graph) as any },
+      data: {
+        graph: graph as unknown as Prisma.InputJsonValue,
+        steps: graphToLegacySteps(graph) as unknown as Prisma.InputJsonValue,
+      },
     });
 
     return { success: true, promotedVariantId: variantId, nodeId };

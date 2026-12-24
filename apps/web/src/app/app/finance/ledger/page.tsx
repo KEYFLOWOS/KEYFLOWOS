@@ -9,6 +9,7 @@ import { getStoredBusinessId } from "@/lib/workspace";
 import { fetchGeneralLedger, fetchChartOfAccounts, type ChartOfAccount, type GeneralLedgerRow } from "@/lib/api/finance";
 import { formatCurrency } from "@/lib/currency";
 import { formatDateSafe } from "@/lib/date-safe";
+import { MonteCarloRunwayPanel } from "./monte-carlo-runway-panel";
 
 /** V1-66 (SWP-FIN-LEDGER): the lines a page holds, sent to the server as `pageSize` (the parameter it reads). */
 const PAGE_SIZE = 25;
@@ -277,6 +278,8 @@ export default function GeneralLedgerPage() {
             </button>
           </div>
         </div>}
+
+        <MonteCarloRunwayPanel />
       </div>
     </UnifiedPageShell>
   );

@@ -203,7 +203,7 @@ export class GmailIngestionService {
 
           await this.keyInbox.addMessage(messageInput);
           ingested += 1;
-        } catch (err: any) {
+        } catch (err: unknown) {
           const message = err instanceof Error ? err.message : String(err);
           this.logger.warn(`Failed to ingest Gmail message ${ref.id} for ${businessId}: ${message}`);
           errors.push(`${ref.id}: ${message}`);
@@ -252,7 +252,7 @@ export class GmailIngestionService {
         errors,
         duration: Date.now() - start,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Gmail ingestion failed for ${businessId}: ${message}`);
 
@@ -425,7 +425,7 @@ export class GmailIngestionService {
           rawPayload: { ...message, connectedAccount, gmailThreadId: message.threadId },
           attachments: parsed.attachments as unknown as IngestionItemInput['attachments'],
         });
-      } catch (err: any) {
+      } catch (err: unknown) {
         const message = err instanceof Error ? err.message : String(err);
         this.logger.warn(`Failed to parse Gmail message ${ref.id} for ingestion input: ${message}`);
       }
@@ -454,7 +454,7 @@ export class GmailIngestionService {
     try {
       const refs = await this.listHistoryMessages(accessToken, lastHistoryId);
       return { refs, historyId: currentHistoryId };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
         `Gmail history sync failed, falling back to message list: ${err instanceof Error ? err.message : String(err)}`,
       );

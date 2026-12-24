@@ -99,14 +99,12 @@ export class FlowService {
     endOfDay.setDate(endOfDay.getDate() + 1);
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     const startOfLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-    const endOfLastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
     const startOfWeek = new Date(now);
     startOfWeek.setDate(now.getDate() - now.getDay());
     startOfWeek.setHours(0, 0, 0, 0);
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
     const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
-    const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
 
     const [
       contacts,
@@ -399,7 +397,39 @@ export class FlowService {
     };
   }
 
-  private buildPriorities(invoices: any[], bookings: any[], contacts: any[], socialPosts: any[], now: Date, thirtyDaysAgo: Date, sixtyDaysAgo: Date): PriorityItem[] {
+  private buildPriorities(
+    invoices: Array<{
+      id: string;
+      status: string;
+      dueDate?: Date | string | null;
+      invoiceNumber?: string | null;
+      total?: unknown;
+      currency?: string | null;
+      contact?: { displayName?: string | null; firstName?: string | null; lastName?: string | null; whatsappNumber?: string | null; phone?: string | null } | null;
+    }>,
+    bookings: Array<{
+      id: string;
+      status: string;
+      startTime: Date;
+      service: { name: string };
+      contact?: { displayName?: string | null; firstName?: string | null; lastName?: string | null; whatsappNumber?: string | null; phone?: string | null } | null;
+    }>,
+    contacts: Array<{
+      id: string;
+      status: string;
+      createdAt: Date | string;
+      displayName?: string | null;
+      firstName?: string | null;
+      lastName?: string | null;
+      email?: string | null;
+      phone?: string | null;
+      whatsappNumber?: string | null;
+    }>,
+    socialPosts: Array<{ status: string }>,
+    now: Date,
+    thirtyDaysAgo: Date,
+    _sixtyDaysAgo: Date,
+  ): PriorityItem[] {
     const items: PriorityItem[] = [];
 
     const overdueInvs = invoices.filter(i => i.status === 'OVERDUE' || (i.status === 'SENT' && i.dueDate && new Date(i.dueDate) < now));
@@ -415,7 +445,7 @@ export class FlowService {
         actionLabel: 'Send Reminder',
         actionHref: `/app/commerce?tab=invoices&highlight=${inv.id}`,
         amount: Number(inv.total),
-        currency: inv.currency,
+        currency: inv.currency ?? undefined,
         contactName,
         whatsappLink: phone ? this.buildWhatsAppLink(phone, `Hi ${contactName}, this is a friendly reminder about invoice #${inv.invoiceNumber} for $${Number(inv.total).toFixed(2)} ${inv.currency}. Please let us know if you have any questions.`) : undefined,
       });
@@ -452,7 +482,7 @@ export class FlowService {
         actionLabel: 'Follow Up',
         actionHref: `/app/commerce?tab=invoices&highlight=${inv.id}`,
         amount: Number(inv.total),
-        currency: inv.currency,
+        currency: inv.currency ?? undefined,
         contactName,
         whatsappLink: phone ? this.buildWhatsAppLink(phone, `Hi ${contactName}, hope you're well! Just following up on invoice #${inv.invoiceNumber}. Let me know if you need anything.`) : undefined,
       });
@@ -464,7 +494,7 @@ export class FlowService {
     staleLeads.forEach(c => {
       const name = c.displayName || `${c.firstName || ''} ${c.lastName || ''}`.trim() || c.email || 'Lead';
       const daysSince = Math.floor((now.getTime() - new Date(c.createdAt).getTime()) / (1000 * 60 * 60 * 24));
-      const phone = (c as any).whatsappNumber || c.phone;
+      const phone = c.whatsappNumber || c.phone;
       items.push({
         id: `stale-${c.id}`,
         type: 'stale_lead',
@@ -501,11 +531,16 @@ export class FlowService {
   }
 
   private buildRevenueInsights(
-    invoices: any[], allPaidInvoices: any[], contacts: any[], bookings: any[],
-    lastMonthInvoices: any[], monthlyRevenue: number, now: Date,
+    invoices: Array<{ total?: unknown }>,
+    allPaidInvoices: Array<{ total?: unknown; contactId?: string | null }>,
+    contacts: Array<{ status: string }>,
+    bookings: Array<{ status: string; service?: { name?: string | null; price?: unknown } | null }>,
+    lastMonthInvoices: Array<{ total?: unknown }>,
+    monthlyRevenue: number,
+    _now: Date,
   ): RevenueInsights {
-    const totalPaidRevenue = allPaidInvoices.reduce((sum: number, i: any) => sum + Number(i.total), 0);
-    const uniquePaidClients = new Set(allPaidInvoices.map((i: any) => i.contactId).filter(Boolean));
+    const totalPaidRevenue = allPaidInvoices.reduce((sum, i) => sum + Number(i.total), 0);
+    const uniquePaidClients = new Set(allPaidInvoices.map((i) => i.contactId).filter((id): id is string => Boolean(id)));
     const avgClientSpend = uniquePaidClients.size > 0 ? totalPaidRevenue / uniquePaidClients.size : 0;
 
     const serviceRevenue: Record<string, { name: string; revenue: number; count: number }> = {};
@@ -525,7 +560,7 @@ export class FlowService {
 
     const repeatClientIds = new Set<string>();
     const clientInvoiceCounts: Record<string, number> = {};
-    allPaidInvoices.forEach((inv: any) => {
+    allPaidInvoices.forEach((inv) => {
       if (inv.contactId) {
         clientInvoiceCounts[inv.contactId] = (clientInvoiceCounts[inv.contactId] || 0) + 1;
         if (clientInvoiceCounts[inv.contactId] > 1) repeatClientIds.add(inv.contactId);
@@ -534,7 +569,7 @@ export class FlowService {
     const repeatClients = repeatClientIds.size;
     const clientRetentionRate = uniquePaidClients.size > 0 ? (repeatClients / uniquePaidClients.size) * 100 : 0;
 
-    const lastMonthRevenue = lastMonthInvoices.reduce((sum: number, i: any) => sum + Number(i.total), 0);
+    const lastMonthRevenue = lastMonthInvoices.reduce((sum, i) => sum + Number(i.total), 0);
     const revenueGrowth = lastMonthRevenue > 0 ? ((monthlyRevenue - lastMonthRevenue) / lastMonthRevenue) * 100 : 0;
 
     const avgInvoiceValue = allPaidInvoices.length > 0 ? totalPaidRevenue / allPaidInvoices.length : 0;

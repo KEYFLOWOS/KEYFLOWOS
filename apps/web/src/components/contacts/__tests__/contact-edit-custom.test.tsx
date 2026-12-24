@@ -141,23 +141,28 @@ describe("(b2) repair round: the Shopify keys are the server's; birthday is the 
     }
   });
 
-  it("RED-BEFORE (repair): a stored birthday is a free field the member sees", () => {
+  it("D-409 (FU-CONTACT-BIRTHDAY-FIELD): a stored birthday loads into the form's dedicated birthday field, not free customFields", () => {
     const { initialValues } = openContactEdit(stored({ birthday: "1990-04-12", isFavorite: true }), null);
-    expect(initialValues.customFields).toEqual([{ key: "birthday", value: "1990-04-12" }]);
+    expect(initialValues.birthday).toBe("1990-04-12");
+    expect(initialValues.customFields).toEqual([]);
   });
 
-  it("RED-BEFORE (repair): a member may name a field birthday, and it is sent as typed", () => {
-    expect(contactEdit.customFieldKeyRefusal("birthday")).toBeNull();
+  it("D-409 (FU-CONTACT-BIRTHDAY-FIELD): free custom fields refuse the name 'birthday'; setting the birthday field writes custom.birthday", () => {
+    expect(contactEdit.customFieldKeyRefusal("birthday")).toBe(contactEdit.CUSTOM_KEY_REFUSAL);
     const edit = openContactEdit(stored({ isFavorite: true }), null);
-    const customFields = [{ key: "birthday", value: "1990-04-12" }];
-    expect(contactUpdateOf(edit, { ...edit.initialValues, customFields })).toEqual({ custom: { birthday: "1990-04-12", isFavorite: true } });
+    expect(contactUpdateOf(edit, { ...edit.initialValues, birthday: "1990-04-12" })).toEqual({
+      custom: { birthday: "1990-04-12", isFavorite: true },
+    });
   });
 
-  it("RED-BEFORE (repair): an edited birthday is sent; an untouched one keeps its value and type beside another change", () => {
+  it("D-409 (FU-CONTACT-BIRTHDAY-FIELD): an edited birthday is sent; an untouched legacy numeric birthday keeps its value and type beside another change", () => {
     const edit = openContactEdit(stored({ birthday: "1990-04-12" }), null);
-    expect(contactUpdateOf(edit, { ...edit.initialValues, customFields: [{ key: "birthday", value: "1990-04-21" }] })).toEqual({ custom: { birthday: "1990-04-21" } });
+    expect(contactUpdateOf(edit, { ...edit.initialValues, birthday: "1990-04-21" })).toEqual({
+      custom: { birthday: "1990-04-21" },
+    });
     const numeric = openContactEdit(stored({ birthday: 19900412 }), null);
-    expect(numeric.initialValues.customFields).toEqual([{ key: "birthday", value: "19900412" }]);
+    expect(numeric.initialValues.birthday).toBe("19900412");
+    expect(numeric.initialValues.customFields).toEqual([]);
     expect(contactUpdateOf(numeric, { ...numeric.initialValues, linkedinUrl: "https://example.test/in/tessa" })).toEqual({
       custom: { birthday: 19900412, linkedinUrl: "https://example.test/in/tessa" },
     });

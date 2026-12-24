@@ -911,11 +911,18 @@ describe('R0-13f: the approval siblings of pending-for-me are bound to the path 
     const listener = (event: string | string[]) => { emitted.push(String(event)); };
     emitter.onAny(listener);
     try {
-      // bizA's request waiting on the approver (a member of both tenants), who
-      // also requested it, so every verb's own actor check would pass.
+      // bizA's request waiting on the approver (a member of both tenants).
+      // Per D-414 (OQ-E4-01) and owner ruling D-415 (#273#issuecomment-7922216420),
+      // self-approval is blocked fail-closed in every policy state, so approve/reject/
+      // delegate/escalate use a distinct requester (ID.owner) and approver (ID.approver),
+      // while cancel uses a separate request authored by ID.approver so every verb's
+      // own actor check would pass if tenant binding were absent.
       const foreign = `${P}ar_x_foreign`;
-      await seedApproval({ id: foreign, businessId: ID.bizA, requesterId: ID.approver, steps: [{ approverId: ID.approver }] });
+      const foreignCancel = `${P}ar_x_foreign_cancel`;
+      await seedApproval({ id: foreign, businessId: ID.bizA, requesterId: ID.owner, steps: [{ approverId: ID.approver }] });
+      await seedApproval({ id: foreignCancel, businessId: ID.bizA, requesterId: ID.approver, steps: [{ approverId: ID.owner }] });
       const foreignBefore = await approvalState(foreign);
+      const foreignCancelBefore = await approvalState(foreignCancel);
       const verbs = ['getById', 'approve', 'reject', 'delegate', 'cancel', 'escalate'] as const;
       // The approver through bizB, and bizB's owner (no bizA membership,
       // getById and escalate need no actor of the request).
@@ -924,18 +931,21 @@ describe('R0-13f: the approval siblings of pending-for-me are bound to the path 
         [ID.outsider, ['getById', 'escalate'] as const],
       ] as const) {
         const refusedCalls = perRequest(foreign, ID.bizB, actor);
+        const refusedCancelCalls = perRequest(foreignCancel, ID.bizB, actor);
         const absentCalls = perRequest(UNKNOWN, ID.bizB, actor);
         for (const verb of names) {
-          const refused = await refusedCalls[verb]();
+          const targetId = verb === 'cancel' ? foreignCancel : foreign;
+          const refused = await (verb === 'cancel' ? refusedCancelCalls : refusedCalls)[verb]();
           const absent = await absentCalls[verb]();
           expect(refused.status, `${actor} ${verb} ${refused.text}`).toBe(404);
           expect(refused.body, `${actor} ${verb}`).toMatchObject({ statusCode: 404, message: 'Approval request not found' });
-          expect(normalisedError(refused).split(foreign).join(UNKNOWN), `${actor} ${verb}`).toBe(normalisedError(absent));
-          expect(refused.text, `${actor} ${verb}`).not.toContain(`${foreign} title`);
+          expect(normalisedError(refused).split(targetId).join(UNKNOWN), `${actor} ${verb}`).toBe(normalisedError(absent));
+          expect(refused.text, `${actor} ${verb}`).not.toContain(`${targetId} title`);
           expect(refused.text, `${actor} ${verb}`).not.toContain(ID.bizA);
         }
       }
       expect(await approvalState(foreign)).toEqual(foreignBefore);
+      expect(await approvalState(foreignCancel)).toEqual(foreignCancelBefore);
       expect(emitted).toEqual([]);
 
       // Through bizA, the request's own business, each verb still runs.
@@ -955,7 +965,9 @@ describe('R0-13f: the approval siblings of pending-for-me are bound to the path 
       ];
       for (const [verb, status, shape] of verbsOwn) {
         const id = `${P}ar_x_own_${verb}`;
-        await seedApproval({ id, businessId: ID.bizA, requesterId: ID.approver, steps: [{ approverId: ID.approver }] });
+        const requesterId = verb === 'cancel' ? ID.approver : ID.owner;
+        const approverId = verb === 'cancel' ? ID.owner : ID.approver;
+        await seedApproval({ id, businessId: ID.bizA, requesterId, steps: [{ approverId }] });
         const res = await perRequest(id, ID.bizA, ID.approver)[verb]();
         expect(res.status, `${verb} ${res.text}`).toBe(status);
         expect(res.body, verb).toMatchObject({ id, ...shape });

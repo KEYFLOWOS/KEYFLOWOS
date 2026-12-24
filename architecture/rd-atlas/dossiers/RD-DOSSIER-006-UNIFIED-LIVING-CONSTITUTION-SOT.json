@@ -1,0 +1,206 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-006-UNIFIED-LIVING-CONSTITUTION-SOT",
+  "title": "Wave G: Unified Single Growing Source-of-Truth Living Constitution, Compiled Front-Door Sync & Iron-Clad R&D Trigger Wiring",
+  "createdUtc": "2026-12-22T19:57:00Z",
+  "anchorCommit": "658da481b5db3600a8a90194437ddd1849744b82",
+  "evidenceTier": "T2",
+  "l0Reality": {
+    "summary": "Live L0 codebase audit at origin/main@658da481b5 verified that Waves A-C are real and enforced (563 clauses in CONSTITUTION-EVIDENCE-REGISTRY.json, 348/348 ENFORCED_IN_CODE with 0 paper-green citations, SHA-256 compiler manifest, trusted-base Constitutional Governance Gate), and PR #960 (Waves D-F) adds HMAC-SHA256 runtime probes and McpGovernanceService. However, 5 concrete discontinuities prevent the Living Constitution from being THE single growing source of truth: (1) Dual in-repo ledgers — compile-constitution.mjs compiles only CONSTITUTION-EVIDENCE-REGISTRY.json, POLICY-PACK.json, and ONTOLOGY.json, ignoring answered D-xxx owner rulings in docs/reconstruction/WORK-LEDGER.json (171 owner_queue entries: 123 answered, 48 open prior to PR #998 D-414); (2) Unsynced compiled front doors — platform-projections.json declares that Codex reads 'AGENTS.md compiled constitutional block' and Claude Code reads 'CLAUDE.md compiled constitutional block', yet live grep confirms AGENTS.md (237L) and CLAUDE.md (105L) contain 0 references to compile-constitution.mjs, manifest.sha256.json, or RD-GATE-01/validate-rd-dossier.mjs (and CANONICAL-STATE.md omits RD-GATE-01); (3) External platform split-brain — ChatGPT Space and Claude Web operate on manually copied prose with no fail-closed manifestSha256 handshake verifying they loaded the current compiled constitution; (4) Executive ledger lag — architecture/ENFORCEMENT-AND-RD-LEDGER.json remains manually stamped at 2026-12-17 (commit 31c1ce2af) despite audit-enforcement-truth.mjs running live on every PR; (5) Disconnected dual R&D pipelines — RD-GATE-01 (architecture/rd-atlas/dossiers/*.json, 10 mechanical rules) and gap R&D (docs/reconstruction/rnd/*.md, D-398) are not cross-indexed or triggered from AGENTS.md/CLAUDE.md.",
+    "checkedPaths": [
+      "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
+      "packages/shared/constitution/POLICY-PACK.json",
+      "packages/shared/constitution/ONTOLOGY.json",
+      "packages/shared/constitution/generated/platform-projections.json",
+      "packages/shared/constitution/generated/manifest.sha256.json",
+      "scripts/constitution/compile-constitution.mjs",
+      "scripts/ci/constitutional-compiler.spec.mjs",
+      "scripts/ci/audit-enforcement-truth.mjs",
+      "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
+      "architecture/CANONICAL-STATE.md",
+      "docs/reconstruction/WORK-LEDGER.json",
+      "docs/reconstruction/rnd/README.md",
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/agent-memory/tests/rd-process-enforcement.spec.mjs",
+      ".github/workflows/constitutional-governance-gate.yml",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E03", "E07", "E09", "E10"],
+    "ontologyConceptsChecked": ["Constitution", "LivingMemory", "Ontology", "Governance", "AuditEvidence"],
+    "existingSeamsEvaluated": [
+      "scripts/constitution/compile-constitution.mjs (already compiles 3 canonical JSON sources into 6 platform projections + manifest.sha256.json; extend to ingest WORK-LEDGER.json answered D-xxx rulings and sync bounded compiled blocks into AGENTS.md, CLAUDE.md, and CANONICAL-STATE.md)",
+      "scripts/ci/constitutional-compiler.spec.mjs (already enforces zero-drift byte equality on packages/shared/constitution/generated/; extend to assert zero-drift compiled markers inside AGENTS.md & CLAUDE.md and WORK-LEDGER D-xxx coverage)",
+      "scripts/ci/audit-enforcement-truth.mjs (already computes live 563-clause and Multi-Lens T0-T8 metrics; extend with --check-ledger freshness guard against architecture/ENFORCEMENT-AND-RD-LEDGER.json)",
+      "PR #960 McpGovernanceService + evidence-validator.ts (Waves D-F already own HMAC-SHA256 runtime probes and MCP governance; Wave G reuses McpGovernanceService as the single manifestSha256 handshake seam rather than adding a second MCP auth layer)",
+      "scripts/rd/validate-rd-dossier.mjs + docs/reconstruction/rnd/README.md (already enforce RD-R01..RD-R10 and D-398 respectively; unify discovery via AGENTS.md/CLAUDE.md front-door routing instead of inventing a third R&D framework)"
+    ],
+    "reuseDecision": "Extend existing compile-constitution.mjs, constitutional-compiler.spec.mjs, audit-enforcement-truth.mjs, AGENTS.md/CLAUDE.md bounded markers, and PR #960's McpGovernanceService seam with zero new third-party dependencies (D-403) and zero duplication of Waves A-F."
+  },
+  "primarySources": [
+    {
+      "id": "WG-S1",
+      "citation": "Kleppmann (2017), Designing Data-Intensive Applications — Single Source of Truth and Derived Data Systems (Ch. 11-12)",
+      "identifier": "isbn:978-1449373320",
+      "evidenceTier": 5,
+      "license": "Reference book (principles verified against compiler architecture)",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "WG-S2",
+      "citation": "OpenSSF SLSA v1.0 Specification — Verifiable Provenance, Content Digests and Hermetic Build Attestations",
+      "identifier": "https://slsa.dev/spec/v1.0/",
+      "evidenceTier": 1,
+      "license": "Apache-2.0",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "WG-S3",
+      "citation": "NIST SP 800-204D (2024), Strategies for the Integration of Software Supply Chain Security in DevSecOps CI/CD Pipelines",
+      "identifier": "https://csrc.nist.gov/pubs/sp/800/204/d/final",
+      "evidenceTier": 1,
+      "license": "Public Domain (NIST)",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "WG-S4",
+      "citation": "Open Policy Agent (OPA) Policy-as-Code Architecture & Rego Decoupled Policy Evaluation Model",
+      "identifier": "https://www.openpolicyagent.org/docs/latest/philosophy/",
+      "evidenceTier": 2,
+      "license": "Apache-2.0",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "WG-S5",
+      "citation": "RFC 8785 — JSON Canonicalization Scheme (JCS) for Deterministic Cryptographic Hashing of JSON Policy Artifacts",
+      "identifier": "https://www.rfc-editor.org/rfc/rfc8785",
+      "evidenceTier": 1,
+      "license": "IETF Trust Legal Provisions",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_LOCALLY",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Keep editing ChatGPT Space prose, WORK-LEDGER.json D-xxx rulings, AGENTS.md, CLAUDE.md, and CONSTITUTION-EVIDENCE-REGISTRY.json manually in separate PRs and periodically copy-paste generated markdown into external chat projects.",
+      "whyInsufficient": "Manual transcription guarantees multi-platform split-brain within days: new D-4xx rulings silently bypass the Constitutional Compiler, AGENTS.md and CLAUDE.md drift out of sync with platform-projections.json, agents miss RD-GATE-01 when asked to R&D, and external ChatGPT/Claude sessions act on stale law with zero cryptographic verification."
+    },
+    "h2Frontier": "Single-writer Git-authoritative Policy-as-Code compilation (Kleppmann derived-state model + SLSA content-addressed SHA-256 attestations) where every ruling, agent front door, and external MCP session consumes deterministic projections cryptographically bound to one canonical manifest digest.",
+    "h3KeyflowSynthesis": "Promote packages/shared/constitution/ + WORK-LEDGER.json answered D-xxx rulings into a single deterministic compiler graph (Wave G): (G1) extend compile-constitution.mjs with a D-xxx ruling ingestor & coverage check so no answered owner ruling in WORK-LEDGER.json can be unmapped; (G2) auto-sync SHA-256-fenced constitutional + RD-GATE-01 blocks directly into AGENTS.md, CLAUDE.md, and architecture/CANONICAL-STATE.md with zero-drift CI gating; (G3) bind manifestSha256 freshness handshake into PR #960's McpGovernanceService so ChatGPT/Claude/Antigravity external sessions fail closed on stale constitution digests; (G4) auto-verify ENFORCEMENT-AND-RD-LEDGER.json freshness in CI without causing PR merge-conflict storms; (G5) unify RD-GATE-01 dossiers and D-398 rnd/*.md records under one canonical R&D index and trigger rule."
+  },
+  "layeredAssessment": {
+    "L0": "Verified at origin/main@658da481b5: 563 clauses compiled (348 code, 57 orchestration, 107 directive, 20 human, 17 post-V1, 14 superseded), 171 WORK-LEDGER owner_queue entries unbridged, 0 constitution/RD-GATE-01 compiled blocks in AGENTS.md/CLAUDE.md, 5-day lag on ENFORCEMENT-AND-RD-LEDGER.json, and Waves D-F open in PR #960.",
+    "L1": "Deterministic Node 22 ESM extensions to compile-constitution.mjs, constitutional-compiler.spec.mjs, audit-enforcement-truth.mjs, and McpGovernanceService header/digest validation (zero new npm packages).",
+    "L2": "Applies Kleppmann single-derived-truth, SLSA v1.0 digest attestations, RFC 8785 deterministic JSON canonicalization, NIST SP 800-204D pipeline integrity, and OPA decoupled policy compilation.",
+    "L3": "Couples constitutional governance directly to every agent's boot sequence (AGENTS.md/CLAUDE.md), every external MCP session (ChatGPT/Claude/Antigravity), every owner ruling (D-xxx), and every R&D request (RD-GATE-01).",
+    "L4": "Sequenced into 4 small, disjoint packets after PR #998 (D-414) and PR #960 (Waves D-F) merge: WG-01 (Front-Door Compiled Blocks + RD-GATE-01 Trigger in AGENTS.md/CLAUDE.md/CANONICAL-STATE.md), WG-02 (WORK-LEDGER D-xxx Ruling Bridge in compile-constitution.mjs), WG-03 (MCP manifestSha256 Handshake on McpGovernanceService), WG-04 (Post-Merge Freshness Guard for ENFORCEMENT-AND-RD-LEDGER.json + Unified R&D Index).",
+    "L5": "Enforces zero drift between registry, WORK-LEDGER D-xxx rulings, AGENTS.md/CLAUDE.md front doors, and external MCP clients; preserves trusted-base referee separation in constitutional-governance-gate.yml and D-239/D-240 human deploy boundary.",
+    "L6": "Eliminates split-brain across humans, ChatGPT, Claude, Antigravity, Codex, and KEY so one merged PR atomically grows the Constitution, every agent's instructions, and every runtime/CI guard simultaneously."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADAPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Treating external ChatGPT Space prose as a bidirectional writable master that auto-commits to GitHub",
+      "reason": "Violates Git auditability, trusted-base CI verification (constitutional-governance-gate.yml), and BAN-004 (no self-modification without independent review). ChatGPT Space MUST be a read-only projection fed from origin/main's manifest.sha256.json."
+    },
+    {
+      "option": "Rewriting architecture/ENFORCEMENT-AND-RD-LEDGER.json inside every feature PR",
+      "reason": "Creates chronic merge conflicts across 40+ concurrent PRs (same anti-pattern rejected in RD-DOSSIER-002 for binary xlsx). Instead, audit-enforcement-truth.mjs gates live invariants on every PR while a scheduled/post-merge ledger refresh or bounded-staleness check keeps the summary current without blocking feature merges."
+    },
+    {
+      "option": "Forcing all 158 human-judgment and 27 probabilistic clauses into brittle regex CI rules",
+      "reason": "Creates false-green theater and breaks constitutional honesty. The existing enforceabilityPartition in platform-projections.json correctly segregates deterministic, probabilistic, and human-judgment clauses; Wave G preserves that boundary while tightening linkage and provenance."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": {
+      "passed": true,
+      "rationale": "Closes the exact 5 L0 gaps between having a compiled constitution in packages/shared/constitution/ and making it THE single growing source of truth consumed by every agent, ruling ledger, and R&D workflow."
+    },
+    "invariantPreserving": {
+      "passed": true,
+      "rationale": "Preserves LC-D40a (zero LLM in compilation/gating), D-331 (no fake greens), D-403 (zero new deps), D-239/D-240 (human-only deploy), and trusted-base referee execution in constitutional-governance-gate.yml."
+    },
+    "explainable": {
+      "passed": true,
+      "rationale": "Every compiled block carries explicit source SHA-256 digests, ruling IDs (D-xxx), and human-readable markdown projections inspectable via git diff."
+    },
+    "bounded": {
+      "passed": true,
+      "rationale": "Decomposed into 4 disjoint sub-packets (WG-01..WG-04), each touching <= 8 files and sequenced cleanly after #998 and #960."
+    },
+    "recoverable": {
+      "passed": true,
+      "rationale": "All compiled blocks and JSON projections are pure deterministic functions of Git-versioned source files and revert cleanly via git revert."
+    },
+    "measurable": {
+      "passed": true,
+      "rationale": "Falsifiable targets: 100% of answered WORK-LEDGER D-xxx rulings mapped or explicitly classified (0 unmapped), 0 byte-drift across AGENTS.md/CLAUDE.md/generated projections, 100% rejection of stale manifestSha256 on McpGovernanceService, and 100% of R&D triggers routed to RD-GATE-01."
+    },
+    "composable": {
+      "passed": true,
+      "rationale": "Builds directly on Waves A-C (compile-constitution.mjs), Waves D-F (PR #960 McpGovernanceService), RD-GATE-01 (validate-rd-dossier.mjs), and D-398 (docs/reconstruction/rnd/)."
+    },
+    "reversible": {
+      "passed": true,
+      "rationale": "Each Wave G packet is independently revertible without DB migrations or runtime downtime."
+    }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic Node 22 ESM compilation, SHA-256 digest verification, fenced markdown block synchronization, JSON ruling crosswalk checking, and HTTP/MCP header digest matching (llmCalls = 0).",
+    "llmEscalationCondition": "NONE — drafting human prose for new owner rulings remains human/agent-authored during PR authoring, never inside the compiler, CI gate, or MCP enforcement path.",
+    "invariants": [
+      "Every answered owner ruling (D-xxx) in docs/reconstruction/WORK-LEDGER.json is either bound to >= 1 clause in CONSTITUTION-EVIDENCE-REGISTRY.json or explicitly classified in a machine-checked ruling disposition map (0 silent unmapped rulings).",
+      "Bounded compiled constitutional & RD-GATE-01 blocks inside AGENTS.md, CLAUDE.md, and architecture/CANONICAL-STATE.md are byte-identical to compile-constitution.mjs output (0 drift).",
+      "McpGovernanceService rejects any external agent session presenting a missing or stale constitution manifestSha256 relative to packages/shared/constitution/generated/manifest.sha256.json (fail-closed).",
+      "Every R&D request routed through AGENTS.md / CLAUDE.md executes RD-GATE-01 (node scripts/rd/validate-rd-dossier.mjs) for architectural R&D or D-398 (docs/reconstruction/rnd/) for gap R&D, cross-indexed with zero orphans."
+    ],
+    "failureModes": [
+      "Concurrent PRs updating AGENTS.md or CLAUDE.md colliding during WG-01 (mitigated by fenced marker regions updated only when constitution sources change, never on ordinary feature PRs).",
+      "External ChatGPT/Claude Web clients unable to pass custom HTTP headers on static web chat (mitigated by surfacing manifestSha256 in the MCP handshake tool response + session bootstrap check rather than relying solely on custom transport headers).",
+      "Legacy answered OQs in WORK-LEDGER.json predating CONSTITUTION-EVIDENCE-REGISTRY.json v2 causing initial check failure (mitigated by explicit one-time baseline crosswalk audit classifying each historical D-xxx ruling honestly as CODE_LAW, PROCESS_DIRECTIVE, or PRODUCT_SCOPE)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-WG-01",
+      "attackOrMutation": "Tamper with a single rule or remove the RD-GATE-01 trigger inside AGENTS.md or CLAUDE.md compiled block without updating canonical JSON sources",
+      "expectedFailure": "constitutional-compiler.spec.mjs fails closed with CONSTITUTIONAL_FRONTDOOR_DRIFT naming the exact drifted file and SHA-256 mismatch"
+    },
+    {
+      "id": "NC-WG-02",
+      "attackOrMutation": "Add a new answered owner_queue ruling D-999 to synthetic WORK-LEDGER.json without registering it in CONSTITUTION-EVIDENCE-REGISTRY.json or the ruling disposition map",
+      "expectedFailure": "compile-constitution.mjs --check fails closed with UNMAPPED_OWNER_RULING: D-999"
+    },
+    {
+      "id": "NC-WG-03",
+      "attackOrMutation": "Invoke a governed MCP write tool on McpGovernanceService presenting an outdated or forged constitution manifestSha256 digest",
+      "expectedFailure": "McpGovernanceService denies execution fail-closed with CONSTITUTION_DIGEST_STALE and returns the required canonical manifestSha256"
+    }
+  ],
+  "codePaths": [],
+  "ciGatePaths": [],
+  "negativeControlTestPaths": [],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/agent-memory/tests/rd-process-enforcement.spec.mjs"
+    ]
+  }
+}

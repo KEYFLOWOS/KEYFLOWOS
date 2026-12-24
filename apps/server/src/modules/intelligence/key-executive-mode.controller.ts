@@ -22,6 +22,7 @@ export class KeyExecutiveModeController {
     @Param('mode') mode: string,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
+    // FU-GENOME-EVOLUTION-SURFACES (D-238): the request's reader (see BusinessIntelligenceController.executiveBrief).
     const reader = req?.user?.id ? { id: req.user.id, role: req.user.role } : null;
     return this.modes.generateModeBrief(businessId, mode, reader);
   }

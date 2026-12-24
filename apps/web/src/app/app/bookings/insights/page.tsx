@@ -16,6 +16,7 @@ import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { BarChart3 } from "lucide-react";
 import { ListPageSkeleton } from "@/components/ui/skeleton";
 import BookingsInsightsTab from "./bookings-insights-tab";
+import { BookingLifecycleVerifierPanel } from "./booking-lifecycle-verifier-panel";
 
 export default function BookingsInsightsPage() {
   const [businessId] = useState<string | null>(() => getStoredBusinessId());
@@ -55,7 +56,7 @@ export default function BookingsInsightsPage() {
     <WorkspaceShell
       icon={BarChart3}
       title="Bookings Insights"
-      subtitle="Performance trends, utilization, and AI insights from your bookings."
+      subtitle="Performance trends, utilization, and deterministic lifecycle insights from your bookings."
     >
       <BookingsInsightsTab
         bookings={bookings}
@@ -63,6 +64,7 @@ export default function BookingsInsightsPage() {
         stats={stats}
         scheduleHealth={scheduleHealth}
       />
+      <BookingLifecycleVerifierPanel bookings={bookings} />
     </WorkspaceShell>
   );
 }

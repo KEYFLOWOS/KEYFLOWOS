@@ -208,6 +208,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { raceBudget } from './helpers/pg-lock-probe.js';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -876,24 +877,22 @@ describe('V1-44 review: who may apply, the DRAFT-only delete, the void actor, co
     await expectBalanced(ID.biz);
   });
 
-  it('CN-14 SEC-V44-2: a DELETE that read DRAFT and then waited on an apply holding the note row does not delete the APPLIED note (400); its posting stays and it can still be voided', async () => {
-    const inv = await seedInvoice('delrace', 'SENT');
-    const note = await createNote(inv, 30);
-
-    /** Backends of this database waiting on a lock in a statement on credit_notes. */
-    const lockWaiters = async (): Promise<number> => {
+  /** Backends of this database waiting on a lock in a statement on credit_notes. */
+  async function waitForCreditNoteLockWaiters(n: number): Promise<void> {
+    const deadline = Date.now() + 15_000;
+    for (;;) {
       const rows: Array<{ n: number }> = await db.$queryRawUnsafe(
         `SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND position('credit_notes' in query) > 0`,
       );
-      return rows[0]?.n ?? 0;
-    };
-    const until = async (n: number) => {
-      const deadline = Date.now() + 15_000;
-      while ((await lockWaiters()) < n) {
-        if (Date.now() > deadline) throw new Error(`fewer than ${n} credit_notes lock waiters after 15s`);
-        await new Promise((r) => setTimeout(r, 25));
-      }
-    };
+      if ((rows[0]?.n ?? 0) >= n) return;
+      if (Date.now() > deadline) throw new Error(`fewer than ${n} credit_notes lock waiters after 15s`);
+      await new Promise((r) => setTimeout(r, 25));
+    }
+  }
+
+  it('CN-14 SEC-V44-2: a DELETE that read DRAFT and then waited on an apply holding the note row does not delete the APPLIED note (400); its posting stays and it can still be voided', async () => {
+    const inv = await seedInvoice('delrace', 'SENT');
+    const note = await createNote(inv, 30);
 
     // Hold the note's row so the interleaving is forced, not timed: apply claims it first
     // (DRAFT -> APPLIED, uncommitted), the DELETE has already read DRAFT and queues behind it.
@@ -910,12 +909,17 @@ describe('V1-44 review: who may apply, the DRAFT-only delete, the void actor, co
       { timeout: 60_000, maxWait: 10_000 },
     );
     await heldP;
-    const applyP = applyNote(note.id).then((r) => r);
-    await until(1);
-    const deleteP = api('delete', `/${note.id}`).then((r) => r);
-    await until(2);
-    release();
-    await holder;
+    let applyP!: Promise<any>;
+    let deleteP!: Promise<any>;
+    try {
+      applyP = applyNote(note.id).then((r) => r);
+      await waitForCreditNoteLockWaiters(1);
+      deleteP = api('delete', `/${note.id}`).then((r) => r);
+      await waitForCreditNoteLockWaiters(2);
+    } finally {
+      release();
+      await holder;
+    }
     const [applied, deleted] = await Promise.all([applyP, deleteP]);
 
     expect(applied.status, JSON.stringify(applied.body)).toBe(201);
@@ -936,7 +940,7 @@ describe('V1-44 review: who may apply, the DRAFT-only delete, the void actor, co
     expect(gone.status, JSON.stringify(gone.body)).toBe(200);
     expect(await noteRow(draft.id)).toBeNull();
     await expectBalanced(ID.biz);
-  });
+  }, raceBudget({ waits: 2, barrierMs: 15_000, maxWaitMs: 10_000 }));
 
   it('CN-15 SEC-V44-5 (service half): a void that names its member records that member on the reversal', async () => {
     const inv = await seedInvoice('voidactor', 'SENT');

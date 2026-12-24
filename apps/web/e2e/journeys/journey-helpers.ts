@@ -1001,9 +1001,9 @@ export async function settle(page: Page, ms = 3_000): Promise<void> {
  * Today (/app/command-center) has loaded, every read it draws:
  *   - its Needs you block is drawn, and GET .../today has answered with data: the block's "Loading…" is gone and the
  *     "Today could not be loaded" / "No business selected" notice (data-testid today-unavailable) is not shown;
- *   - the command queue (inside Needs you) has answered: its own Refresh is enabled (it is disabled while the queue's
- *     read is out, while the queue already says "Your queue is clear"), and its "could not be loaded" notice
- *     (command-queue-unavailable) is not shown;
+ *   - the command queue read (inside Needs you) has answered: data-queue-read has settled (the section itself is hidden
+ *     for a member without operations read per D-414 / FU-WEB-TODAY-QUEUE-SECTION-SCOPE), and its "could not be loaded"
+ *     notice (command-queue-unavailable) is not shown;
  *   - "Due this week" has answered: no "Checking what is due…", no "Could not load what is due";
  *   - the KEY switch read has settled (data-key-read, which the page sets for exactly this: KEY UI is fail-closed while
  *     it is pending, so a check that nothing KEY shows means nothing before it).
@@ -1014,13 +1014,12 @@ export async function expectTodayLoaded(page: Page): Promise<void> {
   await expect(needsYou, "Today has loaded: its Needs you block").toBeVisible();
   await expect(needsYou.getByText("Loading…", { exact: true }), "Today has loaded: its read has answered").toHaveCount(0);
   await expect(main.getByTestId("today-unavailable"), "Today has loaded: no 'could not be loaded' notice").toHaveCount(0);
-  // Checked before the Refresh wait too, so a queue error already shown is named as such (on an error the queue's
-  // Refresh is replaced by Retry, and the Refresh wait alone would only say it never appeared).
+  // Checked before the settled wait too, so a queue error already shown is named as such before waiting.
   await expect(main.getByTestId("command-queue-unavailable"), "Today has loaded: no command queue error").toHaveCount(0);
   await expect(
-    needsYou.getByRole("button", { name: "Refresh", exact: true, disabled: false }),
-    "Today has loaded: the command queue's read has answered (its Refresh is enabled)",
-  ).toBeVisible();
+    main.locator('[data-queue-read="settled"]'),
+    "Today has loaded: the command queue's read has answered",
+  ).toBeAttached();
   await expect(main.getByTestId("command-queue-unavailable"), "Today has loaded: no command queue error after it answered").toHaveCount(0);
   await expect(main.getByText("Checking what is due…", { exact: true }), "Today has loaded: Due this week has answered").toHaveCount(0);
   await expect(main.getByText(/^Could not load what is due/), "Today has loaded: no Due this week error").toHaveCount(0);

@@ -169,6 +169,9 @@ export const LEDGERS = [
   // FU-L-076 (PUBLIC-SAFETY-SCRUB): shrink-only public-safety IPv4 and freemail exemption ledgers.
   { name: 'security.public_safety_ipv4_exemptions', file: 'scripts/security/tests/public-safety-census.spec.mjs', constant: 'IPV4_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
   { name: 'security.public_safety_freemail_exemptions', file: 'scripts/security/tests/public-safety-census.spec.mjs', constant: 'FREEMAIL_EXEMPTIONS', kind: 'object-keys', direction: 'shrink' },
+  // FU-STATUS-ALIAS-GUARDS (D-404): shrink-only historical wave/closed-row baselines in next.mjs.
+  { name: 'v1.g_alias_1_legacy_waves', file: 'scripts/agent-memory/next.mjs', constant: 'LEGACY_UNRESOLVED_WAVE_PACKETS', kind: 'object-keys', direction: 'shrink' },
+  { name: 'v1.g_alias_2_legacy_closed_rows', file: 'scripts/agent-memory/next.mjs', constant: 'LEGACY_UNCLOSED_CLOSED_ROWS', kind: 'object-keys', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

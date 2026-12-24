@@ -1,9 +1,10 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/programme-status.mjs",
-  "v1_main_sha": "8273808dfee463fc786e52f90a84401c33e2c9a8",
+  "v1_main_sha": "176833a9e16d01a376751bf1bcac0f43a262e42f",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released.",
-  "board_included": true
+  "board_included": true,
+  "board_source": "docs/reconstruction/handoff/BOARD.md"
  },
  "sections": [
   {
@@ -11,23 +12,23 @@
    "label": "v1 (phases 0 to 5): V1-PLAN-RECUT",
    "packets": 396,
    "points": 570.5,
-   "done": 351,
-   "done_points": 514.5,
-   "in_progress": 3,
-   "todo": 42,
-   "pct_done_by_points": 90.2
+   "done": 369,
+   "done_points": 535.5,
+   "in_progress": 2,
+   "todo": 25,
+   "pct_done_by_points": 93.9
   },
   {
    "key": "board",
    "label": "Board follow-up rows outside the v1 plan",
-   "packets": 254,
-   "points": 233.5,
-   "done": 119,
-   "done_points": 112.5,
-   "in_progress": 10,
-   "todo": 125,
-   "pct_done_by_points": 48.2,
-   "unsized": 81
+   "packets": 361,
+   "points": 299,
+   "done": 186,
+   "done_points": 157,
+   "in_progress": 1,
+   "todo": 174,
+   "pct_done_by_points": 52.5,
+   "unsized": 0
   },
   {
    "key": "phase-6",
@@ -64,17 +65,17 @@
   }
  ],
  "total": {
-  "packets": 1170,
-  "points": 1683.5,
-  "done": 490,
-  "done_points": 639.5,
-  "in_progress": 21,
-  "todo": 659,
-  "pct_done_by_points": 38
+  "packets": 1277,
+  "points": 1749,
+  "done": 575,
+  "done_points": 705,
+  "in_progress": 11,
+  "todo": 691,
+  "pct_done_by_points": 40.3
  },
  "proven": {
-  "points": 639.5,
-  "pct_by_points": 38,
+  "points": 705,
+  "pct_by_points": 40.3,
   "note": "Proven leaves out v1 packets counted done on uncertain evidence, until phase 1 re-verifies them. Board rows count as proven when the board marks them merged or closed."
  },
  "post_v1": {

@@ -689,6 +689,8 @@ model Business {
   contentDeliveryPackages      ContentDeliveryPackage[]
   callLogs                     CallLog[]
   approvalRequests             ApprovalRequest[]
+  authorityPolicyVersions      AuthorityPolicyVersion[]
+  authorityDecisions           AuthorityDecision[]
   assets                       Asset[]
   businessAssets               BusinessAsset[]
   contracts                    Contract[]
@@ -10675,6 +10677,63 @@ model ApprovalStep {
 
   @@index([approvalRequestId, stepOrder])
   @@map("approval_steps")
+}
+
+/// Immutable versioned authority policy snapshot per business (H1-E4-POLICY-SCHEMA / D-383 A).
+model AuthorityPolicyVersion {
+  id         String   @id @default(cuid())
+  businessId String   @map("business_id")
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  versionNumber     Int       @map("version_number")
+  state             String    @default("DRAFT") // DRAFT | CONFIRMED | ACTIVE
+  enabled           Boolean   @default(false)
+  currency          String
+  policyJson        Json      @map("policy_json")
+  effectiveFrom     DateTime? @map("effective_from")
+  createdByUserId   String    @map("created_by_user_id")
+  confirmedByUserId String?   @map("confirmed_by_user_id")
+  confirmedAt       DateTime? @map("confirmed_at")
+  approvedBy        Json      @default("[]") @map("approved_by")
+  createdAt         DateTime  @default(now()) @map("created_at")
+
+  decisions AuthorityDecision[]
+
+  @@unique([businessId, versionNumber])
+  @@index([businessId, state, createdAt])
+  @@index([businessId, createdAt])
+  @@map("authority_policy_versions")
+}
+
+/// Append-only authority evaluation decision log (H1-E4-POLICY-SCHEMA).
+model AuthorityDecision {
+  id         String   @id @default(cuid())
+  businessId String   @map("business_id")
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  policyVersionId     String?                 @map("policy_version_id")
+  policyVersion       AuthorityPolicyVersion? @relation(fields: [policyVersionId], references: [id], onDelete: Cascade)
+  policyVersionNumber Int                     @default(0) @map("policy_version_number")
+  policyState         String                  @map("policy_state") // UNCONFIGURED | DRAFT | CONFIRMED | ACTIVE
+  approvalRequestId   String?                 @map("approval_request_id")
+  requesterId         String                  @map("requester_id")
+  requestType         String                  @map("request_type")
+  amount              Decimal?                @db.Decimal(19, 4)
+  currency            String
+  allowed             Boolean
+  autoApproveAllowed  Boolean                 @map("auto_approve_allowed")
+  requiredApprovals   Int                     @map("required_approvals")
+  matchedRules        Json                    @default("[]") @map("matched_rules")
+  violations          Json                    @default("[]")
+  cumulativeTotals    Json                    @default("{}") @map("cumulative_totals")
+  recusedUserIds      Json                    @default("[]") @map("recused_user_ids")
+  createdAt           DateTime                @default(now()) @map("created_at")
+
+  @@index([businessId, createdAt])
+  @@index([businessId, approvalRequestId])
+  @@index([businessId, policyVersionId])
+  @@index([policyVersionId])
+  @@map("authority_decisions")
 }
 
 /// Asset / media library for creative files and general uploads.

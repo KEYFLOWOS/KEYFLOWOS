@@ -269,6 +269,7 @@ export class ActivityEventListener {
   @OnEvent('booking.created')
   async onBookingCreated(payload: BookingCreatedPayload) {
     const bk = payload.booking;
+    const serviceName = (bk as { service?: { name?: string } }).service?.name;
     const when = bookingStart(bk.startTime);
     await this.activity.log({
       businessId: payload.businessId,
@@ -277,7 +278,7 @@ export class ActivityEventListener {
       entityType: 'booking',
       entityId: bk.id,
       title: `New booking`,
-      detail: `${contactName(payload.contact)} booked ${(bk as any).service?.name || 'an appointment'}${when ? ` for ${when}` : ''}`,
+      detail: `${contactName(payload.contact)} booked ${serviceName || 'an appointment'}${when ? ` for ${when}` : ''}`,
       icon: 'calendar',
       tone: 'info',
       data: { bookingId: bk.id, serviceId: bk.serviceId, startTime: bk.startTime },
@@ -289,6 +290,7 @@ export class ActivityEventListener {
   @OnEvent('booking.confirmed')
   async onBookingConfirmed(payload: BookingConfirmedPayload) {
     const bk = payload.booking;
+    const serviceName = (bk as { service?: { name?: string } }).service?.name;
     await this.activity.log({
       businessId: payload.businessId,
       module: 'bookings',
@@ -296,7 +298,7 @@ export class ActivityEventListener {
       entityType: 'booking',
       entityId: bk.id,
       title: `Booking confirmed`,
-      detail: `${(bk as any).service?.name || 'Appointment'} confirmed`,
+      detail: `${serviceName || 'Appointment'} confirmed`,
       icon: 'check-circle',
       tone: 'success',
       data: { bookingId: bk.id },
@@ -307,6 +309,7 @@ export class ActivityEventListener {
   @OnEvent('booking.completed')
   async onBookingCompleted(payload: BookingCompletedPayload) {
     const bk = payload.booking;
+    const serviceName = (bk as { service?: { name?: string } }).service?.name;
     await this.activity.log({
       businessId: payload.businessId,
       module: 'bookings',
@@ -314,7 +317,7 @@ export class ActivityEventListener {
       entityType: 'booking',
       entityId: bk.id,
       title: `Service completed`,
-      detail: `${(bk as any).service?.name || 'Appointment'} marked complete`,
+      detail: `${serviceName || 'Appointment'} marked complete`,
       icon: 'star',
       tone: 'success',
       data: { bookingId: bk.id },
@@ -325,6 +328,7 @@ export class ActivityEventListener {
   @OnEvent('booking.cancelled')
   async onBookingCancelled(payload: BookingCancelledPayload) {
     const bk = payload.booking;
+    const serviceName = (bk as { service?: { name?: string } }).service?.name;
     await this.activity.log({
       businessId: payload.businessId,
       module: 'bookings',
@@ -332,7 +336,7 @@ export class ActivityEventListener {
       entityType: 'booking',
       entityId: bk.id,
       title: `Booking cancelled`,
-      detail: `${(bk as any).service?.name || 'Appointment'} was cancelled`,
+      detail: `${serviceName || 'Appointment'} was cancelled`,
       icon: 'alert-triangle',
       tone: 'danger',
       data: { bookingId: bk.id },
@@ -343,6 +347,7 @@ export class ActivityEventListener {
   @OnEvent('booking.rescheduled')
   async onBookingRescheduled(payload: BookingRescheduledPayload) {
     const bk = payload.booking;
+    const serviceName = (bk as { service?: { name?: string } }).service?.name;
     await this.activity.log({
       businessId: payload.businessId,
       module: 'bookings',
@@ -350,7 +355,7 @@ export class ActivityEventListener {
       entityType: 'booking',
       entityId: bk.id,
       title: `Booking rescheduled`,
-      detail: `${(bk as any).service?.name || 'Appointment'} moved to new time`,
+      detail: `${serviceName || 'Appointment'} moved to new time`,
       icon: 'clock',
       tone: 'warning',
       data: { bookingId: bk.id, startTime: bk.startTime },

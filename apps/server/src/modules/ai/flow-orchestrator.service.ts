@@ -8820,12 +8820,9 @@ ${triage.standingContext}`;
           title: `Invoice ${invoice.invoiceNumber} sent to ${contactName}`,
           tone: 'success',
         });
-        return {
-          id: updated.id,
-          status: updated.status,
-          emailedTo: invoice.contact.email,
-          delivery: delivery.status,
-        };
+        const d = delivery as { providerMessageId?: unknown; messageId?: unknown };
+        const providerMessageId = typeof d.providerMessageId === 'string' ? d.providerMessageId : typeof d.messageId === 'string' ? d.messageId : null;
+        return { id: updated.id, status: updated.status, emailedTo: invoice.contact.email, delivery: delivery.status, providerMessageId };
               });
       }
 

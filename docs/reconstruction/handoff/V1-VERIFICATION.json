@@ -220,12 +220,12 @@
   },
   {
    "id": "DEMO-PREVIEW",
-   "verdict": "PARTIAL",
-   "checked_at_main": "dd6fdb05a",
-   "checked_on": "2026-12-02",
-   "batch": 1,
-   "missing": "Scope requires the owner-only POST seed-demo route to be 'removed or left unreachable from the UI'. On main it is still reachable: apps/web/src/components/key/chat/key-onboarding-cards/comprehensive-cards.tsx:848-909 'Seed sample contact' button (PaymentsStorefrontContactsCard, rendered by key-onboarding-card.tsx:112 for the 'payments-storefront-contacts' card KEY emits, flow-orchestrator.service.ts:2057) calls seedDemoData -> POST .../seed-demo, which writes a demo contact AND a DRAFT DEMO- invoice (demo-data-seeder.service.ts:235-261).",
-   "note": "Server /complete half and BUG-094 cap fix verified. Integration suites not run here."
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: Server /complete no-demo-seed & BUG-094 FREE-cap filter merged in 54614543; remaining UI Seed sample contact door (FU-L-030) removed and pinned by payments-storefront-contacts-no-demo-seed.test.tsx in PR #1036 (fa8de715ed)."
   },
   {
    "id": "CLAIM-LOOP",
@@ -1882,20 +1882,20 @@
   {
    "id": "RR-KEY-SAFE-MODE",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
+   "checked_at_main": "c57acd4fca",
+   "checked_on": "2026-12-24",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit a134fd581b): KEY_SAFE_MODE fail-closed mutation gate + apps/server/src/modules/key-autonomy/action-boundary/key-safe-mode.spec.ts (aa8224ffe6)."
+   "note": "Forensically verified on origin/main@c57acd4fca: operator-set KEY_SAFE_MODE fail-closed enforcement with Postgres integration suite merged via PR #1022 (130482403b) and strict tool-loop typing & env cleanup merged via PR #1125 (c57acd4fca)."
   },
   {
    "id": "MEM-CONSOLIDATION-CHECKPOINT",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
+   "checked_at_main": "c57acd4fca",
+   "checked_on": "2026-12-24",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit 794f27e915): Engine E07 memory unification (794f27e915): durable consolidation checkpoint in memory-consolidation.service.ts + p1-memory-e07-unification.spec.ts."
+   "note": "Forensically verified on origin/main@c57acd4fca: durable per-business consolidation checkpoint unit proof merged via PR #1120 (c352ca982d) and typed code hardening merged via PR #1123 (fbcdfe767a)."
   },
   {
    "id": "MEM-HONEST-RETRIEVAL",
@@ -1909,11 +1909,11 @@
   {
    "id": "MEM-TEMPORAL-EMBED-DEDUP",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
+   "checked_at_main": "c57acd4fca",
+   "checked_on": "2026-12-24",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit 794f27e915): Temporal memory embed deduplication in temporal-flow-memory.service.ts + semantic-memory-temporal-dedup.spec.ts."
+   "note": "Forensically verified on origin/main@c57acd4fca: single semantic copy dedup & cleanup CLI with Postgres integration suite merged via PR #974 (ce2ab27fb1) and strict error/typing hardening merged via PR #1124 (431c5b6d7e)."
   },
   {
    "id": "RR-TRIAGE-RISK-FLOOR",
@@ -2148,6 +2148,105 @@
     }
    ],
    "note": "Forensically verified on origin/main@be864ef97f (PR #868 merge 6b50cc4fe6): typed per-turn tool-call run budget enforced in FlowOrchestratorService.chat() and streamChat() with key-run-budget.spec.ts."
+  },
+  {
+   "id": "RR-PROMPT-CACHE-PREFIX",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #779 (6f2004fcfd)."
+  },
+  {
+   "id": "RR-CHANGE-ORDER-APPROVE-COMMAND",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #815 (24e2fc01b2)."
+  },
+  {
+   "id": "RR-ACTION-UNDERSTANDING-WEB",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #959 (d0a814ad46)."
+  },
+  {
+   "id": "RR-BUNDLE-RULING-CONFLICTS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #902 (3eb484c33f)."
+  },
+  {
+   "id": "RR-BUNDLE-PROOF-PROFILE",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #902 (3eb484c33f)."
+  },
+  {
+   "id": "RR-HOTSPOT-SCANNER",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #902 (3eb484c33f)."
+  },
+  {
+   "id": "RR-AI-TRACE-ATTEMPTS-CORRELATION",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #1029 (6119959925)."
+  },
+  {
+   "id": "RR-KEY-FAKE-MODEL-TRAJECTORY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #1032 (58246ec9ca)."
+  },
+  {
+   "id": "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #1038 (a28aea565b)."
+  },
+  {
+   "id": "RR-OPENSOURCE-PROVIDER-SPLIT",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #1039 (f4d7d53bb6)."
+  },
+  {
+   "id": "RR-STATUS-REVIEW-CYCLES",
+   "verdict": "VERIFIED",
+   "checked_at_main": "4220ad3e41",
+   "checked_on": "2026-12-24",
+   "batch": "Post-#1002 forensic V1 closure wave (zero-false-green audit)",
+   "missing": null,
+   "note": "Forensically verified on origin/main@4220ad3e41: merged via PR #1079 (309d9abd21)."
   }
  ],
  "g_alias_5_acknowledged": []

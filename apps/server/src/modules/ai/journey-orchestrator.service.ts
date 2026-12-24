@@ -1,12 +1,13 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, OnModuleInit } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PlannerService } from './planner.service';
 import { AiOversightService } from './ai-oversight.service';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
-import { RoleEngineService, BusinessRole } from './role-engine.service';
+import { RoleEngineService } from './role-engine.service';
 import { getTemplatesForEvent, JourneyTemplate, JourneyStep } from './journey-templates';
 import { resolveKeyToolSight } from './key-tool-sight';
 
@@ -35,8 +36,8 @@ export class JourneyOrchestratorService implements OnModuleInit {
     this.logger.log(`Journey Orchestrator initialized with ${getTemplatesForEvent('*').length} templates`);
   }
 
-  async handleEvent(eventName: string, payload: Record<string, any>): Promise<JourneyExecutionResult[]> {
-    const businessId = payload?.businessId;
+  async handleEvent(eventName: string, payload: Record<string, unknown>): Promise<JourneyExecutionResult[]> {
+    const businessId = typeof payload?.businessId === 'string' ? payload.businessId : undefined;
     if (!businessId) {
       this.logger.warn(`Event ${eventName} has no businessId, skipping journey check`);
       return [];
@@ -56,7 +57,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
       try {
         const result = await this.executeJourney(businessId, template, payload, { memberId: owner?.ownerId ?? null });
         if (result) results.push(result);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Journey ${template.key} failed for event ${eventName}: ${(err as Error).message}`);
       }
     }
@@ -75,7 +76,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
   async executeJourney(
     businessId: string,
     template: JourneyTemplate,
-    payload: Record<string, any>,
+    payload: Record<string, unknown>,
     /**
      * W4-D93-NO-MEMBER-CONTACTS (D-93; review SEC-D93-1): the member the journey's plan records and
      * runs as. handleEvent names the business owner for an event the system emitted.
@@ -102,8 +103,8 @@ export class JourneyOrchestratorService implements OnModuleInit {
 
     // Evaluate which steps should execute
     const boundPayload = { ...(payload ?? {}), businessId };
-    const previousResults: Record<string, any>[] = [];
-    const stepStates: Array<{ stepIndex: number; status: string; result?: any; error?: string }> = [];
+    const previousResults: Record<string, unknown>[] = [];
+    const stepStates: Array<{ stepIndex: number; status: string; result?: unknown; error?: string }> = [];
 
     // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-5): a step whose tool this business does not see (or a v1 removal)
     // is skipped here, so no plan step is stored for it.
@@ -146,7 +147,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
         actionCandidates: [],
         missingInfo: [],
         clarificationNeeded: false,
-      } as any,
+      } as unknown as Parameters<PlannerService['createPlan']>[1],
       // W4-D93-NO-MEMBER-CONTACTS (D-93; review SEC-D93-1): the owner for a system event, else no member.
       options.memberId || undefined,
     );
@@ -164,7 +165,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
         triggerEvent: template.triggerEvent,
         status: 'running',
         planId: planResult.id,
-        steps: stepStates as any,
+        steps: stepStates as unknown as Prisma.InputJsonValue,
       },
     });
 
@@ -205,7 +206,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
           riskTier: tier,
           requiresApproval: tier >= 2,
           dependsOn: i > 0 ? [planSteps[planSteps.length - 1]?.id].filter(Boolean) as string[] : [],
-          inputPayload: args as any,
+          inputPayload: args as unknown as Prisma.InputJsonValue,
           role: step.role,
           journeyStepIndex: i,
         },
@@ -213,7 +214,10 @@ export class JourneyOrchestratorService implements OnModuleInit {
       planSteps.push({ id: planStep.id, order: planStep.order, role: step.role });
     }
     if (refusedAfterMapping) {
-      await this.prisma.client.journeyInstance.update({ where: { id: journeyInstance.id }, data: { steps: stepStates as any } });
+      await this.prisma.client.journeyInstance.update({
+        where: { id: journeyInstance.id },
+        data: { steps: stepStates as unknown as Prisma.InputJsonValue },
+      });
     }
     // Every step was refused once its arguments were mapped: the plan holds nothing to run, so it is neither approved
     // nor announced (review round 5).
@@ -255,8 +259,8 @@ export class JourneyOrchestratorService implements OnModuleInit {
 
   private shouldExecuteStep(
     step: JourneyStep,
-    payload: Record<string, any>,
-    previousResults: Record<string, any>[],
+    payload: Record<string, unknown>,
+    previousResults: Record<string, unknown>[],
   ): boolean {
     if (step.condition) {
       try {
@@ -268,7 +272,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
     return true;
   }
 
-  async getJourneyInstances(businessId: string, status?: string): Promise<any[]> {
+  async getJourneyInstances(businessId: string, status?: string) {
     return this.prisma.client.journeyInstance.findMany({
       where: { businessId, ...(status ? { status } : {}) },
       orderBy: { createdAt: 'desc' },
@@ -289,7 +293,7 @@ export class JourneyOrchestratorService implements OnModuleInit {
     instanceId: string,
     businessId: string,
     viewer?: { id: string; role?: string },
-  ): Promise<any | null> {
+  ) {
     const instance = await this.prisma.client.journeyInstance.findFirst({
       where: { id: instanceId, businessId },
       include: { plan: { include: { steps: { orderBy: { order: 'asc' } } } } },

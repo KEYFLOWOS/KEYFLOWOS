@@ -20,6 +20,40 @@ import {
   PostPublishedPayload,
 } from '../../core/event-bus/events.types';
 
+interface AutomationContext extends Record<string, unknown> {
+  contactId?: string;
+  bookingId?: string;
+  invoiceId?: string;
+  total?: number;
+  threshold?: number;
+  sourceEventId?: string | null;
+  trigger?: string;
+  fromStatus?: string | null;
+  toStatus?: string | null;
+}
+
+interface AutomationActionPayload {
+  type?: string;
+  actionType?: string;
+  kind?: string;
+  title?: string;
+  priority?: string;
+  dueInDays?: number;
+  tag?: string;
+  value?: string;
+  status?: string;
+  notificationType?: string;
+  templateData?: Record<string, unknown> & { message?: string };
+  message?: string;
+  templateName?: string;
+  templateLanguage?: string;
+  templateParameters?: unknown;
+  segmentTags?: unknown;
+  subject?: string;
+  body?: string;
+  eventType?: string;
+}
+
 @Injectable()
 export class AutomationExecutorService {
   private readonly logger = new Logger(AutomationExecutorService.name);
@@ -33,7 +67,7 @@ export class AutomationExecutorService {
     @Optional() @Inject(forwardRef(() => FlowRunnerService)) private readonly flowRunner: FlowRunnerService | null,
   ) {}
 
-  private async loadContactData(businessId: string, contactId: string): Promise<Record<string, any> | null> {
+  private async loadContactData(businessId: string, contactId: string) {
     try {
       const result = await this.crm.contactDetail({ businessId, contactId });
       return result.contact ?? null;
@@ -42,7 +76,7 @@ export class AutomationExecutorService {
     }
   }
 
-  private async evaluateCondition(condition: string | null | undefined, businessId: string, context: Record<string, any>): Promise<boolean> {
+  private async evaluateCondition(condition: string | null | undefined, businessId: string, context: AutomationContext): Promise<boolean> {
     if (!condition) return true;
 
     switch (condition) {
@@ -87,7 +121,7 @@ export class AutomationExecutorService {
     }
   }
 
-  private async executePlaybooks(businessId: string, triggerEvent: string, context: Record<string, any>) {
+  private async executePlaybooks(businessId: string, triggerEvent: string, context: AutomationContext) {
     if (!businessId) return;
     await runForTenant(businessId, async () => {
     const playbooks = await this.prisma.client.automation.findMany({
@@ -127,7 +161,9 @@ export class AutomationExecutorService {
         const actions = Array.isArray(actionData) ? actionData : [actionData];
 
         for (const action of actions) {
-          await this.executeAction(businessId, playbook.name, action, context);
+          if (action && typeof action === 'object') {
+            await this.executeAction(businessId, playbook.name, action as AutomationActionPayload, context);
+          }
         }
 
         await this.prisma.client.automation.update({
@@ -172,7 +208,7 @@ export class AutomationExecutorService {
     });
   }
 
-  private async executeFlows(businessId: string, triggerEvent: string, context: Record<string, any>) {
+  private async executeFlows(businessId: string, triggerEvent: string, context: AutomationContext) {
     if (!this.flowRunner || !businessId) return;
     const flowRunner = this.flowRunner;
     await runForTenant(businessId, async () => {
@@ -218,7 +254,7 @@ export class AutomationExecutorService {
     });
   }
 
-  private async executeAction(businessId: string, playbookName: string, action: any, context: Record<string, any>) {
+  private async executeAction(businessId: string, playbookName: string, action: AutomationActionPayload, context: AutomationContext) {
     const actionType = action.type || action.actionType || action.kind;
     
     switch (actionType) {
@@ -624,7 +660,7 @@ export class AutomationExecutorService {
     }
   }
 
-  private async runBuiltInStageChanged(businessId: string, contactId: string, from: string, to: string) {
+  private async runBuiltInStageChanged(businessId: string, contactId: string, _from: string, _to: string) {
     try {
       const due = new Date(Date.now() + 2 * 86400000).toISOString();
       await this.crm.addTask({
@@ -724,7 +760,7 @@ export class AutomationExecutorService {
         where: { invoiceId: inv.id },
         select: { productId: true },
       });
-      const productIds = lineItems.map((li: any) => li.productId).filter(Boolean);
+      const productIds = lineItems.map((li) => li.productId).filter((id): id is string => Boolean(id));
       if (productIds.length > 0) {
         const templates = await this.prisma.client.projectTemplate.findMany({
           where: { businessId: payload.businessId, productId: { in: productIds } },
@@ -751,7 +787,7 @@ export class AutomationExecutorService {
           this.logger.log(`Auto-created project "${tmpl.name}" from template for invoice ${inv.id}`);
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`Auto-project creation from template failed: ${err}`);
     }
   }
@@ -824,7 +860,7 @@ export class AutomationExecutorService {
   async runPlaybookTest(
     businessId: string,
     playbookId: string,
-    context: Record<string, any>,
+    context: AutomationContext,
   ): Promise<{ success: boolean; executed: boolean; actionsRun: string[]; error?: string }> {
     const playbook = await this.prisma.client.automation.findFirst({
       where: { id: playbookId, businessId, deletedAt: null },
@@ -847,9 +883,10 @@ export class AutomationExecutorService {
     const actionsRun: string[] = [];
     for (const action of actions) {
       if (!action || typeof action !== 'object') continue;
+      const typedAction = action as AutomationActionPayload;
       try {
-        await this.executeAction(businessId, playbook.name, action as Record<string, unknown>, context);
-        actionsRun.push((action as any).type || (action as any).actionType || 'unknown');
+        await this.executeAction(businessId, playbook.name, typedAction, context);
+        actionsRun.push(typedAction.type || typedAction.actionType || 'unknown');
       } catch (e) {
         this.logger.warn(`Test execution action failed: ${(e as Error).message}`);
         return {

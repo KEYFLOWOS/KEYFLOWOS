@@ -127,7 +127,7 @@ export class ProcurementService {
   }
 
   async list(businessId: string) {
-    return (this.prisma.client as any).procurementRequest.findMany({
+    return this.prisma.client.procurementRequest.findMany({
       where: { businessId },
       orderBy: { createdAt: 'desc' },
     });
@@ -143,15 +143,15 @@ export class ProcurementService {
 
     const recommendedPackages = this.generatePackages(dto.userPrompt);
 
-    const req = await (this.prisma.client as any).procurementRequest.create({
+    const req = await this.prisma.client.procurementRequest.create({
       data: {
         businessId,
         requestedByUserId: userId ?? null,
         userPrompt: dto.userPrompt,
-        interpretedNeed: interpretedNeed as any,
-        recommendedPackages: recommendedPackages as any,
+        interpretedNeed: interpretedNeed as Prisma.InputJsonValue,
+        recommendedPackages: recommendedPackages as Prisma.InputJsonValue,
         priority: dto.priority,
-        estimatedBudget: dto.estimatedBudget as any,
+        estimatedBudget: dto.estimatedBudget as Prisma.InputJsonValue | undefined,
       },
     });
 
@@ -167,7 +167,7 @@ export class ProcurementService {
       category: 'SYSTEM',
       actorType: 'USER',
       actorId: userId,
-      priority: dto.priority as any,
+      priority: dto.priority as Parameters<TimelineService['recordEvent']>[0]['priority'],
       data: { interpretedCategory: interpretedNeed.category },
       occurredAt: new Date(),
     }).catch((err) => {
@@ -178,7 +178,7 @@ export class ProcurementService {
   }
 
   async get(businessId: string, id: string) {
-    const req = await (this.prisma.client as any).procurementRequest.findFirst({
+    const req = await this.prisma.client.procurementRequest.findFirst({
       where: { id, businessId },
     });
     if (!req) throw new NotFoundException('Request not found');
@@ -342,6 +342,7 @@ export class ProcurementService {
     });
     if (!supplier) throw new NotFoundException('Supplier not found');
 
+    const budgetRange = this.readBudgetRange(req.estimatedBudget);
     const po = await this.prisma.client.purchaseOrder.create({
       data: {
         businessId,
@@ -349,9 +350,9 @@ export class ProcurementService {
         status: 'DRAFT',
         supplierName: supplier.displayName,
         supplierConnectionId: supplier.id,
-        items: (req.recommendedPackages as any[]) ?? [],
-        subtotal: req.estimatedBudget?.max ?? req.estimatedBudget?.min ?? 0,
-        total: req.estimatedBudget?.max ?? req.estimatedBudget?.min ?? 0,
+        items: (Array.isArray(req.recommendedPackages) ? req.recommendedPackages : []) as Prisma.InputJsonValue,
+        subtotal: budgetRange.max ?? budgetRange.min ?? 0,
+        total: budgetRange.max ?? budgetRange.min ?? 0,
         currency: 'TTD',
       },
     });
@@ -447,7 +448,7 @@ export class ProcurementService {
   }
 
   async getStats(businessId: string) {
-    const all = await (this.prisma.client as any).procurementRequest.findMany({
+    const all = await this.prisma.client.procurementRequest.findMany({
       where: { businessId },
       select: { status: true, priority: true, estimatedBudget: true, interpretedNeed: true },
     });
@@ -461,10 +462,11 @@ export class ProcurementService {
 
     for (const r of all) {
       byStatus[r.status] = (byStatus[r.status] ?? 0) + 1;
-      byPriority[r.priority] = (byPriority[r.priority] ?? 0) + 1;
-      const cat = (r.interpretedNeed as any)?.category ?? 'unknown';
+      if (r.priority) byPriority[r.priority] = (byPriority[r.priority] ?? 0) + 1;
+      const cat = this.readInterpretedCategory(r.interpretedNeed) ?? 'unknown';
       byCategory[cat] = (byCategory[cat] ?? 0) + 1;
-      const budget = r.estimatedBudget?.max ?? r.estimatedBudget?.min ?? 0;
+      const range = this.readBudgetRange(r.estimatedBudget);
+      const budget = range.max ?? range.min ?? 0;
       if (budget > 0) { totalBudget += budget; budgetCount++; }
     }
 
@@ -515,10 +517,29 @@ export class ProcurementService {
     return packages[category] || packages.general;
   }
 
-  private generateBrief(req: any): Record<string, unknown> {
+  private readBudgetRange(value: unknown): { min?: number; max?: number } {
+    if (!value || typeof value !== 'object') return {};
+    const rec = value as Record<string, unknown>;
+    return {
+      min: typeof rec.min === 'number' ? rec.min : undefined,
+      max: typeof rec.max === 'number' ? rec.max : undefined,
+    };
+  }
+
+  private readInterpretedCategory(value: unknown): string | undefined {
+    if (!value || typeof value !== 'object') return undefined;
+    const cat = (value as Record<string, unknown>).category;
+    return typeof cat === 'string' ? cat : undefined;
+  }
+
+  private generateBrief(req: {
+    userPrompt: string;
+    interpretedNeed: unknown;
+    recommendedPackages: unknown;
+  }): Record<string, unknown> {
     return {
       businessGoal: req.userPrompt,
-      interpretedCategory: (req.interpretedNeed as any)?.category,
+      interpretedCategory: this.readInterpretedCategory(req.interpretedNeed),
       recommendedPackages: req.recommendedPackages,
       suggestedNextStep: 'Review packages and approve preferred option',
       aiConfidence: 75,

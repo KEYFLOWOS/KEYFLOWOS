@@ -1,11 +1,15 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
+import { BasePublisher, PublishResult, RecentPost, type SocialPublisherConnection } from './base-publisher';
+
+interface LinkedInErrorResponse {
+  message?: string;
+}
 
 export class LinkedInPublisher extends BasePublisher {
   platform = 'LINKEDIN';
 
-  async publish(connection: any, content: string, mediaUrls?: string[]): Promise<PublishResult> {
+  async publish(connection: SocialPublisherConnection, content: string, mediaUrls?: string[]): Promise<PublishResult> {
     try {
       const authorUrn = connection.platformId;
       const accessToken = connection.token;
@@ -16,7 +20,7 @@ export class LinkedInPublisher extends BasePublisher {
 
       const url = 'https://api.linkedin.com/rest/posts';
 
-      const body: Record<string, any> = {
+      const body: Record<string, unknown> = {
         author: authorUrn,
         commentary: content,
         visibility: 'PUBLIC',
@@ -62,15 +66,15 @@ export class LinkedInPublisher extends BasePublisher {
         };
       }
 
-      const data = await response.json() as any;
+      const data = (await response.json()) as LinkedInErrorResponse;
       const errorMsg = data?.message || `LinkedIn API error: ${response.status}`;
       return { platform: this.platform, success: false, error: errorMsg };
-    } catch (err: any) {
-      return { platform: this.platform, success: false, error: (err as Error).message };
+    } catch (err: unknown) {
+      return { platform: this.platform, success: false, error: err instanceof Error ? err.message : String(err) };
     }
   }
 
-  async validateToken(connection: any): Promise<boolean> {
+  async validateToken(connection: SocialPublisherConnection): Promise<boolean> {
     try {
       const response = await fetch('https://api.linkedin.com/v2/userinfo', {
         headers: { 'Authorization': `Bearer ${connection.token}` },
@@ -81,7 +85,7 @@ export class LinkedInPublisher extends BasePublisher {
     }
   }
 
-  async listRecentPosts(connection: any, limit = 25): Promise<RecentPost[]> {
+  async listRecentPosts(connection: SocialPublisherConnection, limit = 25): Promise<RecentPost[]> {
     try {
       const author = connection.platformId;
       if (!author) return [];

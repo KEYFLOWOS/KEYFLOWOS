@@ -536,7 +536,9 @@ fi
 
 # --- deploy ------------------------------------------------------------------
 say "Starting new containers"
-docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d $SERVICES
+# Include caddy so docker-compose network/config changes (e.g. edge/app/data
+# segmentation) are reconciled cleanly; this is a no-op when caddy is unchanged.
+docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d $SERVICES caddy
 
 # --- verify ------------------------------------------------------------------
 #

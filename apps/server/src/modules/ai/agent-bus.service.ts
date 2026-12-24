@@ -1,4 +1,5 @@
 import { Injectable, Logger, OnModuleInit, Inject } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
@@ -10,9 +11,16 @@ import {
   type SagaExecutionReport,
 } from '../../core/distributed/semantic-dedup-and-saga';
 
+type ClaimMeta = {
+  workerId: string;
+  fencingEpoch: number;
+  claimedAt: string;
+  leaseExpiresAt: string;
+};
+
 export interface AgentMessagePayload {
   topic: string;
-  payload: Record<string, any>;
+  payload: Record<string, unknown>;
   senderAgentId: string;
   priority: number;
   correlationId?: string;
@@ -47,7 +55,7 @@ export class AgentBusService implements OnModuleInit {
       data: {
         businessId,
         topic: message.topic,
-        payload: message.payload as any,
+        payload: message.payload as unknown as Prisma.InputJsonValue,
         senderAgentId: message.senderAgentId,
         priority: message.priority ?? 0,
         expiresAt: new Date(Date.now() + this.TTL_MS),
@@ -64,7 +72,7 @@ export class AgentBusService implements OnModuleInit {
             messageId: record.id,
             createdAt: record.createdAt,
           });
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.logger.error(`Agent bus handler error for ${message.topic}: ${(err as Error).message}`);
         }
       }
@@ -116,7 +124,7 @@ export class AgentBusService implements OnModuleInit {
   async getPendingMessages(businessId: string, topic?: string, limit = 50): Promise<Array<{
     id: string;
     topic: string;
-    payload: Record<string, any>;
+    payload: Record<string, unknown>;
     senderAgentId: string;
     priority: number;
     createdAt: Date;
@@ -134,7 +142,7 @@ export class AgentBusService implements OnModuleInit {
     return messages.map((m) => ({
       id: m.id,
       topic: m.topic,
-      payload: m.payload as Record<string, any>,
+      payload: m.payload as Record<string, unknown>,
       senderAgentId: m.senderAgentId,
       priority: m.priority,
       createdAt: m.createdAt,
@@ -166,7 +174,7 @@ export class AgentBusService implements OnModuleInit {
     Array<{
       id: string;
       topic: string;
-      payload: Record<string, any>;
+      payload: Record<string, unknown>;
       senderAgentId: string;
       priority: number;
       createdAt: Date;
@@ -181,12 +189,12 @@ export class AgentBusService implements OnModuleInit {
     const leaseExpiresAt = new Date(nowMs + leaseMs).toISOString();
     const topic = options?.topic ?? null;
 
-    return this.prisma.client.$transaction(async (tx: any) => {
+    return this.prisma.client.$transaction(async (tx) => {
       // Lock only unclaimed or lease-expired unprocessed rows, skipping rows currently locked by another pod
       const rows: Array<{
         id: string;
         topic: string;
-        payload: Record<string, any>;
+        payload: Record<string, unknown> | null;
         sender_agent_id: string;
         priority: number;
         created_at: Date;
@@ -223,22 +231,23 @@ export class AgentBusService implements OnModuleInit {
 
       const claimed = [];
       for (const row of rows) {
-        const rawPayload =
+        const rawPayload: Record<string, unknown> =
           row.payload && typeof row.payload === 'object' && !Array.isArray(row.payload)
             ? { ...row.payload }
             : {};
-        const prevEpoch = Number(rawPayload.__claim?.fencingEpoch ?? 0);
+        const prevClaim = rawPayload.__claim as Partial<ClaimMeta> | undefined;
+        const prevEpoch = Number(prevClaim?.fencingEpoch ?? 0);
         const fencingEpoch = prevEpoch + 1;
         rawPayload.__claim = {
           workerId,
           fencingEpoch,
           claimedAt: nowIso,
           leaseExpiresAt,
-        };
+        } satisfies ClaimMeta;
 
         await tx.agentMessage.update({
           where: { id: row.id },
-          data: { payload: rawPayload },
+          data: { payload: rawPayload as unknown as Prisma.InputJsonValue },
         });
 
         claimed.push({
@@ -300,7 +309,9 @@ export class AgentBusService implements OnModuleInit {
    * same outbound channel/recipient/intent within a cooldown bucket.
    */
   async acquireOutboundDedup(req: SemanticDedupRequest): Promise<SemanticDedupResult> {
-    const dedup = new SemanticConnectorDedup(this.prisma.client as any);
+    const dedup = new SemanticConnectorDedup(
+      this.prisma.client as unknown as ConstructorParameters<typeof SemanticConnectorDedup>[0],
+    );
     return dedup.acquire(req);
   }
 
@@ -308,14 +319,16 @@ export class AgentBusService implements OnModuleInit {
    * RUN-01: Execute a durable crash-resumable multi-step connector saga with
    * strict reverse-order compensating actions on downstream failure.
    */
-  async executeCompensatingSaga<TCtx = Record<string, any>>(
+  async executeCompensatingSaga<TCtx = Record<string, unknown>>(
     businessId: string,
     sagaId: string,
-    steps: Array<SagaStepDefinition<TCtx, any>>,
+    steps: Array<SagaStepDefinition<TCtx, unknown>>,
     ctx: TCtx,
     fencingEpoch = 1,
   ): Promise<SagaExecutionReport> {
-    const coordinator = new DurableSagaCoordinator(this.prisma.client as any);
+    const coordinator = new DurableSagaCoordinator(
+      this.prisma.client as unknown as ConstructorParameters<typeof DurableSagaCoordinator>[0],
+    );
     return coordinator.execute(businessId, sagaId, steps, ctx, fencingEpoch);
   }
 

@@ -372,17 +372,21 @@ export default function CommandCenterPage() {
   const queueError = queue && queue.businessId === businessId ? queue.error : null;
   const queueLoading =
     businessId !== null && (queueLoadedFor !== businessId || queueLoadingFor === businessId);
+  const queueReadSettled = businessId !== null && !queueLoading;
   const operationsLevel: OperationsLevel = ops && ops.businessId === businessId ? ops.level : "unknown";
   const todayError = todayFailure && todayFailure.businessId === businessId ? todayFailure.message : null;
   /**
-   * FU-WEB-TODAY-DUE-PERMISSION: "Due this week" reads GET .../items/due, which needs operations read like the queue
-   * read (command.controller.ts, D-40). It is drawn, and its read sent, only once the queue read has answered for this
-   * business and the server has not refused this member operations ("you have none"): a member without operations
-   * gets no tile for it (journey I6), not a permission refusal shown as a load error. Any other answer (success, a
-   * 5xx, no answer) says nothing against the member's access, so the block is drawn as before and a failure of its own
-   * read is still said.
+   * FU-WEB-TODAY-DUE-PERMISSION & FU-WEB-TODAY-QUEUE-SECTION-SCOPE (D-414): both "Command Queue" and
+   * "Due this week" read operations-scoped command routes (command.controller.ts, D-40). Both sections
+   * are drawn (and Due this week's read sent) only once the queue read has answered for this business
+   * and the server has not refused this member operations ("you have none"): a member without
+   * operations gets no Command Queue or Due this week tile on Today (journey I6, D-414), rather than
+   * a "No operations access" note or permission refusal shown as a load error. Any other answer
+   * (success, a 5xx, no answer) says nothing against the member's access, so both sections are drawn
+   * as before and a failure of either read is still said.
    */
   const dueThisWeekShown = businessId !== null && queueLoadedFor === businessId && operationsLevel !== "none";
+  const commandQueueShown = dueThisWeekShown;
 
   return (
     <WorkspaceShell
@@ -394,7 +398,12 @@ export default function CommandCenterPage() {
       onAction={refreshAll}
       headerRight={<CommandQuickLauncher keyDisabled={keyOff} />}
     >
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} data-key-read={keyReadSettled ? "settled" : "pending"}>
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        data-key-read={keyReadSettled ? "settled" : "pending"}
+        data-queue-read={queueReadSettled ? "settled" : "pending"}
+      >
         {!businessId && !todayLoading ? (
           <p data-testid="today-unavailable" role="alert" className="text-sm text-destructive">
             No business selected.
@@ -415,40 +424,42 @@ export default function CommandCenterPage() {
                     {/* D-72 (KEY-R3c-APPROVED-QUEUE-MOUNT): the approved KEY action steps this member may run,
                         each with its D-70 Run action. /app/control-tower redirects here. Not under KEY_DISABLED. */}
                     {!keyOff && <ApprovedActionsPanel key={`approved-actions:${businessId}`} businessId={businessId} />}
-                    <CommandSection icon={LayoutDashboard} title={queueError ? "Command Queue" : `Command Queue (${queueTotal})`}>
-                      {queueError ? (
-                        <div role="alert" data-testid="command-queue-unavailable" className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-center">
-                          <p className="text-sm text-destructive">The command queue could not be loaded: {queueError}</p>
-                          <button
-                            type="button"
-                            onClick={() => void loadQueue()}
-                            disabled={queueLoading}
-                            aria-busy={queueLoading}
-                            className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground disabled:opacity-60"
-                          >
-                            <RefreshCw className="h-3 w-3" /> {queueLoading ? "Retrying…" : "Retry"}
-                          </button>
-                        </div>
-                      ) : (
-                      /* COR-1: under KEY_DISABLED no card shows "KEY can handle" or Execute, and no execute handler is given. */
-                      <CommandKeyDisabledContext.Provider value={keyOff}>
-                      <CommandQueueV2
-                        items={commandItems}
-                        total={queueTotal}
-                        loading={queueLoading}
-                        onRefresh={loadQueue}
-                        onComplete={handleComplete}
-                        onApprove={handleApprove}
-                        onExecute={keyOff ? undefined : handleExecute}
-                        onAssign={handleAssign}
-                        onDismiss={handleDismiss}
-                        onSnooze={handleSnooze}
-                        onReopen={handleReopen}
-                        operationsLevel={operationsLevel}
-                      />
-                      </CommandKeyDisabledContext.Provider>
-                      )}
-                    </CommandSection>
+                    {commandQueueShown ? (
+                      <CommandSection icon={LayoutDashboard} title={queueError ? "Command Queue" : `Command Queue (${queueTotal})`}>
+                        {queueError ? (
+                          <div role="alert" data-testid="command-queue-unavailable" className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-center">
+                            <p className="text-sm text-destructive">The command queue could not be loaded: {queueError}</p>
+                            <button
+                              type="button"
+                              onClick={() => void loadQueue()}
+                              disabled={queueLoading}
+                              aria-busy={queueLoading}
+                              className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground disabled:opacity-60"
+                            >
+                              <RefreshCw className="h-3 w-3" /> {queueLoading ? "Retrying…" : "Retry"}
+                            </button>
+                          </div>
+                        ) : (
+                        /* COR-1: under KEY_DISABLED no card shows "KEY can handle" or Execute, and no execute handler is given. */
+                        <CommandKeyDisabledContext.Provider value={keyOff}>
+                        <CommandQueueV2
+                          items={commandItems}
+                          total={queueTotal}
+                          loading={queueLoading}
+                          onRefresh={loadQueue}
+                          onComplete={handleComplete}
+                          onApprove={handleApprove}
+                          onExecute={keyOff ? undefined : handleExecute}
+                          onAssign={handleAssign}
+                          onDismiss={handleDismiss}
+                          onSnooze={handleSnooze}
+                          onReopen={handleReopen}
+                          operationsLevel={operationsLevel}
+                        />
+                        </CommandKeyDisabledContext.Provider>
+                        )}
+                      </CommandSection>
+                    ) : null}
                   </>
                 }
                 todayExtra={

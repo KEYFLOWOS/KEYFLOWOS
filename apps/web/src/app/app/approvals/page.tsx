@@ -28,6 +28,7 @@ import {
 import { getStoredBusinessId } from "@/lib/workspace";
 import { AiApprovalsPanel } from "./components/ai-approvals-panel";
 import { GovernanceScreeningPanel } from "./components/governance-screening-panel";
+import { ConstitutionalClearanceLadderPanel } from "./components/constitutional-clearance-ladder-panel";
 
 const STATUS_LABELS: Record<string, string> = {
   pending: "Pending",
@@ -434,6 +435,8 @@ export default function ApprovalsPage() {
       )}
           </>
         )}
+
+        <ConstitutionalClearanceLadderPanel />
       </div>
     </WorkspaceShell>
   );

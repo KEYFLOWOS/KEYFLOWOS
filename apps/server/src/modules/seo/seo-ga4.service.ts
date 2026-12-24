@@ -4,6 +4,20 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { SeoService } from './seo.service';
 
+interface Ga4ConnectionMeta {
+  propertyId?: string;
+  accessToken?: string;
+  refreshToken?: string;
+  lastSync?: string;
+  connectedAt?: string;
+  [key: string]: unknown;
+}
+
+interface Ga4ReportRow {
+  dimensionValues?: Array<{ value?: string }>;
+  metricValues?: Array<{ value?: string }>;
+}
+
 @Injectable()
 export class SeoGoogleAnalyticsService {
   private readonly logger = new Logger(SeoGoogleAnalyticsService.name);
@@ -12,6 +26,19 @@ export class SeoGoogleAnalyticsService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(SeoService) private readonly seo: SeoService,
   ) {}
+
+  private extractGa4Meta(raw: unknown): { meta: Record<string, unknown>; ga4: Ga4ConnectionMeta } {
+    const meta =
+      raw && typeof raw === 'object' && !Array.isArray(raw)
+        ? { ...(raw as Record<string, unknown>) }
+        : {};
+    const ga4Raw = meta.ga4;
+    const ga4: Ga4ConnectionMeta =
+      ga4Raw && typeof ga4Raw === 'object' && !Array.isArray(ga4Raw)
+        ? (ga4Raw as Ga4ConnectionMeta)
+        : {};
+    return { meta, ga4 };
+  }
 
   /**
    * W3-D12b-SEO-SECRET-MASK (review D12-ST-2): metaData.ga4 holds the Google
@@ -25,8 +52,7 @@ export class SeoGoogleAnalyticsService {
       where: { id: businessId, deletedAt: null },
       select: { metaData: true },
     });
-    const meta = (business?.metaData as Record<string, any>) ?? {};
-    const ga4 = meta.ga4 ?? {};
+    const { ga4 } = this.extractGa4Meta(business?.metaData);
 
     return {
       connected: Boolean(ga4.propertyId && ga4.refreshToken),
@@ -51,15 +77,19 @@ export class SeoGoogleAnalyticsService {
       const business = await lockBusinessMeta(tx, businessId, { live: true });
       if (!business) throw new Error('Business not found');
 
-      const meta = (business.metaData as Record<string, any>) ?? {};
+      const meta = (business.metaData as Record<string, unknown> | null) ?? {};
       // W3-D12b review repair (D12b-ST-2): the stored entry (its tokens and
       // lastSync) carries over only when the same property is saved again. A
       // save that names another property stores only what it sends, so a
       // member who sends just a property id cannot point the stored Google
       // tokens at a property of their choosing and sync it with them.
-      const stored = meta.ga4;
-      const sameProperty = Boolean(stored) && typeof stored === 'object' && stored.propertyId === data.propertyId;
-      const ga4 = {
+      const storedRaw = meta.ga4;
+      const stored: Ga4ConnectionMeta =
+        storedRaw && typeof storedRaw === 'object' && !Array.isArray(storedRaw)
+          ? (storedRaw as Ga4ConnectionMeta)
+          : {};
+      const sameProperty = stored.propertyId === data.propertyId;
+      const ga4: Ga4ConnectionMeta = {
         ...(sameProperty ? stored : {}),
         propertyId: data.propertyId,
         ...(data.accessToken ? { accessToken: data.accessToken } : {}),
@@ -69,7 +99,7 @@ export class SeoGoogleAnalyticsService {
 
       await tx.business.update({
         where: { id: businessId },
-        data: { metaData: { ...meta, ga4 } },
+        data: { metaData: { ...meta, ga4 } as Prisma.InputJsonValue },
       });
     });
 
@@ -81,12 +111,12 @@ export class SeoGoogleAnalyticsService {
       const business = await lockBusinessMeta(tx, businessId, { live: true });
       if (!business) return;
 
-      const meta = (business.metaData as Record<string, any>) ?? {};
+      const meta = { ...((business.metaData as Record<string, unknown> | null) ?? {}) };
       delete meta.ga4;
 
       await tx.business.update({
         where: { id: businessId },
-        data: { metaData: meta },
+        data: { metaData: meta as Prisma.InputJsonValue },
       });
     });
 
@@ -106,10 +136,9 @@ export class SeoGoogleAnalyticsService {
       where: { id: businessId, deletedAt: null },
       select: { metaData: true },
     });
-    const meta = (business?.metaData as Record<string, any>) ?? {};
-    const ga4 = meta.ga4 ?? {};
+    const { ga4 } = this.extractGa4Meta(business?.metaData);
 
-    if (!ga4.accessToken) {
+    if (!ga4.accessToken || !ga4.propertyId) {
       return {
         synced: false,
         reason: 'No access token available. Please reconnect Google Analytics.',
@@ -145,11 +174,12 @@ export class SeoGoogleAnalyticsService {
         synced: true,
         pagesUpdated: result.updated,
       };
-    } catch (err: any) {
-      this.logger.error(`GA4 sync failed: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      this.logger.error(`GA4 sync failed: ${message}`);
       return {
         synced: false,
-        reason: `Sync failed: ${(err as Error).message}`,
+        reason: `Sync failed: ${message}`,
       };
     }
   }
@@ -198,10 +228,10 @@ export class SeoGoogleAnalyticsService {
       throw new Error(`GA4 API error: ${res.status} ${res.statusText}`);
     }
 
-    const data = await res.json();
+    const data = (await res.json()) as { rows?: Ga4ReportRow[] };
     const rows = data.rows ?? [];
 
-    return rows.map((r: any) => ({
+    return rows.map((r) => ({
       pagePath: r.dimensionValues?.[0]?.value ?? '',
       sessions: parseInt(r.metricValues?.[0]?.value ?? '0', 10),
       bounceRate: parseFloat(r.metricValues?.[1]?.value ?? '0'),

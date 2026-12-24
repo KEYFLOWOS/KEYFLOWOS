@@ -35,7 +35,7 @@ interface StepNode {
   riskTier: number;
   requiresApproval: boolean;
   dependsOn: string[];
-  inputPayload: any;
+  inputPayload: unknown;
   scheduledAt: Date | null;
 }
 
@@ -79,7 +79,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     await runForTenant(payload.businessId, async () => {
       try {
         await this.enqueuePlanSteps(payload.planId, payload.businessId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Immediate execution failed for plan ${payload.planId}: ${(err as Error).message}`);
       }
     });
@@ -98,7 +98,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     this.isRunning = true;
     try {
       await this.enqueueReadySteps();
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(`Plan executor tick failed: ${(err as Error).message}`);
     } finally {
       this.isRunning = false;
@@ -118,7 +118,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     for (const plan of plans) {
       try {
         await this.enqueuePlanSteps(plan.id, plan.businessId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Failed to enqueue plan ${plan.id}: ${(err as Error).message}`);
       }
     }
@@ -284,7 +284,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
             stepId: step.id,
             businessId,
             toolName,
-            args: (step.inputPayload as Record<string, any>) ?? {},
+            args: (step.inputPayload as Record<string, unknown>) ?? {},
             order: step.order,
             dependsOn: step.dependsOn,
             retryCount: 2,
@@ -300,7 +300,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
         });
 
         this.logger.log(`Enqueued step ${step.id} (${toolName}) for plan ${planId}`);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Failed to enqueue step ${step.id}: ${(err as Error).message}`);
       }
     }
@@ -415,7 +415,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
             stepId: step.id,
             businessId,
             toolName,
-            args: (step.inputPayload as Record<string, any>) ?? {},
+            args: (step.inputPayload as Record<string, unknown>) ?? {},
             order: step.order,
             dependsOn: step.dependsOn,
             retryCount: 2,
@@ -429,7 +429,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
           data: { status: 'executing', startedAt: new Date() },
         });
         this.logger.log(`Enqueued unblocked step ${step.id} (${toolName}) for plan ${planId}`);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Failed to enqueue unblocked step ${step.id}: ${(err as Error).message}`);
       }
     }
@@ -468,7 +468,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
           requiresFormalApproval: verdict.requiresApproval && verdict.tier === 'supervised',
           requiresAdminApproval: verdict.tier === 'manual',
         };
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `Autonomy orchestrator step evaluation failed: ${err instanceof Error ? err.message : String(err)}`,
         );
@@ -496,7 +496,6 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     step: StepNode,
     toolName: string,
   ): Promise<string | null> {
-    const riskLevel = this.mapRiskTier(step.riskTier);
     try {
       await this.proposalService.create(
         businessId,
@@ -567,7 +566,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
           data: { status: 'pending', errorMessage: null },
         });
         await this.enqueuePlanSteps(planId, payload.businessId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Failed to resume plan ${planId}: ${(err as Error).message}`);
       }
     });
@@ -590,7 +589,7 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
           data: { status: 'failed', errorMessage: payload.reason || 'Approval rejected' },
         });
         await this.enqueuePlanSteps(planId, payload.businessId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Failed to fail plan step ${planStepId}: ${(err as Error).message}`);
       }
     });

@@ -1,4 +1,5 @@
 import { ForbiddenException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import {
   CONTACT_RELATIONSHIP_HEALTH_VALUES,
   ContactRelationshipHealth,
@@ -54,7 +55,7 @@ export class CrmRelationshipHealthService {
   ) {}
 
   private get db() {
-    return this.prisma.client as any;
+    return this.prisma.client;
   }
 
   /** Read effective thresholds for a business. Falls back to defaults. */
@@ -76,7 +77,10 @@ export class CrmRelationshipHealthService {
     const value = input ? normalizeRelationshipHealthThresholds(input) : null;
     await this.db.business.update({
       where: { id: businessId },
-      data: { crmHealthThresholds: value },
+      data: {
+        crmHealthThresholds:
+          value === null ? Prisma.DbNull : (value as unknown as Prisma.InputJsonValue),
+      },
     });
     return value ?? DEFAULT_RELATIONSHIP_HEALTH_THRESHOLDS;
   }
@@ -111,13 +115,14 @@ export class CrmRelationshipHealthService {
 
     if (input.value === null) {
       // clear override + recompute auto value
-      const { relationshipHealthOverride: _omit, ...rest } = customBase;
+      const rest: ContactCustom = { ...customBase };
+      delete rest.relationshipHealthOverride;
       const thresholds = await this.getThresholdsFor(input.businessId);
       const auto = this.healthFor(contact, thresholds);
       const updated = await this.db.contact.update({
         where: { id: input.contactId },
         data: {
-          custom: rest as any,
+          custom: rest as Prisma.InputJsonValue,
           relationshipHealth: auto,
         },
       });
@@ -150,7 +155,7 @@ export class CrmRelationshipHealthService {
     const updated = await this.db.contact.update({
       where: { id: input.contactId },
       data: {
-        custom: newCustom as any,
+        custom: newCustom as Prisma.InputJsonValue,
         relationshipHealth: input.value,
       },
     });
@@ -241,9 +246,9 @@ export class CrmRelationshipHealthService {
         const r = await this.recomputeForBusiness(b.id);
         totalUpdated += r.updated;
         totalSkipped += r.skipped;
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
-          `[CRM-Health] recompute failed for business=${b.id}: ${(err as Error).message}`,
+          `[CRM-Health] recompute failed for business=${b.id}: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
     }
@@ -264,7 +269,7 @@ export class CrmRelationshipHealthService {
       where: {
         ...contactWhereBase(businessId),
         relationshipHealth: { in: ['AT_RISK', 'DORMANT'] as string[] },
-        ...(visClause ? { AND: [visClause] } : {}),
+        ...(visClause ? { AND: [visClause as Prisma.ContactWhereInput] } : {}),
       },
       orderBy: [{ lastContactedAt: 'asc' }, { createdAt: 'asc' }],
       take: limit,
@@ -281,7 +286,7 @@ export class CrmRelationshipHealthService {
       },
     });
     const now = Date.now();
-    return contacts.map((c: any) => ({
+    return contacts.map((c) => ({
       ...c,
       daysSinceLastContact: c.lastContactedAt
         ? Math.floor((now - new Date(c.lastContactedAt).getTime()) / MS_PER_DAY)
@@ -321,9 +326,9 @@ export class CrmRelationshipHealthService {
           source: reason === 'auto' ? 'health_scheduler' : 'crm',
         },
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
-        `[CRM-Health] failed to log change for contact=${contactId}: ${(err as Error).message}`,
+        `[CRM-Health] failed to log change for contact=${contactId}: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
   }

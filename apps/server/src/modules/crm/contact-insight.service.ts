@@ -80,7 +80,7 @@ function parseLooseJson<T>(content: string, fallback: T): T {
     const cleaned = content.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
     const m = cleaned.match(/\{[\s\S]*\}/);
     if (m) return JSON.parse(m[0]) as T;
-  } catch (err: any) {
+  } catch (err: unknown) {
       console.error(`Silent catch:`, err);
     }
   return fallback;
@@ -182,7 +182,7 @@ export class ContactInsightService {
         where: { businessId, contactId },
         data: { stale: true },
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`markStale failed for contact=${contactId}: ${(err as Error).message}`);
     }
   }
@@ -362,12 +362,12 @@ export class ContactInsightService {
     ]);
 
     const totalInvoices = invoiceAgg._count._all ?? 0;
-    const paidInvoices = (paidInvoiceAgg as any)?._count?._all ?? 0;
-    const totalPaid = Number((paidInvoiceAgg as any)?._sum?.total ?? 0);
-    const totalBookings = (bookingAgg as any)?._count?._all ?? 0;
-    const cancelledBookings = (cancelledBookingAgg as any)?._count?._all ?? 0;
-    const quoteSentCount = (quoteAgg as any)?._count?._all ?? 0;
-    const quoteAcceptedCount = (acceptedQuoteAgg as any)?._count?._all ?? 0;
+    const paidInvoices = paidInvoiceAgg._count._all ?? 0;
+    const totalPaid = Number(paidInvoiceAgg._sum.total ?? 0);
+    const totalBookings = bookingAgg._count._all ?? 0;
+    const cancelledBookings = cancelledBookingAgg._count._all ?? 0;
+    const quoteSentCount = quoteAgg._count._all ?? 0;
+    const quoteAcceptedCount = acceptedQuoteAgg._count._all ?? 0;
     const unpaidInvoiceCount = totalInvoices - paidInvoices;
 
     const { calculateLeadScore, calculatePaymentReliability, calculateCancellationRisk, calculateFollowUpPriority, generateNextBestAction } =
@@ -840,7 +840,7 @@ ${JSON.stringify(
         summary: summary.length > 0 ? summary : fallbackSummary,
         modelUsed: result.model ?? null,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`AI relationship summary failed; using heuristic. ${(err as Error).message}`);
       return { summary: fallbackSummary, modelUsed: null };
     }

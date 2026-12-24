@@ -1,4 +1,5 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SocialConnectionsService } from './social-connections.service';
 import { BasePublisher, PublishResult, RecentPost } from './publishers/base-publisher';
@@ -8,6 +9,12 @@ import { LinkedInPublisher } from './publishers/linkedin-publisher';
 import { TwitterPublisher } from './publishers/twitter-publisher';
 import { TikTokPublisher } from './publishers/tiktok-publisher';
 
+export interface SocialPublisherConnectionInput {
+  token?: string | null;
+  platformId?: string | null;
+  accountName?: string | null;
+}
+
 @Injectable()
 export class SocialPublishingService {
   constructor(
@@ -15,7 +22,7 @@ export class SocialPublishingService {
     @Inject(SocialConnectionsService) private readonly connectionsService: SocialConnectionsService,
   ) {}
 
-  async listRecentPosts(platform: string, connection: any, limit = 25): Promise<RecentPost[]> {
+  async listRecentPosts(platform: string, connection: SocialPublisherConnectionInput, limit = 25): Promise<RecentPost[]> {
     const publisher = this.publishers[platform.toUpperCase()];
     if (!publisher) return [];
     return publisher.listRecentPosts(connection, limit);
@@ -44,10 +51,10 @@ export class SocialPublishingService {
 
     const allConnections = await this.connectionsService.listConnections(businessId);
 
-    let connections = allConnections.filter((c: any) => c.status === 'CONNECTED');
+    let connections = allConnections.filter((c) => c.status === 'CONNECTED');
 
     if (channelIds && channelIds.length > 0) {
-      connections = connections.filter((c: any) =>
+      connections = connections.filter((c) =>
         channelIds.includes(c.platform) || channelIds.includes(c.id),
       );
     }
@@ -57,6 +64,7 @@ export class SocialPublishingService {
     }
 
     const results: PublishResult[] = [];
+    const postMediaUrls = (post as { mediaUrls?: string[] }).mediaUrls ?? [];
 
     for (const connection of connections) {
       const publisher = this.publishers[connection.platform];
@@ -72,20 +80,20 @@ export class SocialPublishingService {
       const result = await publisher.publish(
         connection,
         post.content,
-        (post as any).mediaUrls ?? [],
+        postMediaUrls,
       );
       results.push(result);
     }
 
     const anySuccess = results.some((r) => r.success);
-    const usedPlatforms = connections.map((c: any) => c.platform);
+    const usedPlatforms = connections.map((c) => c.platform);
     const firstSuccess = results.find((r) => r.success);
     const firstError = results.find((r) => !r.success);
 
     await this.prisma.client.socialPost.update({
       where: { id: post.id },
       data: {
-        publishResults: results as any,
+        publishResults: results as unknown as Prisma.InputJsonValue,
         channelIds: usedPlatforms,
         status: anySuccess ? 'POSTED' : 'FAILED',
         postedAt: anySuccess ? new Date() : undefined,

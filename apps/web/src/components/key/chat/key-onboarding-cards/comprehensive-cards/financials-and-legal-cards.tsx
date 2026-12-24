@@ -6,7 +6,6 @@ import { Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { updateBusinessBlueprint } from "@/lib/api/business-blueprint";
 import { updateBusinessProfile } from "@/lib/api/business-profile";
-import { seedDemoData } from "@/lib/api/onboarding-concierge";
 import {
   CardFrame,
   PrimaryButton,
@@ -294,18 +293,6 @@ export function PaymentsStorefrontContactsCard({ card, onAdvance }: Comprehensiv
     onAdvance?.("configure");
   };
 
-  const handleSeedContact = async () => {
-    if (!businessId) return;
-    setLoading(true);
-    const { error } = await seedDemoData(businessId);
-    setLoading(false);
-    if (error) {
-      toast.error(error);
-      return;
-    }
-    toast.success("Sample contact added");
-  };
-
   return (
     <CardFrame title={card.title || "Payments, storefront & contacts"}>
       <div className="space-y-4">
@@ -351,13 +338,8 @@ export function PaymentsStorefrontContactsCard({ card, onAdvance }: Comprehensiv
           <p className="text-xs text-muted-foreground">
             {setupStatus.contacts
               ? "You have at least one contact."
-              : "No contacts yet. You can add them later in the CRM or seed a sample contact now."}
+              : "No contacts yet. You can add them later in the CRM."}
           </p>
-          {!setupStatus.contacts && (
-            <div className="mt-2">
-              <SecondaryButton onClick={handleSeedContact}>Seed sample contact</SecondaryButton>
-            </div>
-          )}
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { getApiBase } from "@/lib/api-base";
 import { getAuthHeaders } from "@/lib/api";
+import { SloBurnRatePanel } from "./slo-burn-rate-panel";
 
 const API_BASE = getApiBase();
 
@@ -557,6 +558,10 @@ export default function AdminOpsConsolePage() {
               <SectionMeta section={snapshot.runtimePosture} />
             </section>
           )}
+
+          <SloBurnRatePanel
+            observedHttpErrors={snapshot.runtimePosture?.data?.errorTotals.http}
+          />
         </>
       )}
     </div>

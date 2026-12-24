@@ -1,11 +1,16 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
+import { BasePublisher, PublishResult, RecentPost, type SocialPublisherConnection } from './base-publisher';
+
+interface TikTokPublishResponse {
+  error?: { code?: string; message?: string };
+  data?: { publish_id?: string };
+}
 
 export class TikTokPublisher extends BasePublisher {
   platform = 'TIKTOK';
 
-  async publish(connection: any, content: string, mediaUrls?: string[]): Promise<PublishResult> {
+  async publish(connection: SocialPublisherConnection, content: string, mediaUrls?: string[]): Promise<PublishResult> {
     try {
       const accessToken = connection.token;
 
@@ -27,8 +32,8 @@ export class TikTokPublisher extends BasePublisher {
       }
 
       return await this.publishTextPost(accessToken, content);
-    } catch (err: any) {
-      return { platform: this.platform, success: false, error: (err as Error).message };
+    } catch (err: unknown) {
+      return { platform: this.platform, success: false, error: err instanceof Error ? err.message : String(err) };
     }
   }
 
@@ -52,7 +57,7 @@ export class TikTokPublisher extends BasePublisher {
       }),
     });
 
-    const data = await response.json() as any;
+    const data = (await response.json()) as TikTokPublishResponse;
 
     if (data.error?.code !== 'ok' && !response.ok) {
       return {
@@ -92,7 +97,7 @@ export class TikTokPublisher extends BasePublisher {
       }),
     });
 
-    const data = await response.json() as any;
+    const data = (await response.json()) as TikTokPublishResponse;
 
     if (data.error?.code !== 'ok' && !response.ok) {
       return {
@@ -130,7 +135,7 @@ export class TikTokPublisher extends BasePublisher {
       }),
     });
 
-    const data = await response.json() as any;
+    const data = (await response.json()) as TikTokPublishResponse;
 
     if (data.error?.code !== 'ok' && !response.ok) {
       return {
@@ -148,7 +153,7 @@ export class TikTokPublisher extends BasePublisher {
     };
   }
 
-  async validateToken(connection: any): Promise<boolean> {
+  async validateToken(connection: SocialPublisherConnection): Promise<boolean> {
     try {
       const response = await fetch('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name', {
         headers: { 'Authorization': `Bearer ${connection.token}` },
@@ -159,7 +164,7 @@ export class TikTokPublisher extends BasePublisher {
     }
   }
 
-  async listRecentPosts(connection: any, limit = 25): Promise<RecentPost[]> {
+  async listRecentPosts(connection: SocialPublisherConnection, limit = 25): Promise<RecentPost[]> {
     try {
       const res = await fetch(
         'https://open.tiktokapis.com/v2/video/list/?fields=id,title,create_time,share_url,video_description',

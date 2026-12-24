@@ -11,6 +11,7 @@ import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import { MetricCard } from "@/components/ui/metric-card";
 import { SectionCard } from "@/components/ui/section-card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SupplierSourceRiskPanel } from "./components/supplier-source-risk-panel";
 
 const STATUS_CONFIG: Record<string, { icon: React.ReactNode; label: string; bg: string; text: string }> = {
   DRAFT: { icon: <Clock className="w-3.5 h-3.5" />, label: "Draft", bg: "bg-slate-500/10", text: "text-slate-500" },
@@ -36,6 +37,7 @@ const staggerContainer = {
 
 export default function ProcurementPage() {
   const router = useRouter();
+  const [businessId] = useState<string | null>(() => getStoredBusinessId() ?? null);
   const [requests, setRequests] = useState<ProcurementRequest[]>([]);
   const [stats, setStats] = useState<{
     total: number;
@@ -117,6 +119,12 @@ export default function ProcurementPage() {
           </>
         ) : null}
       </div>
+
+      {businessId && (
+        <div className="mb-3">
+          <SupplierSourceRiskPanel businessId={businessId} />
+        </div>
+      )}
 
       {/* Status Distribution */}
       {!loading && stats && (

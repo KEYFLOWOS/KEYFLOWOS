@@ -1,11 +1,17 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
+import { BasePublisher, PublishResult, RecentPost, type SocialPublisherConnection } from './base-publisher';
+
+interface FacebookGraphResponse {
+  id?: string;
+  post_id?: string;
+  error?: { message?: string };
+}
 
 export class FacebookPublisher extends BasePublisher {
   platform = 'FACEBOOK';
 
-  async publish(connection: any, content: string, mediaUrls?: string[]): Promise<PublishResult> {
+  async publish(connection: SocialPublisherConnection, content: string, mediaUrls?: string[]): Promise<PublishResult> {
     try {
       const pageId = connection.platformId;
       const accessToken = connection.token;
@@ -30,7 +36,7 @@ export class FacebookPublisher extends BasePublisher {
           `https://graph.facebook.com/v19.0/${pageId}/photos`,
           { method: 'POST', body: params },
         );
-        const data = (await response.json()) as any;
+        const data = (await response.json()) as FacebookGraphResponse;
         if (!response.ok) {
           return { platform: this.platform, success: false, error: data?.error?.message || `Facebook photo error: ${response.status}` };
         }
@@ -52,7 +58,7 @@ export class FacebookPublisher extends BasePublisher {
             `https://graph.facebook.com/v19.0/${pageId}/photos`,
             { method: 'POST', body: params },
           );
-          const d = (await res.json()) as any;
+          const d = (await res.json()) as FacebookGraphResponse;
           if (res.ok && d.id) {
             photoIds.push(d.id);
           } else {
@@ -75,7 +81,7 @@ export class FacebookPublisher extends BasePublisher {
           `https://graph.facebook.com/v19.0/${pageId}/feed`,
           { method: 'POST', body: feedParams },
         );
-        const feedData = (await feedRes.json()) as any;
+        const feedData = (await feedRes.json()) as FacebookGraphResponse;
         if (!feedRes.ok) {
           return { platform: this.platform, success: false, error: feedData?.error?.message || 'Facebook multi-photo post failed' };
         }
@@ -93,7 +99,7 @@ export class FacebookPublisher extends BasePublisher {
         `https://graph.facebook.com/v19.0/${pageId}/feed`,
         { method: 'POST', body: params },
       );
-      const data = (await response.json()) as any;
+      const data = (await response.json()) as FacebookGraphResponse;
 
       if (!response.ok) {
         return { platform: this.platform, success: false, error: data?.error?.message || `Facebook API error: ${response.status}` };
@@ -106,12 +112,12 @@ export class FacebookPublisher extends BasePublisher {
         externalUrl: data.id ? `https://www.facebook.com/${data.id}` : undefined,
         publishedAt: new Date().toISOString(),
       };
-    } catch (err: any) {
-      return { platform: this.platform, success: false, error: (err as Error).message };
+    } catch (err: unknown) {
+      return { platform: this.platform, success: false, error: err instanceof Error ? err.message : String(err) };
     }
   }
 
-  async validateToken(connection: any): Promise<boolean> {
+  async validateToken(connection: SocialPublisherConnection): Promise<boolean> {
     try {
       const response = await fetch(
         `https://graph.facebook.com/v19.0/me?access_token=${connection.token}`,
@@ -122,7 +128,7 @@ export class FacebookPublisher extends BasePublisher {
     }
   }
 
-  async listRecentPosts(connection: any, limit = 25): Promise<RecentPost[]> {
+  async listRecentPosts(connection: SocialPublisherConnection, limit = 25): Promise<RecentPost[]> {
     try {
       const pageId = connection.platformId;
       if (!pageId) return [];

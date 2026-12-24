@@ -18,6 +18,7 @@ import {
   fetchSequencesSummary,
 } from "@/lib/client";
 import { ensureWorkspace, getStoredBusinessId } from "@/lib/workspace";
+import { RecallCadencePanel } from "./recall-cadence-panel";
 
 const STATUS_STYLES: Record<string, string> = {
   draft: "bg-slate-500/15 text-slate-300 border-slate-500/30",
@@ -281,6 +282,7 @@ export default function SequencesListPage() {
       ) : (
         <VariantPerformancePanel businessId={businessId} sequences={sequences} />
       )}
+      <RecallCadencePanel />
     </ContentContainer>
   );
 }

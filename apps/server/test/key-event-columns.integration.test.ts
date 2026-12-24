@@ -932,7 +932,12 @@ describe('V71J-07 POST /api/v1/cortex/chat: an action KEY runs is kept as what i
     const correlationId = res.body.message.metadata.correlationId;
     expect(correlationId).toMatch(/^corr_/);
 
-    const summary = rows.map((r) => `${r.event_type} ${r.subject_type}/${r.subject_id} ${r.action} ${r.metadata.claimKind ?? r.metadata.result}`).sort();
+    const actionRows = rows.filter((r) => r.event_type === 'ACTION_EXECUTED');
+    const stepRows = rows.filter((r) => r.event_type === 'SYSTEM_EVENT');
+    expect(stepRows.length).toBeGreaterThan(0);
+    expect(rows.length).toBe(actionRows.length + stepRows.length);
+
+    const summary = actionRows.map((r) => `${r.event_type} ${r.subject_type}/${r.subject_id} ${r.action} ${r.metadata.claimKind ?? r.metadata.result}`).sort();
     expect(summary).toEqual([
       'ACTION_EXECUTED cortex_action/CREATE_TASK claim_recorded action_outcome',
       'ACTION_EXECUTED cortex_action/CREATE_TASK claim_recorded cortex_action',
@@ -942,7 +947,7 @@ describe('V71J-07 POST /api/v1/cortex/chat: an action KEY runs is kept as what i
       expectKeyRow(row, ID.bizC);
       expect(row.correlation_id, `${row.action} ${row.metadata.claimKind ?? ''}`).toBe(correlationId);
     }
-    const outcome = rows.find((r) => r.action === 'CREATE_TASK')!;
+    const outcome = actionRows.find((r) => r.action === 'CREATE_TASK')!;
     expect(outcome.metadata).toEqual({
       module: 'key_cortex',
       result: 'success',
@@ -951,7 +956,7 @@ describe('V71J-07 POST /api/v1/cortex/chat: an action KEY runs is kept as what i
       withheld: ['parameters.description', 'parameters.result', 'parameters.timestamp'],
     });
     // The pipeline's own claim names its action; the tool's data it was given is withheld, not kept in part.
-    const pipelineClaim = rows.find((r) => r.metadata.claimKind === 'action_outcome')!;
+    const pipelineClaim = actionRows.find((r) => r.metadata.claimKind === 'action_outcome')!;
     expect(pipelineClaim.metadata).toEqual({
       module: 'key_cortex', claimKind: 'action_outcome', actionType: 'CREATE_TASK', withheld: ['description', 'result'],
     });
@@ -976,7 +981,11 @@ describe('V71J-07 POST /api/v1/cortex/chat: an action KEY runs is kept as what i
     const { result: res, rows } = await rowsWrittenBy(ID.bizC, () => chat(ID.ownerC, { businessId: ID.bizC, text: TURN_QUESTION, enableActions: true }));
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     const correlationId = res.body.message.metadata.correlationId;
-    expect(rows.map((r) => `${r.event_type} ${r.subject_type}/${r.subject_id} ${r.action} ${r.metadata.result}`).sort()).toEqual([
+    const actionRows = rows.filter((r) => r.event_type === 'ACTION_EXECUTED');
+    const stepRows = rows.filter((r) => r.event_type === 'SYSTEM_EVENT');
+    expect(stepRows.length).toBeGreaterThan(0);
+    expect(rows.length).toBe(actionRows.length + stepRows.length);
+    expect(actionRows.map((r) => `${r.event_type} ${r.subject_type}/${r.subject_id} ${r.action} ${r.metadata.result}`).sort()).toEqual([
       'ACTION_EXECUTED key_cortex/key_cortex DELETE_CONTACT blocked',
       'ACTION_EXECUTED key_cortex/key_cortex SCHEDULE_MEETING pending_approval',
       'ACTION_EXECUTED key_cortex/key_cortex SEND_EMAIL error',

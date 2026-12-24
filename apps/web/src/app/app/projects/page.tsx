@@ -22,6 +22,7 @@ import { ProjectDetail } from "./components/project-detail";
 import { useProjectsAiHub } from "./hooks/use-projects-ai-hub";
 import { PlanGenerator } from "./components/plan-generator";
 import { ProjectIntelligencePanel } from "./components/project-intelligence-panel";
+import { DependencyDagValidator } from "./components/dependency-dag-validator";
 import { ResumePrompt } from "@/components/ui/resume-task-system";
 import { useReturnNavigation } from "@/lib/use-return-navigation";
 import { GraphInsightsPanel } from "@/components/ai/graph-insights-panel";
@@ -310,6 +311,10 @@ export default function ProjectsPage() {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+
+      <div className="mt-4">
+        <DependencyDagValidator />
       </div>
 
       <ContactPickerDrawer isOpen={showContactPicker} onClose={() => setShowContactPicker(false)} />

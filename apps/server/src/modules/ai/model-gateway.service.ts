@@ -60,7 +60,17 @@ import {
   type MeteredLlmResult,
 } from './metered-ai-gateway.facade';
 
-export type AiProvider = 'openai' | 'anthropic' | 'xai' | 'kimi' | 'google' | 'native' | 'opensource';
+export type AiProvider =
+  | 'openai'
+  | 'anthropic'
+  | 'xai'
+  | 'kimi'
+  | 'google'
+  | 'native'
+  | 'ollama'
+  | 'openrouter'
+  /** @deprecated Alias resolved to 'openrouter' (when OPENROUTER_API_KEY is set) else 'ollama' (RR-OPENSOURCE-PROVIDER-SPLIT). */
+  | 'opensource';
 
 export type TaskCategory =
   | 'extraction'
@@ -446,7 +456,7 @@ export const SELECTABLE_PROVIDERS: AiProvider[] = ['openai', 'anthropic', 'googl
  * `native` and `opensource` are dispatch targets that are not user-selectable,
  * which is the whole reason this cannot simply BE SELECTABLE_PROVIDERS.
  */
-const ALL_PROVIDERS: AiProvider[] = [...SELECTABLE_PROVIDERS, 'native', 'opensource'];
+export const ALL_PROVIDERS: AiProvider[] = [...SELECTABLE_PROVIDERS, 'native', 'ollama', 'openrouter'];
 
 const PROVIDER_DEFAULT_MODEL: Partial<Record<AiProvider, string>> = {
   openai: 'gpt-4o',
@@ -776,6 +786,9 @@ export class ModelGatewayService {
   /** V1-24: whether this process has logged the KEY_DISABLED boot line. */
   private static keyDisabledAnnounced = false;
 
+  /** RR-OPENSOURCE-PROVIDER-SPLIT: warn at most once per gateway instance when deprecated 'opensource' alias is resolved. */
+  private opensourceAliasWarned = false;
+
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     private readonly llmCost: LLMCostService,
@@ -853,8 +866,11 @@ export class ModelGatewayService {
     this.providerClients.set('native', {
       configured: !!process.env.NATIVE_AI_API_KEY,
     });
-    this.providerClients.set('opensource', {
-      configured: !!process.env.OPENROUTER_API_KEY || !!process.env.OLLAMA_BASE_URL,
+    this.providerClients.set('ollama', {
+      configured: !!process.env.OLLAMA_BASE_URL,
+    });
+    this.providerClients.set('openrouter', {
+      configured: !!process.env.OPENROUTER_API_KEY,
     });
 
     for (const provider of ALL_PROVIDERS) {
@@ -1625,9 +1641,21 @@ export class ModelGatewayService {
       case 'native':
         yield* this.streamNative(normalizedMessages, model, request, preferences.byokNative);
         break;
-      case 'opensource':
-        yield* this.streamOpensource(normalizedMessages, model, request);
+      case 'ollama':
+        yield* this.streamOllama(normalizedMessages, model, request);
         break;
+      case 'openrouter':
+        yield* this.streamOpenRouter(normalizedMessages, model, request);
+        break;
+      case 'opensource': {
+        const resolved = this.resolveOpensourceAlias('opensource', 'stream');
+        if (resolved === 'openrouter') {
+          yield* this.streamOpenRouter(normalizedMessages, model, request);
+        } else {
+          yield* this.streamOllama(normalizedMessages, model, request);
+        }
+        break;
+      }
       default:
         throw new Error(`Unsupported provider: ${provider}`);
     }
@@ -2140,101 +2168,45 @@ export class ModelGatewayService {
       baseURL,
     });
 
-    const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
-      model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
-      max_tokens: request.maxTokens ?? 500,
-      temperature: request.temperature ?? 0.7,
-      stream: true,
-      stream_options: { include_usage: true },
-    };
-
-    if (request.tools && request.tools.length > 0) {
-      params.tools = this.buildOpenAiCompatTools(request.tools);
-      if (request.toolChoice) {
-        params.tool_choice = request.toolChoice as OpenAI.Chat.Completions.ChatCompletionToolChoiceOption;
-      }
-    }
-
-    const stream = await client.chat.completions.create(params);
-
-    let sawFinishReason = false;
-    let pendingUsage: StreamChunk['usage'] | undefined;
-
-    for await (const chunk of stream) {
-      const choice = chunk.choices?.[0];
-      const finishReason = choice?.finish_reason;
-      if (typeof finishReason === 'string' && finishReason.trim().length > 0) {
-        sawFinishReason = true;
-      }
-
-      const delta = choice?.delta;
-
-      if (delta?.content) {
-        yield { type: 'content_delta', content: delta.content };
-      }
-
-      if (delta?.tool_calls) {
-        for (const tc of delta.tool_calls) {
-          yield {
-            type: 'tool_call_delta',
-            toolCall: {
-              index: tc.index,
-              id: tc.id,
-              name: tc.function?.name,
-              argumentsDelta: tc.function?.arguments,
-            },
-          };
-        }
-      }
-
-      if (chunk.usage) {
-        const promptTokens = chunk.usage.prompt_tokens ?? 0;
-        const completionTokens = chunk.usage.completion_tokens ?? 0;
-        const costs = priceFor(model);
-        const estimatedCost =
-          (promptTokens / 1000) * costs.input +
-          (completionTokens / 1000) * costs.output;
-
-        pendingUsage = {
-          promptTokens,
-          completionTokens,
-          totalTokens: promptTokens + completionTokens,
-          estimatedCost: Math.round(estimatedCost * 10000) / 10000,
-          costStatus: costStatusFor(model),
-        };
-      }
-    }
-
-    if (!sawFinishReason) {
-      throw new ProviderStreamError('stream_ended_without_finish_reason', 'native stream ended early');
-    }
-
-    if (pendingUsage) {
-      yield { type: 'usage', usage: pendingUsage };
-    }
-
-    yield { type: 'done' };
+    yield* this.streamOpenAiCompatDirect(client, 'native', messages, model, request);
   }
 
-  private async *streamOpensource(
+  private async *streamOllama(
+    messages: GatewayMessage[],
+    model: string,
+    request: GatewayRequest,
+  ): AsyncGenerator<StreamChunk> {
+    const ollamaBase = process.env.OLLAMA_BASE_URL;
+    if (!ollamaBase) {
+      throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
+    }
+    const client = new OpenAI({ apiKey: 'ollama', baseURL: `${ollamaBase}/v1` });
+    yield* this.streamOpenAiCompatDirect(client, 'ollama', messages, model, request);
+  }
+
+  private async *streamOpenRouter(
     messages: GatewayMessage[],
     model: string,
     request: GatewayRequest,
   ): AsyncGenerator<StreamChunk> {
     const openrouterKey = process.env.OPENROUTER_API_KEY;
-    const ollamaBase = process.env.OLLAMA_BASE_URL;
-
-    if (!openrouterKey && !ollamaBase) {
-      throw new Error('No open-source AI provider configured (OPENROUTER_API_KEY or OLLAMA_BASE_URL)');
+    if (!openrouterKey) {
+      throw new Error('OpenRouter AI provider not configured (OPENROUTER_API_KEY)');
     }
+    const client = new OpenAI({
+      apiKey: openrouterKey,
+      baseURL: 'https://openrouter.ai/api/v1',
+    });
+    yield* this.streamOpenAiCompatDirect(client, 'openrouter', messages, model, request);
+  }
 
-    const client = ollamaBase
-      ? new OpenAI({ apiKey: 'ollama', baseURL: `${ollamaBase}/v1` })
-      : new OpenAI({
-          apiKey: openrouterKey,
-          baseURL: 'https://openrouter.ai/api/v1',
-        });
+  private async *streamOpenAiCompatDirect(
+    client: OpenAI,
+    providerLabel: 'native' | 'ollama' | 'openrouter',
+    messages: GatewayMessage[],
+    model: string,
+    request: GatewayRequest,
+  ): AsyncGenerator<StreamChunk> {
 
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
       model,
@@ -2303,7 +2275,7 @@ export class ModelGatewayService {
     }
 
     if (!sawFinishReason) {
-      throw new ProviderStreamError('stream_ended_without_finish_reason', 'opensource stream ended early');
+      throw new ProviderStreamError('stream_ended_without_finish_reason', `${providerLabel} stream ended early`);
     }
 
     if (pendingUsage) {
@@ -2496,8 +2468,9 @@ export class ModelGatewayService {
     const modelOverride =
       typeof request.modelOverride === 'string' ? request.modelOverride.trim() : '';
     if (request.providerOverride && modelOverride) {
+      const resolvedOverride = this.resolveOpensourceAlias(request.providerOverride, 'providerOverride');
       return {
-        primary: { provider: request.providerOverride, model: modelOverride },
+        primary: { provider: resolvedOverride, model: modelOverride },
         fallbacks: this.routingTable[mode][request.taskCategory]?.fallbacks ?? [],
       };
     }
@@ -2586,11 +2559,33 @@ export class ModelGatewayService {
       );
     } else if (provider === 'native') {
       configured = !!(preferences.byokNative || process.env.NATIVE_AI_API_KEY || process.env.KEYFLOW_NATIVE_AI_URL);
+    } else if (provider === 'ollama') {
+      configured = !!process.env.OLLAMA_BASE_URL;
+    } else if (provider === 'openrouter') {
+      configured = !!process.env.OPENROUTER_API_KEY;
     } else if (provider === 'opensource') {
-      configured = !!(process.env.OPENROUTER_API_KEY || process.env.OLLAMA_BASE_URL);
+      const resolved = this.resolveOpensourceAlias('opensource', 'configured');
+      configured = resolved === 'openrouter' ? !!process.env.OPENROUTER_API_KEY : !!process.env.OLLAMA_BASE_URL;
     }
 
     return configured;
+  }
+
+  /**
+   * RR-OPENSOURCE-PROVIDER-SPLIT: resolve deprecated 'opensource' alias to a concrete
+   * gateway resource ('openrouter' when OPENROUTER_API_KEY is set, else 'ollama'),
+   * logging at most one deprecation warning per gateway instance without mutating stored rows.
+   */
+  private resolveOpensourceAlias(provider: AiProvider, context: string): AiProvider {
+    if (provider !== 'opensource') return provider;
+    const target: AiProvider = process.env.OPENROUTER_API_KEY ? 'openrouter' : 'ollama';
+    if (!this.opensourceAliasWarned) {
+      this.opensourceAliasWarned = true;
+      this.logger.warn(
+        `Deprecated AI provider alias 'opensource' in ${context} resolved to '${target}'. Update routing config to name 'openrouter' or 'ollama' explicitly.`,
+      );
+    }
+    return target;
   }
 
   /**
@@ -2598,8 +2593,9 @@ export class ModelGatewayService {
    * preferences (provider health), the platform key's circuit.
    */
   private isCircuitOpen(provider: AiProvider, preferences?: AiPreferences): boolean {
-    const byokId = this.byokCircuitId(provider, preferences);
-    const state = byokId ? this.byokCircuitBreakers.get(byokId) : this.circuitBreakers.get(provider);
+    const canonical = this.resolveOpensourceAlias(provider, 'circuit');
+    const byokId = this.byokCircuitId(canonical, preferences);
+    const state = byokId ? this.byokCircuitBreakers.get(byokId) : this.circuitBreakers.get(canonical);
     if (!state) return false;
 
     if (state.openUntil && state.openUntil.getTime() > Date.now()) {
@@ -2707,15 +2703,23 @@ export class ModelGatewayService {
         return this.callGoogle(normalizedMessages, model, request, preferences.byokGoogle);
       case 'native':
         return this.callNative(normalizedMessages, model, request, preferences.byokNative);
-      case 'opensource':
-        return this.callOpensource(normalizedMessages, model, request);
+      case 'ollama':
+        return this.callOllama(normalizedMessages, model, request);
+      case 'openrouter':
+        return this.callOpenRouter(normalizedMessages, model, request);
+      case 'opensource': {
+        const resolved = this.resolveOpensourceAlias('opensource', 'call');
+        return resolved === 'openrouter'
+          ? this.callOpenRouter(normalizedMessages, model, request)
+          : this.callOllama(normalizedMessages, model, request);
+      }
       default:
         throw new Error(`Unsupported provider: ${provider}`);
     }
   }
 
   private normalizeMessages(messages: GatewayMessage[], provider: AiProvider): GatewayMessage[] {
-    if (provider === 'openai' || provider === 'xai' || provider === 'kimi' || provider === 'google' || provider === 'native' || provider === 'opensource') {
+    if (provider === 'openai' || provider === 'xai' || provider === 'kimi' || provider === 'google' || provider === 'native' || provider === 'ollama' || provider === 'openrouter' || provider === 'opensource') {
       return messages;
     }
 
@@ -3521,73 +3525,44 @@ export class ModelGatewayService {
       baseURL,
     });
 
-    const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
-      model,
-      messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
-      max_tokens: request.maxTokens ?? 500,
-      temperature: request.temperature ?? 0.7,
-    };
-
-    if (request.tools && request.tools.length > 0) {
-      params.tools = this.buildOpenAiCompatTools(request.tools);
-      if (request.toolChoice) {
-        params.tool_choice = request.toolChoice as OpenAI.Chat.Completions.ChatCompletionToolChoiceOption;
-      }
-    }
-
-    const response = await client.chat.completions.create(params);
-
-    const choice = response.choices[0];
-    const promptTokens = response.usage?.prompt_tokens ?? 0;
-    const completionTokens = response.usage?.completion_tokens ?? 0;
-    const totalTokens = promptTokens + completionTokens;
-    const costs = priceFor(model);
-    const estimatedCost =
-      (promptTokens / 1000) * costs.input +
-      (completionTokens / 1000) * costs.output;
-
-    const nativeToolCalls = choice?.message?.tool_calls
-      ?.filter(tc => tc.type === 'function')
-      .map(tc => ({
-        id: tc.id,
-        type: 'function' as const,
-        function: {
-          name: tc.function.name,
-          arguments: tc.function.arguments,
-        },
-      }));
-
-    return {
-      content: choice?.message?.content ?? null,
-      toolCalls: nativeToolCalls && nativeToolCalls.length > 0 ? nativeToolCalls : undefined,
-      usage: {
-        promptTokens,
-        completionTokens,
-        totalTokens,
-        estimatedCost: Math.round(estimatedCost * 10000) / 10000,
-        costStatus: costStatusFor(model),
-      },
-    };
+    return this.callOpenAiCompatDirect(client, messages, model, request);
   }
 
-  private async callOpensource(
+  private async callOllama(
+    messages: GatewayMessage[],
+    model: string,
+    request: GatewayRequest,
+  ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
+    const ollamaBase = process.env.OLLAMA_BASE_URL;
+    if (!ollamaBase) {
+      throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
+    }
+    const client = new OpenAI({ apiKey: 'ollama', baseURL: `${ollamaBase}/v1` });
+    return this.callOpenAiCompatDirect(client, messages, model, request);
+  }
+
+  private async callOpenRouter(
     messages: GatewayMessage[],
     model: string,
     request: GatewayRequest,
   ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
     const openrouterKey = process.env.OPENROUTER_API_KEY;
-    const ollamaBase = process.env.OLLAMA_BASE_URL;
-
-    if (!openrouterKey && !ollamaBase) {
-      throw new Error('No open-source AI provider configured (OPENROUTER_API_KEY or OLLAMA_BASE_URL)');
+    if (!openrouterKey) {
+      throw new Error('OpenRouter AI provider not configured (OPENROUTER_API_KEY)');
     }
+    const client = new OpenAI({
+      apiKey: openrouterKey,
+      baseURL: 'https://openrouter.ai/api/v1',
+    });
+    return this.callOpenAiCompatDirect(client, messages, model, request);
+  }
 
-    const client = ollamaBase
-      ? new OpenAI({ apiKey: 'ollama', baseURL: `${ollamaBase}/v1` })
-      : new OpenAI({
-          apiKey: openrouterKey,
-          baseURL: 'https://openrouter.ai/api/v1',
-        });
+  private async callOpenAiCompatDirect(
+    client: OpenAI,
+    messages: GatewayMessage[],
+    model: string,
+    request: GatewayRequest,
+  ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
 
     const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
       model,
@@ -4016,8 +3991,18 @@ export class ModelGatewayService {
     for (const mode of Object.keys(stored) as AiMode[]) {
       if (!result[mode]) continue;
       for (const task of Object.keys(stored[mode]) as TaskCategory[]) {
-        if (stored[mode][task]?.primary) {
-          result[mode][task] = stored[mode][task];
+        const entry = stored[mode][task];
+        if (entry?.primary) {
+          result[mode][task] = {
+            primary: {
+              ...entry.primary,
+              provider: this.resolveOpensourceAlias(entry.primary.provider, 'routing_table'),
+            },
+            fallbacks: (entry.fallbacks ?? []).map((fb) => ({
+              ...fb,
+              provider: this.resolveOpensourceAlias(fb.provider, 'routing_table'),
+            })),
+          };
         }
       }
     }
@@ -4030,7 +4015,8 @@ export class ModelGatewayService {
    * platform key's circuit); without them, the platform key's.
    */
   private recordProviderSuccess(provider: AiProvider, latencyMs: number, preferences?: AiPreferences): void {
-    const metrics = this.providerMetrics.get(provider);
+    const canonical = this.resolveOpensourceAlias(provider, 'metrics');
+    const metrics = this.providerMetrics.get(canonical);
     if (metrics) {
       metrics.totalCalls++;
       metrics.latencies.push(latencyMs);
@@ -4040,12 +4026,12 @@ export class ModelGatewayService {
     }
 
     // Reset circuit breaker on success
-    const byokId = this.byokCircuitId(provider, preferences);
+    const byokId = this.byokCircuitId(canonical, preferences);
     if (byokId) {
       this.byokCircuitBreakers.delete(byokId);
       return;
     }
-    const circuit = this.circuitBreakers.get(provider);
+    const circuit = this.circuitBreakers.get(canonical);
     if (circuit) {
       circuit.failures = 0;
       circuit.openUntil = null;
@@ -4072,7 +4058,8 @@ export class ModelGatewayService {
    * 'contract_violation'; no circuit is touched and no second call is counted.
    */
   private recordContractViolation(provider: AiProvider, preferences?: AiPreferences): void {
-    const metrics = this.providerMetrics.get(provider);
+    const canonical = this.resolveOpensourceAlias(provider, 'metrics');
+    const metrics = this.providerMetrics.get(canonical);
     if (!metrics) return;
     metrics.totalErrors++;
     metrics.lastErrorAt = new Date();
@@ -4085,8 +4072,9 @@ export class ModelGatewayService {
     preferences?: AiPreferences,
     failureClass: ProviderFailureClass = 'unknown',
   ): void {
-    const metrics = this.providerMetrics.get(provider);
-    const byokId = this.byokCircuitId(provider, preferences);
+    const canonical = this.resolveOpensourceAlias(provider, 'metrics');
+    const metrics = this.providerMetrics.get(canonical);
+    const byokId = this.byokCircuitId(canonical, preferences);
     if (metrics) {
       metrics.totalCalls++;
       metrics.totalErrors++;
@@ -4110,7 +4098,7 @@ export class ModelGatewayService {
         this.byokCircuitBreakers.set(byokId, circuit);
       }
     } else {
-      circuit = this.circuitBreakers.get(provider);
+      circuit = this.circuitBreakers.get(canonical);
     }
     if (circuit) {
       circuit.failures++;
@@ -4119,7 +4107,7 @@ export class ModelGatewayService {
       if (circuit.failures >= ModelGatewayService.CIRCUIT_BREAKER_FAILURE_THRESHOLD) {
         circuit.openUntil = new Date(Date.now() + ModelGatewayService.CIRCUIT_BREAKER_COOLDOWN_MS);
         this.logger.warn(
-          `Circuit breaker opened for ${provider}${byokId ? " (a business's own key)" : ''} after ${failureClass} until ${circuit.openUntil.toISOString()}`,
+          `Circuit breaker opened for ${canonical}${byokId ? " (a business's own key)" : ''} after ${failureClass} until ${circuit.openUntil.toISOString()}`,
         );
       }
     }

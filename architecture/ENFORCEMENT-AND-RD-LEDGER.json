@@ -53,7 +53,7 @@
     "seedPapersTotal": 15,
     "seedPapersResearchOnly": 15,
     "multiLensCorpusFile": "architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json",
-    "multiLensItemsTotal": 20
+    "multiLensItemsTotal": 23
   },
   "criticalScorecard": {
     "currentDeployedLive": 7.4,

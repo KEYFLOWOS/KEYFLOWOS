@@ -1,6 +1,63 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SocialConnectionsService } from './social-connections.service';
+
+interface StoredPublishResult {
+  success?: boolean;
+  platform?: string;
+  platformPostId?: string;
+}
+
+interface MetaInsightMetric {
+  name?: string;
+  values?: Array<{ value?: number }>;
+}
+
+interface MetaInsightsResponse {
+  data?: MetaInsightMetric[];
+}
+
+interface FacebookPostEngagementResponse {
+  likes?: { summary?: { total_count?: number } };
+  comments?: { summary?: { total_count?: number } };
+  shares?: { count?: number };
+}
+
+interface InstagramMediaEngagementResponse {
+  like_count?: number;
+  comments_count?: number;
+}
+
+interface LinkedInSocialActionsResponse {
+  likesSummary?: { totalLikes?: number };
+  likes?: { paging?: { total?: number } };
+  commentsSummary?: { totalFirstLevelComments?: number };
+  comments?: { paging?: { total?: number } };
+}
+
+interface TwitterTweetMetricsResponse {
+  data?: {
+    public_metrics?: {
+      like_count?: number;
+      reply_count?: number;
+      retweet_count?: number;
+      quote_count?: number;
+      impression_count?: number;
+    };
+  };
+}
+
+interface TikTokVideoQueryResponse {
+  data?: {
+    videos?: Array<{
+      like_count?: number;
+      comment_count?: number;
+      share_count?: number;
+      view_count?: number;
+    }>;
+  };
+}
 
 export interface PlatformMetrics {
   platform: string;
@@ -52,14 +109,14 @@ export class SocialAnalyticsService {
 
   async getAnalyticsOverview(businessId: string): Promise<AnalyticsOverview> {
     const allConnections = await this.connections.listConnections(businessId);
-    const activeConnections = allConnections.filter((c: any) => c.status === 'CONNECTED');
+    const activeConnections = allConnections.filter((c) => c.status === 'CONNECTED');
 
     const posts = await this.prisma.client.socialPost.findMany({
       where: {
         businessId,
         status: 'POSTED',
         deletedAt: null,
-        publishResults: { not: null as any },
+        publishResults: { not: Prisma.AnyNull },
       },
       orderBy: { postedAt: 'desc' },
       take: 50,
@@ -69,7 +126,7 @@ export class SocialAnalyticsService {
     const platformTotals: Record<string, PlatformMetrics> = {};
 
     for (const conn of activeConnections) {
-      const platform = conn.platform as string;
+      const platform = conn.platform;
       if (!platformTotals[platform]) {
         platformTotals[platform] = {
           platform,
@@ -79,22 +136,24 @@ export class SocialAnalyticsService {
     }
 
     for (const post of posts) {
-      const results = post.publishResults as any;
-      if (!results || !Array.isArray(results)) continue;
+      const results = Array.isArray(post.publishResults)
+        ? (post.publishResults as StoredPublishResult[])
+        : null;
+      if (!results) continue;
 
       for (const result of results) {
-        if (!result.success || !result.platformPostId) continue;
+        if (!result.success || !result.platformPostId || !result.platform) continue;
 
         const platform = result.platform;
-        const conn = activeConnections.find((c: any) => c.platform === platform);
+        const conn = activeConnections.find((c) => c.platform === platform);
         if (!conn) continue;
 
         try {
           const engagement = await this.fetchPostEngagement(
             platform,
             result.platformPostId,
-            (conn as any).token,
-            (conn as any).platformId,
+            conn.token ?? '',
+            conn.platformId ?? undefined,
           );
 
           if (engagement) {
@@ -121,8 +180,8 @@ export class SocialAnalyticsService {
             if (engagement.saves) platformTotals[platform].saves = (platformTotals[platform].saves || 0) + engagement.saves;
             if (engagement.views) platformTotals[platform].views = (platformTotals[platform].views || 0) + engagement.views;
           }
-        } catch (err: any) {
-            this.logger.warn(`Silently skip failed engagement fetches: ${err instanceof Error ? err.message : err}`);
+        } catch (err: unknown) {
+            this.logger.warn(`Silently skip failed engagement fetches: ${err instanceof Error ? err.message : String(err)}`);
           }
       }
     }
@@ -150,7 +209,7 @@ export class SocialAnalyticsService {
       totalImpressions,
       platformBreakdown: breakdown,
       postEngagements,
-      connectedPlatforms: activeConnections.map((c: any) => c.platform),
+      connectedPlatforms: activeConnections.map((c) => c.platform),
       lastUpdated: new Date().toISOString(),
     };
   }
@@ -159,7 +218,7 @@ export class SocialAnalyticsService {
     platform: string,
     platformPostId: string,
     token: string,
-    platformUserId?: string,
+    _platformUserId?: string,
   ): Promise<{ likes: number; comments: number; shares: number; reach: number; impressions: number; saves?: number; views?: number } | null> {
     switch (platform) {
       case 'FACEBOOK':
@@ -184,8 +243,8 @@ export class SocialAnalyticsService {
         fetch(`https://graph.facebook.com/v19.0/${postId}/insights?metric=post_impressions,post_reach,post_engaged_users&access_token=${token}`),
       ]);
 
-      const postData = await postRes.json() as any;
-      const insightsData = await insightsRes.json() as any;
+      const postData = (await postRes.json()) as FacebookPostEngagementResponse;
+      const insightsData = (await insightsRes.json()) as MetaInsightsResponse;
 
       const likes = postData.likes?.summary?.total_count || 0;
       const comments = postData.comments?.summary?.total_count || 0;
@@ -213,8 +272,8 @@ export class SocialAnalyticsService {
         fetch(`https://graph.facebook.com/v19.0/${mediaId}/insights?metric=impressions,reach,saved,shares&access_token=${token}`),
       ]);
 
-      const mediaData = await mediaRes.json() as any;
-      const insightsData = await insightsRes.json() as any;
+      const mediaData = (await mediaRes.json()) as InstagramMediaEngagementResponse;
+      const insightsData = (await insightsRes.json()) as MetaInsightsResponse;
 
       const likes = mediaData.like_count || 0;
       const comments = mediaData.comments_count || 0;
@@ -252,7 +311,7 @@ export class SocialAnalyticsService {
         },
       );
 
-      const data = await response.json() as any;
+      const data = (await response.json()) as LinkedInSocialActionsResponse;
 
       const likes = data.likesSummary?.totalLikes || data.likes?.paging?.total || 0;
       const comments = data.commentsSummary?.totalFirstLevelComments || data.comments?.paging?.total || 0;
@@ -272,7 +331,7 @@ export class SocialAnalyticsService {
         },
       );
 
-      const data = await response.json() as any;
+      const data = (await response.json()) as TwitterTweetMetricsResponse;
       const metrics = data.data?.public_metrics;
 
       if (!metrics) return { likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0 };
@@ -280,7 +339,7 @@ export class SocialAnalyticsService {
       return {
         likes: metrics.like_count || 0,
         comments: metrics.reply_count || 0,
-        shares: metrics.retweet_count + (metrics.quote_count || 0),
+        shares: (metrics.retweet_count || 0) + (metrics.quote_count || 0),
         reach: 0,
         impressions: metrics.impression_count || 0,
         views: metrics.impression_count || 0,
@@ -306,7 +365,7 @@ export class SocialAnalyticsService {
         },
       );
 
-      const data = await response.json() as any;
+      const data = (await response.json()) as TikTokVideoQueryResponse;
       const video = data.data?.videos?.[0];
 
       if (!video) return { likes: 0, comments: 0, shares: 0, reach: 0, impressions: 0 };
@@ -326,13 +385,13 @@ export class SocialAnalyticsService {
 
   async getAccountMetrics(businessId: string): Promise<PlatformMetrics[]> {
     const allConnections = await this.connections.listConnections(businessId);
-    const activeConnections = allConnections.filter((c: any) => c.status === 'CONNECTED');
+    const activeConnections = allConnections.filter((c) => c.status === 'CONNECTED');
     const metrics: PlatformMetrics[] = [];
 
     for (const conn of activeConnections) {
-      const platform = conn.platform as string;
+      const platform = conn.platform;
       try {
-        const m = await this.fetchAccountMetrics(platform, (conn as any).token, (conn as any).platformId);
+        const m = await this.fetchAccountMetrics(platform, conn.token ?? '', conn.platformId ?? undefined);
         if (m) metrics.push({ platform, ...m });
       } catch (err) { this.logger.warn(`[social-analytics.service] non-fatal error: ${err instanceof Error ? err.message : String(err)}`);
         metrics.push({
@@ -357,17 +416,17 @@ export class SocialAnalyticsService {
           const res = await fetch(
             `https://graph.facebook.com/v19.0/${platformId}/insights?metric=page_impressions,page_engaged_users,page_fans&period=day&since=${this.daysAgo(7)}&access_token=${token}`,
           );
-          const data = await res.json() as any;
+          const data = (await res.json()) as MetaInsightsResponse;
           let impressions = 0;
           let reach = 0;
           let followers = 0;
           if (data.data) {
             for (const metric of data.data) {
               if (metric.name === 'page_impressions') {
-                impressions = metric.values?.reduce((s: number, v: any) => s + (v.value || 0), 0) || 0;
+                impressions = metric.values?.reduce((s, v) => s + (v.value || 0), 0) || 0;
               }
               if (metric.name === 'page_engaged_users') {
-                reach = metric.values?.reduce((s: number, v: any) => s + (v.value || 0), 0) || 0;
+                reach = metric.values?.reduce((s, v) => s + (v.value || 0), 0) || 0;
               }
               if (metric.name === 'page_fans') {
                 followers = metric.values?.[metric.values.length - 1]?.value || 0;
@@ -385,17 +444,17 @@ export class SocialAnalyticsService {
           const res = await fetch(
             `https://graph.facebook.com/v19.0/${platformId}/insights?metric=impressions,reach,follower_count&period=day&since=${this.daysAgo(7)}&access_token=${token}`,
           );
-          const data = await res.json() as any;
+          const data = (await res.json()) as MetaInsightsResponse;
           let impressions = 0;
           let reach = 0;
           let followers = 0;
           if (data.data) {
             for (const metric of data.data) {
               if (metric.name === 'impressions') {
-                impressions = metric.values?.reduce((s: number, v: any) => s + (v.value || 0), 0) || 0;
+                impressions = metric.values?.reduce((s, v) => s + (v.value || 0), 0) || 0;
               }
               if (metric.name === 'reach') {
-                reach = metric.values?.reduce((s: number, v: any) => s + (v.value || 0), 0) || 0;
+                reach = metric.values?.reduce((s, v) => s + (v.value || 0), 0) || 0;
               }
               if (metric.name === 'follower_count') {
                 followers = metric.values?.[metric.values.length - 1]?.value || 0;
