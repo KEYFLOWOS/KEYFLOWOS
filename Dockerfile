@@ -80,6 +80,7 @@ ENV NODE_OPTIONS=--max-old-space-size=6144
 # and @keyflow/api imports @keyflow/db's declarations. The runtime stage below
 # copies these dist/ outputs — the server cannot run from source (see below).
 RUN pnpm --filter @keyflow/shared build
+RUN node scripts/architecture/compile-spatial-topology.mjs
 RUN pnpm --filter @keyflow/db build
 RUN pnpm --filter @keyflow/api build
 RUN pnpm --filter web build
@@ -131,6 +132,10 @@ COPY --from=builder /app/packages/db/dist        ./packages/db/dist
 COPY --from=builder /app/packages/api/dist       ./packages/api/dist
 COPY --from=builder /app/packages/shared/dist         ./packages/shared/dist
 COPY --from=builder /app/packages/shared/constitution ./packages/shared/constitution
+COPY --from=builder /app/packages/shared/self-model   ./packages/shared/self-model
+COPY --from=builder /app/architecture/cca/CCA-REGISTRY.json        ./architecture/cca/CCA-REGISTRY.json
+COPY --from=builder /app/architecture/LIVING-MEMORY-GRAPH.json     ./architecture/LIVING-MEMORY-GRAPH.json
+COPY --from=builder /app/architecture/LIVING-MEMORY-BASELINE.json  ./architecture/LIVING-MEMORY-BASELINE.json
 # Build identity. getReleaseVersion() (packages/shared/src/release-version.ts:57)
 # resolves GIT_COMMIT -> SOURCE_COMMIT -> .deploy-version -> `git rev-parse HEAD`
 # -> "unknown". In a container the last two can never work: .dockerignore:16
