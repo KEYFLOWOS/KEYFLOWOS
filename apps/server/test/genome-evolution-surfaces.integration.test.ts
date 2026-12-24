@@ -743,7 +743,9 @@ describe('FU-GENOME-EVOLUTION-SURFACES (D-128, D-233, D-238)', () => {
       const res = await post(url, ID.staffNone);
       expect(res.status, url).toBe(403);
       expect(JSON.stringify(res.body), url).toMatch(/GENOME_GATE_BLOCKED|Three-Pillar/);
-      expect(JSON.stringify(res.body), url).not.toMatch(/genomeIntegrity|"?57"?\b/);
+      const bodyWithoutTimestamp = { ...(res.body as Record<string, unknown>) };
+      delete bodyWithoutTimestamp.timestamp;
+      expect(JSON.stringify(bodyWithoutTimestamp), url).not.toMatch(/genomeIntegrity|"?57"?\b/);
     }
     const owner = await post(`${evoUrl(ID.biz4)}/${P}no_such_id/approve`, ID.owner);
     expect(owner.status).toBe(403);
