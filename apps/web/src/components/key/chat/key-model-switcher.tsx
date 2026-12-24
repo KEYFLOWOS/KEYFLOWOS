@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Cpu } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTopmostEscape } from "@/components/ui/overlay-stack";
 import { useKeyChat } from "./key-chat-store";
 import type { KeyModelPreference } from "./types";
 
@@ -22,6 +23,9 @@ export function KeyModelSwitcher({ disabled }: { disabled?: boolean }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
+  const closeMenu = useCallback(() => setOpen(false), []);
+  useTopmostEscape(open, rootRef, closeMenu);
+
   useEffect(() => {
     if (!open) return;
     const onMouseDown = (e: MouseEvent) => {
@@ -29,14 +33,9 @@ export function KeyModelSwitcher({ disabled }: { disabled?: boolean }) {
         setOpen(false);
       }
     };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
     document.addEventListener("mousedown", onMouseDown);
-    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("mousedown", onMouseDown);
-      document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 

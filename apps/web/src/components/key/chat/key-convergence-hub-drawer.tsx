@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Layers, Plug, RefreshCw, ShieldCheck } from "lucide-react";
 import { API_BASE, getAuthHeaders } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { useTopmostEscape } from "@/components/ui/overlay-stack";
 import { useKeyChat } from "./key-chat-store";
 import type { ConvergenceEpochClientView, KeyHubToolOption } from "./types";
 
@@ -58,6 +59,9 @@ export function KeyConvergenceHubDrawer({ compact = false }: KeyConvergenceHubDr
   const [availability, setAvailability] = useState<"idle" | "live" | "standby">("idle");
   const rootRef = useRef<HTMLDivElement>(null);
 
+  const closeDrawer = useCallback(() => setOpen(false), []);
+  useTopmostEscape(open, rootRef, closeDrawer);
+
   const fetchEpoch = useCallback(async (signal?: AbortSignal, showSpinner = false) => {
     if (showSpinner) setLoading(true);
     try {
@@ -109,14 +113,9 @@ export function KeyConvergenceHubDrawer({ compact = false }: KeyConvergenceHubDr
         setOpen(false);
       }
     };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
     document.addEventListener("mousedown", onMouseDown);
-    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("mousedown", onMouseDown);
-      document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
