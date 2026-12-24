@@ -60,9 +60,23 @@ export interface ChamberMemorySummary {
   statusLabel: string;
 }
 
+export interface ChamberGitSummary {
+  branch: string;
+  headSha: string;
+}
+
+export interface ChamberConnectorSummary {
+  id: string;
+  label: string;
+  ready: boolean;
+}
+
 export interface FounderChamberGraph {
   generatedAt: string;
   repoRootName: string;
+  git: ChamberGitSummary;
+  connectors: ChamberConnectorSummary[];
+  capabilityEnginesCount: number;
   totals: {
     modules: number;
     files: number;
@@ -230,6 +244,46 @@ function readMemorySummary(repoRoot: string): ChamberMemorySummary {
   };
 }
 
+function readGitSummary(repoRoot: string): ChamberGitSummary {
+  try {
+    const headPath = path.join(repoRoot, ".git", "HEAD");
+    if (!fs.existsSync(headPath)) return { branch: "detached", headSha: "unknown" };
+    const headRaw = fs.readFileSync(headPath, "utf8").trim();
+    if (headRaw.startsWith("ref:")) {
+      const refRel = headRaw.replace(/^ref:\s*/, "").trim();
+      const branch = refRel.replace(/^refs\/heads\//, "");
+      const refFile = path.join(repoRoot, ".git", refRel);
+      const sha = fs.existsSync(refFile) ? fs.readFileSync(refFile, "utf8").trim().slice(0, 9) : "packed";
+      return { branch, headSha: sha };
+    }
+    return { branch: "detached", headSha: headRaw.slice(0, 9) };
+  } catch {
+    return { branch: "unknown", headSha: "unknown" };
+  }
+}
+
+function readConnectorSummary(): ChamberConnectorSummary[] {
+  const e = process.env;
+  return [
+    { id: "supabase", label: "Supabase Auth", ready: Boolean(e.NEXT_PUBLIC_SUPABASE_URL) },
+    { id: "livekit", label: "LiveKit Voice", ready: Boolean(e.LIVEKIT_URL || e.NEXT_PUBLIC_LIVEKIT_URL) },
+    { id: "openai", label: "OpenAI Cloud", ready: Boolean(e.AI_INTEGRATIONS_OPENAI_API_KEY || e.OPENAI_API_KEY) },
+    { id: "stripe", label: "Stripe Payments", ready: Boolean(e.STRIPE_SECRET_KEY) },
+    { id: "tripo3d", label: "3D Cloud Forge", ready: Boolean(e.TRIPO3D_API_KEY || e.MESHY_API_KEY || e.RODIN_API_KEY) },
+  ];
+}
+
+function readCapabilityEnginesCount(repoRoot: string): number {
+  try {
+    const ccaPath = path.join(repoRoot, "architecture", "cca", "CCA-REGISTRY.json");
+    if (!fs.existsSync(ccaPath)) return 10;
+    const raw = JSON.parse(fs.readFileSync(ccaPath, "utf8")) as { engines?: unknown[] };
+    return Array.isArray(raw.engines) ? raw.engines.length : 10;
+  } catch {
+    return 10;
+  }
+}
+
 /**
  * Builds the live, deterministic 5-layer self-accounting 3D graph of KEYFLOWOS.
  */
@@ -310,6 +364,9 @@ export function buildFounderChamberGraph(repoRoot = resolveRepoRoot()): FounderC
   return {
     generatedAt: new Date().toISOString(),
     repoRootName: path.basename(repoRoot),
+    git: readGitSummary(repoRoot),
+    connectors: readConnectorSummary(),
+    capabilityEnginesCount: readCapabilityEnginesCount(repoRoot),
     totals: {
       modules: modules.length,
       files: totalFiles,

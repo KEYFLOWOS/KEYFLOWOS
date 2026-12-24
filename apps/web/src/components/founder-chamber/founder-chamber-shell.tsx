@@ -285,8 +285,8 @@ export function FounderChamberShell() {
           <ShieldCheck className="h-3.5 w-3.5 text-[hsl(24_95%_66%)]" />
           <span className="text-white font-semibold">FOUNDER CHAMBER</span>
           <span className="text-[hsl(30_12%_58%)] hidden sm:inline">
-            · {graph.totals.modules} modules · {graph.totals.files} files · {graph.constitution.runtimeWired}/
-            {graph.constitution.totalClauses} constitution wired
+            · {graph.git.branch}@{graph.git.headSha} · {graph.totals.modules} modules · {graph.totals.files} files ·{" "}
+            {graph.constitution.runtimeWired}/{graph.constitution.totalClauses} constitution · {graph.capabilityEnginesCount} engines
           </span>
         </div>
 
@@ -384,6 +384,23 @@ export function FounderChamberShell() {
             <div className="text-[10px] text-[hsl(30_12%_56%)]">Memory</div>
             <div className="text-xs font-bold text-emerald-300">{graph.memory.graphSizeKB} KB</div>
           </div>
+        </div>
+
+        {/* Live External Connectors & I/O Strip */}
+        <div className="flex flex-wrap gap-1">
+          {graph.connectors.map((c) => (
+            <span
+              key={c.id}
+              className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[9px] font-mono border ${
+                c.ready
+                  ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300"
+                  : "border-white/[0.08] bg-white/[0.02] text-[hsl(30_12%_52%)]"
+              }`}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${c.ready ? "bg-emerald-400" : "bg-white/25"}`} />
+              <span>{c.label}</span>
+            </span>
+          ))}
         </div>
 
         {/* Module Selector Pills */}
