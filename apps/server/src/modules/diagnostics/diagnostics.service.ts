@@ -232,14 +232,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: 'Database connection healthy',
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'PostgreSQL / Prisma',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Database connection failed',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -281,14 +281,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `Supabase returned HTTP ${res.status}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'Supabase Auth',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Supabase auth service unreachable',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -364,14 +364,14 @@ export class DiagnosticsService {
           message: `S3 bucket "${s3Bucket}" reachable; posture: ${posture.summary}`,
           detail: posture.lines.join('; '),
         };
-      } catch (err: any) {
+      } catch (err: unknown) {
         return {
           name: 'Object Storage',
           status: 'fail',
           latencyMs: elapsed(),
           checkedAt: checkedAt(),
           message: `S3 bucket "${s3Bucket}" not reachable`,
-          detail: err?.message ?? String(err),
+          detail: err instanceof Error ? err.message : String(err),
         };
       }
     }
@@ -426,14 +426,14 @@ export class DiagnosticsService {
         message: `Plan: ${planCounts.waiting} waiting / ${planCounts.failed} failed | Cron: ${cronCounts.waiting} waiting / ${cronCounts.failed} failed | Events: ${eventCounts.waiting} waiting / ${eventCounts.failed} failed`,
         detail: `Total waiting: ${waiting}, total failed: ${failed}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'Background Job Queues',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Failed to query BullMQ queue counts',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -504,14 +504,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `Service layer responsive (${count} records accessible)`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name,
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: `Service layer error`,
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -634,14 +634,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `OpenAI API returned HTTP ${res.status}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'OpenAI API',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'OpenAI API unreachable',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -675,14 +675,14 @@ export class DiagnosticsService {
           ? 'Google OAuth credentials present; discovery endpoint reachable'
           : `Google OAuth credentials present but discovery returned HTTP ${res.status}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'Google OAuth',
         status: 'warn',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Google OAuth credentials present but discovery unreachable',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -735,14 +735,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `PayPal auth failed (HTTP ${res.status})`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'PayPal Gateway',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'PayPal API unreachable',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -774,14 +774,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `WiPay credentials present; gateway reachable (HTTP ${res.status})`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'WiPay Gateway',
         status: 'warn',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'WiPay credentials present but gateway unreachable',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -832,14 +832,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `Stripe API returned HTTP ${res.status}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'Stripe Gateway',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Stripe API unreachable',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -880,14 +880,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `${platform}: ${connectedCount} connected, ${expiredCount} expired`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: `${platform} Integration`,
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: `Failed to query ${platform} connection status`,
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -962,14 +962,14 @@ export class DiagnosticsService {
         checkedAt: new Date().toISOString(),
         message: `Contact-to-timeline linkage verified (${eventsCount} events for sample contact)`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'Contact → Timeline Link',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Failed to verify contact-timeline linkage',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -1006,14 +1006,14 @@ export class DiagnosticsService {
           ? 'Invoice-to-contact linkage verified'
           : 'Invoice references a deleted or missing contact',
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'Invoice → CRM Contact Link',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Failed to verify invoice-contact linkage',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -1050,14 +1050,14 @@ export class DiagnosticsService {
           ? 'Booking-to-service linkage verified'
           : 'Booking references a missing or deleted service',
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'Booking → Service Link',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'Failed to verify booking-service linkage',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }
@@ -1084,14 +1084,14 @@ export class DiagnosticsService {
           ? 'EventBus emit→receive round-trip confirmed (in-process)'
           : 'EventBus emit completed but no listener confirmed receipt',
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return {
         name: 'EventBus Dispatch & Receive',
         status: 'fail',
         latencyMs: Date.now() - start,
         checkedAt: new Date().toISOString(),
         message: 'EventBus dispatch failed',
-        detail: err.message,
+        detail: err instanceof Error ? err.message : String(err),
       };
     }
   }

@@ -248,7 +248,7 @@ export class KeyCommandService {
     inputMode: 'TEXT' | 'VOICE' = 'TEXT',
     mode: KeyMode = KeyMode.DO,
   ) {
-    return (this.prisma.client as any).keyCommand.create({
+    return this.prisma.client.keyCommand.create({
       data: {
         businessId,
         userId: userId ?? null,
@@ -261,7 +261,7 @@ export class KeyCommandService {
   }
 
   async interpretIntent(commandId: string): Promise<Record<string, unknown>> {
-    const cmd = await (this.prisma.client as any).keyCommand.findUnique({ where: { id: commandId } });
+    const cmd = await this.prisma.client.keyCommand.findUnique({ where: { id: commandId } });
     if (!cmd) throw new Error('Command not found');
 
     const raw = cmd.rawInput.toLowerCase();
@@ -295,9 +295,9 @@ export class KeyCommandService {
       intent = { domain: 'social', action: 'recent_engagement', mode: KeyMode.ASK };
     }
 
-    await (this.prisma.client as any).keyCommand.update({
+    await this.prisma.client.keyCommand.update({
       where: { id: commandId },
-      data: { intent: intent as any, status: 'PLANNED' },
+      data: { intent: intent as unknown as Prisma.InputJsonValue, status: 'PLANNED' },
     });
 
     return intent;
@@ -305,14 +305,14 @@ export class KeyCommandService {
 
   async groundIntent(commandId: string, businessId: string): Promise<Record<string, unknown>> {
     const [contacts, invoices, bookings, quotes, tasks] = await Promise.all([
-      (this.prisma.client as any).contact.count({ where: { businessId, deletedAt: null } }),
-      (this.prisma.client as any).invoice.aggregate({
+      this.prisma.client.contact.count({ where: { businessId, deletedAt: null } }),
+      this.prisma.client.invoice.aggregate({
         where: { businessId, deletedAt: null, status: 'PAID' },
         _sum: { total: true },
       }),
-      (this.prisma.client as any).booking.count({ where: { businessId, deletedAt: null } }),
-      (this.prisma.client as any).quote.count({ where: { businessId, deletedAt: null, status: 'SENT' } }),
-      (this.prisma.client as any).contactTask.count({ where: { businessId, status: 'OPEN' } }),
+      this.prisma.client.booking.count({ where: { businessId, deletedAt: null } }),
+      this.prisma.client.quote.count({ where: { businessId, deletedAt: null, status: 'SENT' } }),
+      this.prisma.client.contactTask.count({ where: { businessId, status: 'OPEN' } }),
     ]);
 
     const grounded = {
@@ -324,9 +324,9 @@ export class KeyCommandService {
       businessId,
     };
 
-    await (this.prisma.client as any).keyCommand.update({
+    await this.prisma.client.keyCommand.update({
       where: { id: commandId },
-      data: { groundedData: grounded as any },
+      data: { groundedData: grounded as unknown as Prisma.InputJsonValue },
     });
 
     return grounded;
@@ -360,7 +360,7 @@ export class KeyCommandService {
       plan.summary = `KEY has no capability for ${domain}.${action}: nothing was planned and nothing will run.`;
     }
 
-    await (this.prisma.client as any).keyCommand.update({
+    await this.prisma.client.keyCommand.update({
       where: { id: commandId },
       data: { planSummary: plan.summary, status: 'PLANNED' },
     });
@@ -971,7 +971,6 @@ export class KeyCommandService {
     const findings: string[] = [];
     const actions: SuggestedAction[] = [];
     const now = new Date();
-    const sevenDaysAgo = new Date(now.getTime() - 7 * 86400000);
     const fourteenDaysAgo = new Date(now.getTime() - 14 * 86400000);
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 86400000);
 
@@ -1000,7 +999,7 @@ export class KeyCommandService {
       // the old filter, which left out a DORMANT status, did exclude contacts
       // imported as dormant. This brief lists them as stale like any other
       // silent contact.)
-      !readsCrm ? nothing : (this.prisma.client as any).contact.findMany({
+      !readsCrm ? nothing : this.prisma.client.contact.findMany({
         where: {
           businessId,
           deletedAt: null,
@@ -1013,7 +1012,7 @@ export class KeyCommandService {
         take: 10,
       }),
       // Overdue invoices
-      !readsRevenue ? nothing : (this.prisma.client as any).invoice.findMany({
+      !readsRevenue ? nothing : this.prisma.client.invoice.findMany({
         where: {
           businessId,
           deletedAt: null,
@@ -1035,7 +1034,7 @@ export class KeyCommandService {
         take: 10,
       }),
       // Pending bookings (last 7 days, not confirmed)
-      !readsBookings ? nothing : (this.prisma.client as any).booking.findMany({
+      !readsBookings ? nothing : this.prisma.client.booking.findMany({
         where: {
           businessId,
           deletedAt: null,
@@ -1053,7 +1052,7 @@ export class KeyCommandService {
         take: 10,
       }),
       // Sent quotes not yet accepted/rejected
-      !readsRevenue ? nothing : (this.prisma.client as any).quote.findMany({
+      !readsRevenue ? nothing : this.prisma.client.quote.findMany({
         where: {
           businessId,
           deletedAt: null,
@@ -1072,7 +1071,7 @@ export class KeyCommandService {
       }),
       // Recent clients for review requests (CF-49: CLIENT is the canonical
       // status; 'CUSTOMER' is not one the CRM admits).
-      !readsCrm ? nothing : (this.prisma.client as any).contact.findMany({
+      !readsCrm ? nothing : this.prisma.client.contact.findMany({
         where: {
           businessId,
           deletedAt: null,
@@ -1085,7 +1084,7 @@ export class KeyCommandService {
         take: 10,
       }),
       // Open tasks (GET crm/businesses/:b/tasks requires crm read)
-      !readsCrm ? nothing : (this.prisma.client as any).contactTask.findMany({
+      !readsCrm ? nothing : this.prisma.client.contactTask.findMany({
         where: { businessId, status: 'OPEN', ...ofVisibleContact },
         select: {
           id: true,
@@ -1103,7 +1102,7 @@ export class KeyCommandService {
       findings.push(`${staleContacts.length} contact${staleContacts.length > 1 ? 's' : ''} haven't been reached in 2+ weeks`);
     }
     if (overdueInvoices.length > 0) {
-      const total = overdueInvoices.reduce((s: number, inv: any) => s + Number(inv.total), 0);
+      const total = overdueInvoices.reduce((s: number, inv) => s + Number(inv.total), 0);
       findings.push(`${overdueInvoices.length} overdue invoice${overdueInvoices.length > 1 ? 's' : ''} totaling ${this.fmtMoney(total, overdueInvoices[0]?.currency || 'USD')}`);
     }
     if (pendingBookings.length > 0) {
@@ -1136,7 +1135,7 @@ export class KeyCommandService {
 
     // D-256 / D-260: PENDING and PARTIALLY_CREDITED count in overdue owed totals above,
     // but invoice_reminder drafts fail-closed to REMINDABLE_INVOICE_STATUSES (SENT/OVERDUE/PARTIALLY_PAID).
-    const remindableOverdue = overdueInvoices.filter((inv: any) => REMINDABLE_INVOICE_STATUSES.has(inv.status));
+    const remindableOverdue = overdueInvoices.filter((inv) => REMINDABLE_INVOICE_STATUSES.has(inv.status));
     if ((isInvoice || isAll) && remindableOverdue.length > 0 && mayBuild('invoice_reminder')) {
       for (const inv of remindableOverdue.slice(0, 5)) {
         const daysOverdue = inv.dueDate
@@ -1231,7 +1230,7 @@ export class KeyCommandService {
           executableByKey: true,
         });
         commandItemIds.push(cmdItem.id);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(`Failed to create CommandItem for action ${action.id}: ${(err as Error).message}`);
       }
     }
@@ -1239,7 +1238,9 @@ export class KeyCommandService {
     return { goal, findings, actions, commandItemIds };
   }
 
-  private contactName(contact: any): string {
+  private contactName(
+    contact: { firstName?: string | null; lastName?: string | null; email?: string | null } | null | undefined,
+  ): string {
     if (!contact) return 'Unknown';
     const parts = [contact.firstName, contact.lastName].filter(Boolean);
     return parts.length > 0 ? parts.join(' ') : contact.email || 'Unknown';
