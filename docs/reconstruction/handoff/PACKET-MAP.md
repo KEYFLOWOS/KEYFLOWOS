@@ -10,7 +10,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 |---|---|---|---|
 | CI and scripts | 27 | 26 | 1 |
 | architecture | 1 | 1 | 0 |
-| docs | 34 | 23 | 11 |
+| docs | 34 | 24 | 10 |
 | engine: E1-CHAINED-COMMERCE | 39 | 3 | 36 |
 | engine: E10-SOCIAL-CREATIVE-CONNECTOR-HUB | 38 | 2 | 36 |
 | engine: E11-MEETING-SECRETARY | 24 | 2 | 22 |
@@ -33,7 +33,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: both | 24 | 11 | 13 |
 | lane: docs | 58 | 22 | 36 |
 | lane: gate | 82 | 32 | 50 |
-| lane: server | 215 | 83 | 132 |
+| lane: server | 215 | 84 | 131 |
 | lane: web | 199 | 92 | 107 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 5 | 0 |
@@ -41,7 +41,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | server: actions | 1 | 1 | 0 |
 | server: admin-analytics | 1 | 1 | 0 |
 | server: admin-platform | 2 | 2 | 0 |
-| server: ai | 53 | 49 | 4 |
+| server: ai | 53 | 50 | 3 |
 | server: analytics | 2 | 2 | 0 |
 | server: approvals | 2 | 2 | 0 |
 | server: assets | 2 | 2 | 0 |
@@ -68,7 +68,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | server: continental-ops | 1 | 1 | 0 |
 | server: contracts | 4 | 4 | 0 |
 | server: conversion | 1 | 1 | 0 |
-| server: core | 143 | 134 | 9 |
+| server: core | 143 | 135 | 8 |
 | server: crm | 17 | 17 | 0 |
 | server: device | 2 | 2 | 0 |
 | server: diagnostics | 5 | 3 | 2 |
@@ -91,9 +91,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | server: identity | 10 | 9 | 1 |
 | server: ingestion | 2 | 2 | 0 |
 | server: intelligence | 8 | 8 | 0 |
-| server: key-autonomy | 7 | 6 | 1 |
+| server: key-autonomy | 7 | 7 | 0 |
 | server: key-connector | 1 | 1 | 0 |
-| server: key-cortex | 45 | 40 | 5 |
+| server: key-cortex | 45 | 42 | 3 |
 | server: key-inbox | 3 | 3 | 0 |
 | server: keyflow-command | 2 | 2 | 0 |
 | server: keystore | 1 | 1 | 0 |
@@ -227,7 +227,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 |---|---|---|---|---|---|
 | FU-FINANCE-SETTINGS-PATCH | Finance settings PATCH applies the D-205 rule; the accountant box learns in advance whether 'Remember' will be allowed | M1 | done | H, J | - |
 | GATE-HARNESS | Journey gate harness: Playwright projects at 375x812 and 1440x900 against `next build`, with AI_DISABLED, KEY_DISABLE... | M1 | done | A, B, C, D, E, F, G, H, I, J, K, L | 131 (next: ) |
-| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 148 (next: ) |
+| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 146 (next: ) |
 | DECIMALS-SERVER | Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units | M1 | done | D, E | 126 (next: MIGRATION-SET-B, SWEEP-RERUN-S4) |
 | DEMO-PREVIEW | Onboarding stops seeding a demo contact and DRAFT invoice; the checklist shows a sample as a preview instead | M1 | done | A | 104 (next: SWEEP-RERUN-S5) |
 | FU-CI-PG-NO-PASSWORD | CI's throwaway Postgres containers run password-less | M1 | done | - | - |
@@ -237,7 +237,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | RR-GATE-LEDGER-MONOTONIC | CI compares every registered shrink-only ledger and floor ratchet between base and head and goes red when one moves t... | M1 | done | - | - |
 | RR-SCRIPT-SPECS-IN-CI | Every scripts/** node:test spec runs in a workflow, or is exempt with a reason (the agent-memory tests run nowhere to... | M1 | done | - | - |
 | S0-DEPENDABOT-FREEZE | Freeze dependabot PRs #199-#207 until after the gate (security advisories excepted) | M1 | done | - | 48 (next: GATE-JOURNEY-RUN) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
 | RR-ARCH-SCAN-CI | CI runs the deterministic architecture scanners on each PR and reports the map diff (report-only; blocking needs an o... | M1 | done | - | - |
 | RR-GATE-LEDGER-CENSUS | Every file that declares a shrink-only ledger or ratchet is registered in ledger-sizes.mjs, or exempt with a reason | M1 | done | - | - |
 | RR-HOOK-PACKET-SCOPE | Edits outside a packet's write set are flagged at edit time on pkt/V1-* branches, and a scope report lists them for t... | M1 | done | - | - |
@@ -273,21 +273,21 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | GATE-PILOT-10 | Ten real Trinidad and Tobago businesses run on the launch build for two weeks; the owner decides go or no-go on what ... | M1 | todo | A, B, C, D, E, F, H, I, J | 1 (next: GATE-OWNER-TEST) |
 | GATE-STAGING-RUN | Gate part 3: staging provider run checklist and execution (sandbox Supabase, WiPay, Gmail, push; capped AI-on smoke) | M1 | todo | A, E, F, K | 36 (next: GATE-OWNER-TEST, H1-E10-SANDBOX-PROOF, H1-S1-ROTATION-REHEARSAL, H2-L6-EVIDENCE-HARNESS, HB-GATE-CHS-DAY1, +9) |
 | GATE-OWNER-TEST | Gate part 4: owner-test protocol with five Trinidad and Tobago owners on their own phones, unassisted | M1 | todo | A, D, F | - |
-| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 148 (next: ) |
+| S0-LAND-INFLIGHT | Land the in-flight branches in order, each review repair closed first: #208 (int/converge-final), pkt/PR195-JOURNAL-S... | M1 | done | H, J | 146 (next: ) |
 | S0-SEC-LANE-DEPLOY | Security-only deploy lane: sec/v1-hold-1 = production's deployed ref plus SWEEP-P0's fix commits, proven on that ref ... | M1 | done | J | 48 (next: GATE-JOURNEY-RUN, GATE-PILOT-10) |
 | S1-RULINGS-RECORD | Record the 37 owner rulings (D-150 onward) and the authorities the plan needs | M1 | done | - | 135 (next: ) |
 | SWEEP-P0-FOLLOWUP | Close the last credential-binding and export-receiver holes the SWEEP-P0 round-3 rechecks found, and the census owner... | M1 | done | J | - |
 | SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 55 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | SWP-CENSUS-V1-A | REST scope census, v1 hubs batch A: bookings, calendar, catalog, document templates, commerce insights, lead forms (4... | M1 | done | B, F, J | 50 (next: SWEEP-RERUN-S6) |
 | SWP-CENSUS-V1-B | REST scope census, v1 hubs batch B: site, presence, onboarding concierge, approvals, identity, actions, notifications... | M1 | done | B, F, J | 70 (next: SWEEP-RERUN-S6) |
-| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 56 (next: RR-KEY-SAFE-MODE, SWEEP-RERUN-S3) |
+| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 55 (next: SWEEP-RERUN-S3) |
 | SWEEP-RERUN-S2 | Browser sweep checkpoint after step 2 | M1 | done | - | 53 (next: SWEEP-RERUN-S3) |
 | SWP-CENSUS-GENOME | REST scope census, KEY batch C: genome, genesis, blueprint, keyflow command, momentum, growth intelligence (70 open r... | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 | SWP-CENSUS-KEY-A | REST scope census, KEY batch A: ai, agent, output templates, graph actions, bookings AI, blueprint onboarding (60 ope... | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 | SWP-CENSUS-KEY-B | REST scope census, KEY batch B: cortex, goals, audit, action proposals, genome bridge (46 open rows, 5 controllers) | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 | SWP-CENSUS-MARKETPLACE | REST scope census, Marketplace batch: operator order create, post-purchase jobs, promote to content (3 open rows, 1 c... | M1 | done | J | 50 (next: SWEEP-RERUN-S6) |
 | SWP-CENSUS-OPEN-WRITES | Chart-of-accounts writes under Money write (D-146, coawrite) and the census batch plan | M1 | done | - | 50 (next: SWEEP-RERUN-S6) |
-| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 134 (next: ) |
+| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 133 (next: ) |
 | W11-STOREFRONT-ROUTE-DECREMENTED | Routing does not reserve storefront lines whose stock the checkout already decremented (F-36) | M1 | done | G | 52 (next: SWEEP-RERUN-S6) |
 | FU-RESEARCH-CORPUS-YAML | The research ledger RESEARCH-CORPUS.yaml parses, and a test keeps it parsing | M1 | done | - | - |
 | RR-LANGFUSE-INGESTION-CUTOVER | AI trace export leaves Langfuse's legacy /api/public/ingestion for OTLP/HTTP traces; exporter failures are counted an... | M1 | done | K | 2 (next: ) |
@@ -295,7 +295,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-READ-SCOPE-CENSUS | A read-side REST scope census: membership-only GET routes that answer module data or secrets | M1 | done | - | 50 (next: SWEEP-RERUN-S6) |
 | W11-PLANTED-STOCK-CENSUS | Operator census and owner-approved cleanup of inventory_stocks rows whose business is not their product's or warehous... | M1 | done | G | 52 (next: SWEEP-RERUN-S6) |
 | RR-STATUS-STALL-REPORT | V1-STATUS reports packets that have been ready for longer than a budget without landing (stall signal from main alone) | M1 | done | - | - |
-| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | todo | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
+| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | done | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 | RR-STATUS-REVIEW-CYCLES | V1-STATUS counts the review-repair and post-merge fix commits each packet needed, as far as main shows them | M2 | done | - | - |
 
 ## engine: E1-CHAINED-COMMERCE
@@ -1286,7 +1286,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | MEM-DOC-EXTRACTION-SIGHT | Document extractions in AI memory reach prompts and GET /ai/memory only for readers allowed to see that document | M1 | done | K | 8 (next: ) |
 | MEM-SALIENCE-SIGHT | The salience feed in every chat prompt omits money-derived signals for readers without revenue read | M1 | done | K | 8 (next: ) |
 | MEM-SEMANTIC-SIGHT | The flow chat semantic-memory section and agent memory search pass every hit through the reader projection | M1 | done | K | 8 (next: ) |
-| MEM-TEMPORAL-SCOPE | Temporal-flow memory updates and tags only touch the caller's business; the unscoped semantic delete is scoped | M1 | done | K | 1 (next: MEM-TEMPORAL-EMBED-DEDUP) |
+| MEM-TEMPORAL-SCOPE | Temporal-flow memory updates and tags only touch the caller's business; the unscoped semantic delete is scoped | M1 | done | K | - |
 | FU-CONTACT-AUDIT-RESIDUAL | Every remaining contact write records its audit row durably (D-25), notes and tasks included (D-207) | M1 | done | C | - |
 | FU-CONTACTID-WRITER-VALIDATION | Writers that store a caller-chosen contactId validate it against a live contact of the business | M1 | done | C | - |
 | FU-CONVERSION-REPS-REVENUE | Conversion sales-reps figures need revenue read | M1 | done | H | - |
@@ -1295,7 +1295,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-IDENTITY-FINANCE-COLUMNS | Business reads stop handing finance settings to members who may not read them | M1 | done | H, J | - |
 | FU-KEY-ACTION-GENOME-PROJECTION | KEY action proposals bridged from FINANCIAL genome recommendations go through the revenue projection | M1 | done | K | - |
 | FU-KEY-MEMORY-MONEY-SIGHT | KEY's memory and proposals show money only to members who may read it | M1 | done | K | - |
-| FU-MEMORY-COPIES-REWRITE | An AI memory rewritten in place drops the semantic copies of its old value | M1 | done | K | 1 (next: MEM-TEMPORAL-EMBED-DEDUP) |
+| FU-MEMORY-COPIES-REWRITE | An AI memory rewritten in place drops the semantic copies of its old value | M1 | done | K | - |
 | FU-MERGE-CONTACTS-UNIQUE | Merging two contacts no longer fails when the primary lacks the duplicate's email or phone | M1 | done | C | - |
 | FU-PHONE-COUNTRY-DUPLICATES | Phone duplicates match only within the business's own country code (D-211), everywhere a contact is created | M1 | done | C | - |
 | FU-PRESENCE-REVENUE-SCOPE | Presence overview revenue and leads contact details are scoped | M1 | done | H | 1 (next: WEB-HALVES-PAIRING) |
@@ -1351,7 +1351,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-REVIEW-REQUEST-CONSENT | Review-request messages: confirm the do-not-contact and consent checks cover every path, and rule whether a review re... | M2 | todo | - | - |
 | FU-SLOT-LOCK-WAIT-TIMEOUT | booking-slot-writers tRPC lock-wait case hit the 5000 ms default once in a queue run (shard 1/4); timing margin. A se... | M2 | todo | - | - |
 | FU-WORKFLOW-TEMPLATE-TOOLS | Workflow templates still store unregistered tool names in core modules (hidden-module ones are dropped by K7) | M2 | todo | - | - |
-| MEM-TEMPORAL-EMBED-DEDUP | One semantic copy per temporal summary; stale duplicates removed by a dry-run-first command | M2 | todo | K | - |
 | RR-PROPERTY-TESTS-MONEY | Generative tests cover money arithmetic, the invoice balance and paged order | M2 | todo | - | - |
 | SCHEMA-DEAD-MODELS-CENSUS | Database tables that nothing uses are counted, ruled and either kept with a reason or dropped | M2 | todo | - | - |
 | VOICE-AGENT-BOUNDARY | The separate voice worker hands a caller to a person through KEY's action boundary | M2 | todo | - | - |
@@ -1411,6 +1410,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-SOCIAL-PUBLISHED-ON-ALL-FAILED | The post.published event fires when every channel of a social post failed, so listeners treat a failed post as published | M2 | done | - | - |
 | FU-UNIT-GUARD-CI | CI unit runs refuse non-loopback network calls; the remaining shared-process mock misses are fixed | M2 | done | - | - |
 | FU-UNIT-MOCK-ISOLATION-2 | Seeded order-dependent unit failures under vitest.unit.config.ts are isolated | M2 | done | K | - |
+| MEM-TEMPORAL-EMBED-DEDUP | One semantic copy per temporal summary; stale duplicates removed by a dry-run-first command | M2 | done | K | - |
 | FU-CONTACTS-AUDIT-FLAKE-LOAD-RUN | FU-CONTACTS-AUDIT-FLAKE's open proof item: record apps/server/test/contacts-audit-actor.integration.test.ts passing 1... | M2 | done | - | - |
 | FU-GUARD-DELEGATION-RETRY | The KEY delegation loop would retry every 5 minutes on a refusal if a delegation tool's tier were raised (unreachable... | M2 | done | - | - |
 | FU-GUARD-FLOW-EXECUTE-403 | Flow executePlan does not catch a refusal from the approval-item writer | M2 | done | - | - |
@@ -1720,7 +1720,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 55 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | NAV-B-LEGACY-SERVER | Per-business legacy modules: a server read of which hidden modules this business already has data in | M1 | done | A, J | 69 (next: SWEEP-RERUN-S7) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 49 (next: SWEEP-RERUN-S7) |
-| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 134 (next: ) |
+| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 133 (next: ) |
 | WEDGE-HIDE-STORE | Store checkout, Sales > Orders and Quick sale are offered at launch only to a business that already sells online; eve... | M1 | done | - | 50 (next: GATE-JOURNEY-RUN, QUICK-SALE-WEB) |
 
 ## repository setup
@@ -1760,26 +1760,26 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-PENDING-OWED-SERVER | Every server owed figure counts PENDING invoices (D-256) | M1 | done | H | - |
 | MEM-PATTERNS-SIGHT | Flow-chat behavioural patterns never state money to readers without revenue read, and never to the support desk | M1 | done | K | - |
 | SEC-KEY-CUSTOM-LOGIC | Tenant KEY's execute_custom_logic never runs model-written code on the API host: local child-process execution and th... | M1 | done | K | 48 (next: GATE-JOURNEY-RUN) |
-| W11-FLOW-PERCEPTION-SCOPE | The /ai flow chat perception block and buildMemoryContext keep only the reader own cognition memory (SEC-W11MC-3) | M1 | done | K | 132 (next: ) |
+| W11-FLOW-PERCEPTION-SCOPE | The /ai flow chat perception block and buildMemoryContext keep only the reader own cognition memory (SEC-W11MC-3) | M1 | done | K | 131 (next: ) |
 | W1F-PERCEPTION-MODULE-SCOPE | KEY perception follows module scopes; the customer support desk and the staff phone bridge get only what the owner ruled | M1 | done | - | - |
 | DECIMALS-SERVER | Invoice and quote lines accept up to 2 decimal places on non-stock lines; stock-product lines stay whole units | M1 | done | D, E | 126 (next: MIGRATION-SET-B, SWEEP-RERUN-S4) |
 | FU-FLOW-SAVE-EXECUTED-TOOL-TURN | A failed flow follow-up stream still saves the tool turn that already ran | M1 | done | K | - |
 | FU-KEY-OVERDUE-SENT-ONLY | KEY's overdue list and reminder drafts exclude never-sent invoices (D-260) | M1 | done | D, K | - |
 | FU-OUTBOUND-ATTACHMENT-URL | No client-supplied URL reaches the document model: chat attachments and contract term extraction read only the busine... | M1 | done | K | 48 (next: GATE-JOURNEY-RUN) |
 | FU-UNIT-MOCK-ISOLATION | Unit runs can never reach a real provider SDK: module mocks hold under the shared-process unit config, and outbound n... | M1 | done | - | 39 (next: ) |
-| KEY-TOOL-ALLOWLIST | KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll wr... | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| KEY-TOOL-ALLOWLIST | KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll wr... | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | KEY-TOOL-DOMAIN-HIDE | KEY withholds hidden-module tool families per business, after the usage count, from the shared module list | M1 | done | K | 51 (next: H2-K6-CAPABILITY-PROJECTIONS, S3-E12-KEY-TOOL-LINK-CHECK, SWEEP-RERUN-S7) |
 | RR-DISPATCH-ATOMIC-CLAIM | Plan queue takes an atomic durable claim on the idempotency key before running a step (no find-then-execute) | M1 | done | K | - |
 | RR-DISPATCH-NO-BLIND-RETRY | Plan queue never re-runs a write after a generic error: the step is recorded OUTCOME_UNKNOWN for a person to check | M1 | done | K | - |
 | RR-MCP-TENANT-BOUND | MCP bridge is tenant-bound or off: a bridged call carries the business and runs only for a business the server config... | M1 | done | K | - |
-| RR-TOOL-EFFECT-CLASS | Every FLOW_TOOLS entry declares an effect class: READ only when provably read-only, unknown tools never READ (census ... | M1 | done | K | 9 (next: RR-KEY-SAFE-MODE) |
+| RR-TOOL-EFFECT-CLASS | Every FLOW_TOOLS entry declares an effect class: READ only when provably read-only, unknown tools never READ (census ... | M1 | done | K | 8 (next: ) |
 | RR-TOOL-WRITES-SEQUENTIAL | Flow chat runs the writes of one model turn one at a time in model order; only reads run in parallel | M1 | done | K | 6 (next: ) |
 | SWP-CENSUS-KEY-A | REST scope census, KEY batch A: ai, agent, output templates, graph actions, bookings AI, blueprint onboarding (60 ope... | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 | SWP-FIN-CASH-SOURCES | Cash readers: the Reports cash-flow forecast reads ledger cash; cash position excludes future-dated entries; Run now ... | M1 | done | H | 104 (next: SWEEP-RERUN-S5) |
 | SWP-ORDERBY-SINGLE-KEY | Prisma orderBy objects with two keys: AI Skills and contact Tasks load; a census refuses the shape | M1 | done | C, K | 53 (next: SWEEP-RERUN-S3) |
-| TOF-GRAPH-SCOPE-ARRAY | KEY graph actions read a JSON-array permissionScopes as an explicit map, like ModuleScopeGuard | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-MAP-UNMAPPED-TOOLS | An explicit permission map on an OWNER membership also binds unmapped KEY tools (D-140) | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
-| W1F-MEMORY-COPIES | Every AiMemory deletion also removes its ai_memory_embeddings copies; promotion cuts on code points; the backfill can... | M1 | done | - | 1 (next: ) |
+| TOF-GRAPH-SCOPE-ARRAY | KEY graph actions read a JSON-array permissionScopes as an explicit map, like ModuleScopeGuard | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-MAP-UNMAPPED-TOOLS | An explicit permission map on an OWNER membership also binds unmapped KEY tools (D-140) | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
+| W1F-MEMORY-COPIES | Every AiMemory deletion also removes its ai_memory_embeddings copies; promotion cuts on code points; the backfill can... | M1 | done | - | - |
 | FU-ATTACHMENT-PERSIST-SEPARATE | Chat attachments are saved apart from the member's own text and replayed as their own fenced message | M1 | done | K | - |
 | FU-KEY-SEND-INVOICE-PAID-REFUSE | KEY's send-invoice refuses a PAID or deleted invoice before emailing | M1 | done | K | - |
 | FU-OPENAI-FINISH-REASON | OpenAI-compatible stream adapters treat a close without a finish reason as a failure | M1 | done | K | - |
@@ -1793,21 +1793,21 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | RR-TOOL-ARGS-MALFORMED-NEVER-RUN | KEY tool calls with unparseable arguments never run a tool: that call gets a visible refusal and the rest of the turn... | M1 | done | K | - |
 | RR-TOOL-EFFECT-METADATA | FLOW_TOOLS declare idempotency, reversibility and contract version, and WRITE is refined into INTERNAL_WRITE, EXTERNA... | M1 | done | K | - |
 | RR-UNKNOWN-COST-NOT-ZERO | One model price table; an unpriced model's cost is marked unpriced, never written as $0 | M1 | done | K | - |
-| TOF-FINANCE-CANONICAL-TOOLS | KEY canonical finance intelligence tools (#161) under revenue read | M1 | done | H, K | 132 (next: SWEEP-RERUN-S3) |
-| W11-DISPATCH-REFUSAL-FINAL | Plan queue answers a tool's 400 (and non-retryable 409) once, uncounted (DS-05) | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
-| W11-KEY-TRANSFER-INTEGER | KEY's inventory_transfer_stock advertises quantity as a whole number, and the chat validator enforces 'integer' param... | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
+| TOF-FINANCE-CANONICAL-TOOLS | KEY canonical finance intelligence tools (#161) under revenue read | M1 | done | H, K | 131 (next: SWEEP-RERUN-S3) |
+| W11-DISPATCH-REFUSAL-FINAL | Plan queue answers a tool's 400 (and non-retryable 409) once, uncounted (DS-05) | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
+| W11-KEY-TRANSFER-INTEGER | KEY's inventory_transfer_stock advertises quantity as a whole number, and the chat validator enforces 'integer' param... | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
 | RR-ANTHROPIC-TOOL-PARITY | Anthropic path keeps tool semantics: toolChoice 'none' honoured, assistant tool calls sent as tool_use and results as... | M1 | done | K | - |
 | RR-STRICT-TOOL-SCHEMAS | KEY tool calls: advertised schemas are closed (no undeclared arguments) and strict where the provider supports it, af... | M1 | done | K | - |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 50 (next: SWEEP-RERUN-S7) |
 | RR-LLM-ADMISSION-CONTROL | Per-business admission control on model calls: a bounded number in flight per business, shared across replicas, with ... | M2 | todo | K | 5 (next: KMA-MT-16-ECONOMIC-EFFICIENCY) |
 | RR-RESPONSE-FORMAT-HONEST | GatewayRequest.responseFormat is honoured: provider-native JSON mode where supported, prompted fallback otherwise, an... | M2 | todo | K | - |
-| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | todo | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 | RR-UNDO-DURABLE | KEY undo records are durable (database, business-scoped, atomic claim) instead of a 5-minute in-process Map | M2 | todo | K | 6 (next: H2-K6-EFFECT-RECONCILIATION, KMA-MT-10-RECOVERY) |
 | RR-ACTION-BOUNDARY-NEXT-CAPABILITY | Adopt a second capability (commerce_send_invoice) into the action boundary so it leaves a fingerprint-bound outcome-e... | M2 | done | K | - |
 | RR-KEY-RUN-BUDGET | A typed per-turn run budget for KEY: a cap on tool calls executed per model response, and pinned worst-case model att... | M2 | done | K | 6 (next: KMA-MT-16-ECONOMIC-EFFICIENCY, S3-E9-BETA-EVAL-GATE) |
 | RR-AI-CONTRACT-ZOD-FIRST | First executable AI contract: intent_parse becomes one Zod schema deriving its type, its validator and the parse_inte... | M2 | done | K | - |
 | RR-AI-TRACE-ATTEMPTS-CORRELATION | The model gateway traces every attempt, including the failed and fallen-back ones, under one trace id per gateway cal... | M2 | done | K | 2 (next: RW-R6-OTEL-TRACE-SPINE) |
+| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | done | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 | RR-OPENSOURCE-PROVIDER-SPLIT | Ollama and OpenRouter become two gateway resources with their own identity, health, circuit and cost, not one 'openso... | M2 | done | K | - |
 | RR-PROMPT-CACHE-PREFIX | Provider prompt caching: Anthropic system prefix marked cacheable, cached input tokens read from usage and priced | M2 | done | K | - |
 
@@ -1815,7 +1815,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 56 (next: RR-KEY-SAFE-MODE, SWEEP-RERUN-S3) |
+| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 55 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-C | Paged lists get a total order (admin, analytics, device, identity, signals lists); census allow-list emptied | M1 | done | - | 50 (next: SWEEP-RERUN-S7, W11-RELEASE0-INDEX-STALE) |
 
 ## server: approvals
@@ -1893,7 +1893,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | SWP-CENSUS-GENOME | REST scope census, KEY batch C: genome, genesis, blueprint, keyflow command, momentum, growth intelligence (70 open r... | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 50 (next: SWEEP-RERUN-S7) |
 
 ## server: business-genome
@@ -1974,8 +1974,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-REMINDER-HONESTY | Reminders record the real recipient, re-check status at send, and the web never claims a send that failed | M1 | done | D | - |
 | TOF-TIER-PRICING-ROUTES | Tiered pricing routes: tier prices, contact tier and a price lookup under revenue scopes | M1 | done | - | 53 (next: MIGRATION-SET-B, SWEEP-RERUN-S6) |
 | TOF-TIER-PRICING-SCHEMA | Tiered pricing service: tenant-bound PricingService and commerce wiring (the migration and the tenant model list move... | M1 | done | - | 53 (next: SWEEP-RERUN-S6) |
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
-| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
+| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-A | Paged lists get a total order (money and customer-facing lists) plus a paged-order census with a shrinking allow-list | M1 | done | - | 50 (next: SWEEP-RERUN-S7) |
 
 ## server: communications
@@ -2056,10 +2056,10 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-SERVICE-DEPOSIT | Services can require a deposit (fields persisted and edited); the deposit tip links to the editor | M1 | done | B, F | 53 (next: SWEEP-RERUN-S4) |
 | TODAY-AGGREGATE | One server read for Today: Needs you, Today's list, Pulse and Get set up, filtered per member (D-96) with Pulse gated... | M1 | done | A, I | 104 (next: SWEEP-RERUN-S5) |
 | W11-CHECKOUT-PAIR-SCOPE | The paid door's stock decrement reads only the business's own stock row (W11SEAM-SM-CR-1) | M1 | done | G | 127 (next: ) |
-| W11-CORTEX-SESSION-SNAPSHOT-SCOPE | POST cortex/sessions answers no revenue figure to a member without revenue read (KC-SEC-3) | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
-| W11-FLOW-PERCEPTION-SCOPE | The /ai flow chat perception block and buildMemoryContext keep only the reader own cognition memory (SEC-W11MC-3) | M1 | done | K | 132 (next: ) |
-| W11-KEY-CHAT-SESSION-BIND | WS key:chat uses only the member own KEY session (cross-tenant session summary leak, SEC-W11MC-1) | M1 | done | K | 137 (next: ) |
-| W11-MEMORY-PROMOTE-SCOPE | Memory consolidation promotes only member-less cognition rows into business-wide AI memory (SEC-W11MC-2) | M1 | done | K | 133 (next: ) |
+| W11-CORTEX-SESSION-SNAPSHOT-SCOPE | POST cortex/sessions answers no revenue figure to a member without revenue read (KC-SEC-3) | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
+| W11-FLOW-PERCEPTION-SCOPE | The /ai flow chat perception block and buildMemoryContext keep only the reader own cognition memory (SEC-W11MC-3) | M1 | done | K | 131 (next: ) |
+| W11-KEY-CHAT-SESSION-BIND | WS key:chat uses only the member own KEY session (cross-tenant session summary leak, SEC-W11MC-1) | M1 | done | K | 135 (next: ) |
+| W11-MEMORY-PROMOTE-SCOPE | Memory consolidation promotes only member-less cognition rows into business-wide AI memory (SEC-W11MC-2) | M1 | done | K | 131 (next: ) |
 | W11-STORE-OWN-PAYMENT-KEYS | Storefronts offer PayPal and Stripe only with the business own complete credentials (D-138) | M1 | done | F, G | 127 (next: ) |
 | WEDGE-WA-INBOUND-CAPTURE | New from WhatsApp: paste a customer's WhatsApp message and number; KEYFLOWOS finds or creates the customer by E.164, ... | M1 | done | C, D, F | 48 (next: GATE-JOURNEY-RUN) |
 | BIZ-SETTINGS-ADMIN-DOOR | The Advanced CRM switch and the per-hub depth choices can be changed by the owner or an admin, as ruling D-150 adopted | M1 | done | A, J | - |
@@ -2072,8 +2072,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-UNIT-MOCK-ISOLATION | Unit runs can never reach a real provider SDK: module mocks hold under the shared-process unit config, and outbound n... | M1 | done | - | 39 (next: ) |
 | FU-VITEST-DECORATOR-METADATA | Server tests run with decorator metadata, so DTO validation is exercised the way production runs it | M1 | done | - | - |
 | HARNESS-REMOVAL | Remove the developer harness and fake-data pages customers and crawlers can reach, and the KF Store drawer | M1 | done | A, G | 103 (next: KP2-LINK-COMPAT-PINS, SWEEP-RERUN-S6) |
-| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 56 (next: RR-KEY-SAFE-MODE, SWEEP-RERUN-S3) |
-| KEY-TOOL-ALLOWLIST | KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll wr... | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 55 (next: SWEEP-RERUN-S3) |
+| KEY-TOOL-ALLOWLIST | KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll wr... | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | KEY-TOOL-DOMAIN-HIDE | KEY withholds hidden-module tool families per business, after the usage count, from the shared module list | M1 | done | K | 51 (next: H2-K6-CAPABILITY-PROJECTIONS, S3-E12-KEY-TOOL-LINK-CHECK, SWEEP-RERUN-S7) |
 | NAV-B-LEGACY-SERVER | Per-business legacy modules: a server read of which hidden modules this business already has data in | M1 | done | A, J | 69 (next: SWEEP-RERUN-S7) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 49 (next: SWEEP-RERUN-S7) |
@@ -2101,15 +2101,15 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-SEC-AUDIT-TRUTH | Security audit stops claiming MFA it does not track; only settings readers run it | M1 | done | J | 53 (next: SWEEP-RERUN-S3) |
 | SWP-STORE-LISTING-SERVER | Public store lists only products added to the store; checkout refuses a product not on it | M1 | done | B, G | 127 (next: SWEEP-RERUN-S4) |
 | SWP-STORE-OVERSELL | Storefront refuses an order for more stock than the business holds; the refusal names the product, not its id | M1 | done | G | 54 (next: SWEEP-RERUN-S4) |
-| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
+| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
 | TOF-CONTACT-AUDIT-CREATE | A contact create writes its audit row in its own transaction (D-25), with the CP-FH-01 amendment ruled in D-204 | M1 | done | C | - |
-| TOF-GRAPH-SCOPE-ARRAY | KEY graph actions read a JSON-array permissionScopes as an explicit map, like ModuleScopeGuard | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
-| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 134 (next: ) |
+| TOF-GRAPH-SCOPE-ARRAY | KEY graph actions read a JSON-array permissionScopes as an explicit map, like ModuleScopeGuard | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
+| USAGE-COUNT-SCRIPT | Read-only production usage count per module the v1 hide census would flag off (the owner runs it) | M1 | done | - | 133 (next: ) |
 | W11-CASH-READERS-LEDGER | Cashflow forecast and health score read the ledger cash position, not the currentBalance snapshot | M1 | done | H | 104 (next: SWEEP-RERUN-S5) |
 | W11-GENOME-RECS-DOMAIN | Genome recommendation generation creates FINANCIAL recommendations only for members with revenue write; genome bridge... | M1 | done | I | 105 (next: SWEEP-RERUN-S4) |
 | W11-INV-SET-MOVEMENT | A direct stock set writes one ADJUSTMENT movement with its actor and protects reserved (D-139) | M1 | done | G | 52 (next: SWEEP-RERUN-S6) |
 | W11-ORDER-CANCEL-RELEASE | PATCH cancel (marketplace and storefront) takes the routing claim and releases reservations (F-35) | M1 | done | G | 127 (next: ) |
-| W11-OWNER-MAP-UNMAPPED-TOOLS | An explicit permission map on an OWNER membership also binds unmapped KEY tools (D-140) | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-MAP-UNMAPPED-TOOLS | An explicit permission map on an OWNER membership also binds unmapped KEY tools (D-140) | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
 | W11-PROPOSAL-RESULT-READER-SCOPE | An approved KEY proposal's stored result is projected for the member who reads it (SEC-SR-2) | M1 | done | I, K | 105 (next: SWEEP-RERUN-S4) |
 | W11-QUERY-DTO-COERCION | Query DTOs coerce numeric query values (assets, data-inbox) and a census keeps every @Query() DTO passing the product... | M1 | done | K | 50 (next: SWEEP-RERUN-S6) |
 | W11-RUNWAY-LEDGER-CASH | FIN_CASHFLOW_RISK and the 'Protect cash runway' money move read the ledger cash position in the business currency and... | M1 | done | H, I | 106 (next: RR-CASH-TARGET, SWEEP-RERUN-S5) |
@@ -2134,19 +2134,19 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-CRM-SEARCH | CRM: tag search is case-insensitive and partial; duplicate check normalises phone spellings | M1 | done | C | 126 (next: SWEEP-RERUN-S3) |
 | SWP-READ-SCOPE-CENSUS | A read-side REST scope census: membership-only GET routes that answer module data or secrets | M1 | done | - | 50 (next: SWEEP-RERUN-S6) |
 | TOF-CONTACT-AUDIT-AWAIT | Every contact write records its audit row (D-25): CrmService.auditContact is no longer fire-and-forget | M1 | done | - | 126 (next: SWEEP-RERUN-S3) |
-| TOF-KEY-SELF-MODEL | KEY operational self-model (#162): correct fields, real errors, and one consumer | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
-| TOF-KNOWLEDGE-UPLOAD | Business knowledge upload (#134): module-scoped routes and only approved documents reach cortex.search_knowledge | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| TOF-KEY-SELF-MODEL | KEY operational self-model (#162): correct fields, real errors, and one consumer | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
+| TOF-KNOWLEDGE-UPLOAD | Business knowledge upload (#134): module-scoped routes and only approved documents reach cortex.search_knowledge | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | TOF-PAYROLL-DISCARD | Discard a DRAFT payroll run, and a legacy run in a non-business currency (D-144), server side | M1 | done | - | 104 (next: SWEEP-RERUN-S5) |
 | TOF-TIER-PRICING-ROUTES | Tiered pricing routes: tier prices, contact tier and a price lookup under revenue scopes | M1 | done | - | 53 (next: MIGRATION-SET-B, SWEEP-RERUN-S6) |
 | TOF-WEBSITE-ENRICHMENT | Contact enrichment from the business website (#63) through the outbound address guard | M1 | done | - | 53 (next: SWEEP-RERUN-S3) |
 | W11-CALLS-LIST-PAGING | Calls list: ?limit/?offset pass the production pipe, and the list has a total order (scheduledAt asc, id asc) | M1 | done | - | 50 (next: ) |
-| W11-CORTEX-INSIGHT-QUERIES | KEY cortex insight queries select real Contact fields, so revenue analysis and profit opportunities work on real data... | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
-| W11-DISPATCH-REFUSAL-FINAL | Plan queue answers a tool's 400 (and non-retryable 409) once, uncounted (DS-05) | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| W11-CORTEX-INSIGHT-QUERIES | KEY cortex insight queries select real Contact fields, so revenue analysis and profit opportunities work on real data... | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
+| W11-DISPATCH-REFUSAL-FINAL | Plan queue answers a tool's 400 (and non-retryable 409) once, uncounted (DS-05) | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | W11-LOAD-SENSITIVE-TESTS | Three suites that fail only under machine load get deterministic budgets (MW-06 pool, ST-2 5s, EE-08/MR-02 waits) | M1 | done | - | 50 (next: ) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
 | W11-PLANTED-STOCK-CENSUS | Operator census and owner-approved cleanup of inventory_stocks rows whose business is not their product's or warehous... | M1 | done | G | 52 (next: SWEEP-RERUN-S6) |
-| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | W11-PROVIDER-OUTAGE-CONNECT | Google connect, Graph, CRM-Google and Calendar clients map provider outages to 503 provider_unavailable | M1 | done | - | 53 (next: SWEEP-RERUN-S3) |
 | W11-RUNWAY-BURN-CURRENCY | Runway burn counts business-currency expenses; money-moves burn window stops at now | M1 | done | H | 104 (next: SWEEP-RERUN-S5) |
 | W11-TRANSIENT-CONFLICT | Share isLostTransactionConflict with identity bootstrap, PayPal capture recording and the KEY action boundary (F-37) | M1 | done | - | 50 (next: ) |
@@ -2161,7 +2161,6 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | W11-PAGING-TOTAL-ORDER-C | Paged lists get a total order (admin, analytics, device, identity, signals lists); census allow-list emptied | M1 | done | - | 50 (next: SWEEP-RERUN-S7, W11-RELEASE0-INDEX-STALE) |
 | RR-LLM-ADMISSION-CONTROL | Per-business admission control on model calls: a bounded number in flight per business, shared across replicas, with ... | M2 | todo | K | 5 (next: KMA-MT-16-ECONOMIC-EFFICIENCY) |
 | RR-INTEGRITY-WATCH | Read-only integrity check for impossible cross-business states between a row and its parent, served on demand to the ... | M2 | todo | - | - |
-| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | todo | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 | RR-MIGRATION-CASH-TARGET | Isolated migration: Business.cashRunwayTargetMonths (nullable Float), proven on a fresh database | M2 | todo | K | 2 (next: RR-CASH-TARGET) |
 | RR-MIGRATION-UNDO-TABLE | Isolated migration: the key_undoable_actions table for durable KEY undo records, proven on a fresh database | M2 | todo | K | 7 (next: RR-UNDO-DURABLE) |
 | RR-CASH-TARGET | Owner-set cash runway target: the 'Protect cash runway' money move fires against the business's own target instead of... | M2 | todo | K | 1 (next: RR-CASH-TARGET-WEB) |
@@ -2177,6 +2176,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | W11-ORDER-METADATA-WRITERS | Abandoned-checkout flag and Shopify order sync write order metadata in one statement (F-27) | M2 | done | - | - |
 | RR-DEAD-EVENT-CENSUS | The event-wiring ratchet covers the other direction: no new event may be emitted with nothing listening, bridged or r... | M2 | done | - | - |
 | RR-ERROR-CAPSULE | Every recorded server failure carries a small reproduction capsule: release sha, replica, last correlation id and fai... | M2 | done | - | - |
+| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | done | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 
 ## server: crm
 
@@ -2283,9 +2283,9 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-COA-SEEDER-AND-INPUT | Chart-of-accounts seeder respects the code rule and update input is validated | M1 | done | H | - |
 | FU-LEDGER-ZONED-FROM | General ledger date-only `from` starts at the business-zone day and dates show in the business zone | M1 | done | H | - |
 | SWP-COA-UNIQUE-CODE | Chart of Accounts refuses a duplicate account code | M1 | done | H | 53 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
-| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
+| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | W11-RUNWAY-BURN-CURRENCY | Runway burn counts business-currency expenses; money-moves burn window stops at now | M1 | done | H | 104 (next: SWEEP-RERUN-S5) |
 | RR-CASH-TARGET | Owner-set cash runway target: the 'Protect cash runway' money move fires against the business's own target instead of... | M2 | todo | K | 1 (next: RR-CASH-TARGET-WEB) |
 
@@ -2325,7 +2325,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 |---|---|---|---|---|---|
 | SWP-CENSUS-HIDDEN | REST scope census, Hidden-module controllers: one blanket module-scope guard (326 open rows, 42 controllers) | M1 | done | J | 55 (next: FU-COMMUNITY-LIKE-OWN-ACTION) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 49 (next: SWEEP-RERUN-S7) |
-| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| W11-PROVIDER-OUTAGE-503 | Gmail and Drive clients answer a provider outage as 503 provider_unavailable, not 400 | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 50 (next: SWEEP-RERUN-S7) |
 
 ## server: governance
@@ -2338,7 +2338,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 56 (next: RR-KEY-SAFE-MODE, SWEEP-RERUN-S3) |
+| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 55 (next: SWEEP-RERUN-S3) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 49 (next: SWEEP-RERUN-S7) |
 | SWP-CENSUS-GENOME | REST scope census, KEY batch C: genome, genesis, blueprint, keyflow command, momentum, growth intelligence (70 open r... | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 
@@ -2358,8 +2358,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | NAV-B-LEGACY-SERVER | Per-business legacy modules: a server read of which hidden modules this business already has data in | M1 | done | A, J | 69 (next: SWEEP-RERUN-S7) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 49 (next: SWEEP-RERUN-S7) |
 | SWP-KEY-SHELL-SMOKE | KEY shell: no 401 loop from the awareness panel, the drawer never opens by itself, and no KEY UI renders when the ser... | M1 | done | A, K | 109 (next: SWEEP-RERUN-S3) |
-| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
+| SWP-TEAM-INVITE-SERVER | Team invites are case-insensitive by email; the team list marks pending invites | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
 | W11-TRANSIENT-CONFLICT | Share isLostTransactionConflict with identity bootstrap, PayPal capture recording and the KEY action boundary (F-37) | M1 | done | - | 50 (next: ) |
 | W11-PAGING-TOTAL-ORDER-C | Paged lists get a total order (admin, analytics, device, identity, signals lists); census allow-list emptied | M1 | done | - | 50 (next: SWEEP-RERUN-S7, W11-RELEASE0-INDEX-STALE) |
 
@@ -2377,7 +2377,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-FINANCE-INTEL-DOORS | Finance intelligence scan, resolve and dismiss require revenue scope (D-258) | M1 | done | H | - |
 | FU-HEALTH-MONEY-SCOPE | Health withholds money figures from readers without revenue read (D-259) | M1 | done | H | - |
 | FU-TIMELINE-CALLERS-SCOPE | Every member-facing reader of the temporal-flow timeline applies the reader's module filter | M1 | done | H, K | - |
-| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 56 (next: RR-KEY-SAFE-MODE, SWEEP-RERUN-S3) |
+| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 55 (next: SWEEP-RERUN-S3) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 49 (next: SWEEP-RERUN-S7) |
 | W11-CASH-READERS-LEDGER | Cashflow forecast and health score read the ledger cash position, not the currentBalance snapshot | M1 | done | H | 104 (next: SWEEP-RERUN-S5) |
 | NAV-B-LINKS-KEY | Server link census and remap, part 2: the KEY emitters (capability map, tool registry, role engine, KEY services) | M1 | done | K | 49 (next: SWEEP-RERUN-S7) |
@@ -2390,16 +2390,16 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-CENSUS-KEY-B | REST scope census, KEY batch B: cortex, goals, audit, action proposals, genome bridge (46 open rows, 5 controllers) | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 | W11-PROPOSAL-RESULT-READER-SCOPE | An approved KEY proposal's stored result is projected for the member who reads it (SEC-SR-2) | M1 | done | I, K | 105 (next: SWEEP-RERUN-S4) |
 | W11-TRANSIENT-CONFLICT | Share isLostTransactionConflict with identity bootstrap, PayPal capture recording and the KEY action boundary (F-37) | M1 | done | - | 50 (next: ) |
-| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | todo | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 | RR-ACTION-BOUNDARY-NEXT-CAPABILITY | Adopt a second capability (commerce_send_invoice) into the action boundary so it leaves a fingerprint-bound outcome-e... | M2 | done | K | - |
 | RR-ACTION-UNDERSTANDING-SERVER | Server ActionUnderstanding projection on every KEY proposal: phase, authority, outcome verified only from outcome evi... | M2 | done | K | - |
 | RR-HEALTH-TIGHTENS-CONTROL | Pure health-to-control step: degraded or unreadable health only tightens a KEY action's control requirement, adopted ... | M2 | done | K | 8 (next: S3-E9-CAPABILITY-LADDER) |
+| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | done | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 
 ## server: key-connector
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
 
 ## server: key-cortex
 
@@ -2410,21 +2410,21 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-PENDING-OWED-SERVER | Every server owed figure counts PENDING invoices (D-256) | M1 | done | H | - |
 | MEM-TEMPORAL-MEMORY-ROUTES-SIGHT | Temporal-flow memory routes, KEY recall/search_memories and analyze's memory insights apply the reader projection | M1 | done | K | - |
 | MEM-UNIFIED-SEMANTIC-SIGHT | Unified memory retrieval's semantic load applies the reader projection (cortex chat, buildMemoryContext) | M1 | done | K | - |
-| W11-CORTEX-SESSION-SNAPSHOT-SCOPE | POST cortex/sessions answers no revenue figure to a member without revenue read (KC-SEC-3) | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
-| W11-FLOW-PERCEPTION-SCOPE | The /ai flow chat perception block and buildMemoryContext keep only the reader own cognition memory (SEC-W11MC-3) | M1 | done | K | 132 (next: ) |
-| W11-KEY-CHAT-SESSION-BIND | WS key:chat uses only the member own KEY session (cross-tenant session summary leak, SEC-W11MC-1) | M1 | done | K | 137 (next: ) |
-| W11-MEMORY-PROMOTE-SCOPE | Memory consolidation promotes only member-less cognition rows into business-wide AI memory (SEC-W11MC-2) | M1 | done | K | 133 (next: ) |
+| W11-CORTEX-SESSION-SNAPSHOT-SCOPE | POST cortex/sessions answers no revenue figure to a member without revenue read (KC-SEC-3) | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
+| W11-FLOW-PERCEPTION-SCOPE | The /ai flow chat perception block and buildMemoryContext keep only the reader own cognition memory (SEC-W11MC-3) | M1 | done | K | 131 (next: ) |
+| W11-KEY-CHAT-SESSION-BIND | WS key:chat uses only the member own KEY session (cross-tenant session summary leak, SEC-W11MC-1) | M1 | done | K | 135 (next: ) |
+| W11-MEMORY-PROMOTE-SCOPE | Memory consolidation promotes only member-less cognition rows into business-wide AI memory (SEC-W11MC-2) | M1 | done | K | 131 (next: ) |
 | W1F-PERCEPTION-MODULE-SCOPE | KEY perception follows module scopes; the customer support desk and the staff phone bridge get only what the owner ruled | M1 | done | - | - |
 | FU-TIMELINE-CALLERS-SCOPE | Every member-facing reader of the temporal-flow timeline applies the reader's module filter | M1 | done | H, K | - |
 | FU-WA-INBOUND-KEY-EXCLUDE | Pasted WhatsApp text never reaches KEY's automatic prompts | M1 | done | C | 48 (next: ) |
-| KEY-TOOL-ALLOWLIST | KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll wr... | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| KEY-TOOL-ALLOWLIST | KEY tool allowlist mechanism and the unconditional removals (execute_custom_logic, the D-119 dotted tools, payroll wr... | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 | MEM-EXPIRED-NOT-SERVED | Unified retrieval stops serving expired memories, and a confidence-0 row no longer scores like an unscored row | M1 | done | K | - |
 | SWP-CENSUS-KEY-B | REST scope census, KEY batch B: cortex, goals, audit, action proposals, genome bridge (46 open rows, 5 controllers) | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 | W11-GENOME-RECS-DOMAIN | Genome recommendation generation creates FINANCIAL recommendations only for members with revenue write; genome bridge... | M1 | done | I | 105 (next: SWEEP-RERUN-S4) |
-| W11-OWNER-MAP-UNMAPPED-TOOLS | An explicit permission map on an OWNER membership also binds unmapped KEY tools (D-140) | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-MAP-UNMAPPED-TOOLS | An explicit permission map on an OWNER membership also binds unmapped KEY tools (D-140) | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
 | W1F-KEY-EVIDENCE-WRITE | KEY's evidence writer stops throwing on columns the evidence table does not have, so a deliberative KEY answer cannot... | M1 | done | - | - |
 | W1F-KEYCHAT-OWNSESSION | KEY chat routes decide session ownership without writing, then read the actor's own session (SEC-W11KCSB-1) | M1 | done | - | - |
-| W1F-MEMORY-COPIES | Every AiMemory deletion also removes its ai_memory_embeddings copies; promotion cuts on code points; the backfill can... | M1 | done | - | 1 (next: ) |
+| W1F-MEMORY-COPIES | Every AiMemory deletion also removes its ai_memory_embeddings copies; promotion cuts on code points; the backfill can... | M1 | done | - | - |
 | FU-CORTEX-EXECUTE-STRUCTURED-DTO | KEY execute accepts the structured module+action call its handler documents | M1 | done | K | - |
 | RR-ACTION-INTENT-ONE-CLASSIFIER | One action-intent classifier for KEY: the six divergent action-verb regexes become one exported function, so 'cancel'... | M1 | done | K | - |
 | RR-CORTEX-TYPED-RESULT | KEY cortex stops inventing a 70% confidence when its markdown answer has no Confidence section, and records whether t... | M1 | done | K | - |
@@ -2433,21 +2433,21 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | RR-KEY-SAFETY-POLICY | KEY cortex input-safety check becomes an explicit, versioned policy: every rule class is evaluated, each finding clas... | M1 | done | K | - |
 | RR-LEGACY-FALLBACK-REMOVE | Remove KeyCommand's legacy-registry fallback and KeyToolRegistryService once every legacy tool is canonical or retired | M1 | done | K | - |
 | RR-TOOL-ARGS-MALFORMED-NEVER-RUN | KEY tool calls with unparseable arguments never run a tool: that call gets a visible refusal and the rest of the turn... | M1 | done | K | - |
-| TOF-KEY-SELF-MODEL | KEY operational self-model (#162): correct fields, real errors, and one consumer | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
-| TOF-KNOWLEDGE-UPLOAD | Business knowledge upload (#134): module-scoped routes and only approved documents reach cortex.search_knowledge | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
-| W11-CORTEX-INSIGHT-QUERIES | KEY cortex insight queries select real Contact fields, so revenue analysis and profit opportunities work on real data... | M1 | done | K | 136 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
+| TOF-KEY-SELF-MODEL | KEY operational self-model (#162): correct fields, real errors, and one consumer | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
+| TOF-KNOWLEDGE-UPLOAD | Business knowledge upload (#134): module-scoped routes and only approved documents reach cortex.search_knowledge | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
+| W11-CORTEX-INSIGHT-QUERIES | KEY cortex insight queries select real Contact fields, so revenue analysis and profit opportunities work on real data... | M1 | done | K | 135 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
 | RR-LEARNING-OUTCOME-SEMANTICS | A tool's execution result is recorded as execution, not as the user's acceptance, and confidence calibration counts o... | M1 | done | K | - |
 | RR-REFLECTION-HONEST | KEY's reflection maintenance stops reporting work it did not do, and the in-process dream journal is bounded and labe... | M1 | done | K | - |
 | W11-PAGING-TOTAL-ORDER-B | Paged lists get a total order (AI, KEY, flow, inbox, command lists); census allow-list shrinks | M1 | done | - | 50 (next: SWEEP-RERUN-S7) |
-| MEM-CONSOLIDATION-CHECKPOINT | Consolidation keeps a durable per-business nightly checkpoint, so restarts and replicas do not repeat it | M2 | todo | K | 6 (next: KMA-MT-02-DURABLE-MEMORY, RW-R7-MEMORY-LINEAGE-CONTRACT) |
 | MEM-HONEST-RETRIEVAL | Memory retrieval reports channel failures distinctly from 'nothing found', and KEY says 'not recorded' | M2 | todo | K | 7 (next: KMA-MT-02-DURABLE-MEMORY, RW-R7-MEMORY-LINEAGE-CONTRACT, S3-E7-GROUNDED-ANSWERS) |
 | RR-RESPONSE-FORMAT-HONEST | GatewayRequest.responseFormat is honoured: provider-native JSON mode where supported, prompted fallback otherwise, an... | M2 | todo | K | - |
-| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | todo | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 | RR-MODEL-SELECTION-ONE-SEAM | One model-selection seam: delete the dead cortex provider-selection map and ratchet model ids outside the gateway | M2 | todo | K | 15 (next: H2-K5-SPECIALIZATION-DESIGN, S3-HD-PROVIDER-ALLOWLIST) |
+| MEM-CONSOLIDATION-CHECKPOINT | Consolidation keeps a durable per-business nightly checkpoint, so restarts and replicas do not repeat it | M2 | done | K | 6 (next: KMA-MT-02-DURABLE-MEMORY, RW-R7-MEMORY-LINEAGE-CONTRACT) |
 | RR-KEY-RUN-BUDGET | A typed per-turn run budget for KEY: a cap on tool calls executed per model response, and pinned worst-case model att... | M2 | done | K | 6 (next: KMA-MT-16-ECONOMIC-EFFICIENCY, S3-E9-BETA-EVAL-GATE) |
 | RR-CORTEX-BUS-BACKPRESSURE | KEY cortex event bus bounds its in-flight ledger writes and reports saturation instead of starting unbounded concurre... | M2 | done | K | 1 (next: H2-K2-EVENT-BUS-CONVERGE) |
 | RR-EVAL-RUN-LINEAGE | Every eval run records the suite version, a definition hash and the commit it ran on, and a suite whose assertions ch... | M2 | done | K | 33 (next: H2-ORGAN-MEASURE-HARNESS, KMA-01-HARNESS, RW-R6-OFFLINE-LIVE-MODEL-RUNNER, S3-E9-BETA-EVAL-GATE) |
+| RR-KEY-SAFE-MODE | KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action | M2 | done | K | 6 (next: KMA-MT-10-RECOVERY, KMA-MT-15-HUMAN-AGENCY) |
 | RR-OPENSOURCE-PROVIDER-SPLIT | Ollama and OpenRouter become two gateway resources with their own identity, health, circuit and cost, not one 'openso... | M2 | done | K | - |
 | RR-TRIAGE-RISK-FLOOR | Cognitive triage takes an optional risk context that can only raise the effort tier; a money or destructive request g... | M2 | done | K | - |
 
@@ -2511,7 +2511,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 56 (next: RR-KEY-SAFE-MODE, SWEEP-RERUN-S3) |
+| KEY-CRONS-FLAGS | KEY_CRONS_DISABLED term plus per-producer flags for growth-intelligence, momentum, analytics and intelligence scans (... | M1 | done | I, K | 55 (next: SWEEP-RERUN-S3) |
 | SWP-CENSUS-GENOME | REST scope census, KEY batch C: genome, genesis, blueprint, keyflow command, momentum, growth intelligence (70 open r... | M1 | done | J | 52 (next: SWEEP-RERUN-S4) |
 
 ## server: notifications
@@ -2531,8 +2531,8 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | TODAY-AGGREGATE | One server read for Today: Needs you, Today's list, Pulse and Get set up, filtered per member (D-96) with Pulse gated... | M1 | done | A, I | 104 (next: SWEEP-RERUN-S5) |
 | DEMO-PREVIEW | Onboarding stops seeding a demo contact and DRAFT invoice; the checklist shows a sample as a preview instead | M1 | done | A | 104 (next: SWEEP-RERUN-S5) |
 | NAV-B-LINKS | Server link census and remap, part 1: the shared map, the web resolver and the hub-side emitters | M1 | done | I, K | 49 (next: SWEEP-RERUN-S7) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
 
 ## server: os
 
@@ -2582,7 +2582,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-DISPATCH-REFUSAL-FINAL | Plan queue answers a tool's 400 (and non-retryable 409) once, uncounted (DS-05) | M1 | done | K | 132 (next: SWEEP-RERUN-S3) |
+| W11-DISPATCH-REFUSAL-FINAL | Plan queue answers a tool's 400 (and non-retryable 409) once, uncounted (DS-05) | M1 | done | K | 131 (next: SWEEP-RERUN-S3) |
 
 ## server: public-events
 
@@ -2619,7 +2619,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
 
 ## server: shopify
 
@@ -2642,7 +2642,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | SWP-STORE-LISTING-SERVER | Public store lists only products added to the store; checkout refuses a product not on it | M1 | done | B, G | 127 (next: SWEEP-RERUN-S4) |
 | SWP-STORE-OVERSELL | Storefront refuses an order for more stock than the business holds; the refusal names the product, not its id | M1 | done | G | 54 (next: SWEEP-RERUN-S4) |
 | W11-ORDER-CANCEL-RELEASE | PATCH cancel (marketplace and storefront) takes the routing claim and releases reservations (F-35) | M1 | done | G | 127 (next: ) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
 | W11-PAGING-TOTAL-ORDER-A | Paged lists get a total order (money and customer-facing lists) plus a paged-order census with a shrinking allow-list | M1 | done | - | 50 (next: SWEEP-RERUN-S7) |
 
 ## server: social
@@ -2670,7 +2670,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| TOF-FINANCE-CANONICAL-TOOLS | KEY canonical finance intelligence tools (#161) under revenue read | M1 | done | H, K | 132 (next: SWEEP-RERUN-S3) |
+| TOF-FINANCE-CANONICAL-TOOLS | KEY canonical finance intelligence tools (#161) under revenue read | M1 | done | H, K | 131 (next: SWEEP-RERUN-S3) |
 
 ## server: subscriptions
 
@@ -2678,7 +2678,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 |---|---|---|---|---|---|
 | DEMO-PREVIEW | Onboarding stops seeding a demo contact and DRAFT invoice; the checklist shows a sample as a preview instead | M1 | done | A | 104 (next: SWEEP-RERUN-S5) |
 | PLAN-TABLE | One plan and feature table: every advertised limit is enforced or removed; FREE lets a habit form; plan copy without ... | M1 | done | A, L | 50 (next: SWEEP-RERUN-S6) |
-| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 132 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-REST | One owner rule for the remaining owner checks, with a census that keeps Business.ownerId out of owner checks | M1 | done | J, K | 131 (next: SWEEP-RERUN-S3) |
 
 ## server: supplier
 
@@ -2699,7 +2699,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
 | CATALOG-1 | Sales > Products: create, edit and archive products through useProducts; each product listed once on the store; Launc... | M1 | done | B, G | 111 (next: SWEEP-RERUN-S4) |
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
 
 ## server: temporal-flow
 
@@ -2732,7 +2732,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 | Packet | Title | Milestone | Status | Journeys | Unlocks |
 |---|---|---|---|---|---|
-| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 133 (next: SWEEP-RERUN-S3) |
+| W11-OWNER-HELPER-D11 | One owner rule: shared isBusinessOwnerMember helper for the D-11 owner checks, D11W-04 re-pinned | M1 | done | J | 132 (next: SWEEP-RERUN-S3) |
 
 ## web: /admin
 
@@ -3461,7 +3461,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-192 of 415 packets left.
+189 of 415 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite

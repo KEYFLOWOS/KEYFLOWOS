@@ -1,10 +1,10 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "eca2e642eb536c52da0e6801f7ac898ba33ca995",
+ "main_sha": "176833a9e16d01a376751bf1bcac0f43a262e42f",
  "totals": {
   "packets": 1277,
-  "left": 705,
-  "ready": 114
+  "left": 702,
+  "ready": 112
  },
  "milestones": [
   {
@@ -31,15 +31,15 @@
    "name": "v1 follow-on: KEY's internals made safe and honest while it stays off",
    "window": null,
    "packets": 415,
-   "left": 192,
-   "points_left": 161.5,
+   "left": 189,
+   "points_left": 158.5,
    "readiness": {
-    "done": 223,
-    "in flight": 4,
+    "done": 226,
+    "in flight": 3,
     "waits on an owner answer": 0,
     "design or decision first (provisional)": 123,
     "waits on earlier packets": 2,
-    "ready to code": 63
+    "ready to code": 61
    },
    "left_without_deterministic_dod": 122,
    "left_without_record": 131,
@@ -1985,10 +1985,8 @@
    "journeys": [
     "K"
    ],
-   "unlocks_direct": [
-    "MEM-TEMPORAL-EMBED-DEDUP"
-   ],
-   "unlocks_all": 1
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -2332,7 +2330,7 @@
     "J"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 148
+   "unlocks_all": 146
   },
   {
    "milestone": "M1",
@@ -3216,7 +3214,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -3254,7 +3252,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -3289,7 +3287,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 137
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -3324,7 +3322,7 @@
     "K"
    ],
    "unlocks_direct": [],
-   "unlocks_all": 133
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -4609,10 +4607,8 @@
    "journeys": [
     "K"
    ],
-   "unlocks_direct": [
-    "MEM-TEMPORAL-EMBED-DEDUP"
-   ],
-   "unlocks_all": 1
+   "unlocks_direct": [],
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -5515,10 +5511,9 @@
     "K"
    ],
    "unlocks_direct": [
-    "RR-KEY-SAFE-MODE",
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 56
+   "unlocks_all": 55
   },
   {
    "milestone": "M1",
@@ -5618,7 +5613,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -6773,10 +6768,8 @@
    "journeys": [
     "K"
    ],
-   "unlocks_direct": [
-    "RR-KEY-SAFE-MODE"
-   ],
-   "unlocks_all": 9
+   "unlocks_direct": [],
+   "unlocks_all": 8
   },
   {
    "milestone": "M1",
@@ -7696,7 +7689,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -7807,7 +7800,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -7846,7 +7839,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 134
+   "unlocks_all": 133
   },
   {
    "milestone": "M1",
@@ -8033,7 +8026,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -8431,7 +8424,7 @@
    ],
    "journeys": [],
    "unlocks_direct": [],
-   "unlocks_all": 1
+   "unlocks_all": 0
   },
   {
    "milestone": "M1",
@@ -11138,7 +11131,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11178,7 +11171,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11219,7 +11212,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11467,7 +11460,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 136
+   "unlocks_all": 135
   },
   {
    "milestone": "M1",
@@ -11507,7 +11500,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11578,7 +11571,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11652,7 +11645,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 133
+   "unlocks_all": 132
   },
   {
    "milestone": "M1",
@@ -11695,7 +11688,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -11773,7 +11766,7 @@
    "unlocks_direct": [
     "SWEEP-RERUN-S3"
    ],
-   "unlocks_all": 132
+   "unlocks_all": 131
   },
   {
    "milestone": "M1",
@@ -16079,45 +16072,6 @@
   {
    "milestone": "M2",
    "wave": 0,
-   "id": "MEM-CONSOLIDATION-CHECKPOINT",
-   "title": "Consolidation keeps a durable per-business nightly checkpoint, so restarts and replicas do not repeat it",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-254",
-    "D-257"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md"
-   ],
-   "areas": [
-    "server: key-cortex"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [
-    "KMA-MT-02-DURABLE-MEMORY",
-    "RW-R7-MEMORY-LINEAGE-CONTRACT"
-   ],
-   "unlocks_all": 6
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
    "id": "MEM-HONEST-RETRIEVAL",
    "title": "Memory retrieval reports channel failures distinctly from 'nothing found', and KEY says 'not recorded'",
    "source": "V1-PLAN-RECUT",
@@ -16158,46 +16112,6 @@
     "S3-E7-GROUNDED-ANSWERS"
    ],
    "unlocks_all": 7
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "MEM-TEMPORAL-EMBED-DEDUP",
-   "title": "One semantic copy per temporal summary; stale duplicates removed by a dry-run-first command",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P2",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "ready to code",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "MEM-TEMPORAL-SCOPE",
-    "FU-MEMORY-COPIES-REWRITE"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-221",
-    "D-254",
-    "D-257"
-   ],
-   "records": [
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md",
-    "docs/reconstruction/research-recommendations/worker-notes/notes-D-github.md"
-   ],
-   "areas": [
-    "lane: server"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [],
-   "unlocks_all": 0
   },
   {
    "milestone": "M2",
@@ -18385,58 +18299,6 @@
    ],
    "unlocks_direct": [],
    "unlocks_all": 0
-  },
-  {
-   "milestone": "M2",
-   "wave": 0,
-   "id": "RR-KEY-SAFE-MODE",
-   "title": "KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action",
-   "source": "V1-PLAN-RECUT",
-   "lane": "server",
-   "size": "S",
-   "priority": "P3",
-   "kind": "new",
-   "status": "todo",
-   "readiness": "in flight",
-   "confidence": "firm",
-   "deterministic_dod": true,
-   "depends_on": [
-    "RR-TOOL-EFFECT-CLASS",
-    "KEY-CRONS-FLAGS"
-   ],
-   "unmet_deps": [],
-   "owner_questions": [],
-   "decisions": [
-    "D-261",
-    "D-262",
-    "D-17",
-    "D-73"
-   ],
-   "records": [
-    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
-    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
-    "docs/reconstruction/research-recommendations/README.md",
-    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
-    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
-    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
-    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
-    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
-   ],
-   "areas": [
-    "docs",
-    "server: ai",
-    "server: core",
-    "server: key-autonomy",
-    "server: key-cortex"
-   ],
-   "journeys": [
-    "K"
-   ],
-   "unlocks_direct": [
-    "KMA-MT-10-RECOVERY",
-    "KMA-MT-15-HUMAN-AGENCY"
-   ],
-   "unlocks_all": 6
   },
   {
    "milestone": "M2",
@@ -22999,6 +22861,85 @@
   {
    "milestone": "M2",
    "wave": null,
+   "id": "MEM-CONSOLIDATION-CHECKPOINT",
+   "title": "Consolidation keeps a durable per-business nightly checkpoint, so restarts and replicas do not repeat it",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-254",
+    "D-257"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md"
+   ],
+   "areas": [
+    "server: key-cortex"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [
+    "KMA-MT-02-DURABLE-MEMORY",
+    "RW-R7-MEMORY-LINEAGE-CONTRACT"
+   ],
+   "unlocks_all": 6
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "MEM-TEMPORAL-EMBED-DEDUP",
+   "title": "One semantic copy per temporal summary; stale duplicates removed by a dry-run-first command",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "MEM-TEMPORAL-SCOPE",
+    "FU-MEMORY-COPIES-REWRITE"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-221",
+    "D-254",
+    "D-257"
+   ],
+   "records": [
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-C-neuro-arch.md",
+    "docs/reconstruction/research-recommendations/worker-notes/notes-D-github.md"
+   ],
+   "areas": [
+    "lane: server"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [],
+   "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
    "id": "RR-ACTION-BOUNDARY-NEXT-CAPABILITY",
    "title": "Adopt a second capability (commerce_send_invoice) into the action boundary so it leaves a fingerprint-bound outcome-evidence receipt",
    "source": "V1-PLAN-RECUT",
@@ -25112,6 +25053,58 @@
    ],
    "unlocks_direct": [],
    "unlocks_all": 0
+  },
+  {
+   "milestone": "M2",
+   "wave": null,
+   "id": "RR-KEY-SAFE-MODE",
+   "title": "KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action",
+   "source": "V1-PLAN-RECUT",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "kind": "new",
+   "status": "done",
+   "readiness": "done",
+   "confidence": "firm",
+   "deterministic_dod": true,
+   "depends_on": [
+    "RR-TOOL-EFFECT-CLASS",
+    "KEY-CRONS-FLAGS"
+   ],
+   "unmet_deps": [],
+   "owner_questions": [],
+   "decisions": [
+    "D-261",
+    "D-262",
+    "D-17",
+    "D-73"
+   ],
+   "records": [
+    "docs/reconstruction/programme-designs/KEY-MATURITY-STAGES-DRAFT.md",
+    "docs/reconstruction/programme-designs/R2R3-RECONSTRUCTION.md",
+    "docs/reconstruction/research-recommendations/README.md",
+    "docs/reconstruction/research-recommendations/RECOMMENDATIONS-INDEX.md",
+    "docs/reconstruction/research-recommendations/RR-PACKETS.json",
+    "docs/reconstruction/research-recommendations/fixture-prefix-rows.json",
+    "docs/reconstruction/research-recommendations/worker-notes/MASTER.md",
+    "docs/reconstruction/rnd/RND-STATUS-ID-ALIAS.md"
+   ],
+   "areas": [
+    "docs",
+    "server: ai",
+    "server: core",
+    "server: key-autonomy",
+    "server: key-cortex"
+   ],
+   "journeys": [
+    "K"
+   ],
+   "unlocks_direct": [
+    "KMA-MT-10-RECOVERY",
+    "KMA-MT-15-HUMAN-AGENCY"
+   ],
+   "unlocks_all": 6
   },
   {
    "milestone": "M2",
@@ -36310,8 +36303,7 @@
    "unmet_deps": [
     "KMA-01-HARNESS",
     "S3-E7-KILL-SWITCH-WIRING",
-    "S3-E9-CAPABILITY-LADDER",
-    "RR-KEY-SAFE-MODE"
+    "S3-E9-CAPABILITY-LADDER"
    ],
    "owner_questions": [],
    "decisions": [
@@ -37797,7 +37789,6 @@
    "unmet_deps": [
     "KMA-01-HARNESS",
     "S3-E9-OBJECTIVE-LEDGER",
-    "MEM-CONSOLIDATION-CHECKPOINT",
     "MEM-HONEST-RETRIEVAL"
    ],
    "owner_questions": [],
@@ -42182,7 +42173,6 @@
    "unmet_deps": [
     "KMA-01-HARNESS",
     "RR-UNDO-DURABLE",
-    "RR-KEY-SAFE-MODE",
     "S4-SEVEN-KERNEL-AND-JARVIS"
    ],
    "owner_questions": [],
@@ -43601,8 +43591,7 @@
    ],
    "unmet_deps": [
     "RW-R7-CONTEXT-GENOME-DESIGN",
-    "MEM-HONEST-RETRIEVAL",
-    "MEM-CONSOLIDATION-CHECKPOINT"
+    "MEM-HONEST-RETRIEVAL"
    ],
    "owner_questions": [],
    "decisions": [
