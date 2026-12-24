@@ -1,4 +1,5 @@
 import { BadRequestException, Controller, Get, Post, Patch, Param, Body, Query, UseGuards, Inject, Req, Logger, GoneException, UnauthorizedException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { AutopilotService } from './autopilot.service';
 import { AutopilotAiService } from './autopilot-ai.service';
 import { DelegationLoopService } from './delegation-loop.service';
@@ -311,9 +312,9 @@ Return ONLY valid JSON in this exact format:
         proposedConfig: parsed.proposedConfig || {},
         alternatives: Array.isArray(parsed.alternatives) ? parsed.alternatives : [],
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error('KEY delegation interpretation failed', err);
-      return { success: false, error: err?.message || 'Interpretation failed' };
+      return { success: false, error: err instanceof Error ? err.message : 'Interpretation failed' };
     }
   }
 
@@ -333,7 +334,7 @@ Return ONLY valid JSON in this exact format:
       const updated = await this.prisma.client.delegationLoop.update({
         where: { id: loop.id },
         data: {
-          config: (body.proposedConfig as any) ?? loop.config,
+          config: (body.proposedConfig as Prisma.InputJsonValue | undefined) ?? (loop.config as Prisma.InputJsonValue),
           enabled: body.enabled ?? true,
         },
       });
@@ -351,9 +352,9 @@ Return ONLY valid JSON in this exact format:
           riskTier: updated.riskTier,
         },
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error('KEY delegation build failed', err);
-      return { success: false, error: err?.message || 'Build failed' };
+      return { success: false, error: err instanceof Error ? err.message : 'Build failed' };
     }
   }
 
@@ -380,9 +381,9 @@ Return ONLY valid JSON in this exact format:
           recentTasks,
         },
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error('KEY delegation execution failed', err);
-      return { success: false, error: err?.message || 'Execution failed' };
+      return { success: false, error: err instanceof Error ? err.message : 'Execution failed' };
     }
   }
 

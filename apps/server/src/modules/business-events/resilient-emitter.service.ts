@@ -1,6 +1,7 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { BusinessEventService } from './business-event.service';
 import { BusinessEventQueueService, BusinessEventJob } from './business-event.queue';
+import type { CreateBusinessEventInput } from './dto/create-business-event.dto';
 
 type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
 
@@ -48,7 +49,7 @@ export class ResilientEmitterService {
       this.logger.warn('Circuit OPEN: enqueueing business event for later replay');
       try {
         await this.queue.enqueue(job, { priority: 1 });
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Failed to enqueue event: ${(err as Error).message}`);
       }
       return;
@@ -59,7 +60,7 @@ export class ResilientEmitterService {
         this.logger.warn('Circuit HALF_OPEN limit reached: enqueueing business event');
         try {
           await this.queue.enqueue(job, { priority: 1 });
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.logger.error(`Failed to enqueue event: ${(err as Error).message}`);
         }
         return;
@@ -79,12 +80,12 @@ export class ResilientEmitterService {
           eventType: job.eventType,
           subjectType: job.subjectType,
           subjectId: job.subjectId,
-          actorType: job.actorType as any,
+          actorType: job.actorType as CreateBusinessEventInput['actorType'],
           actorId: job.actorId,
           action: job.action,
           before: job.before,
           after: job.after,
-          source: job.source as any,
+          source: job.source as CreateBusinessEventInput['source'],
           metadata: job.metadata,
           evidenceIds: job.evidenceIds,
           messageIds: job.messageIds,

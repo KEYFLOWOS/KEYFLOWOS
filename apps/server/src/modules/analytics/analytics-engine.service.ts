@@ -265,7 +265,7 @@ export class AnalyticsEngineService {
     return { sent, received, responseRate: Math.round(responseRate * 100) / 100, avgResponseTime: 0 };
   }
 
-  private async aggregateStorefront(businessId: string, since: Date) {
+  private async aggregateStorefront(_businessId: string, _since: Date) {
     // Placeholder: real storefront analytics would come from analytics events
     return { visits: 0, orders: 0, abandonmentRate: 0 };
   }
@@ -356,7 +356,7 @@ export class AnalyticsEngineService {
     });
   }
 
-  async getAvailableMetrics(businessId: string) {
+  async getAvailableMetrics(_businessId: string) {
     return [
       { key: 'totalRevenue', label: 'Total Revenue', type: 'currency' },
       { key: 'invoiceCount', label: 'Invoices', type: 'count' },
@@ -397,7 +397,7 @@ export class AnalyticsEngineService {
           snapshotDate: today,
         });
         count++;
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.logger.error(`Failed daily snapshot for ${business.id}`, error);
       }
     }
@@ -423,7 +423,7 @@ export class AnalyticsEngineService {
           snapshotDate: weekStart,
         });
         count++;
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.logger.error(`Failed weekly snapshot for ${business.id}`, error);
       }
     }
@@ -449,7 +449,7 @@ export class AnalyticsEngineService {
           snapshotDate: monthStart,
         });
         count++;
-      } catch (error: any) {
+      } catch (error: unknown) {
         this.logger.error(`Failed monthly snapshot for ${business.id}`, error);
       }
     }
@@ -469,7 +469,7 @@ export class AnalyticsEngineService {
 
     return snapshots.map((s) => ({
       date: (s.snapshotDate as Date).toISOString(),
-      value: (s as any)[metric] ?? 0,
+      value: (s as Record<string, unknown>)[metric] ?? 0,
     }));
   }
 
