@@ -90,6 +90,6 @@ Every Antigravity-owned promotion under `LC-D33` is bound in `constitution/ABSOR
 |---|---|---|---|
 | Baseline Library (`LC-LIBRARY-v1`) | `[PROVEN]` | **`1,945 / 1,945` (`100.0%`)** (`ABSORBED=1294`, `LINEAGE=647`, `DUPLICATE=4`, `DRAFTED=0`) | `constitution/ABSORPTION-LEDGER.jsonl` |
 | Intercepted Post-Cutoff Deltas (`.md`/`.docx`/`.txt`/etc.) | `[PROVEN]` | **`175 / 175` closed** (`0` pending interception queue) | `constitution/DELTA-QUEUE.jsonl` |
-| Owner Decisions (`decisions/*OWNER-DECISION*.json`) | `[LC]` | Synced through **`LC-D69`** (`57` post-`LC-D16` decisions live-synced in `C02.2`) | `decisions/` + `C02.2` |
+| Owner Decisions (`decisions/*OWNER-DECISION*.json`) | `[LC]` | Synced through **`LC-D70`** (`58` post-`LC-D16` decisions live-synced in `C02.2`) | `decisions/` + `C02.2` |
 | Workforce Atlas Live State (`ATLAS-STATE.json`) | `[PROVEN]` | `v1 717/2,211` (`32.4288%`) · **`depth 41/2,211` (`1.8544%`)** · `0` frozen | `state/ATLAS-STATE.json` + `C07.1` |
 <!-- LC-LIVE:END:CURRENCY-TELEMETRY -->

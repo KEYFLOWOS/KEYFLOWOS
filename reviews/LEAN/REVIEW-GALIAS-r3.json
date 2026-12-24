@@ -1,0 +1,828 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/reviewer-galias-r3",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewedUtc": "2026-12-23",
+ "payload": {
+  "file": "GALIAS-MAP-r3.json",
+  "sha256": "c71457e5e772a3a9cdace975606d20a105dcd03d57e21d4befde1e3eceac7434"
+ },
+ "mapSha256": "c71457e5e772a3a9cdace975606d20a105dcd03d57e21d4befde1e3eceac7434",
+ "queuePatch": {
+  "file": "QUEUE-R3.patch",
+  "sha256": "f88cdb1a1bf8b9462403fd861187e3c24dea12c0bed14cc896b42e6edf11b094",
+  "queueFile": "scope/CL-GLOBAL-TITLES-D69-r3.json",
+  "queueSha256": "8a21abbff12f6650b1a0093f8f90ac9308bb531d280199d1236599b852912b7c",
+  "baseCommit": "8f8990b",
+  "mechanics": "PASS"
+ },
+ "delta": {
+  "priorReview": {
+   "file": "REVIEW-GALIAS-r2.json",
+   "sha256": "fc829e14657bc069930b36e0face7772dd6b522cdc2dc22428eb8e584f9cc904",
+   "result": "HOLD"
+  },
+  "r1DefectsStillKept": 0,
+  "r2DefectsStillKept": 0
+ },
+ "result": "HOLD",
+ "verdict": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "[SWEEP:title-does-not-establish-anchor] Fresh sample of 84: 4 defects (limit 2). Two are contradicted by O*NET titles (Solar photovoltaic designer, Cargo tally clerk); two rest on the r2 when-in-doubt standard (Drainage worker, Franchise operator). Overrides 28: 0 defects.",
+   "fix": "Drop the 4, sweep the kept TITLE_ONLY labels for both patterns (O*NET title or head phrase under another code, incl. abbreviations; unqualified worker/operator/officer titles), regenerate map and queue, re-review."
+  },
+  {
+   "severity": "backlog",
+   "text": "QUEUE-R3.patch does not apply to current HEAD 01e7339 (constitution/INGESTION-STATE.json); it applies to 8f8990b.",
+   "fix": "Regenerate on the current head before committing."
+  },
+  {
+   "severity": "backlog",
+   "text": "Furniture maker: O*NET lists the exact title only under 51-2099.00 and 51-7021.00, not anchor 51-7011.00 (kept by CROSS override).",
+   "fix": "Re-check the override."
+  },
+  {
+   "severity": "backlog",
+   "text": "Weaker fits, not counted: Valuation officer, Land registry officer, Exam administrator, Marina attendant, Cold chain coordinator.",
+   "fix": "Re-check in the sweep."
+  },
+  {
+   "severity": "backlog",
+   "text": "Virtual event technician drop looks conservative (audio and video technician work).",
+   "fix": "May return."
+  }
+ ],
+ "sampled": [
+  {
+   "label": "Actor",
+   "onetCode": "27-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Building maintenance electrician",
+   "onetCode": "47-2111.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Charity fundraising officer",
+   "onetCode": "13-1131.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Climate risk analyst",
+   "onetCode": "13-2054.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Community kitchen worker",
+   "onetCode": "35-2021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Conversational interface designer",
+   "onetCode": "15-1255.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Customs and excise collector",
+   "onetCode": "13-2081.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "District heating engineer",
+   "onetCode": "17-2141.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Fibre optic installer",
+   "onetCode": "49-9052.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Fishing vessel skipper",
+   "onetCode": "53-5021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Foreign exchange teller",
+   "onetCode": "43-3071.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Glass furnace operator",
+   "onetCode": "51-9051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Health insurance underwriter",
+   "onetCode": "13-2053.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Insurance fraud analyst",
+   "onetCode": "13-2099.04",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Insurance premium auditor",
+   "onetCode": "13-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Kindergarten teacher",
+   "onetCode": "25-2012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "LNG terminal operator",
+   "onetCode": "51-8092.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Management accountant",
+   "onetCode": "13-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Manufacturing test engineer",
+   "onetCode": "17-2112.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Marina attendant",
+   "onetCode": "53-6031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Physicist",
+   "onetCode": "19-2012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Policy processing clerk",
+   "onetCode": "43-9041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Primary school teacher",
+   "onetCode": "25-2021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Rail conductor",
+   "onetCode": "53-4031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Reinsurance underwriter",
+   "onetCode": "13-2053.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Road traffic enforcement officer",
+   "onetCode": "33-3051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Robotic process automation developer",
+   "onetCode": "15-1252.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "School IT technician",
+   "onetCode": "15-1232.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Snow cone vendor",
+   "onetCode": "41-9091.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Sports event coordinator",
+   "onetCode": "13-1121.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Sports grounds manager",
+   "onetCode": "37-1012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Steelpan performer",
+   "onetCode": "27-2042.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Supermarket shelf stocker",
+   "onetCode": "53-7065.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Theatre director",
+   "onetCode": "27-2012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Theatre nurse",
+   "onetCode": "29-1141.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Ambulance driver",
+   "onetCode": "53-3011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Actuarial analyst",
+   "onetCode": "15-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Aircraft avionics technician",
+   "onetCode": "49-2091.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Composer",
+   "onetCode": "27-2041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Computer repair technician",
+   "onetCode": "49-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Database developer",
+   "onetCode": "15-1243.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Driving instructor",
+   "onetCode": "25-3021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Embalmer",
+   "onetCode": "39-4011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Freight forwarder",
+   "onetCode": "43-5011.01",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Import agent",
+   "onetCode": "13-1041.08",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Nail technician",
+   "onetCode": "39-5092.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Optical engineer",
+   "onetCode": "17-2199.07",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Order picker",
+   "onetCode": "53-7065.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Pastry cook",
+   "onetCode": "51-3011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Pathologist",
+   "onetCode": "29-1222.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Photonics engineer",
+   "onetCode": "17-2199.07",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Police officer",
+   "onetCode": "33-3051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Radiation therapist",
+   "onetCode": "29-1124.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Semiconductor technician",
+   "onetCode": "51-9141.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Visual merchandiser",
+   "onetCode": "27-1026.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Warehouse worker",
+   "onetCode": "53-7062.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Operating theatre technician",
+   "onetCode": "29-2055.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Substance use counsellor",
+   "onetCode": "21-1011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Banana plantation worker",
+   "onetCode": "45-2092.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Cardiac physiologist",
+   "onetCode": "29-2031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Cargo tally clerk",
+   "onetCode": "43-5011.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Clinical trial data manager",
+   "onetCode": "15-2051.02",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Cold chain coordinator",
+   "onetCode": "13-1081.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Customs documentation specialist",
+   "onetCode": "43-5011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Delivery rider",
+   "onetCode": "43-5021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Drainage worker",
+   "onetCode": "47-2151.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Environmental impact assessor",
+   "onetCode": "19-2041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Exam administrator",
+   "onetCode": "43-9061.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Franchise operator",
+   "onetCode": "11-1021.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Independent taxi operator",
+   "onetCode": "53-3054.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Insurance account executive",
+   "onetCode": "41-3021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Land registry officer",
+   "onetCode": "43-4031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Legislative drafter",
+   "onetCode": "23-1011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Pension administration officer",
+   "onetCode": "13-1141.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Power line worker",
+   "onetCode": "49-9051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Recreation programme leader",
+   "onetCode": "39-9032.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Restorative justice facilitator",
+   "onetCode": "23-1022.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Soca artist",
+   "onetCode": "27-2042.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Solar photovoltaic designer",
+   "onetCode": "17-2071.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Stage rigging technician",
+   "onetCode": "49-9096.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Tyre repairer",
+   "onetCode": "49-3093.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "User experience writer",
+   "onetCode": "27-3042.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Valuation officer",
+   "onetCode": "13-2023.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Village craft producer",
+   "onetCode": "27-1012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Academic adviser",
+   "onetCode": "21-1012.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Academic department chair",
+   "onetCode": "11-9033.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Academic department head",
+   "onetCode": "11-9033.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Agricultural technical aide",
+   "onetCode": "19-4012.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Aviation safety inspector",
+   "onetCode": "53-6051.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Bank reconciliation officer",
+   "onetCode": "43-3031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Business process analyst",
+   "onetCode": "13-1111.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Cashier",
+   "onetCode": "41-2011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Cinematographer",
+   "onetCode": "27-4031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Claims assessor",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Claims handler",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Claims settlement officer",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Credit risk modeller",
+   "onetCode": "13-2054.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Financial planning adviser",
+   "onetCode": "13-2052.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Foreign exchange trader",
+   "onetCode": "41-3031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Furniture maker",
+   "onetCode": "51-7011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Internal controls analyst",
+   "onetCode": "13-2011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Medical device salesperson",
+   "onetCode": "41-4011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Produce grader",
+   "onetCode": "45-2041.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "School principal",
+   "onetCode": "11-9032.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Search engine optimization specialist",
+   "onetCode": "13-1161.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Solicitor",
+   "onetCode": "23-1011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Stock replenishment assistant",
+   "onetCode": "53-7065.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Storage administrator",
+   "onetCode": "15-1244.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Structural engineer",
+   "onetCode": "17-2051.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Subrogation specialist",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "University provost",
+   "onetCode": "11-9033.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Utility meter reader",
+   "onetCode": "43-5041.00",
+   "set": "override",
+   "result": "OK"
+  }
+ ],
+ "defects": [
+  {
+   "label": "Solar photovoltaic designer",
+   "globalId": "PW-DISC-886e4a40895d94c5",
+   "onetCode": "17-2071.00",
+   "foundIn": "fresh stratified",
+   "problem": "O*NET 31.0 job_titles lists \"Solar PV Designer (Solar Photovoltaic Designer)\" only under 17-2199.11 Solar Energy Systems Engineers, not 17-2071.00 (CROSS rule missed the PV abbreviation).",
+   "action": "drop"
+  },
+  {
+   "label": "Cargo tally clerk",
+   "globalId": "PW-DISC-75e96f2cbbdb99e7",
+   "onetCode": "43-5011.00",
+   "foundIn": "fresh stratified",
+   "problem": "Counts and checks cargo: O*NET lists Tally Clerk and Cargo Checker under 43-5111.00, not 43-5011.00 Cargo and Freight Agents (who route shipments).",
+   "action": "drop"
+  },
+  {
+   "label": "Drainage worker",
+   "globalId": "PW-DISC-3a5aa3f9b83aff20",
+   "onetCode": "47-2151.00",
+   "foundIn": "fresh stratified",
+   "problem": "Title alone does not establish pipelaying: also drain and sewer clearing (47-4071.00) and channel or road drainage maintenance (r2 standard: when in doubt, drop).",
+   "action": "drop"
+  },
+  {
+   "label": "Franchise operator",
+   "globalId": "PW-DISC-95e92b9f7ff40dd8",
+   "onetCode": "11-1021.00",
+   "foundIn": "fresh stratified",
+   "problem": "Title gives no industry or level; often a single-outlet owner doing front-line and industry-specific management, not 11-1021.00 (r2 standard: when in doubt, drop).",
+   "action": "drop"
+  }
+ ],
+ "dropSpotCheck": [
+  {
+   "label": "Disability employment adviser",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Network operations centre technician",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Livestream producer",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Festival producer",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "DJ",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Crop protection technician",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "School attendance officer",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Virtual event technician",
+   "result": "CONSERVATIVE_may_return"
+  },
+  {
+   "label": "Battery storage technician",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Aquaculture feed technician",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Aquaculture technician",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Aquaculture hatchery technician",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Farm labourer",
+   "result": "DROP_OK"
+  }
+ ],
+ "checks": [
+  "map and PROPOSE_NEEDS_DOSSIER.csv rebuilt byte-identical from a clone at 8f8990b (r1 rebuilt first)",
+  "queue r3 and the edited tool, test and enforcement files regenerated identically by make_queue_r3.py",
+  "patch applies to 8f8990b; tools/prepush.sh PREPUSH_OK",
+  "ATLAS-STATE differs only in queueAliasLabels 452->315 and queueNeedsDossierLabels 20->157",
+  "probe: 137/137 dropped pass lane_check and global_lean_errors as dossiers and are refused as alias (GALIAS_NEEDS_DOSSIER x137); 315/315 kept are refused a dossier and all record as aliases in a test ledger",
+  "84 fresh labels do not overlap r1/r2 samples; no r1/r2 defect is still kept"
+ ],
+ "notes": "Title-only judgements. Nothing committed or recorded in the source repository."
+}

@@ -155,7 +155,7 @@ class ExclusionGate(unittest.TestCase):
         self.assertTrue(errs(out, "LC_D69C_EXCLUSIONS_ALTERED"), out)
 
     def test_global_lean_counts_as_global(self):
-        q = load(os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r1.json"))
+        q = load(os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r5.json"))
         gid = q["labels"][0]["id"]
         rc, out, s = self.box.record({"workerName": "Claude", "timestampUtc": TS, "recorderSession": "S-rec",
                                       "leanCertified": [self.box.lean_entry(gid)]})
@@ -233,7 +233,7 @@ class GlobalLabelCheck(unittest.TestCase):
         self.assertTrue(any(p.startswith("LC_D69A_ANCHORS") for p in lean_check.problems(payload(anchorOnetCodes=None))))
 
 
-QUEUE = os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r1.json")
+QUEUE = os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r5.json")
 PILOT = {"Med Domain", "CHS (Caribbean Hearing Solutions)", "Continental HVAC", "Medicine, doctor and dental offices"}
 
 
@@ -251,10 +251,10 @@ class GlobalQueue(unittest.TestCase):
         src = load(os.path.join(ROOT, "research", "RP-DOSSIER-PURPOSE", "globals.json"))
         self.assertEqual(sorted(q), sorted(g["id"] for g in src))
         self.assertEqual((len(queue_labels(method="ALIAS")), len(queue_labels(needsDossier=True)),
-                          len(queue_labels(method="NEEDS_REVIEW"))), (452, 20, 1))
+                          len(queue_labels(method="NEEDS_REVIEW"))), (261, 211, 1))
         s = load(os.path.join(ROOT, "state", "ATLAS-STATE.json"))
         g = s["v1_globalAliasCovered"]
-        self.assertEqual((g["queueAliasLabels"], g["queueNeedsDossierLabels"], g["queueNeedsReviewLabels"]), (452, 20, 1))
+        self.assertEqual((g["queueAliasLabels"], g["queueNeedsDossierLabels"], g["queueNeedsReviewLabels"]), (261, 211, 1))
 
     def test_recordable_aliases_have_certified_anchors(self):
         """Review r1 minor: Plastic surgeon (anchor 29-1249.00, only LC-D66a alias-covered) is held for review, not
@@ -275,6 +275,30 @@ class GlobalQueue(unittest.TestCase):
         for group in (queue_labels(needsDossier=True), queue_labels(needsDossier=False, countsInV1AtScoping=False)):
             flags = [bool(PILOT & set(x["sectors"])) for x in group]
             self.assertEqual(flags, sorted(flags, reverse=True), "pilot-sector labels come first")
+
+    def test_alias_refused_only_on_needs_dossier(self):
+        """Queue r5 (review r2 minor): aliasRefused on an ALIAS row, or without an LC-D69g reason, is refused."""
+        t = tempfile.mkdtemp()
+        try:
+            for mut in ("alias_row", "no_reason"):
+                q = load(QUEUE)
+                if mut == "alias_row":
+                    x = next(y for y in q["labels"] if y["method"] == "ALIAS")
+                    x["aliasRefused"] = {"decision": "LC-D69g", "reason": "x"}
+                else:
+                    x = next(y for y in q["labels"] if "aliasRefused" in y)
+                    x["aliasRefused"]["reason"] = " "
+                p = os.path.join(t, "Q.json")
+                with open(p, "w") as f:
+                    json.dump(q, f)
+                old, lane_check.GLOBAL_QUEUE = lane_check.GLOBAL_QUEUE, p
+                try:
+                    got = lane_check.check_global_queue()
+                    self.assertTrue(any(e.startswith(("GLOBAL_QUEUE_ALIAS_REFUSED", "GLOBAL_QUEUE_METHOD")) for e in got), (mut, got[:3]))
+                finally:
+                    lane_check.GLOBAL_QUEUE = old
+        finally:
+            shutil.rmtree(t)
 
     def test_queue_altered_fails_check(self):
         t = tempfile.mkdtemp()
@@ -331,7 +355,7 @@ class GBox(Box):
                ts=TS, status="REVIEWED", queue_sha=None, worker="Claude", model="claude-sonnet-5-5"):
         self.n += 1
         m = {"schema": atlas_state.GALIAS_MAP_SCHEMA, "ownerDecision": "LC-D69g", "status": status, "authorSession": author,
-             "queueFile": "scope/CL-GLOBAL-TITLES-D69-r1.json", "queueSha256": queue_sha or atlas_state.LC_D69G_QUEUE_SHA256,
+             "queueFile": "scope/CL-GLOBAL-TITLES-D69-r5.json", "queueSha256": queue_sha or atlas_state.LC_D69G_QUEUE_SHA256,
              "aliases": [{"globalId": g, "onetCode": c, "canonicalLedger": cl} for g, c, cl in (map_labels or labels)]}
         mraw = (json.dumps(m, indent=1) + "\n").encode()
         mf = f"scope/TEST-GALIAS-MAP-{self.n}.json"
@@ -432,7 +456,7 @@ class GlobalAlias(unittest.TestCase):
         self.refused("GALIAS_NOT_RECORDABLE", [(x["id"], x["anchorOnetCodes"][0], "CL-ALIAS-20261222-A567-r1.json")])
 
     def test_queue_altered_records_nothing(self):
-        with open(self.box.p("scope", "CL-GLOBAL-TITLES-D69-r1.json"), "a") as f:
+        with open(self.box.p("scope", "CL-GLOBAL-TITLES-D69-r5.json"), "a") as f:
             f.write(" ")
         self.refused("GALIAS_QUEUE_ALTERED", [self.row(self.al[0])])
 

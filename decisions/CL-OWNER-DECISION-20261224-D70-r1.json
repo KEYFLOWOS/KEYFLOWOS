@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "alias": "LC-D70",
+ "decisionId": "CL-OWNER-DECISION-20261224-D70-r1",
+ "timestampUtc": "2026-12-24T23:30:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run); both answers were given by the owner live in that session",
+ "channel": "live, in the Claude lane conversation",
+ "ownerAnswers": [
+  {
+   "time": "2026-12-24 (live, America/Port_of_Spain)",
+   "question": "My mistake: the CHS batch (medical equipment repairers + audiologists) needed 7 review rounds, but our rules allow 5 unless you approve more (LC-D50c). I should have asked you before round 6. Both reviewers have now passed it. Do you approve rounds 6 and 7 for this batch so it can be recorded?",
+   "verbatim": "Approve rounds 6–7 (Recommended)"
+  },
+  {
+   "time": "2026-12-24 (live, America/Port_of_Spain)",
+   "question": "Separate: the alias map. OK to record 261 global titles as aliases and 191 as needing full dossiers (you'd confirmed 263/189; the reviewer dropped 2 more)?",
+   "verbatim": "Yes, record 261/191 (Recommended)"
+  }
+ ],
+ "decisions": {
+  "LC-D70a": "LC-D50c owner approval for review rounds 6 and 7 of depth batch D307 (CL-ONET-20261223-D307-r8 and -r9; 49-9062.00, 29-1181.00). A D307 ledger entry with reviewRound 6 or 7 cites ownerDecision CL-OWNER-DECISION-20261224-D70-r1 (tools/atlas_state.py LC_D38_OWNER_DECISION_MISSING otherwise). No other batch gets rounds beyond 5 from this decision.",
+  "LC-D70b": "LC-D69g confirmation of the final global-title alias split: 261 labels recordable as aliases and 191 moved to NEEDS_DOSSIER (queue scope/CL-GLOBAL-TITLES-D69-r5.json, 261/211/1), after four alias review rounds (REVIEW-GALIAS-r1..r4)."
+ },
+ "notChanged": [
+  "Every LC-D36 two-key, attack and recording rule",
+  "The round-5 limit for every other batch (LC-D50c)",
+  "LC-D69a-g except the alias counts confirmed in LC-D70b"
+ ],
+ "workerName": "Claude"
+}

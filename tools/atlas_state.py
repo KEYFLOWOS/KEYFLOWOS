@@ -21,7 +21,7 @@ Ledger kinds, told apart by their "schema" field:
   alias recording (LC-D66a)      aliasCovered {mapFile, mapSha256, review, codes[]}: a code from scope/ONET-NOTASK-CODES-31.json
       counts in aliasCoveredIds / v1_aliasCovered (never in lean or depth) while its canonical stays lean- or depth-certified.
   global-label aliases (LC-D69g) globalAliasCovered {mapFile, mapSha256, review, labels[]}: a global label (PW-DISC id) of the
-      pinned queue scope/CL-GLOBAL-TITLES-D69-r1.json with method ALIAS counts once in globalAliasCoveredIds /
+      pinned queue scope/CL-GLOBAL-TITLES-D69-r5.json with method ALIAS counts once in globalAliasCoveredIds /
       v1_globalAliasCovered (never in breadth, lean, depth or v1_aliasCovered) while its anchor O*NET code stays breadth-,
       lean- or depth-certified.
   paired names (LC-D68b)         a register name counts in v2 when breadth-admitted (old rule), else when its code is in
@@ -629,8 +629,8 @@ def alias_holding(alias, lean, depth):
 # LC-D69g (owner 2026-12-23 live, "Count as aliases"): a global label that equals or narrows an already-certified O*NET
 # code is counted as an alias, separately (v1_globalAliasCovered), like the LC-D66a aliases; a dossier only where the
 # title has duties of its own (needsDossier in the queue). The queue is pinned here.
-LC_D69G_QUEUE = ("scope", "CL-GLOBAL-TITLES-D69-r1.json")
-LC_D69G_QUEUE_SHA256 = "d350403d461ee4f2375862b8a134fb9158208d8f0ef1e091cc40871e48f61a52"
+LC_D69G_QUEUE = ("scope", "CL-GLOBAL-TITLES-D69-r5.json")
+LC_D69G_QUEUE_SHA256 = "d339353aa071d60b732b7d0092429dd4fcd9c406123cf635f9473a59d1a750fa"
 GALIAS_MAP_SCHEMA = "peopleworks.atlas.global-label-alias-map.v1"
 
 

@@ -1,0 +1,1161 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/reviewer-galias",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewedUtc": "2026-12-23",
+ "payload": {
+  "file": "GALIAS-MAP-r1.json",
+  "sha256": "1c9a823c8cfb9b238b029695a5c3b2ac83e39c0c2840e49edd458676d4985f61"
+ },
+ "mapSha256": "1c9a823c8cfb9b238b029695a5c3b2ac83e39c0c2840e49edd458676d4985f61",
+ "result": "HOLD",
+ "verdict": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Stratified 64: 6 defects (limit 2). Borderline 46: 33 defects. Full-list title scan: 14 more.",
+   "fix": "Drop the 53 labels in defects[], then re-review the new bytes, including a fresh check of labels outside this sample."
+  },
+  {
+   "severity": "major",
+   "text": "Dropped and proposed-out labels are needsDossier=false in the pinned queue, so tools/atlas_state.py global_lean_errors (LC_D69G_GLOBAL_IS_ALIAS) refuses them a dossier. They would be neither aliased nor dossier-eligible.",
+   "fix": "Needs an owner ruling or a new pinned queue; the map revision alone cannot move them to dossiers."
+  },
+  {
+   "severity": "info",
+   "text": "Re-anchoring is not offered: GALIAS_NOT_ANCHOR requires the queue anchor, so every defect action is drop.",
+   "fix": "None in the map."
+  }
+ ],
+ "sampled": [
+  {
+   "label": "Furniture maker",
+   "onetCode": "51-7011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Aviation safety inspector",
+   "onetCode": "53-6051.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Physical education teacher",
+   "onetCode": "25-2031.00",
+   "set": "stratified",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Search engine optimization specialist",
+   "onetCode": "13-1161.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Teaching assistant",
+   "onetCode": "25-9042.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Diagnostic medical sonographer",
+   "onetCode": "29-2032.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Firefighter",
+   "onetCode": "33-2011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Leather goods repairer",
+   "onetCode": "51-6041.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Patient transport attendant",
+   "onetCode": "31-1132.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Weaving machine operator",
+   "onetCode": "51-6063.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Cocoa farmer",
+   "onetCode": "11-9013.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Coconut grower",
+   "onetCode": "11-9013.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Coconut vendor",
+   "onetCode": "41-9091.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "English as a second language teacher",
+   "onetCode": "25-3011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Fibre optic splicer",
+   "onetCode": "49-9052.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Fruit and vegetable market vendor",
+   "onetCode": "41-9091.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Insurance loss adjuster",
+   "onetCode": "13-1031.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Low-code developer",
+   "onetCode": "15-1252.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Medical underwriter",
+   "onetCode": "13-2053.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Palliative care nurse",
+   "onetCode": "29-1141.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Religious minister",
+   "onetCode": "21-2011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Seaweed farmer",
+   "onetCode": "11-9013.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Smallholder farmer",
+   "onetCode": "11-9013.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Building inspector",
+   "onetCode": "47-4011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Dental technician",
+   "onetCode": "51-9081.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Excavator operator",
+   "onetCode": "47-5022.00",
+   "set": "stratified",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Machine assembler",
+   "onetCode": "51-2031.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Rolling mill operator",
+   "onetCode": "51-4023.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Veterinary technician",
+   "onetCode": "29-2056.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Adjunct lecturer",
+   "onetCode": "25-1011.00",
+   "set": "stratified",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Business process analyst",
+   "onetCode": "13-1111.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Cybersecurity analyst",
+   "onetCode": "15-1212.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Demolition worker",
+   "onetCode": "47-2061.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Drama teacher",
+   "onetCode": "25-1121.00",
+   "set": "stratified",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Emergency medical technician",
+   "onetCode": "29-2042.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Gastroenterologist",
+   "onetCode": "29-1216.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Glazier",
+   "onetCode": "47-2121.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Histotechnologist",
+   "onetCode": "29-2011.04",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Land surveyor",
+   "onetCode": "17-1022.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Personal trainer",
+   "onetCode": "39-9031.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Systems administrator",
+   "onetCode": "15-1244.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Television producer",
+   "onetCode": "27-2012.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Construction labourer",
+   "onetCode": "47-2061.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Customs and excise guard",
+   "onetCode": "33-3051.04",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Gas compression operator",
+   "onetCode": "53-7071.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Instrumentation calibrator",
+   "onetCode": "17-3028.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Paediatrician",
+   "onetCode": "29-1221.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Textile dyeing technician",
+   "onetCode": "51-6061.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Airworthiness engineer",
+   "onetCode": "17-2011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Battery storage technician",
+   "onetCode": "49-2094.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Claims handler",
+   "onetCode": "13-1031.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Costume maker",
+   "onetCode": "51-6052.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Credit union officer",
+   "onetCode": "13-2072.00",
+   "set": "stratified",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Forest fire lookout",
+   "onetCode": "33-2022.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Itinerant trader",
+   "onetCode": "41-9091.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Nature reserve manager",
+   "onetCode": "19-1031.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Property conveyancing assistant",
+   "onetCode": "23-2011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Religious officiant",
+   "onetCode": "21-2011.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Renewable energy operations technician",
+   "onetCode": "51-8013.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Research ethics coordinator",
+   "onetCode": "13-1041.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Safeguarding officer",
+   "onetCode": "21-1021.00",
+   "set": "stratified",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Slaughterhouse worker",
+   "onetCode": "51-3023.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Spacecraft integration technician",
+   "onetCode": "17-3021.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "Storage administrator",
+   "onetCode": "15-1244.00",
+   "set": "stratified",
+   "result": "OK"
+  },
+  {
+   "label": "AI evaluation specialist",
+   "onetCode": "15-1253.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "AI operations specialist",
+   "onetCode": "15-1244.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Battery recycling technician",
+   "onetCode": "47-4041.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Bioprocess technician",
+   "onetCode": "51-9011.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Branch operations officer",
+   "onetCode": "43-1011.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Building conservation craftsperson",
+   "onetCode": "47-2022.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Cash management specialist",
+   "onetCode": "13-2051.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Chief actuary",
+   "onetCode": "15-2011.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Clinical perfusionist",
+   "onetCode": "29-2031.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Community arts coordinator",
+   "onetCode": "11-9151.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Community manager",
+   "onetCode": "11-2032.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Community outreach worker",
+   "onetCode": "21-1094.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Dairy processing technician",
+   "onetCode": "51-3092.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Data centre facilities engineer",
+   "onetCode": "11-3013.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Dental therapist",
+   "onetCode": "29-1021.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Destination management specialist",
+   "onetCode": "13-1121.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Drilling fluids technician",
+   "onetCode": "19-4043.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Educational accessibility specialist",
+   "onetCode": "25-9031.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Founder",
+   "onetCode": "11-1011.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Geographic information systems developer",
+   "onetCode": "15-1299.02",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Haematologist",
+   "onetCode": "29-1216.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Immigration case officer",
+   "onetCode": "13-1041.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Laboratory quality manager",
+   "onetCode": "11-9121.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Learning management system administrator",
+   "onetCode": "15-1244.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Learning support specialist",
+   "onetCode": "25-3041.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Legal aid officer",
+   "onetCode": "23-2011.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Meat vendor",
+   "onetCode": "51-3021.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Mobile phone repairer",
+   "onetCode": "49-2011.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Mortuary assistant",
+   "onetCode": "39-4021.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Municipal administrator",
+   "onetCode": "11-3012.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Paper mill operator",
+   "onetCode": "51-9196.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Parliamentary researcher",
+   "onetCode": "19-3094.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Patient access officer",
+   "onetCode": "43-4171.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Payment operations analyst",
+   "onetCode": "43-3031.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Process server",
+   "onetCode": "43-5021.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Product manager",
+   "onetCode": "11-2021.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Refugee resettlement worker",
+   "onetCode": "21-1021.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Reinsurance technician",
+   "onetCode": "43-9041.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Retail category manager",
+   "onetCode": "13-1022.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Roti vendor",
+   "onetCode": "35-2015.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Solar farm operations technician",
+   "onetCode": "47-2231.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Sommelier",
+   "onetCode": "35-3031.00",
+   "set": "borderline",
+   "result": "OK"
+  },
+  {
+   "label": "Tour excursion operator",
+   "onetCode": "39-7011.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Trade finance officer",
+   "onetCode": "13-2051.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Vocational qualifications verifier",
+   "onetCode": "13-1151.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Wholesale trader",
+   "onetCode": "41-4012.00",
+   "set": "borderline",
+   "result": "DEFECT"
+  }
+ ],
+ "defects": [
+  {
+   "label": "Physical education teacher",
+   "globalId": "PW-DISC-6f245adca35ec9c1",
+   "onetCode": "25-2031.00",
+   "foundIn": "stratified",
+   "problem": "PE is taught at every school level and postsecondary (O*NET lists it under 25-1193, 25-2012/2021/2022/2031); broader than Secondary School Teachers.",
+   "action": "drop"
+  },
+  {
+   "label": "Adjunct lecturer",
+   "globalId": "PW-DISC-6e64e38edc472fef",
+   "onetCode": "25-1011.00",
+   "foundIn": "stratified",
+   "problem": "Any discipline; anchor is Business Teachers only.",
+   "action": "drop"
+  },
+  {
+   "label": "Drama teacher",
+   "globalId": "PW-DISC-61e4f9b147e5ab6c",
+   "onetCode": "25-1121.00",
+   "foundIn": "stratified",
+   "problem": "Typically school or private teaching (O*NET also 25-3021); anchor is postsecondary only.",
+   "action": "drop"
+  },
+  {
+   "label": "Excavator operator",
+   "globalId": "PW-DISC-80e1999a9b38bcf1",
+   "onetCode": "47-5022.00",
+   "foundIn": "stratified",
+   "problem": "Usually construction work (47-2073); anchor is surface mining only. Marked exact.",
+   "action": "drop"
+  },
+  {
+   "label": "Credit union officer",
+   "globalId": "PW-DISC-3d3616b894ae0cf5",
+   "onetCode": "13-2072.00",
+   "foundIn": "stratified",
+   "problem": "Too ambiguous: a general credit union role (member services, operations, management), not only lending.",
+   "action": "drop"
+  },
+  {
+   "label": "Safeguarding officer",
+   "globalId": "PW-DISC-7db4e1328285db9b",
+   "onetCode": "21-1021.00",
+   "foundIn": "stratified",
+   "problem": "Policy, referral and training role covering children or adults; not child/family social work.",
+   "action": "drop"
+  },
+  {
+   "label": "AI evaluation specialist",
+   "globalId": "PW-DISC-472de1493fc9f9ed",
+   "onetCode": "15-1253.00",
+   "foundIn": "borderline",
+   "problem": "Model output evaluation and benchmarking; not clearly software QA.",
+   "action": "drop"
+  },
+  {
+   "label": "AI operations specialist",
+   "globalId": "PW-DISC-60ecc50303e7391a",
+   "onetCode": "15-1244.00",
+   "foundIn": "borderline",
+   "problem": "Ambiguous (MLOps or AI tool operations); not systems administration.",
+   "action": "drop"
+  },
+  {
+   "label": "Battery recycling technician",
+   "globalId": "PW-DISC-41b756d351e78267",
+   "onetCode": "47-4041.00",
+   "foundIn": "borderline",
+   "problem": "Plant dismantling and processing, not hazardous-materials remediation.",
+   "action": "drop"
+  },
+  {
+   "label": "Bioprocess technician",
+   "globalId": "PW-DISC-7314a954196a2974",
+   "onetCode": "51-9011.00",
+   "foundIn": "borderline",
+   "problem": "O*NET places Bioprocess Associate under 19-4021; broader than chemical equipment operation.",
+   "action": "drop"
+  },
+  {
+   "label": "Building conservation craftsperson",
+   "globalId": "PW-DISC-810dd67b51706dc3",
+   "onetCode": "47-2022.00",
+   "foundIn": "borderline",
+   "problem": "Spans timber, lime, plaster; broader than Stonemasons.",
+   "action": "drop"
+  },
+  {
+   "label": "Cash management specialist",
+   "globalId": "PW-DISC-5df5a972128e915d",
+   "onetCode": "13-2051.00",
+   "foundIn": "borderline",
+   "problem": "Treasury or bank cash services; ambiguous, not investment analysis (O*NET Cash Manager is 11-3031).",
+   "action": "drop"
+  },
+  {
+   "label": "Community arts coordinator",
+   "globalId": "PW-DISC-9c93f19b3ca9f267",
+   "onetCode": "11-9151.00",
+   "foundIn": "borderline",
+   "problem": "Arts programming, not a social service program; same reason Community garden coordinator was proposed out.",
+   "action": "drop"
+  },
+  {
+   "label": "Community manager",
+   "globalId": "PW-DISC-562b5755a009d385",
+   "onetCode": "11-2032.00",
+   "foundIn": "borderline",
+   "problem": "Ambiguous: online, property (11-9141) or PR (11-2032/2033).",
+   "action": "drop"
+  },
+  {
+   "label": "Community outreach worker",
+   "globalId": "PW-DISC-758d1690f5485e65",
+   "onetCode": "21-1094.00",
+   "foundIn": "borderline",
+   "problem": "Outreach need not be health work; broader than Community Health Workers.",
+   "action": "drop"
+  },
+  {
+   "label": "Dairy processing technician",
+   "globalId": "PW-DISC-6e2216765f9915d2",
+   "onetCode": "51-3092.00",
+   "foundIn": "borderline",
+   "problem": "Plant equipment or lab technician (O*NET 51-9012, 19-4012/4013); not batchmaking.",
+   "action": "drop"
+  },
+  {
+   "label": "Data centre facilities engineer",
+   "globalId": "PW-DISC-5317df9c3b7c9e85",
+   "onetCode": "11-3013.00",
+   "foundIn": "borderline",
+   "problem": "Hands-on critical power and cooling engineering; not facilities management.",
+   "action": "drop"
+  },
+  {
+   "label": "Dental therapist",
+   "globalId": "PW-DISC-4978726ccd44a4d1",
+   "onetCode": "29-1021.00",
+   "foundIn": "borderline",
+   "problem": "Separate mid-level clinical profession; not a kind of general dentist.",
+   "action": "drop"
+  },
+  {
+   "label": "Destination management specialist",
+   "globalId": "PW-DISC-5bb7a2fcd0a46a86",
+   "onetCode": "13-1121.00",
+   "foundIn": "borderline",
+   "problem": "Ambiguous: destination marketing organisation or destination management company.",
+   "action": "drop"
+  },
+  {
+   "label": "Educational accessibility specialist",
+   "globalId": "PW-DISC-3f8a8ae943bd7f54",
+   "onetCode": "25-9031.00",
+   "foundIn": "borderline",
+   "problem": "Often accommodations and disability support; outside instructional coordination.",
+   "action": "drop"
+  },
+  {
+   "label": "Founder",
+   "globalId": "PW-DISC-59458508a0827cff",
+   "onetCode": "11-1011.00",
+   "foundIn": "borderline",
+   "problem": "A company relationship, not an occupation; broader than Chief Executives.",
+   "action": "drop"
+  },
+  {
+   "label": "Laboratory quality manager",
+   "globalId": "PW-DISC-9a9cc45ff7af5b00",
+   "onetCode": "11-9121.00",
+   "foundIn": "borderline",
+   "problem": "Quality management (O*NET Quality Manager 11-3051/.01), not natural sciences management.",
+   "action": "drop"
+  },
+  {
+   "label": "Learning management system administrator",
+   "globalId": "PW-DISC-7e5f7a7de31efb35",
+   "onetCode": "15-1244.00",
+   "foundIn": "borderline",
+   "problem": "Application administration; same reason CRM administrator was proposed out.",
+   "action": "drop"
+  },
+  {
+   "label": "Learning support specialist",
+   "globalId": "PW-DISC-9b5629b02256fa1c",
+   "onetCode": "25-3041.00",
+   "foundIn": "borderline",
+   "problem": "Special-needs support (O*NET Learning Support Teacher 25-205x), not tutoring.",
+   "action": "drop"
+  },
+  {
+   "label": "Legal aid officer",
+   "globalId": "PW-DISC-613c1ab10b04010d",
+   "onetCode": "23-2011.00",
+   "foundIn": "borderline",
+   "problem": "May be intake, eligibility or lawyer work; ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Meat vendor",
+   "globalId": "PW-DISC-422cce243a02f086",
+   "onetCode": "51-3021.00",
+   "foundIn": "borderline",
+   "problem": "Selling, not necessarily cutting.",
+   "action": "drop"
+  },
+  {
+   "label": "Mobile phone repairer",
+   "globalId": "PW-DISC-7292c7de8686f4ec",
+   "onetCode": "49-2011.00",
+   "foundIn": "borderline",
+   "problem": "Anchor covers computers, ATMs and office machines, not phones.",
+   "action": "drop"
+  },
+  {
+   "label": "Mortuary assistant",
+   "globalId": "PW-DISC-7dc0a3a88be4b4e9",
+   "onetCode": "39-4021.00",
+   "foundIn": "borderline",
+   "problem": "Includes morgue/autopsy assistance (O*NET 31-9092, 31-9099); outside Funeral Attendants.",
+   "action": "drop"
+  },
+  {
+   "label": "Municipal administrator",
+   "globalId": "PW-DISC-9c6a1f47bf0fd27b",
+   "onetCode": "11-3012.00",
+   "foundIn": "borderline",
+   "problem": "Ranges from clerk to city manager.",
+   "action": "drop"
+  },
+  {
+   "label": "Patient access officer",
+   "globalId": "PW-DISC-9a5ddf451d364207",
+   "onetCode": "43-4171.00",
+   "foundIn": "borderline",
+   "problem": "Registration and insurance verification (O*NET 29-2099.08, 43-3011), not reception. Pilot sector.",
+   "action": "drop"
+  },
+  {
+   "label": "Payment operations analyst",
+   "globalId": "PW-DISC-759cbd717402978b",
+   "onetCode": "43-3031.00",
+   "foundIn": "borderline",
+   "problem": "Payments analysis and exceptions; outside bookkeeping clerk.",
+   "action": "drop"
+  },
+  {
+   "label": "Process server",
+   "globalId": "PW-DISC-3ae6bf5afd2b1e6c",
+   "onetCode": "43-5021.00",
+   "foundIn": "borderline",
+   "problem": "O*NET lists it under 43-4031 and 43-9061, not the anchor.",
+   "action": "drop"
+  },
+  {
+   "label": "Refugee resettlement worker",
+   "globalId": "PW-DISC-99b3db3fe7537707",
+   "onetCode": "21-1021.00",
+   "foundIn": "borderline",
+   "problem": "Serves adults and households; not child/family/school social work.",
+   "action": "drop"
+  },
+  {
+   "label": "Retail category manager",
+   "globalId": "PW-DISC-8d78490be07e6fb8",
+   "onetCode": "13-1022.00",
+   "foundIn": "borderline",
+   "problem": "Category strategy and pricing (O*NET Category Manager is 11-2021); broader than buying.",
+   "action": "drop"
+  },
+  {
+   "label": "Roti vendor",
+   "globalId": "PW-DISC-6b60acf286cb272d",
+   "onetCode": "35-2015.00",
+   "foundIn": "borderline",
+   "problem": "Vendor who sells and may cook; ambiguous against short-order cook or street vendor.",
+   "action": "drop"
+  },
+  {
+   "label": "Tour excursion operator",
+   "globalId": "PW-DISC-56f4e1e53515ebca",
+   "onetCode": "39-7011.00",
+   "foundIn": "borderline",
+   "problem": "Runs a tour business (O*NET Tour Operator is 39-7012); not guiding.",
+   "action": "drop"
+  },
+  {
+   "label": "Trade finance officer",
+   "globalId": "PW-DISC-3fcfaaea6f6bf4e8",
+   "onetCode": "13-2051.00",
+   "foundIn": "borderline",
+   "problem": "Letters of credit and documentation; not investment analysis.",
+   "action": "drop"
+  },
+  {
+   "label": "Vocational qualifications verifier",
+   "globalId": "PW-DISC-8a65c0ff6c93d79b",
+   "onetCode": "13-1151.00",
+   "foundIn": "borderline",
+   "problem": "Assessment quality assurance; same reason Apprenticeship assessor was proposed out.",
+   "action": "drop"
+  },
+  {
+   "label": "Wholesale trader",
+   "globalId": "PW-DISC-614af9f934d6d699",
+   "onetCode": "41-4012.00",
+   "foundIn": "borderline",
+   "problem": "Trades on own account (O*NET Merchant is 13-1022); not a sales representative.",
+   "action": "drop"
+  },
+  {
+   "label": "Art teacher",
+   "globalId": "PW-DISC-516c8e109728ab6a",
+   "onetCode": "25-2031.00",
+   "foundIn": "full-list scan",
+   "problem": "Taught at all levels (O*NET 25-2012/2021/2022/2031/3021); broader than secondary.",
+   "action": "drop"
+  },
+  {
+   "label": "Music teacher",
+   "globalId": "PW-DISC-92776c8a55fde17b",
+   "onetCode": "25-2031.00",
+   "foundIn": "full-list scan",
+   "problem": "Taught at all levels (O*NET 25-2021/2022/2031/3021); broader than secondary.",
+   "action": "drop"
+  },
+  {
+   "label": "Senior teacher",
+   "globalId": "PW-DISC-774ff4312a85eaf1",
+   "onetCode": "25-2031.00",
+   "foundIn": "full-list scan",
+   "problem": "A seniority grade at any school level; broader than secondary.",
+   "action": "drop"
+  },
+  {
+   "label": "Accounting teacher",
+   "globalId": "PW-DISC-5f61a35301dc8fc6",
+   "onetCode": "25-1011.00",
+   "foundIn": "full-list scan",
+   "problem": "Secondary or postsecondary (O*NET 25-1011, 25-1194, 25-2031).",
+   "action": "drop"
+  },
+  {
+   "label": "Branch manager",
+   "globalId": "PW-DISC-5b8e37d748fcd10b",
+   "onetCode": "11-3031.00",
+   "foundIn": "full-list scan",
+   "problem": "Any branch business (O*NET 11-3031 and 41-1011); ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Driller",
+   "globalId": "PW-DISC-5cf30a5e7cd99d76",
+   "onetCode": "47-5012.00",
+   "foundIn": "full-list scan",
+   "problem": "Oil and gas, blasting, mining or machine drilling (O*NET 6 codes); ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Painter",
+   "globalId": "PW-DISC-7175d41e052114d7",
+   "onetCode": "47-2141.00",
+   "foundIn": "full-list scan",
+   "problem": "Artist, construction or production painter (O*NET 4 codes); ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Furnace operator",
+   "globalId": "PW-DISC-5f2d0c8752904088",
+   "onetCode": "51-4051.00",
+   "foundIn": "full-list scan",
+   "problem": "Metal, glass, food or kiln furnaces (O*NET 5 codes); ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Control room operator",
+   "globalId": "PW-DISC-93b127ce727293af",
+   "onetCode": "51-8013.00",
+   "foundIn": "full-list scan",
+   "problem": "Used across power, chemical, broadcast and other sites (O*NET 6 codes); ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Process engineer",
+   "globalId": "PW-DISC-700cdff237581baf",
+   "onetCode": "17-2112.00",
+   "foundIn": "full-list scan",
+   "problem": "Chemical, industrial, materials and others (O*NET 17-2041, 17-2112 etc.); ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Drone operator",
+   "globalId": "PW-DISC-79c071a1ea8dfe43",
+   "onetCode": "19-4099.03",
+   "foundIn": "full-list scan",
+   "problem": "Photography, survey, delivery or agriculture (O*NET also 17-3024, 27-4031); broader than remote sensing.",
+   "action": "drop"
+  },
+  {
+   "label": "Sports analyst",
+   "globalId": "PW-DISC-7ff8c6557a465df4",
+   "onetCode": "27-3023.00",
+   "foundIn": "full-list scan",
+   "problem": "Media commentator or performance data analyst; ambiguous.",
+   "action": "drop"
+  },
+  {
+   "label": "Content creator",
+   "globalId": "PW-DISC-62d7b4a953bddc24",
+   "onetCode": "27-3043.00",
+   "foundIn": "full-list scan",
+   "problem": "Mostly video/social work (O*NET also 15-1255.01, 27-4032); ambiguous against Writers and Authors.",
+   "action": "drop"
+  },
+  {
+   "label": "Optical retail assistant",
+   "globalId": "PW-DISC-556d4b6db58b86b7",
+   "onetCode": "29-2081.00",
+   "foundIn": "full-list scan",
+   "problem": "Shop assistant, not a licensed dispensing optician.",
+   "action": "drop"
+  }
+ ],
+ "proposedOutSpotCheck": [
+  {
+   "label": "Telecommunications provisioning specialist",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Renewable energy project developer",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Data annotator",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Crematorium operator",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Admissions officer",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Sales operations analyst",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Additive manufacturing technician",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Customer relationship management administrator",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Prop maker",
+   "result": "CONFIRMED_NOT_ALIAS"
+  },
+  {
+   "label": "Waste transfer station operator",
+   "result": "CONFIRMED_NOT_ALIAS"
+  }
+ ],
+ "notes": "Rebuilt with python3 -I from a fresh clone at 7c3ddf2 and the pinned O*NET 31.0 (zip 55033fc6...): map and CSV byte-identical. Labels are title-only, so judgements rest on plain meaning. Outside the 64 and 46, labels got a title scan with targeted O*NET lookups, not a per-label verification. Not re-checked: canonicalLedger mechanics beyond the deterministic rebuild. Non-blocking: Furniture maker is marked exact but is narrower; Teaching assistant also covers special education and postsecondary; Product manager is ambiguous for software (O*NET supports the anchor). The brief names alternate_titles; O*NET 31.0 provides job_titles.csv, which was used."
+}

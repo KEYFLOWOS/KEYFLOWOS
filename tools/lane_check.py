@@ -71,7 +71,7 @@ def check_alloc(a):
 
 
 # LC-D69a (owner 2026-12-23 live): global job titles (PW-DISC ids) Claude may write lean dossiers for.
-GLOBAL_QUEUE = os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r1.json")
+GLOBAL_QUEUE = os.path.join(ROOT, "scope", "CL-GLOBAL-TITLES-D69-r5.json")
 
 
 def global_queue_labels():
@@ -117,6 +117,13 @@ def check_global_queue():
                 p.append(f"GLOBAL_QUEUE_SOURCE_DIFFERS {i}: title, anchorOnetCodes or semanticRelation differ from globals.json")
             review = want == "ALIAS" and x.get("method") == "NEEDS_REVIEW" and x.get("recordable") is False \
                 and str(x.get("reviewNote") or "").strip()  # LC-D69 review r1: an alias whose anchor holds no certificate
+            ar = x.get("aliasRefused") if isinstance(x.get("aliasRefused"), dict) else {}
+            refused = want == "ALIAS" and x.get("method") == "NEEDS_DOSSIER" and ar.get("decision") == "LC-D69g" \
+                and str(ar.get("reason") or "").strip()  # queue r5: an exact/narrower title with duties of its own
+            if refused:
+                want = "NEEDS_DOSSIER"
+            if "aliasRefused" in x and not refused:  # queue r5 (review r2 minor): aliasRefused only on a NEEDS_DOSSIER row with an LC-D69g reason
+                p.append(f"GLOBAL_QUEUE_ALIAS_REFUSED {i}: aliasRefused needs method NEEDS_DOSSIER, an exact/narrower source relation, decision LC-D69g and a reason")
             if (x.get("method") != want and not review) or x.get("needsDossier") is not (want == "NEEDS_DOSSIER"):
                 p.append(f"GLOBAL_QUEUE_METHOD {i}: {rel} is {want} (needsDossier {want == 'NEEDS_DOSSIER'})")
         an = x.get("anchorOnetCodes") or []

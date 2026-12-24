@@ -1,0 +1,398 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/reviewer-galias-r4",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewedUtc": "2026-12-23",
+ "payload": {
+  "file": "GALIAS-MAP-r4.json",
+  "sha256": "9bf13846f0632b2575965565d891620fb3c30fe10fba97dc130743776f97b2b1"
+ },
+ "mapSha256": "9bf13846f0632b2575965565d891620fb3c30fe10fba97dc130743776f97b2b1",
+ "queuePatch": {
+  "file": "QUEUE-R4.patch",
+  "sha256": "0c3a8f2c0b10adec8630a0abe674eccd21721082c4d9696eeba5ae5cd8903011",
+  "queueFile": "scope/CL-GLOBAL-TITLES-D69-r4.json",
+  "queueSha256": "41e31b293c273bbf4baacaa7a5723fe8667c616126f1427fd52fad6c8be8b196",
+  "baseCommit": "7338abb",
+  "mechanics": "PASS"
+ },
+ "delta": {
+  "priorReview": {
+   "file": "REVIEW-GALIAS-r3.json",
+   "sha256": "2d4b60cfde7818921e3dd4e3d2c2a3569473c5573d1782cf68eaf0414dd945ca",
+   "result": "HOLD"
+  },
+  "r3DefectsStillKept": 0
+ },
+ "result": "PASS",
+ "verdict": "PASS",
+ "findings": [
+  {
+   "severity": "backlog",
+   "text": "2 defects in 55 (limit 2): Transport planner (wrong anchor), Greenhouse grower (ambiguous). One spelling-variant sweep of all 263 kept found only Transport planner, so no SWEEP.",
+   "fix": "Recommended: drop both before recording, with a delta check. That changes the owner-confirmed 263/189 (to 261/191), so re-confirm."
+  },
+  {
+   "severity": "backlog",
+   "text": "Only 55 kept labels were in no earlier sample, so all 55 were judged instead of a stratified 60.",
+   "fix": "None."
+  }
+ ],
+ "sampled": [
+  {
+   "label": "Marine refrigeration technician",
+   "onetCode": "49-9021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Medical equipment technician",
+   "onetCode": "49-9062.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Accounts payable clerk",
+   "onetCode": "43-3031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Commercial insurance broker",
+   "onetCode": "41-3021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Loan collections specialist",
+   "onetCode": "43-3011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Software release manager",
+   "onetCode": "15-1299.09",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Insurance customer service representative",
+   "onetCode": "43-9041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Insurance compliance specialist",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Telecommunications technician",
+   "onetCode": "49-2022.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Motor insurance underwriter",
+   "onetCode": "13-2053.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Customer support agent",
+   "onetCode": "43-4051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Retail store supervisor",
+   "onetCode": "41-1011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Supermarket department manager",
+   "onetCode": "41-1011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Locksmith apprentice",
+   "onetCode": "49-9094.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Fleet manager",
+   "onetCode": "11-3071.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Contracts administrator",
+   "onetCode": "13-1023.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Childminder",
+   "onetCode": "39-9011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Marine claims adjuster",
+   "onetCode": "13-1031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Greenhouse grower",
+   "onetCode": "11-9013.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Driving examiner",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Labour inspector",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Trade compliance analyst",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Inspector of weights and measures",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Oncologist",
+   "onetCode": "29-1216.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Public information officer",
+   "onetCode": "27-3031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Elder care assistant",
+   "onetCode": "31-1122.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "SaaS support specialist",
+   "onetCode": "15-1232.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Family support worker",
+   "onetCode": "21-1021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Steelpan tuner",
+   "onetCode": "49-9063.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Power plant maintenance mechanic",
+   "onetCode": "49-9041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Theatre set carpenter",
+   "onetCode": "47-2031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Arborist",
+   "onetCode": "37-3013.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Forester",
+   "onetCode": "19-1032.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Domestic violence advocate",
+   "onetCode": "21-1093.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Academic skills tutor",
+   "onetCode": "25-3041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "UI designer",
+   "onetCode": "15-1255.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Transport planner",
+   "onetCode": "19-3051.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Hydrologist",
+   "onetCode": "19-2043.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Electronics repair technician",
+   "onetCode": "49-2094.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Animal control officer",
+   "onetCode": "33-9011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Site engineer",
+   "onetCode": "17-2051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Sports field maintenance worker",
+   "onetCode": "37-3011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Dive instructor",
+   "onetCode": "25-3021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Biogas technician",
+   "onetCode": "51-8099.01",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Bindery worker",
+   "onetCode": "51-5113.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Agronomist",
+   "onetCode": "19-1013.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Fisheries observer",
+   "onetCode": "19-4021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Land survey technician",
+   "onetCode": "17-3031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Botanist",
+   "onetCode": "19-1029.04",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Biosafety officer",
+   "onetCode": "19-5011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Occupational safety inspector",
+   "onetCode": "19-5011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Toolmaker",
+   "onetCode": "51-4111.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Well integrity engineer",
+   "onetCode": "17-2171.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Political scientist",
+   "onetCode": "19-3094.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Brick kiln operator",
+   "onetCode": "51-9051.00",
+   "set": "fresh",
+   "result": "OK"
+  }
+ ],
+ "defects": [
+  {
+   "label": "Greenhouse grower",
+   "globalId": "PW-DISC-72f597141fe5a629",
+   "onetCode": "11-9013.00",
+   "foundIn": "fresh census",
+   "problem": "Ambiguous: O*NET lists 'Grower' under both 11-9013.00 (manager) and 45-2092.00 (greenhouse farmworker, reported title); the title does not settle the level.",
+   "action": "drop"
+  },
+  {
+   "label": "Transport planner",
+   "globalId": "PW-DISC-5c456522e6aa9eb1",
+   "onetCode": "19-3051.00",
+   "foundIn": "fresh census",
+   "problem": "Wrong anchor: O*NET 31.0 has its own occupation 19-3099.01 Transportation Planners; anchored to 19-3051.00 Urban and Regional Planners (the UK spelling 'Transport' slipped past the title rules).",
+   "action": "drop"
+  }
+ ],
+ "checks": [
+  "map, DELTA-r4.csv and PROPOSE_NEEDS_DOSSIER.csv rebuilt byte-identical from a fresh clone at 7338abb",
+  "QUEUE-R4.patch applies to 7338abb; regenerated queue sha256 matches; tools/prepush.sh PREPUSH_OK",
+  "ATLAS-STATE differs from HEAD only in queueAliasLabels 452->263 and queueNeedsDossierLabels 20->209",
+  "none of the 4 r3 defects, nor Furniture maker, is still kept"
+ ],
+ "notes": "Title-only judgements. Nothing committed or recorded in the source repository."
+}

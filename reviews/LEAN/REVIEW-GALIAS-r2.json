@@ -1,0 +1,837 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_2179b654-96f1-5ca7-a189-8420e08c4bfb/reviewer-galias",
+ "reviewerModel": "claude-sonnet-5-6",
+ "reviewedUtc": "2026-12-23",
+ "payload": {
+  "file": "GALIAS-MAP-r2.json",
+  "sha256": "c735164af518c835a2f0413e21c56d8b30cbcd8ff9a3918b0de1460e1ac79a01"
+ },
+ "mapSha256": "c735164af518c835a2f0413e21c56d8b30cbcd8ff9a3918b0de1460e1ac79a01",
+ "queuePatch": {
+  "file": "QUEUE-R2.patch",
+  "sha256": "2c2f4a639f96218bca740f612997ec7a00b9f52aa06952aa72501a0f47c732af",
+  "queueFile": "scope/CL-GLOBAL-TITLES-D69-r2.json",
+  "queueSha256": "88820ce7944a675903a7b02140a44f5816aa2da41bb48d109ac3158d064c5f2d",
+  "baseCommit": "8f8990b",
+  "mechanics": "PASS"
+ },
+ "delta": {
+  "priorReview": {
+   "file": "REVIEW-GALIAS-r1.json",
+   "sha256": "9c0586d362c57ad0e69abff706e3cf0b31bda6556e3c18c41bb2689790d64cac",
+   "result": "HOLD"
+  },
+  "r1DefectsStillKept": 0,
+  "r1AuthorProposedStillKept": 0,
+  "keptEntriesNewOrChangedVsR1": 0
+ },
+ "result": "HOLD",
+ "verdict": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Fresh sample of 84: 4 defects (limit 2). Overrides 30: 1 defect.",
+   "fix": "Drop the 5 labels in defects[], regenerate map and queue (new pin), re-review."
+  },
+  {
+   "severity": "major",
+   "text": "The patch takes needs-dossier from 20 to 145. The recorded decision CL-OWNER-DECISION-20261223-D69-r1 (LC-D69a/g) names queue r1, 452 recordable aliases and 20 needs-dossier labels as the only global labels admitted for a dossier; the patch does not amend it and no newer owner decision is on the branch.",
+   "fix": "Get the owner to confirm the widened dossier set, and record it, before committing the patch."
+  },
+  {
+   "severity": "minor",
+   "text": "Some r2 rule drops have no duties of their own yet become dossier-eligible (e.g. Funeral director, Seamstress). The Network operations centre technician drop cites LEVEL_UP although its anchor is not a manager or director code.",
+   "fix": "Re-check these in the next revision; correct the reason text."
+  },
+  {
+   "severity": "minor",
+   "text": "lane_check accepts any non-empty aliasRefused reason with decision LC-D69g, and ignores aliasRefused on a method ALIAS row. The queue sha256 pin is the only control.",
+   "fix": "Refuse aliasRefused on any method other than NEEDS_DOSSIER."
+  },
+  {
+   "severity": "info",
+   "text": "REVIEW_GUIDE.md states a limit of 1 fresh-sample defect and 0 override defects; the review request states 2. HOLD under either.",
+   "fix": "Align the guide."
+  }
+ ],
+ "sampled": [
+  {
+   "label": "Air traffic controller",
+   "onetCode": "53-2021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Aviation insurance underwriter",
+   "onetCode": "13-2053.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Bookstore manager",
+   "onetCode": "41-1011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Constituency office assistant",
+   "onetCode": "43-6014.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Distance learning tutor",
+   "onetCode": "25-3041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Domestic cleaner",
+   "onetCode": "37-2012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Electricity system operator",
+   "onetCode": "51-8012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Festival producer",
+   "onetCode": "27-2012.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Floral designer",
+   "onetCode": "27-1023.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Geophysicist",
+   "onetCode": "19-2042.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Language tutor",
+   "onetCode": "25-3041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Last-mile delivery planner",
+   "onetCode": "13-1081.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Livestream producer",
+   "onetCode": "27-2012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Motor damage appraiser",
+   "onetCode": "13-1032.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Municipal licensing officer",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Pension fund investment analyst",
+   "onetCode": "13-2051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Property leasing agent",
+   "onetCode": "41-9022.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Research software engineer",
+   "onetCode": "15-1252.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Retail pharmacy assistant",
+   "onetCode": "31-9095.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Seafood department supervisor",
+   "onetCode": "41-1011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Space systems engineer",
+   "onetCode": "17-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Sports scout",
+   "onetCode": "27-2022.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Survey field interviewer",
+   "onetCode": "43-4111.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Treasury dealer",
+   "onetCode": "41-3031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Veterinarian",
+   "onetCode": "29-1131.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Water meter technician",
+   "onetCode": "49-9012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Workplace trainer",
+   "onetCode": "13-1151.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Casting director",
+   "onetCode": "27-2012.04",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Database administrator",
+   "onetCode": "15-1242.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Security architect",
+   "onetCode": "15-1299.05",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Cardiologist",
+   "onetCode": "29-1212.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "DJ",
+   "onetCode": "27-3011.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Demand planner",
+   "onetCode": "13-1081.02",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Entomologist",
+   "onetCode": "19-1029.04",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Fish hatchery manager",
+   "onetCode": "11-9013.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Geotechnical engineer",
+   "onetCode": "17-2051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Job coach",
+   "onetCode": "21-1015.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Mail carrier",
+   "onetCode": "43-5052.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Medical receptionist",
+   "onetCode": "43-6013.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Personal care attendant",
+   "onetCode": "31-1122.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Pest control technician",
+   "onetCode": "37-2021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Playwright",
+   "onetCode": "27-3043.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Restaurant manager",
+   "onetCode": "11-9051.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Seed technician",
+   "onetCode": "19-4012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Singer",
+   "onetCode": "27-2042.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Traffic engineer",
+   "onetCode": "17-2051.01",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Vice principal",
+   "onetCode": "11-9032.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Biomedical laboratory scientist",
+   "onetCode": "29-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Border services officer",
+   "onetCode": "33-3051.04",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Equal opportunity investigator",
+   "onetCode": "13-1041.03",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Hydropower technician",
+   "onetCode": "51-8013.04",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Special education assistant",
+   "onetCode": "25-9043.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "API integration specialist",
+   "onetCode": "15-1252.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Anti-money laundering analyst",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Aquaculture hatchery technician",
+   "onetCode": "45-2093.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Aquaculture technician",
+   "onetCode": "45-2093.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Artisanal fisher",
+   "onetCode": "45-3031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Building caretaker",
+   "onetCode": "37-2011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Custody officer",
+   "onetCode": "33-3012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "E-commerce fulfilment coordinator",
+   "onetCode": "13-1081.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Education inspector",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Education quality assurance officer",
+   "onetCode": "13-1041.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Employee benefits broker",
+   "onetCode": "41-3021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Energy efficiency assessor",
+   "onetCode": "47-4011.01",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Farm labourer",
+   "onetCode": "45-2092.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Festival logistics coordinator",
+   "onetCode": "13-1121.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Film colourist",
+   "onetCode": "27-4032.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Food microbiologist",
+   "onetCode": "19-1012.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Foster care coordinator",
+   "onetCode": "21-1021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Guest relations officer",
+   "onetCode": "43-4081.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Handyperson",
+   "onetCode": "49-9071.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "IT service desk manager",
+   "onetCode": "11-3021.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Import compliance specialist",
+   "onetCode": "13-1041.08",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Marketplace seller",
+   "onetCode": "13-1199.06",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Meat processing worker",
+   "onetCode": "51-3023.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Occupational health and safety adviser",
+   "onetCode": "19-5011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Public works supervisor",
+   "onetCode": "47-1011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Radio presenter",
+   "onetCode": "27-3011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Rail driver",
+   "onetCode": "53-4011.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "School attendance officer",
+   "onetCode": "21-1021.00",
+   "set": "fresh",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Steelpan instrument repairer",
+   "onetCode": "49-9063.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Underwater inspection technician",
+   "onetCode": "49-9092.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Virtual assistant",
+   "onetCode": "43-6014.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Water distribution technician",
+   "onetCode": "51-8031.00",
+   "set": "fresh",
+   "result": "OK"
+  },
+  {
+   "label": "Academic adviser",
+   "onetCode": "21-1012.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Academic department chair",
+   "onetCode": "11-9033.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Academic department head",
+   "onetCode": "11-9033.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Agricultural technical aide",
+   "onetCode": "19-4012.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Aviation safety inspector",
+   "onetCode": "53-6051.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Bank reconciliation officer",
+   "onetCode": "43-3031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Battery storage technician",
+   "onetCode": "49-2094.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Business process analyst",
+   "onetCode": "13-1111.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Cashier",
+   "onetCode": "41-2011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Claims assessor",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Claims handler",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Claims settlement officer",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Credit risk modeller",
+   "onetCode": "13-2054.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Crop protection technician",
+   "onetCode": "37-3012.00",
+   "set": "override",
+   "result": "DEFECT"
+  },
+  {
+   "label": "Disability employment adviser",
+   "onetCode": "21-1015.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Financial planning adviser",
+   "onetCode": "13-2052.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Foreign exchange trader",
+   "onetCode": "41-3031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Furniture maker",
+   "onetCode": "51-7011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Internal controls analyst",
+   "onetCode": "13-2011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Medical device salesperson",
+   "onetCode": "41-4011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Produce grader",
+   "onetCode": "45-2041.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "School principal",
+   "onetCode": "11-9032.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Search engine optimization specialist",
+   "onetCode": "13-1161.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Solicitor",
+   "onetCode": "23-1011.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Stock replenishment assistant",
+   "onetCode": "53-7065.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Storage administrator",
+   "onetCode": "15-1244.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Structural engineer",
+   "onetCode": "17-2051.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Subrogation specialist",
+   "onetCode": "13-1031.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "University provost",
+   "onetCode": "11-9033.00",
+   "set": "override",
+   "result": "OK"
+  },
+  {
+   "label": "Utility meter reader",
+   "onetCode": "43-5041.00",
+   "set": "override",
+   "result": "OK"
+  }
+ ],
+ "defects": [
+  {
+   "label": "DJ",
+   "globalId": "PW-DISC-9cde7dd490c4fc16",
+   "onetCode": "27-3011.00",
+   "foundIn": "fresh stratified",
+   "problem": "Plain DJ is a club or event disc jockey: O*NET 27-2091.00 Disc Jockeys, Except Radio; anchor is broadcast announcers and radio DJs.",
+   "action": "drop"
+  },
+  {
+   "label": "Farm labourer",
+   "globalId": "PW-DISC-719a5876e792f3aa",
+   "onetCode": "45-2092.00",
+   "foundIn": "fresh stratified",
+   "problem": "Farm labour covers crops and livestock (O*NET Farm Laborer under 45-2092 and 45-2093); anchor is crop, nursery and greenhouse only.",
+   "action": "drop"
+  },
+  {
+   "label": "School attendance officer",
+   "globalId": "PW-DISC-7b708002edd2bec9",
+   "onetCode": "21-1021.00",
+   "foundIn": "fresh stratified",
+   "problem": "Attendance enforcement role (O*NET Attendance Officer is 13-1199/21-1092); not child, family and school social work.",
+   "action": "drop"
+  },
+  {
+   "label": "Festival producer",
+   "globalId": "PW-DISC-9554f19c85028e41",
+   "onetCode": "27-2012.00",
+   "foundIn": "fresh stratified",
+   "problem": "Plans and runs a festival (programme, budget, vendors, logistics); not producing or directing stage, TV, radio, film or video productions.",
+   "action": "drop"
+  },
+  {
+   "label": "Crop protection technician",
+   "globalId": "PW-DISC-9a587e90ec052133",
+   "onetCode": "37-3012.00",
+   "foundIn": "override",
+   "problem": "Often agronomic scouting, trials and advice, not only pesticide application; title alone does not establish the pesticide-handler anchor.",
+   "action": "drop"
+  }
+ ],
+ "dropSpotCheck": [
+  {
+   "label": "Funeral director",
+   "result": "LIKELY_ALIAS_may_return"
+  },
+  {
+   "label": "Seamstress",
+   "result": "LIKELY_ALIAS_may_return"
+  },
+  {
+   "label": "Teaching assistant",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Nurse educator",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Reinsurance technician",
+   "result": "CONSERVATIVE_was_OK_in_r1"
+  },
+  {
+   "label": "Network operations centre technician",
+   "result": "DROP_OK_reason_wrong"
+  },
+  {
+   "label": "Academic programme coordinator",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Product manager",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Investment operations analyst",
+   "result": "DROP_OK"
+  },
+  {
+   "label": "Monitoring and evaluation specialist",
+   "result": "DROP_OK"
+  }
+ ],
+ "checks": [
+  "map and CSV rebuilt byte-identical from a pristine clone (r1 rebuilt byte-identical first)",
+  "queue r2 and the 4 edited source/decision-enforcement files regenerated identically by make_queue_r2.py",
+  "patch applies to 8f8990b; tools/prepush.sh PREPUSH_OK",
+  "ATLAS-STATE differs only in queueAliasLabels 452->327 and queueNeedsDossierLabels 20->145",
+  "queue rows change only method, needsDossier, aliasRefused, priorityRank; ALIAS ids equal map ids",
+  "probe in a scratch copy: 125/125 dropped labels pass lane_check dossier payload and are refused as alias (GALIAS_NEEDS_DOSSIER x125); 327/327 kept are refused a dossier and all record as aliases in a test ledger; one dropped label lean-certifies at replay, one kept label is refused (LC_D69G_GLOBAL_IS_ALIAS)"
+ ],
+ "notes": "Title-only judgements. Nothing committed or recorded in the source repository."
+}
