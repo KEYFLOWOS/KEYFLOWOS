@@ -6,11 +6,31 @@ import {
   NormalizedError,
 } from './channel-adapter.interface';
 
+export interface MetaAdapterConnection {
+  token?: string | null;
+}
+
+export interface MetaAdapterDestination {
+  platform?: string | null;
+  platformId?: string | null;
+  destinationMeta?: unknown;
+}
+
+interface MetaGraphResponse extends Record<string, unknown> {
+  id?: string;
+  post_id?: string;
+  error?: { message?: string };
+}
+
 export class MetaAdapter implements ChannelAdapter {
   readonly provider = 'META';
 
-  async publish(connection: any, destination: any, payload: PublishPayload): Promise<PublishResponse> {
-    const platform = destination.platform;
+  async publish(
+    connection: MetaAdapterConnection,
+    destination: MetaAdapterDestination,
+    payload: PublishPayload,
+  ): Promise<PublishResponse> {
+    const platform = destination.platform ?? '';
     const meta = (destination?.destinationMeta ?? {}) as { accessToken?: string };
     const accessToken = meta.accessToken || connection.token;
     const pageId = destination.platformId;
@@ -26,7 +46,7 @@ export class MetaAdapter implements ChannelAdapter {
         return await this.publishToInstagram(pageId, accessToken, payload);
       }
       return { success: false, errorCode: 'UNSUPPORTED_PLATFORM', errorMessage: `Unsupported Meta platform: ${platform}`, isTransient: false };
-    } catch (err: any) {
+    } catch (err: unknown) {
       const normalized = this.normalizeError(err);
       return { success: false, errorCode: normalized.code, errorMessage: normalized.message, isTransient: normalized.isTransient };
     }
@@ -43,7 +63,7 @@ export class MetaAdapter implements ChannelAdapter {
       params.append('message', payload.textBody ?? '');
       params.append('access_token', accessToken);
       const response = await fetch(`https://graph.facebook.com/v19.0/${pageId}/photos`, { method: 'POST', body: params });
-      const data = (await response.json()) as any;
+      const data = (await response.json()) as MetaGraphResponse;
       if (!response.ok) {
         return { success: false, errorCode: 'FB_API_ERROR', errorMessage: data?.error?.message ?? `Facebook error: ${response.status}`, isTransient: response.status >= 500 };
       }
@@ -58,7 +78,7 @@ export class MetaAdapter implements ChannelAdapter {
         params.append('published', 'false');
         params.append('access_token', accessToken);
         const res = await fetch(`https://graph.facebook.com/v19.0/${pageId}/photos`, { method: 'POST', body: params });
-        const d = (await res.json()) as any;
+        const d = (await res.json()) as MetaGraphResponse;
         if (res.ok && d.id) photoIds.push(d.id);
       }
       if (photoIds.length === 0) {
@@ -69,7 +89,7 @@ export class MetaAdapter implements ChannelAdapter {
       feedParams.append('access_token', accessToken);
       photoIds.forEach((pid, i) => feedParams.append(`attached_media[${i}]`, JSON.stringify({ media_fbid: pid })));
       const feedRes = await fetch(`https://graph.facebook.com/v19.0/${pageId}/feed`, { method: 'POST', body: feedParams });
-      const feedData = (await feedRes.json()) as any;
+      const feedData = (await feedRes.json()) as MetaGraphResponse;
       if (!feedRes.ok) {
         return { success: false, errorCode: 'FB_API_ERROR', errorMessage: feedData?.error?.message ?? 'Multi-photo post failed', isTransient: feedRes.status >= 500 };
       }
@@ -81,7 +101,7 @@ export class MetaAdapter implements ChannelAdapter {
     params.append('access_token', accessToken);
     if (payload.mediaUrls && payload.mediaUrls.length > 0) params.append('link', payload.mediaUrls[0]);
     const response = await fetch(`https://graph.facebook.com/v19.0/${pageId}/feed`, { method: 'POST', body: params });
-    const data = (await response.json()) as any;
+    const data = (await response.json()) as MetaGraphResponse;
     if (!response.ok) {
       return { success: false, errorCode: 'FB_API_ERROR', errorMessage: data?.error?.message ?? `Facebook error: ${response.status}`, isTransient: response.status >= 500 };
     }
@@ -98,7 +118,7 @@ export class MetaAdapter implements ChannelAdapter {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ image_url: payload.mediaUrls[0], caption: payload.textBody ?? '', access_token: accessToken }),
     });
-    const containerData = (await containerResponse.json()) as any;
+    const containerData = (await containerResponse.json()) as MetaGraphResponse;
     if (!containerResponse.ok) {
       return { success: false, errorCode: 'IG_CONTAINER_ERROR', errorMessage: containerData?.error?.message ?? `Instagram container error: ${containerResponse.status}`, isTransient: containerResponse.status >= 500 };
     }
@@ -108,7 +128,7 @@ export class MetaAdapter implements ChannelAdapter {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ creation_id: containerData.id, access_token: accessToken }),
     });
-    const publishData = (await publishResponse.json()) as any;
+    const publishData = (await publishResponse.json()) as MetaGraphResponse;
     if (!publishResponse.ok) {
       return { success: false, errorCode: 'IG_PUBLISH_ERROR', errorMessage: publishData?.error?.message ?? `Instagram publish error: ${publishResponse.status}`, isTransient: publishResponse.status >= 500 };
     }
