@@ -1882,20 +1882,20 @@
   {
    "id": "RR-KEY-SAFE-MODE",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
+   "checked_at_main": "c57acd4fca",
+   "checked_on": "2026-12-24",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit a134fd581b): KEY_SAFE_MODE fail-closed mutation gate + apps/server/src/modules/key-autonomy/action-boundary/key-safe-mode.spec.ts (aa8224ffe6)."
+   "note": "Forensically verified on origin/main@c57acd4fca: operator-set KEY_SAFE_MODE fail-closed enforcement with Postgres integration suite merged via PR #1022 (130482403b) and strict tool-loop typing & env cleanup merged via PR #1125 (c57acd4fca)."
   },
   {
    "id": "MEM-CONSOLIDATION-CHECKPOINT",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
+   "checked_at_main": "c57acd4fca",
+   "checked_on": "2026-12-24",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit 794f27e915): Engine E07 memory unification (794f27e915): durable consolidation checkpoint in memory-consolidation.service.ts + p1-memory-e07-unification.spec.ts."
+   "note": "Forensically verified on origin/main@c57acd4fca: durable per-business consolidation checkpoint unit proof merged via PR #1120 (c352ca982d) and typed code hardening merged via PR #1123 (fbcdfe767a)."
   },
   {
    "id": "MEM-HONEST-RETRIEVAL",
@@ -1909,11 +1909,11 @@
   {
    "id": "MEM-TEMPORAL-EMBED-DEDUP",
    "verdict": "VERIFIED",
-   "checked_at_main": "05aa90530",
-   "checked_on": "2026-12-20",
+   "checked_at_main": "c57acd4fca",
+   "checked_on": "2026-12-24",
    "batch": "Post-#762 forensic V1 closure wave (zero-false-green audit)",
    "missing": null,
-   "note": "Forensically verified on origin/main@05aa90530 (commit 794f27e915): Temporal memory embed deduplication in temporal-flow-memory.service.ts + semantic-memory-temporal-dedup.spec.ts."
+   "note": "Forensically verified on origin/main@c57acd4fca: single semantic copy dedup & cleanup CLI with Postgres integration suite merged via PR #974 (ce2ab27fb1) and strict error/typing hardening merged via PR #1124 (431c5b6d7e)."
   },
   {
    "id": "RR-TRIAGE-RISK-FLOOR",

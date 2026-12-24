@@ -2,8 +2,8 @@
  "_generated": {
   "by": "scripts/agent-memory/status.mjs",
   "do_not_edit": "Generated file. Change the inputs and re-run the script.",
-  "main_sha": "eca2e642eb536c52da0e6801f7ac898ba33ca995",
-  "main_commit_date": "2026-12-24T04:53:13Z",
+  "main_sha": "176833a9e16d01a376751bf1bcac0f43a262e42f",
+  "main_commit_date": "2026-12-24T07:34:06Z",
   "inputs": [
    "docs/reconstruction/V1-PLAN-RECUT.json",
    "docs/reconstruction/handoff/V1-STATUS-2026-11-20.json",
@@ -60,9 +60,9 @@
   "points": 570.5,
   "by_status": {
    "done": {
-    "packets": 366,
-    "points": 532.5,
-    "pct_by_points": 93.3
+    "packets": 369,
+    "points": 535.5,
+    "pct_by_points": 93.9
    },
    "in-progress": {
     "packets": 2,
@@ -70,9 +70,9 @@
     "pct_by_points": 0.7
    },
    "todo": {
-    "packets": 28,
-    "points": 34,
-    "pct_by_points": 6
+    "packets": 25,
+    "points": 31,
+    "pct_by_points": 5.4
    }
   },
   "by_step": {
@@ -95,9 +95,9 @@
     "total": 7
    },
    "3": {
-    "done": 137,
+    "done": 138,
     "in-progress": 0,
-    "todo": 12,
+    "todo": 11,
     "total": 149
    },
    "4": {
@@ -107,9 +107,9 @@
     "total": 53
    },
    "5": {
-    "done": 87,
+    "done": 89,
     "in-progress": 0,
-    "todo": 5,
+    "todo": 3,
     "total": 92
    },
    "6": {
@@ -145,31 +145,31 @@
     "total": 255
    },
    "follow-on": {
-    "done": 37,
+    "done": 40,
     "in-progress": 1,
-    "todo": 16,
+    "todo": 13,
     "total": 54
    }
   },
   "by_derivation": {
    "prior-status-file": 31,
    "prior-status-file+moot": 2,
-   "code-commit-subject+verified": 201,
+   "code-commit-subject+verified": 204,
    "recorded-delivery+verified": 10,
    "prior-status-file+wave-2b-commit": 28,
    "compacted-commit": 103,
    "code-commit-one-side+verified": 1,
    "code-commit-subject+verified+journey-red(stale-run)": 1,
    "code-commit-subject+verified+journey-red": 1,
-   "no-evidence": 16,
+   "no-evidence": 13,
    "compacted-tests-only": 2
   },
   "uncertain": [
    "VAT-BASICS"
   ],
-  "todo_with_dependencies_met": 17,
+  "todo_with_dependencies_met": 14,
   "todo_with_dependencies_met_launch": 3,
-  "stalled_ready": 13,
+  "stalled_ready": 11,
   "stalled_ready_launch": 1,
   "rework": {
    "repair_commits": 21,
@@ -387,18 +387,6 @@
    "stalled": false
   },
   {
-   "id": "MEM-CONSOLIDATION-CHECKPOINT",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
    "id": "MEM-HONEST-RETRIEVAL",
    "step": 5,
    "priority": "P2",
@@ -409,18 +397,6 @@
    "unblocks": 0,
    "ready_since": "2026-11-27T03:07:24Z",
    "stalled": true
-  },
-  {
-   "id": "MEM-TEMPORAL-EMBED-DEDUP",
-   "step": 5,
-   "priority": "P2",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": null,
-   "stalled": false
   },
   {
    "id": "RR-LLM-ADMISSION-CONTROL",
@@ -480,18 +456,6 @@
    "on_critical_path": false,
    "unblocks": 0,
    "ready_since": "2026-11-16T21:50:00Z",
-   "stalled": true
-  },
-  {
-   "id": "RR-KEY-SAFE-MODE",
-   "step": 3,
-   "priority": "P3",
-   "size": "S",
-   "lane": "server",
-   "track": "follow-on",
-   "on_critical_path": false,
-   "unblocks": 0,
-   "ready_since": "2026-11-27T22:07:03Z",
    "stalled": true
   },
   {
@@ -5993,10 +5957,12 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "b43aa3a2"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -6006,7 +5972,7 @@
     "FU-MEMORY-COPIES-REWRITE"
    ],
    "title": "One semantic copy per temporal summary; stale duplicates removed by a dry-run-first command",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "MEM-HONEST-RETRIEVAL",
@@ -6036,17 +6002,19 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "f2847b98"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
    },
    "depends_on": [],
    "title": "Consolidation keeps a durable per-business nightly checkpoint, so restarts and replicas do not repeat it",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "MEM-EVAL-SUITE",
@@ -7237,10 +7205,13 @@
    "size": "S",
    "lane": "server",
    "track": "follow-on",
-   "status": "todo",
-   "derived_from": "no-evidence",
+   "status": "done",
+   "derived_from": "code-commit-subject+verified",
    "uncertain": false,
-   "evidence": [],
+   "evidence": [
+    "17ebdd1f",
+    "7302c7c8"
+   ],
    "rework": {
     "repair_commits": 0,
     "post_merge_fixes": 0
@@ -7250,7 +7221,7 @@
     "KEY-CRONS-FLAGS"
    ],
    "title": "KEY_SAFE_MODE: a partial, operator-set safe mode where KEY reads and answers but runs no write and no autonomous action",
-   "deps_met": true
+   "deps_met": null
   },
   {
    "id": "RR-ACTION-UNDERSTANDING-SERVER",
