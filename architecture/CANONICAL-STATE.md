@@ -24,6 +24,7 @@
 | **Living Constitution (`529` Clauses)** | `packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json` | `node --test scripts/ci/constitution-371-enforcement.spec.mjs` |
 | **Computational R&D Atlas (`E01–E10`, `50` Divisions)** | `architecture/rd-atlas/README.md` | `node --test scripts/ci/rd-atlas-integrity.spec.mjs` |
 | **Multi-Lens R&D Corpus (Bio/Physics/20-SWE/ICM/Econ)** | `architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json` | `node --test scripts/ci/rd-atlas-integrity.spec.mjs` |
+| **Ultimate Everyday-Apps Harness & App-Replacement Atlas (`C1–C9`, `UH-01..UH-09`, `33` OSS Repos)** | `architecture/rd-atlas/ULTIMATE-HARNESS-ATLAS.json` + `architecture/rd-atlas/dossiers/RD-DOSSIER-004-ULTIMATE-HARNESS.json` | `node --test scripts/ci/uh01-deterministic-harness.spec.mjs` |
 | **Computational Capability Atlas (`E01–E10`)** | `architecture/cca/CCA-REGISTRY.json` | `node --test scripts/ci/cca-enforcement.spec.mjs` |
 | **Real-World Business Autonomy (`13` Workflows)** | `architecture/benchmark-001/BENCHMARK-001.json` | `node scripts/ci/audit-enforcement-truth.mjs --json` |
 | **De-Monolithization Master Plan (`DM-01..DM-10`)** | `architecture/DEMONOLITHIZATION-PLAN.json` | `gh pr list --state open --limit 100 --json number,title,files` |

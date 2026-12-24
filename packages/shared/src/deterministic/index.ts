@@ -13,3 +13,4 @@ export * from './constitutional-clearance';
 export * from './constitutional-guards';
 export * from './growth-marketing';
 export * from './genesis-mission';
+export * from './financial-ingestion';

@@ -1,0 +1,182 @@
+{
+  "schema": "keyflowos.rd-atlas.ultimate-harness.v1",
+  "version": "1.0.0",
+  "dossierId": "RD-DOSSIER-004-ULTIMATE-HARNESS",
+  "anchorCommit": "2e07801d5",
+  "updatedUtc": "2026-12-22T21:16:00Z",
+  "constitutionalBindings": [
+    "LC-D40a (Deterministic-First, zero LLM for math/totals/routing)",
+    "LC-NO-FALSE-GREEN (T0-T8 honest ladder, live callers + CI gates)",
+    "D-13 (exact integer-cent money)",
+    "D-381 (generic-first, health quarantine, Meet by upload)",
+    "D-384 (zero unapproved outbound customer sends)",
+    "D-388 (zero hardcoded tenant/pilot business names)",
+    "D-403 (zero unapproved dependencies; clean-room MIT/Apache-2.0 adaptation)",
+    "D-414 (#5 persistent worker device sessions, #6 costless continuous expansion)"
+  ],
+  "strategy": {
+    "name": "Two-Zone Sovereignty: Ingest -> Coexist -> Verify Parity -> Graduate -> Replace",
+    "stateMachine": [
+      "INGEST (<60s zero-friction connect: OAuth / WA Coexistence / Email Drop / PWA File Share / File Drop)",
+      "COEXIST (Canonical Entity Resolution C3 + Durable Bi-Directional Sync & Echo Suppression C2)",
+      "PARITY_VERIFIED (Zero unmapped fields + >=14d clean reconciliation & workflow parity)",
+      "GRADUATE (Owner flips Native Primary switch; external app becomes read-only mirror)",
+      "DECOMMISSIONED (Export cryptographic archive + revoke OAuth + cancel external SaaS bill)",
+      "PERMANENT_HARNESS (Sovereign Rails that stay permanently harnessed: WhatsApp/Meta, Email, Banks/Card Rails, Device OS, MCP 2026-07-28)"
+    ],
+    "buildVsBuyDecision": {
+      "chosen": "Native Canonical Ports (C7) + Zero-Friction Capture Trio (C5) + Governed MCP 2026-07-28 Client (C6) + Webhook Studio (C8)",
+      "marginalVendorCostPerTenantUsd": 0,
+      "rejectedCommercialMiddleware": [
+        "Merge.dev / Paragon / Finch / Nango Cloud (recurring $650-$2,000+/mo vendor tax violating D-414 #6, zero Caribbean bank or WhatsApp Coexistence coverage)"
+      ]
+    }
+  },
+  "everydayAppsUniverse": {
+    "universalArchetypes": [
+      { "id": "ARCH-1", "name": "Zero-Friction Capture (No OAuth)", "mechanisms": ["Inbound tenant HMAC email drop", "PWA POST multipart/form-data Share Target + offline queue", "iOS Shortcut bound to WorkerDeviceSession", "WhatsApp Coexistence & voice notes", "Bank/POS CSV/OFX/MT940/camt.053 drop"] },
+      { "id": "ARCH-2", "name": "Official OAuth 2.1 + Delta Push Connectors", "mechanisms": ["Gmail Push/History", "Google Calendar/Contacts/Drive/Sheets", "Microsoft Graph Mail/Calendar/OneDrive/Excel/Teams", "QuickBooks/Xero/Shopify/WooCommerce/Stripe/Square/Loyverse"] },
+      { "id": "ARCH-3", "name": "Governed Universal MCP 2026-07-28 Client", "mechanisms": ["RFC 9728 discovery", "OAuth 2.1 PKCE + RFC 8707 Resource Indicators + RFC 9207 iss validation", "SHA-256 tool-description rug-pull pinning", "Read/Write ActionBoundary split across 94k+ official servers (Notion, Slack, Linear, Jira, Figma, HubSpot, Airtable, GitHub, Asana, Canva)"] },
+      { "id": "ARCH-4", "name": "Open-Protocol Sovereign Adapters", "mechanisms": ["Apple iCloud CalDAV (RFC 4791) & CardDAV (RFC 6352)", "IMAP/SMTP", "ISO 20022 camt.053", "SWIFT MT940", "OFX/QFX", "vCard/iCalendar"] },
+      { "id": "ARCH-5", "name": "Ambient Browser Companion", "mechanisms": ["Minimal-permission Manifest V3 activeTab-only clipper (Chrome/Edge/Brave)", "Zero <all_urls> surveillance", "WorkerDeviceSession rotating device auth"] },
+      { "id": "ARCH-6", "name": "Universal Signed Webhook Studio", "mechanisms": ["Standard Webhooks HMAC-SHA256 + 5m replay window outbound", "Declarative JSONPath inbound catcher (zero eval) for Zapier/Make/n8n/ERPs"] }
+    ],
+    "domains": [
+      { "id": "DOM-01", "name": "Messaging & Everyday Communication", "apps": ["WhatsApp Business (Coexistence)", "Gmail", "Outlook/M365", "Instagram DM", "Facebook Messenger", "Telegram", "SMS", "Slack", "Microsoft Teams"], "zone": "PERMANENT_HARNESS" },
+      { "id": "DOM-02", "name": "Calendars, Contacts & Scheduling", "apps": ["Google Calendar", "Outlook Calendar", "Apple iCloud Calendar/Contacts (CalDAV/CardDAV)", "Google Contacts", "Calendly", "Acuity", "SimplyBook"], "zone": "HYBRID_HARNESS_AND_REPLACE" },
+      { "id": "DOM-03", "name": "Banking, Cards, Cash & Caribbean/Global Payment Rails", "apps": ["Republic Bank", "First Citizens", "Scotiabank", "RBC", "JMMB", "CIBC FCIB", "LINX", "WiPay", "FAC/PowerTranz", "Stripe", "PayPal", "Wise Business", "Payoneer"], "zone": "PERMANENT_HARNESS" },
+      { "id": "DOM-04", "name": "Accounting, Bookkeeping & Tax", "apps": ["QuickBooks Online", "QuickBooks Desktop (IIF/CSV)", "Xero", "Zoho Books", "Sage 50/Peachtree", "Wave", "FreshBooks"], "zone": "HYBRID_HARNESS_AND_REPLACE" },
+      { "id": "DOM-05", "name": "Spreadsheets, Docs & Cloud Drives", "apps": ["Google Drive", "Google Sheets", "Microsoft OneDrive", "SharePoint", "Excel Online", "Dropbox", "Box", "iCloud Drive"], "zone": "PERMANENT_HARNESS" },
+      { "id": "DOM-06", "name": "Commerce, Storefronts & Counter POS", "apps": ["Shopify", "WooCommerce", "Square POS", "Loyverse POS", "Toast/Clover exports", "Instagram/WhatsApp catalog orders"], "zone": "HYBRID_HARNESS_AND_REPLACE" },
+      { "id": "DOM-07", "name": "CRM, Leads, Forms & Marketing", "apps": ["HubSpot", "Pipedrive", "Zoho CRM", "Typeform", "Jotform", "Google Forms", "Mailchimp", "Brevo", "Meta Lead Ads", "Google Business Profile"], "zone": "REPLACEABLE_SAAS" },
+      { "id": "DOM-08", "name": "Tasks, Projects, SOPs & Wikis", "apps": ["Trello", "Asana", "ClickUp", "Monday.com", "Linear", "Jira", "Notion", "Confluence"], "zone": "REPLACEABLE_SAAS" },
+      { "id": "DOM-09", "name": "Expenses, Receipts & Bills", "apps": ["Expensify", "Dext", "Hubdoc", "Shoeboxed", "WhatsApp receipt photos", "Supplier PDF invoices"], "zone": "REPLACEABLE_SAAS" },
+      { "id": "DOM-10", "name": "Quotes, Contracts & E-Signature", "apps": ["DocuSign", "PandaDoc", "Proposify", "Adobe Sign"], "zone": "REPLACEABLE_SAAS" },
+      { "id": "DOM-11", "name": "Field Dispatch, Crew, Time & Payroll Prep", "apps": ["Jobber", "Clockify", "Harvest", "When I Work", "WhatsApp shift rosters", "Excel timesheets"], "zone": "REPLACEABLE_SAAS" },
+      { "id": "DOM-12", "name": "Voice, Meetings, Support Desk & Personal OS Capture", "apps": ["Zoom/Meet/Teams recordings (by upload D-381)", "Otter.ai", "Fireflies.ai", "Zendesk", "Freshdesk", "Intercom", "iOS Share Sheet", "Android Share Intent", "Chrome/Edge Browser"], "zone": "HYBRID_HARNESS_AND_REPLACE" }
+    ]
+  },
+  "l0CodebaseSeams": [
+    { "seam": "IngestionOrchestrator", "path": "apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts", "status": "UPGRADED_IN_UH01", "detail": "Upgraded computeDedupeHash to RFC 8785 JCS + SHA-256 HarnessEnvelopeV1; eliminated pipe delimiter collisions and volatile clock fallback." },
+    { "seam": "BankStatementParsers & BankImportService", "path": "apps/server/src/modules/finance/bank-import.service.ts", "status": "UPGRADED_IN_UH01", "detail": "Added ISO 20022 camt.053 parser, MT940/OFX balance conservation with fail-closed persistence block, CSV DDE formula sanitization, and DKIM/SPF bank-alert email evaluation." },
+    { "seam": "BankMatchingService", "path": "apps/server/src/modules/finance/bank-matching.service.ts", "status": "UPGRADED_IN_UH01", "detail": "Added deterministic exact-cent and bounded subset-sum (k<=5) proposeInvoiceSettlement()." },
+    { "seam": "SyncEngineService", "path": "apps/server/src/modules/key-connector/sync/sync-engine.service.ts", "status": "GAP_TARGET_UH02", "detail": "Currently uses in-memory Map<string, SyncJob> and throws UnimplementedSyncAdapterError; UH-02 replaces with durable Postgres cursor leases + CRDT reconciler + SyncEchoLedger." },
+    { "seam": "EntityResolutionService", "path": "apps/server/src/core/connectors/entity-resolution.service.ts", "status": "GAP_TARGET_UH03", "detail": "Exact email/phone lookup only; UH-03 upgrades to E.164 + multi-key blocking + Fellegi-Sunter log-odds 3-tier routing under pg_advisory_xact_lock." },
+    { "seam": "PWA Share Target & Service Worker", "path": "apps/web/src/app/manifest.ts", "status": "GAP_TARGET_UH04", "detail": "Currently GET-only share_target (no files); UH-04 upgrades to POST multipart/form-data + sw.js IndexedDB offline queue + WorkerDeviceSession iOS Shortcut." },
+    { "seam": "WhatsAppConnector", "path": "apps/server/src/core/connectors/implementations/whatsapp.connector.ts", "status": "GAP_TARGET_UH06", "detail": "Standard Cloud API only; UH-06 adds Meta Embedded Signup Coexistence, smb_message_echoes human-phone thread capture, and cost-tracked voice-note transcription." },
+    { "seam": "McpClientManagerService", "path": "apps/server/src/modules/mcp/mcp-client-manager.service.ts", "status": "GAP_TARGET_UH07", "detail": "Static env configs only; UH-07 upgrades to per-tenant MCP 2026-07-28 OAuth 2.1 (RFC 9728/8707/9207) + SHA-256 tool-description rug-pull pinning + ActionBoundary write gate." }
+  ],
+  "components": [
+    { "id": "C1", "name": "Canonical Event & Provenance Spine (HarnessEnvelopeV1)", "packet": "UH-01", "evidenceTier": "T5", "ccaEngines": ["E10"], "invariants": ["RFC 8785 JCS key-order permutation invariance", "FIPS 180-4 SHA-256 OpenSSL bit-parity", "Fail-closed VERIFIED signature requires verifierKind"] },
+    { "id": "C2", "name": "Durable Bi-Directional Sync & Echo-Suppression Kernel", "packet": "UH-02", "evidenceTier": "T2", "ccaEngines": ["E01", "E02", "E09", "E10"], "invariants": ["PostgreSQL SELECT FOR UPDATE SKIP LOCKED cursor leases", "Field-level LWW-with-provenance CRDT merge", "<=2-hop echo-loop termination via SyncEchoLedger"] },
+    { "id": "C3", "name": "Hybrid Deterministic + Fellegi-Sunter Entity Resolution v2", "packet": "UH-03", "evidenceTier": "T2", "ccaEngines": ["E07", "E10"], "invariants": ["E.164 phone + NFKC canonicalization", "O(n) indexed multi-key blocking", "3-tier fail-closed routing (>=0.95 auto-link, 0.70-0.94 human review, <0.70 net-new under pg_advisory_xact_lock)"] },
+    { "id": "C4", "name": "Deterministic Multi-Format Financial, Bank & Document Engine", "packet": "UH-01", "evidenceTier": "T5", "ccaEngines": ["E05", "E08", "E10"], "invariants": ["BigInt exact integer cents (0 float drift)", "opening + credits - debits === closing fails closed on >=1 cent delta", "DKIM+SPF mandatory for bank-alert auto-match", "Bounded subset-sum k<=5 fails closed on ambiguity"] },
+    { "id": "C5", "name": "Zero-Friction Capture Surface Trio (Email Drop + PWA File Share/iOS + WA Coexistence)", "packet": "UH-04, UH-05, UH-06", "evidenceTier": "T2", "ccaEngines": ["E01", "E02", "E08"], "invariants": ["Constant-time HMAC tenant email tag + MIME magic-byte bounds", "Offline-first IndexedDB PWA POST multipart share queue", "Constant-time X-Hub-Signature-256 + smb_message_echoes non-loop + D-384 outbound lock"] },
+    { "id": "C6", "name": "Governed Universal MCP 2026-07-28 Client Harness & OAuth 2.1 Vault", "packet": "UH-07", "evidenceTier": "T2", "ccaEngines": ["E01", "E03", "E09"], "invariants": ["Mandatory RFC 8707 Resource Indicators (aud binding)", "Mandatory RFC 9207 iss exact verification", "SHA-256 tools/list rug-pull quarantine", "Unclassified tools default to MUTATING behind ActionBoundary"] },
+    { "id": "C7", "name": "Sovereign Rail Native Adapters (4 Canonical Ports)", "packet": "UH-08", "evidenceTier": "T2", "ccaEngines": ["E02", "E05", "E09"], "invariants": ["MessagingPort, CalendarContactsPort (incl. Apple CalDAV/CardDAV), FileTablePort (M365/Sheets), LedgerPaymentPort (QBO/Xero/Woo/Square/Loyverse/Wise/FAC)"] },
+    { "id": "C8", "name": "Minimal-Permission Browser Clipper & Signed Webhook Studio", "packet": "UH-09", "evidenceTier": "T2", "ccaEngines": ["E02", "E03", "E09"], "invariants": ["Manifest V3 activeTab-only (zero <all_urls>)", "WorkerDeviceSession rotating auth", "Standard Webhooks HMAC + 5m replay window", "Declarative JSONPath inbound mapper (zero eval)"] },
+    { "id": "C9", "name": "Progressive App-Replacement Matrix & Graduation Readiness Engine", "packet": "UH-09", "evidenceTier": "T2", "ccaEngines": ["E01", "E05", "E10"], "invariants": ["0 false-green graduations before 100% field parity + >=14d clean coexistence", "Cryptographic pre-decommission export archive"] }
+  ],
+  "progressiveAppReplacement": {
+    "estimatedMonthlySmbSavingsUsd": { "min": 415, "max": 2279 },
+    "replaceableSaasCategories": [
+      { "id": "REP-01", "category": "Scheduling", "examples": ["Calendly", "Acuity", "SimplyBook"], "monthlyUsd": "15-60", "nativeModule": "Bookings + /book/[slug] + Deposits", "graduationTrigger": "100% booking links migrated & 14d zero external bookings" },
+      { "id": "REP-02", "category": "Forms & Intake", "examples": ["Typeform", "Jotform", "Google Forms"], "monthlyUsd": "25-99", "nativeModule": "LeadForms + Intake + PublicSite", "graduationTrigger": "All public forms swapped to KEYFLOW embeds" },
+      { "id": "REP-03", "category": "CRM & Sales Pipeline", "examples": ["HubSpot", "Pipedrive", "Zoho CRM"], "monthlyUsd": "50-450", "nativeModule": "CRM + Deals + Quotes + Timeline", "graduationTrigger": "100% active deals mirrored & 14d zero legacy edits" },
+      { "id": "REP-04", "category": "Invoicing & Basic Accounting", "examples": ["Wave", "FreshBooks", "Zoho Invoice", "Simple QBO"], "monthlyUsd": "20-120", "nativeModule": "Commerce + Finance Double-Entry (E05)", "graduationTrigger": "Opening trial balance reconciled to exact cent + CPA export verified" },
+      { "id": "REP-05", "category": "Expense & Receipt Capture", "examples": ["Expensify", "Dext", "Hubdoc", "Shoeboxed"], "monthlyUsd": "30-100", "nativeModule": "Expenses + ShareIntake (C5) + E08 OCR", "graduationTrigger": "100% receipts flowing via Share Sheet / Email Drop / WhatsApp" },
+      { "id": "REP-06", "category": "Tasks & Project Boards", "examples": ["Trello", "Asana", "ClickUp", "Monday.com"], "monthlyUsd": "40-200", "nativeModule": "Projects + CommandQueue + TemporalFlow", "graduationTrigger": "Active boards mirrored & team working natively in KEYFLOW" },
+      { "id": "REP-07", "category": "Email Marketing", "examples": ["Mailchimp", "Brevo", "Constant Contact"], "monthlyUsd": "30-150", "nativeModule": "EmailMarketing + Campaigns", "graduationTrigger": "Subscriber list & opt-out suppression ledger verified" },
+      { "id": "REP-08", "category": "SOPs & Company Wiki", "examples": ["Notion", "Confluence", "Google Docs SOPs"], "monthlyUsd": "20-120", "nativeModule": "SOP + BusinessGenome + Knowledge", "graduationTrigger": "All active SOPs ingested & versioned in KEYFLOW" },
+      { "id": "REP-09", "category": "Quotes & E-Signatures", "examples": ["PandaDoc", "DocuSign-lite", "Proposify"], "monthlyUsd": "35-150", "nativeModule": "Quotes + Contracts + cryptographic acceptance", "graduationTrigger": "Standard agreements issued natively via KEYFLOW" },
+      { "id": "REP-10", "category": "Customer Support Desk", "examples": ["Zendesk", "Freshdesk", "Crisp", "Intercom"], "monthlyUsd": "50-250", "nativeModule": "KeyInbox + Helpdesk", "graduationTrigger": "All support channels terminating in KeyInbox" },
+      { "id": "REP-11", "category": "Basic Counter POS", "examples": ["Square POS basic", "Loyverse", "Excel till"], "monthlyUsd": "0-100", "nativeModule": "QuickSale + Store + Inventory", "graduationTrigger": "Catalog + tax + daily cash-up parity verified" },
+      { "id": "REP-12", "category": "Field Dispatch & Time", "examples": ["Jobber", "Clockify", "Harvest", "Excel rosters"], "monthlyUsd": "40-200", "nativeModule": "Dispatch (PR #1008) + TimeTracking + Payroll prep", "graduationTrigger": "Crew shifts & check-ins running natively on mobile PWA" },
+      { "id": "REP-13", "category": "Meeting Notes", "examples": ["Otter.ai", "Fireflies.ai"], "monthlyUsd": "20-80", "nativeModule": "Voice + LiveKit + Audio Upload (D-381)", "graduationTrigger": "Team capturing calls/voice notes natively" },
+      { "id": "REP-14", "category": "Basic Website / Bio", "examples": ["Linktree", "Carrd", "Wix basic"], "monthlyUsd": "15-50", "nativeModule": "Storefront + PublicSite", "graduationTrigger": "Custom domain pointed & storefront checkout verified" },
+      { "id": "REP-15", "category": "Glue Automation", "examples": ["Zapier", "Make"], "monthlyUsd": "30-200", "nativeModule": "KEYFLOW Flow Engine (Native)", "graduationTrigger": "Auto-eliminated as external apps collapse into one DB" }
+    ],
+    "permanentSovereignRails": [
+      { "id": "RAIL-01", "name": "WhatsApp / Meta Messaging Network", "harnessComponent": "C5 (WhatsApp Coexistence)" },
+      { "id": "RAIL-02", "name": "Global Email Networks (Gmail / M365 / IMAP-SMTP)", "harnessComponent": "C5 + C7 (Delta Push + Tenant Email Drop)" },
+      { "id": "RAIL-03", "name": "Banks & Payment Rails (Caribbean + Global)", "harnessComponent": "C4 + C7 (Conservation Engine + Bank Alert Rules)" },
+      { "id": "RAIL-04", "name": "Device Operating Systems (iOS / Android / Chrome / Desktop)", "harnessComponent": "C5 + C8 (PWA File Share + iOS Shortcut + activeTab Clipper)" },
+      { "id": "RAIL-05", "name": "External Specialist / Enterprise Ecosystems & AI Agents", "harnessComponent": "C6 (Governed MCP 2026-07-28 Bidirectional Federation)" }
+    ]
+  },
+  "ossRepositoryAudit": {
+    "auditedVia": "Live GitHub REST API (gh api repos/<owner>/<repo>) on 2026-12-22",
+    "licensePolicy": {
+      "GREEN": "MIT / Apache-2.0 / MIT-0 / BSD-3-Clause (safe for clean-room algorithm adaptation or D-403 approved adoption)",
+      "YELLOW": "MPL-2.0 / Dual MIT+EE (reference permissive core modules only; exclude EE/commercial directories)",
+      "RED": "AGPL-3.0 / GPL-2.0 / ELv2 / BSL (NEVER copy code or embed; black-box UX/domain inspiration or REJECT only)"
+    },
+    "repositories": [
+      { "repo": "actualbudget/actual", "stars": 30990, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C1", "C2", "C4"], "packets": ["UH-01", "UH-02"], "disposition": "ADAPT", "pattern": "HLC/LWW CRDT sync + battle-tested OFX/QFX/QIF/CAMT.053/CSV bank dialect edge cases" },
+      { "repo": "neondatabase/electric", "stars": 10455, "license": "Apache-2.0", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C2"], "packets": ["UH-02"], "disposition": "ADAPT", "pattern": "Postgres shape/offset cursor log replay & crash-resumable sync state" },
+      { "repo": "automerge/automerge", "stars": 6808, "license": "MIT", "licenseGate": "GREEN", "language": "Rust", "lastPush": "2026-12-21", "components": ["C2"], "packets": ["UH-02"], "disposition": "REFERENCE", "pattern": "Formal conflict-free merge semantics & field provenance tie-breaking proofs" },
+      { "repo": "ComposioHQ/composio", "stars": 31720, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C2", "C6"], "packets": ["UH-07", "UH-08"], "disposition": "ADAPT", "pattern": "Auth-config taxonomy, tool-search indexing & sandboxed per-tenant execution" },
+      { "repo": "activepieces/activepieces", "stars": 26251, "license": "MIT-core/EE", "licenseGate": "YELLOW", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C7"], "packets": ["UH-08"], "disposition": "REFERENCE", "pattern": "Study MIT packages/pieces/community/ connector OAuth/webhook contracts only (exclude ee/)" },
+      { "repo": "NangoHQ/nango", "stars": 13535, "license": "ELv2", "licenseGate": "RED", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C2", "C7"], "packets": ["UH-02"], "disposition": "INSPIRATION", "pattern": "Architecture reference for OAuth refresh locks & sync cursors (ELv2 - zero code reuse)" },
+      { "repo": "airbytehq/airbyte", "stars": 22557, "license": "ELv2/MIT", "licenseGate": "RED", "language": "Python", "lastPush": "2026-12-22", "components": ["C2"], "packets": ["UH-02"], "disposition": "REFERENCE", "pattern": "Airbyte Protocol STATE checkpoint cursor contract (zero code reuse)" },
+      { "repo": "moj-analytical-services/splink", "stars": 2645, "license": "MIT", "licenseGate": "GREEN", "language": "Python", "lastPush": "2026-12-22", "components": ["C3"], "packets": ["UH-03"], "disposition": "ADAPT", "pattern": "Fellegi-Sunter probabilistic record linkage: multi-rule blocking, m/u log-odds Bayes factors, reversible link edges" },
+      { "repo": "catamphetamine/libphonenumber-js", "stars": 3010, "license": "MIT", "licenseGate": "GREEN", "language": "JavaScript", "lastPush": "2026-11-10", "components": ["C3"], "packets": ["UH-03"], "disposition": "ADAPT", "pattern": "Compact E.164 phone canonicalizer covering +1868 (TT), +1876 (JM), +1246 (BB) & global plans" },
+      { "repo": "zinggAI/zingg", "stars": 1286, "license": "AGPL-3.0", "licenseGate": "RED", "language": "Java", "lastPush": "2026-12-22", "components": ["C3"], "packets": ["UH-03"], "disposition": "REJECT", "pattern": "AGPL-3.0 viral copyleft; human-in-the-loop review UX concept only" },
+      { "repo": "beancount/beancount", "stars": 6329, "license": "GPL-2.0", "licenseGate": "RED", "language": "Python", "lastPush": "2026-12-20", "components": ["C4"], "packets": ["UH-01"], "disposition": "INSPIRATION", "pattern": "Formal double-entry balance-assertion invariant inspiration (GPL-2.0 - zero code reuse)" },
+      { "repo": "midday-ai/midday", "stars": 15167, "license": "AGPL-3.0", "licenseGate": "RED", "language": "TypeScript", "lastPush": "2026-06-13", "components": ["C4", "C9"], "packets": ["UH-05"], "disposition": "INSPIRATION", "pattern": "SMB Inbox Magic Match UX benchmark (AGPL-3.0 - zero code reuse)" },
+      { "repo": "firefly-iii/data-importer", "stars": 873, "license": "AGPL-3.0", "licenseGate": "RED", "language": "PHP", "lastPush": "2026-12-22", "components": ["C4"], "packets": ["UH-01"], "disposition": "INSPIRATION", "pattern": "Real-world bank CSV/CAMT.053/MT940 dialect edge-case catalog (AGPL-3.0 - zero code reuse)" },
+      { "repo": "postalsys/postal-mime", "stars": 578, "license": "MIT-0", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C5"], "packets": ["UH-05"], "disposition": "ADAPT", "pattern": "Zero-dep streaming MIME email parser for Cloudflare Email Workers, Node, and browsers" },
+      { "repo": "postalsys/mailauth", "stars": 152, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C5"], "packets": ["UH-05"], "disposition": "ADAPT", "pattern": "Pure JS/TS DKIM, SPF, DMARC & ARC verification feeding UH-01 bank-alert auth gate" },
+      { "repo": "nodemailer/mailparser", "stars": 1677, "license": "MIT-0", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C5"], "packets": ["UH-05"], "disposition": "REFERENCE", "pattern": "Streaming attachment size bounds & MIME decoding patterns" },
+      { "repo": "chatwoot/chatwoot", "stars": 41804, "license": "MIT-core/EE", "licenseGate": "YELLOW", "language": "Ruby", "lastPush": "2026-12-22", "components": ["C5", "C9"], "packets": ["UH-06"], "disposition": "REFERENCE", "pattern": "Official Meta WhatsApp Cloud API webhook, media retry & omnichannel inbox threading" },
+      { "repo": "evolution-foundation/evolution-api", "stars": 10411, "license": "Apache-2.0-rider", "licenseGate": "YELLOW", "language": "TypeScript", "lastPush": "2026-12-18", "components": ["C5"], "packets": ["UH-06"], "disposition": "REJECT", "pattern": "REJECT unofficial Baileys scraping (Meta ban risk); use official Meta Cloud API Coexistence only" },
+      { "repo": "modelcontextprotocol/typescript-sdk", "stars": 13959, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C6"], "packets": ["UH-07"], "disposition": "ADOPT", "pattern": "Already installed official SDK; extend Streamable HTTP + OAuth 2.1 RFC 9728/8707/9207" },
+      { "repo": "snyk/agent-scan", "stars": 3377, "license": "Apache-2.0", "licenseGate": "GREEN", "language": "Python", "lastPush": "2026-12-22", "components": ["C6"], "packets": ["UH-07"], "disposition": "ADAPT", "pattern": "SHA-256 tool-description rug-pull pinning, hidden-instruction poisoning & cross-server shadowing detectors" },
+      { "repo": "modelcontextprotocol/registry", "stars": 7595, "license": "MIT", "licenseGate": "GREEN", "language": "Go", "lastPush": "2026-12-19", "components": ["C6"], "packets": ["UH-07"], "disposition": "REFERENCE", "pattern": "Official server.json catalog schema for curated 1-click MCP directory pinning" },
+      { "repo": "modelcontextprotocol/servers", "stars": 93092, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-21", "components": ["C6"], "packets": ["UH-07"], "disposition": "REFERENCE", "pattern": "Official reference server fixtures for NC-MCP-01..06 adversarial security proofs" },
+      { "repo": "natelindev/tsdav", "stars": 367, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C7"], "packets": ["UH-08"], "disposition": "ADAPT", "pattern": "Pure TypeScript CalDAV (RFC 4791) & CardDAV (RFC 6352) client with Apple iCloud sync-token/ETag" },
+      { "repo": "kewisch/ical.js", "stars": 1191, "license": "MPL-2.0", "licenseGate": "YELLOW", "language": "JavaScript", "lastPush": "2026-12-21", "components": ["C5", "C7"], "packets": ["UH-08"], "disposition": "REFERENCE", "pattern": "RFC 5545 iCalendar RRULE & RFC 6350 vCard parsing reference" },
+      { "repo": "obsidianmd/obsidian-clipper", "stars": 5937, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-11-29", "components": ["C8"], "packets": ["UH-09"], "disposition": "ADAPT", "pattern": "Minimal-permission Manifest V3 activeTab-only browser clipper & structured DOM extraction" },
+      { "repo": "standard-webhooks/standard-webhooks", "stars": 1875, "license": "Apache-2.0", "licenseGate": "GREEN", "language": "C#/TS", "lastPush": "2026-12-04", "components": ["C8"], "packets": ["UH-09"], "disposition": "ADOPT", "pattern": "Standard HMAC webhook signature headers + 5-minute replay-window specification" },
+      { "repo": "svix/svix-webhooks", "stars": 3540, "license": "MIT", "licenseGate": "GREEN", "language": "Rust", "lastPush": "2026-12-22", "components": ["C8"], "packets": ["UH-09"], "disposition": "REFERENCE", "pattern": "Outbound webhook retry schedule, circuit-breaking & secret rotation overlap architecture" },
+      { "repo": "karakeep-app/karakeep", "stars": 31365, "license": "AGPL-3.0", "licenseGate": "RED", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C5", "C8"], "packets": ["UH-04", "UH-09"], "disposition": "INSPIRATION", "pattern": "Mobile share-sheet + browser clipper unified inbox UX benchmark (AGPL-3.0 - zero code reuse)" },
+      { "repo": "calcom/cal.diy", "stars": 51043, "license": "MIT", "licenseGate": "GREEN", "language": "TypeScript", "lastPush": "2026-11-13", "components": ["C9"], "packets": ["UH-09"], "disposition": "REFERENCE", "pattern": "Availability slot solver, round-robin routing & multi-calendar busy-time aggregation" },
+      { "repo": "twentyhq/twenty", "stars": 62586, "license": "AGPL-3.0", "licenseGate": "RED", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C9"], "packets": ["UH-09"], "disposition": "INSPIRATION", "pattern": "Modern SMB CRM UX & email-thread auto-linking benchmark (AGPL-3.0 - zero code reuse)" },
+      { "repo": "documenso/documenso", "stars": 16173, "license": "AGPL-3.0", "licenseGate": "RED", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C9"], "packets": ["UH-09"], "disposition": "INSPIRATION", "pattern": "Cryptographic PDF signing audit trail UX benchmark (AGPL-3.0 - zero code reuse)" },
+      { "repo": "makeplane/plane", "stars": 64551, "license": "AGPL-3.0", "licenseGate": "RED", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C9"], "packets": ["UH-09"], "disposition": "INSPIRATION", "pattern": "Project cycle/module/triage UX benchmark (AGPL-3.0 - zero code reuse)" },
+      { "repo": "formbricks/formbricks", "stars": 13436, "license": "AGPL-3.0", "licenseGate": "RED", "language": "TypeScript", "lastPush": "2026-12-22", "components": ["C9"], "packets": ["UH-09"], "disposition": "INSPIRATION", "pattern": "Conversational multi-step form & conditional logic UX benchmark (AGPL-3.0 - zero code reuse)" }
+    ]
+  },
+  "implementationPackets": [
+    {
+      "id": "UH-01",
+      "components": ["C1", "C4"],
+      "status": "IMPLEMENTED_AND_CI_GATED",
+      "evidenceTier": "T5",
+      "prNumber": 1047,
+      "deliverables": "RFC 8785 JCS + HarnessEnvelopeV1, BigInt money-cents + CSV sanitization, ISO 20022 camt.053 + MT940/OFX balance conservation, DKIM/SPF bank-alert rules, bounded subset-sum (k<=5) cash-to-invoice reconciler wired into IngestionOrchestrator, bank-statement-parsers, BankImportService, BankMatchingService.",
+      "codePaths": [
+        "packages/shared/src/harness/canonical-hash.ts",
+        "packages/shared/src/harness/envelope.ts",
+        "packages/shared/src/deterministic/financial-ingestion/money-cents.ts",
+        "packages/shared/src/deterministic/financial-ingestion/statement-conservation.ts",
+        "packages/shared/src/deterministic/financial-ingestion/bank-alert-rules.ts",
+        "packages/shared/src/deterministic/financial-ingestion/cash-reconciler.ts",
+        "apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts",
+        "apps/server/src/modules/finance/bank-statement-parsers.ts",
+        "apps/server/src/modules/finance/bank-import.service.ts",
+        "apps/server/src/modules/finance/bank-matching.service.ts"
+      ],
+      "ciGatePaths": ["scripts/ci/uh01-deterministic-harness.spec.mjs"],
+      "proofGate": "10,000-trial E10 property proofs (LLM_DISABLED=1) + NC-UH01-01..04 + RD-GATE-01 T5"
+    },
+    { "id": "UH-02", "components": ["C2"], "status": "SPECIFIED_NEXT", "evidenceTier": "T2", "deliverables": "Durable Bi-Directional Sync & Echo-Suppression Kernel (sync-reconciler.ts, Postgres SyncCursor/SyncEchoLedger/SyncConflictLog/SyncDeadLetter, replace in-memory Map in SyncEngineService)", "codePaths": [], "ciGatePaths": [], "proofGate": "1,000-graph echo-loop termination proof, mid-batch crash-resume DB test, 429/503 circuit-breaker + DLQ replay, RLS" },
+    { "id": "UH-03", "components": ["C3"], "status": "SPECIFIED", "evidenceTier": "T2", "deliverables": "Hybrid Deterministic + Fellegi-Sunter Entity Resolution v2 (entity-matcher.ts, E.164, multi-key blocking, EntityExternalIdentity table, pg_advisory_xact_lock)", "codePaths": [], "ciGatePaths": [], "proofGate": "200-pair adversarial benchmark (>=99.5% auto-link precision, 0 false merges), 10-way concurrent race test" },
+    { "id": "UH-04", "components": ["C5"], "status": "SPECIFIED", "evidenceTier": "T2", "deliverables": "PWA POST multipart/form-data Share Target (manifest.ts + sw.js IndexedDB offline queue) + WorkerDeviceSession iOS Shortcut", "codePaths": [], "ciGatePaths": [], "proofGate": "Playwright offline->online PDF/PNG share proof (idempotent single row), revoked device-token 401 control" },
+    { "id": "UH-05", "components": ["C5"], "status": "SPECIFIED", "evidenceTier": "T2", "deliverables": "Inbound Tenant Email Drop (constant-time HMAC routing + postal-mime/mailauth DKIM/SPF provenance + MIME magic-byte bounds) + live bank-alert API", "codePaths": [], "ciGatePaths": [], "proofGate": "Real-HTTP adversarial suite: forged sig 401, wrong HMAC 404, oversized/polyglot 413/415, end-to-end Caribbean bank alert reconciliation" },
+    { "id": "UH-06", "components": ["C5"], "status": "SPECIFIED", "evidenceTier": "T2", "deliverables": "WhatsApp Business Cloud API Coexistence + smb_message_echoes human-phone thread capture + cost-tracked voice-note transcription (D-384 outbound lock)", "codePaths": [], "ciGatePaths": [], "proofGate": "Real-HTTP constant-time X-Hub-Signature-256 rejection, echo non-loop proof, D-384 zero unauthorized outbound send proof" },
+    { "id": "UH-07", "components": ["C6"], "status": "SPECIFIED", "evidenceTier": "T2", "deliverables": "Governed MCP 2026-07-28 Per-Tenant Client Harness (McpTenantBinding encrypted+RLS, RFC 9728/8707/9207 OAuth 2.1, SHA-256 rug-pull pinning, ActionBoundary write gate, 1-click directory)", "codePaths": [], "ciGatePaths": [], "proofGate": "6 adversarial security controls NC-MCP-01..06 (aud mismatch, iss mismatch, rug-pull quarantine, prompt-injection fence, write gate, RLS)" },
+    { "id": "UH-08", "components": ["C7"], "status": "SPECIFIED", "evidenceTier": "T2", "deliverables": "4 Sovereign Rail Canonical Ports + M365 Full Graph, Google Sheets 2-way, Apple iCloud CalDAV/CardDAV (tsdav), WooCommerce/Square/Loyverse/Wise/FAC adapters riding on UH-02", "codePaths": [], "ciGatePaths": [], "proofGate": "Real-HTTP mock-provider contract, delta-cursor, echo-suppression & token-encryption suites per port" },
+    { "id": "UH-09", "components": ["C8", "C9"], "status": "SPECIFIED", "evidenceTier": "T2", "deliverables": "Manifest V3 activeTab-only Browser Clipper, Standard Webhooks signed outbound/declarative inbound Studio, and App Graduation Readiness Meter + 1-click Archive & Decommission", "codePaths": [], "ciGatePaths": [], "proofGate": "Signed-webhook >5m replay rejection, zero-eval mapper control, 0 false-green graduation before 100% parity proofs" }
+  ]
+}

@@ -16,3 +16,4 @@ export * from "./capabilities";
 export * from "./forge";
 export * from "./self-model";
 export * from "./living-memory";
+export * from "./harness";

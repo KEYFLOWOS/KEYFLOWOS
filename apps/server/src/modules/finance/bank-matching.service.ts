@@ -1,5 +1,12 @@
 import { Injectable, Inject, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import {
+  parseMoneyToCents,
+  reconcileCashDepositToInvoices,
+  type CashReconcileOptions,
+  type CashReconciliationProposal,
+  type ReconcilableInvoice,
+} from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { FinanceAuditService } from './finance-audit.service';
 import { BankRuleService } from './bank-rule.service';
@@ -411,5 +418,39 @@ export class BankMatchingService {
           reference: c.reference,
         })),
     };
+  }
+
+  /**
+   * UH-01 / Component C4 — Deterministic multi-pass & bounded subset-sum (k <= 5)
+   * cash-to-invoice settlement proposal in exact integer cents.
+   */
+  proposeInvoiceSettlement(
+    deposit: {
+      id: string;
+      amount: Prisma.Decimal | string | number;
+      currency: string;
+      date: Date | string;
+      description: string;
+      reference?: string | null;
+      contactId?: string | null;
+    },
+    openInvoices: readonly ReconcilableInvoice[],
+    opts?: CashReconcileOptions,
+  ): CashReconciliationProposal {
+    const amountCents = parseMoneyToCents(String(deposit.amount)) ?? 0;
+    const dateUtc = deposit.date instanceof Date ? deposit.date.toISOString() : deposit.date;
+    return reconcileCashDepositToInvoices(
+      {
+        id: deposit.id,
+        amountCents,
+        currency: deposit.currency,
+        dateUtc,
+        description: deposit.description,
+        reference: deposit.reference ?? null,
+        contactId: deposit.contactId ?? null,
+      },
+      openInvoices,
+      opts,
+    );
   }
 }

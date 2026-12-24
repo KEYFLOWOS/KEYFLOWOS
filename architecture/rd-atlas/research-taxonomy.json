@@ -22,7 +22,17 @@
     "proposedUse": "Deduplication, identity and role coverage",
     "engineBinding": "E07",
     "acceptance": "Set conservation; canonical IDs; collisions.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "packages/shared/src/harness/canonical-hash.ts",
+      "packages/shared/src/harness/envelope.ts",
+      "apps/server/src/modules/ingestion/ingestion-orchestrator.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/modules/finance/uh01-deterministic-harness.spec.ts",
+      "scripts/ci/uh01-deterministic-harness.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@2e07801d5"
   },
   {
     "id": "R-03",
@@ -49,7 +59,16 @@
     "proposedUse": "Select feasible exact versus heuristic algorithms",
     "engineBinding": "E04/E10",
     "acceptance": "Scaling curves, worst-case inputs, time bounds.",
-    "status": "RESEARCH_QUEUE"
+    "status": "IMPLEMENTED_IN_CI",
+    "codePaths": [
+      "packages/shared/src/deterministic/financial-ingestion/cash-reconciler.ts",
+      "apps/server/src/modules/finance/bank-matching.service.ts"
+    ],
+    "proofSpecs": [
+      "apps/server/src/modules/finance/uh01-deterministic-harness.spec.ts",
+      "scripts/ci/uh01-deterministic-harness.spec.mjs"
+    ],
+    "reconciledAnchor": "origin/main@2e07801d5"
   },
   {
     "id": "R-06",

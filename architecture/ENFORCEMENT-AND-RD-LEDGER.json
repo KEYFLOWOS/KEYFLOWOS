@@ -49,11 +49,20 @@
   "rdAtlasTruth": {
     "ccaEnginesProven": 15,
     "taxonomyDivisionsTotal": 50,
-    "taxonomyDivisionsStillInResearchQueue": 50,
-    "seedPapersTotal": 15,
+    "taxonomyDivisionsStillInResearchQueue": 27,
+    "seedPapersTotal": 35,
     "seedPapersResearchOnly": 15,
     "multiLensCorpusFile": "architecture/rd-atlas/MULTI-LENS-RD-CORPUS.json",
-    "multiLensItemsTotal": 23
+    "multiLensItemsTotal": 23,
+    "ultimateHarnessAtlasFile": "architecture/rd-atlas/ULTIMATE-HARNESS-ATLAS.json",
+    "ultimateHarnessDossier": "architecture/rd-atlas/dossiers/RD-DOSSIER-004-ULTIMATE-HARNESS.json",
+    "ultimateHarnessComponents": 9,
+    "ultimateHarnessOssReposAudited": 33,
+    "ultimateHarnessReplaceableSaasCategories": 15,
+    "ultimateHarnessPackets": {
+      "implementedCiGatedT5": ["UH-01"],
+      "specifiedQueuedT2": ["UH-02", "UH-03", "UH-04", "UH-05", "UH-06", "UH-07", "UH-08", "UH-09"]
+    }
   },
   "criticalScorecard": {
     "currentDeployedLive": 7.4,
@@ -71,6 +80,7 @@
     ]
   },
   "activeParallelLanesRegistry": [
+    { "lane": "Ultimate Everyday-Apps Harness & Progressive App Replacement (UH-01..UH-09, RD-DOSSIER-004)", "prs": [1047], "status": "UH-01 (C1+C4) live-wired & CI-gated T5 with 10,000-trial E10 proofs + full C1-C9 / 33-repo OSS Atlas merged; UH-02..UH-09 specified at T2" },
     { "lane": "U05-R1 Deterministic-First Model Auth (LC-D40a)", "prs": [655], "status": "36/36 CI green; independent re-audit CODE_REMEDIATIONS_VERIFIED_GREEN; held OPEN pending human merge + LIM-02 live proof" },
     { "lane": "Stage 3 Wave D Global Code Ceiling (D01-D05)", "prs": [673, 674, 675, 676], "status": "All 4 PRs 36/36 CI green & MERGEABLE/CLEAN; awaiting convergence go-ahead" },
     { "lane": "KEY-GENESIS-001 Self-Evolving Cognition (KG-01..KG-09)", "prs": [656, 657, 658, 660, 663, 664, 671], "status": "#656 CLEAN; #657/#658/#660/#663/#664/#671 need update-branch from main (#665 override fix)" },

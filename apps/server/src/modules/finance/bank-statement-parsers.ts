@@ -35,12 +35,22 @@
  *   CSV      unstructured, headers guessed      — the fallback, and the norm
  */
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
+import {
+  extractMt940Balances,
+  extractOfxLedgerBalance,
+  isCamt053Content,
+  parseCamt053Statement,
+  parseMoneyToCents,
+  sanitizeSpreadsheetCell,
+  verifyStatementConservation,
+  type StatementConservationReport,
+} from '@keyflow/shared';
 
 import { Prisma } from '@prisma/client';
 
 const D = Prisma.Decimal;
 
-export type StatementFormat = 'ofx' | 'qif' | 'mt940' | 'csv';
+export type StatementFormat = 'ofx' | 'qif' | 'mt940' | 'camt053' | 'csv';
 
 export interface ParsedStatementRow {
   date: Date;
@@ -49,7 +59,8 @@ export interface ParsedStatementRow {
   reference: string | null;
   /**
    * The bank's own id for this transaction, when the format carries one.
-   * Present for OFX (FITID) and usually MT940. Null for QIF and CSV.
+   * Present for OFX (FITID), ISO 20022 camt.053 (AcctSvcrRef/NtryRef), and usually MT940.
+   * Null for QIF and CSV.
    */
   externalId: string | null;
   raw: Record<string, string>;
@@ -61,6 +72,8 @@ export interface ParseOutcome {
   errors: string[];
   /** True when every row carries a bank-assigned id, so dedupe is exact. */
   exactDedupe: boolean;
+  /** Exact integer-cent opening + credits - debits === closing balance conservation report. */
+  conservation?: StatementConservationReport;
 }
 
 /* ── format detection ─────────────────────────────────────────────────── */
@@ -75,6 +88,9 @@ export interface ParseOutcome {
 export function detectFormat(content: string): StatementFormat {
   const head = content.slice(0, 4096);
 
+  // ISO 20022 camt.053 XML bank statement.
+  if (isCamt053Content(content)) return 'camt053';
+
   // OFX: either the SGML header block or the XML-ish root tag.
   if (/OFXHEADER\s*[:=]/i.test(head) || /<OFX>/i.test(head)) return 'ofx';
 
@@ -85,6 +101,32 @@ export function detectFormat(content: string): StatementFormat {
   if (/^:20:/m.test(head) && /^:61:/m.test(content)) return 'mt940';
 
   return 'csv';
+}
+
+/* ── ISO 20022 camt.053 ───────────────────────────────────────────────── */
+
+export function parseCamt053(content: string): ParseOutcome {
+  const parsed = parseCamt053Statement(content);
+  const rows: ParsedStatementRow[] = parsed.rows.map((r) => ({
+    date: new Date(`${r.bookingDateIso}T00:00:00.000Z`),
+    description: r.description,
+    amount: new D(r.amountCents).div(100),
+    reference: r.reference,
+    externalId: r.externalId,
+    raw: {
+      format: 'camt053',
+      currency: r.currency,
+      creditDebitIndicator: r.creditDebitIndicator,
+      amountCents: String(r.amountCents),
+    },
+  }));
+  return {
+    format: 'camt053',
+    rows,
+    errors: [...parsed.errors],
+    exactDedupe: parsed.exactDedupe,
+    conservation: parsed.conservation,
+  };
 }
 
 /* ── OFX ──────────────────────────────────────────────────────────────── */
@@ -106,6 +148,7 @@ function ofxTag(block: string, tag: string): string | null {
 export function parseOfx(content: string): ParseOutcome {
   const rows: ParsedStatementRow[] = [];
   const errors: string[] = [];
+  const centsList: number[] = [];
   const blocks = content.match(/<STMTTRN>[\s\S]*?<\/STMTTRN>/gi) ?? [];
 
   if (blocks.length === 0) errors.push('No <STMTTRN> transaction blocks found in the OFX file.');
@@ -122,20 +165,32 @@ export function parseOfx(content: string): ParseOutcome {
     try { amount = new D(amtRaw.replace(/,/g, '')); }
     catch (__nfErr) { logNonFatalError('bank-statement-parsers', __nfErr); errors.push(`Transaction ${i + 1}: unreadable TRNAMT "${amtRaw}"`); return; }
 
+    const parsedCents = parseMoneyToCents(amtRaw);
+    if (parsedCents !== null) centsList.push(parsedCents);
+
     // NAME is the counterparty, MEMO the free-text. Banks populate one or the
     // other inconsistently, so join whichever exist rather than picking.
     const name = ofxTag(block, 'NAME');
     const memo = ofxTag(block, 'MEMO');
-    const description = [name, memo].filter(Boolean).join(' — ') || 'Bank transaction';
+    const description = sanitizeSpreadsheetCell([name, memo].filter(Boolean).join(' — ') || 'Bank transaction');
+    const rawRef = ofxTag(block, 'CHECKNUM') ?? ofxTag(block, 'REFNUM');
 
     rows.push({
       date,
       description,
       amount,
-      reference: ofxTag(block, 'CHECKNUM') ?? ofxTag(block, 'REFNUM'),
+      reference: rawRef ? sanitizeSpreadsheetCell(rawRef) : null,
       externalId: ofxTag(block, 'FITID'),
       raw: { format: 'ofx', trntype: ofxTag(block, 'TRNTYPE') ?? '', dtposted: dateRaw ?? '', trnamt: amtRaw },
     });
+  });
+
+  const ofxBal = extractOfxLedgerBalance(content);
+  const conservation = verifyStatementConservation({
+    openingCents: null,
+    closingCents: ofxBal.closingCents,
+    transactionAmountsCents: centsList,
+    currency: ofxBal.currency,
   });
 
   return {
@@ -143,6 +198,7 @@ export function parseOfx(content: string): ParseOutcome {
     rows,
     errors,
     exactDedupe: rows.length > 0 && rows.every((r) => !!r.externalId),
+    conservation,
   };
 }
 
@@ -234,6 +290,7 @@ function parseMt940Date(yymmdd: string): Date | null {
 export function parseMt940(content: string): ParseOutcome {
   const rows: ParsedStatementRow[] = [];
   const errors: string[] = [];
+  const centsList: number[] = [];
 
   // Normalise continuations: MT940 wraps long :86: info across lines.
   const lines = content.split(/\r?\n/);
@@ -271,13 +328,18 @@ export function parseMt940(content: string): ParseOutcome {
     const isDebit = mark === 'D' || mark === 'RC';
     if (isDebit) amount = amount.negated();
 
+    const parsedCents = parseMoneyToCents(amountRaw, { decimalSeparator: ',' });
+    if (parsedCents !== null) {
+      centsList.push(isDebit ? -Math.abs(parsedCents) : Math.abs(parsedCents));
+    }
+
     const ref = (ownRef || bankRef || '').trim() || null;
 
     rows.push({
       date,
-      description: e.info || 'Bank transaction',
+      description: sanitizeSpreadsheetCell(e.info || 'Bank transaction'),
       amount,
-      reference: ref,
+      reference: ref ? sanitizeSpreadsheetCell(ref) : null,
       // The bank's own reference is unique per transaction on a statement.
       externalId: ref,
       raw: { format: 'mt940', mark, amount: amountRaw, info: e.info },
@@ -285,10 +347,26 @@ export function parseMt940(content: string): ParseOutcome {
   });
 
   if (rows.length === 0 && errors.length === 0) errors.push('No :61: statement lines found.');
+
+  const mtBalances = extractMt940Balances(content);
+  const conservation = verifyStatementConservation({
+    openingCents: mtBalances.openingCents,
+    closingCents: mtBalances.closingCents,
+    transactionAmountsCents: centsList,
+    currency: mtBalances.currency,
+  });
+
+  if (conservation.status === 'MISMATCH') {
+    errors.push(
+      `BALANCE_CONSERVATION_MISMATCH: expected closing ${conservation.closingCents} cents, computed ${conservation.computedClosingCents} cents (delta ${conservation.deltaCents} cents).`,
+    );
+  }
+
   return {
     format: 'mt940',
     rows,
     errors,
     exactDedupe: rows.length > 0 && rows.every((r) => !!r.externalId),
+    conservation,
   };
 }
