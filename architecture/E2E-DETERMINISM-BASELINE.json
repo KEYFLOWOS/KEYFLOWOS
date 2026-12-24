@@ -1,0 +1,123 @@
+{
+  "schema": "keyflowos.e2e-determinism-baseline.v1",
+  "version": "1.0.0",
+  "scope": "apps/web/e2e/*.spec.ts (top-level E2E specs outside journeys/)",
+  "specsScanned": 68,
+  "totals": {
+    "waitForTimeoutCount": 25,
+    "skipCount": 20,
+    "onlyCount": 0
+  },
+  "perFile": {
+    "apps/web/e2e/auth-signup.spec.ts": {
+      "waitForTimeoutCount": 2,
+      "skipCount": 2,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/event-drawer-timed.spec.ts": {
+      "waitForTimeoutCount": 3,
+      "skipCount": 0,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/live-journey.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/public-flows.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/release0-live.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/seed-workspace-session.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-bulk-delete-undo.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-invoice-form.spec.ts": {
+      "waitForTimeoutCount": 1,
+      "skipCount": 0,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-key-chat.spec.ts": {
+      "waitForTimeoutCount": 3,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-me-notifications.spec.ts": {
+      "waitForTimeoutCount": 2,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-overlays.spec.ts": {
+      "waitForTimeoutCount": 4,
+      "skipCount": 2,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-public-booking.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-public-quote.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-public-site.spec.ts": {
+      "waitForTimeoutCount": 1,
+      "skipCount": 0,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-push-optin.spec.ts": {
+      "waitForTimeoutCount": 2,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-reports-tabs.spec.ts": {
+      "waitForTimeoutCount": 1,
+      "skipCount": 0,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-sheet-dialog-a11y.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-sidesheet-phone.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-store-frame.spec.ts": {
+      "waitForTimeoutCount": 1,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-studio-scope.spec.ts": {
+      "waitForTimeoutCount": 1,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-undo-toast-signout.spec.ts": {
+      "waitForTimeoutCount": 0,
+      "skipCount": 1,
+      "onlyCount": 0
+    },
+    "apps/web/e2e/sweep-wa-inbound-capture.spec.ts": {
+      "waitForTimeoutCount": 4,
+      "skipCount": 1,
+      "onlyCount": 0
+    }
+  }
+}

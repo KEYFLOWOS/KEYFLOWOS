@@ -89,6 +89,10 @@ export const EXEMPT = Object.freeze({
     'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
   'scripts/ci/constitution-ratchets.spec.mjs':
     'LC-D41 gate spec enforcing scripts/ci/constitution-ratchet-baselines.json (already measured by constitution.* in ledger-sizes.mjs).',
+  'scripts/agent-memory/tests/e2e-determinism-gate.spec.mjs':
+    'SE-08 gate spec enforcing architecture/E2E-DETERMINISM-BASELINE.json (measured by e2e.top_level_wait_for_timeout and e2e.top_level_skips in ledger-sizes.mjs).',
+  'scripts/ci/e2e-determinism-lib.mjs':
+    'SE-08 library enforcing architecture/E2E-DETERMINISM-BASELINE.json (measured by e2e.top_level_wait_for_timeout and e2e.top_level_skips in ledger-sizes.mjs).',
   'scripts/ci/float-money-columns.spec.mjs':
     'LC-D41 Wave 37 (EG-018) gate spec enforcing scripts/ci/float-money-columns-baseline.json (already measured by constitution.float_money_columns in ledger-sizes.mjs).',
   'scripts/ci/gate-ledger-census.spec.mjs':
