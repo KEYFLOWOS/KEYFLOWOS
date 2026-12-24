@@ -8,6 +8,9 @@
  *   - Bidirectional stimulus/feedback events & signed JSON bundle import/export
  */
 
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import type { KeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
 import type { UiPresentationPreferences } from "@/lib/ui-preferences/ui-presentation-store";
 
@@ -59,6 +62,7 @@ export interface KeyMeshExportBundle {
 type BusListener = (event: MeshBusEvent) => void;
 
 const DEVICE_TTL_MS = 120_000; // 2 minutes without heartbeat = offline
+const MESH_STATE_FILE = path.join(os.tmpdir(), "keyflowos-mesh-state.v1.json");
 
 class KeyMeshBusSingleton {
   private readonly devices = new Map<string, MeshConnectedDevice>();
@@ -71,6 +75,36 @@ class KeyMeshBusSingleton {
     avatar: null,
     ui: null,
   };
+
+  constructor() {
+    this.hydrateFromDisk();
+  }
+
+  private hydrateFromDisk() {
+    try {
+      if (!fs.existsSync(MESH_STATE_FILE)) return;
+      const parsed = JSON.parse(fs.readFileSync(MESH_STATE_FILE, "utf8")) as {
+        sharedState?: MeshSharedState;
+      };
+      if (parsed?.sharedState && parsed.sharedState.version === 1) {
+        this.sharedState = parsed.sharedState;
+      }
+    } catch {
+      // Non-fatal: start fresh if temp file unreadable
+    }
+  }
+
+  private persistToDisk() {
+    try {
+      fs.writeFileSync(
+        MESH_STATE_FILE,
+        JSON.stringify({ sharedState: this.sharedState }),
+        "utf8",
+      );
+    } catch {
+      // Non-fatal in read-only sandboxes
+    }
+  }
 
   registerDevice(input: {
     deviceId: string;
@@ -144,6 +178,7 @@ class KeyMeshBusSingleton {
         payload: { ui: input.ui },
       });
     }
+    this.persistToDisk();
     return this.sharedState;
   }
 

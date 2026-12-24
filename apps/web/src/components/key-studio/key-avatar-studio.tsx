@@ -376,6 +376,52 @@ export function KeyAvatarStudio() {
 
   const [forgeAssets, setForgeAssets] = useState<StoredSpatialMeshMeta[]>([]);
   const [forgeStatus, setForgeStatus] = useState<{ kind: "ok" | "warn" | "err"; text: string } | null>(null);
+  const [forgePrompt, setForgePrompt] = useState("");
+  const [forging, setForging] = useState(false);
+
+  const handleForgeGenerateGlb = async (archetype?: string) => {
+    setForging(true);
+    setForgeStatus(null);
+    try {
+      const res = await fetch("/api/key-forge/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: forgePrompt, archetype }),
+      });
+      if (!res.ok) {
+        setForgeStatus({ kind: "err", text: `Forge generator returned ${res.status}.` });
+        return;
+      }
+      const filename = res.headers.get("X-Key-Forge-Filename") || "key-forged.glb";
+      const tris = res.headers.get("X-Key-Forge-Triangles") || "?";
+      const buffer = await res.arrayBuffer();
+      const saved = await saveSpatialMeshGlb(filename, buffer);
+      if (!saved.ok) {
+        setForgeStatus({ kind: "err", text: saved.error });
+        return;
+      }
+      const curW = normalizeKeyAvatarWardrobe(config.wardrobe, config.renderStyle);
+      patch((c) => ({
+        ...c,
+        presetId: "custom-glb-hybrid",
+        renderStyle: "custom-glb-hybrid",
+        forge: { ...c.forge, assetId: saved.meta.id },
+        wardrobe: {
+          ...curW,
+          core: { ...curW.core, enabled: true, variant: "custom-glb-mesh" },
+        },
+      }));
+      fireSensory("confirm");
+      setForgeStatus({
+        kind: "ok",
+        text: `Forged ${filename} (${(saved.meta.byteLength / 1024).toFixed(1)} KB · ${tris} tris) — mounted live in Core Slot!`,
+      });
+    } catch {
+      setForgeStatus({ kind: "err", text: "Failed to forge .glb mesh." });
+    } finally {
+      setForging(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -774,8 +820,52 @@ export function KeyAvatarStudio() {
                     <span>KEY Spatial Forge (Hybrid .GLB Runtime)</span>
                   </div>
                   <p className="text-[11px] text-[hsl(30_12%_68%)] leading-relaxed">
-                    Drop any sculpted 3D <code className="text-white">.glb</code> model (from Tripo3D, Rodin, Meshy, TRELLIS, or Blender). Validated for glTF 2.0 integrity &amp; zero-SSRF, auto-centered, and wrapped in live KEY shaders.
+                    Generate a real binary <code className="text-white">.glb</code> mesh on-demand via SPF-02, or import any sculpted <code className="text-white">.glb</code> from Tripo3D, Rodin, Meshy, or Blender.
                   </p>
+                </div>
+
+                {/* SPF-02 1-Tap On-Demand Binary .GLB Generator */}
+                <div className="rounded-2xl border border-[hsl(24_95%_55%/0.28)] bg-[hsl(24_95%_55%/0.05)] p-3 space-y-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[hsl(24_95%_68%)]">
+                    SPF-02 · Forge New 3D .GLB Mesh
+                  </div>
+                  <div className="flex gap-1.5">
+                    <input
+                      type="text"
+                      value={forgePrompt}
+                      onChange={(e) => setForgePrompt(e.target.value)}
+                      placeholder="e.g. sentient brain key or crystal sanctuary..."
+                      className="flex-1 rounded-xl border border-white/[0.12] bg-black/45 px-2.5 py-1.5 text-xs text-white placeholder:text-[hsl(30_10%_48%)]"
+                    />
+                    <button
+                      type="button"
+                      disabled={forging}
+                      onClick={() => void handleForgeGenerateGlb()}
+                      className="rounded-xl bg-[hsl(24_95%_53%)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[hsl(24_95%_48%)] disabled:opacity-50"
+                    >
+                      {forging ? "Forging…" : "Forge"}
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(
+                      [
+                        { id: "sovereign-key-totem", label: "Sovereign Key" },
+                        { id: "sacred-brain-key", label: "Brain-Key .GLB" },
+                        { id: "luminous-companion", label: "Companion .GLB" },
+                        { id: "crystal-octa-sanctuary", label: "Crystal Octa" },
+                      ] as const
+                    ).map((a) => (
+                      <button
+                        key={a.id}
+                        type="button"
+                        disabled={forging}
+                        onClick={() => void handleForgeGenerateGlb(a.id)}
+                        className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 text-[10px] font-medium text-[hsl(30_14%_78%)] hover:border-[hsl(24_95%_55%/0.5)] hover:text-white disabled:opacity-50"
+                      >
+                        {a.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <label className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/[0.18] bg-white/[0.02] px-4 py-5 text-center cursor-pointer hover:border-[hsl(24_95%_55%/0.55)] hover:bg-white/[0.04] transition-colors">

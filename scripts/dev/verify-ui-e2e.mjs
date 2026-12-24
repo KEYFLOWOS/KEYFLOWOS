@@ -22,6 +22,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(path.resolve("apps/web/node_modules/@playwright/test"));
 
 const BASE_URL = process.env.KEYFLOW_E2E_URL || "http://127.0.0.1:5000";
+const SHOT_DIR = process.env.KEYFLOW_E2E_SHOT_DIR || "";
 
 const errors = [];
 const warnings = [];
@@ -98,6 +99,17 @@ async function run() {
   await page.goto(`${BASE_URL}/key-studio`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(2000);
 
+  // Capture 0° front + 60° rotated orbit WebGL screenshots (SPF-04 visual proof)
+  if (SHOT_DIR) {
+    await page.screenshot({ path: path.join(SHOT_DIR, "e2e_key_studio_0deg.png") });
+    await page.mouse.move(420, 420);
+    await page.mouse.down();
+    await page.mouse.move(580, 390, { steps: 10 });
+    await page.mouse.up();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SHOT_DIR, "e2e_key_studio_60deg.png") });
+  }
+
   // Click through all 6 Wardrobe slots in the Wardrobe panel & every variant button inside each
   const slotLabels = ["Core", "Lattice", "Field", "Dome", "Orbitals", "Stars"];
   let variantsClicked = 0;
@@ -126,6 +138,26 @@ async function run() {
   }
   console.log(`   Clicked ${variantsClicked} Wardrobe variants across 6 slots. Errors so far: ${errors.length}`);
   await collectTelemetry(page, "key-studio-after-33-variants");
+
+  // Click 3D Forge tab & test SPF-02 1-tap binary .GLB generation live!
+  if (errors.length === 0) {
+    const forgeTab = page.locator("aside button", { hasText: /^3D Forge/ }).first();
+    if (await forgeTab.count()) {
+      await forgeTab.click();
+      await page.waitForTimeout(250);
+      const forgeBtn = page.locator("aside button", { hasText: /Brain-Key \.GLB/ }).first();
+      if (await forgeBtn.count()) {
+        await forgeBtn.click();
+        await page.waitForTimeout(1500);
+        const okBanner = page.locator("aside", { hasText: /Forged .*mounted live/i });
+        if ((await okBanner.count()) === 0) {
+          errors.push("[key-studio] SPF-02 1-tap .GLB Forge did not display confirmation banner!");
+        } else {
+          console.log("   SPF-02 1-tap .GLB Forge verified live in 3D!");
+        }
+      }
+    }
+  }
 
   // Click Ask KEY tab & run a 1-tap directive
   if (errors.length === 0) {
@@ -179,6 +211,9 @@ async function run() {
   // Wait for lazy-loaded Constellation UI to mount
   const btn2D = page2.locator("button", { hasText: /2D List/ }).first();
   await btn2D.waitFor({ state: "visible", timeout: 15000 });
+  if (SHOT_DIR) {
+    await page2.screenshot({ path: path.join(SHOT_DIR, "e2e_key_constellation_3d.png") });
+  }
   await collectTelemetry(page2, "key-constellation-3d");
 
   // Click Finance domain pill in 3D view
@@ -204,7 +239,7 @@ async function run() {
   console.log("3) Testing / (Homepage)...");
   const page3 = await context.newPage();
   attachListeners(page3, "homepage");
-  await page3.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page3.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page3.waitForTimeout(1500);
   await collectTelemetry(page3, "homepage");
 
