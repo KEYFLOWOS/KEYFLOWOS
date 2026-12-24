@@ -410,11 +410,22 @@ export function parseSpatialTopologyManifest(
 }
 
 function normalizePosixPath(input: string): string {
-  return input
-    .trim()
-    .replace(/\\/g, '/')
-    .replace(/^\/+/, '')
-    .replace(/\/+$/, '');
+  const cleaned = input.trim().replaceAll('\\', '/');
+  let start = 0;
+  let end = cleaned.length;
+  while (start < end && cleaned.charCodeAt(start) === 47) start += 1;
+  while (end > start && cleaned.charCodeAt(end - 1) === 47) end -= 1;
+  return cleaned.slice(start, end);
+}
+
+function stripTrailingLineNumber(normalizedPath: string): string {
+  const colonIdx = normalizedPath.lastIndexOf(':');
+  if (colonIdx <= 0 || colonIdx === normalizedPath.length - 1) return normalizedPath;
+  for (let i = colonIdx + 1; i < normalizedPath.length; i += 1) {
+    const code = normalizedPath.charCodeAt(i);
+    if (code < 48 || code > 57) return normalizedPath;
+  }
+  return normalizedPath.slice(0, colonIdx);
 }
 
 /**
@@ -425,7 +436,7 @@ export function findSpatialFileByPath(
   manifest: SpatialTopologyManifest,
   filePath: string,
 ): SpatialFileEntry | null {
-  const norm = normalizePosixPath(filePath).replace(/:\d+$/, '');
+  const norm = stripTrailingLineNumber(normalizePosixPath(filePath));
   for (const folder of manifest.folders) {
     for (const file of folder.files) {
       if (file.path === norm) return file;

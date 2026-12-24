@@ -132,7 +132,7 @@ COPY --from=builder /app/packages/db/dist        ./packages/db/dist
 COPY --from=builder /app/packages/api/dist       ./packages/api/dist
 COPY --from=builder /app/packages/shared/dist         ./packages/shared/dist
 COPY --from=builder /app/packages/shared/constitution ./packages/shared/constitution
-COPY --from=builder /app/packages/shared/self-model   ./packages/shared/self-model
+COPY --from=builder /app/architecture/self-model                   ./architecture/self-model
 COPY --from=builder /app/architecture/cca/CCA-REGISTRY.json        ./architecture/cca/CCA-REGISTRY.json
 COPY --from=builder /app/architecture/LIVING-MEMORY-GRAPH.json     ./architecture/LIVING-MEMORY-GRAPH.json
 COPY --from=builder /app/architecture/LIVING-MEMORY-BASELINE.json  ./architecture/LIVING-MEMORY-BASELINE.json
@@ -205,7 +205,7 @@ COPY --from=builder /app/apps/web/next.config.ts ./apps/web/
 COPY --from=builder /app/apps/web/src/lib/env.ts ./apps/web/src/lib/env.ts
 COPY --from=builder /app/packages/ui/src ./packages/ui/src
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
-COPY --from=builder /app/packages/shared/self-model ./packages/shared/self-model
+COPY --from=builder /app/architecture/self-model ./architecture/self-model
 # Build identity — see the note on the server stage. This is the one /healthz
 # actually reads, since /api/healthz is served by the web app.
 ARG GIT_COMMIT=unknown

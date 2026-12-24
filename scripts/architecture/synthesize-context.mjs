@@ -38,7 +38,7 @@ export function buildPreBuildSynthesisDossier(target, options = {}) {
   const repoRoot = options.repoRoot ?? REPO_ROOT;
   const manifestPath = resolve(
     repoRoot,
-    'packages/shared/self-model/SPATIAL-TOPOLOGY-MANIFEST.json',
+    'architecture/self-model/SPATIAL-TOPOLOGY-MANIFEST.json',
   );
   const manifest = readJsonSafe(manifestPath);
   if (!manifest) {

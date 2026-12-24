@@ -5,7 +5,7 @@
  *
  * Scans the KEYFLOWOS monorepo without external dependencies (D-403) and emits
  * a compact, content-hashed manifest at:
- *   packages/shared/self-model/SPATIAL-TOPOLOGY-MANIFEST.json
+ *   architecture/self-model/SPATIAL-TOPOLOGY-MANIFEST.json
  *
  * Captures all 7 interconnected architectural layers + file-level code outlines:
  *   1. Folders & Files (11 monorepo zones, symbols, imports, decorators, codeLayout, constitutionClauses)
@@ -33,7 +33,7 @@ import { scanNestModulesGraph } from '../ci/module-dag-lib.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const DEFAULT_REPO_ROOT = resolve(__dirname, '../..');
-const DEFAULT_OUT_REL = 'packages/shared/self-model/SPATIAL-TOPOLOGY-MANIFEST.json';
+const DEFAULT_OUT_REL = 'architecture/self-model/SPATIAL-TOPOLOGY-MANIFEST.json';
 
 const IGNORED_DIRS = new Set([
   'node_modules',
@@ -255,6 +255,7 @@ function scanZoneFolders(repoRoot, zoneName, zoneRelRoot, constitutionBindings) 
         if (IGNORED_DIRS.has(entry.name)) continue;
         const childAbs = join(absDir, entry.name);
         const childRel = toPosix(relative(repoRoot, childAbs));
+        if (childRel === 'architecture/self-model') continue;
         subdirectories.push(childRel);
         walk(childAbs);
       } else if (entry.isFile()) {

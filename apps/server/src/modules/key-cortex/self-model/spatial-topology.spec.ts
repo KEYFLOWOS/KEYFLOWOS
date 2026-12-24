@@ -27,7 +27,7 @@ function resolveRepoRoot(): string {
   for (const dir of candidates) {
     if (
       fs.existsSync(
-        path.join(dir, 'packages', 'shared', 'self-model', 'SPATIAL-TOPOLOGY-MANIFEST.json'),
+        path.join(dir, 'architecture', 'self-model', 'SPATIAL-TOPOLOGY-MANIFEST.json'),
       )
     ) {
       return dir;
@@ -40,8 +40,7 @@ describe('SPATIAL-01 / SPATIAL-02B / SYNTH-01: 3D Omnidirectional Spatial Atlas 
   const repoRoot = resolveRepoRoot();
   const manifestPath = path.join(
     repoRoot,
-    'packages',
-    'shared',
+    'architecture',
     'self-model',
     'SPATIAL-TOPOLOGY-MANIFEST.json',
   );
@@ -251,10 +250,10 @@ describe('SPATIAL-01 / SPATIAL-02B / SYNTH-01: 3D Omnidirectional Spatial Atlas 
     const dockerfile = fs.readFileSync(path.join(repoRoot, 'Dockerfile'), 'utf8');
     expect(dockerfile).toContain('RUN node scripts/architecture/compile-spatial-topology.mjs');
     expect(dockerfile).toContain(
-      'COPY --from=builder /app/packages/shared/self-model   ./packages/shared/self-model',
+      'COPY --from=builder /app/architecture/self-model                   ./architecture/self-model',
     );
     expect(dockerfile).toContain(
-      'COPY --from=builder /app/packages/shared/self-model ./packages/shared/self-model',
+      'COPY --from=builder /app/architecture/self-model ./architecture/self-model',
     );
     expect(dockerfile).toContain(
       'COPY --from=builder /app/architecture/cca/CCA-REGISTRY.json        ./architecture/cca/CCA-REGISTRY.json',

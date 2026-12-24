@@ -6,9 +6,9 @@ import { SystemConstellationExplorer } from "@/components/constellation/system-c
 
 function loadSpatialManifest(): { manifest: SpatialTopologyManifest | null; error: string | null } {
   const candidates = [
-    path.resolve(process.cwd(), "packages", "shared", "self-model", "SPATIAL-TOPOLOGY-MANIFEST.json"),
-    path.resolve(process.cwd(), "..", "..", "packages", "shared", "self-model", "SPATIAL-TOPOLOGY-MANIFEST.json"),
-    path.resolve("/app", "packages", "shared", "self-model", "SPATIAL-TOPOLOGY-MANIFEST.json"),
+    path.resolve(process.cwd(), "architecture", "self-model", "SPATIAL-TOPOLOGY-MANIFEST.json"),
+    path.resolve(process.cwd(), "..", "..", "architecture", "self-model", "SPATIAL-TOPOLOGY-MANIFEST.json"),
+    path.resolve("/app", "architecture", "self-model", "SPATIAL-TOPOLOGY-MANIFEST.json"),
   ];
 
   for (const candidate of candidates) {
