@@ -148,7 +148,7 @@ export class FulfillmentPoInventoryDelegate {
     businessId: string,
     poId: string,
     targetStatus: 'SUBMITTED' | 'ACKNOWLEDGED' | 'SHIPPED' | 'RECEIVED',
-  ): Promise<any> {
+  ) {
     const po = await this.prisma.client.purchaseOrder.findFirst({
       where: { id: poId, businessId },
     });
@@ -183,7 +183,7 @@ export class FulfillmentPoInventoryDelegate {
       updateData.receivedAt = new Date();
     }
 
-    let updatedPO: any;
+    let updatedPO: typeof po;
 
     if (targetStatus === 'RECEIVED') {
       const warehouses = await this.prisma.client.warehouse.findMany({
@@ -354,7 +354,7 @@ export class FulfillmentPoInventoryDelegate {
     }
 
     if (targetStatus === 'RECEIVED') {
-      const poItems = (updatedPO.items as any[]) ?? [];
+      const poItems = (Array.isArray(updatedPO.items) ? updatedPO.items : []) as PurchaseOrderReceivedPayload['items'];
       this.events.emit('purchaseOrder.received', {
         businessId,
         purchaseOrderId: poId,
@@ -375,7 +375,7 @@ export class FulfillmentPoInventoryDelegate {
     };
   }
 
-  async activatePreorderRoute(businessId: string, routeId: string): Promise<any> {
+  async activatePreorderRoute(businessId: string, routeId: string) {
     const route = await this.prisma.client.fulfillmentRoute.findFirst({
       where: { id: routeId, businessId, strategy: 'PREORDER' },
       include: { order: { include: { items: true } } },

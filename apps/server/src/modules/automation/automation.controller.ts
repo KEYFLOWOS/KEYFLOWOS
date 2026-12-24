@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Inject, Param, Post, Patch, UseGuards, Logger, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { AutomationService } from './automation.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -36,7 +37,7 @@ export class AutomationController {
       where: { businessId, deletedAt: null },
       orderBy: { createdAt: 'desc' },
     });
-    return rows.map((r: any) => ({
+    return rows.map((r) => ({
       id: r.id,
       name: r.name,
       triggerEvent: r.trigger,
@@ -87,7 +88,7 @@ export class AutomationController {
     @Param('playbookId') playbookId: string,
     @Body() body: UpdatePlaybookDto,
   ) {
-    const updateData: any = {};
+    const updateData: Prisma.AutomationUpdateInput = {};
     if (body.name !== undefined) updateData.name = body.name;
     if (body.triggerEvent !== undefined || body.trigger !== undefined) updateData.trigger = body.triggerEvent || body.trigger;
     if (body.actions !== undefined || body.actionData !== undefined) updateData.actionData = body.actions || body.actionData;
@@ -144,7 +145,8 @@ export class AutomationController {
       });
 
       return { success: true, message: `Test run completed for "${playbook.name}"` };
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
       this.logger.error(`Test run failed for playbook ${playbookId}`, err);
       await this.activity.log({
         businessId,
@@ -153,10 +155,10 @@ export class AutomationController {
         entityId: playbookId,
         action: 'failed',
         title: `Test run failed: ${playbook.name}`,
-        detail: err?.message || 'Unknown error during test run',
+        detail: msg || 'Unknown error during test run',
         tone: 'error',
       });
-      return { success: false, error: err?.message || 'Test run failed' };
+      return { success: false, error: msg || 'Test run failed' };
     }
   }
 
@@ -230,9 +232,9 @@ Always pick the most relevant trigger. Include 1-3 actions in logical order. Add
           reasoning: flow.reasoning || '',
         },
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error('AI flow generation failed', err);
-      return { success: false, error: err?.message || 'AI generation failed' };
+      return { success: false, error: (err instanceof Error ? err.message : String(err)) || 'AI generation failed' };
     }
   }
 
@@ -305,9 +307,9 @@ Return ONLY valid JSON in this exact format:
         proposedFlow: parsed.proposedFlow || null,
         alternatives: Array.isArray(parsed.alternatives) ? parsed.alternatives : [],
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error('KEY flow interpretation failed', err);
-      return { success: false, error: err?.message || 'Interpretation failed' };
+      return { success: false, error: (err instanceof Error ? err.message : String(err)) || 'Interpretation failed' };
     }
   }
 
@@ -341,9 +343,9 @@ Return ONLY valid JSON in this exact format:
           enabled: row.enabled ?? true,
         },
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error('KEY flow build failed', err);
-      return { success: false, error: err?.message || 'Build failed' };
+      return { success: false, error: (err instanceof Error ? err.message : String(err)) || 'Build failed' };
     }
   }
 
@@ -380,9 +382,9 @@ Return ONLY valid JSON in this exact format:
           runCount: playbook.runCount + (result.executed ? 1 : 0),
         },
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error('KEY flow execution failed', err);
-      return { success: false, error: err?.message || 'Execution failed' };
+      return { success: false, error: (err instanceof Error ? err.message : String(err)) || 'Execution failed' };
     }
   }
 

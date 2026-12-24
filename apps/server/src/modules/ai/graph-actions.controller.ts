@@ -1327,7 +1327,7 @@ export class GraphActionsController {
 
     const pending = pendingApprovals
       .filter((a) => mayRead.step(a.toolName) && isOwn(a.planId ? proposerOf.get(a.planId) : a.userId))
-      .map((a: any) => ({
+      .map((a) => ({
       id: a.id,
       type: 'pending_approval' as const,
       toolName: a.toolName,
@@ -1337,15 +1337,28 @@ export class GraphActionsController {
       module: a.module ?? this.inferModule(a.toolName),
       status: 'pending' as const,
       createdAt: a.createdAt,
-      affectedEntities: a.inputPayload ? this.extractAffectedEntities(a.inputPayload) : [],
+      affectedEntities: isJsonObject(a.inputPayload) ? this.extractAffectedEntities(a.inputPayload) : [],
     }));
 
     // The same rule for the execution history: another member's run (its rationale names their
     // plan and step) is shown to the OWNER and an ADMIN only, and a run only under its tool's read scope.
-    const logs = (recentLogs.logs ?? recentLogs ?? [])
-      .filter((l: { userId: string | null; toolName: string | null }) =>
+    interface ExecutionLogRow {
+      id: string;
+      userId: string | null;
+      toolName: string | null;
+      action?: string | null;
+      rationale?: string | null;
+      riskTier?: number | null;
+      module?: string | null;
+      success?: boolean;
+      createdAt: Date | string;
+      outputSummary?: { changedEntities?: string[] } | null;
+    }
+    const rawLogs = (Array.isArray(recentLogs) ? recentLogs : recentLogs.logs ?? []) as ExecutionLogRow[];
+    const logs = rawLogs
+      .filter((l) =>
         isOwn(l.userId) && (l.toolName ? mayRead.step(l.toolName) : mayRead.seesEveryPlan))
-      .map((l: any) => ({
+      .map((l) => ({
       id: l.id,
       type: 'executed' as const,
       toolName: l.toolName,
@@ -1359,8 +1372,8 @@ export class GraphActionsController {
     }));
 
     const planItems = activePlans
-      .filter((p: any) => ['pending', 'in_progress', 'approved'].includes(p.status))
-      .map((p: any) => ({
+      .filter((p) => ['pending', 'in_progress', 'approved'].includes(p.status))
+      .map((p) => ({
         id: p.id,
         type: 'scheduled' as const,
         toolName: p.steps?.[0]?.toolName ?? 'plan',
@@ -1386,10 +1399,10 @@ export class GraphActionsController {
       counts: {
         pending: pending.length,
         approved: approved.length,
-        scheduled: planItems.filter((p: any) => p.status === 'scheduled').length,
-        active: planItems.filter((p: any) => p.status === 'active').length,
-        completed: logs.filter((l: any) => l.status === 'completed').length,
-        failed: logs.filter((l: any) => l.status === 'failed').length,
+        scheduled: planItems.filter((p) => p.status === 'scheduled').length,
+        active: planItems.filter((p) => p.status === 'active').length,
+        completed: logs.filter((l) => l.status === 'completed').length,
+        failed: logs.filter((l) => l.status === 'failed').length,
       },
       plans: activePlans,
     };
@@ -1516,17 +1529,17 @@ export class GraphActionsController {
     return null;
   }
 
-  private extractAffectedEntities(inputPayload: Record<string, any>): string[] {
+  private extractAffectedEntities(inputPayload: Record<string, unknown>): string[] {
     const entities: string[] = [];
     for (const key of ['contactId', 'invoiceId', 'bookingId', 'projectId', 'productId', 'campaignId']) {
-      if (inputPayload[key]) entities.push(`${key.replace('Id', '')}:${inputPayload[key]}`);
+      if (inputPayload[key]) entities.push(`${key.replace('Id', '')}:${String(inputPayload[key])}`);
     }
     return entities;
   }
 
   private estimateImpact(
     steps: Array<{ riskTier: number; module: string | null }>,
-    snapshot: any,
+    _snapshot: unknown,
   ): string {
     const highRisk = steps.filter(s => s.riskTier >= 3).length;
     const modules = [...new Set(steps.map(s => s.module).filter(Boolean))];

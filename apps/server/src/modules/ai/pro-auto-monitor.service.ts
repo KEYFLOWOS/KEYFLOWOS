@@ -106,7 +106,7 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
   }
 
   private async runPeriodicScan() {
-    const whereClause: any = { deletedAt: null };
+    const whereClause: { deletedAt: null; id?: { gt: string } } = { deletedAt: null };
     if (this.lastCursorId) {
       whereClause.id = { gt: this.lastCursorId };
     }
@@ -136,8 +136,8 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
 
         const insights = await this.scanInsights(biz.id);
         await this.escalateInsights(biz.id, insights, settings);
-      } catch (err: any) {
-        this.logger.warn(`Scan failed for business ${biz.id}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Scan failed for business ${biz.id}: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
   }
@@ -164,8 +164,8 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
       this.checkStorefrontHealth(snapshot, insights);
 
       await this.checkClientRisk(businessId, new Date(), insights);
-    } catch (err: any) {
-      this.logger.error(`Monitoring scan failed for ${businessId}: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.error(`Monitoring scan failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
     }
 
     insights.sort((a, b) => {
@@ -241,8 +241,8 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
               } else {
                 this.logger.warn(`Auto-execution of ${insight.suggestedTool} returned error for ${businessId}: ${result.error}`);
               }
-            } catch (err: any) {
-              this.logger.warn(`Auto-execution of ${insight.suggestedTool} failed for ${businessId}: ${(err as Error).message}`);
+            } catch (err: unknown) {
+              this.logger.warn(`Auto-execution of ${insight.suggestedTool} failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
             }
           }
         } else if (!insight.suggestedTool) {
@@ -309,7 +309,7 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  private async buildAutoExecArgs(businessId: string, insight: ProAutoInsight): Promise<Record<string, any> | null> {
+  private async buildAutoExecArgs(businessId: string, insight: ProAutoInsight): Promise<Record<string, unknown> | null> {
     const tool = insight.suggestedTool;
     if (!tool) return null;
 
@@ -686,8 +686,8 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
           timestamp: new Date().toISOString(),
         });
       }
-    } catch (err: any) {
-      this.logger.warn(`Client risk check failed: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.warn(`Client risk check failed: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 }

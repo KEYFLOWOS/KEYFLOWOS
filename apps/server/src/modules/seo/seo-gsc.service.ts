@@ -4,6 +4,15 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { SeoService } from './seo.service';
 
+interface GscConnectionMeta {
+  siteUrl?: string;
+  accessToken?: string;
+  refreshToken?: string;
+  lastSync?: string;
+  connectedAt?: string;
+  [key: string]: unknown;
+}
+
 @Injectable()
 export class SeoGoogleSearchConsoleService {
   private readonly logger = new Logger(SeoGoogleSearchConsoleService.name);
@@ -12,6 +21,19 @@ export class SeoGoogleSearchConsoleService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(SeoService) private readonly seo: SeoService,
   ) {}
+
+  private extractGscMeta(raw: unknown): { meta: Record<string, unknown>; gsc: GscConnectionMeta } {
+    const meta =
+      raw && typeof raw === 'object' && !Array.isArray(raw)
+        ? { ...(raw as Record<string, unknown>) }
+        : {};
+    const gscRaw = meta.gsc;
+    const gsc: GscConnectionMeta =
+      gscRaw && typeof gscRaw === 'object' && !Array.isArray(gscRaw)
+        ? (gscRaw as GscConnectionMeta)
+        : {};
+    return { meta, gsc };
+  }
 
   /**
    * W3-D12b-SEO-SECRET-MASK (review D12-ST-2): metaData.gsc holds the Google
@@ -25,8 +47,7 @@ export class SeoGoogleSearchConsoleService {
       where: { id: businessId, deletedAt: null },
       select: { metaData: true },
     });
-    const meta = (business?.metaData as Record<string, any>) ?? {};
-    const gsc = meta.gsc ?? {};
+    const { gsc } = this.extractGscMeta(business?.metaData);
 
     return {
       connected: Boolean(gsc.siteUrl && gsc.refreshToken),
@@ -51,15 +72,19 @@ export class SeoGoogleSearchConsoleService {
       const business = await lockBusinessMeta(tx, businessId, { live: true });
       if (!business) throw new Error('Business not found');
 
-      const meta = (business.metaData as Record<string, any>) ?? {};
+      const meta = (business.metaData as Record<string, unknown> | null) ?? {};
       // W3-D12b review repair (D12b-ST-2): the stored entry (its tokens and
       // lastSync) carries over only when the same site is saved again. A save
       // that names another site stores only what it sends, so a member who
       // sends just a site URL cannot point the stored Google tokens at a site
       // of their choosing and sync it with them.
-      const stored = meta.gsc;
-      const sameSite = Boolean(stored) && typeof stored === 'object' && stored.siteUrl === data.siteUrl;
-      const gsc = {
+      const storedRaw = meta.gsc;
+      const stored: GscConnectionMeta =
+        storedRaw && typeof storedRaw === 'object' && !Array.isArray(storedRaw)
+          ? (storedRaw as GscConnectionMeta)
+          : {};
+      const sameSite = stored.siteUrl === data.siteUrl;
+      const gsc: GscConnectionMeta = {
         ...(sameSite ? stored : {}),
         siteUrl: data.siteUrl,
         ...(data.accessToken ? { accessToken: data.accessToken } : {}),
@@ -69,7 +94,7 @@ export class SeoGoogleSearchConsoleService {
 
       await tx.business.update({
         where: { id: businessId },
-        data: { metaData: { ...meta, gsc } },
+        data: { metaData: { ...meta, gsc } as Prisma.InputJsonValue },
       });
     });
 
@@ -81,12 +106,12 @@ export class SeoGoogleSearchConsoleService {
       const business = await lockBusinessMeta(tx, businessId, { live: true });
       if (!business) return;
 
-      const meta = (business.metaData as Record<string, any>) ?? {};
+      const meta = { ...((business.metaData as Record<string, unknown> | null) ?? {}) };
       delete meta.gsc;
 
       await tx.business.update({
         where: { id: businessId },
-        data: { metaData: meta },
+        data: { metaData: meta as Prisma.InputJsonValue },
       });
     });
 
@@ -106,10 +131,9 @@ export class SeoGoogleSearchConsoleService {
       where: { id: businessId, deletedAt: null },
       select: { metaData: true },
     });
-    const meta = (business?.metaData as Record<string, any>) ?? {};
-    const gsc = meta.gsc ?? {};
+    const { gsc } = this.extractGscMeta(business?.metaData);
 
-    if (!gsc.accessToken) {
+    if (!gsc.accessToken || !gsc.siteUrl) {
       return {
         synced: false,
         reason: 'No access token available. Please reconnect Google Search Console.',
@@ -155,11 +179,12 @@ export class SeoGoogleSearchConsoleService {
         queriesUpdated: queryResult.updated,
         pagesUpdated: pageResult.updated,
       };
-    } catch (err: any) {
-      this.logger.error(`GSC sync failed: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      this.logger.error(`GSC sync failed: ${message}`);
       return {
         synced: false,
-        reason: `Sync failed: ${(err as Error).message}`,
+        reason: `Sync failed: ${message}`,
       };
     }
   }

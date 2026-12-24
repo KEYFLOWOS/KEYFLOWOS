@@ -1,5 +1,6 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CrmService } from '../crm/crm.service';
@@ -51,7 +52,7 @@ export interface ConversationalAction {
   action: string;
   toolName?: string;
   description: string;
-  payload: Record<string, any>;
+  payload: Record<string, unknown>;
   confidence: number;
   requiresConfirmation: boolean;
 }
@@ -61,7 +62,7 @@ export interface ConversationalResponse {
   actions: ConversationalAction[];
   sentiment: 'positive' | 'neutral' | 'negative' | 'urgent';
   intent: string;
-  extractedData: Record<string, any>;
+  extractedData: Record<string, unknown>;
 }
 
 @Injectable()
@@ -156,8 +157,8 @@ export class ConversationalAIService {
         try {
           const result = await this.executeAction(ctx.businessId, action, turn.toolSight);
           executedActions.push({ ...action, ...result });
-        } catch (err: any) {
-          this.logger.error(`Action ${action.action} failed: ${(err as Error).message}`);
+        } catch (err: unknown) {
+          this.logger.error(`Action ${action.action} failed: ${err instanceof Error ? err.message : String(err)}`);
           executedActions.push({ ...action, requiresConfirmation: true });
         }
       } else {
@@ -259,8 +260,8 @@ export class ConversationalAIService {
             `- ${s.start.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`
           ).join('\n') + '\nSuggest one of these slots if the customer wants to book.\n';
         }
-      } catch (err: any) {
-        this.logger.warn(`Calendar context fetch failed: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Calendar context fetch failed: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
 
@@ -338,28 +339,41 @@ Respond with JSON only:
       );
 
       const content = response.content?.trim() ?? '';
-      const jsonMatch = content.match(/\{[\s\S]*\]/);
+      const jsonMatch = content.match(/\{[\s\S]*\}/);
       if (!jsonMatch) {
         return this.fallbackResponse(ctx, turn);
       }
 
-      const parsed = JSON.parse(jsonMatch[0]);
+      const parsed = JSON.parse(jsonMatch[0]) as {
+        reply?: string;
+        sentiment?: ConversationalResponse['sentiment'];
+        intent?: string;
+        extractedData?: Record<string, unknown>;
+        actions?: Array<{
+          action?: string;
+          toolName?: string | null;
+          description?: string;
+          payload?: Record<string, unknown>;
+          confidence?: number;
+          requiresConfirmation?: boolean;
+        }>;
+      };
       return {
         reply: parsed.reply ?? 'Thank you for your message. Our team will get back to you shortly.',
         sentiment: parsed.sentiment ?? 'neutral',
         intent: parsed.intent ?? 'general',
         extractedData: parsed.extractedData ?? {},
-        actions: Array.isArray(parsed.actions) ? parsed.actions.map((a: any) => ({
+        actions: Array.isArray(parsed.actions) ? parsed.actions.map((a) => ({
           action: a.action ?? 'unknown',
-          toolName: a.toolName ?? null,
+          toolName: a.toolName ?? undefined,
           description: a.description ?? '',
           payload: a.payload ?? {},
           confidence: a.confidence ?? 0.5,
           requiresConfirmation: a.requiresConfirmation ?? true,
         })) : [],
       };
-    } catch (err: any) {
-      this.logger.error(`Message analysis failed: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.error(`Message analysis failed: ${err instanceof Error ? err.message : String(err)}`);
       return this.fallbackResponse(ctx, turn);
     }
   }
@@ -377,7 +391,7 @@ Respond with JSON only:
     // The surface is declared so the action boundary can say so; for a
     // capability it has adopted this throws, and the caller above already
     // reports a thrown action as one that still needs a human.
-    const result = await this.flowOrchestrator.executeToolDirectly(
+    await this.flowOrchestrator.executeToolDirectly(
       businessId,
       action.toolName,
       action.payload,
@@ -390,7 +404,7 @@ Respond with JSON only:
 
   private async resolveContact(ctx: ConversationalContext): Promise<{ id: string }> {
     // Try to find existing contact by phone or email
-    const where: any = { businessId: ctx.businessId, deletedAt: null };
+    const where: Prisma.ContactWhereInput = { businessId: ctx.businessId, deletedAt: null };
 
     if (ctx.channel === 'whatsapp' || ctx.channel === 'sms') {
       where.phone = ctx.from;
@@ -423,7 +437,7 @@ Respond with JSON only:
   }
 
   private async loadThreadHistory(ctx: ConversationalContext): Promise<Array<{ role: string; content: string; timestamp: Date }>> {
-    let messages: any[] = [];
+    let messages: Array<{ direction: string; body: string | null; createdAt: Date }> = [];
 
     if (ctx.channel === 'whatsapp') {
       messages = await this.prisma.client.whatsAppMessage.findMany({

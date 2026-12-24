@@ -136,7 +136,7 @@ export class IdentitySignupService {
         emailConfirm: !requireVerification,
         userMetadata,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.translateAndThrow(err);
     }
 
@@ -166,7 +166,7 @@ export class IdentitySignupService {
         password: args.password,
         redirectTo,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       // W5-SYSTEM-EMAIL-CALLERS review SEC-W5SEC-2 (SEC-W4HK-1, 9B-D2): user id,
       // no address; the Supabase error text is redacted too.
       this.logger.warn(
@@ -185,7 +185,7 @@ export class IdentitySignupService {
         recipientName: fullName || undefined,
         confirmationUrl: link,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       // W5-SYSTEM-EMAIL-CALLERS (SEC-W4HK-1, 9B-D2): name the user id, never the
       // address; the sink's error text can quote it, so it is redacted too.
       this.logger.warn(
@@ -238,7 +238,7 @@ export class IdentitySignupService {
     let user;
     try {
       user = await this.supabaseAdmin.findUserByEmail(email);
-    } catch (err: any) {
+    } catch (err: unknown) {
       // W5-SYSTEM-EMAIL-CALLERS review SEC-W5SEC-2 (SEC-W4HK-1, 9B-D2): no user
       // id yet, so the line names no one; the Supabase error text is redacted.
       this.logger.warn(
@@ -255,7 +255,7 @@ export class IdentitySignupService {
     let link: string;
     try {
       link = await this.supabaseAdmin.generateConfirmationLink({ email, redirectTo });
-    } catch (err: any) {
+    } catch (err: unknown) {
       // W5-SYSTEM-EMAIL-CALLERS review SEC-W5SEC-2 (SEC-W4HK-1, 9B-D2): user id,
       // no address; the Supabase error text is redacted too.
       this.logger.warn(
@@ -272,7 +272,7 @@ export class IdentitySignupService {
         recipientName: typeof recipientName === 'string' ? recipientName : undefined,
         confirmationUrl: link,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       // W5-SYSTEM-EMAIL-CALLERS (SEC-W4HK-1, 9B-D2): user id, no address.
       this.logger.warn(
         `resendVerification send failed for user ${user.id}: ${redactAddresses(err instanceof Error ? err.message : String(err))}`,
@@ -332,7 +332,7 @@ export class IdentitySignupService {
         body: JSON.stringify({ email, password }),
         signal: AbortSignal.timeout(10_000),
       });
-    } catch (err: any) {
+    } catch {
       // Network/DNS/VPN failure reaching Supabase — surface a readable,
       // retryable error instead of a bare 500 "fetch failed".
       throw new BadRequestException({

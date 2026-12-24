@@ -98,7 +98,7 @@ export class SupplierController {
   createSupplierProduct(
     @Param('businessId') businessId: string,
     @Param('connectionId') connectionId: string,
-    @Body() body: any,
+    @Body() body: Omit<Parameters<SupplierService['createSupplierProduct']>[1], 'supplierConnectionId'>,
   ) {
     return this.supplierService.createSupplierProduct(businessId, {
       ...body,
@@ -120,7 +120,7 @@ export class SupplierController {
   updateSupplierProduct(
     @Param('businessId') businessId: string,
     @Param('supplierProductId') supplierProductId: string,
-    @Body() body: any,
+    @Body() body: Parameters<SupplierService['updateSupplierProduct']>[2],
   ) {
     return this.supplierService.updateSupplierProduct(businessId, supplierProductId, body);
   }
@@ -137,7 +137,7 @@ export class SupplierController {
   createProductFromSupplier(
     @Param('businessId') businessId: string,
     @Param('supplierProductId') supplierProductId: string,
-    @Body() body: any,
+    @Body() body: Parameters<SupplierService['createProductFromSupplier']>[2],
   ) {
     return this.supplierService.createProductFromSupplier(businessId, supplierProductId, body);
   }
@@ -156,7 +156,7 @@ export class SupplierController {
   createProductVariant(
     @Param('businessId') businessId: string,
     @Param('productId') productId: string,
-    @Body() body: any,
+    @Body() body: Omit<Parameters<SupplierService['createProductVariant']>[1], 'productId'>,
   ) {
     return this.supplierService.createProductVariant(businessId, {
       ...body,
@@ -168,7 +168,7 @@ export class SupplierController {
   updateProductVariant(
     @Param('businessId') businessId: string,
     @Param('variantId') variantId: string,
-    @Body() body: any,
+    @Body() body: Parameters<SupplierService['updateProductVariant']>[2],
   ) {
     return this.supplierService.updateProductVariant(businessId, variantId, body);
   }
@@ -197,7 +197,7 @@ export class SupplierController {
   createProductSourceLink(
     @Param('businessId') businessId: string,
     @Param('productId') productId: string,
-    @Body() body: any,
+    @Body() body: Omit<Parameters<SupplierService['createProductSourceLink']>[1], 'productId'>,
   ) {
     return this.supplierService.createProductSourceLink(businessId, {
       ...body,
@@ -209,7 +209,7 @@ export class SupplierController {
   updateProductSourceLink(
     @Param('businessId') businessId: string,
     @Param('linkId') linkId: string,
-    @Body() body: any,
+    @Body() body: Parameters<SupplierService['updateProductSourceLink']>[2],
   ) {
     return this.supplierService.updateProductSourceLink(businessId, linkId, body);
   }
@@ -236,7 +236,7 @@ export class SupplierController {
   upsertProductCostProfile(
     @Param('businessId') businessId: string,
     @Param('productId') productId: string,
-    @Body() body: any,
+    @Body() body: Omit<Parameters<SupplierService['upsertProductCostProfile']>[1], 'productId'>,
   ) {
     return this.supplierService.upsertProductCostProfile(businessId, {
       ...body,

@@ -144,9 +144,9 @@ Keep the script concise (under 200 words total). Be natural and conversational.`
     try {
       const content = response.content || '{}';
       script = JSON.parse(content) as CallScriptResult;
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(
-        `Failed to parse AI response for call script: ${err?.message}`,
+        `Failed to parse AI response for call script: ${err instanceof Error ? err.message : String(err)}`,
       );
       throw new Error('Failed to generate call script', { cause: err });
     }
@@ -170,10 +170,10 @@ Keep the script concise (under 200 words total). Be natural and conversational.`
   }
 
   private inferGoal(
-    contact: any,
-    invoices: any[],
-    deals: any[],
-    bookings: any[],
+    contact: { lastInteractionAt?: Date | string | null },
+    invoices: Array<{ status?: string | null; dueDate?: Date | string | null }>,
+    deals: ReadonlyArray<unknown>,
+    bookings: Array<{ status?: string | null }>,
   ): string {
     const now = new Date();
     const hasOverdue = invoices.some(

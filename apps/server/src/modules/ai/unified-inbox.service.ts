@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 
@@ -10,7 +11,7 @@ export interface InboundMessageContext {
   body: string;
   messageId?: string;
   subject?: string;
-  rawPayload?: Record<string, any>;
+  rawPayload?: Record<string, unknown>;
 }
 
 export interface ThreadFilter {
@@ -88,7 +89,7 @@ export class UnifiedInboxService {
         channel: ctx.channel,
         direction: 'inbound',
         contentText: ctx.body,
-        rawPayload: ctx.rawPayload ? (ctx.rawPayload as any) : undefined,
+        rawPayload: ctx.rawPayload ? (ctx.rawPayload as Prisma.InputJsonValue) : undefined,
         externalMessageId: ctx.messageId ?? null,
         receivedAt: new Date(),
       },
@@ -117,7 +118,7 @@ export class UnifiedInboxService {
       aiDraft?: boolean;
       aiApproved?: boolean;
       externalId?: string;
-      rawPayload?: Record<string, any>;
+      rawPayload?: Record<string, unknown>;
     },
   ): Promise<string> {
     // key_inbox_messages carries its own businessId and channel; the old
@@ -138,7 +139,7 @@ export class UnifiedInboxService {
         aiDraft: opts?.aiDraft ?? false,
         aiApproved: opts?.aiApproved ?? false,
         externalMessageId: opts?.externalId ?? null,
-        rawPayload: opts?.rawPayload ? (opts.rawPayload as any) : undefined,
+        rawPayload: opts?.rawPayload ? (opts.rawPayload as Prisma.InputJsonValue) : undefined,
       },
     });
 
@@ -171,11 +172,8 @@ export class UnifiedInboxService {
       }));
   }
 
-  async getInbox(businessId: string, filters?: ThreadFilter): Promise<{
-    threads: Array<any>;
-    total: number;
-  }> {
-    const where: any = { businessId };
+  async getInbox(businessId: string, filters?: ThreadFilter) {
+    const where: Prisma.KeyInboxThreadWhereInput = { businessId };
     if (filters?.channel) where.channel = filters.channel;
     if (filters?.status) where.status = filters.status;
     if (filters?.assignedRole) where.assignedRole = filters.assignedRole;
@@ -202,7 +200,7 @@ export class UnifiedInboxService {
     return { threads, total };
   }
 
-  async getThread(threadId: string): Promise<any | null> {
+  async getThread(threadId: string) {
     return this.prisma.client.keyInboxThread.findUnique({
       where: { id: threadId },
       include: {
@@ -260,7 +258,7 @@ export class UnifiedInboxService {
     });
   }
 
-  async getThreadsByRole(businessId: string, role: string): Promise<any[]> {
+  async getThreadsByRole(businessId: string, role: string) {
     return this.prisma.client.keyInboxThread.findMany({
       where: { businessId, assignedRole: role, status: 'open' },
       orderBy: { lastMessageAt: 'desc' },

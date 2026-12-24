@@ -1,6 +1,7 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 
@@ -126,11 +127,11 @@ export class SeoService {
   }
 
   async getPages(businessId: string, filters?: { pageType?: string; indexingStatus?: string; sortBy?: string }) {
-    const where: any = { businessId };
+    const where: Prisma.SeoPageWhereInput = { businessId };
     if (filters?.pageType) where.pageType = filters.pageType;
     if (filters?.indexingStatus) where.indexingStatus = filters.indexingStatus;
 
-    const orderBy: any = {};
+    const orderBy: Prisma.SeoPageOrderByWithRelationInput = {};
     switch (filters?.sortBy) {
       case 'clicks': orderBy.clicks = 'desc'; break;
       case 'impressions': orderBy.impressions = 'desc'; break;
@@ -160,7 +161,7 @@ export class SeoService {
   }
 
   async getKeywords(businessId: string, filters?: { tracked?: boolean; trend?: string }) {
-    const where: any = { businessId };
+    const where: Prisma.SeoKeywordWhereInput = { businessId };
     if (filters?.tracked !== undefined) where.isTracked = filters.tracked;
     if (filters?.trend) where.trend = filters.trend;
 
@@ -197,7 +198,7 @@ export class SeoService {
   }
 
   async getIssues(businessId: string, filters?: { status?: string; severity?: string; category?: string }) {
-    const where: any = { businessId };
+    const where: Prisma.SeoIssueWhereInput = { businessId };
     if (filters?.status) where.status = filters.status;
     if (filters?.severity) where.severity = filters.severity;
     if (filters?.category) where.category = filters.category;
@@ -220,7 +221,7 @@ export class SeoService {
   }
 
   async getContentBriefs(businessId: string, filters?: { status?: string }) {
-    const where: any = { businessId };
+    const where: Prisma.ContentBriefWhereInput = { businessId };
     if (filters?.status) where.status = filters.status;
 
     return this.prisma.client.contentBrief.findMany({
@@ -244,7 +245,7 @@ export class SeoService {
     });
     if (!brief) throw new NotFoundException('Content brief not found');
 
-    const data: any = { status };
+    const data: Prisma.ContentBriefUpdateInput = { status };
     if (status === 'approved') {
       data.approvalStatus = 'approved';
       data.approvedBy = approvedBy;
@@ -309,13 +310,14 @@ export class SeoService {
 
     let synced = 0;
     const baseUrl = `/book/${business.slug}`;
+    const meta = business.metaData as { storefront?: { seo?: { metaDescription?: string } } } | null;
 
     await this.upsertPage(businessId, {
       url: baseUrl,
       path: baseUrl,
       pageType: 'storefront',
       title: business.name ?? 'Storefront',
-      wordCount: ((business.metaData as any)?.storefront?.seo?.metaDescription ?? '').length,
+      wordCount: (meta?.storefront?.seo?.metaDescription ?? '').length,
     });
     synced++;
 
@@ -395,7 +397,7 @@ export class SeoService {
     });
     const existingSet = new Set(existingOpenIssues.map(i => `${i.issueType}:${i.pageUrl}`));
 
-    const newIssues: any[] = [];
+    const newIssues: Prisma.SeoIssueCreateManyInput[] = [];
 
     for (const page of pages) {
       if (!page.metaTitle && !page.title) {
