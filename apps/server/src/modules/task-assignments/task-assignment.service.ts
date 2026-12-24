@@ -1,6 +1,7 @@
 import { Logger as __KfNfLogger , Optional } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BUSINESS_EVENT_PORT, type BusinessEventPort } from '../../core/ports/platform-ports';
@@ -229,7 +230,7 @@ export class TaskAssignmentService {
     },
   ) {
     await this.assertAssignableInBusiness(assignableType, assignableId, options?.businessId);
-    const where: any = {
+    const where: Prisma.TaskAssignmentWhereInput = {
       assignableType,
       assignableId,
       unassignedAt: null,
@@ -570,7 +571,7 @@ export class TaskAssignmentService {
           businessId,
         });
         results.push({ success: true, taskId: t.taskId, assignmentId: r.id });
-      } catch (err: any) {
+      } catch (err: unknown) {
         results.push({ success: false, taskId: t.taskId, error: (err as Error).message });
       }
     }
@@ -700,7 +701,7 @@ export class TaskAssignmentService {
           assignableId: input.assignableId,
         },
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
         this.logger.warn(`Best-effort: ${err instanceof Error ? err.message : err}`);
       }
   }

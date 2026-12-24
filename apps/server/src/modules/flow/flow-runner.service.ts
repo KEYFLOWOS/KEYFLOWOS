@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { FlowActionRegistry, ActionContext } from './flow-action.registry';
@@ -185,7 +186,7 @@ export class FlowRunnerService {
       };
       await this.prisma.client.automationFlow.update({
         where: { id: flowId },
-        data: { metrics: next as any },
+        data: { metrics: next as Prisma.InputJsonValue },
       });
     } catch (e: unknown) {
       this.logger.error(`Failed to update flow metrics: ${(e as Error).message}`);
@@ -269,7 +270,7 @@ export class FlowRunnerService {
         nodeId: node.id,
         nodeType: node.type,
         status: 'RUNNING',
-        input: node.data as any,
+        input: node.data as Prisma.InputJsonValue,
         startedAt: new Date(),
       },
     });
@@ -340,7 +341,7 @@ export class FlowRunnerService {
   private async completeStep(stepId: string, output: Record<string, unknown>) {
     await this.prisma.client.flowRunStep.update({
       where: { id: stepId },
-      data: { status: 'COMPLETED', output: output as any, completedAt: new Date() },
+      data: { status: 'COMPLETED', output: output as Prisma.InputJsonValue, completedAt: new Date() },
     });
   }
 

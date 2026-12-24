@@ -78,7 +78,7 @@ export class GeneratedDocumentService {
 
     // 3. Track in database
     const folderPath = this.resolveFolderPath(entityType);
-    const generatedDoc = await (this.prisma.client as any).generatedDocument.create({
+    const generatedDoc = await this.prisma.client.generatedDocument.create({
       data: {
         businessId,
         entityType,
@@ -105,7 +105,7 @@ export class GeneratedDocumentService {
    * Check if a document has already been uploaded for a given entity.
    */
   async exists(businessId: string, entityType: string, entityId: string): Promise<boolean> {
-    const count = await (this.prisma.client as any).generatedDocument.count({
+    const count = await this.prisma.client.generatedDocument.count({
       where: { businessId, entityType, entityId },
     });
     return count > 0;
@@ -129,7 +129,7 @@ export class GeneratedDocumentService {
           ],
         }
       : {};
-    return (this.prisma.client as any).generatedDocument.findMany({
+    return this.prisma.client.generatedDocument.findMany({
       where: {
         businessId,
         ...typesOf,

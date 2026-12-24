@@ -355,7 +355,7 @@ export class ClientMomentumService {
               recommendationsGenerated++;
             }
           }
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.logger.warn(`[Momentum] Failed to process contact ${contact.id}: ${(err as Error).message}`);
         }
       }
@@ -521,7 +521,7 @@ export class ClientMomentumService {
         if (parsed.title) rec.title = parsed.title;
         if (parsed.description) rec.description = parsed.description;
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.debug(`[Momentum] AI enrichment skipped for ${rec.type}: ${(err as Error).message}`);
     }
   }
@@ -560,7 +560,7 @@ export class ClientMomentumService {
           };
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
         this.logger.warn(`Invalid dates: ${err instanceof Error ? err.message : err}`);
       }
     return null;

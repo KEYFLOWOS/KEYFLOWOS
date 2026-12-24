@@ -141,7 +141,7 @@ export class MessageIntakeOrchestrator {
 
     try {
       await this.buildPlan(intake.id);
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Failed to build message intake plan for ${intake.id}: ${message}`);
       await this.prisma.client.messageIntake.update({
@@ -371,7 +371,7 @@ export class MessageIntakeOrchestrator {
             const item = await this.commandService.create(businessId, {
               title: payload.title,
               description: payload.description,
-              category: payload.category as any,
+              category: payload.category as Parameters<CommandService['create']>[1]['category'],
               actionType: payload.actionType,
               sourceModule: 'KEY_AI',
               sourceType: 'message_intake',
@@ -463,7 +463,7 @@ export class MessageIntakeOrchestrator {
       }).catch((err) => this.logger.warn(`Timeline event failed: ${(err as Error).message}`));
 
       return { success: true, results };
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(`Message intake execution failed for ${intakeId}: ${message}`);
       await this.prisma.client.messageIntake.update({
