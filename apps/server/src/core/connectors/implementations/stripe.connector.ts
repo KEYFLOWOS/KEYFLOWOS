@@ -124,7 +124,7 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
         account: data.livemode ? 'Live mode' : 'Test mode',
         detail: top ? `Available: ${(top.amount / 100).toFixed(2)} ${top.currency.toUpperCase()}` : 'Zero balance',
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
   }
@@ -478,7 +478,7 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
         }
       }
       await this.trackActivity(businessId);
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
         `Stripe live transaction fetch failed; serving ${local.length} local row(s): ${err instanceof Error ? err.message : err}`,
       );
@@ -608,7 +608,7 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
           createdAt: new Date(r.created * 1000),
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`Stripe refunds list failed: ${err instanceof Error ? err.message : err}`);
     }
     return out;
@@ -679,7 +679,7 @@ export class StripeConnector implements IConnector, IPaymentGatewayConnector {
           currency = (first.currency || 'usd').toUpperCase();
           description = first.description || '';
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
           this.logger.warn(`Line item lookup failures: ${err instanceof Error ? err.message : err}`);
         }
       links.push({

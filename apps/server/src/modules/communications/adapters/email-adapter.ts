@@ -11,7 +11,11 @@ import {
 export class EmailAdapter implements ChannelAdapter {
   readonly provider = 'GOOGLE';
 
-  async publish(connection: any, destination: any, payload: PublishPayload): Promise<PublishResponse> {
+  async publish(
+    connection: { token?: string | null },
+    destination: { platformId?: string | null; displayName?: string | null },
+    payload: PublishPayload,
+  ): Promise<PublishResponse> {
     const accessToken = connection.token;
     const senderEmail = destination.platformId;
 
@@ -88,9 +92,9 @@ export class EmailAdapter implements ChannelAdapter {
         return { success: false, errorCode: 'GMAIL_SEND_ERROR', errorMessage: `Gmail API error: ${response.status} - ${errorText}`, isTransient: response.status >= 500 || response.status === 429 };
       }
 
-      const result = (await response.json()) as any;
+      const result = (await response.json()) as Record<string, unknown> & { id?: string };
       return { success: true, externalPostId: result.id, raw: result };
-    } catch (err: any) {
+    } catch (err: unknown) {
       const normalized = this.normalizeError(err);
       return { success: false, errorCode: normalized.code, errorMessage: normalized.message, isTransient: normalized.isTransient };
     }

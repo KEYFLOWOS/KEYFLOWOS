@@ -13,24 +13,6 @@ import { ConnectorRegistryService } from '../../core/connectors/connector-regist
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
 
-interface ScannedFile {
-  id: string;
-  name: string;
-  mimeType: string;
-  webViewLink?: string;
-  modifiedTime: string;
-  size?: number;
-}
-
-interface ScannedMessage {
-  id: string;
-  from: string;
-  body?: string;
-  timestamp: string;
-  type: string;
-  mediaUrl?: string;
-}
-
 @Injectable()
 export class ConnectorIntelligenceService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(ConnectorIntelligenceService.name);
@@ -78,7 +60,7 @@ export class ConnectorIntelligenceService implements OnModuleInit, OnModuleDestr
     for (const biz of businesses) {
       try {
         await this.scanBusinessConnectors(biz.id);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Connector scan failed for ${biz.id}: ${(err as Error).message}`);
       }
     }
@@ -110,7 +92,7 @@ export class ConnectorIntelligenceService implements OnModuleInit, OnModuleDestr
             await this.connectorRegistry.syncConnector('gmail', businessId);
             break;
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(`Scan ${status.connectorType} for ${businessId}: ${(err as Error).message}`);
       }
     }
@@ -201,7 +183,7 @@ export class ConnectorIntelligenceService implements OnModuleInit, OnModuleDestr
       });
 
       return { scanned, newFiles };
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       await this.prisma.client.driveSyncCursor.update({
         where: { businessId },
@@ -271,7 +253,7 @@ export class ConnectorIntelligenceService implements OnModuleInit, OnModuleDestr
       });
 
       this.logger.log(`Extracted Drive file: ${name} (${result.documentType}, ${Math.round(result.confidence * 100)}%) for ${businessId}`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       await this.prisma.client.driveIntakeFile.update({
         where: { id: intakeId },

@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { AiExecutionLogService } from './ai-execution-log.service';
@@ -90,7 +91,7 @@ export class CalendarIntelligenceService {
         );
 
         return { available: false, conflicts: googleConflicts.conflicts, alternativeSlots: alternatives };
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(`Google Calendar check failed, falling back to internal: ${(err as Error).message}`);
       }
     }
@@ -136,13 +137,14 @@ export class CalendarIntelligenceService {
       select: { businessHours: true, timezone: true },
     });
 
-    const businessHours = (business?.businessHours as any) ?? {
-      monday: { open: '09:00', close: '17:00' },
-      tuesday: { open: '09:00', close: '17:00' },
-      wednesday: { open: '09:00', close: '17:00' },
-      thursday: { open: '09:00', close: '17:00' },
-      friday: { open: '09:00', close: '17:00' },
-    };
+    const businessHours: Record<string, { open: string; close: string; closed?: boolean } | undefined> =
+      (business?.businessHours as Record<string, { open: string; close: string; closed?: boolean } | undefined> | null) ?? {
+        monday: { open: '09:00', close: '17:00' },
+        tuesday: { open: '09:00', close: '17:00' },
+        wednesday: { open: '09:00', close: '17:00' },
+        thursday: { open: '09:00', close: '17:00' },
+        friday: { open: '09:00', close: '17:00' },
+      };
 
     const slots: AvailabilitySlot[] = [];
     const endDate = new Date(after.getTime() + daysAhead * 24 * 60 * 60 * 1000);
@@ -308,7 +310,7 @@ Return JSON only:
           return { slots: sorted.slice(0, 5), reasoning };
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`AI slot suggestion failed: ${(err as Error).message}`);
     }
 
@@ -321,7 +323,7 @@ Return JSON only:
     calendarId: string,
     start: Date,
     end: Date,
-    ignoreEventId?: string,
+    _ignoreEventId?: string,
   ): Promise<{ available: boolean; conflicts: CalendarConflict[] }> {
     const body = {
       timeMin: start.toISOString(),
@@ -381,7 +383,7 @@ Return JSON only:
     end: Date,
     ignoreEventId?: string,
   ): Promise<CalendarConflict[]> {
-    const where: any = {
+    const where: Prisma.CalendarEventWhereInput = {
       businessId,
       status: { notIn: ['cancelled', 'declined'] },
       OR: [

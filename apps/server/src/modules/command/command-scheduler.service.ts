@@ -31,7 +31,7 @@ export class CommandSchedulerService {
   async scheduledScan() {
     this.logger.log('Starting scheduled command generation scan');
     try {
-      const businesses = await (this.prisma.client as any).business.findMany({
+      const businesses = await this.prisma.client.business.findMany({
         select: { id: true },
         take: 1000,
       });
@@ -42,17 +42,17 @@ export class CommandSchedulerService {
           if (result.created > 0 || result.skipped > 0) {
             this.logger.debug(`Business ${business.id}: created ${result.created}, skipped ${result.skipped}`);
           }
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.logger.warn(`Scheduled scan failed for business ${business.id}: ${(err as Error).message}`);
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(`Scheduled scan failed: ${(err as Error).message}`);
     }
   }
 
   async getLastScanTime(businessId: string): Promise<Date | null> {
-    const latest = await (this.prisma.client as any).commandItem.findFirst({
+    const latest = await this.prisma.client.commandItem.findFirst({
       where: { businessId },
       orderBy: { createdAt: 'desc' },
       select: { createdAt: true },

@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { NetworkActivityService } from './network-activity.service';
@@ -77,7 +78,7 @@ export class OpportunityService {
     page?: number;
     limit?: number;
   }) {
-    const where: any = { deletedAt: null };
+    const where: Prisma.OpportunityWhereInput = { deletedAt: null };
     if (filters?.type) where.type = filters.type;
     if (filters?.status) where.status = filters.status;
     else where.status = { in: ['OPEN', 'IN_REVIEW'] };
@@ -121,8 +122,8 @@ export class OpportunityService {
 
     const isPoster = requesterBusinessIds.includes(opp.posterBusinessId);
 
-    let applications: any[] = [];
-    let myApplication: any = null;
+    let applications: Array<Record<string, unknown>> = [];
+    let myApplication: Awaited<ReturnType<PrismaService['client']['opportunityApplication']['findFirst']>> = null;
     let applicationCount: number;
 
     if (isPoster) {
@@ -163,7 +164,23 @@ export class OpportunityService {
     });
   }
 
-  async update(businessId: string, opportunityId: string, input: any) {
+  async update(
+    businessId: string,
+    opportunityId: string,
+    input: {
+      title?: string;
+      description?: string | null;
+      status?: string;
+      category?: string | null;
+      skillsRequired?: string[];
+      budgetMin?: number | null;
+      budgetMax?: number | null;
+      timeline?: string | null;
+      location?: string | null;
+      remoteOk?: boolean;
+      expiresAt?: string | Date | null;
+    },
+  ) {
     const opp = await this.prisma.client.opportunity.findFirst({
       where: { id: opportunityId, posterBusinessId: businessId, deletedAt: null },
     });
