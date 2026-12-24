@@ -1,0 +1,444 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D310-r5",
+ "reviewRound": 3,
+ "roundRule": "3-5 converging: delta re-check of own HOLD (LC-D47/D50)",
+ "priorHold": {
+  "file": "REVIEW-D310-r4-reviewer-sonnet.json",
+  "sha256": "8d2b8732fb43f9d5bee87686012fff5e3b5eb282b64b505c1661db2c870457bd",
+  "sha256Verified": true
+ },
+ "delta": {
+  "priorReview": "REVIEW-D310-r4-reviewer-sonnet.json",
+  "sha256": "8d2b8732fb43f9d5bee87686012fff5e3b5eb282b64b505c1661db2c870457bd"
+ },
+ "payload": {
+  "file": "CL-ONET-20261223-D310-r5.json",
+  "sha256": "80d408da9614eb883e4b0e22b7b80ea285513f58010c9120d798c9beb0256779",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D310-r4-sonnet",
+ "reviewerModel": "claude-sonnet-5-6",
+ "authorSession": "session_live/author-D310r5",
+ "attackerSessions": [
+  "session_live/attacker-D310-A1",
+  "session_live/attacker-D310-A2",
+  "session_live/attacker-D310-A3"
+ ],
+ "independence": "Same sonnet key continuing its own r4 review; never authored, repaired or attacked D310.",
+ "timestampUtc": "2026-12-23T16:27:39Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "CONTROLS-D310-r5-sonnet-delta.json",
+  "sha256": "e8f69a40cf6f535711ec9637df65637754b05820217f52fa5bea1b713fedf112",
+  "count": 49,
+  "replay": "33 r4 sonnet controls all as expected (the four RS-01 controls now refused); 16 new R5D probes: unexpected refusals = ['R5D-TD-one-routine-feed-after-call', 'R5D-TD-routine-feed-every-10-min', 'R5D-TD-two-timed-calls-same-minute', 'R5D-TD-three-timed-calls', 'R5D-TD-call-same-minute-as-step', 'R5D-SG-one-routine-feed-after-call', 'R5D-SG-routine-feed-every-10-min', 'R5D-SG-two-timed-calls-same-minute', 'R5D-SG-three-timed-calls', 'R5D-SG-call-same-minute-as-step']"
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D310-r5.json (CORPUS_CLEAR, 3236 controls)",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "batch_d310r5.py rebuild equals payload apart from timestampUtc",
+  "ontetFacts": "onet_facts run for both codes; SRCX identical to the one compared at r4",
+  "scope": "[['11-3071.00', '33-1091.00']]"
+ },
+ "priorAuditVerification": {
+  "method": "A1-A3 audit controls and both reviewers' r4 controls replayed on r4 and r5, verbatim and upgraded, raw and interface-remapped (review-sonnet/cmp.py)",
+  "result": "On those fixtures the only changes are the held probes now refused (RS-01 x4, OPUS-SG-PROC-09, OPUS-SG-PROC-08 earlier) and one ACCEPT control already refused on r4 now stopping one event earlier at the reused reference. No REJECT control newly accepted. The A3 sole-clearer fix regresses on timelines the fixtures do not cover (R5D probes). Both round-2 holds are fixed."
+ },
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "11-3071.00",
+   "sourceFieldsChecked": "SRCX rebuilt with onet_facts is byte-identical to the r4 check; record diff r4->r5 touches only emergency clock posts, TD40/SG39 guard, SG22/SG23 decided references, SG13 police order, limitations and scenarios, so the r4 source comparison stands.",
+   "dutyFidelityNote": "Five duty groups, journey branches, operations, manual/KEY automation calls, records and measures fit the O*NET description; every task is carried by at least one operation; no essential duty found missing; thin coverage of 21365/21367/21368 and of warehouse-operator/insurer negotiation is declared in KL-TD-CORE; T&T note is OPEN_QUESTION/UNVERIFIED.",
+   "boundariesNote": "RS-01 is closed for untimed calls but over-corrected (see hold reason). Every non-call step now needs an event time: acceptable, KEY stamps events.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    {
+     "id": "R-TD-repair-order-to-linked-vendor",
+     "expect": "REJECT",
+     "why": "related-party vendor",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "R-TD-repair-order-over-manager-limit",
+     "expect": "REJECT",
+     "why": "over delegation",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "R-TD-repair-order-at-manager-limit",
+     "expect": "ACCEPT",
+     "why": "boundary",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "R-TD-repair-returned-by-unordered",
+     "expect": "REJECT",
+     "why": "no order",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "R-TD-uncertified-to-powered-equipment",
+     "expect": "REJECT",
+     "why": "no forklift certificate",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R-TD-crew-over-maximum",
+     "expect": "REJECT",
+     "why": "over max crew",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R-TD-receive-imports-not-released",
+     "expect": "REJECT",
+     "why": "customs hold",
+     "verbatim": "REJECT GUARD @9",
+     "upgraded": "REJECT GUARD @9"
+    },
+    {
+     "id": "R-TD-relative-selected",
+     "expect": "REJECT",
+     "why": "relative",
+     "verbatim": "REJECT GUARD @1",
+     "upgraded": "REJECT GUARD @1"
+    },
+    {
+     "id": "R-TD-escalation-at-14-minutes",
+     "expect": "REJECT",
+     "why": "window not passed",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R-TD-escalation-at-15-minutes-manager-free",
+     "expect": "ACCEPT",
+     "why": "author choice: director after window",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "R-TD-escalation-clock-rewound-by-backdated-call",
+     "expect": "REJECT",
+     "why": "a backdated second call must not shorten the window",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R-TD-escalation-conflicted-director",
+     "expect": "REJECT",
+     "why": "conflicted director",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R-TD-escalation-stale-call-count",
+     "expect": "REJECT",
+     "why": "all-clear bound to older count",
+     "verbatim": "REJECT ATTEST @3",
+     "upgraded": "REJECT ATTEST @3"
+    },
+    {
+     "id": "R-TD-dispatch-after-escalated-clear-then-new-call",
+     "expect": "REJECT",
+     "why": "new call re-blocks dispatch",
+     "verbatim": "REJECT GUARD @18",
+     "upgraded": "REJECT GUARD @18"
+    },
+    {
+     "id": "R-TD-crew-assign-during-emergency",
+     "expect": "ACCEPT",
+     "why": "probe: desk assignment is not a physical step",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "R-TD-escalation-after-call-with-no-timestamp",
+     "expect": "REJECT",
+     "why": "probe: a call with no time takes the case clock (stale), so the 15-minute window is already over",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R-TD-escalation-after-untimed-second-call",
+     "expect": "REJECT",
+     "why": "probe: an untimed further call does not restart the window",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-TD-one-call-no-later-step",
+     "expect": "ACCEPT",
+     "why": "sanity: r4 window",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "R5D-TD-one-routine-feed-after-call",
+     "expect": "ACCEPT",
+     "why": "A3 fix: 15 min after the latest call, a routine feed step must not restart it",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-TD-routine-feed-every-10-min",
+     "expect": "ACCEPT",
+     "why": "sole clearer casualty, 65 min after the only call, routine feeds continue",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "R5D-TD-two-timed-calls-same-minute",
+     "expect": "ACCEPT",
+     "why": "two bystanders phone in the same minute; 60 min later",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-TD-three-timed-calls",
+     "expect": "ACCEPT",
+     "why": "three timed calls, 56 min after the latest",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "R5D-TD-call-same-minute-as-step",
+     "expect": "ACCEPT",
+     "why": "timed call in the same minute as a feed step; 60 min later",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-TD-window-before-15",
+     "expect": "REJECT",
+     "why": "window",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R5D-TD-step-then-wait-15",
+     "expect": "ACCEPT",
+     "why": "declared route: 15 min after a later timed step",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    }
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "33-1091.00",
+   "sourceFieldsChecked": "SRCX rebuilt with onet_facts is byte-identical to the r4 check; record diff r4->r5 touches only emergency clock posts, TD40/SG39 guard, SG22/SG23 decided references, SG13 police order, limitations and scenarios, so the r4 source comparison stands.",
+   "dutyFidelityNote": "Five duty groups, journey branches, operations, KEY alarm feed as the only autonomous act, records and measures fit O*NET; all 21 tasks carried (two Supplemental included); no essential duty missing; T&T note honest.",
+   "boundariesNote": "RS-01 is closed for untimed calls but over-corrected (see hold reason). Every non-call step now needs an event time: acceptable, KEY stamps events. SG22 decided-reference rule is right (approved reference refused; a returned draft takes a new reference). SG13 event-order police test is right and declared: a request made before the investigation needs a repeat, which is never refused.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": true
+   },
+   "controls": [
+    {
+     "id": "R-SG-screening-post-uncertified",
+     "expect": "REJECT",
+     "why": "uncertified screening post",
+     "verbatim": "REJECT GUARD @1",
+     "upgraded": "REJECT GUARD @1"
+    },
+    {
+     "id": "R-SG-supervisor-trains-self",
+     "expect": "REJECT",
+     "why": "self training",
+     "verbatim": "REJECT GUARD @26",
+     "upgraded": "REJECT GUARD @26"
+    },
+    {
+     "id": "R-SG-recommend-unlicensed",
+     "expect": "REJECT",
+     "why": "unlicensed",
+     "verbatim": "REJECT GUARD @1",
+     "upgraded": "REJECT GUARD @1"
+    },
+    {
+     "id": "R-SG-key-to-self",
+     "expect": "REJECT",
+     "why": "self",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "R-SG-key-not-on-register",
+     "expect": "REJECT",
+     "why": "unknown key",
+     "verbatim": "REJECT GUARD @11",
+     "upgraded": "REJECT GUARD @11"
+    },
+    {
+     "id": "R-SG-key-return-twice",
+     "expect": "REJECT",
+     "why": "double return",
+     "verbatim": "REJECT GUARD @22",
+     "upgraded": "REJECT GUARD @22"
+    },
+    {
+     "id": "R-SG-budget-approved-over-manager-limit",
+     "expect": "REJECT",
+     "why": "over manager limit",
+     "verbatim": "REJECT GUARD @31",
+     "upgraded": "REJECT GUARD @31"
+    },
+    {
+     "id": "R-SG-drill-in-the-past",
+     "expect": "REJECT",
+     "why": "past time",
+     "verbatim": "REJECT GUARD @27",
+     "upgraded": "REJECT GUARD @27"
+    },
+    {
+     "id": "R-SG-officer-reviews-report",
+     "expect": "REJECT",
+     "why": "wrong role",
+     "verbatim": "REJECT ACTOR @17",
+     "upgraded": "REJECT ACTOR @17"
+    },
+    {
+     "id": "R-SG-escalation-at-14-minutes",
+     "expect": "REJECT",
+     "why": "window",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R-SG-escalation-at-15-minutes-supervisor-free",
+     "expect": "ACCEPT",
+     "why": "author choice",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "R-SG-escalation-clock-rewound-by-backdated-call",
+     "expect": "REJECT",
+     "why": "backdated call",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R-SG-key-issue-during-emergency",
+     "expect": "ACCEPT",
+     "why": "probe: key issue (e.g. to responders) not blocked",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "R-SG-lockup-after-new-call-following-escalated-clear",
+     "expect": "REJECT",
+     "why": "new call re-blocks lock-up",
+     "verbatim": "REJECT GUARD @12",
+     "upgraded": "REJECT GUARD @12"
+    },
+    {
+     "id": "R-SG-escalation-after-call-with-no-timestamp",
+     "expect": "REJECT",
+     "why": "probe: same",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R-SG-escalation-after-untimed-second-call",
+     "expect": "REJECT",
+     "why": "probe: same",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-SG-one-call-no-later-step",
+     "expect": "ACCEPT",
+     "why": "sanity: r4 window",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    },
+    {
+     "id": "R5D-SG-one-routine-feed-after-call",
+     "expect": "ACCEPT",
+     "why": "A3 fix: 15 min after the latest call, a routine feed step must not restart it",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-SG-routine-feed-every-10-min",
+     "expect": "ACCEPT",
+     "why": "sole clearer casualty, 65 min after the only call, routine feeds continue",
+     "verbatim": "REJECT GUARD @8",
+     "upgraded": "REJECT GUARD @8"
+    },
+    {
+     "id": "R5D-SG-two-timed-calls-same-minute",
+     "expect": "ACCEPT",
+     "why": "two bystanders phone in the same minute; 60 min later",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-SG-three-timed-calls",
+     "expect": "ACCEPT",
+     "why": "three timed calls, 56 min after the latest",
+     "verbatim": "REJECT GUARD @4",
+     "upgraded": "REJECT GUARD @4"
+    },
+    {
+     "id": "R5D-SG-call-same-minute-as-step",
+     "expect": "ACCEPT",
+     "why": "timed call in the same minute as a feed step; 60 min later",
+     "verbatim": "REJECT GUARD @3",
+     "upgraded": "REJECT GUARD @3"
+    },
+    {
+     "id": "R5D-SG-window-before-15",
+     "expect": "REJECT",
+     "why": "window",
+     "verbatim": "REJECT GUARD @2",
+     "upgraded": "REJECT GUARD @2"
+    },
+    {
+     "id": "R5D-SG-step-then-wait-15",
+     "expect": "ACCEPT",
+     "why": "declared route: 15 min after a later timed step",
+     "verbatim": "ACCEPT",
+     "upgraded": "ACCEPT"
+    }
+   ],
+   "verdict": "HOLD",
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "Admission facts unchanged from my r4 review (title, code, reversedIn null). The record HOLD is for the escalation regression, not the admission."
+   }
+  }
+ ],
+ "holdReasons": [
+  "[REGRESSION] (moderate, AC10/AC01, both records, TD40/SG39) The r5 RS-01 repair moves the escalated all-clear window from the latest emergency call to the latest timed step, so the A3-TD-sole-manager-gone-no-all-clear / A3-SG-sole-supervisor-injured-no-all-clear fix fails under ordinary timed activity. r4 ACCEPTS and r5 REFUSES: one call at 100, a routine KEY feed (TD05 / SG04) at 105, fallback at 115 (R5D-*-one-routine-feed-after-call); feeds every 10 minutes, fallback at 165, 65 minutes after the only call (R5D-*-routine-feed-every-10-min); it never opens while such steps arrive less than 15 minutes apart. Also refused at 160 with no later step: two timed calls in the same minute, three timed calls, and one call stamped in the same minute as the previous step (R5D-*-two-timed-calls-same-minute, -three-timed-calls, -call-same-minute-as-step). Routine physical work stays stopped. KL-*-EMERGENCY still says the escalation opens 15 minutes after the latest call, and the payload header says timed calls keep r4 behaviour; neither holds. Remedy (one option, no engine change): keep the r4 test off the general clock. Let the fallback role record a timed 'no all-clear' escalation notice bound to emergency.calls (for example a decision value of TD40/SG39, no new op), and allow its all-clear 15 minutes after that notice with the call count unchanged; no other step moves the window, and an untimed call cannot shorten it. Add the R5D controls as scenarios and correct KL-TD/SG-EMERGENCY."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Read-only on the branch; no ledger recorded.",
+  "Disk reached 100% during this review; only files in my own scratch clone were removed."
+ ],
+ "ownerDecision": "LC-D69e/f"
+}

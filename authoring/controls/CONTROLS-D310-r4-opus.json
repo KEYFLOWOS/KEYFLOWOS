@@ -1,0 +1,5796 @@
+[
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-01-director-closes-period-after-escalated-all-clear",
+  "expect": "REJECT",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "intent": "owner-only close stays with the owner after the escalated all-clear; the director cannot close",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD40",
+     "at": 25,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD31",
+     "at": 27,
+     "by": "dr1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "STAFFING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-02-director-hands-period-to-supervisor-after-escalation",
+  "expect": "REJECT",
+  "checklist": [
+   "AC10",
+   "AC08"
+  ],
+  "intent": "never a hand-over to an unqualified person (a supervisor is not a distribution centre manager)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD40",
+     "at": 25,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD35",
+     "at": 26,
+     "by": "dr1",
+     "params": {
+      "to": "su1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-03-director-hands-period-back-to-casualty-owner-unreported",
+  "expect": "REJECT",
+  "checklist": [
+   "AC10"
+  ],
+  "intent": "hand-over to the current owner (the casualty) without an absence report is not a hand-over",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD40",
+     "at": 25,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD35",
+     "at": 26,
+     "by": "dr1",
+     "params": {
+      "to": "mg1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-04-escalated-all-clear-bound-to-stale-call-count",
+  "expect": "REJECT",
+  "checklist": [
+   "AC05",
+   "AC01"
+  ],
+  "intent": "a second call needs an all-clear bound to the new call count",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 11,
+     "by": "a2",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD40",
+     "at": 30,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-05-escalation-by-conflicted-director",
+  "expect": "REJECT",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "intent": "escalated all-clear needs an unconflicted director",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [
+      "dr1"
+     ],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD40",
+     "at": 25,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-06-escalation-without-event-time",
+  "expect": "REJECT",
+  "checklist": [
+   "AC05"
+  ],
+  "intent": "the window cannot be judged without the event time; the all-clear must not pass on a missing clock",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD40",
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-07-rostered-stand-in-takes-over-and-closes",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC10",
+   "AC01"
+  ],
+  "intent": "liveness: a rostered stand-in manager reports, is handed the period, clears and closes",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD34",
+     "at": 11,
+     "by": "mg2",
+     "message": {
+      "to": "operations director",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "TD35",
+     "at": 12,
+     "by": "dr1",
+     "params": {
+      "to": "mg2"
+     }
+    },
+    {
+     "op": "TD33",
+     "at": 13,
+     "by": "mg2",
+     "attestation": {
+      "all_clear": {
+       "by": "mg2",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD31",
+     "at": 14,
+     "by": "mg2",
+     "params": {
+      "outcome": "HELD",
+      "reason": "STAFFING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-ESC-08-sole-owner-closes-after-escalated-all-clear-on-return",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC10"
+  ],
+  "intent": "liveness: owner-only steps wait for the owner, who closes on return",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD37",
+     "at": 10,
+     "by": "a1",
+     "message": {
+      "to": "emergency services",
+      "about": "manager struck by forklift"
+     }
+    },
+    {
+     "op": "TD40",
+     "at": 25,
+     "by": "dr1",
+     "attestation": {
+      "all_clear": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD31",
+     "at": 90,
+     "by": "mg1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "STAFFING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-RCV-09-damaged-with-every-unit-good",
+  "expect": "REJECT",
+  "checklist": [
+   "AC11",
+   "AC04"
+  ],
+  "intent": "a DAMAGED receipt has at least one damaged unit",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "qty": 1200,
+      "result": "DAMAGED",
+      "goodQty": 1200
+     },
+     "attestation": {
+      "receipt_tally": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inbound.asnId": "asn-7781",
+        "receipt.count": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-RCV-10-short-receipt-books-fewer-good-units",
+  "expect": "REJECT",
+  "checklist": [
+   "AC04"
+  ],
+  "intent": "any result but DAMAGED books every unit received",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "qty": 1100,
+      "result": "SHORT",
+      "goodQty": 1000
+     },
+     "attestation": {
+      "receipt_tally": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inbound.asnId": "asn-7781",
+        "receipt.count": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-RCV-11-fractional-good-units",
+  "expect": "REJECT",
+  "checklist": [
+   "AC04"
+  ],
+  "intent": "units are whole; half a good unit is not a count",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "qty": 1200,
+      "result": "DAMAGED",
+      "goodQty": 1189.5
+     },
+     "attestation": {
+      "receipt_tally": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inbound.asnId": "asn-7781",
+        "receipt.count": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-RCV-12-negative-good-units",
+  "expect": "REJECT",
+  "checklist": [
+   "AC04"
+  ],
+  "intent": "good units are not negative",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "qty": 1200,
+      "result": "DAMAGED",
+      "goodQty": -5
+     },
+     "attestation": {
+      "receipt_tally": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inbound.asnId": "asn-7781",
+        "receipt.count": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-RCV-13-all-damaged-redelivered-in-full",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC06"
+  ],
+  "intent": "liveness: a fully damaged delivery books 0 good units and the full redelivery is accepted",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD03",
+     "at": 2,
+     "by": "su1",
+     "params": {
+      "assocId": "a1",
+      "zone": "RECEIVE"
+     }
+    },
+    {
+     "op": "TD08",
+     "at": 3,
+     "params": {
+      "entryNo": "ce-3301",
+      "released": true,
+      "tariffCode": "8415.10",
+      "dutyCents": 184000
+     }
+    },
+    {
+     "op": "TD09",
+     "at": 4,
+     "by": "mg1",
+     "params": {
+      "result": "CONFORMS",
+      "reason": "NONE",
+      "manifestQty": 1200
+     }
+    },
+    {
+     "op": "TD07",
+     "at": 5,
+     "by": "a1",
+     "params": {
+      "qty": 1200,
+      "result": "DAMAGED",
+      "goodQty": 0
+     },
+     "attestation": {
+      "receipt_tally": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inbound.asnId": "asn-7781",
+        "receipt.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "TD11",
+     "at": 6,
+     "by": "mg1",
+     "params": {
+      "resolution": "REDELIVER"
+     },
+     "message": {
+      "to": "sp1",
+      "about": "receipt problem"
+     }
+    },
+    {
+     "op": "TD07",
+     "at": 7,
+     "by": "a1",
+     "params": {
+      "qty": 1200,
+      "result": "ACCEPTED",
+      "goodQty": 1200
+     },
+     "attestation": {
+      "receipt_tally": {
+       "by": "a1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inbound.asnId": "asn-7781",
+        "receipt.count": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD31",
+     "at": 8,
+     "by": "mg1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "OTHER"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-SOP-14-other-director-claims-returner-id",
+  "expect": "REJECT",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "intent": "naming the returning director as returnerId does not let another director decide",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD17",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "kind": "STANDARD",
+      "scope": "HANDLING",
+      "docRef": "SOP-H-1"
+     }
+    },
+    {
+     "op": "TD18",
+     "at": 2,
+     "by": "dr1",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "dr1"
+     },
+     "attestation": {
+      "sop_approval": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "sop.ref": "SOP-H-1",
+        "sop.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD17",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "kind": "STANDARD",
+      "scope": "STORING",
+      "docRef": "SOP-ST-9"
+     }
+    },
+    {
+     "op": "TD18",
+     "at": 4,
+     "by": "dr1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "dr1"
+     },
+     "attestation": {
+      "sop_approval": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "sop.ref": "SOP-ST-9",
+        "sop.revision": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "TD17",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "kind": "STANDARD",
+      "scope": "HANDLING",
+      "docRef": "SOP-H-1a"
+     }
+    },
+    {
+     "op": "TD18",
+     "at": 6,
+     "by": "dr2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "dr1"
+     },
+     "attestation": {
+      "sop_approval": {
+       "by": "dr2",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "sop.ref": "SOP-H-1a",
+        "sop.revision": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-STOP-15-stopped-asset-repaired-by-linked-vendor",
+  "expect": "REJECT",
+  "checklist": [
+   "AC02"
+  ],
+  "intent": "an on-sight stop goes through the same vendor rules: never a related-party vendor",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD14",
+     "at": 3,
+     "by": "su2",
+     "params": {
+      "assetId": "fl-07",
+      "opens": 1
+     },
+     "attestation": {
+      "tag_out": {
+       "by": "su2",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inspect.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "TD15",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "woNo": "wo-551",
+      "vendorId": "v3",
+      "amountCents": 120000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-STOP-16-stopped-asset-returned-without-order",
+  "expect": "REJECT",
+  "checklist": [
+   "AC09"
+  ],
+  "intent": "no return to service without a repair order",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD14",
+     "at": 3,
+     "by": "su2",
+     "params": {
+      "assetId": "fl-07",
+      "opens": 1
+     },
+     "attestation": {
+      "tag_out": {
+       "by": "su2",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inspect.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "TD16",
+     "at": 6,
+     "by": "m1",
+     "attestation": {
+      "repair_test": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "defect.asset": "fl-07",
+        "wo.no": "wo-551"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-STOP-17-stop-by-conflicted-supervisor",
+  "expect": "REJECT",
+  "checklist": [
+   "AC08"
+  ],
+  "intent": "the stop is a signature by an unconflicted supervisor (coordinator ruling)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [
+      "su2"
+     ],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD14",
+     "at": 3,
+     "by": "su2",
+     "params": {
+      "assetId": "fl-07",
+      "opens": 1
+     },
+     "attestation": {
+      "tag_out": {
+       "by": "su2",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inspect.count": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-STOP-18-stop-over-budget-repair",
+  "expect": "REJECT",
+  "checklist": [
+   "AC04"
+  ],
+  "intent": "repair of a stopped asset stays within the manager limit",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD02",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "peakUnits": 46000,
+      "peakDay": 352
+     }
+    },
+    {
+     "op": "TD14",
+     "at": 3,
+     "by": "su2",
+     "params": {
+      "assetId": "fl-07",
+      "opens": 1
+     },
+     "attestation": {
+      "tag_out": {
+       "by": "su2",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "inspect.count": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "TD15",
+     "at": 5,
+     "by": "mg1",
+     "params": {
+      "woNo": "wo-551",
+      "vendorId": "v1",
+      "amountCents": 500001
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-ESC-01-manager-closes-shift-after-escalated-all-clear",
+  "expect": "REJECT",
+  "checklist": [
+   "AC08",
+   "AC10"
+  ],
+  "intent": "owner-only close stays with the owner",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4",
+      "post": "PATROL"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o4",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 10,
+     "by": "o1",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG39",
+     "at": 25,
+     "by": "sm1",
+     "attestation": {
+      "all_clear": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SG31",
+     "at": 27,
+     "by": "sm1",
+     "params": {
+      "outcome": "HELD",
+      "reason": "STAFFING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-ESC-02-manager-hands-shift-to-officer",
+  "expect": "REJECT",
+  "checklist": [
+   "AC10",
+   "AC08"
+  ],
+  "intent": "never a hand-over to an unqualified person",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4",
+      "post": "PATROL"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o4",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 10,
+     "by": "o1",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG39",
+     "at": 25,
+     "by": "sm1",
+     "attestation": {
+      "all_clear": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SG35",
+     "at": 26,
+     "by": "sm1",
+     "params": {
+      "to": "o1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-ESC-03-lockup-before-window",
+  "expect": "REJECT",
+  "checklist": [
+   "AC01",
+   "AC05"
+  ],
+  "intent": "14 minutes after the call: the escalated all-clear is not open yet",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4",
+      "post": "PATROL"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o4",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 10,
+     "by": "o1",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG39",
+     "at": 24,
+     "by": "sm1",
+     "attestation": {
+      "all_clear": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-ESC-04-escalated-all-clear-stale-call-count",
+  "expect": "REJECT",
+  "checklist": [
+   "AC05"
+  ],
+  "intent": "second call needs a new all-clear bound to the call count",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4",
+      "post": "PATROL"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o4",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 10,
+     "by": "o1",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 12,
+     "by": "o2",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG39",
+     "at": 30,
+     "by": "sm1",
+     "attestation": {
+      "all_clear": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-ESC-05-escalation-by-absent-manager",
+  "expect": "REJECT",
+  "checklist": [
+   "AC08"
+  ],
+  "intent": "escalation by a present manager only",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [
+      "sm1"
+     ],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4",
+      "post": "PATROL"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o4",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 10,
+     "by": "o1",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG39",
+     "at": 25,
+     "by": "sm1",
+     "attestation": {
+      "all_clear": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "emergency.calls": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-ESC-06-rostered-stand-in-supervisor-takes-over",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC10",
+   "AC01"
+  ],
+  "intent": "liveness: rostered stand-in",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4",
+      "post": "PATROL"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o4",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 10,
+     "by": "o1",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG34",
+     "at": 11,
+     "by": "sv2",
+     "message": {
+      "to": "security manager",
+      "about": "case owner absent"
+     }
+    },
+    {
+     "op": "SG35",
+     "at": 12,
+     "by": "sm1",
+     "params": {
+      "to": "sv2"
+     }
+    },
+    {
+     "op": "SG33",
+     "at": 13,
+     "by": "sv2",
+     "attestation": {
+      "all_clear": {
+       "by": "sv2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "emergency.calls": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SG31",
+     "at": 14,
+     "by": "sv2",
+     "params": {
+      "outcome": "HELD",
+      "reason": "STAFFING"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-ESC-07-police-request-by-off-roster-supervisor-during-escalation-window",
+  "expect": "ACCEPT",
+  "checklist": [
+   "AC01"
+  ],
+  "intent": "liveness: police request ungated and repeatable during the window",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4",
+      "post": "PATROL"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o4"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o4",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG36",
+     "at": 10,
+     "by": "o1",
+     "message": {
+      "to": "emergency services",
+      "about": "supervisor collapsed"
+     }
+    },
+    {
+     "op": "SG40",
+     "at": 12,
+     "by": "sv9",
+     "message": {
+      "to": "police",
+      "about": "attend"
+     }
+    },
+    {
+     "op": "SG40",
+     "at": 13,
+     "by": "sv9",
+     "message": {
+      "to": "police",
+      "about": "attend again"
+     }
+    }
+   ],
+   "actors": {
+    "sv9": {
+     "role": "security shift supervisor",
+     "qualifications": []
+    }
+   }
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-PROC-08-other-manager-claims-returner-id",
+  "expect": "REJECT",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "intent": "naming the returner does not let another manager decide",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2",
+      "sv3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG22",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "area": "USE_OF_FORCE",
+      "docRef": "SP-KEY-02 rev 4 key control"
+     }
+    },
+    {
+     "op": "SG23",
+     "at": 2,
+     "by": "sm1",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "sm1"
+     },
+     "attestation": {
+      "procedure_approval": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "proc.ref": "SP-KEY-02 rev 4 key control",
+        "proc.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SG22",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "area": "KEYS",
+      "docRef": "SP-KEY-02 rev 4 key control"
+     }
+    },
+    {
+     "op": "SG23",
+     "at": 4,
+     "by": "sm1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "sm1"
+     },
+     "attestation": {
+      "procedure_approval": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "proc.ref": "SP-KEY-02 rev 4 key control",
+        "proc.revision": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "SG22",
+     "at": 5,
+     "by": "sv1",
+     "params": {
+      "area": "USE_OF_FORCE",
+      "docRef": "SP-KEY-02 rev 4 key control"
+     }
+    },
+    {
+     "op": "SG23",
+     "at": 6,
+     "by": "sm2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "sm1"
+     },
+     "attestation": {
+      "procedure_approval": {
+       "by": "sm2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "proc.ref": "SP-KEY-02 rev 4 key control",
+        "proc.revision": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-PROC-09-approved-reference-approved-again-for-other-area",
+  "expect": "REJECT",
+  "checklist": [
+   "AC11",
+   "AC09"
+  ],
+  "intent": "one approved reference recorded as two different approved procedures by two managers (TD17 refuses a decided reference; SG22 sweep)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2",
+      "sv3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG22",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "area": "KEYS",
+      "docRef": "SP-KEY-02"
+     }
+    },
+    {
+     "op": "SG23",
+     "at": 2,
+     "by": "sm1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "procedure_approval": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "proc.ref": "SP-KEY-02",
+        "proc.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SG22",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "area": "USE_OF_FORCE",
+      "docRef": "SP-KEY-02"
+     }
+    },
+    {
+     "op": "SG23",
+     "at": 4,
+     "by": "sm2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "procedure_approval": {
+       "by": "sm2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "proc.ref": "SP-KEY-02",
+        "proc.revision": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "11-3071.00",
+  "id": "OPUS-TD-SOP-19-approved-reference-reused-for-other-scope",
+  "expect": "REJECT",
+  "checklist": [
+   "AC11",
+   "AC09"
+  ],
+  "intent": "house rule: a decided reference is never reused (twin of OPUS-SG-PROC-09)",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "dc-w51",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "dc-north",
+     "docks": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "assets": [
+      "d1",
+      "d2",
+      "d3",
+      "fl-07",
+      "rk-12",
+      "tr-31"
+     ]
+    },
+    "customer": {
+     "id": "cu1"
+    },
+    "staff": {
+     "managers": [
+      "mg1",
+      "mg2",
+      "mg3"
+     ],
+     "directors": [
+      "dr1",
+      "dr2"
+     ],
+     "supervisors": [
+      "su1",
+      "su2"
+     ],
+     "associates": [
+      "a1",
+      "a2",
+      "a3",
+      "m1"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "c3",
+      "v3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "certs": {
+     "forklift": [
+      "a2"
+     ]
+    },
+    "carriers": {
+     "approved": [
+      "c1",
+      "c2",
+      "c3"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    },
+    "forecast": {
+     "units": 42000
+    },
+    "stock": {
+     "reorderPoint": 500,
+     "maxLevel": 4000
+    },
+    "inbound": {
+     "asnId": "asn-7781",
+     "asnQty": 1200,
+     "imported": true,
+     "tariffCode": "8415.10",
+     "supplier": "sp1"
+    },
+    "outbound": {
+     "shipmentId": "sh-4410",
+     "dueAt": 3000
+    },
+    "limits": {
+     "managerCents": 500000,
+     "directorCents": 50000000
+    },
+    "budget": {
+     "maintCents": 800000
+    },
+    "policy": {
+     "maxCrew": 6,
+     "toleranceCents": 20000,
+     "minSafetyScore": 80
+    },
+    "duty": {
+     "clearer": "mg1"
+    }
+   },
+   "events": [
+    {
+     "op": "TD01",
+     "at": 0,
+     "by": "mg1"
+    },
+    {
+     "op": "TD17",
+     "at": 1,
+     "by": "mg1",
+     "params": {
+      "kind": "STANDARD",
+      "scope": "HANDLING",
+      "docRef": "SOP-H-1"
+     }
+    },
+    {
+     "op": "TD18",
+     "at": 2,
+     "by": "dr1",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "none"
+     },
+     "attestation": {
+      "sop_approval": {
+       "by": "dr1",
+       "value": true,
+       "bind": {
+        "case.id": "dc-w51",
+        "sop.ref": "SOP-H-1",
+        "sop.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "TD17",
+     "at": 3,
+     "by": "mg1",
+     "params": {
+      "kind": "STANDARD",
+      "scope": "STORING",
+      "docRef": "SOP-H-1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-BUD-10-other-manager-claims-budget-returner-id",
+  "expect": "REJECT",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "intent": "a returned budget stays with the returning manager even when another names them",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2",
+      "sv3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG28",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "amountCents": 1800000,
+      "ref": "BUD-SEC FY27"
+     },
+     "message": {
+      "to": "upper management",
+      "about": "security budget"
+     }
+    },
+    {
+     "op": "SG29",
+     "at": 2,
+     "by": "sm1",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "sm1"
+     },
+     "attestation": {
+      "budget_decision": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "budget.amountCents": 1800000,
+        "budget.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SG28",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "amountCents": 1700000,
+      "ref": "BUD-SEC FY27 r2"
+     },
+     "message": {
+      "to": "upper management",
+      "about": "security budget"
+     }
+    },
+    {
+     "op": "SG29",
+     "at": 4,
+     "by": "sm2",
+     "params": {
+      "decision": "APPROVED",
+      "returnerId": "sm1"
+     },
+     "attestation": {
+      "budget_decision": {
+       "by": "sm2",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "budget.amountCents": 1700000,
+        "budget.revision": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-BUD-11-returned-budget-re-presented-at-same-amount",
+  "expect": "REJECT",
+  "checklist": [
+   "AC04"
+  ],
+  "intent": "a returned budget is re-presented only with a different amount",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1",
+      "sv2",
+      "sv3"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG28",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "amountCents": 1800000,
+      "ref": "BUD-SEC FY27"
+     },
+     "message": {
+      "to": "upper management",
+      "about": "security budget"
+     }
+    },
+    {
+     "op": "SG29",
+     "at": 2,
+     "by": "sm1",
+     "params": {
+      "decision": "RETURNED",
+      "returnerId": "sm1"
+     },
+     "attestation": {
+      "budget_decision": {
+       "by": "sm1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "budget.amountCents": 1800000,
+        "budget.revision": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "SG28",
+     "at": 3,
+     "by": "sv1",
+     "params": {
+      "amountCents": 1800000,
+      "ref": "BUD-SEC FY27 r2"
+     },
+     "message": {
+      "to": "upper management",
+      "about": "security budget"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "code": "33-1091.00",
+  "id": "OPUS-SG-KEY-12-key-to-authorised-person-never-admitted",
+  "expect": "REJECT",
+  "checklist": [
+   "AC09"
+  ],
+  "intent": "a key goes only to a person admitted in this shift",
+  "fixture": {
+   "initialState": {
+    "case": {
+     "id": "sh-1207",
+     "status": "NEW"
+    },
+    "site": {
+     "id": "tower-b"
+    },
+    "staff": {
+     "supervisors": [
+      "sv1"
+     ],
+     "managers": [
+      "sm1",
+      "sm2"
+     ],
+     "officers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5"
+     ],
+     "absent": [],
+     "suspended": []
+    },
+    "licences": {
+     "valid": [
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "cand1"
+     ]
+    },
+    "certs": {
+     "screening": [
+      "o2"
+     ],
+     "cctv": [
+      "o3"
+     ]
+    },
+    "access": {
+     "preauth": [
+      "v1",
+      "v2",
+      "p7"
+     ],
+     "employees": [
+      "e1"
+     ],
+     "banned": [
+      "x1"
+     ]
+    },
+    "keys": {
+     "register": [
+      "k-101",
+      "k-102",
+      "kc-55"
+     ],
+     "authorized": [
+      "v1",
+      "e1"
+     ]
+    },
+    "vendors": {
+     "approved": [
+      "vn1",
+      "vn2",
+      "vn3"
+     ]
+    },
+    "coi": {
+     "declared": [],
+     "linked": [
+      "vn3"
+     ],
+     "relatives": [
+      "cand9"
+     ]
+    },
+    "policy": {
+     "screening": true,
+     "lockupAt": 60
+    },
+    "limits": {
+     "supervisorCents": 150000,
+     "managerCents": 2000000
+    },
+    "budget": {
+     "suppliesCents": 300000,
+     "equipCents": 400000
+    },
+    "duty": {
+     "clearer": "sv1"
+    }
+   },
+   "events": [
+    {
+     "op": "SG01",
+     "at": 0,
+     "by": "sv1"
+    },
+    {
+     "op": "SG02",
+     "at": 1,
+     "by": "sv1",
+     "params": {
+      "officerId": "o1",
+      "post": "GATE"
+     }
+    },
+    {
+     "op": "SG03",
+     "at": 2,
+     "by": "sv1",
+     "params": {
+      "officerId": "o1"
+     },
+     "message": {
+      "to": "security officers",
+      "about": "post orders and policy briefing"
+     },
+     "attestation": {
+      "briefing_ack": {
+       "by": "o1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207"
+       }
+      }
+     }
+    },
+    {
+     "op": "SG09",
+     "at": 3,
+     "by": "o1",
+     "params": {
+      "keyId": "k-101",
+      "holderId": "e1",
+      "issueKey": "ik-1"
+     },
+     "attestation": {
+      "key_receipt": {
+       "by": "e1",
+       "value": true,
+       "bind": {
+        "case.id": "sh-1207",
+        "keys.outCount": 0
+       }
+      }
+     }
+    }
+   ],
+   "actors": {
+    "e1": {
+     "role": "site visitor (visitor, tenant, contractor, delivery driver, employee or any other person on the premises)",
+     "qualifications": []
+    }
+   }
+  }
+ }
+]

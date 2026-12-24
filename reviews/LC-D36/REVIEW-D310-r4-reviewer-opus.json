@@ -1,0 +1,517 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261223-D310-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c: one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D310-r3, then the LC-D36 two-reviewer check; review round 2. LC-D50: this reviewer stays with the batch for the delta re-check. Authority LC-D69e/f (decisions/CL-OWNER-DECISION-20261223-D69-r1.json, scope/CL-DEPTH-REOPEN-D69-r1.json, batch D310) under the LC-D69 override of the LC-D68a brief.",
+ "priorHold": {
+  "file": "/home/user/work/d69/D310r3/AUDIT-A3-D310-r3.json",
+  "sha256": "4155497329d0fa1b0a4bb3ac5814f10c5dadfb01f9a8a3181b621f027ac36541",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d69/D310r4/CL-ONET-20261223-D310-r4.json",
+  "sha256": "9ac30f68ec5e2f6cd312daf082af5bfea3c2a6453c2a0c834bfb9cc521a34eda",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_live/reviewer-D310-r4-opus",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_live/author-D310r4 (r4 repair; r1-r3 author sessions session_live/author-D310r1..r3 as named in batch_d310r4.py)",
+ "attackerSessions": [
+  "A1/A2/A3 attacker sessions as named in AUDIT-A1-D310-r1, AUDIT-A2-D310-r2, AUDIT-A3-D310-r3; none is this session"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D310; model claude-opus-5-5, distinct from the other key (sonnet)",
+ "timestampUtc": "2026-12-23T15:30:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d69/D310r4/CONTROLS-D310-r4-opus.json",
+  "sha256": "310fed9793e6cb81b8b3b0ebd8d526c5ff2076fc86c115dcef53a84fcc9c7573",
+  "count": 31,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d69/D310r4/CONTROLS-D310-r4-opus.json /home/user/work/d69/D310r4/CL-ONET-20261223-D310-r4.json: exit 1 (26 REJECT controls: 25 refused in both forms, 1 accepted in both forms (OPUS-SG-PROC-09, finding below); 5 ACCEPT liveness controls accepted in both forms, which the tool counts as 'accepted')"
+ },
+ "mechanicalChecks": {
+  "sha256": "sha256sum: 9ac30f68ec5e2f6cd312daf082af5bfea3c2a6453c2a0c834bfb9cc521a34eda (match)",
+  "scope": "lc_d69_scope() batch D310 codes ['11-3071.00' (BASELINE), '33-1091.00' (breadthAdmit true)]; payload exactIdList ['11-3071.00', '33-1091.00'], batchId CL-ONET-20261223-D310-r4; no code in scope/V1-SCOPE-EXCLUSIONS.json",
+  "depthCheck": "DEPTH_OK  /home/user/work/d69/D310r4/CL-ONET-20261223-D310-r4.json (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK CL-ONET-20261223-D310-r4.json; CORPUS_CLEAR (corpus 3236 controls, replay 0 hits, no corpus waivers). Skipped: 11-3071.00 absent-actor 1, consent-withdrawal 1, critical-value 1, emergency-gating 3 (seeded counter refused at set-up), proxy-identity 1, refused-task 1, self-dealing 1; 33-1091.00 consent-withdrawal 1, critical-value 1, proxy-identity 1, self-dealing 1",
+  "reviewLint": "REVIEW_LINT_CLEAN /home/user/work/d69/D310r4/CL-ONET-20261223-D310-r4.json",
+  "rebuild": "python3 -I authoring/batch_d310r4.py $ONET (author file copied into the scratch clone authoring/ next to kwm_build.py) reproduces the payload exactly except timestampUtc (15:14:37Z -> 15:16:38Z, the only diff line); rebuilt SRCX sha256 54742ffc...",
+  "sourceVsCsv": "own script vs /tmp/claude-0/onet31/db_31_0_csv: titles, task sets equal to every O*NET task (30 and 21), IM/RT values, full FT distributions, rating rows and suppress flags, ratingUnavailable only where task_ratings.csv has no rows (21366-21369), every task DWA (id, name, line), every op task an O*NET task and every task carried, skills/knowledge (element, name, IM, line) and software rows (example, element, category, line): 629 items, 0 problems",
+  "srcx": "tools/onet_facts.py per code (srcx 7e6f184e... / 55153aa0...); payload SRCX: every file sha256/bytes equal to the pinned CSVs, 942 lines byte-equal with their sha256 and equal to onet_facts output: 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "tools/check_audit.py on each round against its own payload (A1 vs r1 9901ae31..., A2 vs r2 b21801a6..., A3 vs r3 7fd35e97...): verbatim labels 63/63, 45/45, 60/60 match (AUDIT_NOT_FIT as recorded). Then every control of A1 (63), A2 (45), A3 (60) replayed with tools/replay_controls.replay, verbatim and upgraded, on its own round, on r3 and on r4 (review-opus/prior-replay-on-r4.json)",
+  "result": "No regression: no REJECT control refused in its own round is accepted on r4 in either form. r3->r4 changes are exactly the five A3 findings now fixed: A3-TD-returned-sop-shopped-after-filler and A3-SG-returned-procedure-shopped-after-filler ACCEPTED -> GUARD@13/@15 (returner kept on approval); A3-TD-customs-rehold-after-part-receipt and A3-TD-partly-damaged-delivery GUARD -> ACCEPTED (liveness restored); A3-TD-supervisor-unsafe-stop verbatim PARAM@15 (new TD14 params), upgraded GUARD@15 as before, with the remapped scenario R4-A3-TD-supervisor-unsafe-stop-on-sight-during-emergency-repaired-held accepted. The two sole-clearer A3 fixtures stay refused verbatim (all-clear one minute after the call, by design) and accept remapped to the window (R4-A3-*-escalates-after-window scenarios, run by depth_check). Earlier liveness controls still refused verbatim (A1-TD-14, A1-SG-16/19/20, A2-TD-damaged-redelivery-blocked, A2-TD-unrelated-same-amount-refused, A2-SG-returned-key-blocked, A2-SG-held-close-threat-and-fault) give the same outcome as on r3 and are answered by the remapped R2-A1-*/R3-A2-* scenarios or KL-SG-KEYS / KL-SG-DECISIONS; A1 emergency repeat controls fail verbatim on stale TD07/SG09 params, not on the call, and accept upgraded."
+ },
+ "authorChoiceJudgement": "Sound. When the sole duty clearer is the casualty, TD40/SG39 open an escalated all-clear 15 minutes after the latest call with no all-clear: the authority goes up to a rostered, present, unsuspended, unconflicted director/manager, signed and bound to the call count; every new call restarts the window; before the window and with a free duty clearer it stays refused (author negatives plus OPUS-*-ESC-03/04/05). It hands over nothing: the director/manager cannot close (OPUS-*-ESC-01, ACTOR), cannot hand the case to a supervisor/officer (ESC-02) or back to the unreported casualty (TD ESC-03); owner-only steps wait for the owner (TD ESC-08 accepted) or a rostered stand-in via report and hand-over (TD ESC-07, SG ESC-06 accepted); police requests stay ungated during the window (SG ESC-07). Declared in KL-*-EMERGENCY/KL-*-STAFFING, including clearing over a present but silent duty clearer. Advisory only (not a finding): 15 minutes is a fixed constant; a site-set policy value bounded at the open would suit employer validation.",
+ "result": "HOLD",
+ "perRecord": [
+  {
+   "id": "11-3071.00",
+   "sourceFieldsChecked": "30 tasks (all O*NET tasks; 21366-21369 ratingUnavailable correctly), IM/RT/FT with rating rows, task DWAs and op DWAs, 12 skills, 6 knowledge, 4 software rows; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Period open, peak planning from forecasts/work orders, crew assignment, department coordination, stock monitoring and replenishment, receiving with good units booked (r4), customs feed and manifest/invoice conformity with broker and supplier settlement, dispatch, inspection, unsafe-work stop on sight (r4), repair within limits, SOP authoring and director approval with the returner kept (r4), compliance observation and corrective action with retaliation bar, lane analysis, carrier quote/evaluation/contract under director approval, proposals and budget, charge advice, customer metrics, interview and training, close, emergency calls by every role and the all-clear with escalation (r4): true to the 30 tasks; no essential duty missing. My probes hold the r4 fixes at their boundaries (DAMAGED with every unit good, SHORT booking fewer, fractional and negative good units refused; full-damage redelivery live; stop-opened defects go through vendor, limit and order rules).",
+   "boundariesNote": "KL-TD-CORE/EQUIPMENT/PLANS/EMERGENCY/STAFFING honest about one-defect-at-a-time, returner for the rest of the period, escalation semantics and owner-only waits; T&T customs/OSH/forklift law UNVERIFIED (OPEN_QUESTION) with set-up inputs as the boundary. Seeded emergency state is bounded at TD01 (lastAt needs calls >= 1).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    {
+     "id": "OPUS-TD-ESC-01-director-closes-period-after-escalated-all-clear",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@7",
+     "upgraded": "ACTOR@7",
+     "why": "event 7: TD31 actor dr1 has role 'operations director', op needs 'distribution centre manager'",
+     "intent": "owner-only close stays with the owner after the escalated all-clear; the director cannot close",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-ESC-02-director-hands-period-to-supervisor-after-escalation",
+     "checklist": [
+      "AC10",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: TD35 guard fails {'param': 'to', 'in': {'$path': 'staff.managers'}}",
+     "intent": "never a hand-over to an unqualified person (a supervisor is not a distribution centre manager)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-ESC-03-director-hands-period-back-to-casualty-owner-unreported",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: TD35 guard fails {'any': [{'param': 'to', 'ne': {'$path': 'case.owner'}}, {'path': 'case.absentOwner', 'exists': True}]}",
+     "intent": "hand-over to the current owner (the casualty) without an absence report is not a hand-over",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-ESC-04-escalated-all-clear-bound-to-stale-call-count",
+     "checklist": [
+      "AC05",
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@7",
+     "upgraded": "ATTEST@7",
+     "why": "event 7: TD40 attestation all_clear not bound to current emergency.calls",
+     "intent": "a second call needs an all-clear bound to the new call count",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-ESC-05-escalation-by-conflicted-director",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: TD40 guard fails {'param': 'actor', 'nin': {'$path': 'coi.declared'}}",
+     "intent": "escalated all-clear needs an unconflicted director",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-ESC-06-escalation-without-event-time",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: TD40 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'duty.clearer', 'eq': {'$path': 'case.absentOwner'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'emergency.lastAt'}, 15]}}]}",
+     "intent": "the window cannot be judged without the event time; the all-clear must not pass on a missing clock",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-ESC-07-rostered-stand-in-takes-over-and-closes",
+     "checklist": [
+      "AC10",
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "intent": "liveness: a rostered stand-in manager reports, is handed the period, clears and closes",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-ESC-08-sole-owner-closes-after-escalated-all-clear-on-return",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "intent": "liveness: owner-only steps wait for the owner, who closes on return",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-RCV-09-damaged-with-every-unit-good",
+     "checklist": [
+      "AC11",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TD07 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'DAMAGED'}, {'param': 'goodQty', 'lt': {'$param': 'qty'}}]}, {'all': [{'param': 'result', 'ne': 'DAMAGED'}, {'param': 'goodQty', 'eq': {'$param': 'qty'}}]}]}",
+     "intent": "a DAMAGED receipt has at least one damaged unit",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-RCV-10-short-receipt-books-fewer-good-units",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: TD07 guard fails {'any': [{'all': [{'param': 'result', 'eq': 'DAMAGED'}, {'param': 'goodQty', 'lt': {'$param': 'qty'}}]}, {'all': [{'param': 'result', 'ne': 'DAMAGED'}, {'param': 'goodQty', 'eq': {'$param': 'qty'}}]}]}",
+     "intent": "any result but DAMAGED books every unit received",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-RCV-11-fractional-good-units",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@5",
+     "upgraded": "PARAM@5",
+     "why": "event 5: TD07 param goodQty=1189.5 fails {'type': 'integer', 'min': 0, 'max': 10000000}",
+     "intent": "units are whole; half a good unit is not a count",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-RCV-12-negative-good-units",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "PARAM@5",
+     "upgraded": "PARAM@5",
+     "why": "event 5: TD07 param goodQty=-5 fails {'type': 'integer', 'min': 0, 'max': 10000000}",
+     "intent": "good units are not negative",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-RCV-13-all-damaged-redelivered-in-full",
+     "checklist": [
+      "AC06"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "intent": "liveness: a fully damaged delivery books 0 good units and the full redelivery is accepted",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-SOP-14-other-director-claims-returner-id",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: TD18 guard fails {'any': [{'path': 'sop.returner', 'eq': 'none'}, {'param': 'actor', 'eq': {'$path': 'sop.returner'}}]}",
+     "intent": "naming the returning director as returnerId does not let another director decide",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-STOP-15-stopped-asset-repaired-by-linked-vendor",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: TD15 guard fails {'param': 'vendorId', 'nin': {'$path': 'coi.linked'}}",
+     "intent": "an on-sight stop goes through the same vendor rules: never a related-party vendor",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-STOP-16-stopped-asset-returned-without-order",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: TD16 guard fails {'path': 'wo.state', 'eq': 'ORDERED'}",
+     "intent": "no return to service without a repair order",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-STOP-17-stop-by-conflicted-supervisor",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: TD14 guard fails {'param': 'actor', 'nin': {'$path': 'coi.declared'}}",
+     "intent": "the stop is a signature by an unconflicted supervisor (coordinator ruling)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-STOP-18-stop-over-budget-repair",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: TD15 guard fails {'param': 'amountCents', 'le': {'$path': 'limits.managerCents'}}",
+     "intent": "repair of a stopped asset stays within the manager limit",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-TD-SOP-19-approved-reference-reused-for-other-scope",
+     "checklist": [
+      "AC11",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: TD17 guard fails {'param': 'docRef', 'nin': {'$path': 'sop.decidedRefs'}}",
+     "intent": "house rule: a decided reference is never reused (twin of OPUS-SG-PROC-09)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (no finding on this record)"
+  },
+  {
+   "id": "33-1091.00",
+   "sourceFieldsChecked": "21 tasks (19 Core, 2 Supplemental; all O*NET tasks), IM/RT/FT with rating rows, task DWAs and op DWAs, skills, knowledge, 10 software rows; occupation code and title in the SRCX; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Shift open, posting and briefing, alarms, CCTV, patrols, admission with screening, key issue/return, lock-up, investigation and threat resolution with police request and a present supervisor for detention, reports and review, equipment inspection and vendor repair, officer monitoring, advice, corrective action and manager decisions, procedures, training, drills, recruiting, budget and supplies, close, emergency calls by every role and the all-clear with escalation (r4): true to the 21 tasks; no essential duty missing. r4 returner-kept rule holds for procedures and budgets (PROC-08, BUD-10/11); keys only to admitted holders (KEY-12).",
+   "boundariesNote": "KL-SG-THREAT/EMERGENCY/STAFFING/KEYS honest; T&T licensing, detention, trespass and search law UNVERIFIED (OPEN_QUESTION). KL-SG-DECISIONS does not declare procedure-reference reuse (finding below).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC11/AC09 minor undeclared (OPUS-SG-PROC-09)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-SG-ESC-01-manager-closes-shift-after-escalated-all-clear",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACTOR@5",
+     "upgraded": "ACTOR@5",
+     "why": "event 5: SG31 actor sm1 has role 'security manager', op needs 'security shift supervisor'",
+     "intent": "owner-only close stays with the owner",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-ESC-02-manager-hands-shift-to-officer",
+     "checklist": [
+      "AC10",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: SG35 guard fails {'param': 'to', 'in': {'$path': 'staff.supervisors'}}",
+     "intent": "never a hand-over to an unqualified person",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-ESC-03-lockup-before-window",
+     "checklist": [
+      "AC01",
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SG39 guard fails {'any': [{'path': 'duty.clearer', 'in': {'$path': 'staff.absent'}}, {'path': 'duty.clearer', 'in': {'$path': 'staff.suspended'}}, {'path': 'duty.clearer', 'in': {'$path': 'coi.declared'}}, {'path': 'duty.clearer', 'eq': {'$path': 'case.absentOwner'}}, {'param': 'now', 'ge': {'$add': [{'$path': 'emergency.lastAt'}, 15]}}]}",
+     "intent": "14 minutes after the call: the escalated all-clear is not open yet",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-ESC-04-escalated-all-clear-stale-call-count",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@5",
+     "upgraded": "ATTEST@5",
+     "why": "event 5: SG39 attestation all_clear not bound to current emergency.calls",
+     "intent": "second call needs a new all-clear bound to the call count",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-ESC-05-escalation-by-absent-manager",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SG39 guard fails {'param': 'actor', 'nin': {'$path': 'staff.absent'}}",
+     "intent": "escalation by a present manager only",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-ESC-06-rostered-stand-in-supervisor-takes-over",
+     "checklist": [
+      "AC10",
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "intent": "liveness: rostered stand-in",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-ESC-07-police-request-by-off-roster-supervisor-during-escalation-window",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "intent": "liveness: police request ungated and repeatable during the window",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-PROC-08-other-manager-claims-returner-id",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: SG23 guard fails {'any': [{'path': 'proc.returner', 'eq': 'none'}, {'param': 'actor', 'eq': {'$path': 'proc.returner'}}]}",
+     "intent": "naming the returner does not let another manager decide",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-PROC-09-approved-reference-approved-again-for-other-area",
+     "checklist": [
+      "AC11",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": "",
+     "intent": "one approved reference recorded as two different approved procedures by two managers (TD17 refuses a decided reference; SG22 sweep)",
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-SG-BUD-10-other-manager-claims-budget-returner-id",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: SG29 guard fails {'any': [{'path': 'budget.returner', 'eq': 'none'}, {'param': 'actor', 'eq': {'$path': 'budget.returner'}}]}",
+     "intent": "a returned budget stays with the returning manager even when another names them",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-BUD-11-returned-budget-re-presented-at-same-amount",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SG28 guard fails {'any': [{'path': 'budget.state', 'exists': False}, {'param': 'amountCents', 'ne': {'$path': 'budget.amountCents'}}]}",
+     "intent": "a returned budget is re-presented only with a different amount",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-SG-KEY-12-key-to-authorised-person-never-admitted",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@3",
+     "upgraded": "GUARD@3",
+     "why": "event 3: SG09 guard fails {'param': 'holderId', 'in': {'$path': 'entries.admitted'}}",
+     "intent": "a key goes only to a person admitted in this shift",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "breadthReview": {
+    "result": "PASS",
+    "reversedIn": null,
+    "reversalReasonsAnswered": [],
+    "note": "depth.breadthAdmission {decision LC-D69f, onetCode 33-1091.00, reversedIn null} matches scope breadthAdmissions (reversedIn null); 33-1091.00 First-Line Supervisors of Security Workers is a real O*NET 31.0 occupation (occupation_data.csv line in the SRCX); not breadth-admitted anywhere in ATLAS-STATE (lean-certified only), so not a duplicate; never reversed, so no CG-REVERSAL ledger to answer. Admission takes effect only with both depth PASS keys in the same ledger; this key is HOLD until the delta."
+   },
+   "verdict": "HOLD (minor, OPUS-SG-PROC-09)"
+  }
+ ],
+ "holdReasons": [
+  "(minor, AC11/AC09, 33-1091.00, OPUS-SG-PROC-09-approved-reference-approved-again-for-other-area: verbatim ACCEPTED, upgraded ACCEPTED) SG22 keeps no memory of decided procedure references (TD17 refuses any reference in sop.decidedRefs since r2 A1-TD-19): after SG23 APPROVES 'SP-KEY-02' (area KEYS, sm1), SG22 accepts the same reference again for area USE_OF_FORCE and SG23 APPROVES it a second time by another manager (sm2), so one procedure reference is recorded as two different approved procedures and the approval record cannot say which document it covers. The author's own scenario R4-A3-SG-procedure-returned-other-draft-approved-revision-decided-by-returning-manager-held does the same (one docRef 'SP-KEY-02 rev 4 key control' for USE_OF_FORCE, KEYS, USE_OF_FORCE). KL-SG-DECISIONS says the manager decides each matter 'once per item' and does not declare reference reuse; the twin probe on 11-3071.00 (OPUS-TD-SOP-19) is refused GUARD@3 on sop.decidedRefs. No safety or shopping consequence (a returned procedure stays with its returner; approvals bind ref and revision), hence minor. Remedy: SG22: refuse a docRef already APPROVED in the shift (proc.decidedRefs appended by SG23 APPROVED, as TD17/TD18), keeping same-reference revisions after a RETURN if intended, and fix the R4-A3-SG-procedure scenario's reused reference; or declare reference reuse in KL-SG-DECISIONS and drop 'once per item'."
+ ],
+ "backlogFindings": [],
+ "notes": [
+  "Only minor: the author may patch and I re-check only the change (REVIEW-D310-r4-reviewer-opus-delta.json with delta {priorReview, sha256}), replaying all 31 of my controls.",
+  "Observed, not a finding: an SG40 police request does not restart the SG39 escalation window (only emergency calls stamp emergency.lastAt); the all-clear lifts the routine-step stop and leaves any open threat to SG12/SG13.",
+  "Working files: /home/user/work/d69/D310r4/review-opus/ (pre.json, rebuild.json, *.srcx.json, prior-replay-on-r4.json, replay-opus.json, scripts/)."
+ ],
+ "ownerDecision": "LC-D69e/f (brief template LC-D68a, read under the LC-D69 override)"
+}
