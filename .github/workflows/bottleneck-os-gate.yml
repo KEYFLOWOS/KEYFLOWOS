@@ -1,0 +1,54 @@
+name: BOTTLENECK-OS-01 Enforcement Gate
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/ci/otava-change-point.mjs'
+      - 'scripts/ci/bottleneck-os-engine.mjs'
+      - 'scripts/orchestration/merge-queue-hygiene.mjs'
+      - 'scripts/agent-memory/tests/bottleneck-os-01.spec.mjs'
+      - 'architecture/os/state/BOTTLENECK_LEDGER.json'
+      - 'architecture/rd-atlas/dossiers/RD-DOSSIER-008-BOTTLENECK-OS-ENGINE.json'
+      - '.github/workflows/bottleneck-os-gate.yml'
+  schedule:
+    - cron: '30 4 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bottleneck-os-gate-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  bottleneck-os-gate:
+    name: BOTTLENECK-OS-01 Deterministic Proofs & Velocity Bounds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
+
+      - name: Run BOTTLENECK-OS-01 deterministic math & adversarial negative controls
+        run: node --test scripts/agent-memory/tests/bottleneck-os-01.spec.mjs
+
+      - name: Enforce BOTTLENECK_LEDGER monotonic velocity bounds
+        run: node scripts/ci/bottleneck-os-engine.mjs --verify-ledger
+
+      - name: Validate RD-DOSSIER-008 (>= T5) via RD-GATE-01
+        run: node scripts/rd/validate-rd-dossier.mjs architecture/rd-atlas/dossiers/RD-DOSSIER-008-BOTTLENECK-OS-ENGINE.json
+
+      - name: Emit Goldratt TOC constraint diagnostic summary
+        run: |
+          echo '### BOTTLENECK-OS-01 Goldratt Constraint Summary' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          node scripts/ci/bottleneck-os-engine.mjs >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
