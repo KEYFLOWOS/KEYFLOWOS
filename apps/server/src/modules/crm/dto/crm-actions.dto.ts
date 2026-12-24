@@ -113,7 +113,7 @@ export class CrmLogOutreachDto {
 
 export class CrmImportPayloadDto {
   @Allow()
-  data!: any;
+  data!: unknown;
 
   @IsOptional() @IsString() @MaxLength(64) type?: string;
 }
@@ -123,8 +123,8 @@ export class CreateCrmListDto {
   @IsOptional() @IsString() @MaxLength(2000) description?: string;
   @IsOptional() @IsString() @MaxLength(32) color?: string;
   @IsOptional() @IsString() @MaxLength(64) type?: string;
-  @IsOptional() @Allow() filters?: any;
-  @IsOptional() @Allow() rules?: any;
+  @IsOptional() @Allow() filters?: unknown;
+  @IsOptional() @Allow() rules?: unknown;
   @IsOptional() @IsArray() @IsString({ each: true }) contactIds?: string[];
 }
 
@@ -133,8 +133,8 @@ export class UpdateCrmListDto {
   @IsOptional() @IsString() @MaxLength(2000) description?: string;
   @IsOptional() @IsString() @MaxLength(32) color?: string;
   @IsOptional() @IsString() @MaxLength(64) type?: string;
-  @IsOptional() @Allow() filters?: any;
-  @IsOptional() @Allow() rules?: any;
+  @IsOptional() @Allow() filters?: unknown;
+  @IsOptional() @Allow() rules?: unknown;
   @IsOptional() @IsArray() @IsString({ each: true }) contactIds?: string[];
 }
 

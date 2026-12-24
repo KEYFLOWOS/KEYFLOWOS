@@ -97,7 +97,11 @@ describe('FU-JOURNEY-TEMPLATES-SCHEMA: every JOURNEY_TEMPLATES step matches its 
     expect(stale.steps[1].inputMapping(SAMPLE_PAYLOAD, [{ body: '' }]).body).toContain('quote');
 
     const postBooking = getJourneyTemplate('post-booking')!;
-    expect(postBooking.steps[0].inputMapping({ contactId: 'c1', bookingId: 'b1', serviceName: '' }, []).items[0].description).toBe('Service');
+    const postBookingInput = postBooking.steps[0].inputMapping(
+      { contactId: 'c1', bookingId: 'b1', serviceName: '' },
+      [],
+    ) as { items: Array<{ description: string }> };
+    expect(postBookingInput.items[0].description).toBe('Service');
 
     const weekly = getJourneyTemplate('weekly-hygiene')!;
     expect(weekly.steps[3].condition?.({}, [{ toolName: 'fetch_schedule_health', result: { utilizationPct: 85 } }])).toBe(false);

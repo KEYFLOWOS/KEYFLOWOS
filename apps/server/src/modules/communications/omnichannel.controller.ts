@@ -39,8 +39,7 @@ export class OmnichannelController {
 
   @Get('channel-accounts')
   async listChannelAccounts(@Param('businessId') businessId: string) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const accounts = await (this.classifier as any).prisma.client.channelAccount.findMany({
+    const accounts = await this.prisma.client.channelAccount.findMany({
       where: { businessId },
       orderBy: { providerKey: 'asc' },
     });
@@ -52,29 +51,36 @@ export class OmnichannelController {
   @Get('intents')
   async listIntents(
     @Param('businessId') businessId: string,
-    @Query('status') status?: string,
     @Query('intentType') intentType?: string,
     @Query('limit') limit?: string,
     @Query('offset') offset?: string,
   ) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const prisma = (this.classifier as any).prisma.client;
-    const where: Record<string, unknown> = { businessId };
-    if (status) where.status = status;
+    const prisma = this.prisma.client;
+    const where: { businessId: string; intentType?: string } = { businessId };
     if (intentType) where.intentType = intentType;
 
-    const [items, total] = await Promise.all([
+    const [rawItems, total] = await Promise.all([
       prisma.interactionIntent.findMany({
         where,
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         take: Math.min(parseInt(limit ?? '50', 10), 100),
         skip: parseInt(offset ?? '0', 10),
-        include: {
-          contact: { select: { firstName: true, lastName: true, email: true, phone: true } },
-        },
       }),
       prisma.interactionIntent.count({ where }),
     ]);
+
+    const contactIds = [...new Set(rawItems.map((i) => i.contactId).filter((id): id is string => Boolean(id)))];
+    const contacts = contactIds.length
+      ? await prisma.contact.findMany({
+          where: { businessId, id: { in: contactIds } },
+          select: { id: true, firstName: true, lastName: true, email: true, phone: true },
+        })
+      : [];
+    const contactMap = new Map(contacts.map((c) => [c.id, c]));
+    const items = rawItems.map((item) => ({
+      ...item,
+      contact: item.contactId ? (contactMap.get(item.contactId) ?? null) : null,
+    }));
 
     return { items, total };
   }
@@ -84,19 +90,24 @@ export class OmnichannelController {
     @Param('businessId') businessId: string,
     @Param('id') id: string,
   ) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const prisma = (this.classifier as any).prisma.client;
+    const prisma = this.prisma.client;
     const intent = await prisma.interactionIntent.findFirst({
       where: { id, businessId },
-      include: { message: true, contact: true },
     });
     if (!intent) return { error: 'Intent not found' };
+
+    const message = intent.messageId
+      ? await prisma.keyInboxMessage.findFirst({
+          where: { id: intent.messageId, businessId },
+          select: { contentText: true },
+        })
+      : null;
 
     const score = await this.profit.scoreInteraction(
       businessId,
       intent.contactId,
       intent.intentType,
-      intent.message?.body ?? '',
+      message?.contentText ?? '',
     );
 
     return score;
@@ -311,12 +322,11 @@ export class OmnichannelController {
     @Query('limit') limit?: string,
     @Query('offset') offset?: string,
   ) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const prisma = (this.classifier as any).prisma.client;
+    const prisma = this.prisma.client;
     const take = Math.min(parseInt(limit ?? '50', 10), 100);
     const skip = parseInt(offset ?? '0', 10);
 
-    const [threads, drafts, intents] = await Promise.all([
+    const [threads, rawDrafts, rawIntents] = await Promise.all([
       prisma.keyInboxThread.findMany({
         where: { businessId },
         orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
@@ -331,19 +341,36 @@ export class OmnichannelController {
         where: { businessId, status: { in: ['PENDING_APPROVAL', 'APPROVED'] } },
         orderBy: { createdAt: 'desc' },
         take: 20,
-        include: {
-          contact: { select: { firstName: true, lastName: true, email: true, phone: true } },
-        },
       }),
       prisma.interactionIntent.findMany({
         where: { businessId },
         orderBy: { createdAt: 'desc' },
         take: 20,
-        include: {
-          contact: { select: { firstName: true, lastName: true, email: true, phone: true } },
-        },
       }),
     ]);
+
+    const contactIds = [
+      ...new Set(
+        [...rawDrafts.map((d) => d.contactId), ...rawIntents.map((i) => i.contactId)].filter(
+          (id): id is string => Boolean(id),
+        ),
+      ),
+    ];
+    const contacts = contactIds.length
+      ? await prisma.contact.findMany({
+          where: { businessId, id: { in: contactIds } },
+          select: { id: true, firstName: true, lastName: true, email: true, phone: true },
+        })
+      : [];
+    const contactMap = new Map(contacts.map((c) => [c.id, c]));
+    const drafts = rawDrafts.map((d) => ({
+      ...d,
+      contact: d.contactId ? (contactMap.get(d.contactId) ?? null) : null,
+    }));
+    const intents = rawIntents.map((i) => ({
+      ...i,
+      contact: i.contactId ? (contactMap.get(i.contactId) ?? null) : null,
+    }));
 
     return {
       threads: { items: threads, total: threads.length },

@@ -12,11 +12,11 @@ export class CreateLeadFormDto {
   description?: string;
 
   @Allow()
-  fields!: any;
+  fields!: unknown;
 
   @IsOptional()
   @Allow()
-  settings?: any;
+  settings?: unknown;
 }
 
 export class UpdateLeadFormDto {
@@ -32,17 +32,17 @@ export class UpdateLeadFormDto {
 
   @IsOptional()
   @Allow()
-  fields?: any;
+  fields?: unknown;
 
   @IsOptional()
   @Allow()
-  settings?: any;
+  settings?: unknown;
 }
 
 export class SubmitLeadFormDto {
   @IsOptional()
   @IsObject()
-  data?: Record<string, any>;
+  data?: Record<string, unknown>;
 
   @IsOptional()
   @IsString()

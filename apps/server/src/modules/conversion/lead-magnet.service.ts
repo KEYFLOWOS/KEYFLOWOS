@@ -1,6 +1,7 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 
@@ -27,8 +28,8 @@ export class LeadMagnetService {
   async createLeadMagnet(businessId: string, data: Omit<LeadMagnetConfig, 'id'>): Promise<LeadMagnetConfig> {
     return this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
-      const meta = (business?.metaData as Record<string, any>) ?? {};
-      const magnets = [...(meta.leadMagnets as LeadMagnetConfig[] ?? [])];
+      const meta = (business?.metaData as Record<string, unknown>) ?? {};
+      const magnets = [...((meta.leadMagnets as LeadMagnetConfig[] | undefined) ?? [])];
       const newMagnet: LeadMagnetConfig = {
         ...data,
         id: `lm_${Date.now()}`,
@@ -36,7 +37,7 @@ export class LeadMagnetService {
       magnets.push(newMagnet);
       await tx.business.update({
         where: { id: businessId },
-        data: { metaData: { ...meta, leadMagnets: magnets } },
+        data: { metaData: { ...meta, leadMagnets: magnets } as unknown as Prisma.InputJsonValue },
       });
       return newMagnet;
     });
@@ -47,8 +48,8 @@ export class LeadMagnetService {
       where: { id: businessId },
       select: { metaData: true },
     });
-    const meta = (business?.metaData as Record<string, any>) ?? {};
-    return (meta.leadMagnets as LeadMagnetConfig[] ?? []).filter((m) => m.isActive);
+    const meta = (business?.metaData as Record<string, unknown>) ?? {};
+    return ((meta.leadMagnets as LeadMagnetConfig[] | undefined) ?? []).filter((m) => m.isActive);
   }
 
   async getLeadMagnetBySlug(businessId: string, slug: string): Promise<LeadMagnetConfig | null> {
@@ -72,7 +73,7 @@ export class LeadMagnetService {
     let contactId: string;
     if (existing) {
       contactId = existing.id;
-      const custom = (existing.custom as Record<string, any>) ?? {};
+      const custom = (existing.custom as Prisma.JsonObject | null) ?? {};
       await this.prisma.client.contact.update({
         where: { id: contactId },
         data: {

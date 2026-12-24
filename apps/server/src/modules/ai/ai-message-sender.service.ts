@@ -190,8 +190,8 @@ export class AiMessageSenderService {
       }
 
       return { success: false, channel: 'whatsapp', error: result.error };
-    } catch (err: any) {
-      return { success: false, channel: 'whatsapp', error: (err as Error).message };
+    } catch (err: unknown) {
+      return { success: false, channel: 'whatsapp', error: err instanceof Error ? err.message : String(err) };
     }
   }
 
@@ -225,8 +225,8 @@ export class AiMessageSenderService {
       }
 
       return { success: false, channel: 'sms', error: result.error };
-    } catch (err: any) {
-      return { success: false, channel: 'sms', error: (err as Error).message };
+    } catch (err: unknown) {
+      return { success: false, channel: 'sms', error: err instanceof Error ? err.message : String(err) };
     }
   }
 
@@ -261,7 +261,7 @@ ${sanitizedFrom ? `<br><br>— ${sanitizedFrom}` : ''}
     contactId: string,
     channel: string,
     direction: string,
-    meta: Record<string, any>,
+    meta: Record<string, unknown>,
   ): Promise<void> {
     await this.timeline.recordContactEvent(businessId, contactId, `message.${direction}`, {
       channel,

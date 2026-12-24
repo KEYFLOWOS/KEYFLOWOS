@@ -72,7 +72,6 @@ export class AiAdvisorService {
       business,
       contactCount,
       recentContacts,
-      invoices,
       paidInvoices,
       outstandingInvoices,
       overdueInvoices,
@@ -104,10 +103,6 @@ export class AiAdvisorService {
         orderBy: { createdAt: 'desc' },
         take: 5,
         select: { firstName: true, lastName: true, status: true, createdAt: true },
-      }),
-      this.prisma.client.invoice.findMany({
-        where: { businessId, deletedAt: null },
-        select: { total: true, status: true, dueDate: true, paidAt: true },
       }),
       this.prisma.client.invoice.aggregate({
         where: { businessId, deletedAt: null, status: 'PAID' },
@@ -334,8 +329,8 @@ export class AiAdvisorService {
         },
         usage: result.usage,
       };
-    } catch (error: any) {
-      this.logger.error(`AI chat error: ${(error as Error).message}`);
+    } catch (error: unknown) {
+      this.logger.error(`AI chat error: ${error instanceof Error ? error.message : String(error)}`);
       throw error;
     }
   }
@@ -487,8 +482,8 @@ Respond ONLY with valid JSON in this exact format (no markdown, no code fences):
           usage: result.usage,
         };
       }
-    } catch (error: any) {
-      this.logger.error(`AI briefing error: ${(error as Error).message}`);
+    } catch (error: unknown) {
+      this.logger.error(`AI briefing error: ${error instanceof Error ? error.message : String(error)}`);
       throw error;
     }
   }
@@ -648,7 +643,7 @@ Respond ONLY with valid JSON in this exact format (no markdown, no code fences):
    * row filed from connect; review SEC-W11SV-1, D-63, D-115), as the OWNER's chat and feed leave them out.
    * The 'simulation' feature, its cost accounting and the answer's shape are unchanged.
    */
-  async simulateScenario(businessId: string, scenario: string, variables?: Record<string, any>, viewer?: TimelineViewer) {
+  async simulateScenario(businessId: string, scenario: string, variables?: Record<string, unknown>, viewer?: TimelineViewer) {
     return this.modelingDelegate.simulateScenario(businessId, scenario, variables, viewer);
   }
 
