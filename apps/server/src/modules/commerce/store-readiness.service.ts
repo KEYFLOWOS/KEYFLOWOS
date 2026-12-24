@@ -240,7 +240,19 @@ export class StoreReadinessService {
       this.getCampaignStats(businessId),
     ]);
 
-    const meta = (business?.metaData as Record<string, any>) ?? {};
+    interface StorefrontMeta {
+      storefront?: {
+        hero?: { imageUrl?: string; coverImageUrl?: string; headline?: string; ctaLabel?: string; subheadline?: string };
+        seo?: { metaTitle?: string; metaDescription?: string };
+        socialProof?: { testimonials?: unknown[] };
+        policies?: Record<string, { enabled?: boolean } | null | undefined>;
+        faqEntries?: unknown[];
+        contact?: { whatsapp?: string };
+      };
+      deliveryConfig?: Record<string, { enabled?: boolean } | null | undefined>;
+    }
+
+    const meta = (business?.metaData as StorefrontMeta | null) ?? {};
     const config = meta.storefront ?? {};
     const hero = config.hero ?? {};
     const seo = config.seo ?? {};
@@ -258,20 +270,20 @@ export class StoreReadinessService {
     const hasMetaTitle = !!(seo.metaTitle && seo.metaTitle.trim().length > 0);
     const hasMetaDescription = !!(seo.metaDescription && seo.metaDescription.trim().length > 0);
     const hasTestimonials = Array.isArray(socialProof.testimonials) && socialProof.testimonials.length > 0;
-    const hasPolicies = policies ? Object.values(policies).some((p: any) => (p as any)?.enabled) : false;
+    const hasPolicies = policies ? Object.values(policies).some((p) => Boolean(p?.enabled)) : false;
     const hasFaq = Array.isArray(faqEntries) && faqEntries.length > 0;
     const hasPhone = !!business?.phone;
     const hasEmail = !!business?.email;
     const hasContact = hasPhone || hasEmail || !!contact.whatsapp;
     const hoursConfigured = business?.businessHours
-      ? Object.values(business.businessHours as Record<string, any>).some((h: any) => h?.enabled)
+      ? Object.values(business.businessHours as Record<string, { enabled?: boolean } | null | undefined>).some((h) => Boolean(h?.enabled))
       : false;
     const hasProducts = graph.liveCount > 0 || graph.totalServices > 0;
     const liveWithImagesCount = graph.mappings.filter(m => m.isLive && m.imageUrl).length;
     const liveWithImagesPct = graph.liveCount > 0 ? (liveWithImagesCount / graph.liveCount) * 100 : 100;
 
     const deliveryConfig = meta.deliveryConfig ?? {};
-    const hasDeliveryMethod = Object.values(deliveryConfig).some((m: any) => m?.enabled);
+    const hasDeliveryMethod = Object.values(deliveryConfig).some((m) => Boolean(m?.enabled));
 
     // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1): Settings > Getting paid, read by the one shared reader the
     // checkout and the Today tick read. This read `metaData.paymentConfig`, a key nothing writes, so the blocker
@@ -283,8 +295,6 @@ export class StoreReadinessService {
     const hasBranding = !!business?.primaryColor;
     const hasDescription = !!(hero.subheadline && hero.subheadline.trim().length > 10);
 
-    const liveWithDescCount = graph.mappings.filter(m => m.isLive).length > 0
-      ? graph.mappings.filter(m => m.isLive && m.productName.length > 0).length : 0;
     const liveActiveCount = graph.mappings.filter(m => m.isLive && m.isActive).length;
     const hasInactiveItems = graph.liveCount > 0 && liveActiveCount < graph.liveCount;
 
@@ -476,17 +486,21 @@ export class StoreReadinessService {
             roi: null,
           };
         }
-      } catch (err: any) {
-          this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
+      } catch (err: unknown) {
+          this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : String(err)}`);
         }
 
-      const meta = (await this.db.business.findUnique({
+      interface StorefrontEvent { type: string; timestamp: string | number }
+      interface StorefrontMeta { storefrontEvents?: StorefrontEvent[] }
+      const rawMeta = (await this.db.business.findUnique({
         where: { id: businessId },
         select: { metaData: true },
-      }))?.metaData as Record<string, any> ?? {};
+      }))?.metaData;
+      const meta: StorefrontMeta = rawMeta && typeof rawMeta === 'object' && !Array.isArray(rawMeta)
+        ? (rawMeta as StorefrontMeta)
+        : {};
 
-      interface StorefrontEvent { type: string; timestamp: string | number }
-      const storefrontEvents: StorefrontEvent[] = meta.storefrontEvents ?? [];
+      const storefrontEvents: StorefrontEvent[] = Array.isArray(meta.storefrontEvents) ? meta.storefrontEvents : [];
       const recentEvents = storefrontEvents.filter(e => new Date(e.timestamp).getTime() > thirtyDaysAgo.getTime());
       const pageViews = recentEvents.filter(e => e.type === 'page_view').length;
 
