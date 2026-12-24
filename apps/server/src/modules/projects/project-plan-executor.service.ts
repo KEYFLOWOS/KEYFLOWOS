@@ -60,8 +60,8 @@ export class ProjectPlanExecutorService {
     });
 
     // Materialize timeline events into tasks and milestones
-    const taskPromises: Promise<any>[] = [];
-    const milestonePromises: Promise<any>[] = [];
+    const taskPromises: Promise<unknown>[] = [];
+    const milestonePromises: Promise<unknown>[] = [];
 
     for (const event of plan.timelineEvents) {
       if (event.eventType === 'milestone') {
@@ -134,7 +134,7 @@ export class ProjectPlanExecutorService {
    * Execute an IN_APP event via the existing AI tool infrastructure.
    * Called manually by user or automatically on materialization.
    */
-  async executeInAppEvent(businessId: string, eventId: string, userId?: string) {
+  async executeInAppEvent(businessId: string, eventId: string, _userId?: string) {
     const event = await this.prisma.client.projectPlanEvent.findFirst({
       where: { id: eventId, plan: { businessId } },
       include: { plan: true },
@@ -230,7 +230,7 @@ export class ProjectPlanExecutorService {
       message:
         'This step cannot run automatically yet — no executor is wired for it. Complete it manually and mark the task done.',
     };
-    } catch (err: any) {
+    } catch (err: unknown) {
       const errorMessage = (err as Error).message;
       this.logger.error(`Execution failed for event ${eventId}: ${errorMessage}`);
 
@@ -304,7 +304,7 @@ export class ProjectPlanExecutorService {
     for (const event of events) {
       try {
         await this.executeInAppEvent(businessId, event.id, userId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Auto-execution failed for event ${event.id}: ${(err as Error).message}`);
         // Continue with next event — don't fail the whole batch
       }
