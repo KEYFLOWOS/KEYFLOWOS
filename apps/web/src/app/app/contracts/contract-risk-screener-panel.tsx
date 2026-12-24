@@ -19,36 +19,14 @@ interface DraftClause {
   readonly body: string;
 }
 
-const CLEAN_SAMPLE_CLAUSES: readonly DraftClause[] = [
-  {
-    id: "clause-1",
-    title: "Limitation of Liability",
-    body: "Aggregate liability of either party is capped at total fees paid during the preceding 12 months.",
-  },
-  {
-    id: "clause-2",
-    title: "Termination & Notice",
-    body: "Either party may terminate with 30 days prior written notice. Amendments require bilateral written sign-off.",
-  },
-];
-
-const HIGH_RISK_SAMPLE_CLAUSES: readonly DraftClause[] = [
-  {
-    id: "clause-1",
-    title: "Indemnity & Liability",
-    body: "Vendor accepts unlimited liability and agrees to indemnify against all data breach claims including HIPAA business associate exposure.",
-  },
-  {
-    id: "clause-2",
-    title: "Term & Renewal",
-    body: "This agreement shall automatically renew on an evergreen term unless cancelled 90 days prior, and Customer may terminate at any time without notice.",
-  },
-];
+function createEmptyClause(index = 1): DraftClause {
+  return { id: `clause-${index}`, title: "", body: "" };
+}
 
 export function ContractRiskScreenerPanel() {
   const [expanded, setExpanded] = useState(false);
-  const [contractRef, setContractRef] = useState("DRAFT-CONTRACT-001");
-  const [clauses, setClauses] = useState<readonly DraftClause[]>(CLEAN_SAMPLE_CLAUSES);
+  const [contractRef, setContractRef] = useState("");
+  const [clauses, setClauses] = useState<readonly DraftClause[]>(() => [createEmptyClause(1)]);
 
   const evaluation = useMemo(
     () =>
@@ -78,6 +56,11 @@ export function ContractRiskScreenerPanel() {
 
   const handleRemoveClause = (id: string) => {
     setClauses((prev) => (prev.length > 1 ? prev.filter((c) => c.id !== id) : prev));
+  };
+
+  const handleClear = () => {
+    setContractRef("");
+    setClauses([createEmptyClause(1)]);
   };
 
   const riskBadgeStyle =
@@ -133,23 +116,17 @@ export function ContractRiskScreenerPanel() {
                 type="text"
                 value={contractRef}
                 onChange={(e) => setContractRef(e.target.value)}
+                placeholder="e.g. MSA-2026-001"
                 className="w-full rounded-md border border-border/60 bg-background px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
               />
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setClauses(CLEAN_SAMPLE_CLAUSES)}
+                onClick={handleClear}
                 className="h-8 px-2.5 rounded-md border border-border text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/30"
               >
-                Load Clean Sample
-              </button>
-              <button
-                type="button"
-                onClick={() => setClauses(HIGH_RISK_SAMPLE_CLAUSES)}
-                className="h-8 px-2.5 rounded-md border border-border text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/30"
-              >
-                Load High-Risk Sample
+                Clear Clauses
               </button>
               <button
                 type="button"
