@@ -157,6 +157,7 @@ function LatticeStruts({
 
 export interface ExtendedEditionProps {
   style:
+    | "omniscient-eye-keyhole"
     | "crystal-geodesic-rift"
     | "sigil-diamond-seal"
     | "sri-meru-yantra"
@@ -1974,10 +1975,282 @@ function SigilDiamondSealAssembly({
   );
 }
 
+/**
+ * Omniscient Living Eye-Keyhole Shader (Iris + Pupil + Natural Vesica-Piscis Blink):
+ * Renders a hyper-detailed, radially striated luminous iris in KEYFLOWOS Solar Amber,
+ * Unlock Gold & Electric Teal surrounding a pitch-black Keyhole Pupil that dilates with
+ * voice/hover and blinks smoothly through a luminous Vesica-Piscis eyelid aperture.
+ */
+function createOmniscientEyeIrisMaterial(
+  palette: KeyAvatarPaletteConfig,
+  sing: KeyAvatarSingularityConfig,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uBlink: { value: 0 },
+      uDilation: { value: 1.0 },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+      uCore: { value: new THREE.Color(palette.core) },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uCorona: { value: sing.coronaIntensity },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform float uBlink;
+      uniform float uDilation;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      varying vec2 vUv;
+
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      float sdTrapezoid(vec2 p, float r1, float r2, float he) {
+        vec2 k1 = vec2(r2, he);
+        vec2 k2 = vec2(r2 - r1, 2.0 * he);
+        p.x = abs(p.x);
+        vec2 ca = vec2(p.x - min(p.x, (p.y < 0.0) ? r1 : r2), abs(p.y) - he);
+        vec2 cb = p - k1 + k2 * clamp(dot(k1 - p, k2) / dot(k2, k2), 0.0, 1.0);
+        float s = (cb.x < 0.0 && ca.y < 0.0) ? -1.0 : 1.0;
+        return s * sqrt(min(dot(ca, ca), dot(cb, cb)));
+      }
+
+      float sdKeyhole(vec2 p) {
+        vec2 q = p / uDilation;
+        float head = length(q - vec2(0.0, 0.14)) - 0.17;
+        float stem = sdTrapezoid(q - vec2(0.0, -0.15), 0.125, 0.068, 0.215);
+        return smin(head, stem, 0.032) * uDilation;
+      }
+
+      void main() {
+        vec2 p = (vUv - 0.5) * 2.1;
+        float r = length(p);
+        float angle = atan(p.y, p.x);
+        float t = uTime * (1.0 + uAudio * 1.15);
+
+        // 1. Vesica-Piscis Eye Aperture & Smooth Blink Lid
+        float openHeight = mix(0.68, 0.015, clamp(uBlink, 0.0, 1.0));
+        float arch = max(0.0, openHeight * (1.0 - clamp(p.x * p.x * 1.02, 0.0, 1.0)));
+        float lidDist = abs(p.y) - arch;
+        float insideEye = 1.0 - smoothstep(-0.015, 0.015, lidDist);
+        // Razor-sharp luminous Vesica-Piscis eyelid contour rim
+        float lidRim = exp(-abs(lidDist) * 52.0) * smoothstep(1.04, 0.72, abs(p.x));
+
+        // 2. Pitch-Black Keyhole Pupil at the exact epicenter
+        float dKey = sdKeyhole(p);
+        float inPupil = 1.0 - smoothstep(-0.008, 0.008, dKey);
+        float pupilRim = exp(-abs(dKey) * 85.0) * 1.35;
+
+        // 3. Radially Striated Living Sacred-Geometry Iris (Solar Amber collarette -> Gold -> Electric Teal)
+        float irisMask = smoothstep(0.0, 0.03, dKey) * (1.0 - smoothstep(0.62, 0.76, r));
+        float f1 = pow(max(0.0, 0.5 + 0.5 * sin(angle * 36.0 + sin(r * 16.0 - t * 2.2) * 1.5)), 2.2);
+        float f2 = pow(max(0.0, 0.5 + 0.5 * cos(angle * 60.0 - r * 22.0 + t * 1.6)), 3.0);
+        float collarette = exp(-pow((r - 0.36) * 11.0, 2.0));
+        float limbalRing = exp(-pow((r - 0.68) * 16.0, 2.0));
+
+        vec3 irisCol = mix(uPrimary, uCore, clamp(collarette * 0.8 + f1 * 0.35, 0.0, 1.0));
+        irisCol = mix(irisCol, uSecondary, smoothstep(0.32, 0.66, r));
+        irisCol *= (0.42 + f1 * 0.85 + f2 * 0.55 + collarette * 0.65);
+        irisCol += uIvory * pupilRim * 1.25 + uSecondary * limbalRing * 0.75;
+
+        // 4. Composite Pupil (pure #000000), Living Iris, and Glowing Vesica-Piscis Eyelid Rim
+        vec3 eyeInterior = mix(irisCol * irisMask, vec3(0.0), inPupil);
+        vec3 lidGlow = mix(uPrimary, uIvory, 0.65) * lidRim * (0.95 + uBlink * 0.75);
+        vec3 finalCol = (eyeInterior * insideEye + lidGlow) * (0.78 + uCorona * 0.22);
+
+        float eyeAlpha = max(inPupil, clamp(length(eyeInterior) * 0.92, 0.0, 0.96)) * insideEye;
+        float finalAlpha = max(eyeAlpha, clamp(lidRim * 0.95, 0.0, 0.98));
+        if (finalAlpha < 0.005) discard;
+        gl_FragColor = vec4(finalCol, finalAlpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Omniscient Eye-Keyhole Assembly (Eye Animation + Everything We Built):
+ *  - Center: Pitch-black 3D Keyhole Pupil + radially striated brand Iris + smooth Vesica-Piscis blink
+ *    + live gaze tracking toward pointer/touch with natural autonomous saccades & voice dilation!
+ *  - Middle: 3D crisp breathing brand 5D standing-wave shells
+ *  - Outer: Whisper-transparent, diamond-polished 4D Tesseract-folding Buckminsterfullerene crystal dome
+ */
+function OmniscientEyeKeyholeAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const eyeGazeRef = useRef<THREE.Group | null>(null);
+  const eyeIrisMeshRef = useRef<THREE.Mesh | null>(null);
+  const waveGroupRef = useRef<THREE.Group | null>(null);
+  const outerCageRef = useRef<THREE.Group | null>(null);
+  const blinkTriggerRef = useRef(0);
+
+  const fullereneGeom = useMemo(() => buildFullereneLiquidGlassDomeGeometry(1.62), []);
+  const eyeIrisMat = useMemo(() => createOmniscientEyeIrisMaterial(palette, sing), [palette, sing]);
+  const waveShellMatA = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 0), [palette, sing]);
+  const waveShellMatB = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 2.4), [palette, sing]);
+  const liquidGlassCageMatOuter = useMemo(
+    () => createTesseractCrystalCageMaterial(palette, 0, 0.72),
+    [palette],
+  );
+  const liquidGlassCageMatInner = useMemo(
+    () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.34),
+    [palette],
+  );
+
+  useFrame((clockState, delta) => {
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
+    const dt = Math.min(delta, 0.05);
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    // 1. Natural periodic blink every ~5.2 seconds (140ms close, 180ms open) + tap blink
+    const cycle = t % 5.2;
+    let blink = 0;
+    if (!reduced) {
+      if (cycle > 4.86 && cycle <= 5.0) {
+        blink = (cycle - 4.86) / 0.14;
+      } else if (cycle > 5.0 && cycle <= 5.18) {
+        blink = 1.0 - (cycle - 5.0) / 0.18;
+      }
+      if (blinkTriggerRef.current > 0.01) {
+        blink = Math.max(blink, Math.sin(blinkTriggerRef.current * Math.PI));
+        blinkTriggerRef.current = Math.max(0, blinkTriggerRef.current - dt * 3.4);
+      }
+    }
+
+    // 2. Smooth living gaze tracking toward user pointer + subtle autonomous cosmic saccades
+    if (eyeGazeRef.current) {
+      const saccadeX = reduced ? 0 : Math.sin(t * 0.7) * 0.06 + Math.sin(t * 2.3) * 0.025;
+      const saccadeY = reduced ? 0 : Math.cos(t * 0.55) * 0.05;
+      const targetRotY = clockState.pointer.x * 0.36 + saccadeX;
+      const targetRotX = -clockState.pointer.y * 0.28 + saccadeY;
+      eyeGazeRef.current.rotation.y += (targetRotY - eyeGazeRef.current.rotation.y) * Math.min(1, dt * 6.0);
+      eyeGazeRef.current.rotation.x += (targetRotX - eyeGazeRef.current.rotation.x) * Math.min(1, dt * 6.0);
+      eyeGazeRef.current.scale.setScalar(sing.lensingRadius * (hot ? 1.06 : 1.0) * (1 + ex * 0.18 + audio * 0.06));
+    }
+
+    // 3. Pupil dilation driven by breathing, hover & live voice/TTS amplitude
+    const dilation = 1.0 + Math.sin(t * 1.2) * 0.045 + audio * 0.18 + (hot ? 0.09 : 0);
+
+    if (eyeIrisMeshRef.current) {
+      const mat = eyeIrisMeshRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial) {
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uAudio.value = audio;
+        mat.uniforms.uBlink.value = blink;
+        mat.uniforms.uDilation.value = dilation;
+      }
+    }
+
+    if (waveGroupRef.current) {
+      waveGroupRef.current.rotation.y = t * 0.16;
+      waveGroupRef.current.rotation.z = Math.sin(t * 0.22) * 0.1;
+      waveGroupRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.28 + audio * 0.08));
+      waveGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
+    }
+
+    if (outerCageRef.current) {
+      outerCageRef.current.rotation.y = t * 0.18;
+      outerCageRef.current.rotation.x = Math.sin(t * 0.24) * 0.16;
+      outerCageRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.48));
+      outerCageRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
+    }
+  });
+
+  return (
+    <group>
+      {/* 1. LIVING OMNISCIENT EYE-KEYHOLE (Gaze Tracking + Radial Iris + Keyhole Pupil + Smooth Blink) */}
+      <group
+        ref={eyeGazeRef}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          onHoverPortal(true);
+          fireSensory("detent");
+        }}
+        onPointerOut={() => onHoverPortal(false)}
+        onClick={(e) => {
+          e.stopPropagation();
+          blinkTriggerRef.current = 1.0;
+          onClickPortal();
+        }}
+      >
+        {/* Solid 3D Revolved Keyhole Singularity anchored inside the pupil for 360° side-angle depth */}
+        <RevolvedKeyholeCore
+          palette={palette}
+          scale={0.78}
+          hot={hot}
+          onClickPortal={() => {
+            blinkTriggerRef.current = 1.0;
+            onClickPortal();
+          }}
+          onHoverPortal={onHoverPortal}
+        />
+        {/* Front Living Iris + Vesica-Piscis Blink Aperture */}
+        <mesh ref={eyeIrisMeshRef} position={[0, 0, 0.24]} renderOrder={6} material={eyeIrisMat}>
+          <planeGeometry args={[1.95, 1.95]} />
+        </mesh>
+      </group>
+
+      {/* 2. BREATHING 3D BRAND 5D DIMENSIONAL WAVE SHELLS */}
+      <group ref={waveGroupRef}>
+        <mesh material={waveShellMatA}>
+          <sphereGeometry args={[0.96, 48, 48]} />
+        </mesh>
+        <mesh rotation={[0.45, 1.2, -0.25]} material={waveShellMatB}>
+          <sphereGeometry args={[1.14, 48, 48]} />
+        </mesh>
+      </group>
+
+      {/* 3. WHISPER-TRANSPARENT 4D TESSERACT-FOLDING CRYSTAL GEODESIC DOME */}
+      <group ref={outerCageRef}>
+        <mesh geometry={fullereneGeom} material={liquidGlassCageMatOuter} />
+        <mesh geometry={fullereneGeom} scale={0.84} rotation={[0.35, 0.6, -0.25]} material={liquidGlassCageMatInner} />
+      </group>
+    </group>
+  );
+}
+
 export function isExtendedEditionStyle(
   style: KeyAvatarRenderStyle,
 ): style is ExtendedEditionProps["style"] {
   return (
+    style === "omniscient-eye-keyhole" ||
     style === "crystal-geodesic-rift" ||
     style === "sigil-diamond-seal" ||
     style === "sri-meru-yantra" ||
@@ -1990,6 +2263,8 @@ export function isExtendedEditionStyle(
 
 export function KeyExtendedEditionAssembly(props: ExtendedEditionProps) {
   switch (props.style) {
+    case "omniscient-eye-keyhole":
+      return <OmniscientEyeKeyholeAssembly {...props} />;
     case "crystal-geodesic-rift":
       return <CrystalGeodesicRiftAssembly {...props} />;
     case "sigil-diamond-seal":

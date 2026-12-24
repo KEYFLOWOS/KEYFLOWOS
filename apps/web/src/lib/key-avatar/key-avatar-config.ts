@@ -82,6 +82,7 @@ export interface KeyAvatarConstellationConfig {
 }
 
 export type KeyAvatarRenderStyle =
+  | "omniscient-eye-keyhole"
   | "crystal-geodesic-rift"
   | "sigil-diamond-seal"
   | "geodesic-rift"
@@ -156,8 +157,8 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "v1-pure-5d-rift",
-  renderStyle: "pure-wave-rift",
+  presetId: "omniscient-eye-keyhole",
+  renderStyle: "omniscient-eye-keyhole",
   useCustomPalette: true,
   palette: {
     primary: "#ff7a1a",
@@ -240,10 +241,20 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
+    id: "omniscient-eye-keyhole",
+    name: "Omniscient Eye-Keyhole (Living Iris)",
+    tagline: "Pitch-black 3D Keyhole Pupil · gaze tracking · natural Vesica-Piscis blink · brand radial iris · 4D Tesseract crystal dome",
+    config: DEFAULT_KEY_AVATAR_CONFIG,
+  },
+  {
     id: "v1-pure-5d-rift",
     name: "V1 — Pure 5D Keyhole Rift (Brand)",
     tagline: "Pitch-black Keyhole Singularity with 7–8 concentric brand 5D harmonic standing waves — zero dome, zero orbitals",
-    config: DEFAULT_KEY_AVATAR_CONFIG,
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "v1-pure-5d-rift",
+      renderStyle: "pure-wave-rift",
+    },
   },
   {
     id: "crystal-geodesic-rift",
@@ -413,7 +424,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   },
 ];
 
-const STORAGE_KEY = "kf.key-avatar-config.v4";
+const STORAGE_KEY = "kf.key-avatar-config.v5";
 const CHANGE_EVENT = "kf:key-avatar-config";
 
 let cachedRaw: string | null | undefined;
@@ -449,6 +460,7 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
         ? partial.presetId.slice(0, 64)
         : d.presetId,
     renderStyle:
+      partial.renderStyle === "omniscient-eye-keyhole" ||
       partial.renderStyle === "crystal-geodesic-rift" ||
       partial.renderStyle === "sigil-diamond-seal" ||
       partial.renderStyle === "geodesic-rift" ||
