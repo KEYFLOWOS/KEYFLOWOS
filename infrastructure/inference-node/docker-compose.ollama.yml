@@ -1,0 +1,104 @@
+# KEYFLOWOS Zero-Dollar Inference Node — Laptop / Consumer GPU (Ollama)
+# Supports BOTH zero-trust outbound-only transports via Compose profiles:
+#   Tailscale / Headscale:  docker compose -f docker-compose.ollama.yml --profile tailscale up -d
+#   Cloudflare Tunnel:      docker compose -f docker-compose.ollama.yml --profile cloudflare up -d
+#
+# Required env vars:
+#   KF_NODE_AUTH_TOKEN  (32+ byte random hex secret shared ONLY with KEYFLOWOS control plane)
+#   TS_AUTHKEY          (when using --profile tailscale; set TS_EXTRA_ARGS=--login-server=... for Headscale)
+#   CLOUDFLARE_TUNNEL_TOKEN (when using --profile cloudflare)
+
+services:
+  ollama:
+    image: ollama/ollama:0.5.13
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=512m,noexec,nosuid
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+      - OLLAMA_KEEP_ALIVE=10m
+      - OLLAMA_NUM_PARALLEL=2
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_NOPRUNE=false
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - kf_internal
+
+  caddy-auth:
+    image: caddy:2.9.1-alpine
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+      - /config:size=16m
+      - /data:size=16m
+    environment:
+      - KF_PROXY_PORT=8443
+      - KF_UPSTREAM_ADDR=ollama:11434
+      - KF_NODE_AUTH_TOKEN=${KF_NODE_AUTH_TOKEN:?KF_NODE_AUTH_TOKEN must be set}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - ollama
+    networks:
+      - kf_internal
+      - kf_tunnel
+
+  tailscale:
+    image: tailscale/tailscale:v1.78.1
+    profiles:
+      - tailscale
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:?TS_AUTHKEY must be set for tailscale profile}
+      - TS_HOSTNAME=${KF_NODE_HOSTNAME:-kf-laptop-node}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=true
+      - TS_EXTRA_ARGS=${TS_EXTRA_ARGS:-}
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+    networks:
+      - kf_tunnel
+
+  cloudflared:
+    image: cloudflare/cloudflared:2025.2.0
+    profiles:
+      - cloudflare
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:?CLOUDFLARE_TUNNEL_TOKEN must be set for cloudflare profile}
+    networks:
+      - kf_tunnel
+
+networks:
+  kf_internal:
+    internal: true
+  kf_tunnel:
+    driver: bridge
+
+volumes:
+  ollama_models:
+  tailscale_state:
