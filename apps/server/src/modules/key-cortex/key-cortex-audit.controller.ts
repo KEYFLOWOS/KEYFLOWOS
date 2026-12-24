@@ -25,9 +25,9 @@ import { KeyOutcomeCompoundingService } from './key-outcome-compounding.service'
 import {
   financialProposalsWithProvenance,
   genomeReaderReadsRevenue,
-  isFinancialProposal,
   PROPOSAL_CLASSIFY_SELECT,
 } from '../business-genome/key-genome/genome-finance-scope';
+import { isStructurallyFinancialProposal } from '../key-autonomy/proposal-money-tag';
 import { autonomyVerdictForReader } from '../key-autonomy/key-action-genome-projection';
 import { graphActionExtraScopes, graphActionModuleScope } from '../ai/graph-actions.controller';
 import { KEY_PLAN_MODULE_SCOPES, planStepReadsMoneyReport } from './key-cortex-plan-authority';
@@ -38,16 +38,16 @@ import { keyOrganToolAuthority } from './key-cortex-organ-tool-authority';
  * Round 3 (FU-GENOME-EVOLUTION-SURFACES, security MAJOR-1): whether a verdict's action key names a money action. The
  * orchestrator records an action type (CREATE_TASK), a dotted KEY organ tool, or (plan-executor) a flow-tool name; a
  * tool mapped to the revenue or expenses module (KEY organ map, graph-action map, the books tools) is money, a tool
- * mapped to another module is not, and a key no map names is judged as a proposal's action type is (listed non-money
- * action types only; anything else fails closed, D-227).
+ * mapped to another module is not, and a key no map names is judged structurally as a proposal's action type is
+ * (listed non-money action types only; anything else fails closed, D-227).
  */
 function actionKeyIsMoney(actionKey: string): boolean {
   const key = actionKey.trim();
   const money = (module: string) => module === 'revenue' || module === 'expenses';
   // Round 4 (correctness MAJOR-1): KeyActionProposalService and KeyCortexActionsService record key_autonomy.<TYPE> and
-  // key_cortex.<TYPE>: the action type is judged as a proposal's (listed non-money types only).
+  // key_cortex.<TYPE>: the action type is judged structurally as a proposal's (listed non-money types only).
   const prefixed = /^(?:key_autonomy|key_cortex)\.(.+)$/i.exec(key);
-  if (prefixed) return isFinancialProposal({ actionType: prefixed[1] });
+  if (prefixed) return isStructurallyFinancialProposal({ actionType: prefixed[1] });
   if (KEY_BOOKS_REVENUE_TOOLS.has(key)) return true;
   const organ = keyOrganToolAuthority(key);
   if (organ && 'scopes' in organ) return organ.scopes.some((s) => money(s.module));
@@ -61,7 +61,7 @@ function actionKeyIsMoney(actionKey: string): boolean {
     const planScope = KEY_PLAN_MODULE_SCOPES[dotted[1]];
     return money(planScope) || planStepReadsMoneyReport(dotted[1], dotted[2]);
   }
-  return isFinancialProposal({ actionType: key });
+  return isStructurallyFinancialProposal({ actionType: key });
 }
 
 /**

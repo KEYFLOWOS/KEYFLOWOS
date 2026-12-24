@@ -405,7 +405,7 @@ beforeAll(async () => {
   await db.keyActionProposal.create({
     data: {
       id: ID.propFinVerdict, businessId: ID.biz, sourceType: 'GENOME_EVOLUTION', sourceId: ID.recFin, title: 'Follow up: Tighten the follow-up cadence',
-      actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING', payload: { source: 'KEY_GENOME_RECOMMENDATION', recommendationId: ID.recFin },
+      actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING', carriesMoney: false, payload: { source: 'KEY_GENOME_RECOMMENDATION', recommendationId: ID.recFin },
     },
   });
   // Round 3 (security MAJOR-1): verdicts on revenue-module flow tools (plan-executor persists the tool name as the
@@ -419,7 +419,7 @@ beforeAll(async () => {
   // query pipeline), key_autonomy.<TYPE> (KeyActionProposalService, with its proposal), key_cortex.<TYPE>. Non-money
   // ones are served; a finance-module step and a tool whose extra scope is revenue (correctness MINOR-2) are withheld.
   await db.keyActionProposal.create({
-    data: { id: ID.propOpsVerdict, businessId: ID.biz, sourceType: 'KEY_CHAT', title: 'Follow up with Maria', actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING', payload: { title: 'Follow up with Maria' } },
+    data: { id: ID.propOpsVerdict, businessId: ID.biz, sourceType: 'KEY_CHAT', title: 'Follow up with Maria', actionType: 'CREATE_TASK', riskLevel: 'LOW', status: 'PENDING', carriesMoney: false, payload: { title: 'Follow up with Maria' } },
   });
   await verdict(ID.vCrm, 'crm.create_contact', 'Requires approval', []);
   await verdict(ID.vBooking, 'bookings.confirm_booking', 'Requires approval', []);
