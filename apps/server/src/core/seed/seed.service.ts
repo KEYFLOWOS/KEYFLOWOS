@@ -196,7 +196,6 @@ export class SeedService implements OnApplicationBootstrap {
     try {
       const existingCats = await this.prisma.client.documentCategory.findMany();
       const existingTypes = await this.prisma.client.documentType.findMany();
-      const existingCatSlugs = new Set(existingCats.map((c) => c.slug));
       const existingTypeSlugs = new Set(existingTypes.map((t) => t.slug));
 
       let newCats = 0;
@@ -253,7 +252,7 @@ export class SeedService implements OnApplicationBootstrap {
       } else {
         this.logger.log('Document taxonomy up to date');
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.warn('Document taxonomy seed failed: ' + (error as Error).message);
     }
   }

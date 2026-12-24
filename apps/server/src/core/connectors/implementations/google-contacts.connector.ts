@@ -110,7 +110,7 @@ export class GoogleContactsConnector implements IConnector {
       );
       if (!res.ok) return { success: false, error: `People API returned ${res.status}` };
       return { success: true, account: business.contactsEmail ?? undefined };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
   }
@@ -142,7 +142,7 @@ export class GoogleContactsConnector implements IConnector {
         account: business.contactsEmail ?? undefined,
         detail: `${data.connections?.length ?? 0} returned${typeof data.totalPeople === 'number' ? ` of ${data.totalPeople} total` : ''}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
   }

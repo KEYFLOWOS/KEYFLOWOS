@@ -119,7 +119,7 @@ export class GmailConnector implements IConnector {
       }
       const data = await res.json();
       return { success: true, account: data.emailAddress ?? business.gmailEmail ?? undefined };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
   }
@@ -176,7 +176,7 @@ export class GmailConnector implements IConnector {
         account: address,
         detail: `Delivered to ${address} • id ${sent.id ?? 'unknown'}`,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Network error' };
     }
   }
