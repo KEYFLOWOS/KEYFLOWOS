@@ -68,6 +68,7 @@ jobs:
       - name: Run ORCH-02 ejected CLEAN PR audit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/orchestration/flake-classifier.mjs >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run CI-QUEUE-HYGIENE-01 zombie reaper & tip-SHA drift guard

@@ -187,24 +187,204 @@ export function findEjectedCleanPrs(prs) {
   return out;
 }
 
+export const MAX_GRAPHQL_PR_PAGE_SIZE = 25;
+
+const OPEN_PRS_PAGINATED_QUERY = `
+query($owner: String!, $name: String!, $first: Int!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(states: OPEN, first: $first, after: $after) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number
+        title
+        state
+        isDraft
+        mergeStateStatus
+        autoMergeRequest { enabledAt }
+        labels(first: 20) { nodes { name } }
+        commits(last: 1) {
+          nodes {
+            commit {
+              statusCheckRollup {
+                state
+                contexts(last: 50) {
+                  nodes {
+                    __typename
+                    ... on CheckRun { status conclusion }
+                    ... on StatusContext { state }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`;
+
+const TRANSIENT_GRAPHQL_ERR_RE = /\b(?:HTTP\s+(?:502|503|504)|Bad Gateway|Service Unavailable|Gateway Timeout|ECONNRESET|ETIMEDOUT)\b/i;
+
+/**
+ * Normalize a GraphQL PullRequest node into the shape consumed by `findEjectedCleanPrs`.
+ * Fail-closed: if `statusCheckRollup.state` is not SUCCESS, inject a synthetic non-passing
+ * check so a failing/pending check beyond the `contexts(last: 50)` window can never look green.
+ *
+ * @param {any} node
+ */
+export function normalizeGraphqlPrNode(node) {
+  const rollup = node?.commits?.nodes?.[0]?.commit?.statusCheckRollup || null;
+  const rawContexts = Array.isArray(rollup?.contexts?.nodes) ? rollup.contexts.nodes : [];
+  const checks = [];
+
+  for (const ctx of rawContexts) {
+    if (!ctx) continue;
+    if (ctx.__typename === 'StatusContext') {
+      const s = String(ctx.state || '').toUpperCase();
+      if (s === 'SUCCESS') {
+        checks.push({ status: 'COMPLETED', conclusion: 'SUCCESS' });
+      } else if (s === 'PENDING' || s === 'EXPECTED') {
+        checks.push({ status: 'IN_PROGRESS', conclusion: null });
+      } else {
+        checks.push({ status: 'COMPLETED', conclusion: 'FAILURE' });
+      }
+    } else {
+      checks.push({
+        status: ctx.status ? String(ctx.status).toUpperCase() : 'COMPLETED',
+        conclusion: ctx.conclusion ? String(ctx.conclusion).toUpperCase() : null,
+      });
+    }
+  }
+
+  const rollupState = rollup?.state ? String(rollup.state).toUpperCase() : null;
+  if (rollupState && rollupState !== 'SUCCESS') {
+    if (rollupState === 'PENDING' || rollupState === 'EXPECTED') {
+      checks.push({ status: 'IN_PROGRESS', conclusion: null });
+    } else {
+      checks.push({ status: 'COMPLETED', conclusion: 'FAILURE' });
+    }
+  }
+
+  return {
+    number: node.number,
+    title: node.title || '',
+    state: node.state || 'OPEN',
+    isDraft: Boolean(node.isDraft),
+    mergeStateStatus: node.mergeStateStatus || 'UNKNOWN',
+    autoMergeRequest: node.autoMergeRequest || null,
+    labels: Array.isArray(node?.labels?.nodes) ? node.labels.nodes : [],
+    statusCheckRollup: checks,
+  };
+}
+
+function defaultExecGraphql({ owner, name, first, after }) {
+  const args = [
+    'api',
+    'graphql',
+    '-F',
+    `owner=${owner}`,
+    '-F',
+    `name=${name}`,
+    '-F',
+    `first=${first}`,
+    '-f',
+    `query=${OPEN_PRS_PAGINATED_QUERY}`,
+  ];
+  if (after) {
+    args.push('-f', `after=${after}`);
+  }
+  const raw = execFileSync('gh', args, {
+    encoding: 'utf8',
+    maxBuffer: 25 * 1024 * 1024,
+    timeout: 30_000,
+  });
+  return JSON.parse(raw);
+}
+
+/**
+ * Fetch open PRs via cursor-paginated GraphQL with strict page-size cap (<= 25)
+ * and bounded retry on transient GitHub 502/503/504 gateway errors.
+ *
+ * Prevents GitHub GraphQL 502 Bad Gateway timeouts triggered by monolithic
+ * 100-PR statusCheckRollup list queries.
+ *
+ * @param {{
+ *   owner?: string,
+ *   name?: string,
+ *   pageSize?: number,
+ *   maxPages?: number,
+ *   maxRetries?: number,
+ *   execGraphql?: (vars: { owner: string, name: string, first: number, after: string | null }) => any,
+ * }} [options]
+ */
+export function fetchOpenPrsPaginated({
+  owner = 'KEYFLOWOS',
+  name = 'KEYFLOWOS',
+  pageSize = 15,
+  maxPages = 20,
+  maxRetries = 2,
+  execGraphql = defaultExecGraphql,
+} = {}) {
+  const boundedPageSize = Math.min(Math.max(1, Math.floor(Number(pageSize) || 15)), MAX_GRAPHQL_PR_PAGE_SIZE);
+  const boundedMaxPages = Math.min(Math.max(1, Math.floor(Number(maxPages) || 20)), 50);
+  const boundedRetries = Math.min(Math.max(0, Math.floor(Number(maxRetries) || 0)), 3);
+
+  const allPrs = [];
+  let cursor = null;
+
+  for (let page = 0; page < boundedMaxPages; page += 1) {
+    let payload = null;
+    let lastError = null;
+
+    for (let attempt = 0; attempt <= boundedRetries; attempt += 1) {
+      try {
+        payload = execGraphql({ owner, name, first: boundedPageSize, after: cursor });
+        lastError = null;
+        break;
+      } catch (err) {
+        lastError = err;
+        const msg = String(err?.stderr || err?.message || err || '');
+        if (!TRANSIENT_GRAPHQL_ERR_RE.test(msg) || attempt === boundedRetries) {
+          throw err;
+        }
+      }
+    }
+
+    if (lastError) throw lastError;
+
+    const conn = payload?.data?.repository?.pullRequests;
+    if (!conn || !Array.isArray(conn.nodes)) {
+      throw new Error('ORCH_02_GRAPHQL_MALFORMED: repository.pullRequests.nodes missing from GraphQL response');
+    }
+
+    for (const node of conn.nodes) {
+      allPrs.push(normalizeGraphqlPrNode(node));
+    }
+
+    if (!conn.pageInfo?.hasNextPage || !conn.pageInfo?.endCursor) {
+      break;
+    }
+    cursor = conn.pageInfo.endCursor;
+  }
+
+  return allPrs;
+}
+
+function resolveRepoSlug() {
+  const slug = String(process.env.GITHUB_REPOSITORY || 'KEYFLOWOS/KEYFLOWOS').trim();
+  const [owner, name] = slug.split('/');
+  if (!owner || !name) {
+    throw new Error(`Invalid GITHUB_REPOSITORY: '${slug}'`);
+  }
+  return { owner, name };
+}
+
 function runCli() {
   const args = process.argv.slice(2);
   const dryRun = !args.includes('--apply');
-  const raw = execFileSync(
-    'gh',
-    [
-      'pr',
-      'list',
-      '--state',
-      'open',
-      '--limit',
-      '100',
-      '--json',
-      'number,title,state,isDraft,mergeStateStatus,autoMergeRequest,labels,statusCheckRollup',
-    ],
-    { encoding: 'utf8', maxBuffer: 50 * 1024 * 1024 },
-  );
-  const prs = JSON.parse(raw);
+  const { owner, name } = resolveRepoSlug();
+  const prs = fetchOpenPrsPaginated({ owner, name, pageSize: 15, maxPages: 20, maxRetries: 2 });
   const ejected = findEjectedCleanPrs(prs);
 
   const lines = [
