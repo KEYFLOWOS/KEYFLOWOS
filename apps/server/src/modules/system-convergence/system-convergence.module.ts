@@ -4,7 +4,7 @@ import { SystemConvergenceService } from './system-convergence.service';
 
 /**
  * Leaf NestJS module for CC-04 Constitutional Continuous Convergence runtime telemetry.
- * Zero cross-module imports, zero forwardRef() cycles.
+ * Zero cross-module imports, zero circular module cycles.
  */
 @Module({
   controllers: [SystemConvergenceController],
