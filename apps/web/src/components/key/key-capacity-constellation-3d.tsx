@@ -515,6 +515,7 @@ export function KeyCapacityConstellation3D({
     KEY_CAPACITY_DOMAINS[0].capacities[0],
   );
   const [query, setQuery] = useState("");
+  const [launchingId, setLaunchingId] = useState<string | null>(null);
   const [degraded, setDegraded] = useState(false);
   const portalOverlayRef = useRef<HTMLDivElement | null>(null);
 
@@ -554,7 +555,15 @@ export function KeyCapacityConstellation3D({
   const handleLaunch = (id: string, href: string) => {
     fireSensory("confirm");
     recordModuleLaunch(id);
+    setLaunchingId(id);
     onClose?.();
+    // Use native browser navigation when rendered as a standalone page so the
+    // browser progress bar engages immediately during first-load route compiles
+    // instead of appearing frozen on a soft router.push().
+    if (!onClose && typeof window !== "undefined") {
+      window.location.assign(href);
+      return;
+    }
     router.push(href);
   };
 
@@ -717,10 +726,11 @@ export function KeyCapacityConstellation3D({
                       <button
                         key={sub.id}
                         type="button"
+                        disabled={launchingId === sub.id}
                         onClick={() => handleLaunch(sub.id, sub.href)}
-                        className="flex w-full items-center justify-between rounded-xl border border-white/[0.07] bg-black/30 px-3 py-2 text-left text-xs text-white/90 hover:border-white/25"
+                        className="flex w-full items-center justify-between rounded-xl border border-white/[0.07] bg-black/30 px-3 py-2 text-left text-xs text-white/90 hover:border-white/25 disabled:opacity-60"
                       >
-                        <span>{sub.label}</span>
+                        <span>{launchingId === sub.id ? `Opening ${sub.label}…` : sub.label}</span>
                         <ArrowRight className="h-3.5 w-3.5 text-white/40" />
                       </button>
                     ))}
@@ -810,15 +820,16 @@ export function KeyCapacityConstellation3D({
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
+                      disabled={launchingId !== null}
                       onClick={() =>
                         handleLaunch(
                           selectedSub?.id ?? focusedDomain.id,
                           selectedSub?.href ?? focusedDomain.href,
                         )
                       }
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] px-3 py-2.5 text-xs font-semibold text-white hover:brightness-110 transition-all shadow-md shadow-orange-500/20"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[hsl(24_95%_53%)] to-[hsl(24_95%_45%)] px-3 py-2.5 text-xs font-semibold text-white hover:brightness-110 transition-all shadow-md shadow-orange-500/20 disabled:opacity-60"
                     >
-                      <span>Open</span>
+                      <span>{launchingId ? "Opening…" : "Open"}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                     <button

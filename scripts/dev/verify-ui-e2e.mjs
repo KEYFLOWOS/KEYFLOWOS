@@ -133,6 +133,10 @@ async function run() {
   await page2.goto(`${BASE_URL}/key-constellation`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page2.waitForTimeout(1800);
 
+  // Wait for lazy-loaded Constellation UI to mount
+  const btn2D = page2.locator("button", { hasText: /2D List/ }).first();
+  await btn2D.waitFor({ state: "visible", timeout: 15000 });
+
   // Click Finance domain pill in 3D view
   const finPill = page2.locator("button", { hasText: /^Finance$/ }).first();
   if (await finPill.count()) {
@@ -141,23 +145,16 @@ async function run() {
   }
 
   // Switch to 2D List view and verify Invoicing & Quotes button navigates cleanly
-  const btn2D = page2.locator("button", { hasText: /2D List/ }).first();
-  if (await btn2D.count()) {
-    await btn2D.click();
-    await page2.waitForTimeout(400);
-  }
+  await btn2D.click();
+  await page2.waitForTimeout(500);
   const invBtn = page2.locator("button", { hasText: /Invoicing & Quotes/ }).first();
-  if (await invBtn.count()) {
-    await invBtn.click();
-    await page2.waitForTimeout(1500);
-    const landedUrl = page2.url();
-    console.log(`   Clicking "Invoicing & Quotes" navigated to: ${landedUrl}`);
-    if (landedUrl.includes("/key-constellation")) {
-      errors.push("[key-constellation] Clicking 'Invoicing & Quotes' did NOT navigate away from /key-constellation!");
-    }
-  } else {
-    errors.push("[key-constellation] Could not find 'Invoicing & Quotes' button in 2D List view!");
-  }
+  await invBtn.waitFor({ state: "visible", timeout: 8000 });
+  await Promise.all([
+    page2.waitForURL((u) => !u.pathname.includes("/key-constellation"), { timeout: 45000 }),
+    invBtn.click(),
+  ]);
+  const landedUrl = page2.url();
+  console.log(`   Clicking "Invoicing & Quotes" navigated to: ${landedUrl}`);
 
   // ── 3. VERIFY `/` (Homepage) ──
   console.log("3) Testing / (Homepage)...");
