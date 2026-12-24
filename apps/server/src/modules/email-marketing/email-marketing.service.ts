@@ -1,6 +1,7 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { createHmac } from 'crypto';
@@ -9,10 +10,26 @@ import { CampaignCreatedPayload, CampaignSentPayload } from '../../core/event-bu
 import { GmailService } from '../commerce/gmail.service';
 import { apiLink } from '../../core/config/runtime-urls';
 
+interface MarketingStats {
+  totalCampaigns: number;
+  sentCount: number;
+  avgOpenRate: number;
+  avgClickRate: number;
+  totalLeads: number;
+  formConversionRate: number;
+  activeFormsCount: number;
+}
+
+interface EmailSegmentFilter {
+  tags?: string[];
+  status?: string;
+  [key: string]: unknown;
+}
+
 @Injectable()
 export class EmailMarketingService {
   private readonly logger = new Logger(EmailMarketingService.name);
-  private readonly statsCache = new Map<string, { data: any; expiresAt: number }>();
+  private readonly statsCache = new Map<string, { data: MarketingStats; expiresAt: number }>();
   private readonly STATS_TTL = 5 * 60 * 1000;
 
   constructor(
@@ -49,7 +66,7 @@ export class EmailMarketingService {
     name: string;
     subject: string;
     body: string;
-    segmentFilter?: any;
+    segmentFilter?: unknown;
     scheduledAt?: string;
   }) {
     const campaign = await this.prisma.client.emailCampaign.create({
@@ -58,7 +75,7 @@ export class EmailMarketingService {
         name: input.name,
         subject: input.subject,
         body: input.body,
-        segmentFilter: input.segmentFilter ?? null,
+        segmentFilter: (input.segmentFilter ?? undefined) as Prisma.InputJsonValue | undefined,
         scheduledAt: input.scheduledAt ? new Date(input.scheduledAt) : null,
       },
     });
@@ -77,7 +94,7 @@ export class EmailMarketingService {
     name?: string;
     subject?: string;
     body?: string;
-    segmentFilter?: any;
+    segmentFilter?: unknown;
     scheduledAt?: string;
   }) {
     const campaign = await this.prisma.client.emailCampaign.update({
@@ -86,7 +103,9 @@ export class EmailMarketingService {
         ...(input.name !== undefined && { name: input.name }),
         ...(input.subject !== undefined && { subject: input.subject }),
         ...(input.body !== undefined && { body: input.body }),
-        ...(input.segmentFilter !== undefined && { segmentFilter: input.segmentFilter }),
+        ...(input.segmentFilter !== undefined && {
+          segmentFilter: (input.segmentFilter ?? undefined) as Prisma.InputJsonValue | undefined,
+        }),
         ...(input.scheduledAt !== undefined && { scheduledAt: new Date(input.scheduledAt) }),
       },
     });
@@ -354,8 +373,8 @@ export class EmailMarketingService {
         throw new Error('Campaign not found');
       }
 
-      const filter = campaign.segmentFilter as any;
-      const contactWhere: any = { businessId, deletedAt: null, email: { not: null } };
+      const filter = campaign.segmentFilter as EmailSegmentFilter | null;
+      const contactWhere: Prisma.ContactWhereInput = { businessId, deletedAt: null, email: { not: null } };
 
       if (filter) {
         if (filter.tags && Array.isArray(filter.tags) && filter.tags.length > 0) {
@@ -425,9 +444,9 @@ export class EmailMarketingService {
                 });
                 gmailDelivered++;
                 await new Promise((r) => setTimeout(r, 200));
-              } catch (err: any) {
+              } catch (err: unknown) {
                 gmailFailed++;
-                this.logger.warn(`Failed to send email to ${recipient.email}: ${err}`);
+                this.logger.warn(`Failed to send email to ${recipient.email}: ${err instanceof Error ? err.message : String(err)}`);
                 await this.prisma.client.emailCampaignContact.updateMany({
                   where: { campaignId: id, contactId: recipient.contactId },
                   data: { status: 'BOUNCED', bouncedAt: new Date() },
@@ -435,8 +454,8 @@ export class EmailMarketingService {
               }
             }
           }
-        } catch (err: any) {
-          this.logger.warn(`Gmail check failed: ${err}`);
+        } catch (err: unknown) {
+          this.logger.warn(`Gmail check failed: ${err instanceof Error ? err.message : String(err)}`);
         }
       }
 
@@ -464,7 +483,7 @@ export class EmailMarketingService {
         gmailFailed,
         warning,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(`sendCampaign failed for ${id}, reverting to DRAFT`, err);
       await this.prisma.client.emailCampaign.updateMany({
         where: { id, status: 'SENDING' },

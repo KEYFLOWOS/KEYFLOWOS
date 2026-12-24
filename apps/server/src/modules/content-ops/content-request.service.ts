@@ -1,5 +1,6 @@
 import { Injectable, Inject, NotFoundException, BadRequestException, Logger, Optional, forwardRef } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import type { ContentRequest, Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ApprovalRequestService } from '../approvals/approval-request.service';
 import { ContentInvoiceService } from './content-invoice.service';
@@ -88,7 +89,7 @@ export class ContentRequestService {
     businessId: string,
     options?: { status?: string; limit?: number; offset?: number },
   ) {
-    const where: any = { businessId };
+    const where: Prisma.ContentRequestWhereInput = { businessId };
     if (options?.status) where.status = options.status;
 
     const [items, total] = await Promise.all([
@@ -120,7 +121,7 @@ export class ContentRequestService {
   }) {
     const existing = await this.getById(requestId);
 
-    const updateData: any = {};
+    const updateData: Prisma.ContentRequestUpdateInput = {};
     if (data.contentTypes !== undefined) updateData.contentTypes = data.contentTypes;
     if (data.businessGoal !== undefined) updateData.businessGoal = data.businessGoal;
     if (data.targetAudience !== undefined) updateData.targetAudience = data.targetAudience;
@@ -176,8 +177,8 @@ export class ContentRequestService {
           payload: { contentRequestId: request.id, businessGoal: request.businessGoal },
           steps: [{ stepOrder: 0, approverId: request.requestedBy }],
         });
-      } catch (err: any) {
-        this.logger.warn(`Failed to create approval request: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Failed to create approval request: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
 
@@ -316,8 +317,8 @@ export class ContentRequestService {
     if (request.invoiceOnDelivery && this.contentInvoice) {
       try {
         invoice = await this.contentInvoice.generateInvoiceFromDelivery(requestId, request.businessId);
-      } catch (err: any) {
-        invoiceError = (err as Error).message;
+      } catch (err: unknown) {
+        invoiceError = err instanceof Error ? err.message : String(err);
         this.logger.warn(`Auto-invoice generation failed: ${invoiceError}`);
       }
     }
@@ -362,7 +363,7 @@ export class ContentRequestService {
       take: 200,
     });
 
-    const byStatus: Record<string, any[]> = {};
+    const byStatus: Record<string, ContentRequest[]> = {};
     for (const r of requests) {
       byStatus[r.status] = byStatus[r.status] ?? [];
       byStatus[r.status].push(r);
@@ -385,7 +386,7 @@ export class ContentRequestService {
   private emitEvent(
     businessId: string,
     eventType: string,
-    request: any,
+    request: Pick<ContentRequest, 'id' | 'status' | 'businessGoal'>,
     extra?: Record<string, unknown>,
   ) {
     this.emitter.emit(eventType, {
