@@ -55,7 +55,7 @@ export class RelationshipHealthService {
     opts?: { readsRevenue?: boolean },
   ): Promise<RelationshipHealth | null> {
     const readsRevenue = opts?.readsRevenue !== false;
-    const contact = await (this.prisma.client as any).contact.findFirst({
+    const contact = await this.prisma.client.contact.findFirst({
       where: { id: contactId, businessId, deletedAt: null },
       select: {
         id: true,
@@ -79,26 +79,26 @@ export class RelationshipHealthService {
       deals,
     ] = await Promise.all([
       readsRevenue
-        ? (this.prisma.client as any).invoice.findMany({
+        ? this.prisma.client.invoice.findMany({
             where: { businessId, contactId, deletedAt: null },
             select: { status: true, total: true, currency: true, dueDate: true, paidAt: true, createdAt: true },
           })
         : Promise.resolve([]),
-      (this.prisma.client as any).booking.findMany({
+      this.prisma.client.booking.findMany({
         where: { businessId, contactId, deletedAt: null },
         select: { status: true, startTime: true, createdAt: true },
       }),
-      (this.prisma.client as any).contactTask.findMany({
+      this.prisma.client.contactTask.findMany({
         where: { businessId, contactId },
         select: { status: true, dueDate: true, createdAt: true },
       }),
-      (this.prisma.client as any).contactNote.findMany({
+      this.prisma.client.contactNote.findMany({
         where: { businessId, contactId },
         select: { createdAt: true },
         orderBy: { createdAt: 'desc' },
         take: 1,
       }),
-      (this.prisma.client as any).deal.findMany({
+      this.prisma.client.deal.findMany({
         where: { businessId, contactId, deletedAt: null },
         select: { value: true, status: true },
       }),
@@ -107,19 +107,19 @@ export class RelationshipHealthService {
     const currency = invoices[0]?.currency ?? 'TTD';
     const totalRevenue = readsRevenue
       ? invoices
-          .filter((i: any) => i.status === 'PAID')
-          .reduce((s: number, i: any) => s + Number(i.total ?? 0), 0)
+          .filter((i) => i.status === 'PAID')
+          .reduce((s, i) => s + Number(i.total ?? 0), 0)
       : 0;
     const outstandingBalance = readsRevenue
       ? invoices
-          .filter((i: any) => OPEN_RECEIVABLE_STATUSES.has(i.status))
-          .reduce((s: number, i: any) => s + Number(i.total ?? 0), 0)
+          .filter((i) => OPEN_RECEIVABLE_STATUSES.has(i.status))
+          .reduce((s, i) => s + Number(i.total ?? 0), 0)
       : 0;
     const openInvoiceCount = readsRevenue
-      ? invoices.filter((i: any) => OPEN_RECEIVABLE_STATUSES.has(i.status)).length
+      ? invoices.filter((i) => OPEN_RECEIVABLE_STATUSES.has(i.status)).length
       : 0;
     const overdueInvoiceCount = readsRevenue
-      ? invoices.filter((i: any) => i.status === 'OVERDUE').length
+      ? invoices.filter((i) => i.status === 'OVERDUE').length
       : 0;
 
     // Recency score: 100 if interacted today, decays over 90 days
@@ -135,15 +135,15 @@ export class RelationshipHealthService {
 
     // Payment score: neutral 75 when caller lacks revenue:read or contact has no invoice history
     const totalInvoiceAmount = readsRevenue
-      ? invoices.reduce((s: number, i: any) => s + Number(i.total ?? 0), 0)
+      ? invoices.reduce((s, i) => s + Number(i.total ?? 0), 0)
       : 0;
     const payment = readsRevenue && totalInvoiceAmount > 0
       ? Math.max(0, 100 - (outstandingBalance / totalInvoiceAmount) * 100 - overdueInvoiceCount * 15)
       : 75;
 
     // Engagement score: based on booking and task frequency
-    const bookingsLast90 = bookings.filter((b: any) => b.createdAt && new Date(b.createdAt) > new Date(now.getTime() - 90 * 86400000)).length;
-    const tasksCompleted = tasks.filter((t: any) => t.status === 'DONE').length;
+    const bookingsLast90 = bookings.filter((b) => b.createdAt && new Date(b.createdAt) > new Date(now.getTime() - 90 * 86400000)).length;
+    const tasksCompleted = tasks.filter((t) => t.status === 'DONE').length;
     const engagement = Math.min(100, bookingsLast90 * 20 + tasksCompleted * 10 + 20);
 
     // Responsiveness: do they respond to outreach (proxy: do they have follow-up tasks that get done)
@@ -165,7 +165,7 @@ export class RelationshipHealthService {
     if (readsRevenue && overdueInvoiceCount > 0) signals.push(`${overdueInvoiceCount} overdue invoice${overdueInvoiceCount > 1 ? 's' : ''}`);
     if (readsRevenue && outstandingBalance > 0) signals.push(`${currency} ${outstandingBalance.toLocaleString()} outstanding`);
     if (bookingsLast90 === 0 && isClientStatus(contact.status)) signals.push('No bookings in 90 days');
-    if (deals.some((d: any) => d.status === 'OPEN')) signals.push('Active deal in pipeline');
+    if (deals.some((d) => d.status === 'OPEN')) signals.push('Active deal in pipeline');
 
     return {
       contactId: contact.id,
@@ -186,15 +186,12 @@ export class RelationshipHealthService {
   }
 
   async listSegments(businessId: string): Promise<PeopleSegment[]> {
-    const contacts = await (this.prisma.client as any).contact.findMany({
+    const contacts = await this.prisma.client.contact.findMany({
       where: { businessId, deletedAt: null },
       select: { id: true, firstName: true, lastName: true, email: true, status: true, lastInteractionAt: true, leadScore: true },
     });
 
     const now = new Date();
-    const fourteenDaysAgo = new Date(now.getTime() - 14 * 86400000);
-    const thirtyDaysAgo = new Date(now.getTime() - 30 * 86400000);
-    const ninetyDaysAgo = new Date(now.getTime() - 90 * 86400000);
 
     const segments: PeopleSegment[] = [
       {
