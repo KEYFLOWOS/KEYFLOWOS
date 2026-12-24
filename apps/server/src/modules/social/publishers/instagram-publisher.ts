@@ -1,13 +1,19 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Logger } from '@nestjs/common';
-import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
+import { BasePublisher, PublishResult, RecentPost, type SocialPublisherConnection } from './base-publisher';
+
+interface MetaGraphResponse {
+  id?: string;
+  permalink?: string;
+  error?: { message?: string };
+}
 
 export class InstagramPublisher extends BasePublisher {
   private readonly logger = new Logger(InstagramPublisher.name);
   platform = 'INSTAGRAM';
 
-  async publish(connection: any, content: string, mediaUrls?: string[]): Promise<PublishResult> {
+  async publish(connection: SocialPublisherConnection, content: string, mediaUrls?: string[]): Promise<PublishResult> {
     try {
       const igUserId = connection.platformId;
       const accessToken = connection.token;
@@ -31,7 +37,7 @@ export class InstagramPublisher extends BasePublisher {
         }),
       });
 
-      const containerData = await containerResponse.json() as any;
+      const containerData = (await containerResponse.json()) as MetaGraphResponse;
 
       if (!containerResponse.ok) {
         const errorMsg = containerData?.error?.message || `Instagram container error: ${containerResponse.status}`;
@@ -50,7 +56,7 @@ export class InstagramPublisher extends BasePublisher {
         }),
       });
 
-      const publishData = await publishResponse.json() as any;
+      const publishData = (await publishResponse.json()) as MetaGraphResponse;
 
       if (!publishResponse.ok) {
         const errorMsg = publishData?.error?.message || `Instagram publish error: ${publishResponse.status}`;
@@ -60,10 +66,10 @@ export class InstagramPublisher extends BasePublisher {
       let permalink: string | undefined;
       try {
         const linkRes = await fetch(`https://graph.facebook.com/v19.0/${publishData.id}?fields=permalink&access_token=${accessToken}`);
-        const linkData = await linkRes.json() as any;
+        const linkData = (await linkRes.json()) as MetaGraphResponse;
         permalink = linkData?.permalink;
-      } catch (err: any) {
-          this.logger.debug(`Silent catch: ${err instanceof Error ? err.message : err}`);
+      } catch (err: unknown) {
+          this.logger.debug(`Silent catch: ${err instanceof Error ? err.message : String(err)}`);
         }
 
       return {
@@ -73,12 +79,12 @@ export class InstagramPublisher extends BasePublisher {
         externalUrl: permalink,
         publishedAt: new Date().toISOString(),
       };
-    } catch (err: any) {
-      return { platform: this.platform, success: false, error: (err as Error).message };
+    } catch (err: unknown) {
+      return { platform: this.platform, success: false, error: err instanceof Error ? err.message : String(err) };
     }
   }
 
-  async validateToken(connection: any): Promise<boolean> {
+  async validateToken(connection: SocialPublisherConnection): Promise<boolean> {
     try {
       const response = await fetch(
         `https://graph.facebook.com/v19.0/me?access_token=${connection.token}`,
@@ -89,7 +95,7 @@ export class InstagramPublisher extends BasePublisher {
     }
   }
 
-  async listRecentPosts(connection: any, limit = 25): Promise<RecentPost[]> {
+  async listRecentPosts(connection: SocialPublisherConnection, limit = 25): Promise<RecentPost[]> {
     try {
       const igUserId = connection.platformId;
       if (!igUserId) return [];

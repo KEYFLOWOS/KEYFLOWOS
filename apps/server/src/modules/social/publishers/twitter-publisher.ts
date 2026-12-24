@@ -1,11 +1,17 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { BasePublisher, PublishResult, RecentPost } from './base-publisher';
+import { BasePublisher, PublishResult, RecentPost, type SocialPublisherConnection } from './base-publisher';
+
+interface TwitterPostResponse {
+  detail?: string;
+  title?: string;
+  data?: { id?: string };
+}
 
 export class TwitterPublisher extends BasePublisher {
   platform = 'TWITTER';
 
-  async publish(connection: any, content: string, mediaUrls?: string[]): Promise<PublishResult> {
+  async publish(connection: SocialPublisherConnection, content: string, mediaUrls?: string[]): Promise<PublishResult> {
     try {
       const accessToken = connection.token;
 
@@ -38,14 +44,14 @@ export class TwitterPublisher extends BasePublisher {
         body: JSON.stringify({ text: tweetText }),
       });
 
-      const data = await response.json() as any;
+      const data = (await response.json()) as TwitterPostResponse;
 
       if (!response.ok) {
         const errorMsg = data?.detail || data?.title || `Twitter API error: ${response.status}`;
         return { platform: this.platform, success: false, error: errorMsg };
       }
 
-      const tweetId = data?.data?.id as string | undefined;
+      const tweetId = data?.data?.id;
       const username = (connection.accountName || '').replace(/^@/, '');
       const externalUrl = tweetId
         ? username
@@ -59,12 +65,12 @@ export class TwitterPublisher extends BasePublisher {
         externalUrl,
         publishedAt: new Date().toISOString(),
       };
-    } catch (err: any) {
-      return { platform: this.platform, success: false, error: (err as Error).message };
+    } catch (err: unknown) {
+      return { platform: this.platform, success: false, error: err instanceof Error ? err.message : String(err) };
     }
   }
 
-  async validateToken(connection: any): Promise<boolean> {
+  async validateToken(connection: SocialPublisherConnection): Promise<boolean> {
     try {
       const response = await fetch('https://api.twitter.com/2/users/me', {
         headers: { 'Authorization': `Bearer ${connection.token}` },
@@ -75,7 +81,7 @@ export class TwitterPublisher extends BasePublisher {
     }
   }
 
-  async listRecentPosts(connection: any, limit = 25): Promise<RecentPost[]> {
+  async listRecentPosts(connection: SocialPublisherConnection, limit = 25): Promise<RecentPost[]> {
     try {
       const userId = connection.platformId;
       if (!userId) return [];
