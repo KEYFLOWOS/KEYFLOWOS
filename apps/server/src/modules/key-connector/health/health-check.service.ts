@@ -6,7 +6,6 @@ import { db, skipTenantIsolation } from '@keyflow/db';
 import {
   HealthCheckResult,
   KeyConnectorConnection,
-  ConnectionStatus,
 } from '../key-connector.types';
 import { ProviderRegistryService } from '../providers/provider-registry.service';
 
@@ -54,14 +53,20 @@ export class HealthCheckService {
       }
 
       const results = await Promise.all(
-        connections.map((c) => this.checkProvider(c.providerKey, c as any)),
+        connections.map((c) =>
+          this.checkProvider(c.providerKey, {
+            id: c.id,
+            status: c.status,
+            authData: (c.authData as Record<string, unknown> | null) ?? null,
+          }),
+        ),
       );
 
       // Persist results
       await this.persistResults(businessId, results);
 
       return results;
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error(
         `Health check all failed for business ${businessId}: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -90,7 +95,7 @@ export class HealthCheckService {
       } else {
         result = await this.checkExternalProvider(providerKey, connection);
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       const message = error instanceof Error ? error.message : String(error);
       result = this.buildResult(
@@ -132,7 +137,7 @@ export class HealthCheckService {
         message: r.message ?? undefined,
         checkedAt: r.checkedAt,
       }));
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error(
         `Failed to load health history: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -171,7 +176,7 @@ export class HealthCheckService {
       }
 
       this.logger.log('Scheduled health checks completed');
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error(
         `Scheduled health checks failed: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -281,7 +286,7 @@ export class HealthCheckService {
         );
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Unexpected status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -309,7 +314,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, 'SendGrid API responding');
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -337,7 +342,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, `Slack workspace: ${response.data.team}`);
       }
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, `Slack error: ${response.data?.error ?? 'unknown'}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -366,7 +371,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, `Google auth valid for: ${response.data.email ?? 'unknown'}`);
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -394,7 +399,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, `Microsoft auth valid for: ${response.data.displayName ?? 'unknown'}`);
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -426,7 +431,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, 'WhatsApp Business API responding');
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -454,7 +459,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, `Typeform: ${response.data.alias ?? 'connected'}`);
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -482,7 +487,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, 'Jotform API responding');
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Response code: ${response.data?.responseCode}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -513,7 +518,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, `Mailchimp: ${response.data.account_name ?? 'connected'}`);
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -547,7 +552,7 @@ export class HealthCheckService {
         return this.buildResult(providerKey, connectionId, 'healthy', latency, `WiPay ${env} API responding`);
       }
       return this.buildResult(providerKey, connectionId, 'degraded', latency, `Status: ${response.status}`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(providerKey, connectionId, 'unhealthy', latency, error instanceof Error ? error.message : String(error));
     }
@@ -585,7 +590,7 @@ export class HealthCheckService {
         latency,
         'Webhook URL does not match expected format',
       );
-    } catch (error: any) {
+    } catch (error: unknown) {
       const latency = Date.now() - start;
       return this.buildResult(
         providerKey,
@@ -617,7 +622,7 @@ export class HealthCheckService {
           checkedAt: r.checkedAt,
         })),
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.warn(
         `Failed to persist health results: ${error instanceof Error ? error.message : String(error)}`,
       );

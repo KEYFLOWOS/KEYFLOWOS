@@ -9,6 +9,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { db, skipTenantIsolation } from '@keyflow/db';
+import type { Prisma } from '@keyflow/db';
 import type {
   KeystoreDeliveryFile,
   KeystoreOrderStatus,
@@ -163,11 +164,11 @@ export class KeystoreService {
         contactId: dto.contactId,
         status: 'REQUESTED',
         pricingTier: dto.pricingTier,
-        selectedAddons: dto.selectedAddons as unknown as any,
-        briefAnswers: dto.briefAnswers as unknown as any,
+        selectedAddons: dto.selectedAddons as unknown as Prisma.InputJsonValue,
+        briefAnswers: dto.briefAnswers as unknown as Prisma.InputJsonValue,
         estimatedPrice,
         notes: dto.notes,
-        timeline: timeline as unknown as any,
+        timeline: timeline as unknown as Prisma.InputJsonValue,
       },
       include: { listing: true, messages: true },
     });
@@ -214,7 +215,7 @@ export class KeystoreService {
     userId: string,
     dto: SendMessageDto,
   ) {
-    const order = await this.getOrder(businessId, orderId, userId);
+    await this.getOrder(businessId, orderId, userId);
 
     const message = await db.keystoreServiceOrderMessage.create({
       data: {
@@ -222,7 +223,7 @@ export class KeystoreService {
         senderType: 'USER',
         senderId: userId,
         message: dto.message,
-        attachments: dto.attachments as unknown as any,
+        attachments: dto.attachments as unknown as Prisma.InputJsonValue,
         internal: false,
       },
     });
@@ -345,7 +346,7 @@ export class KeystoreService {
         senderType: dto.internal ? 'SYSTEM' : 'KEYFLOW_TEAM',
         senderId: adminId,
         message: dto.message,
-        attachments: dto.attachments as unknown as any,
+        attachments: dto.attachments as unknown as Prisma.InputJsonValue,
         internal: dto.internal ?? false,
       },
     });
@@ -374,7 +375,7 @@ export class KeystoreService {
     await db.keystoreServiceOrder.update({
       where: { id: orderId },
       data: {
-        deliveryFiles: deliveryFiles as unknown as any,
+        deliveryFiles: deliveryFiles as unknown as Prisma.InputJsonValue,
         deliveredAt: new Date(),
       },
     });
@@ -409,11 +410,11 @@ export class KeystoreService {
         description: dto.description,
         shortDescription: dto.shortDescription,
         features: dto.features ?? [],
-        deliverables: dto.deliverables as unknown as any,
-        pricingTiers: dto.pricingTiers as unknown as any,
-        addons: dto.addons as unknown as any,
-        faq: dto.faq as unknown as any,
-        briefQuestions: dto.briefQuestions as unknown as any,
+        deliverables: dto.deliverables as unknown as Prisma.InputJsonValue,
+        pricingTiers: dto.pricingTiers as unknown as Prisma.InputJsonValue,
+        addons: dto.addons as unknown as Prisma.InputJsonValue,
+        faq: dto.faq as unknown as Prisma.InputJsonValue,
+        briefQuestions: dto.briefQuestions as unknown as Prisma.InputJsonValue,
         estimatedDays: dto.estimatedDays ?? 7,
         requiresBrief: dto.requiresBrief ?? true,
         status: 'ACTIVE',
@@ -451,12 +452,12 @@ export class KeystoreService {
     if (dto.shortDescription !== undefined)
       updateData.shortDescription = dto.shortDescription;
     if (dto.features) updateData.features = dto.features;
-    if (dto.deliverables) updateData.deliverables = dto.deliverables as unknown as any;
-    if (dto.pricingTiers) updateData.pricingTiers = dto.pricingTiers as unknown as any;
-    if (dto.addons) updateData.addons = dto.addons as unknown as any;
-    if (dto.faq) updateData.faq = dto.faq as unknown as any;
+    if (dto.deliverables) updateData.deliverables = dto.deliverables as unknown as Prisma.InputJsonValue;
+    if (dto.pricingTiers) updateData.pricingTiers = dto.pricingTiers as unknown as Prisma.InputJsonValue;
+    if (dto.addons) updateData.addons = dto.addons as unknown as Prisma.InputJsonValue;
+    if (dto.faq) updateData.faq = dto.faq as unknown as Prisma.InputJsonValue;
     if (dto.briefQuestions)
-      updateData.briefQuestions = dto.briefQuestions as unknown as any;
+      updateData.briefQuestions = dto.briefQuestions as unknown as Prisma.InputJsonValue;
     if (dto.estimatedDays !== undefined)
       updateData.estimatedDays = dto.estimatedDays;
     if (dto.requiresBrief !== undefined)
@@ -539,15 +540,12 @@ export class KeystoreService {
     };
     const timeline = [...existingTimeline, newEvent];
 
-    // Set timestamps based on status
-    const updateData: Record<string, unknown> = {
+    // Set timestamps based on status (acceptance timestamp is recorded in timeline)
+    const updateData: Prisma.KeystoreServiceOrderUpdateInput = {
       status: newStatus,
-      timeline: timeline as unknown as any,
+      timeline: timeline as unknown as Prisma.InputJsonValue,
     };
 
-    if (newStatus === 'ACCEPTED') {
-      updateData.acceptedAt = new Date();
-    }
     if (newStatus === 'IN_PROGRESS') {
       updateData.startedAt = new Date();
     }
@@ -560,7 +558,7 @@ export class KeystoreService {
 
     return db.keystoreServiceOrder.update({
       where: { id: orderId },
-      data: updateData as any,
+      data: updateData,
       include: { listing: true, messages: true },
     });
   }
