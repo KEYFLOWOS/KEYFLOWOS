@@ -27,8 +27,8 @@ export class CrmListsService {
     description?: string;
     color?: string;
     type?: string;
-    filters?: any;
-    rules?: any;
+    filters?: unknown;
+    rules?: unknown;
     contactIds?: string[];
   }) {
     const list = await this.prisma.client.contactList.create({
@@ -38,8 +38,8 @@ export class CrmListsService {
         description: input.description ?? null,
         color: input.color ?? null,
         type: input.type ?? 'MANUAL',
-        filters: input.filters ?? null,
-        rules: input.rules ?? null,
+        filters: (input.filters ?? Prisma.DbNull) as Prisma.InputJsonValue | Prisma.NullableJsonNullValueInput,
+        rules: (input.rules ?? Prisma.DbNull) as Prisma.InputJsonValue | Prisma.NullableJsonNullValueInput,
       },
     });
 
@@ -63,8 +63,8 @@ export class CrmListsService {
     description?: string;
     color?: string;
     type?: string;
-    filters?: any;
-    rules?: any;
+    filters?: unknown;
+    rules?: unknown;
     contactIds?: string[];
   }) {
     const list = await this.prisma.client.contactList.findFirst({
@@ -72,13 +72,17 @@ export class CrmListsService {
     });
     if (!list) throw new NotFoundException('Contact list not found');
 
-    const data: any = {};
+    const data: Prisma.ContactListUpdateInput = {};
     if (input.name !== undefined) data.name = input.name;
     if (input.description !== undefined) data.description = input.description;
     if (input.color !== undefined) data.color = input.color;
     if (input.type !== undefined) data.type = input.type;
-    if (input.filters !== undefined) data.filters = input.filters;
-    if (input.rules !== undefined) data.rules = input.rules;
+    if (input.filters !== undefined) {
+      data.filters = (input.filters ?? Prisma.DbNull) as Prisma.InputJsonValue | Prisma.NullableJsonNullValueInput;
+    }
+    if (input.rules !== undefined) {
+      data.rules = (input.rules ?? Prisma.DbNull) as Prisma.InputJsonValue | Prisma.NullableJsonNullValueInput;
+    }
 
     if (input.contactIds !== undefined) {
       await this.prisma.client.contactListMember.deleteMany({

@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Delete, Get, Inject, Param, Patch, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Inject, Param, Patch, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import { createHmac } from 'crypto';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -133,7 +133,11 @@ export class CommunicationsController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
   @Post('businesses/:businessId/connections')
-  async createConnection(@Param('businessId') businessId: string, @Body() body: any, @Req() req: MemberRequest) {
+  async createConnection(
+    @Param('businessId') businessId: string,
+    @Body() body: Parameters<ChannelConnectionService['create']>[1],
+    @Req() req: MemberRequest,
+  ) {
     if (isMessagingProvider(body?.provider)) await assertMayBindExport(this.prisma, businessId, req.user, CHANNEL_EXPORT_TYPE);
     return this.connections.create(businessId, body, req.user);
   }
@@ -145,7 +149,12 @@ export class CommunicationsController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
   @Patch('businesses/:businessId/connections/:id')
-  async updateConnection(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: any, @Req() req: MemberRequest) {
+  async updateConnection(
+    @Param('businessId') businessId: string,
+    @Param('id') id: string,
+    @Body() body: Parameters<ChannelConnectionService['update']>[2],
+    @Req() req: MemberRequest,
+  ) {
     if (await this.connections.rebindsAccount(businessId, id, body)) {
       await assertMayBindExport(this.prisma, businessId, req.user, CHANNEL_EXPORT_TYPE);
     }
@@ -207,7 +216,7 @@ export class CommunicationsController {
   createDestination(
     @Param('businessId') businessId: string,
     @Param('connectionId') connectionId: string,
-    @Body() body: any,
+    @Body() body: Parameters<ChannelConnectionService['upsertDestination']>[2],
   ) {
     return this.connections.upsertDestination(connectionId, businessId, body);
   }
@@ -339,13 +348,20 @@ export class CommunicationsController {
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content')
-  createContent(@Param('businessId') businessId: string, @Body() body: any) {
+  createContent(
+    @Param('businessId') businessId: string,
+    @Body() body: Parameters<OutboundContentService['create']>[1],
+  ) {
     return this.content.create(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Patch('businesses/:businessId/content/:id')
-  updateContent(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: any) {
+  updateContent(
+    @Param('businessId') businessId: string,
+    @Param('id') id: string,
+    @Body() body: Parameters<OutboundContentService['update']>[2],
+  ) {
     return this.content.update(businessId, id, body);
   }
 
@@ -357,7 +373,11 @@ export class CommunicationsController {
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content/:id/variants')
-  upsertVariant(@Param('businessId') businessId: string, @Param('id') contentId: string, @Body() body: any) {
+  upsertVariant(
+    @Param('businessId') businessId: string,
+    @Param('id') contentId: string,
+    @Body() body: Parameters<OutboundContentService['upsertVariant']>[2],
+  ) {
     return this.content.upsertVariant(businessId, contentId, body);
   }
 

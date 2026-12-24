@@ -39,6 +39,9 @@ interface KeyInboxInsightPayload {
   scope: string;
   periodStart: Date | string;
   periodEnd: Date | string;
+  generatedBy?: string;
+  metricKey?: string;
+  trend?: unknown;
   insight?: {
     type?: string;
     severity?: string;
@@ -156,21 +159,21 @@ export class TemporalFlowKeyInboxListener {
       title: `KEYInbox intelligence report generated`,
       occurredAt: new Date(payload.periodEnd),
       externalId: `key-inbox:intelligence:${payload.insightId}`,
-      payload: { scope: payload.scope, generatedBy: (payload as any).generatedBy },
+      payload: { scope: payload.scope, generatedBy: payload.generatedBy },
     });
   }
 
   @OnEvent('key_inbox.trend_detected')
   async onTrendDetected(payload: KeyInboxInsightPayload): Promise<void> {
-    const trend = (payload as any).trend;
+    const trend = payload.trend;
     await this.emit({
       businessId: payload.businessId,
       source: 'key_inbox',
       type: 'key_inbox.trend_detected',
-      title: `Trend: ${(payload as any).metricKey}`,
+      title: `Trend: ${payload.metricKey}`,
       occurredAt: new Date(payload.periodEnd),
-      externalId: `key-inbox:trend:${payload.insightId}:${(payload as any).metricKey}`,
-      payload: { metricKey: (payload as any).metricKey, trend },
+      externalId: `key-inbox:trend:${payload.insightId}:${payload.metricKey}`,
+      payload: { metricKey: payload.metricKey, trend },
     });
   }
 
@@ -241,8 +244,8 @@ export class TemporalFlowKeyInboxListener {
           externalId: input.externalId ?? this.externalId(input),
           module: 'key_inbox',
         });
-      } catch (err: any) {
-        this.logger.warn(`Failed to emit temporal flow event: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Failed to emit temporal flow event: ${err instanceof Error ? err.message : String(err)}`);
       }
     };
     if (input.businessId) {

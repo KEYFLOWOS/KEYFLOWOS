@@ -188,7 +188,7 @@ export class RevenueActionController {
     @Param('businessId') businessId: string,
     @Query('status') status: string | undefined,
     @Query('limit') limit: string | undefined,
-    @Req() req: any,
+    @Req() req: { user: { id: string } },
   ) {
     await this.ensureAccess(req.user.id, businessId);
     const items = await this.page(
@@ -202,7 +202,7 @@ export class RevenueActionController {
 
   @RequireModuleScope('revenue', 'read')
   @Get('overview')
-  async overview(@Param('businessId') businessId: string, @Req() req: any) {
+  async overview(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     await this.ensureAccess(req.user.id, businessId);
     const [kpis, pulse, top] = await Promise.all([
       this.service.overviewKpis(businessId),
@@ -215,7 +215,7 @@ export class RevenueActionController {
 
   @RequireModuleScope('revenue', 'read')
   @Post('reconcile')
-  async reconcile(@Param('businessId') businessId: string, @Req() req: any) {
+  async reconcile(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     await this.ensureAccess(req.user.id, businessId);
     const created = await this.service.reconcileBusiness(businessId);
     return { created };
@@ -227,7 +227,7 @@ export class RevenueActionController {
     @Param('businessId') businessId: string,
     @Param('id') id: string,
     @Body() body: ResolveRevenueActionDto | undefined,
-    @Req() req: any,
+    @Req() req: { user: { id: string } },
   ) {
     await this.ensureAccess(req.user.id, businessId);
     await this.ensureServed(businessId, id, req.user.id);
@@ -244,7 +244,7 @@ export class RevenueActionController {
     @Param('businessId') businessId: string,
     @Param('id') id: string,
     @Body() body: ResolveRevenueActionDto | undefined,
-    @Req() req: any,
+    @Req() req: { user: { id: string } },
   ) {
     await this.ensureAccess(req.user.id, businessId);
     await this.ensureServed(businessId, id, req.user.id);
@@ -261,7 +261,7 @@ export class RevenueActionController {
     @Param('businessId') businessId: string,
     @Param('id') id: string,
     @Body() body: SnoozeRevenueActionDto | undefined,
-    @Req() req: any,
+    @Req() req: { user: { id: string } },
   ) {
     await this.ensureAccess(req.user.id, businessId);
     await this.ensureServed(businessId, id, req.user.id);

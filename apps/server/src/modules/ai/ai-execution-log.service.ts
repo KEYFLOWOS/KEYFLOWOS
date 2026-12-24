@@ -1,6 +1,7 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
   filterOutSecretRows,
@@ -19,8 +20,8 @@ export interface LogEntry {
   actor?: string;
   userId?: string;
   rationale?: string;
-  inputSummary?: any;
-  outputSummary?: any;
+  inputSummary?: unknown;
+  outputSummary?: unknown;
   success?: boolean;
   errorMessage?: string;
   durationMs?: number;
@@ -60,8 +61,8 @@ export class AiExecutionLogService {
           actor: entry.actor ?? 'user',
           userId: entry.userId ?? null,
           rationale: entry.rationale ?? null,
-          inputSummary: entry.inputSummary ?? null,
-          outputSummary: entry.outputSummary ?? null,
+          inputSummary: (entry.inputSummary ?? undefined) as Prisma.InputJsonValue | undefined,
+          outputSummary: (entry.outputSummary ?? undefined) as Prisma.InputJsonValue | undefined,
           success: entry.success ?? true,
           errorMessage: entry.errorMessage ?? null,
           durationMs: entry.durationMs ?? null,
@@ -72,8 +73,8 @@ export class AiExecutionLogService {
         },
       });
       return record.id;
-    } catch (err: any) {
-      this.logger.error(`Failed to write execution log: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.error(`Failed to write execution log: ${err instanceof Error ? err.message : String(err)}`);
       return '';
     }
   }
@@ -81,8 +82,8 @@ export class AiExecutionLogService {
   async logToolExecution(
     businessId: string,
     toolName: string,
-    args: Record<string, any>,
-    result: any,
+    args: Record<string, unknown>,
+    result: unknown,
     success: boolean,
     durationMs: number,
     opts?: { mode?: string; rationale?: string; planId?: string; planStepId?: string; riskTier?: number; role?: string; idempotencyKey?: string },
@@ -121,16 +122,17 @@ export class AiExecutionLogService {
     if (activeScoped && readerContext?.reader === null) {
       return { logs: [], total: 0, limit, offset };
     }
-    const where: any = { businessId };
+    const where: Prisma.AiExecutionLogWhereInput = { businessId };
     if (activeScoped && readerContext?.reader) where.userId = readerContext.reader;
     if (filter?.module) where.module = filter.module;
     if (filter?.toolName) where.toolName = filter.toolName;
     if (filter?.success !== undefined) where.success = filter.success;
     if (filter?.mode) where.mode = filter.mode;
     if (filter?.startDate || filter?.endDate) {
-      where.createdAt = {};
-      if (filter.startDate) where.createdAt.gte = filter.startDate;
-      if (filter.endDate) where.createdAt.lte = filter.endDate;
+      const createdAt: Prisma.DateTimeFilter<'AiExecutionLog'> = {};
+      if (filter.startDate) createdAt.gte = filter.startDate;
+      if (filter.endDate) createdAt.lte = filter.endDate;
+      where.createdAt = createdAt;
     }
 
     const [rawLogs, rawTotal] = await Promise.all([
@@ -180,7 +182,7 @@ export class AiExecutionLogService {
         byMode: [],
       };
     }
-    const baseWhere: any = {
+    const baseWhere: Prisma.AiExecutionLogWhereInput = {
       businessId,
       createdAt: { gte: since },
       ...(activeScoped && readerContext?.reader ? { userId: readerContext.reader } : {}),
@@ -239,7 +241,7 @@ export class AiExecutionLogService {
     return null;
   }
 
-  private sanitizePayload(payload: any): any {
+  private sanitizePayload(payload: unknown): unknown {
     if (!payload) return null;
     try {
       const str = JSON.stringify(payload);

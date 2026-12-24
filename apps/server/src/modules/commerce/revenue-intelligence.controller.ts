@@ -7,12 +7,12 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { contactWhereBase } from '../crm/crm.helpers';
-import { resolveTimelineViewer, type TimelineViewer } from '../timeline/timeline-visibility';
+import { resolveTimelineViewer } from '../timeline/timeline-visibility';
 import { briefingContactRule, type BriefingContactRule } from '../../core/commerce/briefing-contact-rule';
 import { RevenueForecastService } from './revenue-forecast.service';
 import { SlowPayerDetector, SlowPayerReport } from './slow-payer-detector.service';
 import { PricingSignalsService } from './pricing-signals.service';
-import { RevenueBriefingService, RevenueBriefingChase, RevenueBriefingSnapshot } from './revenue-briefing.service';
+import { RevenueBriefingService, RevenueBriefingSnapshot } from './revenue-briefing.service';
 import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { CreateBriefingChaseTaskDto } from './dto/revenue-briefing-chase.dto';
 
@@ -90,7 +90,7 @@ export class RevenueIntelligenceController {
   @Get('forecast')
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  async getForecast(@Param('businessId') businessId: string, @Req() req: any) {
+  async getForecast(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     await this.ensureAccess(req.user.id, businessId);
     return this.forecast.compute(businessId);
   }
@@ -98,7 +98,7 @@ export class RevenueIntelligenceController {
   @Get('slow-payers')
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  async getSlowPayers(@Param('businessId') businessId: string, @Req() req: any) {
+  async getSlowPayers(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     await this.ensureAccess(req.user.id, businessId);
     const report = await this.slowPayer.detect(businessId);
     // Best-effort sync (don't block the response on it).
@@ -112,7 +112,7 @@ export class RevenueIntelligenceController {
   @Get('pricing-signals')
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  async getPricingSignals(@Param('businessId') businessId: string, @Req() req: any) {
+  async getPricingSignals(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     await this.ensureAccess(req.user.id, businessId);
     return this.pricing.detect(businessId);
   }
@@ -120,7 +120,7 @@ export class RevenueIntelligenceController {
   @Get('briefing')
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  async getBriefing(@Param('businessId') businessId: string, @Req() req: any) {
+  async getBriefing(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     await this.ensureAccess(req.user.id, businessId);
     return this.briefingFor(await this.briefing.getOrGenerate(businessId), businessId, req.user.id);
   }
@@ -128,7 +128,7 @@ export class RevenueIntelligenceController {
   @Post('briefing/regenerate')
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'read')
-  async regenerateBriefing(@Param('businessId') businessId: string, @Req() req: any) {
+  async regenerateBriefing(@Param('businessId') businessId: string, @Req() req: { user: { id: string } }) {
     await this.ensureAccess(req.user.id, businessId);
     this.briefing.invalidate(businessId);
     return this.briefingFor(await this.briefing.generate(businessId), businessId, req.user.id);
@@ -140,7 +140,7 @@ export class RevenueIntelligenceController {
   async delegateChase(
     @Param('businessId') businessId: string,
     @Body() body: CreateBriefingChaseTaskDto,
-    @Req() req: any,
+    @Req() req: { user: { id: string } },
   ) {
     await this.ensureAccess(req.user.id, businessId);
     if (!body?.chase?.title) {

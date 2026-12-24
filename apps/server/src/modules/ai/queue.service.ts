@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { Queue, Worker, Job, QueueEvents, UnrecoverableError } from 'bullmq';
 import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 import type { Redis } from 'ioredis';
@@ -19,7 +20,7 @@ export interface PlanStepJob {
   stepId: string;
   businessId: string;
   toolName: string;
-  args: Record<string, any>;
+  args: Record<string, unknown>;
   order: number;
   dependsOn?: string[];
   retryCount?: number;
@@ -54,7 +55,7 @@ export interface CronTriggerJob {
   triggerId: string;
   businessId: string;
   eventName: string;
-  payload: Record<string, any>;
+  payload: Record<string, unknown>;
 }
 
 /** The job name a trigger's repeatable is registered under: stable across schedule changes, unique per AgentTrigger id. */
@@ -249,9 +250,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
-  private async processPlanStep(job: Job<PlanStepJob>): Promise<any> {
+  private async processPlanStep(job: Job<PlanStepJob>): Promise<unknown> {
     const data = job.data;
-    const startTime = Date.now();
 
     // Update state machine
     await this.stateMachine.transition(data.planId, data.businessId, 'executing', 'queue_worker');
@@ -349,8 +349,6 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         background: true,
       });
 
-      const durationMs = Date.now() - startTime;
-
       if (dispatchResult.awaitingApproval) {
         // KF-EXEC-ACTION-001: the KEY action boundary filed the step's action
         // for a human. Same state as the governance branch above: the step
@@ -373,7 +371,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
       // Update step
       await this.prisma.client.aiPlanStep.update({
         where: { id: data.stepId },
-        data: { status: 'completed', outputResult: result as any, completedAt: new Date() },
+        data: { status: 'completed', outputResult: result as Prisma.InputJsonValue, completedAt: new Date() },
       });
 
       // Emit event
@@ -398,11 +396,10 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
       }
 
       return result;
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err instanceof StepAwaitingApproval) throw err;
 
-      const durationMs = Date.now() - startTime;
-      const errorMsg = (err as Error).message;
+      const errorMsg = err instanceof Error ? err.message : String(err);
 
       await this.prisma.client.aiPlanStep.update({
         where: { id: data.stepId },

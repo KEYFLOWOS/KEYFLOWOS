@@ -1,6 +1,7 @@
 import { Logger as __KfNfLogger, Optional } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 
@@ -173,24 +174,41 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     }
   }
 
-  private async executeNlSearch(businessId: string, parsed: any) {
+  private async executeNlSearch(
+    businessId: string,
+    parsed: {
+      type?: string;
+      filters?: {
+        search?: string;
+        status?: string;
+        today?: boolean;
+        thisWeek?: boolean;
+        upcoming?: boolean;
+        dateFrom?: string;
+        dateTo?: string;
+        serviceName?: string;
+        staffName?: string;
+        sortBy?: string;
+      };
+    },
+  ) {
     const { type, filters } = parsed;
     if (!filters) return [];
 
     if (type === 'services') {
-      const where: any = { businessId, deletedAt: null };
+      const where: Prisma.ServiceWhereInput = { businessId, deletedAt: null };
       if (filters.search) where.name = { contains: filters.search, mode: 'insensitive' };
       return this.db.service.findMany({ where, orderBy: { name: 'asc' }, take: 50 });
     }
 
     if (type === 'staff') {
-      const where: any = { businessId, deletedAt: null };
+      const where: Prisma.StaffMemberWhereInput = { businessId, deletedAt: null };
       if (filters.search) where.name = { contains: filters.search, mode: 'insensitive' };
       return this.db.staffMember.findMany({ where, orderBy: { name: 'asc' }, take: 50 });
     }
 
-    const where: any = { businessId, deletedAt: null };
-    if (filters.status) where.status = filters.status;
+    const where: Prisma.BookingWhereInput = { businessId, deletedAt: null };
+    if (filters.status) where.status = filters.status as Prisma.BookingWhereInput['status'];
 
     const now = new Date();
     if (filters.today) {
@@ -206,9 +224,10 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     } else if (filters.upcoming) {
       where.startTime = { gte: now };
     } else if (filters.dateFrom || filters.dateTo) {
-      where.startTime = {};
-      if (filters.dateFrom) where.startTime.gte = new Date(filters.dateFrom);
-      if (filters.dateTo) where.startTime.lte = new Date(filters.dateTo);
+      const range: Prisma.DateTimeFilter = {};
+      if (filters.dateFrom) range.gte = new Date(filters.dateFrom);
+      if (filters.dateTo) range.lte = new Date(filters.dateTo);
+      where.startTime = range;
     }
 
     if (filters.serviceName) {
@@ -225,7 +244,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       if (staffMember) where.staffId = staffMember.id;
     }
 
-    const orderBy: any = {};
+    const orderBy: Prisma.BookingOrderByWithRelationInput = {};
     if (filters.sortBy === 'oldest') orderBy.startTime = 'asc';
     else if (filters.sortBy === 'status') orderBy.status = 'asc';
     else orderBy.startTime = 'desc';
@@ -271,7 +290,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
   }
 
   private async getBusinessTimezone(businessId: string): Promise<string> {
-    if (typeof (this.db as any).business?.findUnique !== 'function') {
+    if (typeof this.db.business?.findUnique !== 'function') {
       return 'America/Port_of_Spain';
     }
     const biz = await this.db.business.findUnique({
@@ -308,7 +327,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
         },
         orderBy: { startTime: 'asc' },
       }),
-      typeof (this.db as any).availability?.findMany === 'function'
+      typeof this.db.availability?.findMany === 'function'
         ? this.db.availability.findMany({
             where: { staff: { businessId, deletedAt: null } },
             select: { dayOfWeek: true, startTime: true, endTime: true, staffId: true },
@@ -334,7 +353,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
         activeCount++;
         const rawEnd = b.endTime ? new Date(b.endTime).getTime() : NaN;
         const durationFromTimes = Number.isFinite(rawEnd) ? Math.max(0, (rawEnd - dt.getTime()) / 60000) : 0;
-        const durationMin = durationFromTimes > 0 ? durationFromTimes : Math.max(15, Number((b as any).service?.duration ?? 60));
+        const durationMin = durationFromTimes > 0 ? durationFromTimes : Math.max(15, Number(b.service?.duration ?? 60));
         bookedActiveMinutes += durationMin;
       }
     }

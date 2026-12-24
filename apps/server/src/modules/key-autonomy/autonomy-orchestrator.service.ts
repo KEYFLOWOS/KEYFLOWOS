@@ -109,7 +109,7 @@ export class AutonomyOrchestratorService {
         requiresApproval = true;
         tier = 'supervised';
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
         `[evaluate][${context.businessId}] Level resolution failed: ${err instanceof Error ? err.message : String(err)}`,
       );
@@ -150,7 +150,7 @@ export class AutonomyOrchestratorService {
             reasons.push(rule.reason);
           }
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `[evaluate][${context.businessId}] DB rule lookup failed: ${err instanceof Error ? err.message : String(err)}`,
         );
@@ -198,7 +198,7 @@ export class AutonomyOrchestratorService {
           tier = 'supervised';
           reasons.push(oversight.reason);
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `[evaluate][${context.businessId}] AiOversight evaluation failed: ${err instanceof Error ? err.message : String(err)}`,
         );
@@ -259,7 +259,7 @@ export class AutonomyOrchestratorService {
         }
 
         confidence = Math.min(confidence, (gateResult.confidenceScore ?? 100) / 100);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `[evaluate][${context.businessId}] Genome gate evaluation failed: ${err instanceof Error ? err.message : String(err)}`,
         );
@@ -307,7 +307,7 @@ export class AutonomyOrchestratorService {
             tier = 'supervised';
             reasons.push(policyDecision.message);
           }
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.logger.warn(
             `[evaluate][${context.businessId}] Genome policy evaluation failed: ${err instanceof Error ? err.message : String(err)}`,
           );
@@ -347,7 +347,7 @@ export class AutonomyOrchestratorService {
             reasons.push(`Tool ${context.actionKey} success rate is below 50% — requires approval`);
           }
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `[evaluate][${context.businessId}] Tool outcome score lookup failed: ${err instanceof Error ? err.message : String(err)}`,
         );
@@ -379,7 +379,7 @@ export class AutonomyOrchestratorService {
           tier = 'supervised';
           reasons.push(valueCheck.reason);
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `[evaluate][${context.businessId}] Value check failed: ${err instanceof Error ? err.message : String(err)}`,
         );
@@ -399,7 +399,7 @@ export class AutonomyOrchestratorService {
         reason: hasGrant ? 'Valid L4 authority grant present' : 'No L4 authority grant',
         metadata: { hasGrant },
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
         `[evaluate][${context.businessId}] Authority grant check failed: ${err instanceof Error ? err.message : String(err)}`,
       );

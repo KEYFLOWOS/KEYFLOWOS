@@ -1,5 +1,6 @@
 import { Injectable, Inject, Optional, NotFoundException, BadRequestException, ForbiddenException, Logger, forwardRef } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { Prisma, type ApprovalRequest } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
 import { NON_MONEY_APPROVAL_REQUEST_TYPES } from '../key-autonomy/proposal-money-tag';
@@ -12,6 +13,8 @@ import {
 } from '../governance/authority-matrix.types';
 
 export { AI_APPROVER_REFUSAL_MESSAGE, SELF_APPROVAL_REFUSAL_MESSAGE, isNonHumanApprovalActorId };
+
+type ApprovalDbClient = Parameters<Parameters<PrismaService['client']['$transaction']>[0]>[0];
 
 /**
  * P206 (FU-TODAY-APPROVALS-STAFF, D-298 / D-71 / D-96): lowercase allowlist
@@ -161,7 +164,7 @@ export class ApprovalRequestService {
     const requesterIsNonHuman =
       isNonHumanApprovalActorId(normalizedRequesterId) || input.payload?.filedByAi === true;
 
-    const persistRequest = async (dbClient: any) => {
+    const persistRequest = async (dbClient: ApprovalDbClient) => {
       let amount = this.extractAmount(input.payload);
       // E4 site 20: requests filed by an AI/system identity never auto-approve in any policy state.
       let canAutoApprove = !requesterIsNonHuman && input.allowAutoApprove !== false;
@@ -182,7 +185,7 @@ export class ApprovalRequestService {
             payload: effectivePayload ?? undefined,
             steps: sortedSteps,
           },
-          dbClient,
+          dbClient as unknown as Parameters<AuthorityMatrixService['evaluateRequest']>[2],
         );
         // Universal fail-closed rules (AI approver, AI auto-approve, self-approval) apply
         // in EVERY policy state (unconfigured, DRAFT, CONFIRMED, ACTIVE).
@@ -229,7 +232,7 @@ export class ApprovalRequestService {
             requesterId: normalizedRequesterId,
             title: input.title,
             description: input.description,
-            payload: effectivePayload as any,
+            payload: effectivePayload !== null ? (effectivePayload as Prisma.InputJsonValue) : Prisma.JsonNull,
             threshold: input.threshold ?? null,
             status: 'approved',
             currentStep: sortedSteps.length,
@@ -259,7 +262,7 @@ export class ApprovalRequestService {
           requesterId: normalizedRequesterId,
           title: input.title,
           description: input.description,
-          payload: effectivePayload as any,
+          payload: effectivePayload !== null ? (effectivePayload as Prisma.InputJsonValue) : Prisma.JsonNull,
           threshold: input.threshold ?? null,
           status: 'pending',
           currentStep: initialStepOrder,
@@ -478,7 +481,7 @@ export class ApprovalRequestService {
     businessId: string,
     options?: { status?: string; requestType?: string; limit?: number; offset?: number },
   ) {
-    const where: any = { businessId };
+    const where: Prisma.ApprovalRequestWhereInput = { businessId };
     if (options?.status) where.status = options.status;
     if (options?.requestType) where.requestType = options.requestType;
 
@@ -592,7 +595,7 @@ export class ApprovalRequestService {
   private emitEvent(
     businessId: string,
     eventType: string,
-    request: any,
+    request: Pick<ApprovalRequest, 'id' | 'requestType' | 'status' | 'title'>,
     extra?: Record<string, unknown>,
   ) {
     this.emitter.emit(eventType, {
@@ -611,7 +614,7 @@ export class ApprovalRequestService {
    * visible in the unified governance ledger.
    */
   private async shadowMigrateToProposal(
-    request: any,
+    request: ApprovalRequest,
     input: CreateApprovalRequestInput,
   ): Promise<void> {
     if (!this.proposalOrchestrator) return;

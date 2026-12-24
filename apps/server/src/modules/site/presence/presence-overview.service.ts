@@ -323,7 +323,11 @@ export class PresenceOverviewService {
     const draft = await this.prisma.client.sitePageDraft.findUnique({ where: { businessId } });
     const published = await this.prisma.client.sitePagePublished.findUnique({ where: { businessId } });
     const isPublished = !!(published && !published.unpublishedAt);
-    const presenceSlug = (draft && draft.payload && (draft.payload as any).slug) || business.slug || null;
+    const draftPayload =
+      draft?.payload && typeof draft.payload === 'object' && !Array.isArray(draft.payload)
+        ? (draft.payload as { slug?: string })
+        : null;
+    const presenceSlug = draftPayload?.slug || business.slug || null;
 
     const cards = this.buildActionCards({
       isPublished,
@@ -415,8 +419,12 @@ export class PresenceOverviewService {
   ): Promise<PresenceHealthScore> {
     const completeness = await this.presence.getSectionCompleteness(businessId);
     const draft = await this.prisma.client.sitePageDraft.findUnique({ where: { businessId } });
-    const payload = draft?.payload as any;
-    const sections: any[] = (payload?.sections ?? []) as any[];
+    interface DraftSection { type?: string; visible?: boolean; data?: { items?: unknown[] } }
+    const payload =
+      draft?.payload && typeof draft.payload === 'object' && !Array.isArray(draft.payload)
+        ? (draft.payload as { sections?: DraftSection[] })
+        : null;
+    const sections: DraftSection[] = Array.isArray(payload?.sections) ? payload.sections : [];
     const trustSection = sections.find((s) => s.type === 'trust');
     const hasTrust = !!(trustSection?.visible && Array.isArray(trustSection?.data?.items) && trustSection.data.items.length > 0);
 
@@ -731,7 +739,19 @@ export class PresenceOverviewService {
     // FU-STORE-ORDERS-MONEY-SCOPE (D-100, D-234): withhold money and payment
     // fields below revenue:read (fail closed when actor is absent).
     const result = await this.storeOrders.listOrdersForReader(businessId, readsRevenue, { pageSize: limit });
-    const items = (result.data ?? []).map((o: any) => ({
+    interface StorefrontOrderRow {
+      id: string;
+      orderNumber: string;
+      status: string;
+      paymentStatus?: string | null;
+      customerName: string | null;
+      customerEmail: string | null;
+      total?: unknown;
+      currency?: string | null;
+      createdAt: Date | string;
+      items?: Array<{ name: string; quantity: number }>;
+    }
+    const items = ((result.data ?? []) as StorefrontOrderRow[]).map((o) => ({
       id: o.id,
       orderNumber: o.orderNumber,
       status: o.status,
@@ -740,7 +760,7 @@ export class PresenceOverviewService {
       customerEmail: o.customerEmail,
       ...(readsRevenue ? { total: Number(o.total ?? 0), currency: o.currency } : {}),
       createdAt: o.createdAt,
-      items: (o.items ?? []).map((it: any) => ({ name: it.name, quantity: it.quantity })),
+      items: (o.items ?? []).map((it) => ({ name: it.name, quantity: it.quantity })),
     }));
     return { items };
   }

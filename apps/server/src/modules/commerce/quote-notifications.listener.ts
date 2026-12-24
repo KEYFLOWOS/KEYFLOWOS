@@ -92,9 +92,9 @@ export class QuoteNotificationsListener {
             quoteUrl: this.buildQuoteUrl(quote.viewToken),
           },
         });
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
-          `quote.viewed notification failed for quote=${quote.id}: ${(err as Error).message}`,
+          `quote.viewed notification failed for quote=${quote.id}: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
     });
@@ -128,9 +128,9 @@ export class QuoteNotificationsListener {
           },
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
-        `quote.accepted owner notification failed for quote=${quote.id}: ${(err as Error).message}`,
+        `quote.accepted owner notification failed for quote=${quote.id}: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
 
@@ -152,9 +152,9 @@ export class QuoteNotificationsListener {
             quoteUrl,
           },
         });
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
-          `quote.accepted customer notification failed for quote=${quote.id}: ${(err as Error).message}`,
+          `quote.accepted customer notification failed for quote=${quote.id}: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
     }
@@ -189,9 +189,9 @@ export class QuoteNotificationsListener {
           },
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
-        `quote.rejected owner notification failed for quote=${quote.id}: ${(err as Error).message}`,
+        `quote.rejected owner notification failed for quote=${quote.id}: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
 
@@ -214,9 +214,9 @@ export class QuoteNotificationsListener {
             quoteUrl,
           },
         });
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
-          `quote.rejected customer notification failed for quote=${quote.id}: ${(err as Error).message}`,
+          `quote.rejected customer notification failed for quote=${quote.id}: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
     }

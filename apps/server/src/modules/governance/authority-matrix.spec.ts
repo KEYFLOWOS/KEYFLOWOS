@@ -223,7 +223,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
         { stepOrder: 1, approverId: 'founder_a' },
         { stepOrder: 2, approverId: 'founder_b' },
       ],
-    })) as { status: string; payload: { _authorityAudit: { antiSplitting: { triggered: boolean } } } };
+    })) as unknown as { status: string; payload: { _authorityAudit: { antiSplitting: { triggered: boolean } } } };
     expect(created.status).toBe('pending');
     expect(created.payload._authorityAudit.antiSplitting.triggered).toBe(true);
   });
@@ -291,7 +291,7 @@ describe('S2-E4-AUTHORITY-MATRIX-ANTISPLIT (Engine 4)', () => {
         { stepOrder: 1, approverId: 'founder_a' },
         { stepOrder: 2, approverId: 'founder_b' },
       ],
-    })) as { status: string; payload: { _authorityAudit: { reservedMatter: { matched: boolean } } } };
+    })) as unknown as { status: string; payload: { _authorityAudit: { reservedMatter: { matched: boolean } } } };
     expect(created.status).toBe('pending');
     expect(created.payload._authorityAudit.reservedMatter.matched).toBe(true);
   });

@@ -13,7 +13,7 @@ export interface CrmStatsAnalyticsHost {
   readonly prisma: PrismaService;
   buildHighlights(businessId: string, readsRevenue: boolean, scope: Prisma.ContactWhereInput | null): Promise<FlowHighlightsPayload>;
   attachContactStats(businessId: string, contacts: Contact[]): Promise<ContactWithStats[]>;
-  buildSegmentInsights(businessId: string, scope?: Prisma.ContactWhereInput | null, readsRevenue?: any): Promise<SegmentInsight[]>;
+  buildSegmentInsights(businessId: string, scope?: Prisma.ContactWhereInput | null, readsRevenue?: boolean): Promise<SegmentInsight[]>;
   buildServiceAffinity(businessId: string, visibleContact?: Prisma.ContactWhereInput | null): Promise<ServiceAffinity[]>;
   readonly timeline: CrmTimelineService;
   timelineWithoutMoney(businessId: string, contacts: Prisma.ContactWhereInput | null): Promise<TimelineEntry[]>;
@@ -26,7 +26,7 @@ export interface CrmStatsAnalyticsHost {
     lastName?: string | null;
     email?: string | null;
     phone?: string | null;
-  }): any;
+  }): string;
 }
 
 export class CrmStatsAnalyticsDelegate {
