@@ -101,8 +101,8 @@ const ID = {
   vOpsReason: `${P}v_opsr`,
 };
 
-/** Figures only the financial rows of this fixture carry. */
-const FIGURES = /31\.7|4,?500\.25|TTD 912|8,?765\.43/;
+/** Figures only the financial rows of this fixture carry (anchor % so ISO timestamps like :31.7xxZ never collide). */
+const FIGURES = /31\.7%|4,?500\.25|TTD 912|8,?765\.43/;
 const READ_DENIED = 'Insufficient permissions: revenue requires read access (you have none)';
 const WRITE_DENIED = (has: 'none' | 'read') => `Insufficient permissions: revenue requires write access (you have ${has})`;
 
