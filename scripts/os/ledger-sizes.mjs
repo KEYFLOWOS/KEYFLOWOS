@@ -156,6 +156,8 @@ export const LEDGERS = [
   { name: 'arch.scc_max_size', file: 'scripts/ci/module-dag-baseline.json', property: 'maxSccSize', kind: 'json-number', direction: 'shrink' },
   { name: 'arch.bidirectional_pairs', file: 'scripts/ci/module-dag-baseline.json', property: 'bidirectionalPairs', kind: 'json-number', direction: 'shrink' },
   { name: 'arch.forward_ref_count', file: 'scripts/ci/module-dag-baseline.json', property: 'forwardRefCount', kind: 'json-number', direction: 'shrink' },
+  // SE-05 (Engine 3 — Anti-Monolith Lock): tracked >500 LOC legacy monoliths only shrink.
+  { name: 'arch.monolith_line_baselines', file: 'architecture/MONOLITH-LINE-BASELINES.json', property: 'totalTrackedFiles', kind: 'json-number', direction: 'shrink' },
   // Computational Capability Atlas (CCA): proven capability registry may only grow (never drop below 15).
   { name: 'cca.capabilities', file: 'architecture/cca/CCA-REGISTRY.json', property: 'capabilities', kind: 'json-array', direction: 'grow' },
   // Living Constitution Evidence Registry (Wave 1): enforced code laws only grow, unenforced code laws only shrink.
