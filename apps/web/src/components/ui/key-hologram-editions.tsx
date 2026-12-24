@@ -1976,10 +1976,14 @@ function SigilDiamondSealAssembly({
 }
 
 /**
- * Omniscient Living Eye-Keyhole Shader (Iris + Pupil + Natural Vesica-Piscis Blink):
- * Renders a hyper-detailed, radially striated luminous iris in KEYFLOWOS Solar Amber,
- * Unlock Gold & Electric Teal surrounding a pitch-black Keyhole Pupil that dilates with
- * voice/hover and blinks smoothly through a luminous Vesica-Piscis eyelid aperture.
+ * True 3D Omnidirectional Spherical Eye-Keyhole Shader (ZERO 2D planes!):
+ * Rendered directly on a 64x64 3D sphere (`<sphereGeometry args={[0.88, 64, 64]} />`) with:
+ *  - True 3D spherical corneal refraction & depth parallax (iris recessed inside cornea,
+ *    pitch-black Keyhole Pupil recessed even deeper inside the iris!)
+ *  - Omnidirectional 360° presence (rotate from ANY angle — front, side, back, top, bottom —
+ *    and the living 3D spherical Eye tracks you smoothly with zero flat plane edges!)
+ *  - Curved 3D Vesica-Piscis eyelids blinking smoothly around the sphere
+ *  - Radially striated living KEYFLOWOS brand iris (Solar Amber -> Unlock Gold -> Electric Teal)
  */
 function createOmniscientEyeIrisMaterial(
   palette: KeyAvatarPaletteConfig,
@@ -1987,13 +1991,14 @@ function createOmniscientEyeIrisMaterial(
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
+    depthWrite: true,
+    side: THREE.FrontSide,
     uniforms: {
       uTime: { value: 0 },
       uAudio: { value: 0 },
       uBlink: { value: 0 },
       uDilation: { value: 1.0 },
+      uGaze: { value: new THREE.Vector2(0, 0) },
       uPrimary: { value: new THREE.Color(palette.primary) },
       uSecondary: { value: new THREE.Color(palette.secondary) },
       uCore: { value: new THREE.Color(palette.core) },
@@ -2001,10 +2006,15 @@ function createOmniscientEyeIrisMaterial(
       uCorona: { value: sing.coronaIntensity },
     },
     vertexShader: `
-      varying vec2 vUv;
+      varying vec3 vViewNormal;
+      varying vec3 vViewDir;
+      varying vec3 vWorldPos;
       void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vViewNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;
+        gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: `
@@ -2012,12 +2022,15 @@ function createOmniscientEyeIrisMaterial(
       uniform float uAudio;
       uniform float uBlink;
       uniform float uDilation;
+      uniform vec2 uGaze;
       uniform vec3 uPrimary;
       uniform vec3 uSecondary;
       uniform vec3 uCore;
       uniform vec3 uIvory;
       uniform float uCorona;
-      varying vec2 vUv;
+      varying vec3 vViewNormal;
+      varying vec3 vViewDir;
+      varying vec3 vWorldPos;
 
       float smin(float a, float b, float k) {
         float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
@@ -2036,60 +2049,79 @@ function createOmniscientEyeIrisMaterial(
 
       float sdKeyhole(vec2 p) {
         vec2 q = p / uDilation;
-        float head = length(q - vec2(0.0, 0.14)) - 0.17;
-        float stem = sdTrapezoid(q - vec2(0.0, -0.15), 0.125, 0.068, 0.215);
+        float head = length(q - vec2(0.0, 0.13)) - 0.165;
+        float stem = sdTrapezoid(q - vec2(0.0, -0.145), 0.12, 0.065, 0.21);
         return smin(head, stem, 0.032) * uDilation;
       }
 
       void main() {
-        vec2 p = (vUv - 0.5) * 2.1;
-        float r = length(p);
-        float angle = atan(p.y, p.x);
+        vec3 n = normalize(vViewNormal);
+        vec3 v = normalize(vViewDir);
+        float ndv = clamp(dot(n, v), 0.0, 1.0);
         float t = uTime * (1.0 + uAudio * 1.15);
 
-        // 1. Vesica-Piscis Eye Aperture & Smooth Blink Lid
-        float openHeight = mix(0.68, 0.015, clamp(uBlink, 0.0, 1.0));
-        float arch = max(0.0, openHeight * (1.0 - clamp(p.x * p.x * 1.02, 0.0, 1.0)));
-        float lidDist = abs(p.y) - arch;
-        float insideEye = 1.0 - smoothstep(-0.015, 0.015, lidDist);
-        // Razor-sharp luminous Vesica-Piscis eyelid contour rim
-        float lidRim = exp(-abs(lidDist) * 52.0) * smoothstep(1.04, 0.72, abs(p.x));
+        // True 3D corneal refraction vector (creates real 3D recessed depth inside the curved eyeball!)
+        vec3 refr = refract(-v, n, 0.74);
 
-        // 2. Pitch-Black Keyhole Pupil at the exact epicenter
-        float dKey = sdKeyhole(p);
+        // Apply smooth 3D gaze shift across the curved eyeball surface
+        vec2 irisUv = (n.xy - uGaze * 0.42) * 1.08 + refr.xy * 0.14;
+        // Keyhole pupil sits deeper inside the eye than the iris for unmistakable 3D parallax!
+        vec2 pupilUv = (n.xy - uGaze * 0.48) * 1.08 + refr.xy * 0.28;
+
+        float rIris = length(irisUv);
+        float angle = atan(irisUv.y, irisUv.x);
+
+        // 1. Curved 3D Vesica-Piscis Eyelids wrapping smoothly over the 3D sphere
+        float openHeight = mix(0.76, 0.012, clamp(uBlink, 0.0, 1.0));
+        float arch = max(0.0, openHeight * (1.0 - clamp(n.x * n.x * 1.08, 0.0, 1.0)));
+        float lidDist = abs(n.y) - arch;
+        float insideEye = 1.0 - smoothstep(-0.018, 0.018, lidDist);
+        float lidRim = exp(-abs(lidDist) * 46.0) * smoothstep(0.99, 0.65, abs(n.x));
+
+        // 2. Deep Recessed Pitch-Black Keyhole Pupil (#000000 void)
+        float dKey = sdKeyhole(pupilUv);
         float inPupil = 1.0 - smoothstep(-0.008, 0.008, dKey);
-        float pupilRim = exp(-abs(dKey) * 85.0) * 1.35;
+        float pupilRim = exp(-abs(dKey) * 82.0) * 1.35;
 
-        // 3. Radially Striated Living Sacred-Geometry Iris (Solar Amber collarette -> Gold -> Electric Teal)
-        float irisMask = smoothstep(0.0, 0.03, dKey) * (1.0 - smoothstep(0.62, 0.76, r));
-        float f1 = pow(max(0.0, 0.5 + 0.5 * sin(angle * 36.0 + sin(r * 16.0 - t * 2.2) * 1.5)), 2.2);
-        float f2 = pow(max(0.0, 0.5 + 0.5 * cos(angle * 60.0 - r * 22.0 + t * 1.6)), 3.0);
-        float collarette = exp(-pow((r - 0.36) * 11.0, 2.0));
-        float limbalRing = exp(-pow((r - 0.68) * 16.0, 2.0));
+        // 3. Radially Striated Living 3D Brand Iris (Solar Amber collarette -> Gold -> Electric Teal)
+        float irisMask = smoothstep(0.0, 0.032, dKey) * (1.0 - smoothstep(0.68, 0.84, rIris));
+        float f1 = pow(max(0.0, 0.5 + 0.5 * sin(angle * 36.0 + sin(rIris * 16.0 - t * 2.2) * 1.5)), 2.2);
+        float f2 = pow(max(0.0, 0.5 + 0.5 * cos(angle * 60.0 - rIris * 22.0 + t * 1.6)), 3.0);
+        float collarette = exp(-pow((rIris - 0.36) * 11.0, 2.0));
+        float limbalRing = exp(-pow((rIris - 0.74) * 15.0, 2.0));
+
+        // 3D spherical depth shading on the curved iris (brightest in front, curving smoothly into shadow at limbs)
+        float sphereShade = 0.42 + 0.58 * pow(ndv, 0.65);
 
         vec3 irisCol = mix(uPrimary, uCore, clamp(collarette * 0.8 + f1 * 0.35, 0.0, 1.0));
-        irisCol = mix(irisCol, uSecondary, smoothstep(0.32, 0.66, r));
-        irisCol *= (0.42 + f1 * 0.85 + f2 * 0.55 + collarette * 0.65);
-        irisCol += uIvory * pupilRim * 1.25 + uSecondary * limbalRing * 0.75;
+        irisCol = mix(irisCol, uSecondary, smoothstep(0.32, 0.7, rIris));
+        irisCol *= (0.42 + f1 * 0.88 + f2 * 0.55 + collarette * 0.68) * sphereShade;
+        irisCol += uIvory * pupilRim * 1.2 + uSecondary * limbalRing * 0.8;
 
-        // 4. Composite Pupil (pure #000000), Living Iris, and Glowing Vesica-Piscis Eyelid Rim
+        // 4. Curved 3D Optical Cornea Fresnel Rim (crystal-clear curved sphere in deep space!)
+        float corneaFresnel = pow(1.0 - ndv, 4.4);
+        vec3 corneaRim = mix(uSecondary, uIvory, 0.65) * corneaFresnel * 0.75;
+
+        // 5. Dark obsidian eyelid surface when closed + glowing Vesica-Piscis lash-rim
         vec3 eyeInterior = mix(irisCol * irisMask, vec3(0.0), inPupil);
-        vec3 lidGlow = mix(uPrimary, uIvory, 0.65) * lidRim * (0.95 + uBlink * 0.75);
-        vec3 finalCol = (eyeInterior * insideEye + lidGlow) * (0.78 + uCorona * 0.22);
+        vec3 lidGlow = mix(uPrimary, uIvory, 0.62) * lidRim * (0.95 + uBlink * 0.85);
+        vec3 closedLid = vec3(0.008, 0.008, 0.012) + corneaRim * 0.45;
 
-        float eyeAlpha = max(inPupil, clamp(length(eyeInterior) * 0.92, 0.0, 0.96)) * insideEye;
-        float finalAlpha = max(eyeAlpha, clamp(lidRim * 0.95, 0.0, 0.98));
-        if (finalAlpha < 0.005) discard;
-        gl_FragColor = vec4(finalCol, finalAlpha);
+        vec3 finalCol = mix(closedLid, eyeInterior, insideEye) + lidGlow + corneaRim;
+        finalCol *= (0.8 + uCorona * 0.2);
+
+        // Smooth silhouette edge on the 3D eyeball
+        float edgeAlpha = smoothstep(0.0, 0.12, ndv);
+        gl_FragColor = vec4(finalCol, clamp(edgeAlpha, 0.0, 1.0));
       }
     `,
   });
 }
 
 /**
- * Omniscient Eye-Keyhole Assembly (Eye Animation + Everything We Built):
- *  - Center: Pitch-black 3D Keyhole Pupil + radially striated brand Iris + smooth Vesica-Piscis blink
- *    + live gaze tracking toward pointer/touch with natural autonomous saccades & voice dilation!
+ * Omniscient 3D Eye-Keyhole Assembly (100% True 3D Omnidirectional — ZERO 2D planes!):
+ *  - Center: True 3D curved spherical Eye with recessed 3D optical-parallax Keyhole Pupil,
+ *    living radial brand Iris, curved 3D Vesica-Piscis blink, and smooth omnidirectional gaze tracking
  *  - Middle: 3D crisp breathing brand 5D standing-wave shells
  *  - Outer: Whisper-transparent, diamond-polished 4D Tesseract-folding Buckminsterfullerene crystal dome
  */
@@ -2103,11 +2135,11 @@ function OmniscientEyeKeyholeAssembly({
   onClickPortal,
   onHoverPortal,
 }: Omit<ExtendedEditionProps, "style">) {
-  const eyeGazeRef = useRef<THREE.Group | null>(null);
-  const eyeIrisMeshRef = useRef<THREE.Mesh | null>(null);
+  const eyeSphereRef = useRef<THREE.Mesh | null>(null);
   const waveGroupRef = useRef<THREE.Group | null>(null);
   const outerCageRef = useRef<THREE.Group | null>(null);
   const blinkTriggerRef = useRef(0);
+  const gazeCurrentRef = useRef(new THREE.Vector2(0, 0));
 
   const fullereneGeom = useMemo(() => buildFullereneLiquidGlassDomeGeometry(1.62), []);
   const eyeIrisMat = useMemo(() => createOmniscientEyeIrisMaterial(palette, sing), [palette, sing]);
@@ -2144,27 +2176,26 @@ function OmniscientEyeKeyholeAssembly({
       }
     }
 
-    // 2. Smooth living gaze tracking toward user pointer + subtle autonomous cosmic saccades
-    if (eyeGazeRef.current) {
-      const saccadeX = reduced ? 0 : Math.sin(t * 0.7) * 0.06 + Math.sin(t * 2.3) * 0.025;
-      const saccadeY = reduced ? 0 : Math.cos(t * 0.55) * 0.05;
-      const targetRotY = clockState.pointer.x * 0.36 + saccadeX;
-      const targetRotX = -clockState.pointer.y * 0.28 + saccadeY;
-      eyeGazeRef.current.rotation.y += (targetRotY - eyeGazeRef.current.rotation.y) * Math.min(1, dt * 6.0);
-      eyeGazeRef.current.rotation.x += (targetRotX - eyeGazeRef.current.rotation.x) * Math.min(1, dt * 6.0);
-      eyeGazeRef.current.scale.setScalar(sing.lensingRadius * (hot ? 1.06 : 1.0) * (1 + ex * 0.18 + audio * 0.06));
-    }
+    // 2. Smooth 3D omnidirectional gaze tracking + subtle autonomous cosmic saccades
+    const saccadeX = reduced ? 0 : Math.sin(t * 0.7) * 0.12 + Math.sin(t * 2.3) * 0.05;
+    const saccadeY = reduced ? 0 : Math.cos(t * 0.55) * 0.09;
+    const targetGazeX = Math.max(-0.55, Math.min(0.55, clockState.pointer.x * 0.45 + saccadeX));
+    const targetGazeY = Math.max(-0.45, Math.min(0.45, clockState.pointer.y * 0.38 + saccadeY));
+    gazeCurrentRef.current.x += (targetGazeX - gazeCurrentRef.current.x) * Math.min(1, dt * 6.5);
+    gazeCurrentRef.current.y += (targetGazeY - gazeCurrentRef.current.y) * Math.min(1, dt * 6.5);
 
     // 3. Pupil dilation driven by breathing, hover & live voice/TTS amplitude
     const dilation = 1.0 + Math.sin(t * 1.2) * 0.045 + audio * 0.18 + (hot ? 0.09 : 0);
 
-    if (eyeIrisMeshRef.current) {
-      const mat = eyeIrisMeshRef.current.material;
+    if (eyeSphereRef.current) {
+      eyeSphereRef.current.scale.setScalar(sing.lensingRadius * (hot ? 1.06 : 1.0) * (1 + ex * 0.14 + audio * 0.06));
+      const mat = eyeSphereRef.current.material;
       if (mat instanceof THREE.ShaderMaterial) {
         mat.uniforms.uTime.value = t;
         mat.uniforms.uAudio.value = audio;
         mat.uniforms.uBlink.value = blink;
         mat.uniforms.uDilation.value = dilation;
+        (mat.uniforms.uGaze.value as THREE.Vector2).copy(gazeCurrentRef.current);
       }
     }
 
@@ -2195,9 +2226,10 @@ function OmniscientEyeKeyholeAssembly({
 
   return (
     <group>
-      {/* 1. LIVING OMNISCIENT EYE-KEYHOLE (Gaze Tracking + Radial Iris + Keyhole Pupil + Smooth Blink) */}
-      <group
-        ref={eyeGazeRef}
+      {/* 1. TRUE 3D OMNIDIRECTIONAL SPHERICAL EYE-KEYHOLE (Curved Cornea + Recessed Keyhole Pupil + 3D Blink!) */}
+      <mesh
+        ref={eyeSphereRef}
+        material={eyeIrisMat}
         onPointerOver={(e) => {
           e.stopPropagation();
           onHoverPortal(true);
@@ -2210,30 +2242,16 @@ function OmniscientEyeKeyholeAssembly({
           onClickPortal();
         }}
       >
-        {/* Solid 3D Revolved Keyhole Singularity anchored inside the pupil for 360° side-angle depth */}
-        <RevolvedKeyholeCore
-          palette={palette}
-          scale={0.78}
-          hot={hot}
-          onClickPortal={() => {
-            blinkTriggerRef.current = 1.0;
-            onClickPortal();
-          }}
-          onHoverPortal={onHoverPortal}
-        />
-        {/* Front Living Iris + Vesica-Piscis Blink Aperture */}
-        <mesh ref={eyeIrisMeshRef} position={[0, 0, 0.24]} renderOrder={6} material={eyeIrisMat}>
-          <planeGeometry args={[1.95, 1.95]} />
-        </mesh>
-      </group>
+        <sphereGeometry args={[0.88, 64, 64]} />
+      </mesh>
 
       {/* 2. BREATHING 3D BRAND 5D DIMENSIONAL WAVE SHELLS */}
       <group ref={waveGroupRef}>
         <mesh material={waveShellMatA}>
-          <sphereGeometry args={[0.96, 48, 48]} />
+          <sphereGeometry args={[1.02, 48, 48]} />
         </mesh>
         <mesh rotation={[0.45, 1.2, -0.25]} material={waveShellMatB}>
-          <sphereGeometry args={[1.14, 48, 48]} />
+          <sphereGeometry args={[1.18, 48, 48]} />
         </mesh>
       </group>
 
