@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
+import type { Prisma } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 // V1-38b (CR-1): a customer is Contact.status CLIENT, the one vocabulary; a
 // row holding the legacy CLIENT spelling counts the same. V1-38c: that
@@ -9,6 +10,34 @@ interface DimensionScore {
   dimension: string;
   score: number;
   maxScore: number;
+}
+
+interface AssessedBusiness {
+  invoices: Array<{
+    status: string;
+    total: Prisma.Decimal | number | string | null;
+    paidAt: Date | null;
+    dueDate: Date | null;
+  }>;
+  contacts: Array<{
+    status: string;
+    createdAt: Date;
+  }>;
+  bookings: Array<{
+    status: string;
+    startTime: Date;
+  }>;
+  products: Array<{ id: string }>;
+  services: Array<{ id: string }>;
+  members: Array<{ id: string; role: string }>;
+  channelConnections: Array<{ provider: string; healthState: string | null }>;
+  _count: {
+    invoices: number;
+    contacts: number;
+    bookings: number;
+    products: number;
+    services: number;
+  };
 }
 
 @Injectable()
@@ -97,9 +126,9 @@ export class MaturityAssessmentService {
         overallScore,
         percentile,
         stage,
-        gaps: gaps as any,
-        strengths: strengths as any,
-        recommendations: recommendations as any,
+        gaps: gaps as Prisma.InputJsonValue,
+        strengths: strengths as Prisma.InputJsonValue,
+        recommendations: recommendations as Prisma.InputJsonValue,
       },
     });
 
@@ -121,14 +150,14 @@ export class MaturityAssessmentService {
     });
   }
 
-  private scoreRevenueMaturity(business: any): DimensionScore {
+  private scoreRevenueMaturity(business: AssessedBusiness): DimensionScore {
     const invoiceCount = business._count.invoices;
     const totalRevenue = business.invoices.reduce(
-      (sum: number, inv: any) => sum + Number(inv.total ?? 0),
+      (sum, inv) => sum + Number(inv.total ?? 0),
       0
     );
     const paidCount = business.invoices.filter(
-      (inv: any) => inv.status === 'PAID'
+      (inv) => inv.status === 'PAID'
     ).length;
     const collectionRate = invoiceCount > 0 ? (paidCount / invoiceCount) * 100 : 0;
 
@@ -149,13 +178,13 @@ export class MaturityAssessmentService {
     return { dimension: 'Revenue', score: Math.min(score, 100), maxScore: 100 };
   }
 
-  private scoreCustomerMaturity(business: any): DimensionScore {
+  private scoreCustomerMaturity(business: AssessedBusiness): DimensionScore {
     const contactCount = business._count.contacts;
     const leads = business.contacts.filter(
-      (c: any) => c.status === 'LEAD'
+      (c) => c.status === 'LEAD'
     ).length;
     const customers = business.contacts.filter(
-      (c: any) => isClientStatus(c.status)
+      (c) => isClientStatus(c.status)
     ).length;
 
     let score = 0;
@@ -175,12 +204,12 @@ export class MaturityAssessmentService {
     return { dimension: 'Customer', score: Math.min(score, 100), maxScore: 100 };
   }
 
-  private scoreOperationsMaturity(business: any): DimensionScore {
+  private scoreOperationsMaturity(business: AssessedBusiness): DimensionScore {
     const bookingCount = business._count.bookings;
     const productCount = business._count.products;
     const serviceCount = business._count.services;
     const hasCalendar = business.channelConnections.some(
-      (i: any) => i.provider === 'GOOGLE_CALENDAR'
+      (i) => i.provider === 'GOOGLE_CALENDAR'
     );
 
     let score = 0;
@@ -199,7 +228,7 @@ export class MaturityAssessmentService {
     return { dimension: 'Operations', score: Math.min(score, 100), maxScore: 100 };
   }
 
-  private scoreMarketingMaturity(business: any): DimensionScore {
+  private scoreMarketingMaturity(business: AssessedBusiness): DimensionScore {
     const hasStorefront = business._count.products > 0 || business._count.services > 0;
     const integrations = business.channelConnections.length;
 
@@ -215,12 +244,12 @@ export class MaturityAssessmentService {
     return { dimension: 'Marketing', score: Math.min(score, 100), maxScore: 100 };
   }
 
-  private scoreAutomationMaturity(business: any): DimensionScore {
+  private scoreAutomationMaturity(business: AssessedBusiness): DimensionScore {
     const activeIntegrations = business.channelConnections.filter(
-      (i: any) => i.healthState === 'Connected'
+      (i) => i.healthState === 'Connected'
     ).length;
     const hasWhatsApp = business.channelConnections.some(
-      (i: any) => i.provider === 'WHATSAPP'
+      (i) => i.provider === 'WHATSAPP'
     );
 
     let score = 0;
@@ -234,10 +263,10 @@ export class MaturityAssessmentService {
     return { dimension: 'Automation', score: Math.min(score, 100), maxScore: 100 };
   }
 
-  private scoreFinancialMaturity(business: any): DimensionScore {
+  private scoreFinancialMaturity(business: AssessedBusiness): DimensionScore {
     const invoices = business.invoices;
-    const hasPaid = invoices.some((i: any) => i.status === 'PAID');
-    const hasOverdue = invoices.some((i: any) => i.status === 'OVERDUE');
+    const hasPaid = invoices.some((i) => i.status === 'PAID');
+    const hasOverdue = invoices.some((i) => i.status === 'OVERDUE');
 
     let score = 0;
     if (invoices.length > 20) score += 40;
@@ -248,14 +277,14 @@ export class MaturityAssessmentService {
     if (!hasOverdue && hasPaid) score += 30;
     else if (hasOverdue) score += 15;
 
-    if (business.channelConnections.some((i: any) => i.provider === 'STRIPE')) score += 30;
+    if (business.channelConnections.some((i) => i.provider === 'STRIPE')) score += 30;
 
     return { dimension: 'Financial', score: Math.min(score, 100), maxScore: 100 };
   }
 
-  private scoreTeamMaturity(business: any): DimensionScore {
+  private scoreTeamMaturity(business: AssessedBusiness): DimensionScore {
     const userCount = business.members.length;
-    const hasAdmin = business.members.some((u: any) => u.role === 'ADMIN');
+    const hasAdmin = business.members.some((u) => u.role === 'ADMIN');
 
     let score = 0;
     if (userCount > 5) score += 50;
@@ -264,12 +293,12 @@ export class MaturityAssessmentService {
     else score += 10;
 
     if (hasAdmin) score += 30;
-    if (business.channelConnections.some((i: any) => i.provider === 'SLACK')) score += 20;
+    if (business.channelConnections.some((i) => i.provider === 'SLACK')) score += 20;
 
     return { dimension: 'Team', score: Math.min(score, 100), maxScore: 100 };
   }
 
-  private scoreDataMaturity(business: any): DimensionScore {
+  private scoreDataMaturity(business: AssessedBusiness): DimensionScore {
     let score = 0;
     const dataPoints =
       business._count.invoices +
@@ -282,8 +311,8 @@ export class MaturityAssessmentService {
     else if (dataPoints > 10) score += 15;
     else score += 5;
 
-    if (business.channelConnections.some((i: any) => i.provider === 'ANALYTICS')) score += 30;
-    if (business.channelConnections.some((i: any) => i.provider === 'GOOGLE_SHEETS')) score += 20;
+    if (business.channelConnections.some((i) => i.provider === 'ANALYTICS')) score += 30;
+    if (business.channelConnections.some((i) => i.provider === 'GOOGLE_SHEETS')) score += 20;
 
     return { dimension: 'Data', score: Math.min(score, 100), maxScore: 100 };
   }

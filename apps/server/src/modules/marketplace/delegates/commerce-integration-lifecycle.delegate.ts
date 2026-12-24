@@ -1,5 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import type { Prisma, SocialPost } from '@keyflow/db';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { runForTenant } from '../../../core/tenant/tenant-context';
 import { CrmService } from '../../crm/crm.service';
@@ -7,8 +8,43 @@ import { ExpensesService } from '../../expenses/expenses.service';
 import { TransactionalEmailService } from '../../notifications/transactional-email.service';
 import { StoreOrderShippedPayload, StoreOrderDeliveredPayload, StoreOrderCancelledPayload, StoreOrderRefundedPayload, InventoryLowPayload, InventoryOutPayload, PurchaseOrderReceivedPayload, PreorderDelayedPayload } from '../../../core/event-bus/events.types';
 
+export interface LifecycleOrderItem {
+  productId?: string | null;
+  name?: string | null;
+  product?: { name?: string | null; category?: string | null } | null;
+}
+
+export interface LifecycleOrderLike {
+  id: string;
+  orderNumber?: string | null;
+  customerEmail?: string | null;
+  customerName?: string | null;
+  currency?: string | null;
+  total?: Prisma.Decimal | number | string | null;
+  status?: string;
+  trackingNumber?: string | null;
+  carrier?: string | null;
+  items?: LifecycleOrderItem[];
+}
+
+export interface PostPurchaseEmailPayload {
+  contactId?: string | null;
+  orderId: string;
+  orderNumber?: string | null;
+  customerEmail?: string | null;
+  customerName?: string | null;
+  currency?: string | null;
+  total?: number;
+  deliveredAt?: string | Date;
+  productNames?: string[];
+}
+
+type OrderWithItems = Prisma.MarketplaceOrderGetPayload<{
+  include: { items: { include: { product: true } } };
+}>;
+
 export interface CommerceIntegrationLifecycleHost {
-  resolveContactId(businessId: string, order: any): Promise<string | null>;
+  resolveContactId(businessId: string, order: LifecycleOrderLike): Promise<string | null>;
   readonly crm: CrmService;
   createNotification(input: {
     businessId: string;
@@ -16,18 +52,18 @@ export interface CommerceIntegrationLifecycleHost {
     title: string;
     body?: string;
     data?: Record<string, unknown>;
-  }): Promise<any>;
+  }): Promise<unknown>;
   readonly logger: Logger;
-  scheduleReviewRequest(businessId: string, order: any, contactId: string | null): Promise<any>;
-  scheduleReorderPrompt(businessId: string, order: any, contactId: string | null): Promise<any>;
+  scheduleReviewRequest(businessId: string, order: LifecycleOrderLike, contactId: string | null): Promise<unknown>;
+  scheduleReorderPrompt(businessId: string, order: LifecycleOrderLike, contactId: string | null): Promise<unknown>;
   readonly prisma: PrismaService;
   readonly expenses: ExpensesService;
-  sendPreorderDelayNotice(payload: PreorderDelayedPayload): Promise<any>;
+  sendPreorderDelayNotice(payload: PreorderDelayedPayload): Promise<unknown>;
   readonly emailService: TransactionalEmailService;
   linkProjectToOrder(businessId: string, orderId: string, projectId: string): Promise<void>;
-  sendReviewRequestEmail(businessId: string, p: any): Promise<any>;
-  addCrmTaskIfAbsent(businessId: string, contactId: string, _dedupeKey: string, title: string): Promise<any>;
-  sendReorderPromptEmail(businessId: string, p: any): Promise<any>;
+  sendReviewRequestEmail(businessId: string, p: PostPurchaseEmailPayload): Promise<unknown>;
+  addCrmTaskIfAbsent(businessId: string, contactId: string, _dedupeKey: string, title: string): Promise<unknown>;
+  sendReorderPromptEmail(businessId: string, p: PostPurchaseEmailPayload): Promise<unknown>;
 }
 
 export class CommerceIntegrationLifecycleDelegate {
@@ -117,7 +153,7 @@ export class CommerceIntegrationLifecycleDelegate {
     });
   }
 
-  async scheduleReorderPrompt(businessId: string, order: any, contactId: string | null) {
+  async scheduleReorderPrompt(businessId: string, order: LifecycleOrderLike, contactId: string | null) {
     try {
       const reorderDelayMs = 30 * 24 * 60 * 60 * 1000;
       const deliveredAt = new Date();
@@ -148,7 +184,7 @@ export class CommerceIntegrationLifecycleDelegate {
             currency: order.currency,
             total: Number(order.total),
             deliveredAt: deliveredAt.toISOString(),
-            productNames: (order.items ?? []).map((i: any) => i.name ?? i.product?.name).filter(Boolean),
+            productNames: (order.items ?? []).map((i) => i.name ?? i.product?.name).filter((n): n is string => Boolean(n)),
           },
         },
       });
@@ -158,7 +194,7 @@ export class CommerceIntegrationLifecycleDelegate {
     }
   }
 
-  async scheduleReviewRequest(businessId: string, order: any, contactId: string | null) {
+  async scheduleReviewRequest(businessId: string, order: LifecycleOrderLike, contactId: string | null) {
     try {
       const reviewDelayMs = 3 * 24 * 60 * 60 * 1000;
       await this.host.prisma.client.scheduledAgentJob.upsert({
@@ -187,7 +223,7 @@ export class CommerceIntegrationLifecycleDelegate {
             customerName: order.customerName,
             currency: order.currency,
             total: Number(order.total),
-            productNames: (order.items ?? []).map((i: any) => i.name ?? i.product?.name).filter(Boolean),
+            productNames: (order.items ?? []).map((i) => i.name ?? i.product?.name).filter((n): n is string => Boolean(n)),
           },
         },
       });
@@ -420,7 +456,7 @@ export class CommerceIntegrationLifecycleDelegate {
     });
   }
 
-  async promoteProductToContent(businessId: string, productId: string): Promise<{ post: any; message: string }> {
+  async promoteProductToContent(businessId: string, productId: string): Promise<{ post: SocialPost; message: string }> {
     const product = await this.host.prisma.client.product.findFirst({
       where: { id: productId, businessId, deletedAt: null },
     });
@@ -458,7 +494,7 @@ export class CommerceIntegrationLifecycleDelegate {
     });
     if (!order) throw new Error('Order not found');
 
-    const serviceItems = (order.items as any[]).filter((item: any) =>
+    const serviceItems = order.items.filter((item) =>
       item.product?.category === 'SERVICE',
     );
     if (serviceItems.length === 0) {
@@ -494,7 +530,7 @@ export class CommerceIntegrationLifecycleDelegate {
 
     const contactId = resolvedContactId;
     const projectName = options?.name ?? `Order ${order.orderNumber ?? orderId} - Custom Work`;
-    const description = options?.description ?? `Project for service work linked to order ${order.orderNumber ?? orderId}.\nService items: ${serviceItems.map((i: any) => i.name).join(', ')}`;
+    const description = options?.description ?? `Project for service work linked to order ${order.orderNumber ?? orderId}.\nService items: ${serviceItems.map((i) => i.name).join(', ')}`;
 
     const project = await this.host.prisma.client.project.create({
       data: {
@@ -590,36 +626,36 @@ export class CommerceIntegrationLifecycleDelegate {
     });
     if (!contact) throw new Error('Contact not found');
 
-    const ordersViaContactId = await this.host.prisma.client.marketplaceOrder.findMany({
+    const ordersViaContactId: OrderWithItems[] = await this.host.prisma.client.marketplaceOrder.findMany({
       where: {
         businessId,
         metadata: { path: ['links', 'contactId'], equals: contactId },
       },
       include: { items: { include: { product: true } } },
       orderBy: { createdAt: 'desc' },
-    }).catch(() => [] as any[]);
+    }).catch((): OrderWithItems[] => []);
 
-    const ordersViaEmail = contact.email
+    const ordersViaEmail: OrderWithItems[] = contact.email
       ? await this.host.prisma.client.marketplaceOrder.findMany({
           where: { businessId, customerEmail: contact.email },
           include: { items: { include: { product: true } } },
           orderBy: { createdAt: 'desc' },
-        }).catch(() => [] as any[])
+        }).catch((): OrderWithItems[] => [])
       : [];
 
-    const allOrders = [...ordersViaContactId];
-    const seenIds = new Set(ordersViaContactId.map((o: any) => o.id));
+    const allOrders: OrderWithItems[] = [...ordersViaContactId];
+    const seenIds = new Set(ordersViaContactId.map((o) => o.id));
     for (const o of ordersViaEmail) {
       if (!seenIds.has(o.id)) allOrders.push(o);
     }
 
     const totalSpent = allOrders
-      .filter((o: any) => ['paid', 'CONFIRMED', 'shipped', 'delivered', 'completed'].includes(o.status))
-      .reduce((s: number, o: any) => s + (o.total ?? 0), 0);
+      .filter((o) => ['paid', 'CONFIRMED', 'shipped', 'delivered', 'completed'].includes(o.status))
+      .reduce((s, o) => s + Number(o.total ?? 0), 0);
 
     const productsBought = allOrders
-      .flatMap((o: any) => o.items ?? [])
-      .map((i: any) => ({ productId: i.productId, name: i.name ?? i.product?.name }));
+      .flatMap((o) => o.items ?? [])
+      .map((i) => ({ productId: i.productId, name: i.name ?? i.product?.name }));
 
     return {
       contact: {
@@ -666,7 +702,7 @@ export class CommerceIntegrationLifecycleDelegate {
       if (claim.count !== 1) continue; // taken by another claimant, cancelled, or re-armed after the read
       processed += 1;
       try {
-        const p = job.payload as any;
+        const p = (job.payload ?? {}) as unknown as PostPurchaseEmailPayload;
         if (job.jobType === 'post_purchase_review_request') {
           if (p.customerEmail) {
             await this.host.sendReviewRequestEmail(businessId, p);
@@ -721,11 +757,11 @@ export class CommerceIntegrationLifecycleDelegate {
     }
   }
 
-  async sendReviewRequestEmail(businessId: string, p: any) {
+  async sendReviewRequestEmail(businessId: string, p: PostPurchaseEmailPayload) {
     await this.host.emailService.send({
       businessId,
       type: 'review_request',
-      recipientEmail: p.customerEmail,
+      recipientEmail: p.customerEmail ?? '',
       recipientName: p.customerName ?? 'Customer',
       templateData: {
         customerName: p.customerName ?? 'Customer',
@@ -736,7 +772,7 @@ export class CommerceIntegrationLifecycleDelegate {
     });
   }
 
-  async sendReorderPromptEmail(businessId: string, p: any) {
+  async sendReorderPromptEmail(businessId: string, p: PostPurchaseEmailPayload) {
     let daysSincePurchase: number | undefined;
     if (p.deliveredAt) {
       const delivered = new Date(p.deliveredAt);
@@ -746,7 +782,7 @@ export class CommerceIntegrationLifecycleDelegate {
     await this.host.emailService.send({
       businessId,
       type: 'reorder_prompt',
-      recipientEmail: p.customerEmail,
+      recipientEmail: p.customerEmail ?? '',
       recipientName: p.customerName ?? 'Customer',
       templateData: {
         customerName: p.customerName ?? 'Customer',
