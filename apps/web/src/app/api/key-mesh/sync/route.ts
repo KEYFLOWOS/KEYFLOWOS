@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { keyMeshBus } from "@/lib/key-mesh/server-mesh-bus";
+import { keyMeshBus, type MeshForgeManifest } from "@/lib/key-mesh/server-mesh-bus";
 import type { KeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
 import type { UiPresentationPreferences } from "@/lib/ui-preferences/ui-presentation-store";
 
@@ -20,6 +20,7 @@ export async function POST(req: Request) {
     sourceDeviceId?: string;
     avatar?: Partial<KeyAvatarConfig> | null;
     ui?: Partial<UiPresentationPreferences> | null;
+    forgeManifest?: MeshForgeManifest | null;
     stimulus?: { kind: string; data: Record<string, unknown> };
   };
 
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
     sourceDeviceId,
     avatar: body.avatar,
     ui: body.ui,
+    forgeManifest: body.forgeManifest,
   });
   return NextResponse.json({ ok: true, sharedState: state }, { status: 200 });
 }

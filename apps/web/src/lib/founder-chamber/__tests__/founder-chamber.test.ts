@@ -6,6 +6,7 @@ import {
   verifyFounderSessionToken,
 } from "../founder-gate";
 import { buildFounderChamberGraph, inspectRepoFile } from "../codebase-scanner";
+import { buildChamberGitDiffReport } from "../git-diff-inspector";
 
 describe("Private Founder Chamber Dual-Lock Security & 5-Layer Code Scanner", () => {
   it("signs and verifies Founder Chamber HMAC session tokens and rejects tampered tokens", () => {
@@ -37,5 +38,17 @@ describe("Private Founder Chamber Dual-Lock Security & 5-Layer Code Scanner", ()
       expect(inspected.report.exports.length).toBeGreaterThan(3);
       expect(inspected.report.snippet.content).toContain("WARDROBE");
     }
+  });
+
+  it("builds a safe read-only git diff & runtime sidecar report and ignores secret paths", async () => {
+    const report = await buildChamberGitDiffReport("apps/web/src/lib/founder-chamber/founder-gate.ts");
+    expect(report.branch).toBeTruthy();
+    expect(report.headSha).toBeTruthy();
+    expect(report.recentCommits.length).toBeGreaterThan(0);
+    expect(report.sidecars.length).toBe(4);
+    expect(report.selectedFile?.relPath).toBe("apps/web/src/lib/founder-chamber/founder-gate.ts");
+
+    const blocked = await buildChamberGitDiffReport(".env");
+    expect(blocked.selectedFile).toBeUndefined();
   });
 });

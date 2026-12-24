@@ -31,9 +31,22 @@ export type MeshEventType =
   | "device-heartbeat"
   | "avatar-sync"
   | "ui-sync"
+  | "forge-sync"
   | "stimulus"
   | "feedback"
   | "bundle-imported";
+
+export interface MeshForgeManifest {
+  assetId: string;
+  name: string;
+  archetype: string;
+  provider: string;
+  bytes: number;
+  materialMode: string;
+  auraWrapper: string;
+  createdAt: string;
+  sourceDeviceId: string;
+}
 
 export interface MeshBusEvent {
   id: string;
@@ -49,6 +62,7 @@ export interface MeshSharedState {
   updatedByDeviceId: string | null;
   avatar: Partial<KeyAvatarConfig> | null;
   ui: Partial<UiPresentationPreferences> | null;
+  forgeManifests?: MeshForgeManifest[];
 }
 
 export interface KeyMeshExportBundle {
@@ -74,6 +88,7 @@ class KeyMeshBusSingleton {
     updatedByDeviceId: null,
     avatar: null,
     ui: null,
+    forgeManifests: [],
   };
 
   constructor() {
@@ -154,14 +169,30 @@ class KeyMeshBusSingleton {
     sourceDeviceId: string;
     avatar?: Partial<KeyAvatarConfig> | null;
     ui?: Partial<UiPresentationPreferences> | null;
+    forgeManifest?: MeshForgeManifest | null;
+    forgeManifests?: MeshForgeManifest[] | null;
   }): MeshSharedState {
     const now = new Date().toISOString();
+    let nextForgeManifests = Array.isArray(this.sharedState.forgeManifests)
+      ? [...this.sharedState.forgeManifests]
+      : [];
+
+    if (Array.isArray(input.forgeManifests)) {
+      nextForgeManifests = input.forgeManifests.slice(0, 12);
+    } else if (input.forgeManifest && input.forgeManifest.assetId) {
+      nextForgeManifests = [
+        input.forgeManifest,
+        ...nextForgeManifests.filter((m) => m.assetId !== input.forgeManifest!.assetId),
+      ].slice(0, 12);
+    }
+
     this.sharedState = {
       version: 1,
       updatedAt: now,
       updatedByDeviceId: input.sourceDeviceId,
       avatar: input.avatar !== undefined ? input.avatar : this.sharedState.avatar,
       ui: input.ui !== undefined ? input.ui : this.sharedState.ui,
+      forgeManifests: nextForgeManifests,
     };
 
     if (input.avatar) {
@@ -176,6 +207,13 @@ class KeyMeshBusSingleton {
         type: "ui-sync",
         sourceDeviceId: input.sourceDeviceId,
         payload: { ui: input.ui },
+      });
+    }
+    if (input.forgeManifest) {
+      this.publish({
+        type: "forge-sync",
+        sourceDeviceId: input.sourceDeviceId,
+        payload: { forgeManifest: input.forgeManifest },
       });
     }
     this.persistToDisk();
@@ -203,6 +241,7 @@ class KeyMeshBusSingleton {
       sourceDeviceId,
       avatar: bundle.sharedState.avatar ?? null,
       ui: bundle.sharedState.ui ?? null,
+      forgeManifests: bundle.sharedState.forgeManifests ?? [],
     });
     this.publish({
       type: "bundle-imported",

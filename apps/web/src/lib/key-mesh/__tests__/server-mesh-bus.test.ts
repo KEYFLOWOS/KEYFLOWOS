@@ -45,4 +45,33 @@ describe("KEY-MESH Bidirectional Sync Bus & Device Registry (MESH-02/03)", () =>
     const badRes = keyMeshBus.importBundle({ schema: "wrong" as never }, "phone-test-1");
     expect(badRes.ok).toBe(false);
   });
+
+  it("syncs Spatial .GLB Forge manifests across devices via forge-sync SSE and preserves them in bundles", () => {
+    const received: MeshBusEvent[] = [];
+    const unsub = keyMeshBus.subscribe((evt) => received.push(evt));
+
+    const manifest = {
+      assetId: "forge-glb-101",
+      name: "Sentient Brain Key",
+      archetype: "sentient-brain-key",
+      provider: "procedural",
+      bytes: 14820,
+      materialMode: "holo-rim",
+      auraWrapper: "lotus",
+      createdAt: "2026-12-24T17:45:00.000Z",
+      sourceDeviceId: "phone-test-1",
+    };
+
+    const next = keyMeshBus.syncState({
+      sourceDeviceId: "phone-test-1",
+      forgeManifest: manifest,
+    });
+    unsub();
+
+    expect(received.some((e) => e.type === "forge-sync" && e.sourceDeviceId === "phone-test-1")).toBe(true);
+    expect(next.forgeManifests?.some((m) => m.assetId === "forge-glb-101")).toBe(true);
+
+    const exported = keyMeshBus.exportBundle("laptop-test-1");
+    expect(exported.sharedState.forgeManifests?.some((m) => m.assetId === "forge-glb-101")).toBe(true);
+  });
 });

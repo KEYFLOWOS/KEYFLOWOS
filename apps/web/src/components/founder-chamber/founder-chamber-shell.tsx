@@ -21,6 +21,7 @@ import type {
   FileInspectionReport,
   FounderChamberGraph,
 } from "@/lib/founder-chamber/codebase-scanner";
+import type { ChamberGitDiffReport } from "@/lib/founder-chamber/git-diff-inspector";
 import type { KeyMeshStatus } from "@/lib/key-mesh/key-mesh-orchestrator";
 
 const DynamicOrganism3D = dynamic(
@@ -61,6 +62,25 @@ export function FounderChamberShell() {
   const [proposal, setProposal] = useState<GovernedProposalResponse | null>(null);
   const [proposing, setProposing] = useState(false);
   const [copiedProposal, setCopiedProposal] = useState(false);
+  const [diffReport, setDiffReport] = useState<ChamberGitDiffReport | null>(null);
+  const [loadingDiff, setLoadingDiff] = useState(false);
+
+  const handleLoadDiff = async (relPath?: string) => {
+    setLoadingDiff(true);
+    try {
+      const token = getStoredToken();
+      const headers: Record<string, string> = {};
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const qs = relPath ? `?relPath=${encodeURIComponent(relPath)}` : "";
+      const res = await fetch(`/api/founder-chamber/diff${qs}`, { headers, cache: "no-store" });
+      if (res.ok) {
+        const data = (await res.json()) as { report: ChamberGitDiffReport };
+        setDiffReport(data.report);
+      }
+    } finally {
+      setLoadingDiff(false);
+    }
+  };
 
   const loadChamberGraph = async () => {
     const token = getStoredToken();
@@ -523,10 +543,55 @@ export function FounderChamberShell() {
                 >
                   Load
                 </button>
+                <button
+                  type="button"
+                  disabled={loadingDiff}
+                  onClick={() => void handleLoadDiff(selectedFile.relPath)}
+                  className="rounded-lg border border-teal-400/30 bg-teal-500/10 px-2 py-0.5 text-teal-200 hover:bg-teal-500/20 disabled:opacity-50"
+                >
+                  {loadingDiff ? "Diff…" : "Git Diff & Sidecars"}
+                </button>
               </div>
               <pre className="max-h-48 overflow-auto rounded-xl border border-white/[0.08] bg-black/70 p-2.5 text-[10px] font-mono leading-relaxed text-[hsl(30_16%_84%)]">
                 {selectedFile.snippet.content}
               </pre>
+              {diffReport && (
+                <div className="rounded-xl border border-teal-400/25 bg-teal-950/30 p-2.5 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-teal-200">
+                    <span>
+                      git:{diffReport.branch}@{diffReport.headSha} · {diffReport.dirtyFiles.length} dirty
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setDiffReport(null)}
+                      className="text-[10px] text-white/60 hover:text-white"
+                    >
+                      Hide
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {diffReport.sidecars.map((sc) => (
+                      <span
+                        key={sc.id}
+                        className={`rounded-full px-2 py-0.5 text-[9px] font-mono ${
+                          sc.online
+                            ? "bg-emerald-500/20 text-emerald-200"
+                            : "bg-white/10 text-white/60"
+                        }`}
+                      >
+                        {sc.online ? "●" : "○"} {sc.label} ({sc.latencyMs}ms)
+                      </span>
+                    ))}
+                  </div>
+                  {diffReport.selectedFile && (
+                    <pre className="max-h-36 overflow-auto rounded-lg border border-white/10 bg-black/75 p-2 text-[9px] font-mono text-teal-100/90">
+                      {diffReport.selectedFile.hasDiff
+                        ? diffReport.selectedFile.diff
+                        : "No unstaged or HEAD~1 diff for this file."}
+                    </pre>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Ask KEY to Explain & Draft Read-Only Governed Proposal */}
