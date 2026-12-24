@@ -16,43 +16,7 @@ import { apiPatch } from "@/lib/api";
 import { clearOAuthState } from "@/lib/oauth-state";
 import { getCodeVerifier, clearCodeVerifier } from "@/lib/oauth-pkce";
 import { normalizeSupabaseUrl } from "../supabase-url";
-
-/**
- * Derive (firstName, lastName) from a Supabase OAuth user_metadata payload.
- *
- * Google supplies first-class `given_name` / `family_name` fields that we
- * always prefer when present. When only `full_name` / `name` is available
- * (some IdPs / older accounts) we fall back to a naive whitespace split
- * with the first token as the first name and the rest joined as the last.
- *
- * Extracted as a pure helper so the OAuth-callback page stays a thin
- * controller around it AND so we can unit-test the edge cases (multi-word
- * surnames, missing fields, mononyms, leading/trailing whitespace) without
- * spinning up a browser.
- */
-export function deriveOAuthName(meta: Record<string, unknown> | null | undefined): {
-  firstName: string;
-  lastName: string;
-  fullName: string;
-} {
-  const m = (meta ?? {}) as Record<string, unknown>;
-  const given = typeof m.given_name === "string" ? m.given_name.trim() : "";
-  const family = typeof m.family_name === "string" ? m.family_name.trim() : "";
-  const fullRaw =
-    (typeof m.full_name === "string" && m.full_name.trim()) ||
-    (typeof m.name === "string" && m.name.trim()) ||
-    "";
-  const fullName = fullRaw || [given, family].filter(Boolean).join(" ");
-
-  if (given || family) {
-    return { firstName: given, lastName: family, fullName };
-  }
-
-  const parts = fullName.split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return { firstName: "", lastName: "", fullName };
-  if (parts.length === 1) return { firstName: parts[0], lastName: "", fullName };
-  return { firstName: parts[0], lastName: parts.slice(1).join(" "), fullName };
-}
+import { deriveOAuthName } from "./oauth-name";
 
 type CallbackErrorKind = "generic" | "account_email_conflict" | "owner_membership_required";
 

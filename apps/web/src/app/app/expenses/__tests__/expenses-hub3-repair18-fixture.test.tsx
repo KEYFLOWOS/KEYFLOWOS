@@ -16,7 +16,8 @@ vi.mock("@/hooks/use-drive-upload", () => ({ useDriveUpload: () => ({ uploadToDr
 vi.mock("@/lib/api/finance", () => ({ createBill: vi.fn() }));
 vi.mock("@/lib/client", () => ({ createExpense, updateExpense: vi.fn(), createRecurringExpense: vi.fn(), extractReceipt: vi.fn(), PAYMENT_METHODS: [] }));
 
-import FixturePage, { TEST_BUSINESS_ID } from "../../../e2e-fixtures/expense-receipt-upload/page";
+import FixturePage from "../../../e2e-fixtures/expense-receipt-upload/page";
+import { TEST_BUSINESS_ID } from "../../../e2e-fixtures/expense-receipt-upload/constants";
 
 afterEach(() => {
   cleanup();

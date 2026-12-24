@@ -52,7 +52,7 @@ vi.mock("next/dynamic", () => ({
   default: () => () => <div data-testid="mock-voice" />,
 }));
 
-import { KeyWorkerPageContent } from "../page";
+import { KeyWorkerPageContent } from "../key-worker-page-content";
 
 describe("UK-04: KEY Pocket Loop, Live Pulse, Safe Batch Approval & 30s Quick-Start", () => {
   beforeEach(() => {
