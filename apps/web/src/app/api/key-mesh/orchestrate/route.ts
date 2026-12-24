@@ -132,6 +132,108 @@ async function runLocalOllamaDesign(
   }
 }
 
+async function runLocalOpenAiCompatDesign(
+  endpoint: string,
+  model: string,
+  directive: string,
+  currentAvatar: KeyAvatarConfig,
+  currentUi: UiPresentationPreferences,
+): Promise<MetaphysicalEmbodimentPlan | null> {
+  const schemaSummary = {
+    coreVariants: WARDROBE_SLOTS_REGISTRY.core.variants.map((v) => v.id),
+    latticeVariants: WARDROBE_SLOTS_REGISTRY.lattice.variants.map((v) => v.id),
+    fieldVariants: WARDROBE_SLOTS_REGISTRY.field.variants.map((v) => v.id),
+    domeVariants: WARDROBE_SLOTS_REGISTRY.dome.variants.map((v) => v.id),
+    orbitalsVariants: WARDROBE_SLOTS_REGISTRY.orbitals.variants.map((v) => v.id),
+    atmosphereVariants: WARDROBE_SLOTS_REGISTRY.atmosphere.variants.map((v) => v.id),
+    uiNavigationModes: ["spatial-360", "spatial-astrolabe", "precision-2d", "voice-first"],
+    uiAtmospheres: ["deep-void", "obsidian-glass", "celestial-aurora", "warm-sovereign"],
+    uiCornerRadius: ["sharp", "sculpted", "organic"],
+  };
+
+  const systemPrompt = [
+    "You are KEY, the Sovereign AI of KEYFLOWOS. Return ONLY a single valid JSON object (no markdown fences) with keys: rationale (string[]), wardrobe (partial 6-slot object), palette ({primary, secondary, core} hex colors), ui ({navigationMode, surfaceAtmosphere, cornerRadius, accentPrimary, accentSecondary}).",
+    `Allowed values: ${JSON.stringify(schemaSummary)}`,
+  ].join("\n");
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 16000);
+    const res = await fetch(`${endpoint}/v1/chat/completions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify({
+        model,
+        temperature: 0.4,
+        max_tokens: 450,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: directive },
+        ],
+      }),
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const raw = data?.choices?.[0]?.message?.content?.trim();
+    if (!raw) return null;
+
+    // Extract JSON block cleanly even if a reasoning model emits <think>...</think> or fences
+    const cleaned = raw.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start < 0 || end <= start) return null;
+    const parsed = JSON.parse(cleaned.slice(start, end + 1)) as {
+      rationale?: string[];
+      wardrobe?: Partial<KeyAvatarWardrobeConfig>;
+      palette?: Partial<KeyAvatarConfig["palette"]>;
+      ui?: Partial<UiPresentationPreferences>;
+    };
+
+    const nextWardrobe = normalizeKeyAvatarWardrobe(
+      {
+        ...normalizeKeyAvatarWardrobe(currentAvatar.wardrobe, currentAvatar.renderStyle),
+        ...(parsed.wardrobe ?? {}),
+      },
+      currentAvatar.renderStyle,
+    );
+    const nextAvatar = mergeKeyAvatarConfig({
+      ...currentAvatar,
+      presetId: "key-local-ai-design",
+      palette: { ...currentAvatar.palette, ...(parsed.palette ?? {}) },
+      wardrobe: nextWardrobe,
+    });
+    const nextUi = normalizeUiPreferences({ ...currentUi, ...(parsed.ui ?? {}) });
+    const constitutional = validateMetaphysicalEmbodiment(nextAvatar, nextUi);
+    if (!constitutional.valid) return null;
+
+    const rationale =
+      Array.isArray(parsed.rationale) && parsed.rationale.length > 0
+        ? parsed.rationale.slice(0, 6).map(String)
+        : [`Local ${model.split(/[\\/]/).pop()} composed a constitutionally validated 6-slot Wardrobe & UI design.`];
+
+    return {
+      id: `mesh-plan-${Date.now().toString(36)}`,
+      directive,
+      actor: "key",
+      createdAt: new Date().toISOString(),
+      summary: rationale[0],
+      rationale,
+      avatarPatch: { wardrobe: nextWardrobe, palette: nextAvatar.palette },
+      uiPatch: parsed.ui ?? {},
+      nextAvatar,
+      nextUi,
+      constitutional,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function POST(req: Request) {
   const t0 = Date.now();
   const body = (await req.json().catch(() => ({}))) as OrchestrateBody;
@@ -157,10 +259,19 @@ export async function POST(req: Request) {
   let fallbackUsed = false;
 
   if (decision.tier === "tier-1-local-ai") {
-    const ollama = status.localRuntimes.find((r) => r.id === "ollama" && r.online);
+    const ollama = status.localRuntimes.find((r) => r.id === "ollama" && r.online && r.models.length > 0);
+    const lmstudio = status.localRuntimes.find((r) => r.id === "lmstudio" && r.online && r.models.length > 0);
     if (ollama) {
       plan = await runLocalOllamaDesign(
         ollama.endpoint,
+        decision.model,
+        directive,
+        currentAvatar,
+        currentUi,
+      );
+    } else if (lmstudio) {
+      plan = await runLocalOpenAiCompatDesign(
+        lmstudio.endpoint,
         decision.model,
         directive,
         currentAvatar,

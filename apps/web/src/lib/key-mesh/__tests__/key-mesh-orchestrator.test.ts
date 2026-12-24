@@ -60,10 +60,10 @@ describe("KEY-MESH 4-Tier Self-Reading Model Router", () => {
     expect(decision.estimatedCostUsd).toBe(0);
   });
 
-  it("automatically sheds local AI to Tier 0 when host RAM exceeds 88% (memory protection)", () => {
+  it("automatically sheds local AI to Tier 0 when host RAM exceeds 96% (memory protection)", () => {
     const hotStatus: KeyMeshStatus = {
       ...BASE_STATUS,
-      host: { ...BASE_STATUS.host, ramUsedPct: 92, thermalHealthy: false },
+      host: { ...BASE_STATUS.host, ramUsedPct: 97, thermalHealthy: false },
     };
     const decision = selectOptimalMeshTier(
       "Invent a brand new futuristic luxury mood for KEY",

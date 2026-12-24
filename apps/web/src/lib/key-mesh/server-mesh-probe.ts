@@ -93,7 +93,7 @@ export async function probeKeyMeshStatus(): Promise<KeyMeshStatus> {
   );
 
   const localOnline = localRuntimes.some((r) => r.online && r.models.length > 0);
-  const thermalHealthy = ramUsedPct < 88;
+  const thermalHealthy = ramUsedPct < 96 && freeRamGB >= 1.2;
 
   return {
     timestamp: new Date().toISOString(),

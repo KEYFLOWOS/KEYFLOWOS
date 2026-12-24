@@ -96,7 +96,7 @@ export function selectOptimalMeshTier(
       ? preferredLocalModel
       : localRuntime?.models[0]) ?? "none";
 
-  const localHealthy = Boolean(localRuntime) && status.host.thermalHealthy && status.host.ramUsedPct < 88;
+  const localHealthy = Boolean(localRuntime) && status.host.thermalHealthy && status.host.ramUsedPct < 96;
   const hasCloud =
     status.cloudProvidersReady.gemini ||
     status.cloudProvidersReady.openai ||

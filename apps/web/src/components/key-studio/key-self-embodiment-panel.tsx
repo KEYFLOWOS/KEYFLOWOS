@@ -216,7 +216,7 @@ export function AskKeyEmbodimentPanel() {
     }
   };
 
-  const ollamaRuntime = meshStatus?.localRuntimes.find((r) => r.id === "ollama");
+  const activeLocalRuntime = meshStatus?.localRuntimes.find((r) => r.online && r.models.length > 0);
   const localModels = meshStatus?.localRuntimes.flatMap((r) => r.models) ?? [];
 
   return (
@@ -247,14 +247,14 @@ export function AskKeyEmbodimentPanel() {
               </span>
               <span
                 className={
-                  ollamaRuntime?.online
+                  activeLocalRuntime
                     ? "text-emerald-300"
                     : "text-amber-300"
                 }
               >
-                {ollamaRuntime?.online
-                  ? `Ollama Online (${ollamaRuntime.models.length} models)`
-                  : "Ollama Offline · Tier 0 Ready"}
+                {activeLocalRuntime
+                  ? `${activeLocalRuntime.label} Online (${activeLocalRuntime.models.length} model${activeLocalRuntime.models.length === 1 ? "" : "s"})`
+                  : "Local AI Offline · Tier 0 Ready"}
               </span>
             </div>
             <div className="text-[hsl(30_12%_56%)]">
