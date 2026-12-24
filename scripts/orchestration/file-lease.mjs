@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pre-Code Multi-Chat File-Lease Lock (`scripts/agent-control/file-lease.mjs`).
+ * Pre-Code Multi-Chat File-Lease Lock (`scripts/orchestration/file-lease.mjs`).
  *
  * Theoretical foundation:
  *  - Coordination as an Architectural Layer for LLM-Based Multi-Agent Systems (arXiv:2605.03310):

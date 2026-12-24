@@ -15,7 +15,7 @@ import {
   checkFileLeaseConflicts,
   pruneExpiredLeases,
   releaseFileLease,
-} from '../../agent-control/file-lease.mjs';
+} from '../../orchestration/file-lease.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 

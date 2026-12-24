@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - 'scripts/os/**'
-      - 'scripts/agent-control/file-lease.mjs'
+      - 'scripts/orchestration/file-lease.mjs'
       - 'scripts/agent-memory/tests/os-heartbeat-and-lease.spec.mjs'
       - 'architecture/os/state/STATE.md'
       - 'architecture/os/state/ACTIVE_FILE_LEASES.json'

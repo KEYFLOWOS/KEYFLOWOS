@@ -46,7 +46,7 @@ Run `node scripts/ci/audit-enforcement-truth.mjs` and `node scripts/os/os-heartb
 - **Circular Module Dependency Cluster:** `module-dag-baseline.json` holds `maxSccSize=48`, `bidirectionalPairs=37`, `forwardRefCount=217` (`76` files / `177` ratcheted sites).
 - **Code & Schema Hygiene:** `80` server files `>1,000L` (`19` `>2,000L`, `15` legacy god-file ratchets), `21` web `>1,000L`, `13,105L` `schema.prisma` (`448` models), and `1,065` bare catches (`405` server + `660` web).
 - **Security & Supply Chain:** `0` Critical/High npm CVEs (`#1046` `domutils >=4.1.0` merged); `auth.public_handlers` slashed to `117` (down from `219`); `tenant.acknowledged_unscoped=0`; `events.known_dead=0`; `billing.unenforced_limits=0`. `RR-DB-CRYPTO-PROD-GUARD` remains held on owner `OQ-5`.
-- **Living OS & Multi-Agent Coordination:** `architecture/os/state/STATE.md` refreshed to `2026-12-24` and guarded by `scripts/os/os-heartbeat.mjs` (`.github/workflows/os-heartbeat.yml`). Pre-code multi-chat file leasing lives in `scripts/agent-control/file-lease.mjs` (`architecture/os/state/ACTIVE_FILE_LEASES.json`).
+- **Living OS & Multi-Agent Coordination:** `architecture/os/state/STATE.md` refreshed to `2026-12-24` and guarded by `scripts/os/os-heartbeat.mjs` (`.github/workflows/os-heartbeat.yml`). Pre-code multi-chat file leasing lives in `scripts/orchestration/file-lease.mjs` (`architecture/os/state/ACTIVE_FILE_LEASES.json`).
 - **Legacy Docs Hygiene:** `docs/` contains historical roadmap/audit markdown files; treat them as **historical archive**, never live state.
 
 ### 3. Active Convergence Snapshot (Owner Approved 11-Arena + `IMMUNE-OS-01` Plan, 2026-12-24)
