@@ -457,12 +457,12 @@ export class SubscriptionsService {
       }
       case 'marketplace_listings': {
         const count = await this.db.marketplaceListing.count({ where: { businessId } });
-        const limit = (limits as unknown as Record<string, number | undefined>).marketplaceListings ?? 0;
+        const limit = limits.marketplaceListings ?? 0;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
       case 'warehouses': {
         const count = await this.db.warehouse.count({ where: { businessId } });
-        const limit = (limits as unknown as Record<string, number | undefined>).warehouses ?? 0;
+        const limit = limits.warehouses ?? 0;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
       case 'automations': {
@@ -481,31 +481,31 @@ export class SubscriptionsService {
         const count = await this.db.emailCampaign.count({
           where: { businessId, createdAt: { gte: startOfMonth } },
         });
-        const limit = (limits as unknown as Record<string, number | undefined>).emailCampaigns ?? 0;
+        const limit = limits.emailCampaigns ?? 0;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
       case 'lead_forms': {
         const count = await this.db.leadForm.count({ where: { businessId } });
-        const limit = (limits as unknown as Record<string, number | undefined>).leadForms ?? 1;
+        const limit = limits.leadForms ?? 1;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
       case 'expenses': {
         const count = await this.db.expense.count({
           where: { businessId, createdAt: { gte: startOfMonth } },
         });
-        const limit = (limits as unknown as Record<string, number | undefined>).expenses ?? -1;
+        const limit = limits.expenses ?? -1;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
       case 'webhooks': {
         const count = await this.db.webhook.count({ where: { businessId } });
-        const limit = (limits as unknown as Record<string, number | undefined>).webhooks ?? 0;
+        const limit = limits.webhooks ?? 0;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
       case 'reports': {
         const count = await this.db.aiUsageLog.count({
           where: { businessId, feature: 'report_narrative', createdAt: { gte: startOfMonth } },
         });
-        const limit = (limits as unknown as Record<string, number | undefined>).reports ?? 2;
+        const limit = limits.reports ?? 2;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
       case 'ai_suggestions': {
