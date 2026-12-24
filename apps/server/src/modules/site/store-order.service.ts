@@ -10,7 +10,7 @@ import { PromoCodeService } from './promo-code.service';
 import { CrmService } from '../crm/crm.service';
 import { PublicEventsService } from '../public-events/public-events.service';
 import { InvoiceWorkflowService, balanceOfStoredRows } from '../commerce/invoice-workflow.service';
-import { fromCents, lineAmount, percentOf, subtractMoney, sumMoney, toCents } from '../commerce/money';
+import { fromCents, toCents } from '../commerce/money';
 import { InventoryRiskService } from '../commerce/inventory-risk.service';
 import { RevenueAttributionService } from '../commerce/revenue-attribution.service';
 import { RevenuePostingService } from '../finance/revenue-posting.service';
@@ -19,36 +19,12 @@ import { CommerceService } from '../commerce/commerce.service';
 import { isSystemActor } from '../../core/auth/system-actor';
 import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
-import {
-  WIPAY_CURRENCY,
-  WIPAY_KEY_REQUIRED,
-  resolveWipayMerchant,
-  wipayMerchantComplete,
-  wipayTakesCurrency,
-} from '../../core/connectors/implementations/wipay-merchant';
-import { paypalCurrencyRefusal, paypalTakesCurrency } from '../payments/paypal-currency';
 import { CommerceIntegrationService } from '../marketplace/commerce-integration.service';
-import {
-  ORDER_STATUS_CHANGED_DURING_CANCEL,
-  ORDER_STATUS_CHANGED_DURING_EDIT,
-  ROUTING_CLAIM_TX_OPTIONS,
-  assertStatusEditTransition,
-  releaseOrderFulfilmentForCancel,
-  statusEditMayCancel,
-  statusEditMayTransition,
-} from '../marketplace/fulfillment-routing.service';
+import { ORDER_STATUS_CHANGED_DURING_CANCEL, ROUTING_CLAIM_TX_OPTIONS, releaseOrderFulfilmentForCancel, statusEditMayCancel } from '../marketplace/fulfillment-routing.service';
 import { appendOrderTimeline, recordOrderRefundedTotal, setOrderMetadataKeyOnce } from '../marketplace/order-metadata';
 import { OFFLINE_CHECKOUT_METHODS } from '@keyflow/shared';
-import {
-  anyCheckoutMethodOffered,
-  isOfflineCheckoutMethod,
-  normalizeStorefrontMethod,
-  nothingOfferedRefusal,
-  offlineMethodRefusal,
-  storePaypalCredentials,
-  storeStripeCredentials,
-  storefrontMethodNotOffered,
-} from '../payments/storefront-checkout-methods';
+import { StoreOrderCreationDelegate, type StoreOrderCreationHost } from './delegates/store-order-creation.delegate';
+import { StoreOrderManagementDelegate, type StoreOrderManagementHost } from './delegates/store-order-management.delegate';
 
 export interface QuickSaleInvoiceSummary {
   id: string;
@@ -128,30 +104,35 @@ export interface QuickSaleCheckoutInput {
  * read), so of two concurrent retries exactly one starts the session; the
  * other waits for it. Settling is bound to the claim.
  */
-interface CheckoutRetryRecord {
+export interface CheckoutRetryRecord {
   orderId?: string;
   payment?: unknown;
   paymentFailed?: boolean;
   claim?: string;
 }
 
-type StoreOrderWithItems = Prisma.MarketplaceOrderGetPayload<{ include: { items: true } }>;
-type CheckoutStartPayment<P> = (order: StoreOrderWithItems) => Promise<P | null>;
-type CheckoutAnswer<P> = { order: StoreOrderWithItems; payment: P | null; replayed: boolean };
+export type StoreOrderWithItems = Prisma.MarketplaceOrderGetPayload<{ include: { items: true } }>;
+
+export type CheckoutStartPayment<P> = (order: StoreOrderWithItems) => Promise<P | null>;
+
+export type CheckoutAnswer<P> = { order: StoreOrderWithItems; payment: P | null; replayed: boolean };
 
 /**
  * V1-33 review: how long a retry waits for the call that holds the payment
  * step before it is answered 409 (Retry-After), in ms.
  */
 export const CHECKOUT_IN_FLIGHT_WAIT_MS = 2_500;
+
 /** V1-33 review: how often a waiting retry reads the slot again, in ms. */
-const CHECKOUT_IN_FLIGHT_POLL_MS = 100;
+export const CHECKOUT_IN_FLIGHT_POLL_MS = 100;
+
 /**
  * V1-33 review: a payment-step claim older than this belongs to a call that
  * died after its order committed (a crash, a killed worker); the next retry
  * takes it over and starts the session. Far longer than a provider call.
  */
-const CHECKOUT_PAYMENT_LEASE_MS = 60_000;
+export const CHECKOUT_PAYMENT_LEASE_MS = 60_000;
+
 /** V1-33 review: the Retry-After (seconds) a retry that found the payment step in flight is given. */
 export const CHECKOUT_IN_FLIGHT_RETRY_AFTER_S = 2;
 
@@ -224,7 +205,7 @@ const CONTACT_RESOLVE_ATTEMPTS = 3;
  * settlement whose (product, default warehouse) pair another business's stock
  * row holds, so no stock was taken for it (completeCheckout, providerSettlement).
  */
-interface StockHeldElsewhereLine {
+export interface StockHeldElsewhereLine {
   productId: string;
   name: string;
   quantity: number;
@@ -237,7 +218,7 @@ interface StockHeldElsewhereLine {
  * recorded and the order is kept; no stock is taken for that line and the
  * business is alerted once to restock or refund (tellStockShortfall).
  */
-interface StockShortfallLine {
+export interface StockShortfallLine {
   productId: string;
   name: string;
   quantity: number;
@@ -248,7 +229,7 @@ interface StockShortfallLine {
 /** The notification a business is told of such lines with (tellStockHeldElsewhere / tellStockShortfall). */
 export const STOCK_NOT_DECREMENTED_NOTIFICATION = 'store_order.stock_not_decremented';
 
-const PROVIDER_LABEL: Record<string, string> = { wipay: 'WiPay', stripe: 'Stripe', paypal: 'PayPal' };
+export const PROVIDER_LABEL: Record<string, string> = { wipay: 'WiPay', stripe: 'Stripe', paypal: 'PayPal' };
 
 /**
  * Trial-N review (G6PUB-SEC-2): an order nothing more is collected for:
@@ -262,15 +243,15 @@ export function isClosedStorefrontOrder(order: { status?: string | null; payment
   return status === 'CANCELLED' || status === 'REFUNDED' || (order.paymentStatus ?? '').trim().toUpperCase() === 'REFUNDED';
 }
 
-const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /** Prisma P2002: a unique index refused the write. */
-function isUniqueViolation(err: unknown): boolean {
+export function isUniqueViolation(err: unknown): boolean {
   return (err as { code?: string } | null)?.code === 'P2002';
 }
 
 /** JSON with sorted object keys, so the same checkout always hashes the same. */
-function canonicalJson(value: unknown): string {
+export function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
   if (value && typeof value === 'object') {
     const entries = Object.entries(value as Record<string, unknown>)
@@ -281,7 +262,7 @@ function canonicalJson(value: unknown): string {
   return JSON.stringify(value ?? null);
 }
 
-const sha256 = (material: string) => createHash('sha256').update(material, 'utf8').digest('hex');
+export const sha256 = (material: string) => createHash('sha256').update(material, 'utf8').digest('hex');
 
 /**
  * Trial-N review (G6PUB-SEC-1, D-46): why `actorId` may not record (or refund)
@@ -332,7 +313,7 @@ export async function memberMayRecordPayments(
  * excluded at the query boundary so Postgres never returns them; metadata is
  * then allowlist-sanitized via `redactOrderMetadataForFulfilment`.
  */
-const FULFILMENT_ORDER_SELECT = {
+export const FULFILMENT_ORDER_SELECT = {
   id: true,
   businessId: true,
   orderNumber: true,
@@ -594,88 +575,18 @@ export class StoreOrderService {
     @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
+  private _creationDelegate?: StoreOrderCreationDelegate;
+  private get creationDelegate(): StoreOrderCreationDelegate {
+    return (this._creationDelegate ??= new StoreOrderCreationDelegate(this as unknown as StoreOrderCreationHost));
+  }
+
+  private _managementDelegate?: StoreOrderManagementDelegate;
+  private get managementDelegate(): StoreOrderManagementDelegate {
+    return (this._managementDelegate ??= new StoreOrderManagementDelegate(this as unknown as StoreOrderManagementHost));
+  }
+
   async validateCart(items: { productId: string; quantity: number }[], businessId: string) {
-    if (!items || items.length === 0) {
-      throw new BadRequestException('Cart is empty');
-    }
-
-    const productIds = items.map((i) => i.productId);
-    const [products, listings] = await Promise.all([
-      this.prisma.client.product.findMany({
-        where: {
-          id: { in: productIds },
-          businessId,
-          deletedAt: null,
-          isActive: true,
-        },
-      }),
-      this.prisma.client.service.findMany({
-        where: {
-          businessId,
-          deletedAt: null,
-          sourceProductId: { in: productIds },
-        },
-        select: { sourceProductId: true },
-      }),
-    ]);
-
-    const productMap = new Map(products.map((p) => [p.id, p]));
-    const listedProductIds = new Set(
-      listings
-        .map((l) => l.sourceProductId)
-        .filter((id): id is string => typeof id === 'string' && id.length > 0),
-    );
-    const errors: string[] = [];
-    const unlistedProducts = new Map<string, string>();
-
-    for (const item of items) {
-      const product = productMap.get(item.productId);
-      if (!product) {
-        errors.push(`Product ${item.productId} not found or unavailable`);
-        continue;
-      }
-      if (!listedProductIds.has(product.id)) {
-        if (!unlistedProducts.has(product.id)) {
-          unlistedProducts.set(product.id, product.name);
-        }
-        continue;
-      }
-      if (item.quantity < 1) {
-        errors.push(`Invalid quantity for ${product.name}`);
-      }
-    }
-
-    // SWP-STORE-LISTING-SERVER (BUG-055, ruling storelisting): refuse checkout
-    // of any active product that is not listed in this business's store before
-    // any order, retry slot, or promo usage is written.
-    if (unlistedProducts.size > 0) {
-      throw new BadRequestException({
-        code: 'PRODUCT_NOT_IN_STORE',
-        message: [...unlistedProducts.values()].map((name) => `Product ${name} is not listed in this store`).join('; '),
-        productIds: [...unlistedProducts.keys()],
-      });
-    }
-
-    if (errors.length > 0) {
-      throw new BadRequestException(errors.join('; '));
-    }
-
-    return {
-      valid: true,
-      products: items.map((item) => {
-        const product = productMap.get(item.productId)!;
-        const unitPrice = Number(product.price);
-        return {
-          productId: product.id,
-          name: product.name,
-          sku: product.sku,
-          unitPrice,
-          quantity: item.quantity,
-          total: lineAmount(item.quantity, unitPrice),
-          currency: product.currency,
-        };
-      }),
-    };
+    return this.creationDelegate.validateCart(items, businessId);
   }
 
   async calculateOrderTotals(
@@ -684,74 +595,7 @@ export class StoreOrderService {
     promoCode?: string,
     shippingZoneId?: string,
   ) {
-    const validated = await this.validateCart(items, businessId);
-    const subtotal = sumMoney(validated.products.map((p) => p.total));
-    const currency = validated.products[0]?.currency ?? 'TTD';
-
-    const business = await this.prisma.client.business.findFirst({
-      where: { id: businessId, deletedAt: null },
-      select: { defaultTaxRate: true, currency: true },
-    });
-    if (!business) throw new NotFoundException('Business not found');
-
-    let discountAmount = 0;
-    let freeShipping = false;
-    let promoDetails: any = null;
-
-    if (promoCode) {
-      const promo = await this.promoCodeService.validate(businessId, promoCode, subtotal);
-      const promoValue = Number(promo.value);
-      const result = this.promoCodeService.apply({ type: promo.type, value: promoValue }, subtotal);
-      discountAmount = result.discount;
-      freeShipping = result.freeShipping;
-      promoDetails = {
-        id: promo.id,
-        code: promo.code,
-        type: promo.type,
-        value: promoValue,
-        discount: discountAmount,
-        freeShipping,
-      };
-    }
-
-    let shippingFee = 0;
-    let shippingDetails: any = null;
-    if (shippingZoneId && !freeShipping) {
-      const zone = await this.prisma.client.shippingZone.findFirst({
-        where: { id: shippingZoneId, businessId, isActive: true },
-      });
-      if (zone) {
-        shippingFee = Number(zone.baseFee);
-        if (zone.freeAbove !== null && subtotal >= zone.freeAbove) {
-          shippingFee = 0;
-        }
-        shippingDetails = {
-          zoneId: zone.id,
-          zoneName: zone.name,
-          fee: shippingFee,
-          estimatedDays: zone.estimatedDays,
-          carrier: zone.carrier,
-        };
-      }
-    }
-
-    const taxRate = business.defaultTaxRate ?? 0;
-    const taxableAmount = Math.max(0, subtractMoney(subtotal, discountAmount));
-    const taxAmount = percentOf(taxableAmount, taxRate);
-    const total = sumMoney([taxableAmount, taxAmount, shippingFee]);
-
-    return {
-      items: validated.products,
-      subtotal,
-      discountAmount,
-      taxRate,
-      taxAmount,
-      shippingFee,
-      total,
-      currency,
-      promo: promoDetails,
-      shipping: shippingDetails,
-    };
+    return this.creationDelegate.calculateOrderTotals(items, businessId, promoCode, shippingZoneId);
   }
 
   async createOrder(input: {
@@ -769,335 +613,7 @@ export class StoreOrderService {
     visitorId?: string | null;
     referralCode?: string | null;
   }, retryClaim?: { slot: string; requestHash: string; claim: string | null }) {
-    const totals = await this.calculateOrderTotals(
-      input.cartItems,
-      input.businessId,
-      input.promoCode,
-      input.shippingInfo?.zoneId,
-    );
-
-    // W11-STORE-CHECKOUT-METHOD-GATE (F-21): the method compared trimmed and
-    // upper-cased (normalizeStorefrontMethod): ' PAYPAL' on a TTD cart passed
-    // the checks below untrimmed and was refused by createStorePayment only
-    // after the order, its retry slot and its promo use had committed. Unknown
-    // methods are not refused here: only the public checkout (SiteController.
-    // publicCheckout) starts a provider session and refuses them, and direct
-    // callers place orders under their own method names.
-    const method = normalizeStorefrontMethod(input.paymentMethod);
-
-    // D-69 (trial-N recheck G6PUB-RC1-1): WiPay takes TTD only. A WiPay
-    // checkout of an order in another currency is refused here, before the
-    // order is written and its promo use counted. createStorePayment refuses
-    // it too, but only after the order had committed, so every such checkout
-    // left an UNPAID order behind.
-    if (method === 'WIPAY' && !wipayTakesCurrency(totals.currency)) {
-      throw new BadRequestException(
-        `WiPay takes ${WIPAY_CURRENCY} only: this order is in ${(totals.currency ?? '').toUpperCase() || 'no currency'}`,
-      );
-    }
-
-    // W10-PAYPAL-CURRENCY review (SEC-W10PPC-1; owner ruling D-106): a PayPal
-    // checkout of an order in a currency PayPal does not support (TTD, JMD,
-    // BBD, GYD, XCD, ...) is refused here, before the order is written and its
-    // promo use counted, as WiPay's above. createStorePayment refuses it too,
-    // but only after the order had committed, so every attempt (and every
-    // retry) left another UNPAID order and used up a limited promo code. Same
-    // 400 body as createStorePayment's (paypalCurrencyRefusal).
-    if (method === 'PAYPAL' && !paypalTakesCurrency(totals.currency)) {
-      throw new BadRequestException(paypalCurrencyRefusal(totals.currency, 'order'));
-    }
-
-    // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-18, D-388): CASH and MANUAL only where Settings >
-    // Getting paid offers cash, BANK_TRANSFER only where it offers bank transfer (offlineMethodRefusal, the shared
-    // reading the storefront gateway list lists them by). They were taken from anyone, whatever the owner set.
-    // Refused here, before the order, its retry slot or its promo use is written. A business that never saved
-    // Getting paid is offered cash (owner question OQ-JRN-03, recommended default).
-    if (isOfflineCheckoutMethod(method)) {
-      const business = await this.prisma.client.business.findUnique({
-        where: { id: input.businessId },
-        select: { metaData: true },
-      });
-      const refused = offlineMethodRefusal(business?.metaData, method);
-      if (refused) throw new BadRequestException(refused);
-    }
-
-    // CHECKOUT-GETTING-PAID review repair (CGP CR-2; owner question OQ-JRN-03, recommended default): every method
-    // off, an order cannot be placed. A checkout naming no method for a business offering nothing for this order's
-    // currency (anyCheckoutMethodOffered: the storefront gateway list's reading) is refused here, before the order,
-    // its retry slot or its promo use is written. The web never sends it (checkout-flow.tsx); a direct POST did, and
-    // its order could not be paid. A named method is checked by its own rule (above and below).
-    if (method === null) {
-      const business = await this.prisma.client.business.findUnique({
-        where: { id: input.businessId },
-        select: { metaData: true },
-      });
-      if (!anyCheckoutMethodOffered(business?.metaData, totals.currency)) {
-        throw new BadRequestException(nothingOfferedRefusal('order'));
-      }
-    }
-
-    if (method === 'WIPAY' || method === 'PAYPAL' || method === 'STRIPE') {
-      // The business settings, read once for the provider the checkout names.
-      const business = await this.prisma.client.business.findUnique({
-        where: { id: input.businessId },
-        select: { metaData: true },
-      });
-      const meta = business?.metaData;
-      if (method === 'WIPAY') {
-        // G6PUB-R3-STORE-ORDER-DOORS (recheck G6PUB-RC2-4): nor for a business
-        // with no WiPay merchant pair (the one rule the gateway list and the
-        // checkouts read, resolveWipayMerchant). createStorePayment refused it
-        // too, but only after the order and its promo use had committed, so every
-        // attempt (and every retry) left another UNPAID order.
-        // W10-WIPAY-KEY (D-105): the pair is the business's own; a store with no
-        // WiPay key of its own (it used to check out into the platform's account)
-        // is refused with code WIPAY_KEY_REQUIRED, before anything is written.
-        const merchant = resolveWipayMerchant(meta);
-        if (!wipayMerchantComplete(merchant)) {
-          const message = 'WiPay is not configured for this business: choose another payment method';
-          throw new BadRequestException(merchant.apiKey ? message : { code: WIPAY_KEY_REQUIRED, message });
-        }
-      }
-      // W11-STORE-CHECKOUT-METHOD-GATE (F-21; D-106: the payer sees which
-      // methods can pay it): PayPal and Stripe only where the storefront's
-      // gateway list offers them (getStorefrontGateways reads the same
-      // storePaypalCredentials / storeStripeCredentials). A store with no PayPal
-      // was a 500 from createStorePayment, and one with no Stripe a 400, both
-      // after the order and its promo use had committed.
-      // W11-STORE-OWN-PAYMENT-KEYS (owner ruling D-138): the store's own
-      // complete set only (PayPal: client id and secret; Stripe: publishable
-      // key, secret key and webhook secret, in its settings). The platform's
-      // PayPal / Stripe env never stands in for a store, and a store's key is
-      // never completed by a platform key: refused here before anything is
-      // written, as createStorePayment refuses it.
-      if (method === 'PAYPAL' && !storePaypalCredentials(meta)) {
-        throw new BadRequestException(storefrontMethodNotOffered('PAYPAL'));
-      }
-      if (method === 'STRIPE' && !storeStripeCredentials(meta)) {
-        throw new BadRequestException(storefrontMethodNotOffered('STRIPE'));
-      }
-    }
-
-    const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-
-    const orderData = {
-      businessId: input.businessId,
-      orderNumber,
-      status: 'PENDING',
-      type: 'STOREFRONT',
-      customerName: input.customerInfo.name,
-      customerEmail: input.customerInfo.email ?? null,
-      customerPhone: input.customerInfo.phone ?? null,
-      customerCountry: input.customerInfo.country ?? null,
-      shippingAddress: input.shippingInfo?.address ?? undefined,
-      subtotal: totals.subtotal,
-      shippingFee: totals.shippingFee,
-      taxAmount: totals.taxAmount,
-      discountAmount: totals.discountAmount,
-      total: totals.total,
-      currency: totals.currency,
-      paymentMethod: input.paymentMethod ?? null,
-      paymentStatus: input.paymentMethod === 'CASH' ? 'PENDING' : 'UNPAID',
-      promoCodeId: totals.promo?.id ?? null,
-      notes: input.notes ?? null,
-      metadata: {
-        taxRate: totals.taxRate,
-        promoCode: totals.promo?.code ?? null,
-        shipping: totals.shipping,
-        referralCode: input.referralCode ?? null,
-        visitorId: input.visitorId ?? null,
-        storefrontSlug: input.storefrontSlug ?? null,
-      },
-      items: {
-        create: totals.items.map((item) => ({
-          productId: item.productId,
-          name: item.name,
-          sku: item.sku ?? null,
-          quantity: item.quantity,
-          unitPrice: item.unitPrice,
-          total: item.total,
-          currency: item.currency,
-        })),
-      },
-    };
-
-    // SWP-STORE-OVERSELL (BUG-017): aggregate requested quantities per product
-    // across cart lines and identify tracked non-backorder products so oversell
-    // is refused BEFORE any order, idempotency slot, promo increment, or event
-    // is written. Uses ownStockRows(businessId) + active own warehouses only.
-    const requestedByProduct = new Map<string, { qty: number; name: string }>();
-    for (const item of totals.items) {
-      const existing = requestedByProduct.get(item.productId);
-      if (existing) {
-        existing.qty += item.quantity;
-      } else {
-        requestedByProduct.set(item.productId, { qty: item.quantity, name: item.name });
-      }
-    }
-    const cartProductIds = [...requestedByProduct.keys()];
-    const cartProducts = cartProductIds.length > 0
-      ? await this.prisma.client.product.findMany({
-          where: { id: { in: cartProductIds }, businessId: input.businessId },
-          select: {
-            id: true,
-            name: true,
-            inventoryMode: true,
-            outOfStockBehavior: true,
-            _count: { select: { inventoryStocks: { where: ownStockRows(input.businessId) } } },
-          },
-        })
-      : [];
-    const productNameById = new Map(cartProducts.map((p) => [p.id, p.name]));
-    const trackedCheckedIds = cartProducts
-      .filter(
-        (p) =>
-          resolveInventoryMode(p.inventoryMode, p._count.inventoryStocks > 0) === 'tracked' &&
-          (p.outOfStockBehavior ?? 'hide') !== 'allow_backorder',
-      )
-      .map((p) => p.id);
-
-    // V1-33: with a retry slot, the order and its idempotency_keys row commit
-    // together. A concurrent checkout holding the same slot blocks on the
-    // unique index and then fails with P2002, rolling its order back; the
-    // caller (createOrderOnce) answers it with the order that won. Nothing
-    // below (promo usage, events, CRM) runs for the loser. A checkout that
-    // needs a payment session commits its row 'pending' under this call's
-    // claim (the payment step is this call's); one that needs none commits it
-    // 'completed' with no session (V1-33 review, V33-CR-1).
-    const order =
-      retryClaim || trackedCheckedIds.length > 0 || Boolean(totals.promo?.id)
-        ? await this.prisma.client.$transaction(async (tx) => {
-            if (trackedCheckedIds.length > 0) {
-              await lockStockRowsInOrder(tx, input.businessId, trackedCheckedIds);
-              const stockRows = await tx.inventoryStock.findMany({
-                where: {
-                  businessId: input.businessId,
-                  productId: { in: trackedCheckedIds },
-                  warehouse: { businessId: input.businessId, isActive: true },
-                },
-                select: { productId: true, quantity: true, reserved: true },
-              });
-              const availableByProduct = new Map<string, number>();
-              for (const row of stockRows) {
-                const avail = Math.max(0, row.quantity - row.reserved);
-                availableByProduct.set(row.productId, (availableByProduct.get(row.productId) ?? 0) + avail);
-              }
-              for (const productId of trackedCheckedIds) {
-                const available = availableByProduct.get(productId) ?? 0;
-                const reqEntry = requestedByProduct.get(productId)!;
-                if (available < reqEntry.qty) {
-                  const productName = productNameById.get(productId) || reqEntry.name || 'Product';
-                  throw new ConflictException({
-                    code: 'INSUFFICIENT_STOCK',
-                    message: `Cannot place order: insufficient stock for product "${productName}" (only ${available} available, requested ${reqEntry.qty}).`,
-                    available,
-                    requested: reqEntry.qty,
-                  });
-                }
-              }
-            }
-            if (totals.promo?.id) {
-              await this.promoCodeService.incrementUsage(totals.promo.id, input.businessId, tx);
-            }
-            const created = await tx.marketplaceOrder.create({ data: orderData, include: { items: true } });
-            if (retryClaim) {
-              const record: CheckoutRetryRecord = retryClaim.claim
-                ? { orderId: created.id, claim: retryClaim.claim }
-                : { orderId: created.id, payment: null };
-              await tx.idempotencyKey.create({
-                data: {
-                  businessId: input.businessId,
-                  idempotencyKey: retryClaim.slot,
-                  status: retryClaim.claim ? 'pending' : 'completed',
-                  requestHash: retryClaim.requestHash,
-                  response: record as Prisma.InputJsonValue,
-                },
-              });
-            }
-            return created;
-          })
-        : await this.prisma.client.marketplaceOrder.create({ data: orderData, include: { items: true } });
-
-    const serializedOrder = this.serializeOrder(order);
-
-    this.events.emit('store_order.created', { order: serializedOrder, businessId: input.businessId });
-
-    try {
-      const sourceDetail = input.storefrontSlug
-        ? `storefront:${input.storefrontSlug}`
-        : `order:${order.orderNumber}`;
-      const nameParts = (input.customerInfo.name ?? '').trim().split(/\s+/);
-      // When we have a visitorId, route through upsertStorefrontContact so
-      // first-touch attribution (firstSource / utmMedium / utmCampaign /
-      // firstReferrer / firstLandingPath) is enriched onto the Contact.
-      const contact = input.visitorId
-        ? await this.publicEvents.upsertStorefrontContact({
-            businessId: input.businessId,
-            sourceDetail,
-            referralCode: input.referralCode ?? null,
-            visitorId: input.visitorId,
-            identity: {
-              firstName: nameParts[0] ?? null,
-              lastName: nameParts.length > 1 ? nameParts.slice(1).join(' ') : null,
-              email: input.customerInfo.email ?? null,
-              phone: input.customerInfo.phone ?? null,
-            },
-          })
-        : await this.crm.findOrCreateContact(input.businessId, {
-            firstName: nameParts[0] ?? null,
-            lastName: nameParts.length > 1 ? nameParts.slice(1).join(' ') : null,
-            email: input.customerInfo.email ?? null,
-            phone: input.customerInfo.phone ?? null,
-            source: 'storefront',
-            sourceDetail,
-            ...(input.referralCode ? { custom: { referralCode: input.referralCode } } : {}),
-          });
-      if (contact?.id) {
-        if (input.visitorId) {
-          await this.publicEvents.backstitchVisitor({
-            businessId: input.businessId,
-            visitorId: input.visitorId,
-            contactId: contact.id,
-            sourceDetail,
-          }).catch(() => undefined);
-        }
-        const baseData = {
-          orderId: order.id,
-          orderNumber: order.orderNumber,
-          total: Number(order.total),
-          currency: order.currency,
-          itemCount: order.items.length,
-          referralCode: input.referralCode ?? null,
-        };
-        await this.publicEvents.logStorefrontEvent({
-          businessId: input.businessId,
-          contactId: contact.id,
-          type: 'checkout.started',
-          sourceDetail,
-          data: baseData,
-        });
-        await this.publicEvents.logStorefrontEvent({
-          businessId: input.businessId,
-          contactId: contact.id,
-          type: 'store_order.created',
-          sourceDetail,
-          data: baseData,
-        });
-        if (order.paymentStatus === 'PAID') {
-          await this.publicEvents.logStorefrontEvent({
-            businessId: input.businessId,
-            contactId: contact.id,
-            type: 'payment.completed',
-            sourceDetail,
-            data: baseData,
-          });
-        }
-      }
-    } catch (err: any) {
-      this.logger.warn(`[store-order] CRM hook failed: ${(err as Error).message}`);
-    }
-
-    return serializedOrder;
+    return this.creationDelegate.createOrder(input, retryClaim);
   }
 
   private serializeOrder<T extends Record<string, any>>(order: T): T {
@@ -1153,43 +669,7 @@ export class StoreOrderService {
     idempotencyKey: string,
     startPayment: CheckoutStartPayment<P> | null,
   ): Promise<CheckoutAnswer<P>> {
-    const slot = `storefront_checkout:${input.storefrontSlug ?? ''}:${sha256(idempotencyKey)}`;
-    const requestHash = sha256(
-      canonicalJson({
-        items: input.cartItems,
-        customer: input.customerInfo,
-        promoCode: input.promoCode ?? null,
-        shipping: input.shippingInfo ?? null,
-        paymentMethod: input.paymentMethod ?? null,
-        notes: input.notes ?? null,
-      }),
-    );
-
-    const prior = await this.checkoutReplay(input.businessId, slot, requestHash, startPayment);
-    if (prior) return prior;
-
-    // This call's claim on the payment step, committed with the order (none
-    // when the method needs no session).
-    const claim = startPayment ? randomUUID() : null;
-    let order: StoreOrderWithItems;
-    try {
-      order = await this.createOrder(input, { slot, requestHash, claim });
-    } catch (err) {
-      // V1-33 review (V33-CR-1): the order may have committed before the
-      // failure (promo usage, a throwing store_order.created listener). Give
-      // the payment step up, so the next retry starts it now rather than after
-      // the lease. A no-op when nothing committed or the row is another call's.
-      if (claim) await this.releaseCheckoutClaim(input.businessId, slot, claim);
-      // A concurrent checkout with the same key committed first: answer with its order.
-      if (!isUniqueViolation(err)) throw err;
-      const winner = await this.checkoutReplay(input.businessId, slot, requestHash, startPayment);
-      if (winner) return winner;
-      throw err;
-    }
-    const payment = startPayment && claim
-      ? await this.startCheckoutPayment(input.businessId, slot, claim, order, startPayment)
-      : null;
-    return { order, payment, replayed: false };
+    return this.creationDelegate.createOrderOnce(input, idempotencyKey, startPayment);
   }
 
   /**
@@ -1205,45 +685,7 @@ export class StoreOrderService {
     requestHash: string,
     startPayment: CheckoutStartPayment<P> | null,
   ): Promise<CheckoutAnswer<P> | null> {
-    const deadline = Date.now() + CHECKOUT_IN_FLIGHT_WAIT_MS;
-    for (;;) {
-      const row = await this.prisma.client.idempotencyKey.findUnique({
-        where: { businessId_idempotencyKey: { businessId, idempotencyKey: slot } },
-      });
-      if (!row) return null;
-      if (row.requestHash !== requestHash) {
-        throw new ConflictException('This Idempotency-Key was already used for a different checkout; use a new key for a new order');
-      }
-      const record = (row.response ?? null) as unknown as CheckoutRetryRecord | null;
-      const inFlight = row.status === 'pending' && Date.now() - row.updatedAt.getTime() < CHECKOUT_PAYMENT_LEASE_MS;
-      if (!inFlight) {
-        const rawOrder = record?.orderId
-          ? await this.prisma.client.marketplaceOrder.findFirst({ where: { id: record.orderId, businessId }, include: { items: true } })
-          : null;
-        if (!rawOrder) {
-          throw new ConflictException('This Idempotency-Key was already used and its order no longer exists; use a new key');
-        }
-        const order = this.serializeOrder(rawOrder);
-        if (row.status === 'completed') {
-          return { order, payment: (record?.payment ?? null) as P | null, replayed: true };
-        }
-        // No session was handed out: the step threw (failed), or the call that
-        // held it died after its order committed (pending, lease expired).
-        const settled = order.paymentStatus === 'PAID' || isClosedStorefrontOrder(order);
-        if (settled || !startPayment) return { order, payment: null, replayed: true };
-        const claim = await this.claimCheckoutPayment(businessId, slot, row, order.id);
-        if (claim) {
-          const payment = await this.startCheckoutPayment(businessId, slot, claim, order, startPayment);
-          return { order, payment, replayed: true };
-        }
-        // Another retry claimed the step first: wait for its session below.
-      }
-
-      // Another call is starting the payment session. Answer with it once it
-      // exists; never with the order alone, as if no session were coming.
-      if (Date.now() >= deadline) throw new CheckoutInFlightException();
-      await sleep(CHECKOUT_IN_FLIGHT_POLL_MS);
-    }
+    return this.creationDelegate.checkoutReplay(businessId, slot, requestHash, startPayment);
   }
 
   /**
@@ -1356,36 +798,7 @@ export class StoreOrderService {
   }
 
   async getPublicOrder(orderId: string, email: string) {
-    // V1-AR-ACCESS-1 (D-373): the route is unauthenticated and keyed by the order id and the customer's email
-    // together; a missing, empty or non-string email answers the same 404 an unknown order does, before any read.
-    if (typeof email !== 'string' || email.trim() === '') {
-      throw new NotFoundException('Order not found');
-    }
-    const order = await this.prisma.client.marketplaceOrder.findFirst({
-      where: { id: orderId, customerEmail: email },
-      include: { items: true },
-    });
-    if (!order) throw new NotFoundException('Order not found');
-
-    return {
-      id: order.id,
-      orderNumber: order.orderNumber,
-      status: order.status,
-      paymentStatus: order.paymentStatus,
-      subtotal: Number(order.subtotal),
-      shippingFee: Number(order.shippingFee),
-      taxAmount: Number(order.taxAmount),
-      discountAmount: Number(order.discountAmount),
-      total: Number(order.total),
-      currency: order.currency,
-      items: order.items.map((item) => ({
-        name: item.name,
-        quantity: item.quantity,
-        unitPrice: Number(item.unitPrice),
-        total: Number(item.total),
-      })),
-      createdAt: order.createdAt,
-    };
+    return this.managementDelegate.getPublicOrder(orderId, email);
   }
 
   /**
@@ -1434,87 +847,7 @@ export class StoreOrderService {
     body?: Record<string, unknown> | null,
     actorId: string | null = null,
   ) {
-    const paymentFields = ['paymentStatus', 'paymentMethod', 'paymentRef'].filter((field) => body?.[field] !== undefined);
-    if (paymentFields.length > 0) {
-      throw new BadRequestException(
-        `An order's payment fields (${paymentFields.join(', ')}) are not written here: this route moves its fulfilment status only. ` +
-          'It is paid through its checkout (its payment provider, or POST .../orders/:orderId/complete-offline) and refunded with ' +
-          'POST .../orders/:orderId/refund',
-      );
-    }
-    const normalized = typeof status === 'string' ? status.trim().toUpperCase() : '';
-    if (!SITE_FULFILMENT_STATUSES.has(normalized)) {
-      throw new BadRequestException(
-        `An order's status here is one of ${[...SITE_FULFILMENT_STATUSES].join(', ')}. It is paid through its checkout ` +
-          '(its payment provider, or POST .../orders/:orderId/complete-offline) and refunded with POST .../orders/:orderId/refund',
-      );
-    }
-    const existing = await this.prisma.client.marketplaceOrder.findFirst({
-      where: { id: orderId, businessId },
-    });
-    if (!existing) throw new NotFoundException('Order not found');
-    if ((existing.type ?? '').toUpperCase() === 'QUICK_SALE') {
-      throw new BadRequestException(
-        'A quick sale is already completed at checkout and cannot change fulfilment status; refund it through the refund door instead',
-      );
-    }
-
-    let order;
-    if (normalized === 'CANCELLED') {
-      order = await this.cancelReleasingFulfilment(businessId, orderId);
-    } else {
-      // W1F-ORDER-TRANSITIONS (D-198 `orderstatus`, SEC-W11OCR-2): refuse backwards moves from SHIPPED, DELIVERED, or
-      // COMPLETED, and refuse reopening terminal CANCELLED/REFUNDED orders.
-      assertStatusEditTransition(existing.status, normalized);
-      // W1F-ORDER-TRANSITIONS (D-198, reverse race): compare-and-set on the status read above so a concurrent cancel,
-      // delivery, or ship is never overwritten by a stale status edit. Idempotent concurrent same-status PATCHes
-      // retry CAS against the committed same status when still permitted.
-      let { count } = await this.prisma.client.marketplaceOrder.updateMany({
-        where: { id: orderId, businessId, status: existing.status },
-        data: { status: normalized },
-      });
-      if (count === 0) {
-        const now = await this.prisma.client.marketplaceOrder.findFirst({
-          where: { id: orderId, businessId },
-          select: { status: true },
-        });
-        if (now && now.status === normalized && statusEditMayTransition(now.status, normalized)) {
-          const retry = await this.prisma.client.marketplaceOrder.updateMany({
-            where: { id: orderId, businessId, status: now.status },
-            data: { status: normalized },
-          });
-          count = retry.count;
-        }
-        if (count === 0) throw new ConflictException(ORDER_STATUS_CHANGED_DURING_EDIT);
-      }
-      order = await this.prisma.client.marketplaceOrder.findFirstOrThrow({
-        where: { id: orderId, businessId },
-        include: { items: true },
-      });
-    }
-
-    // CONFIRMED is the merchant's fulfilment status, not money (V1-18, CF-45).
-    // `store_order.paid` is emitted only by completeCheckout, after the
-    // invoice, the payment and its posting commit, and it carries that
-    // invoiceId. Mapping CONFIRMED to it told every paid listener that an
-    // UNPAID order had been paid.
-    const eventMap: Record<string, string> = {
-      CONFIRMED: 'store_order.confirmed',
-      SHIPPED: 'store_order.shipped',
-      DELIVERED: 'store_order.delivered',
-      CANCELLED: 'store_order.cancelled',
-    };
-
-    const serialized = this.serializeOrder(order);
-    const eventName = eventMap[normalized];
-    if (eventName) {
-      this.events.emit(eventName, { order: serialized, businessId: order.businessId });
-    }
-
-    // W11-SHIPPING-EXPENSE-ONCE (D-126): after the SHIPPED write has committed; store_order.shipped books nothing.
-    if (normalized === 'SHIPPED') await this.bookShippingExpenseOnce(businessId, orderId, actorId);
-
-    return serialized;
+    return this.managementDelegate.updateOrderStatus(orderId, status, businessId, body, actorId);
   }
 
   /**
@@ -1577,31 +910,7 @@ export class StoreOrderService {
     provider?: string,
     providerReference?: string,
   ) {
-    if (paymentStatus === 'PAID') {
-      // Route through completeCheckout so Invoice + Payment + stock decrement
-      // + RevenueAttribution all land in one transaction.
-      // W11-CHECKOUT-PAIR-SCOPE review (CPS-SEC-1): a provider settlement (the
-      // WiPay callback, the Stripe and PayPal webhooks): the provider has taken
-      // the money (completeCheckout, providerSettlement).
-      return this.completeCheckout({
-        orderId,
-        paymentRef,
-        providerReference,
-        provider: provider ?? 'unknown',
-        method: provider ?? 'unknown',
-        providerSettlement: true,
-      });
-    }
-
-    const order = await this.prisma.client.marketplaceOrder.update({
-      where: { id: orderId },
-      data: {
-        paymentStatus,
-        ...(paymentRef && { paymentRef }),
-      },
-      include: { items: true },
-    });
-    return this.serializeOrder(order);
+    return this.managementDelegate.updatePaymentStatus(orderId, paymentStatus, paymentRef, provider, providerReference);
   }
 
   /**
@@ -2441,38 +1750,7 @@ export class StoreOrderService {
     provider: string,
     lines: StockHeldElsewhereLine[],
   ): Promise<void> {
-    const label = PROVIDER_LABEL[provider] ?? provider;
-    this.logger.error(
-      `[store-order] order ${order.id} of business ${order.businessId} settled by ${provider} with no stock taken for ` +
-        `${lines.map((l) => `${l.productId} x${l.quantity}`).join(', ')} in warehouse ${warehouse.id}: the (product, warehouse) ` +
-        'stock row is another business\'s (D-137 planted row); repair it with the planted-row census, then adjust the stock',
-    );
-    try {
-      const named = lines.map((l) => `${l.name} x ${l.quantity}`).join(', ');
-      await this.prisma.client.notification.create({
-        data: {
-          businessId: order.businessId,
-          type: STOCK_NOT_DECREMENTED_NOTIFICATION,
-          title: 'Paid order: stock not taken',
-          body:
-            `Order ${order.orderNumber} was paid through ${label} and the payment is recorded, but no stock was taken ` +
-            `from ${warehouse.name} for ${named}: the stock row for ${lines.length === 1 ? 'that product' : 'those products'} ` +
-            'in that warehouse is held by another record. Ask an operator to repair it, then adjust your stock by hand.',
-          data: {
-            orderId: order.id,
-            orderNumber: order.orderNumber,
-            provider,
-            warehouseId: warehouse.id,
-            products: lines.map((l) => ({ productId: l.productId, quantity: l.quantity })),
-            reason: 'stock_row_held_elsewhere',
-          },
-        },
-      });
-    } catch (err: unknown) {
-      this.logger.error(
-        `[store-order] could not tell business ${order.businessId} of order ${order.id}'s stock not taken: ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
+    return this.managementDelegate.tellStockHeldElsewhere(order, warehouse, provider, lines);
   }
 
   /**
@@ -2489,49 +1767,7 @@ export class StoreOrderService {
     provider: string,
     lines: StockShortfallLine[],
   ): Promise<void> {
-    const label = PROVIDER_LABEL[provider] ?? provider;
-    this.logger.warn(
-      `[store-order] order ${order.id} of business ${order.businessId} settled by ${provider} with missing/insufficient stock for ` +
-        `${lines.map((l) => `${l.productId} (need ${l.quantity}, have ${l.available}, ${l.reason})`).join(', ')}: ` +
-        'payment recorded and order kept (D-199 paidnostock); business alerted to restock or refund',
-    );
-    try {
-      const named = lines
-        .map((l) => `${l.name} (ordered ${l.quantity}, available ${l.available})`)
-        .join(', ');
-      const reason = lines.every((l) => l.reason === lines[0].reason)
-        ? lines[0].reason
-        : 'insufficient_stock';
-      await this.prisma.client.notification.create({
-        data: {
-          businessId: order.businessId,
-          type: STOCK_NOT_DECREMENTED_NOTIFICATION,
-          title: 'Paid order out of stock — restock or refund',
-          body:
-            `Order ${order.orderNumber} was paid through ${label} and the payment is recorded, ` +
-            `but there was not enough stock to fulfil ${named}. ` +
-            'Please restock this item to fulfil the order or refund the customer.',
-          data: {
-            orderId: order.id,
-            orderNumber: order.orderNumber,
-            provider,
-            warehouseId: warehouse?.id ?? null,
-            products: lines.map((l) => ({
-              productId: l.productId,
-              quantity: l.quantity,
-              available: l.available,
-              reason: l.reason,
-            })),
-            reason,
-            action: 'restock_or_refund',
-          },
-        },
-      });
-    } catch (err: unknown) {
-      this.logger.error(
-        `[store-order] could not alert business ${order.businessId} of order ${order.id}'s stock shortfall: ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
+    return this.managementDelegate.tellStockShortfall(order, warehouse, provider, lines);
   }
 
   private buildOrderListWhere(
@@ -2543,24 +1779,7 @@ export class StoreOrderService {
       search?: string;
     },
   ) {
-    const where: any = { businessId };
-
-    if (filters?.status) {
-      where.status = filters.status;
-    }
-    if (filters?.dateFrom || filters?.dateTo) {
-      where.createdAt = {};
-      if (filters.dateFrom) where.createdAt.gte = new Date(filters.dateFrom);
-      if (filters.dateTo) where.createdAt.lte = new Date(filters.dateTo);
-    }
-    if (filters?.search) {
-      where.OR = [
-        { customerName: { contains: filters.search, mode: 'insensitive' } },
-        { customerEmail: { contains: filters.search, mode: 'insensitive' } },
-        { orderNumber: { contains: filters.search, mode: 'insensitive' } },
-      ];
-    }
-    return where;
+    return this.managementDelegate.buildOrderListWhere(businessId, filters);
   }
 
   /**
@@ -2581,29 +1800,7 @@ export class StoreOrderService {
       pageSize?: number;
     },
   ) {
-    if (readsRevenue) return this.listOrders(businessId, filters);
-
-    const page = Math.max(filters?.page ?? 1, 1);
-    const pageSize = Math.min(Math.max(filters?.pageSize ?? 20, 1), 100);
-    const where = this.buildOrderListWhere(businessId, filters);
-
-    const [rows, total] = await Promise.all([
-      this.prisma.client.marketplaceOrder.findMany({
-        where,
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-        select: FULFILMENT_ORDER_SELECT,
-        skip: (page - 1) * pageSize,
-        take: pageSize,
-      }),
-      this.prisma.client.marketplaceOrder.count({ where }),
-    ]);
-
-    const data = rows.map((row) => ({
-      ...row,
-      metadata: redactOrderMetadataForFulfilment(row.metadata),
-    }));
-
-    return { data, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return this.managementDelegate.listOrdersForReader(businessId, readsRevenue, filters);
   }
 
   async listOrders(
@@ -2617,22 +1814,7 @@ export class StoreOrderService {
       pageSize?: number;
     },
   ) {
-    const page = Math.max(filters?.page ?? 1, 1);
-    const pageSize = Math.min(Math.max(filters?.pageSize ?? 20, 1), 100);
-    const where = this.buildOrderListWhere(businessId, filters);
-
-    const [data, total] = await Promise.all([
-      this.prisma.client.marketplaceOrder.findMany({
-        where,
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-        include: { items: true },
-        skip: (page - 1) * pageSize,
-        take: pageSize,
-      }),
-      this.prisma.client.marketplaceOrder.count({ where }),
-    ]);
-
-    return { data: data.map((o) => this.serializeOrder(o)), total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return this.managementDelegate.listOrders(businessId, filters);
   }
 
   /**
@@ -2658,31 +1840,7 @@ export class StoreOrderService {
 
   /** The full order summary, money included: for a caller that has required revenue read (getOrderSummaryForReader). */
   async getOrderSummary(businessId: string) {
-    const [totalOrders, pendingOrders, confirmedOrders, shippedOrders, completedOrders, cancelledOrders, revenueResult] =
-      await Promise.all([
-        this.prisma.client.marketplaceOrder.count({ where: { businessId } }),
-        this.prisma.client.marketplaceOrder.count({ where: { businessId, status: 'PENDING' } }),
-        this.prisma.client.marketplaceOrder.count({ where: { businessId, status: 'CONFIRMED' } }),
-        this.prisma.client.marketplaceOrder.count({ where: { businessId, status: 'SHIPPED' } }),
-        this.prisma.client.marketplaceOrder.count({ where: { businessId, status: { in: ['COMPLETED', 'DELIVERED'] } } }),
-        this.prisma.client.marketplaceOrder.count({ where: { businessId, status: 'CANCELLED' } }),
-        this.prisma.client.marketplaceOrder.findMany({
-          where: { businessId, paymentStatus: 'PAID' },
-          select: { total: true },
-        }),
-      ]);
-
-    const totalRevenue = revenueResult.reduce((sum, o) => sum + Number(o.total), 0);
-
-    return {
-      totalOrders,
-      pendingOrders,
-      confirmedOrders,
-      shippedOrders,
-      completedOrders,
-      cancelledOrders,
-      totalRevenue,
-    };
+    return this.managementDelegate.getOrderSummary(businessId);
   }
 
   /**
