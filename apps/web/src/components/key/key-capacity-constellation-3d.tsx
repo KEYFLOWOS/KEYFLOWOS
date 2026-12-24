@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { CameraControls, Html, PerformanceMonitor } from "@react-three/drei";
-import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { CameraControls, PerformanceMonitor } from "@react-three/drei";
 import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
 import {
   ArrowLeft,
@@ -85,7 +84,7 @@ function EnergyConduitArc({
   }, [start, end, bowOut]);
 
   const tubeGeo = useMemo(
-    () => new THREE.TubeGeometry(curve, 36, highlighted ? 0.022 : 0.011, 8, false),
+    () => new THREE.TubeGeometry(curve, 18, highlighted ? 0.022 : 0.011, 6, false),
     [curve, highlighted],
   );
 
@@ -220,29 +219,6 @@ function DomainClusterNode({
             toneMapped={false}
           />
         </mesh>
-
-        {/* Crisp Glass Domain Label (anchored to stable external portal ref for React 19 safety) */}
-        <Html portal={portalRef as React.RefObject<HTMLElement>} position={[0, -0.58, 0]} center distanceFactor={11} zIndexRange={[10, 0]}>
-          <button
-            type="button"
-            onClick={() => {
-              fireSensory("rune");
-              onSelectDomain(domain.id);
-            }}
-            className={`pointer-events-auto whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide backdrop-blur-xl transition-all ${
-              isFocused
-                ? "border-white/40 bg-black/80 text-white shadow-lg"
-                : isDimmed
-                  ? "border-white/10 bg-black/45 text-white/45"
-                  : "border-white/20 bg-black/70 text-white/90 hover:border-white/40"
-            }`}
-            style={{
-              boxShadow: isFocused ? `0 0 18px -2px ${domain.color}` : undefined,
-            }}
-          >
-            {domain.label}
-          </button>
-        </Html>
       </group>
 
       {/* 3D Fibonacci Spherical Halo of Sub-Capacities (blooms when Domain is focused!) */}
@@ -273,7 +249,7 @@ function DomainClusterNode({
                   <meshBasicMaterial transparent opacity={0} depthWrite={false} />
                 </mesh>
                 <mesh scale={isSelected ? 1.35 : 1}>
-                  <sphereGeometry args={[0.13, 18, 18]} />
+                  <sphereGeometry args={[0.13, 14, 14]} />
                   <meshStandardMaterial
                     color="#fffbeb"
                     emissive={domain.color}
@@ -281,22 +257,6 @@ function DomainClusterNode({
                     toneMapped={false}
                   />
                 </mesh>
-                <Html portal={portalRef as React.RefObject<HTMLElement>} position={[0, -0.32, 0]} center distanceFactor={9.5} zIndexRange={[20, 0]}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      fireSensory("confirm");
-                      onSelectSub(sub);
-                    }}
-                    className={`pointer-events-auto whitespace-nowrap rounded-lg border px-2 py-0.5 text-[10px] font-medium backdrop-blur-xl transition-all ${
-                      isSelected
-                        ? "border-white/50 bg-[hsl(24_95%_53%/0.92)] text-white shadow-md"
-                        : "border-white/20 bg-black/80 text-white/90 hover:border-white/45"
-                    }`}
-                  >
-                    {sub.label}
-                  </button>
-                </Html>
               </group>
             </group>
           );
@@ -481,16 +441,7 @@ function ConstellationScene({
         );
       })}
 
-      {!degraded && (
-        <EffectComposer>
-          <Bloom
-            mipmapBlur
-            intensity={avatarConfig.stage.bloomIntensity}
-            luminanceThreshold={avatarConfig.stage.bloomThreshold}
-            luminanceSmoothing={0.25}
-          />
-        </EffectComposer>
-      )}
+      {/* Zero EffectComposer/Bloom on Constellation — native additive emissive colors on #000000 keep mobile GPU 60fps */}
     </group>
   );
 }
@@ -749,7 +700,7 @@ export function KeyCapacityConstellation3D({
                 className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
               />
               <Canvas
-                dpr={degraded ? 1 : [1, 2]}
+                dpr={degraded ? 1 : [1, 1.25]}
                 camera={{ position: [0, 2.4, 11.2], fov: 46 }}
                 gl={{ alpha: true, antialias: !degraded, powerPreference: "high-performance" }}
               >

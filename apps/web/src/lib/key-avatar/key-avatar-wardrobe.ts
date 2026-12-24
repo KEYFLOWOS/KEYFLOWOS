@@ -26,8 +26,10 @@ export type WardrobeSlotId =
 export type CoreVariantId =
   | "none"
   | "revolved-keyhole-void"
+  | "dual-horizon-keyhole"
   | "sentient-brain-key"
   | "omniscient-eye"
+  | "luminous-companion"
   | "sculpted-keyhole"
   | "diamond-sigil-core"
   | "custom-glb-mesh";
@@ -35,6 +37,8 @@ export type CoreVariantId =
 export type LatticeVariantId =
   | "none"
   | "penteract-5d"
+  | "flower-of-life-19"
+  | "dna-double-helix"
   | "sri-meru-yantra"
   | "vector-equilibrium-64"
   | "metatron-platonic"
@@ -52,6 +56,8 @@ export type DomeVariantId =
   | "none"
   | "lotus-of-life-18"
   | "fullerene-tesseract-crystal"
+  | "diamond-crystal-sanctuary"
+  | "runic-halo-crown"
   | "seed-of-life-dome"
   | "celestial-halos"
   | "astrolabe-gimbals"
@@ -128,7 +134,9 @@ export const WARDROBE_SLOTS_REGISTRY: {
     variants: [
       { id: "sentient-brain-key", label: "Sentient Brain-Key", tagline: "3D neural hemispheres + Pineal Keyhole + obsidian-gold shaft" },
       { id: "revolved-keyhole-void", label: "3D Revolved Keyhole Void", tagline: "360° pitch-black event-horizon keyhole with razor Fresnel rim" },
+      { id: "dual-horizon-keyhole", label: "Dual-Horizon Singularity", tagline: "3D pitch-black keyhole + tilted gravitational lensing accretion ring" },
       { id: "omniscient-eye", label: "Omniscient 3D Eye", tagline: "Refractive spherical cornea, brand iris & recessed keyhole pupil" },
+      { id: "luminous-companion", label: "Luminous Companion Key", tagline: "Friendly sculpted key-head buddy with expressive glowing eyes & warm halo" },
       { id: "diamond-sigil-core", label: "Diamond Sigil Keyhole", tagline: "Glowing Solar-Amber keyhole framed in a 3D octahedron diamond" },
       { id: "sculpted-keyhole", label: "Sculpted Bevel Keyhole", tagline: "Crisp extruded obsidian keyhole with luminous ivory rim" },
       { id: "custom-glb-mesh", label: "Custom 3D Forge (.GLB)", tagline: "Your uploaded or KEY-forged .glb mesh wrapped in live shaders" },
@@ -143,6 +151,8 @@ export const WARDROBE_SLOTS_REGISTRY: {
     variants: [
       { id: "none", label: "None", tagline: "No inner lattice" },
       { id: "penteract-5d", label: "5D Hyper-Folding Penteract", tagline: "32-vertex, 80-edge 5D tesseract rotating across 4D/5D planes" },
+      { id: "flower-of-life-19", label: "19-Ring Flower of Life", tagline: "Sacred 19-circle interlocking hexagonal Flower of Life lattice" },
+      { id: "dna-double-helix", label: "Genome DNA Double Helix", tagline: "Counter-twisting brand helix strands with 16 instanced base-pair rungs" },
       { id: "sri-meru-yantra", label: "3D Sri Meru Yantra", tagline: "9 interlocking sacred triangular tiers + 8/16-petal lotus rings" },
       { id: "vector-equilibrium-64", label: "64-Tetrahedron Matrix", tagline: "Buckminster Fuller isotropic vector equilibrium cuboctahedron" },
       { id: "metatron-platonic", label: "Metatron's Cube & Platonics", tagline: "13-sphere Fruit of Life + nested Platonic wireframe solids" },
@@ -171,6 +181,8 @@ export const WARDROBE_SLOTS_REGISTRY: {
     variants: [
       { id: "lotus-of-life-18", label: "18-Meridian Lotus of Life", tagline: "Volumetric holographic 3D Lotus petals with golden shimmer" },
       { id: "fullerene-tesseract-crystal", label: "Fullerene 4D Crystal Cage", tagline: "90-edge C60 hexagonal/pentagonal counter-folding liquid-glass dome" },
+      { id: "diamond-crystal-sanctuary", label: "Diamond Crystal Sanctuary", tagline: "Faceted 3D octahedral liquid-glass & luminous-edge sanctuary" },
+      { id: "runic-halo-crown", label: "Sovereign Runic Halo Crown", tagline: "Floating dual golden-teal crown rings + 8 cardinal diamond glyphs" },
       { id: "celestial-halos", label: "3 Celestial Golden Halos", tagline: "Gossamer golden-ratio tilted halo rings in deep space" },
       { id: "astrolabe-gimbals", label: "Celestial Astrolabe Gimbals", tagline: "Graduated 48-tick astrolabe ring + counter-rotating 3D gimbals" },
       { id: "diamond-seal-rings", label: "KEYFLOWOS Seal Rings", tagline: "Teal orbital ring + 16 Solar-Amber dashes + 4 cardinal nodes" },

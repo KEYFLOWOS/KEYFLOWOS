@@ -328,6 +328,89 @@ function CoreDiamondSigil({
   );
 }
 
+function CoreLuminousCompanion({
+  palette,
+  speed,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: {
+  palette: KeyAvatarPaletteConfig;
+  speed: number;
+  audioEnergyRef: React.MutableRefObject<number>;
+  hot: boolean;
+  onClickPortal: () => void;
+  onHoverPortal: (h: boolean) => void;
+}) {
+  const bodyRef = useRef<THREE.Group | null>(null);
+  const leftEyeRef = useRef<THREE.Mesh | null>(null);
+  const rightEyeRef = useRef<THREE.Mesh | null>(null);
+
+  useFrame((clockState) => {
+    const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime() * speed;
+    const audio = audioEnergyRef.current;
+    if (bodyRef.current) {
+      bodyRef.current.position.y = Math.sin(t * 1.6) * 0.04;
+      bodyRef.current.rotation.y = Math.sin(t * 0.55) * 0.16;
+    }
+    // Periodic friendly blink every ~4.2s
+    const cycle = (t % 4.2) / 4.2;
+    const blinkScaleY = cycle > 0.94 ? 0.14 : 1.0 + audio * 0.22;
+    if (leftEyeRef.current) leftEyeRef.current.scale.set(1, blinkScaleY, 1);
+    if (rightEyeRef.current) rightEyeRef.current.scale.set(1, blinkScaleY, 1);
+  });
+
+  return (
+    <group
+      ref={bodyRef}
+      scale={hot ? 1.06 : 1.0}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        onHoverPortal(true);
+      }}
+      onPointerOut={() => onHoverPortal(false)}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClickPortal();
+      }}
+    >
+      {/* Rounded friendly key-head body (obsidian ceramic + warm golden collar) */}
+      <mesh position={[0, 0.24, 0]}>
+        <sphereGeometry args={[0.56, 36, 36]} />
+        <meshStandardMaterial color="#141720" metalness={0.55} roughness={0.22} />
+      </mesh>
+      {/* Glowing expressive companion eyes */}
+      <mesh ref={leftEyeRef} position={[-0.18, 0.28, 0.49]}>
+        <sphereGeometry args={[0.078, 16, 16]} />
+        <meshBasicMaterial color={palette.secondary} toneMapped={false} />
+      </mesh>
+      <mesh ref={rightEyeRef} position={[0.18, 0.28, 0.49]}>
+        <sphereGeometry args={[0.078, 16, 16]} />
+        <meshBasicMaterial color={palette.secondary} toneMapped={false} />
+      </mesh>
+      {/* Subtle warm floating halo above head */}
+      <mesh position={[0, 0.92, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.36, 0.018, 10, 48]} />
+        <meshBasicMaterial color={palette.primary} toneMapped={false} />
+      </mesh>
+      {/* Cute rounded key-shaft & twin golden wards */}
+      <mesh position={[0, -0.52, 0]}>
+        <cylinderGeometry args={[0.14, 0.12, 0.84, 24]} />
+        <meshStandardMaterial color="#d4a038" emissive={palette.primary} emissiveIntensity={0.35} metalness={0.82} roughness={0.22} />
+      </mesh>
+      <mesh position={[0.2, -0.68, 0]}>
+        <boxGeometry args={[0.24, 0.1, 0.1]} />
+        <meshStandardMaterial color="#d4a038" emissive={palette.primary} emissiveIntensity={0.4} metalness={0.82} roughness={0.22} />
+      </mesh>
+      <mesh position={[0.16, -0.86, 0]}>
+        <boxGeometry args={[0.18, 0.09, 0.1]} />
+        <meshStandardMaterial color={palette.secondary} emissive={palette.secondary} emissiveIntensity={1.4} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
 function CoreSlotContent({
   variant,
   palette,
@@ -369,6 +452,38 @@ function CoreSlotContent({
           scale={1.0}
           hot={hot}
           taste={config.taste}
+          onClickPortal={onClickPortal}
+          onHoverPortal={onHoverPortal}
+        />
+      );
+    case "dual-horizon-keyhole":
+      return (
+        <group>
+          <RevolvedKeyholeCore
+            palette={palette}
+            scale={1.02}
+            hot={hot}
+            taste={config.taste}
+            onClickPortal={onClickPortal}
+            onHoverPortal={onHoverPortal}
+          />
+          <mesh rotation={[Math.PI / 2.35, 0.18, 0]}>
+            <torusGeometry args={[0.78, 0.016, 12, 96]} />
+            <meshBasicMaterial color={palette.core} transparent opacity={0.85} toneMapped={false} />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2.5, -0.22, 0]}>
+            <torusGeometry args={[0.92, 0.01, 10, 96]} />
+            <meshBasicMaterial color={palette.secondary} transparent opacity={0.65} toneMapped={false} />
+          </mesh>
+        </group>
+      );
+    case "luminous-companion":
+      return (
+        <CoreLuminousCompanion
+          palette={palette}
+          speed={speed}
+          audioEnergyRef={audioEnergyRef}
+          hot={hot}
           onClickPortal={onClickPortal}
           onHoverPortal={onHoverPortal}
         />
@@ -558,6 +673,61 @@ function LatticeSlotContent({
 
   if (variant === "penteract-5d") {
     return <LatticePenteract5D palette={palette} opacity={opacity} speed={speed} />;
+  }
+
+  if (variant === "flower-of-life-19") {
+    const r = 0.42;
+    const offsets: [number, number][] = [[0, 0]];
+    for (let i = 0; i < 6; i += 1) {
+      const a = (i * Math.PI) / 3;
+      offsets.push([Math.cos(a) * r, Math.sin(a) * r]);
+      offsets.push([Math.cos(a) * r * 2, Math.sin(a) * r * 2]);
+      const a2 = a + Math.PI / 6;
+      offsets.push([Math.cos(a2) * r * Math.sqrt(3), Math.sin(a2) * r * Math.sqrt(3)]);
+    }
+    return (
+      <group ref={spinRef}>
+        {offsets.map(([x, y], idx) => (
+          <mesh key={idx} position={[x, y, 0]}>
+            <torusGeometry args={[r, 0.006, 6, 42]} />
+            <meshBasicMaterial
+              color={idx === 0 ? palette.ivory : idx % 2 === 0 ? palette.primary : palette.secondary}
+              transparent
+              opacity={opacity * 0.8}
+              toneMapped={false}
+            />
+          </mesh>
+        ))}
+      </group>
+    );
+  }
+
+  if (variant === "dna-double-helix") {
+    const rungs = Array.from({ length: 14 }, (_, i) => {
+      const u = (i / 13) * 2 - 1;
+      const angle = u * Math.PI * 2.2;
+      return { y: u * 1.35, angle };
+    });
+    return (
+      <group ref={spinRef}>
+        {rungs.map((r, i) => (
+          <group key={i} position={[0, r.y, 0]} rotation={[0, r.angle, 0]}>
+            <mesh rotation={[0, 0, Math.PI / 2]}>
+              <cylinderGeometry args={[0.008, 0.008, 0.92, 6]} />
+              <meshBasicMaterial color={i % 2 === 0 ? palette.core : palette.secondary} transparent opacity={opacity * 0.72} toneMapped={false} />
+            </mesh>
+            <mesh position={[0.46, 0, 0]}>
+              <sphereGeometry args={[0.036, 10, 10]} />
+              <meshBasicMaterial color={palette.primary} transparent opacity={opacity} toneMapped={false} />
+            </mesh>
+            <mesh position={[-0.46, 0, 0]}>
+              <sphereGeometry args={[0.036, 10, 10]} />
+              <meshBasicMaterial color={palette.secondary} transparent opacity={opacity} toneMapped={false} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+    );
   }
 
   if (variant === "sri-meru-yantra") {
@@ -917,6 +1087,44 @@ function DomeSlotContent({
       <group ref={domeRef}>
         <mesh geometry={fullereneGeom} material={fullereneOuterMat} />
         <mesh geometry={fullereneGeom} scale={0.84} rotation={[0.35, 0.6, -0.25]} material={fullereneInnerMat} />
+      </group>
+    );
+  }
+
+  if (variant === "diamond-crystal-sanctuary") {
+    const alpha = Math.max(0.18, (1.25 - taste.domeTransparency * 0.65) * opacity);
+    return (
+      <group ref={domeRef}>
+        <mesh scale={[1.15, 1.48, 1.15]}>
+          <octahedronGeometry args={[1.26, 0]} />
+          <meshBasicMaterial color={palette.core} wireframe transparent opacity={alpha} toneMapped={false} />
+        </mesh>
+        <mesh scale={[0.92, 1.18, 0.92]} rotation={[0, Math.PI / 4, 0]}>
+          <octahedronGeometry args={[1.12, 0]} />
+          <meshBasicMaterial color={palette.secondary} wireframe transparent opacity={alpha * 0.75} toneMapped={false} />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (variant === "runic-halo-crown") {
+    const glyphs = Array.from({ length: 8 }, (_, i) => (i * Math.PI * 2) / 8);
+    return (
+      <group ref={domeRef} position={[0, 1.15, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.05, 0.012, 10, 84]} />
+          <meshBasicMaterial color={palette.core} transparent opacity={opacity * 0.9} toneMapped={false} />
+        </mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.14, 0]}>
+          <torusGeometry args={[0.84, 0.008, 8, 72]} />
+          <meshBasicMaterial color={palette.secondary} transparent opacity={opacity * 0.78} toneMapped={false} />
+        </mesh>
+        {glyphs.map((a, i) => (
+          <mesh key={i} position={[Math.cos(a) * 1.05, 0.06, Math.sin(a) * 1.05]}>
+            <octahedronGeometry args={[0.048, 0]} />
+            <meshBasicMaterial color={i % 2 === 0 ? palette.ivory : palette.primary} transparent opacity={opacity} toneMapped={false} />
+          </mesh>
+        ))}
       </group>
     );
   }
