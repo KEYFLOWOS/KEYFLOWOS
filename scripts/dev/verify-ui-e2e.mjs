@@ -29,14 +29,18 @@ const warnings = [];
 
 function attachListeners(page, label) {
   page.on("pageerror", (err) => {
-    errors.push(`[${label} PAGEERROR] ${err.message}\n${err.stack || ""}`);
+    const msg = `[${label} PAGEERROR] ${err.message}\n${err.stack || ""}`;
+    console.error(msg);
+    errors.push(msg);
   });
   page.on("console", (msg) => {
     if (msg.type() === "error") {
       const txt = msg.text();
       // Ignore expected 401 on unauthenticated /identity/me probe
       if (txt.includes("401") && txt.includes("identity")) return;
-      errors.push(`[${label} CONSOLE.ERROR] ${txt}`);
+      const line = `[${label} CONSOLE.ERROR] ${txt}`;
+      console.error(line);
+      errors.push(line);
     }
   });
 }
@@ -97,7 +101,8 @@ async function run() {
   console.log("1) Testing /key-studio (Wardrobe, All 6 Slots, All 3D Variants, Ask KEY, UI Builder)...");
   attachListeners(page, "key-studio");
   await page.goto(`${BASE_URL}/key-studio`, { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForTimeout(2000);
+  await page.locator("canvas").first().waitFor({ state: "visible", timeout: 20000 });
+  await page.waitForTimeout(1200);
 
   // Capture 0° front + 60° rotated orbit WebGL screenshots (SPF-04 visual proof)
   if (SHOT_DIR) {
@@ -201,6 +206,9 @@ async function run() {
     }
   }
 
+  // Close /key-studio tab cleanly (frees WebGL context & SSE socket) before testing /key-constellation
+  await page.close();
+
   // ── 2. VERIFY `/key-constellation` — CLICK 3D DOMAINS + 2D VIEW + NAVIGATION ──
   console.log("2) Testing /key-constellation (3D Domains + 2D View + Real Route Navigation)...");
   const page2 = await context.newPage();
@@ -234,6 +242,9 @@ async function run() {
   ]);
   const landedUrl = page2.url();
   console.log(`   Clicking "Invoicing & Quotes" navigated to: ${landedUrl}`);
+
+  // Close /key-constellation tab cleanly before testing Homepage
+  await page2.close();
 
   // ── 3. VERIFY `/` (Homepage) ──
   console.log("3) Testing / (Homepage)...");
