@@ -1,3 +1,4 @@
+import type { db as keyflowDb } from '@keyflow/db';
 import { isAccessLevel, isCanonicalModule, isTier4Scope, TIER4_GRANT_MIN_TIER } from './module-vocabulary';
 import { resolveMembershipApprovalTier } from './approval-tier';
 
@@ -97,16 +98,21 @@ export interface AuthorityInventoryOrgAssignmentRow {
   jobRole: { id: string; permissions: unknown } | null;
 }
 
-export interface AuthorityInventoryClient {
+export interface AuthorityInventoryClientLike {
   authorityGrant: { findMany(args: unknown): Promise<AuthorityInventoryGrantRow[]> };
   membership: { findMany(args: unknown): Promise<Array<Partial<AuthorityInventoryMembershipRow> & { id: string; role: string }>> };
   orgAssignment: { findMany(args: unknown): Promise<AuthorityInventoryOrgAssignmentRow[]> };
 }
 
+export type AuthorityInventoryClient = typeof keyflowDb | AuthorityInventoryClientLike;
+
 export class AuthorityInventoryService {
   private static readonly PAGE = 500;
+  private readonly db: AuthorityInventoryClientLike;
 
-  constructor(private readonly db: AuthorityInventoryClient) {}
+  constructor(db: AuthorityInventoryClient) {
+    this.db = db as unknown as AuthorityInventoryClientLike;
+  }
 
   /**
    * Which AuthorityGrant rows name a grantor the resolver can stand behind.
