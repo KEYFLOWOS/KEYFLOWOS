@@ -82,6 +82,7 @@ export interface KeyAvatarConstellationConfig {
 }
 
 export type KeyAvatarRenderStyle =
+  | "celestial-5d-majesty"
   | "omniscient-eye-keyhole"
   | "crystal-geodesic-rift"
   | "sigil-diamond-seal"
@@ -157,15 +158,15 @@ export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
 
 export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
   version: 1,
-  presetId: "omniscient-eye-keyhole",
-  renderStyle: "omniscient-eye-keyhole",
+  presetId: "celestial-5d-majesty",
+  renderStyle: "celestial-5d-majesty",
   useCustomPalette: true,
   palette: {
-    primary: "#ff7a1a",
+    primary: "#ff8c24",
     secondary: "#14e6cc",
-    core: "#ffe074",
-    ivory: "#fff8eb",
-    dome: "#ffb870",
+    core: "#ffe694",
+    ivory: "#fffbf0",
+    dome: "#ffd899",
   },
   singularity: {
     meltAmount: 0.68,
@@ -241,10 +242,20 @@ export interface KeyAvatarPreset {
 
 export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   {
+    id: "celestial-5d-majesty",
+    name: "Celestial 5D Majesty (Ephemeral)",
+    tagline: "Gossamer 5D Penteract hyper-folding in deep space · 3D revolved Keyhole · celestial halo rings · 160 twinkling star-motes",
+    config: DEFAULT_KEY_AVATAR_CONFIG,
+  },
+  {
     id: "omniscient-eye-keyhole",
     name: "Omniscient Eye-Keyhole (Living Iris)",
     tagline: "Pitch-black 3D Keyhole Pupil · gaze tracking · natural Vesica-Piscis blink · brand radial iris · 4D Tesseract crystal dome",
-    config: DEFAULT_KEY_AVATAR_CONFIG,
+    config: {
+      ...DEFAULT_KEY_AVATAR_CONFIG,
+      presetId: "omniscient-eye-keyhole",
+      renderStyle: "omniscient-eye-keyhole",
+    },
   },
   {
     id: "v1-pure-5d-rift",
@@ -424,7 +435,7 @@ export const KEY_AVATAR_PRESETS: readonly KeyAvatarPreset[] = [
   },
 ];
 
-const STORAGE_KEY = "kf.key-avatar-config.v5";
+const STORAGE_KEY = "kf.key-avatar-config.v6";
 const CHANGE_EVENT = "kf:key-avatar-config";
 
 let cachedRaw: string | null | undefined;
@@ -460,6 +471,7 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
         ? partial.presetId.slice(0, 64)
         : d.presetId,
     renderStyle:
+      partial.renderStyle === "celestial-5d-majesty" ||
       partial.renderStyle === "omniscient-eye-keyhole" ||
       partial.renderStyle === "crystal-geodesic-rift" ||
       partial.renderStyle === "sigil-diamond-seal" ||

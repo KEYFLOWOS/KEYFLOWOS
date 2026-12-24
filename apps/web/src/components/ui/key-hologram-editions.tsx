@@ -10,8 +10,14 @@ import type {
   KeyAvatarSingularityConfig,
 } from "@/lib/key-avatar/key-avatar-config";
 import {
+  PENTERACT_5D_BRIDGE_EDGES,
+  PENTERACT_INTERNAL_4CUBE_EDGES,
+  PENTERACT_VERTS,
   PHI,
   cuboctahedralSpherePositions,
+  fibonacciSphereOffsets,
+  projectVec5To3D,
+  rotateVec5,
 } from "@/lib/key-avatar/key-geometry-math";
 
 const UP_AXIS = new THREE.Vector3(0, 1, 0);
@@ -157,6 +163,7 @@ function LatticeStruts({
 
 export interface ExtendedEditionProps {
   style:
+    | "celestial-5d-majesty"
     | "omniscient-eye-keyhole"
     | "crystal-geodesic-rift"
     | "sigil-diamond-seal"
@@ -2264,10 +2271,398 @@ function OmniscientEyeKeyholeAssembly({
   );
 }
 
+/**
+ * Ephemeral Celestial Halo Filament Shader:
+ * Gossamer-thin shimmering starlight bands travelling along wide, serene celestial
+ * rings with pure deep-space negative space and subtle golden-teal aurora dispersion.
+ */
+function createCelestialHaloMaterial(
+  colorA: string,
+  colorB: string,
+  ivoryColor: string,
+  coronaIntensity: number,
+  phaseOffset: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uColorA: { value: new THREE.Color(colorA) },
+      uColorB: { value: new THREE.Color(colorB) },
+      uIvory: { value: new THREE.Color(ivoryColor) },
+      uCorona: { value: coronaIntensity },
+      uPhase: { value: phaseOffset },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      uniform float uPhase;
+      varying vec2 vUv;
+
+      void main() {
+        float t = uTime * (0.7 + uAudio * 0.9);
+        // Travelling starlight crests gliding majestically around the halo
+        float crest1 = pow(max(0.0, 0.5 + 0.5 * sin(vUv.x * 12.5663 - t * 1.8 + uPhase)), 7.0);
+        float crest2 = pow(max(0.0, 0.5 + 0.5 * cos(vUv.x * 6.28318 + t * 1.1 - uPhase)), 4.0);
+        float hue = clamp(0.5 + 0.5 * sin(vUv.x * 6.28318 + t * 0.45 + uPhase), 0.0, 1.0);
+        vec3 base = mix(uColorA, uColorB, hue);
+        vec3 col = mix(base, uIvory, clamp(crest1 * 0.82, 0.0, 0.92))
+          * (0.45 + crest1 * 1.45 + crest2 * 0.45)
+          * (0.68 + uCorona * 0.28);
+        float alpha = clamp(0.28 + crest1 * 0.65 + crest2 * 0.22, 0.0, 0.95);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Ephemeral Celestial Mist Veil Shader:
+ * Whisper-soft cosmic stardust aurora halo dissolving seamlessly into infinite #000000 space
+ * (alpha <= 0.22, zero hard globe rim).
+ */
+function createEphemeralCelestialMistMaterial(
+  palette: KeyAvatarPaletteConfig,
+  coronaIntensity: number,
+): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uAudio: { value: 0 },
+      uPrimary: { value: new THREE.Color(palette.primary) },
+      uSecondary: { value: new THREE.Color(palette.secondary) },
+      uCore: { value: new THREE.Color(palette.core) },
+      uIvory: { value: new THREE.Color(palette.ivory) },
+      uCorona: { value: coronaIntensity },
+    },
+    vertexShader: `
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        vLocalPos = position;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAudio;
+      uniform vec3 uPrimary;
+      uniform vec3 uSecondary;
+      uniform vec3 uCore;
+      uniform vec3 uIvory;
+      uniform float uCorona;
+      varying vec3 vLocalPos;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+
+      void main() {
+        vec3 d = normalize(vLocalPos + vec3(0.0001));
+        float az = atan(d.z, d.x);
+        float el = asin(clamp(d.y, -1.0, 1.0));
+        float t = uTime * (0.45 + uAudio * 0.5);
+
+        float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
+        // Bell-shaped volumetric mist: zero at silhouette edge (no glass globe!) & clear at center
+        float softMist = smoothstep(0.05, 0.45, ndv) * (1.0 - smoothstep(0.5, 0.96, ndv));
+        float shimmer = pow(max(0.0, 0.5 + 0.5 * sin(az * 4.0 + sin(el * 3.0 + t) * 1.4 - t * 0.9)), 2.5);
+        float hue = clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.4), 0.0, 1.0);
+        vec3 col = mix(uSecondary, uCore, hue) + uPrimary * (1.0 - hue) * 0.45;
+        col = mix(col, uIvory, shimmer * 0.35);
+
+        float alpha = clamp(softMist * (0.12 + shimmer * 0.16), 0.0, 0.24);
+        if (alpha < 0.003) discard;
+        gl_FragColor = vec4(col * (0.7 + uCorona * 0.25), alpha);
+      }
+    `,
+  });
+}
+
+/**
+ * Celestial 5D Majesty (Ephemeral Edition):
+ *  - Center: Vertically-revolved 3D pitch-black Keyhole Singularity with hairline starlight corona
+ *  - 5D Core: Real 32-vertex, 80-edge gossamer 5D Penteract hyper-folding through XW/YV/ZV/WV planes
+ *  - Majesty: 3 wide, serene golden-ratio celestial halo rings gliding with starlight crests
+ *  - Celestial Field: 160 twinkling stardust motes orbiting in Fibonacci harmonic shells + whisper-soft mist
+ */
+function Celestial5DMajestyAssembly({
+  palette,
+  sing,
+  explodeSpread,
+  explodeRef,
+  audioEnergyRef,
+  hot,
+  onClickPortal,
+  onHoverPortal,
+}: Omit<ExtendedEditionProps, "style">) {
+  const innerStrutsRef = useRef<THREE.InstancedMesh | null>(null);
+  const bridgeStrutsRef = useRef<THREE.InstancedMesh | null>(null);
+  const verticesRef = useRef<THREE.InstancedMesh | null>(null);
+  const halosGroupRef = useRef<THREE.Group | null>(null);
+  const starsInstRef = useRef<THREE.InstancedMesh | null>(null);
+  const mistRef = useRef<THREE.Mesh | null>(null);
+
+  const haloMatA = useMemo(
+    () => createCelestialHaloMaterial(palette.core, palette.primary, palette.ivory, sing.coronaIntensity, 0),
+    [palette.core, palette.primary, palette.ivory, sing.coronaIntensity],
+  );
+  const haloMatB = useMemo(
+    () => createCelestialHaloMaterial(palette.secondary, palette.core, palette.ivory, sing.coronaIntensity, 2.1),
+    [palette.secondary, palette.core, palette.ivory, sing.coronaIntensity],
+  );
+  const haloMatC = useMemo(
+    () => createCelestialHaloMaterial(palette.ivory, palette.secondary, palette.core, sing.coronaIntensity, 4.2),
+    [palette.ivory, palette.secondary, palette.core, sing.coronaIntensity],
+  );
+  const mistMat = useMemo(
+    () => createEphemeralCelestialMistMaterial(palette, sing.coronaIntensity),
+    [palette, sing.coronaIntensity],
+  );
+
+  // 160 celestial stardust motes distributed across 3 concentric Fibonacci shells
+  const starSeeds = useMemo(() => {
+    const shell1 = fibonacciSphereOffsets(48, 1.32);
+    const shell2 = fibonacciSphereOffsets(56, 1.72);
+    const shell3 = fibonacciSphereOffsets(56, 2.14);
+    return [...shell1, ...shell2, ...shell3].map(([x, y, z], idx) => ({
+      base: new THREE.Vector3(x, y, z),
+      phase: idx * PHI * 1.7,
+      speed: 0.04 + (idx % 5) * 0.014,
+      size: 0.008 + (idx % 4) * 0.0045,
+    }));
+  }, []);
+
+  const scratch = useMemo(
+    () => ({
+      pts: Array.from({ length: PENTERACT_VERTS.length }, () => new THREE.Vector3()),
+      dummy: new THREE.Object3D(),
+      mid: new THREE.Vector3(),
+      dir: new THREE.Vector3(),
+      quat: new THREE.Quaternion(),
+      starPos: new THREE.Vector3(),
+    }),
+    [],
+  );
+
+  useFrame((clockState) => {
+    const reduced = prefersReducedMotion();
+    const t = reduced ? 0.5 : clockState.clock.getElapsedTime();
+    const ex = explodeRef.current * explodeSpread;
+    const audio = audioEnergyRef.current;
+
+    // 1. Live 5D Penteract hyper-folding (32 vertices, 64 internal 4-cube edges, 16 5D-bridge edges)
+    const foldT = t * 0.26 * (1 + audio * 0.7);
+    const angles = {
+      xw: foldT,
+      yv: foldT * 0.78,
+      zv: foldT * 0.54,
+      wv: foldT * 0.62,
+    };
+    const pentScale = sing.lensingRadius * (0.94 + ex * 0.34 + audio * 0.08);
+    for (let i = 0; i < PENTERACT_VERTS.length; i += 1) {
+      const r5 = rotateVec5(PENTERACT_VERTS[i], angles);
+      const [px, py, pz] = projectVec5To3D(r5, pentScale);
+      scratch.pts[i].set(px, py, pz);
+    }
+
+    const writeEdges = (
+      mesh: THREE.InstancedMesh | null,
+      edges: readonly (readonly [number, number])[],
+      radius: number,
+    ) => {
+      if (!mesh) return;
+      for (let i = 0; i < edges.length; i += 1) {
+        const a = scratch.pts[edges[i][0]];
+        const b = scratch.pts[edges[i][1]];
+        scratch.mid.addVectors(a, b).multiplyScalar(0.5);
+        scratch.dir.subVectors(b, a);
+        const len = scratch.dir.length();
+        if (len < 1e-5) {
+          scratch.dummy.scale.set(0, 0, 0);
+        } else {
+          scratch.dir.divideScalar(len);
+          scratch.quat.setFromUnitVectors(UP_AXIS, scratch.dir);
+          scratch.dummy.position.copy(scratch.mid);
+          scratch.dummy.quaternion.copy(scratch.quat);
+          scratch.dummy.scale.set(radius, len, radius);
+        }
+        scratch.dummy.updateMatrix();
+        mesh.setMatrixAt(i, scratch.dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    };
+
+    writeEdges(innerStrutsRef.current, PENTERACT_INTERNAL_4CUBE_EDGES, 0.0044);
+    writeEdges(bridgeStrutsRef.current, PENTERACT_5D_BRIDGE_EDGES, 0.0036);
+
+    if (verticesRef.current) {
+      for (let i = 0; i < scratch.pts.length; i += 1) {
+        const twinkle = 0.75 + 0.45 * Math.sin(t * 2.4 + i * PHI);
+        scratch.dummy.position.copy(scratch.pts[i]);
+        scratch.dummy.rotation.set(0, 0, 0);
+        scratch.dummy.scale.setScalar(0.017 * twinkle * (1 + audio * 0.35));
+        scratch.dummy.updateMatrix();
+        verticesRef.current.setMatrixAt(i, scratch.dummy.matrix);
+      }
+      verticesRef.current.instanceMatrix.needsUpdate = true;
+    }
+
+    // 2. Majestic tilted celestial halo rings
+    if (halosGroupRef.current) {
+      halosGroupRef.current.rotation.y = t * 0.085;
+      halosGroupRef.current.rotation.z = Math.sin(t * 0.14) * 0.08;
+      halosGroupRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.42 + audio * 0.06));
+      halosGroupRef.current.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material instanceof THREE.ShaderMaterial) {
+          if (obj.material.uniforms.uTime) obj.material.uniforms.uTime.value = t;
+          if (obj.material.uniforms.uAudio) obj.material.uniforms.uAudio.value = audio;
+        }
+      });
+    }
+
+    // 3. 160 twinkling celestial stardust motes orbiting gracefully in 3D space
+    if (starsInstRef.current) {
+      const starSpread = sing.lensingRadius * (1 + ex * 0.52);
+      for (let i = 0; i < starSeeds.length; i += 1) {
+        const s = starSeeds[i];
+        const a = t * s.speed + s.phase;
+        const cosA = Math.cos(a);
+        const sinA = Math.sin(a);
+        scratch.starPos.set(
+          (s.base.x * cosA - s.base.z * sinA) * starSpread,
+          (s.base.y + Math.sin(t * 0.6 + s.phase) * 0.06) * starSpread,
+          (s.base.x * sinA + s.base.z * cosA) * starSpread,
+        );
+        const twinkle = 0.35 + 0.85 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.1 + s.phase), 3.0);
+        scratch.dummy.position.copy(scratch.starPos);
+        scratch.dummy.rotation.set(t * 0.4, s.phase, 0);
+        scratch.dummy.scale.setScalar(s.size * twinkle * (1 + audio * 0.45));
+        scratch.dummy.updateMatrix();
+        starsInstRef.current.setMatrixAt(i, scratch.dummy.matrix);
+      }
+      starsInstRef.current.instanceMatrix.needsUpdate = true;
+    }
+
+    // 4. Ephemeral celestial aurora mist
+    if (mistRef.current) {
+      mistRef.current.rotation.y = -t * 0.05;
+      mistRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.35));
+      const mat = mistRef.current.material;
+      if (mat instanceof THREE.ShaderMaterial) {
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uAudio.value = audio;
+      }
+    }
+  });
+
+  return (
+    <group>
+      {/* 1. SOVEREIGN 3D REVOLVED PITCH-BLACK KEYHOLE SINGULARITY */}
+      <RevolvedKeyholeCore
+        palette={palette}
+        scale={sing.lensingRadius * 0.94}
+        hot={hot}
+        onClickPortal={onClickPortal}
+        onHoverPortal={onHoverPortal}
+      />
+
+      {/* 2. GOSSAMER 5D PENTERACT (32 Star-Vertices · 64 4-Cube Filaments · 16 5D-Bridge Filaments) */}
+      <instancedMesh
+        ref={innerStrutsRef}
+        args={[undefined, undefined, PENTERACT_INTERNAL_4CUBE_EDGES.length]}
+      >
+        <cylinderGeometry args={[1, 1, 1, 6, 1]} />
+        <meshStandardMaterial
+          color={palette.core}
+          emissive={palette.primary}
+          emissiveIntensity={1.55}
+          transparent
+          opacity={0.62}
+          toneMapped={false}
+        />
+      </instancedMesh>
+      <instancedMesh
+        ref={bridgeStrutsRef}
+        args={[undefined, undefined, PENTERACT_5D_BRIDGE_EDGES.length]}
+      >
+        <cylinderGeometry args={[1, 1, 1, 6, 1]} />
+        <meshStandardMaterial
+          color={palette.secondary}
+          emissive={palette.secondary}
+          emissiveIntensity={1.75}
+          transparent
+          opacity={0.54}
+          toneMapped={false}
+        />
+      </instancedMesh>
+      <instancedMesh ref={verticesRef} args={[undefined, undefined, PENTERACT_VERTS.length]}>
+        <octahedronGeometry args={[1, 0]} />
+        <meshStandardMaterial
+          color={palette.ivory}
+          emissive={palette.ivory}
+          emissiveIntensity={2.6}
+          toneMapped={false}
+        />
+      </instancedMesh>
+
+      {/* 3. THREE MAJESTIC GOLDEN-RATIO CELESTIAL HALO RINGS */}
+      <group ref={halosGroupRef}>
+        <mesh rotation={[Math.PI / 2.6, 0.2, 0]} material={haloMatA}>
+          <torusGeometry args={[1.64, 0.006, 10, 144]} />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2.9, Math.PI / 3, 0.35]} material={haloMatB}>
+          <torusGeometry args={[1.82, 0.005, 10, 144]} />
+        </mesh>
+        <mesh rotation={[0.42, -Math.PI / 4, Math.PI / 5]} material={haloMatC}>
+          <torusGeometry args={[1.46, 0.0042, 10, 128]} />
+        </mesh>
+      </group>
+
+      {/* 4. 160 TWINKLING CELESTIAL STARDUST MOTES */}
+      <instancedMesh ref={starsInstRef} args={[undefined, undefined, starSeeds.length]}>
+        <octahedronGeometry args={[1, 0]} />
+        <meshStandardMaterial
+          color={palette.ivory}
+          emissive={palette.core}
+          emissiveIntensity={2.5}
+          toneMapped={false}
+        />
+      </instancedMesh>
+
+      {/* 5. WHISPER-SOFT EPHEMERAL CELESTIAL AURORA MIST */}
+      <mesh ref={mistRef} material={mistMat}>
+        <sphereGeometry args={[1.76, 48, 48]} />
+      </mesh>
+    </group>
+  );
+}
+
 export function isExtendedEditionStyle(
   style: KeyAvatarRenderStyle,
 ): style is ExtendedEditionProps["style"] {
   return (
+    style === "celestial-5d-majesty" ||
     style === "omniscient-eye-keyhole" ||
     style === "crystal-geodesic-rift" ||
     style === "sigil-diamond-seal" ||
@@ -2281,6 +2676,8 @@ export function isExtendedEditionStyle(
 
 export function KeyExtendedEditionAssembly(props: ExtendedEditionProps) {
   switch (props.style) {
+    case "celestial-5d-majesty":
+      return <Celestial5DMajestyAssembly {...props} />;
     case "omniscient-eye-keyhole":
       return <OmniscientEyeKeyholeAssembly {...props} />;
     case "crystal-geodesic-rift":
