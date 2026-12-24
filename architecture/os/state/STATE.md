@@ -33,16 +33,15 @@ timestamp.
 
 ## Tenant isolation partition
 
-**Stale by design, one row only:** `never_scope` below stays frozen at its
-2026-08-30 value (a `fixed`-direction ledger) pending human review in issue #71
-— `node scripts/os/ledger-sizes.mjs` on `origin/main@bb22edf05` reports
-`BUSINESS_ID_MODELS=346`, `ACKNOWLEDGED_UNSCOPED=0`, `NEVER_SCOPE=10`.
+Fully reconciled on `origin/main@bb22edf05` following owner ruling (2026-12-24,
+Issue #71 closed) approving `NEVER_SCOPE=10`: `346 + 0 + 10 = 356` tenant-bearing
+models partitioned cleanly with `0` acknowledged unscoped debt.
 
 | Set | Value | Prev | Command |
 |---|---:|---:|---|
 | Scoped (`BUSINESS_ID_MODELS`) | 346 | 326 | `node scripts/os/ledger-sizes.mjs` → `tenant.business_id_models` |
 | Acknowledged unscoped (debt) | 0 | 13 | → `tenant.acknowledged_unscoped` |
-| Never scope (deliberate) | **3** (frozen — actual 10, still open in #71) | 3 | → `tenant.never_scope` |
+| Never scope (deliberate, owner-approved #71) | 10 | 3 | → `tenant.never_scope` |
 
 ## Ledger cardinalities (monotonicity — see OS.md §Defense in depth)
 
@@ -55,7 +54,7 @@ human decision.
 | Ledger | Gate/source file | Direction | Value | Prev |
 |---|---|---|---:|---:|
 | tenant.acknowledged_unscoped | apps/server/src/core/prisma/tenant-model-list.spec.ts | shrink | 0 | 13 |
-| tenant.never_scope | apps/server/src/core/prisma/tenant-model-list.spec.ts | fixed | **3 (frozen — actual 10, #71 open)** | 3 |
+| tenant.never_scope | apps/server/src/core/prisma/tenant-model-list.spec.ts | fixed | 10 | 3 |
 | tenant.business_id_models | packages/db/src/client.ts | grow | 346 | 326 |
 | events.known_dead | apps/server/src/core/event-bus/event-wiring.spec.ts | shrink | 0 | 10 |
 | providers.unreachable | apps/server/src/core/config/unreachable-provider.spec.ts | shrink | 5 | 8 |
@@ -76,9 +75,9 @@ human decision.
 | hygiene.legacy_god_files | scripts/ci/god-file-ratchet.spec.mjs | shrink | 15 | 15 |
 
 2026-12-24 Living OS Heartbeat resurrection (`origin/main@bb22edf05`):
-- `auth.public_handlers` dropped from `219 → 117` (-102 handlers), fully resolving issue #72.
+- `auth.public_handlers` dropped from `219 → 117` (-102 handlers), resolving and closing issue #72.
+- `tenant.never_scope` ratified at `10` by explicit owner ruling (2026-12-24), resolving and closing issue #71 (`0` frozen ledgers remaining).
 - `tenant.acknowledged_unscoped` (`13 → 0`), `events.known_dead` (`10 → 0`), and `billing.unenforced_limits` (`19 → 0`) all reached `0`.
-- `tenant.never_scope` remains explicitly frozen at `3` (`actual 10`) pending owner decision on issue #71.
 - Freshness & monotonic regression checks are now enforced in CI by `scripts/os/os-heartbeat.mjs` (`.github/workflows/os-heartbeat.yml`).
 
 ## Generated artifacts freshness

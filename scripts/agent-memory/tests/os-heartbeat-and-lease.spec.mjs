@@ -46,7 +46,7 @@ describe('Living OS Heartbeat (scripts/os/os-heartbeat.mjs)', () => {
     });
     assert.equal(evalRes.ok, true);
     assert.equal(evalRes.monotonicity.regressions.length, 0);
-    assert.equal(evalRes.monotonicity.frozenTracked.length, 1);
+    assert.equal(evalRes.monotonicity.frozenTracked.length, 0);
   });
 
   it('NEGATIVE CONTROL: stale STATE.md (> 14d) fails closed', () => {
