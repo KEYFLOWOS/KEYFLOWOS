@@ -20,6 +20,7 @@ import {
   fetchSegmentSummary,
 } from "@/lib/client";
 import { PresenceAnalyticsWidget } from "./presence-analytics-widget";
+import { CrmRfmSegmentationPanel } from "./rfm-segmentation-panel";
 
 type SegmentCounts = { [key: string]: number };
 
@@ -262,6 +263,8 @@ export default function CrmDashboardPage() {
           </div>
         )}
       </SectionCard>
+
+      <CrmRfmSegmentationPanel contacts={topContacts} />
 
       <SectionCard
         title="Recent activity"
