@@ -31,26 +31,25 @@
 
 ---
 
-## Live Ground-Truth Snapshot (`origin/main@525e25376` vs. Live Prod `fe0e6a609`)
+## Live Ground-Truth Snapshot (`origin/main@bb22edf05`, 2026-12-24)
 
-Run `node scripts/ci/audit-enforcement-truth.mjs` to recompute live at any time.
+Run `node scripts/ci/audit-enforcement-truth.mjs` and `node scripts/os/os-heartbeat.mjs` to recompute live at any time.
 
-### 1. Living Constitution (`529` Clauses) — Real Live-Caller Truth
-- **Wired in Runtime Code (`apps/` or `packages/` with live callers):** `318`
-- **CI / Workflow / Static-Gate Enforced:** `26`
+### 1. Living Constitution (`563` Clauses) — Real Live-Caller Truth
+- **Wired in Runtime Code (`apps/` or `packages/` with live callers):** `312`
+- **CI / Workflow / Static-Gate Enforced:** `36` (`348` total `ENFORCED_IN_CODE`)
 - **Paper-Green / Registry-Only Runtime Files (`0` non-test callers):** `0` *(permanently locked at 0 by `rd-atlas-integrity.spec.mjs`)*
 - **Test/Fixture-Only `productionFiles` Citations:** `0` *(permanently locked at 0 by `rd-atlas-integrity.spec.mjs`)*
-- **Orchestration-Plane (`42`) · Deferred Post-V1 (`17`) · Process/Human/Superseded (`126`)**
+- **Orchestration-Plane (`57`) · Deferred Post-V1 (`17`) · Superseded (`14`) · Human/Policy (`20`) · Process (`107`)**
 
-### 2. Remaining Structural & Wiring Debt (Honest Open Gaps)
-- **Circular Module Dependency Cluster:** `module-dag-baseline.json` holds `maxSccSize=58`, `bidirectionalPairs=48`, `forwardRefCount=219` (active shatter in parallel Waves `5B/6/10A-10E/11A`: `#717, #722, #735-#739, #741`).
-- **Code & Schema Monoliths (`DM-01..DM-10`):** Baseline on `525e25376` has `98` server `>1,000L` (`22` `>2,000L`), `37` web `>1,000L` (`3` `>2,000L`), and `13,031L` `schema.prisma`. Waves **DM-01..DM-06** (`#740, #742, #743, #744, #745, #746`) shatter `9` zero-collision god files (`18,485L`), add the Twelve-Factor API/Worker bulkhead, and wire the shrink-only CI fitness ratchet. Waves **DM-07..DM-10** unlock automatically as prerequisite PRs in `architecture/DEMONOLITHIZATION-PLAN.json` merge to `main`.
-- **Direct `ModelGateway` Callers (`6`):** Irreducible wiring/census baseline (`ai.module.ts`, `ai-usage.service.ts`, `ai.controller.ts`, plus 3 static census files); `U05-R1` (`PR #655`) is **MERGED** on `main` (formal closure still awaits live-backend 18-journey `LIM-02` proof + independent reviewer sign-off).
-- **Tracked Stage 2 & R&D Modules:** **9/9 `[T4_WIRED]`** (`0` coded-but-unwired modules remaining after `#674` + `#688` merged!).
-- **R&D Atlas Queue:** `50/50` taxonomy divisions in `research-taxonomy.json` and `15/15` seed papers in `source-register.json` are still in `RESEARCH_QUEUE` / `RESEARCH_ONLY`; `20` Multi-Lens R&D items are tracked with `T0–T8` tiers in `MULTI-LENS-RD-CORPUS.json`.
-- **Legacy Docs Hygiene:** `docs/` contains historical roadmap/audit markdown files (e.g., `FREELANCER_HARDENING_ROADMAP.md`, `PRODUCTION_READINESS.md`); treat them as **historical archive**, never live state.
+### 2. Remaining Structural & Wiring Debt (Honest Open Gaps on `origin/main@bb22edf05`)
+- **Circular Module Dependency Cluster:** `module-dag-baseline.json` holds `maxSccSize=48`, `bidirectionalPairs=37`, `forwardRefCount=217` (`76` files / `177` ratcheted sites).
+- **Code & Schema Hygiene:** `80` server files `>1,000L` (`19` `>2,000L`, `15` legacy god-file ratchets), `21` web `>1,000L`, `13,105L` `schema.prisma` (`448` models), and `1,065` bare catches (`405` server + `660` web).
+- **Security & Supply Chain:** `0` Critical/High npm CVEs (`#1046` `domutils >=4.1.0` merged); `auth.public_handlers` slashed to `117` (down from `219`); `tenant.acknowledged_unscoped=0`; `events.known_dead=0`; `billing.unenforced_limits=0`. `RR-DB-CRYPTO-PROD-GUARD` remains held on owner `OQ-5`.
+- **Living OS & Multi-Agent Coordination:** `architecture/os/state/STATE.md` refreshed to `2026-12-24` and guarded by `scripts/os/os-heartbeat.mjs` (`.github/workflows/os-heartbeat.yml`). Pre-code multi-chat file leasing lives in `scripts/orchestration/file-lease.mjs` (`architecture/os/state/ACTIVE_FILE_LEASES.json`).
+- **Legacy Docs Hygiene:** `docs/` contains historical roadmap/audit markdown files; treat them as **historical archive**, never live state.
 
-### 3. Active Convergence Snapshot
-- **Merged on `origin/main`:** `U05-R1` (`#655`), Stage 3 Wave D (`#673–#676`), `KEY-GENESIS-001` (`#656–#671`), `Unkillable` (`#682–#686`), `wave4c` (`#681`), B08 + Symbol Anchors (`#688`), Runtime fixes & CI mirror (`#689, #690`), Dependabot zero-alerts (`#691`), Python pins (`#693`).
-- **Open De-Monolithization & Living Memory PRs (Antigravity lane):** Living Memory (`#718`), `DM-01` (`#740`), `DM-02` (`#742`), `DM-03` (`#743`), `DM-04` (`#744`), `DM-05` (`#745`), `DM-06` (`#746`).
-- **Production (`keyflowos.com`):** Still on `fe0e6a609` (Stage 1); `origin/main` awaits human-only deployment (`D-239`/`D-240`).
+### 3. Active Convergence Snapshot (Owner Approved 11-Arena + `IMMUNE-OS-01` Plan, 2026-12-24)
+- **Merged on `origin/main`:** `#1046` (`domutils` 0 High/Crit CVEs), `#1025` (`RD-DOSSIER-003` T6), `#1039` (`RR-OPENSOURCE-PROVIDER-SPLIT`), `#1036` (`FU-L-030`), `#1142`–`#1147` (strict typing).
+- **Active Wave 0 Operational Fixes & Rebased Fabric/Compute Queue:** `#1154` (EveningSweep 8 E2E 500s), `#1155` (`ORCH-02` GraphQL pagination), `#1156` (nightly `ci-cd.yml` secret scan range), `#1050`/`#1057` (`D2`/`H11` E2E), `#1054`/`#1055`/`#1058`/`#1059`/`#1062` (Federated Inference Fabric), `#1064`/`#1070` (`EVENT-ORCH-01/02`).
+- **Production (`keyflowos.com`):** Awaits human-only deployment gates (`D-239`/`D-240`, `DEPLOY-BY-APPROVAL-BOOTSTRAP`, `GATE-STAGING-RUN`, `GATE-PILOT-10`, `GATE-OWNER-TEST`, `OQ-5`).
