@@ -2,6 +2,26 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CustomOrderValidatorPanel } from "../custom-order-validator-panel";
 
+function fillValidAcousticOrder() {
+  const inputs: Array<[RegExp, string]> = [
+    [/Order Reference/i, "ORD-ITE-2026-001"],
+    [/Supplier ID/i, "SUP-ACOUSTIC-01"],
+    [/Side/i, "BILATERAL"],
+    [/Shell Style/i, "ITE"],
+    [/Vent Size/i, "1.4"],
+    [/Receiver Power Class/i, "MEDIUM-60"],
+    [/Shell Color Code/i, "BEIGE-02"],
+    [/3D Impression Scan ID/i, "SCAN-3D-98412"],
+    [/Warranty Months/i, "24"],
+    [/Quoted Unit Price/i, "145000"],
+    [/Technical \/ Clinical Sign-Off/i, "spec_actor_01"],
+    [/Commercial Sign-Off/i, "mgr_actor_02"],
+  ];
+  for (const [label, value] of inputs) {
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  }
+}
+
 describe("CustomOrderValidatorPanel", () => {
   it("starts collapsed by default to keep procurement uncluttered", () => {
     render(<CustomOrderValidatorPanel />);
@@ -12,7 +32,7 @@ describe("CustomOrderValidatorPanel", () => {
     expect(screen.queryByLabelText(/Industry Order Schema/i)).toBeNull();
   });
 
-  it("blocks incomplete orders, unlocks on valid sample + dual sign-off, and emits formatted spec", () => {
+  it("blocks incomplete orders, unlocks on complete user input + dual sign-off, and emits formatted spec", () => {
     const onApplySpec = vi.fn();
     render(<CustomOrderValidatorPanel onApplySpec={onApplySpec} />);
 
@@ -26,7 +46,7 @@ describe("CustomOrderValidatorPanel", () => {
     });
     expect(insertBtn).toBeDisabled();
 
-    fireEvent.click(screen.getByRole("button", { name: /Load Valid Sample/i }));
+    fillValidAcousticOrder();
 
     expect(screen.getByText(/Ready for supplier submission/i)).toBeTruthy();
     expect(insertBtn).not.toBeDisabled();
@@ -44,7 +64,7 @@ describe("CustomOrderValidatorPanel", () => {
     fireEvent.click(
       screen.getByRole("button", { name: /Custom-Order Spec & Dual-Approval Gate/i }),
     );
-    fireEvent.click(screen.getByRole("button", { name: /Load Valid Sample/i }));
+    fillValidAcousticOrder();
     expect(screen.getByText(/Ready for supplier submission/i)).toBeTruthy();
 
     const noteInput = screen.getByLabelText(/Order Note/i);
@@ -61,7 +81,7 @@ describe("CustomOrderValidatorPanel", () => {
 
     const schemaSelect = screen.getByLabelText(/Industry Order Schema/i);
     fireEvent.change(schemaSelect, { target: { value: "hvac_fabrication_order" } });
-    fireEvent.click(screen.getByRole("button", { name: /Load Valid Sample/i }));
-    expect(screen.getByText(/Ready for supplier submission/i)).toBeTruthy();
+    expect(screen.getByLabelText(/Design Airflow \(CFM\)/i)).toBeTruthy();
+    expect(screen.getByText(/Blocked \(7 fields, 2 approvals, 0 PHI flags\)/i)).toBeTruthy();
   });
 });

@@ -22,66 +22,6 @@ interface CustomOrderValidatorPanelProps {
   onApplySpec?: (summary: string) => void;
 }
 
-const SAMPLE_VALID_PAYLOADS: Readonly<Record<string, Record<string, string | boolean>>> = {
-  custom_acoustic_device: {
-    orderReference: "ORD-ITE-2026-001",
-    supplierId: "SUP-ACOUSTIC-01",
-    earSide: "BILATERAL",
-    shellStyle: "ITE",
-    ventSizeMm: "1.4",
-    receiverPowerClass: "MEDIUM-60",
-    colorCode: "BEIGE-02",
-    impressionScanId: "SCAN-3D-98412",
-    warrantyMonths: "24",
-    quotedUnitPriceCents: "145000",
-    clinicalSignoffActorId: "spec_actor_01",
-    commercialSignoffActorId: "mgr_actor_02",
-  },
-  hvac_fabrication_order: {
-    orderReference: "WO-HVAC-2026-104",
-    supplierId: "SUP-METAL-02",
-    siteAssetTag: "RTU-NORTH-04",
-    ductGauge: "20GA",
-    airflowCfm: "2400",
-    refrigerantClass: "R-454B",
-    quotedUnitPriceCents: "285000",
-    engineeringSignoffActorId: "eng_lead_01",
-    commercialSignoffActorId: "ops_mgr_02",
-  },
-  medical_supply_kit: {
-    orderReference: "PO-KIT-2026-088",
-    supplierId: "DIST-MED-07",
-    kitSkuCode: "KIT-STD-400",
-    quantityUnits: "25",
-    minShelfLifeDays: "180",
-    storageBand: "AMBIENT",
-    quotedUnitPriceCents: "42000",
-    qualitySignoffActorId: "qa_lead_01",
-    commercialSignoffActorId: "proc_mgr_02",
-  },
-  bespoke_retail_order: {
-    orderReference: "ORD-FAB-2026-312",
-    supplierId: "WORKSHOP-09",
-    materialSpec: "Solid White Oak",
-    dimensionsSpec: "2100mm x 900mm x 750mm",
-    finishCode: "MATTE-CLEAR-01",
-    depositCollected: true,
-    quotedUnitPriceCents: "320000",
-    customerSignoffActorId: "cust_sign_01",
-    commercialSignoffActorId: "mgr_sign_02",
-  },
-  catering_print_batch: {
-    orderReference: "BATCH-2026-501",
-    supplierId: "VENDOR-PRINT-04",
-    batchQuantity: "250",
-    deliveryWindowIso: "2026-12-30T10:00:00Z",
-    proofApproved: true,
-    quotedUnitPriceCents: "95000",
-    productionSignoffActorId: "prod_lead_01",
-    commercialSignoffActorId: "acct_mgr_02",
-  },
-};
-
 function buildPayload(
   schema: CustomOrderSchema,
   rawFields: Record<string, string | boolean>,
@@ -218,13 +158,9 @@ export function CustomOrderValidatorPanel({
     setExtraNote("");
   };
 
-  const handleLoadSample = () => {
-    if (!activeSchema) return;
-    const sample = SAMPLE_VALID_PAYLOADS[activeSchema.schemaId];
-    if (sample) {
-      setRawFields({ ...sample });
-      setExtraNote("");
-    }
+  const handleReset = () => {
+    setRawFields({});
+    setExtraNote("");
   };
 
   return (
@@ -281,10 +217,10 @@ export function CustomOrderValidatorPanel({
             </div>
             <button
               type="button"
-              onClick={handleLoadSample}
+              onClick={handleReset}
               className="h-8 px-2.5 rounded-md border border-border text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors"
             >
-              Load Valid Sample
+              Reset Fields
             </button>
           </div>
 
