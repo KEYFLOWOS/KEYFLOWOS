@@ -30,6 +30,7 @@ import {
   type EvolutionProposalInput,
   type ProposalSeverity,
 } from "@/lib/founder-evolution-proposal";
+import { ForgeBlueprintCompilerPanel } from "./forge-blueprint-compiler-panel";
 
 const DEFAULT_INPUT: EvolutionProposalInput = {
   dossierNumber: 8,
@@ -510,6 +511,8 @@ export default function FounderEvolutionStudioPage() {
             </div>
           )}
         </section>
+
+        <ForgeBlueprintCompilerPanel />
       </div>
     </div>
   );
