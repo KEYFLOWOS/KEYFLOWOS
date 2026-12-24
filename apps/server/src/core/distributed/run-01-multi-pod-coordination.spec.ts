@@ -277,7 +277,7 @@ describe('RUN-01: Multi-Pod AgentBus, Semantic Connector Dedup & Durable Compens
             return { holdId: 'hold_1' };
           },
           compensate: async (out) => {
-            trace.push(`comp:reserve_slot:${out.holdId}`);
+            trace.push(`comp:reserve_slot:${(out as { holdId: string }).holdId}`);
           },
         },
         {
@@ -287,7 +287,7 @@ describe('RUN-01: Multi-Pod AgentBus, Semantic Connector Dedup & Durable Compens
             return { chargeId: 'ch_99' };
           },
           compensate: async (out) => {
-            trace.push(`comp:charge_stripe:${out.chargeId}`);
+            trace.push(`comp:charge_stripe:${(out as { chargeId: string }).chargeId}`);
           },
         },
         {
@@ -348,7 +348,7 @@ describe('RUN-01: Multi-Pod AgentBus, Semantic Connector Dedup & Durable Compens
           name: 'dispatch_receipt',
           execute: async (_ctx, prior) => {
             step2Calls++;
-            return { sentFor: prior.create_invoice.invoiceId };
+            return { sentFor: (prior.create_invoice as { invoiceId: string }).invoiceId };
           },
           compensate: async () => {},
         },
