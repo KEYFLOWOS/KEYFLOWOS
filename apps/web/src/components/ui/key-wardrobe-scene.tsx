@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import type {
@@ -1085,7 +1085,7 @@ function AtmosphereSlotContent({
   opacity: number;
   speed: number;
 }) {
-  const grpRef = useRef<THREE.Group | null>(null);
+  const instRef = useRef<THREE.InstancedMesh | null>(null);
 
   const starCoords = useMemo(() => {
     if (variant === "celestial-star-motes") return fibonacciSphereOffsets(140, 2.35);
@@ -1103,29 +1103,38 @@ function AtmosphereSlotContent({
     return [] as [number, number, number][];
   }, [variant]);
 
+  // Collapse 140 separate draw calls into ONE GPU InstancedMesh draw call!
+  useLayoutEffect(() => {
+    const mesh = instRef.current;
+    if (!mesh || starCoords.length === 0) return;
+    const dummy = new THREE.Object3D();
+    const colorA = new THREE.Color(palette.core);
+    const colorB = new THREE.Color(palette.secondary);
+    const radius = variant === "celestial-star-motes" ? 0.018 : 0.032;
+    for (let i = 0; i < starCoords.length; i += 1) {
+      const [x, y, z] = starCoords[i];
+      dummy.position.set(x, y, z);
+      dummy.scale.setScalar(radius);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+      mesh.setColorAt(i, i % 2 === 0 ? colorA : colorB);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  }, [starCoords, variant, palette.core, palette.secondary]);
+
   useFrame((clockState) => {
-    if (!grpRef.current || prefersReducedMotion()) return;
-    grpRef.current.rotation.y = clockState.clock.getElapsedTime() * 0.06 * speed;
+    if (!instRef.current || prefersReducedMotion()) return;
+    instRef.current.rotation.y = clockState.clock.getElapsedTime() * 0.06 * speed;
   });
 
   if (variant === "none" || starCoords.length === 0) return null;
 
   return (
-    <group ref={grpRef}>
-      {starCoords.map(([x, y, z], idx) => (
-        <mesh key={idx} position={[x, y, z]}>
-          <octahedronGeometry args={[variant === "celestial-star-motes" ? 0.018 : 0.032, 0]} />
-          <meshStandardMaterial
-            color={palette.ivory}
-            emissive={idx % 2 === 0 ? palette.core : palette.secondary}
-            emissiveIntensity={2.5}
-            transparent
-            opacity={opacity}
-            toneMapped={false}
-          />
-        </mesh>
-      ))}
-    </group>
+    <instancedMesh ref={instRef} args={[undefined, undefined, starCoords.length]}>
+      <octahedronGeometry args={[1, 0]} />
+      <meshBasicMaterial color={palette.ivory} transparent opacity={opacity} toneMapped={false} />
+    </instancedMesh>
   );
 }
 

@@ -195,21 +195,43 @@ export function KeyAvatarStudio() {
   const pinchStartDistRef = useRef<number | null>(null);
   const pinchStartScaleRef = useRef<number>(1.0);
   const dragPrevRef = useRef<{ x: number; y: number } | null>(null);
+  const sculptDraftRef = useRef<KeyAvatarConfig | null>(null);
+  const [liveConfig, setLiveConfig] = useState<KeyAvatarConfig | null>(null);
 
-  const wardrobe = normalizeKeyAvatarWardrobe(config.wardrobe, config.renderStyle);
+  const displayConfig = liveConfig ?? config;
+  const wardrobe = normalizeKeyAvatarWardrobe(displayConfig.wardrobe, displayConfig.renderStyle);
   const isSculpting = sculptTarget !== null && sculptMode !== "orbit";
 
-  const updateSculptSlot = (
+  // 60fps zero-thrash sculpting: update lightweight local preview state during drag/pinch
+  // and flush to localStorage + OS-wide event bus ONCE on pointerUp (eliminates main-thread lag!).
+  const updateSculptSlotLive = (
     slotId: WardrobeSlotId,
     updater: (prev: (typeof wardrobe)[WardrobeSlotId]) => (typeof wardrobe)[WardrobeSlotId],
+    commitNow = false,
   ) => {
-    const curWardrobe = normalizeKeyAvatarWardrobe(config.wardrobe, config.renderStyle);
+    const baseCfg = sculptDraftRef.current ?? config;
+    const curWardrobe = normalizeKeyAvatarWardrobe(baseCfg.wardrobe, baseCfg.renderStyle);
     const nextSlot = updater(curWardrobe[slotId]);
-    saveKeyAvatarConfig({
-      ...config,
+    const nextCfg: KeyAvatarConfig = {
+      ...baseCfg,
       presetId: "custom-wardrobe",
       wardrobe: { ...curWardrobe, [slotId]: nextSlot },
-    });
+    };
+    sculptDraftRef.current = nextCfg;
+    setLiveConfig(nextCfg);
+    if (commitNow) {
+      saveKeyAvatarConfig(nextCfg);
+      sculptDraftRef.current = null;
+      setLiveConfig(null);
+    }
+  };
+
+  const commitSculptDraft = () => {
+    if (sculptDraftRef.current) {
+      saveKeyAvatarConfig(sculptDraftRef.current);
+      sculptDraftRef.current = null;
+      setLiveConfig(null);
+    }
   };
 
   const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -236,7 +258,7 @@ export function KeyAvatarStudio() {
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const ratio = dist / pinchStartDistRef.current;
       const nextScale = Math.max(0.2, Math.min(2.5, Number((pinchStartScaleRef.current * ratio).toFixed(2))));
-      updateSculptSlot(sculptTarget, (prev) => ({ ...prev, scale: nextScale }));
+      updateSculptSlotLive(sculptTarget, (prev) => ({ ...prev, scale: nextScale }), false);
       return;
     }
 
@@ -248,28 +270,40 @@ export function KeyAvatarStudio() {
 
       if (sculptMode === "size") {
         const delta = -dy * 0.008 + dx * 0.004;
-        updateSculptSlot(sculptTarget, (prev) => ({
-          ...prev,
-          scale: Math.max(0.2, Math.min(2.5, Number((prev.scale + delta).toFixed(2)))),
-        }));
+        updateSculptSlotLive(
+          sculptTarget,
+          (prev) => ({
+            ...prev,
+            scale: Math.max(0.2, Math.min(2.5, Number((prev.scale + delta).toFixed(2)))),
+          }),
+          false,
+        );
       } else if (sculptMode === "rotate") {
-        updateSculptSlot(sculptTarget, (prev) => ({
-          ...prev,
-          rotation: [
-            Math.max(-Math.PI, Math.min(Math.PI, Number((prev.rotation[0] + dy * 0.012).toFixed(3)))),
-            Math.max(-Math.PI, Math.min(Math.PI, Number((prev.rotation[1] + dx * 0.012).toFixed(3)))),
-            prev.rotation[2],
-          ],
-        }));
+        updateSculptSlotLive(
+          sculptTarget,
+          (prev) => ({
+            ...prev,
+            rotation: [
+              Math.max(-Math.PI, Math.min(Math.PI, Number((prev.rotation[0] + dy * 0.012).toFixed(3)))),
+              Math.max(-Math.PI, Math.min(Math.PI, Number((prev.rotation[1] + dx * 0.012).toFixed(3)))),
+              prev.rotation[2],
+            ],
+          }),
+          false,
+        );
       } else if (sculptMode === "move") {
-        updateSculptSlot(sculptTarget, (prev) => ({
-          ...prev,
-          position: [
-            Math.max(-1.5, Math.min(1.5, Number((prev.position[0] + dx * 0.006).toFixed(3)))),
-            Math.max(-1.5, Math.min(1.5, Number((prev.position[1] - dy * 0.006).toFixed(3)))),
-            prev.position[2],
-          ],
-        }));
+        updateSculptSlotLive(
+          sculptTarget,
+          (prev) => ({
+            ...prev,
+            position: [
+              Math.max(-1.5, Math.min(1.5, Number((prev.position[0] + dx * 0.006).toFixed(3)))),
+              Math.max(-1.5, Math.min(1.5, Number((prev.position[1] - dy * 0.006).toFixed(3)))),
+              prev.position[2],
+            ],
+          }),
+          false,
+        );
       }
     }
   };
@@ -284,6 +318,7 @@ export function KeyAvatarStudio() {
       dragPrevRef.current = { x: remaining.x, y: remaining.y };
     } else {
       dragPrevRef.current = null;
+      commitSculptDraft();
     }
   };
 
@@ -291,10 +326,14 @@ export function KeyAvatarStudio() {
     if (!isSculpting || !sculptTarget) return;
     e.preventDefault();
     const delta = e.deltaY < 0 ? 0.06 : -0.06;
-    updateSculptSlot(sculptTarget, (prev) => ({
-      ...prev,
-      scale: Math.max(0.2, Math.min(2.5, Number((prev.scale + delta).toFixed(2)))),
-    }));
+    updateSculptSlotLive(
+      sculptTarget,
+      (prev) => ({
+        ...prev,
+        scale: Math.max(0.2, Math.min(2.5, Number((prev.scale + delta).toFixed(2)))),
+      }),
+      true,
+    );
   };
 
   const patch = (updater: (prev: KeyAvatarConfig) => KeyAvatarConfig) => {
@@ -497,7 +536,7 @@ export function KeyAvatarStudio() {
                 type="button"
                 onClick={() => {
                   const def = getWardrobeRecipeForRenderStyle(config.renderStyle)[sculptTarget];
-                  updateSculptSlot(sculptTarget, () => def);
+                  updateSculptSlotLive(sculptTarget, () => def, true);
                   fireSensory("detent");
                 }}
                 className="rounded-full border border-white/15 px-2 py-0.5 text-[hsl(30_14%_78%)] hover:text-white"
@@ -517,7 +556,7 @@ export function KeyAvatarStudio() {
             voiceLevel={voiceSim}
             outputLevel={voiceSim * 0.7}
             exploded={exploded}
-            config={config}
+            config={displayConfig}
             selectedSlot={isSculpting ? sculptTarget : null}
             disableOrbitControls={isSculpting}
             onSelectSlot={(slotId) => {
@@ -623,11 +662,11 @@ export function KeyAvatarStudio() {
           <div className="space-y-3 flex-1">
             {tab === "wardrobe" && (
               <KeyWardrobePanel
-                config={config}
+                config={displayConfig}
                 selectedSlot={selectedSlot}
                 onSelectSlot={(slotId) => {
+                  // Keep 360° Orbit free when browsing slots in the drawer!
                   setSelectedSlot(slotId);
-                  setSculptTarget(slotId);
                 }}
               />
             )}

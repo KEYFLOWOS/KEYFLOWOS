@@ -40,6 +40,48 @@ function attachListeners(page, label) {
   });
 }
 
+async function collectTelemetry(page, label) {
+  const metrics = await page.evaluate(async () => {
+    const domNodes = document.querySelectorAll("*").length;
+    const canvases = document.querySelectorAll("canvas").length;
+    const mem = performance.memory
+      ? {
+          usedMB: Number((performance.memory.usedJSHeapSize / (1024 * 1024)).toFixed(1)),
+          totalMB: Number((performance.memory.totalJSHeapSize / (1024 * 1024)).toFixed(1)),
+        }
+      : null;
+
+    // Sample 12 requestAnimationFrame deltas to measure real main-thread frame time
+    const frameMs = await new Promise((resolve) => {
+      const deltas = [];
+      let prev = performance.now();
+      let n = 0;
+      function tick(now) {
+        deltas.push(now - prev);
+        prev = now;
+        n += 1;
+        if (n >= 12) {
+          const avg = deltas.reduce((a, b) => a + b, 0) / deltas.length;
+          resolve(Number(avg.toFixed(1)));
+        } else {
+          requestAnimationFrame(tick);
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+
+    return { domNodes, canvases, mem, frameMs };
+  });
+
+  console.log(
+    `   [TELEMETRY ${label}] DOM=${metrics.domNodes} | Canvases=${metrics.canvases} | JSHeap=${metrics.mem ? `${metrics.mem.usedMB}/${metrics.mem.totalMB}MB` : "n/a"} | AvgFrame=${metrics.frameMs}ms`,
+  );
+  if (metrics.canvases > 2) {
+    warnings.push(`[${label}] High canvas count (${metrics.canvases}) — risk of mobile WebGL context loss.`);
+  }
+  return metrics;
+}
+
 async function run() {
   const browser = await chromium.launch({
     headless: true,
@@ -83,6 +125,7 @@ async function run() {
     if (errors.length > 0) break;
   }
   console.log(`   Clicked ${variantsClicked} Wardrobe variants across 6 slots. Errors so far: ${errors.length}`);
+  await collectTelemetry(page, "key-studio-after-33-variants");
 
   // Click Ask KEY tab & run a 1-tap directive
   if (errors.length === 0) {
@@ -136,6 +179,7 @@ async function run() {
   // Wait for lazy-loaded Constellation UI to mount
   const btn2D = page2.locator("button", { hasText: /2D List/ }).first();
   await btn2D.waitFor({ state: "visible", timeout: 15000 });
+  await collectTelemetry(page2, "key-constellation-3d");
 
   // Click Finance domain pill in 3D view
   const finPill = page2.locator("button", { hasText: /^Finance$/ }).first();
@@ -162,6 +206,7 @@ async function run() {
   attachListeners(page3, "homepage");
   await page3.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page3.waitForTimeout(1500);
+  await collectTelemetry(page3, "homepage");
 
   await browser.close();
 

@@ -2323,6 +2323,9 @@ export function KeyHologram3D({
 }: KeyHologram3DProps) {
   const activeConfig = useKeyAvatarConfig(configOverride);
   const [degraded, setDegraded] = useState(false);
+  const isCompactMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const maxDpr = degraded ? 1 : isCompactMobile ? 1.25 : 1.75;
+  const enablePostFx = !degraded && !isCompactMobile;
 
   return (
     <div
@@ -2343,7 +2346,7 @@ export function KeyHologram3D({
       className={`relative shrink-0 select-none overflow-hidden cursor-grab active:cursor-grabbing ${className}`}
     >
       <Canvas
-        dpr={degraded ? 1 : [1, 2]}
+        dpr={[1, maxDpr]}
         camera={{ position: [0, 0.35, activeConfig.stage.cameraDistance], fov: activeConfig.stage.fov }}
         gl={{ alpha: true, antialias: !degraded, powerPreference: "high-performance" }}
       >
@@ -2375,7 +2378,7 @@ export function KeyHologram3D({
           rotateSpeed={0.85}
           zoomSpeed={0.75}
         />
-        {!degraded && (
+        {enablePostFx && (
           <EffectComposer>
             <Bloom
               mipmapBlur
