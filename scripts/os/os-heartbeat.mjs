@@ -12,8 +12,8 @@
  *  1. `architecture/os/state/STATE.md` frontmatter `derived: YYYY-MM-DD` is within
  *     `maxStaleDays` (default 14 days in PR gate, 3 days in daily audit mode).
  *  2. All shrink/grow ledgers parsed by `scripts/os/ledger-sizes.mjs` respect monotonicity
- *     against the values recorded in `STATE.md` (a shrink ledger may only fall; a grow
- *     floor may only rise; a fixed ledger may not move without a human decision).
+ *     against the values recorded in `STATE.md` (shrink-direction counts must not increase;
+ *     grow-direction floors must not decrease; fixed ledgers require a human decision).
  *  3. `architecture/CANONICAL-STATE.md` exists and declares the canonical L0/L1 front door.
  *
  * Pure Node 22 ESM, zero external dependencies (D-403).
