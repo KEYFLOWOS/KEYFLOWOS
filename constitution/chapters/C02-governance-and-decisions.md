@@ -121,7 +121,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D66` | 2026-12-22 10:09Z | `[LC]` | **LC-D66a:** The 93 O*NET 'All Other' codes that have no O*NET task statements are covered by alias: each maps to its nearest certified O*NET sibling (same detailed or broad SOC group where one is certified), recorded in an alias map with its relation, the sibling's certifying ledger and the reason for the choice. No lean dossier is written for them. The ... | `tools/lean_queue.py`, `tools/lane_check.py`, `ledgers/MANIFEST.json`, `tools/atlas_state.py` (+3) | `decisions/CL-OWNER-DECISION-20261222-D66-r1.json` |
 | `LC-D68` | 2026-12-22 21:10Z | `[LC]` |  | `tools/atlas_state.py`, `scope/CL-DEPTH-REOPEN-D68-r1.json`, `tests/test_lc_d68.py`, `tests/test_lc_d68_depth.py` | `decisions/CL-OWNER-DECISION-20261222-D68-r1.json` |
 | `LC-D69` | 2026-12-23 05:15Z | `[LC]` |  | `tools/atlas_state.py`, `tools/lean_check.py`, `tools/lane_check.py`, `scope/CL-DEPTH-REOPEN-D69-r1.json` (+6) | `decisions/CL-OWNER-DECISION-20261223-D69-r1.json` |
-| `LC-D70` | 2026-12-24 23:30Z | `[LC]` |  | `tools/atlas_state.py`, `tools/lane_check.py`, `scope/CL-GLOBAL-TITLES-D69-r5.json` | `decisions/CL-OWNER-DECISION-20261224-D70-r1.json` |
+| `LC-D70` | 2026-12-24 22:20Z | `[LC]` |  | `tools/atlas_state.py`, `tools/lane_check.py`, `scope/CL-GLOBAL-TITLES-D69-r5.json` | `decisions/CL-OWNER-DECISION-20261224-D70-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

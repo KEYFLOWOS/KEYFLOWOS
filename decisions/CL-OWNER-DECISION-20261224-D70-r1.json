@@ -2,7 +2,7 @@
  "schema": "peopleworks.atlas.owner-decision.v1",
  "alias": "LC-D70",
  "decisionId": "CL-OWNER-DECISION-20261224-D70-r1",
- "timestampUtc": "2026-12-24T23:30:00Z",
+ "timestampUtc": "2026-12-24T22:20:00Z",
  "recordedBy": "Claude, in a live session with the owner (not by an unattended run); both answers were given by the owner live in that session",
  "channel": "live, in the Claude lane conversation",
  "ownerAnswers": [
@@ -26,5 +26,6 @@
   "The round-5 limit for every other batch (LC-D50c)",
   "LC-D69a-g except the alias counts confirmed in LC-D70b"
  ],
- "workerName": "Claude"
+ "workerName": "Claude",
+ "timestampNote": "Corrected 2026-12-24: the first commit carried 23:30Z, a placeholder later than the live answers. The owner answered live just before the decision was committed at 2026-12-24T22:28:08Z; 22:20Z is used."
 }
