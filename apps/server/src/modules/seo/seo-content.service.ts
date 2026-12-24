@@ -97,7 +97,7 @@ export class SeoContentService {
       `\nUse Caribbean / Trinidad-relevant context where appropriate. Currency is TTD. ` +
       `Be specific and actionable. Return only JSON.`;
 
-    let aiResult: any = null;
+    let aiResult: { content?: string } | null = null;
     try {
       aiResult = await this.aiUsage.callAi({
         businessId,
@@ -110,11 +110,24 @@ export class SeoContentService {
         temperature: 0.6,
         responseMode: 'structured_json',
       });
-    } catch (err: any) {
-      this.logger.error(`AI brief generation failed: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.error(`AI brief generation failed: ${err instanceof Error ? err.message : String(err)}`);
     }
 
-    let parsed: any = {
+    interface ParsedContentBrief {
+      title: string;
+      primaryKeyword: string;
+      secondaryKeywords: string[];
+      searchIntent: string;
+      recommendedWordCount: number;
+      outline: Array<{ heading: string; level: string; talkingPoints: string[] }>;
+      metaTitle: string;
+      metaDescription: string;
+      callToAction: string;
+      competitorAngle: string;
+      internalLinkSuggestions: string[];
+    }
+    let parsed: ParsedContentBrief = {
       title: `Content brief: ${data.targetKeyword}`,
       primaryKeyword: data.targetKeyword,
       secondaryKeywords: [],
@@ -135,9 +148,9 @@ export class SeoContentService {
           .replace(/^```\s*/i, '')
           .replace(/\s*```$/i, '')
           .trim();
-        parsed = { ...parsed, ...JSON.parse(cleaned) };
-      } catch (err: any) {
-        this.logger.warn(`Failed to parse AI brief JSON: ${(err as Error).message}`);
+        parsed = { ...parsed, ...(JSON.parse(cleaned) as Partial<ParsedContentBrief>) };
+      } catch (err: unknown) {
+        this.logger.warn(`Failed to parse AI brief JSON: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
 
@@ -193,8 +206,8 @@ export class SeoContentService {
           notes: `Content gap detected: ${gap.reason} (opportunity score: ${gap.opportunityScore})`,
         });
         briefs.push(brief);
-      } catch (err: any) {
-        this.logger.warn(`Failed to generate brief for ${gap.keyword}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Failed to generate brief for ${gap.keyword}: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
 

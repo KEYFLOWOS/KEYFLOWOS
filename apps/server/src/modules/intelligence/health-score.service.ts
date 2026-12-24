@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CashPositionService } from '../finance/cash-position.service';
 import { namedCashCurrency } from '../finance/finance-overview.service';
@@ -93,8 +94,8 @@ export class HealthScoreService {
         area: result.area,
         score: result.score,
         status: result.status,
-        reasons: result.reasons as any,
-        metrics: result.metrics as any,
+        reasons: result.reasons as Prisma.InputJsonValue,
+        metrics: result.metrics as Prisma.InputJsonValue,
       },
     });
   }
@@ -112,14 +113,17 @@ export class HealthScoreService {
             area: snap.area,
             score: snap.score,
             status: snap.status as HealthAreaResult['status'],
-            reasons: (snap.reasons as any) ?? [],
-            metrics: (snap.metrics as any) ?? {},
+            reasons: Array.isArray(snap.reasons) ? (snap.reasons as string[]) : [],
+            metrics:
+              snap.metrics && typeof snap.metrics === 'object' && !Array.isArray(snap.metrics)
+                ? (snap.metrics as Record<string, number | string>)
+                : {},
           };
         }
         return null;
       }),
     );
-    return snapshots.filter(Boolean) as HealthAreaResult[];
+    return snapshots.filter((s): s is HealthAreaResult => s !== null);
   }
 
   private async calculateMoneyHealth(businessId: string): Promise<HealthAreaResult> {
@@ -152,9 +156,10 @@ export class HealthScoreService {
     // sum of every row read a customer's PENDING intent, an extracted amount
     // awaiting a member, a FAILED attempt and a CONFIRMED extracted row (kept
     // beside the payment recorded from it) as money received.
-    const overdueReceivables = sumMoney(
-      overdueInvoices.map((inv) => balanceOfStoredRows(Number(inv.total ?? 0), inv.payments, inv.currency).remaining),
-    );
+    const overdueBalances = overdueInvoices
+      .map((inv) => balanceOfStoredRows(Number(inv.total ?? 0), inv.payments, inv.currency).remaining)
+      .filter((remaining) => remaining > 0);
+    const overdueReceivables = sumMoney(overdueBalances);
     const billsDue30 = upcomingBills.reduce((s, b) => s + Number(b.amount ?? 0), 0);
     const taxDueSoon = taxLiabilities.filter(t => t.dueDate && (new Date(t.dueDate).getTime() - now.getTime()) <= 14 * 86400000);
     const taxDueAmount = taxDueSoon.reduce((s, t) => s + Number(t.amountDue ?? 0), 0);
@@ -168,7 +173,10 @@ export class HealthScoreService {
     metrics.taxDueSoon = taxDueAmount;
 
     let score = 100;
-    if (overdueReceivables > 0) { score -= 15; reasons.push(`${uncategorizedExpenses.length} overdue invoices totaling ${overdueReceivables.toFixed(2)}`); }
+    if (overdueReceivables > 0) {
+      score -= 15;
+      reasons.push(`${overdueBalances.length} overdue invoices totaling ${overdueReceivables.toFixed(2)}`);
+    }
     if (billsDue30 > cashBalance * 0.5) { score -= 15; reasons.push('Bills due exceed 50% of cash balance'); }
     if (uncategorizedExpenses.length > 0) { score -= 10; reasons.push(`${uncategorizedExpenses.length} uncategorized expenses`); }
     if (taxDueAmount > 0) { score -= 10; reasons.push(`Tax due soon: ${taxDueAmount.toFixed(2)}`); }
@@ -236,11 +244,10 @@ export class HealthScoreService {
     const reasons: string[] = [];
     const metrics: Record<string, number> = {};
 
-    const [quotesSent, quotesConverted, pendingQuotes, invoicesSent] = await Promise.all([
+    const [quotesSent, quotesConverted, pendingQuotes] = await Promise.all([
       this.prisma.client.quote.count({ where: { businessId, status: { not: 'DRAFT' } } }),
       this.prisma.client.invoice.count({ where: { businessId, quoteId: { not: null } } }),
       this.prisma.client.quote.count({ where: { businessId, status: 'SENT' } }),
-      this.prisma.client.invoice.count({ where: { businessId, status: 'SENT' } }),
     ]);
 
     const conversionRate = quotesSent > 0 ? (quotesConverted / quotesSent) * 100 : 0;

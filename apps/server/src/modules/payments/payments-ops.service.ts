@@ -101,7 +101,7 @@ export class PaymentsOpsService {
         try {
           const gw = this.getGateway(s.id);
           return await gw.listRecentTransactions(businessId, limit);
-        } catch (err: any) {
+        } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : String(err);
           this.logger.warn(`listRecentTransactions failed for ${s.id}: ${msg}`);
           return [] as PaymentGatewayTransaction[];
@@ -130,7 +130,7 @@ export class PaymentsOpsService {
     const gw = this.getGateway(gatewayId);
     try {
       return await gw.createPaymentLink(businessId, input);
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err instanceof GatewayNotSupportedError) {
         throw new BadRequestException(err.message);
       }
@@ -151,8 +151,8 @@ export class PaymentsOpsService {
       .map(async ({ s }) => {
         try {
           return await this.getGateway(s.id).listPaymentLinks(businessId);
-        } catch (err: any) {
-          this.logger.warn(`listPaymentLinks failed for ${s.id}: ${err instanceof Error ? err.message : err}`);
+        } catch (err: unknown) {
+          this.logger.warn(`listPaymentLinks failed for ${s.id}: ${err instanceof Error ? err.message : String(err)}`);
           return [];
         }
       });
@@ -164,7 +164,7 @@ export class PaymentsOpsService {
     const gw = this.getGateway(gatewayId);
     try {
       await gw.revokePaymentLink(businessId, linkId);
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err instanceof GatewayNotSupportedError) {
         throw new BadRequestException(err.message);
       }
@@ -259,7 +259,7 @@ export class PaymentsOpsService {
         );
       }
       return refund;
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err instanceof GatewayNotSupportedError) {
         throw new BadRequestException(err.message);
       }
