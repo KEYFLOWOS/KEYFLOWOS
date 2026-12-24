@@ -6,7 +6,7 @@ import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limi
 import { AiAdvisorService } from './ai-advisor.service';
 import { AiUsageService } from './ai-usage.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
-import { AiOversightService, RiskTier } from './ai-oversight.service';
+import { AiOversightService } from './ai-oversight.service';
 import {
   AiActionContextDto,
   AiBulkResolveApprovalsDto,
@@ -50,7 +50,7 @@ import { StrategicIntelligenceService } from './strategic-intelligence.service';
 import { ProAutoMonitorService } from './pro-auto-monitor.service';
 import { ProfileIntelligenceService } from './profile-intelligence.service';
 import { WorkspaceRecommendationsService } from './workspace-recommendations.service';
-import { ModelGatewayService, AiMode, BudgetCaps, AiProvider } from './model-gateway.service';
+import { ModelGatewayService, AiMode } from './model-gateway.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { isAdminSignIn, type AdminRequestLike } from '../../core/auth/admin.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -396,8 +396,8 @@ export class AiController {
           version: existing ? existing.version + 1 : 1,
           name: `Business Plan v${existing ? existing.version + 1 : 1}`,
           status: 'ACTIVE',
-          intake: body as any,
-          model: result.model as any,
+          intake: body as unknown as Prisma.InputJsonValue,
+          model: result.model as unknown as Prisma.InputJsonValue,
         },
       });
       if (existing) {
@@ -446,7 +446,7 @@ export class AiController {
     const updated = await this.prisma.client.businessPlan.update({
       where: { id: planId },
       data: {
-        ...(body.model ? { model: body.model as any } : {}),
+        ...(body.model ? { model: body.model as unknown as Prisma.InputJsonValue } : {}),
         ...(body.name ? { name: body.name } : {}),
       },
     });
@@ -895,7 +895,7 @@ export class AiController {
     // orchestrator); every branch that resolves a proposal (canonical, deferred, the legacy aiApprovalItem migration)
     // answers a resolver without revenue read a financial proposal's redacted view. The proposal is read as before, so
     // a financial proposal never falls through to the legacy aiApprovalItem path.
-    let proposal: any;
+    let proposal: Awaited<ReturnType<typeof this.proposals.get>> | null;
     try {
       proposal = await this.proposals.get(businessId, approvalId);
     } catch (err) {
@@ -906,7 +906,9 @@ export class AiController {
     const reader = { id: userId, role };
 
     if (proposal) {
-      await this.assertCanResolveApproval(businessId, proposal.riskTier ?? 2, userId);
+      const proposalRiskTier =
+        ({ LOW: 1, MEDIUM: 2, HIGH: 3, CRITICAL: 4 } as Record<string, number>)[proposal.riskLevel] ?? 2;
+      await this.assertCanResolveApproval(businessId, proposalRiskTier, userId);
       if (resolution === 'deferred') {
         // Defer by rejecting with a deferral reason; true deferral state is not in the proposal model.
         return this.proposals.viewForReader(
@@ -983,7 +985,7 @@ export class AiController {
 
   private async migrateAiApprovalItemToProposal(
     businessId: string,
-    item: any,
+    item: NonNullable<Awaited<ReturnType<PrismaService['client']['aiApprovalItem']['findFirst']>>>,
   ) {
     if (item.migratedToProposalId) {
       return this.proposals.get(businessId, item.migratedToProposalId);
@@ -1715,14 +1717,28 @@ export class AiController {
     @Body() body: AiKeyCommandInputDto,
   ) {
     const mode = body.mode ?? 'do';
-    const cmd = await this.keyCommand.receiveCommand(businessId, req.user?.id, body.rawInput, body.inputMode ?? 'TEXT', mode as any);
+    const cmd = await this.keyCommand.receiveCommand(
+      businessId,
+      req.user?.id,
+      body.rawInput,
+      body.inputMode ?? 'TEXT',
+      mode as Parameters<typeof this.keyCommand.receiveCommand>[4],
+    );
 
     // DO and AUTO modes generate actionable "Do It For Me" suggestions
     if (mode === 'do' || mode === 'auto') {
       const result = await this.keyCommand.generateDoItForMe(businessId, body.rawInput, req.user?.id, cmd.id);
-      await (this.prisma as any).client.keyCommand.update({
+      await this.prisma.client.keyCommand.update({
         where: { id: cmd.id },
-        data: { status: 'EXECUTED', executionResult: { goal: result.goal, findings: result.findings, actions: result.actions, commandItemIds: result.commandItemIds } as any },
+        data: {
+          status: 'EXECUTED',
+          executionResult: {
+            goal: result.goal,
+            findings: result.findings,
+            actions: result.actions,
+            commandItemIds: result.commandItemIds,
+          } as unknown as Prisma.InputJsonValue,
+        },
       });
       // SEC-V109b-2: what GET key/commands lists this caller for the row just written.
       return this.keyCommand.projectDoItForMe(businessId, req.user?.id, result);
@@ -1737,9 +1753,18 @@ export class AiController {
     // DRAFT mode generates drafts without executing
     if (mode === 'draft') {
       const result = await this.keyCommand.generateDoItForMe(businessId, body.rawInput, req.user?.id, cmd.id);
-      await (this.prisma as any).client.keyCommand.update({
+      await this.prisma.client.keyCommand.update({
         where: { id: cmd.id },
-        data: { status: 'PLANNED', executionResult: { goal: result.goal, findings: result.findings, actions: result.actions, commandItemIds: result.commandItemIds, mode: 'draft' } as any },
+        data: {
+          status: 'PLANNED',
+          executionResult: {
+            goal: result.goal,
+            findings: result.findings,
+            actions: result.actions,
+            commandItemIds: result.commandItemIds,
+            mode: 'draft',
+          } as unknown as Prisma.InputJsonValue,
+        },
       });
       // SEC-V109b-2: the drafts GET key/commands lists this caller for the row just written.
       const shown = await this.keyCommand.projectDoItForMe(businessId, req.user?.id, result);
@@ -1748,7 +1773,7 @@ export class AiController {
 
     // PLAN mode returns the plan without executing
     if (mode === 'plan') {
-      await (this.prisma as any).client.keyCommand.update({
+      await this.prisma.client.keyCommand.update({
         where: { id: cmd.id },
         data: { status: 'PLANNED' },
       });
@@ -1793,11 +1818,16 @@ export class AiController {
     const readsCrm = viewer.readable.has('crm');
     const since = new Date(Date.now() - 86400000);
     const prefilter = activityPrefilter(viewer);
-    const scheduleWhere = { businessId, occurredAt: { gte: since }, status: 'SCHEDULED', ...(prefilter.length ? { AND: prefilter } : {}) };
+    const scheduleWhere: Prisma.ActivityWhereInput = {
+      businessId,
+      occurredAt: { gte: since },
+      status: 'SCHEDULED',
+      ...(prefilter.length ? { AND: prefilter as Prisma.ActivityWhereInput[] } : {}),
+    };
     const leadClause = readsCrm ? visibilityClause(viewer.crmAccess, viewer.userId) : null;
     const [schedule, revenue, openInvoices, leads] = await Promise.all([
       readVisibleActivityPage(this.prisma, viewer, 10, (skip, take) =>
-        (this.prisma as any).client.activity.findMany({
+        this.prisma.client.activity.findMany({
           where: scheduleWhere,
           orderBy: [{ occurredAt: 'asc' }, { id: 'asc' }],
           skip,
@@ -1805,19 +1835,23 @@ export class AiController {
         }),
       ),
       readsRevenue
-        ? (this.prisma as any).client.invoice.aggregate({
+        ? this.prisma.client.invoice.aggregate({
             where: { businessId, deletedAt: null, status: 'PAID', paidAt: { gte: since } },
             _sum: { total: true },
           })
         : null,
       readsRevenue
-        ? (this.prisma as any).client.invoice.count({
+        ? this.prisma.client.invoice.count({
             where: { businessId, deletedAt: null, status: { in: OPEN_RECEIVABLE_STATUS_LIST } },
           })
         : 0,
       readsCrm
-        ? (this.prisma as any).client.contact.count({
-            where: { ...contactWhereBase(businessId), leadScore: { gte: 60 }, ...(leadClause ? { AND: [leadClause] } : {}) },
+        ? this.prisma.client.contact.count({
+            where: {
+              ...contactWhereBase(businessId),
+              leadScore: { gte: 60 },
+              ...(leadClause ? { AND: [leadClause as Prisma.ContactWhereInput] } : {}),
+            },
           })
         : 0,
     ]);
@@ -1859,13 +1893,13 @@ export class AiController {
     const [events, revenue, bookings, contactsUpdated] = await Promise.all([
       this.countVisibleDayActivity(viewer, start),
       viewer.readable.has('revenue')
-        ? (this.prisma as any).client.invoice.aggregate({
+        ? this.prisma.client.invoice.aggregate({
             where: { businessId, deletedAt: null, status: 'PAID', paidAt: { gte: start } },
             _sum: { total: true },
           })
         : null,
       viewer.readable.has('bookings')
-        ? (this.prisma as any).client.booking.count({ where: { businessId, deletedAt: null, createdAt: { gte: start } } })
+        ? this.prisma.client.booking.count({ where: { businessId, deletedAt: null, createdAt: { gte: start } } })
         : 0,
       readsCrm
         ? this.prisma.client.contact.count({
@@ -2209,7 +2243,7 @@ export class AiController {
     return this.goalTracker.createGoal(businessId, {
       ...body,
       deadline: body.deadline ? new Date(body.deadline) : undefined,
-      role: body.role as any,
+      role: body.role as Parameters<typeof this.goalTracker.createGoal>[1]['role'],
     });
   }
 
@@ -2310,7 +2344,10 @@ export class AiController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('settings', 'write')
   @Put('businesses/:businessId/ai/agent-config')
-  async updateAgentConfig(@Param('businessId') businessId: string, @Body() body: any) {
+  async updateAgentConfig(
+    @Param('businessId') businessId: string,
+    @Body() body: Parameters<typeof this.keyAgentConfig.update>[1],
+  ) {
     return this.keyAgentConfig.update(businessId, body);
   }
 }
