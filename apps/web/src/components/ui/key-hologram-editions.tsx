@@ -1502,8 +1502,11 @@ function create3DDimensionalWaveShellMaterial(
         float t = uTime * (1.0 + uAudio * 1.2);
 
         float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
-        // Limb-brightened 3D wave contour so concentric ribbons frame the 3D keyhole from EVERY angle!
-        float limb = pow(1.0 - ndv, 1.65);
+        // Crystal-clear front sightline over the pitch-black 3D Keyhole Singularity:
+        // Waves radiate brightly around the keyhole's silhouette from EVERY 360° angle without covering it!
+        float frontClear = smoothstep(0.24, 0.62, 1.0 - ndv);
+        float limb = pow(1.0 - ndv, 1.8) * frontClear;
+        if (limb < 0.004) discard;
 
         float rippleA = pow(max(0.0, 0.5 + 0.5 * cos(el * 9.0 + sin(az * 6.0 + t * 2.0 + uPhase) * 1.9 - t * 3.0)), 12.0);
         float rippleB = pow(max(0.0, 0.5 + 0.5 * cos(az * 8.0 - cos(el * 6.0 - t * 1.7) * 1.7 + t * 2.4 + uPhase)), 11.0);
@@ -1511,8 +1514,8 @@ function create3DDimensionalWaveShellMaterial(
 
         vec3 colA = mix(uIvory, uCore, clamp(0.45 + 0.45 * sin(el * 3.0 + t), 0.0, 1.0));
         vec3 colB = mix(uPrimary, uSecondary, clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.9 + uPhase), 0.0, 1.0));
-        vec3 col = (colA * rippleA * 1.75 + colB * rippleB * 1.55) * (0.35 + limb * 1.45) * flicker * uCorona;
-        float alpha = clamp((rippleA * 0.65 + rippleB * 0.55) * (0.25 + limb * 0.85), 0.0, 0.9);
+        vec3 col = (colA * rippleA * 1.95 + colB * rippleB * 1.75) * limb * 1.65 * flicker * uCorona;
+        float alpha = clamp((rippleA * 0.72 + rippleB * 0.62) * limb * 1.25, 0.0, 0.92);
         if (alpha < 0.004) discard;
         gl_FragColor = vec4(col, alpha);
       }
@@ -1745,10 +1748,10 @@ function CrystalGeodesicRiftAssembly({
 
   return (
     <group>
-      {/* 1. EPICENTER: True 3D Vertically-Revolved Pitch-Black Keyhole Singularity (360° rotatable!) */}
+      {/* 1. EPICENTER: True 3D Vertically-Revolved Pitch-Black Keyhole Singularity (unmistakable & 360° rotatable!) */}
       <RevolvedKeyholeCore
         palette={palette}
-        scale={sing.lensingRadius * 0.96}
+        scale={sing.lensingRadius * 1.12}
         hot={hot}
         onClickPortal={onClickPortal}
         onHoverPortal={onHoverPortal}

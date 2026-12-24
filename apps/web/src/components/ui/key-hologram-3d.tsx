@@ -2285,8 +2285,10 @@ export function KeyHologram3D({
               width: `${size}px`,
               height: `${size}px`,
               touchAction: "none",
-              WebkitMaskImage: "radial-gradient(circle, black 64%, transparent 98%)",
-              maskImage: "radial-gradient(circle, black 64%, transparent 98%)",
+              WebkitMaskImage:
+                "radial-gradient(closest-side, black 44%, rgba(0,0,0,0.72) 64%, transparent 90%)",
+              maskImage:
+                "radial-gradient(closest-side, black 44%, rgba(0,0,0,0.72) 64%, transparent 90%)",
             }
       }
       className={`relative shrink-0 select-none overflow-hidden cursor-grab active:cursor-grabbing ${className}`}
