@@ -38,14 +38,14 @@ export class ContactSyncService {
     if (business?.contactsAccessToken) {
       try {
         results.google_contacts = await this.google.sync(businessId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         results.google_contacts = { error: err instanceof Error ? err.message : String(err) };
       }
     }
     if (business?.msContactsAccessToken) {
       try {
         results.outlook_contacts = await this.outlook.sync(businessId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         results.outlook_contacts = { error: err instanceof Error ? err.message : String(err) };
       }
     }
@@ -94,7 +94,7 @@ export class ContactSyncService {
     await runForTenant(businessId, async () => {
       try {
         await this.pushLocalChange(businessId, contactId);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `pushLocalChange failed for ${contactId}: ${
             err instanceof Error ? err.message : String(err)

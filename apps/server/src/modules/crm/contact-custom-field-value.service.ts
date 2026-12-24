@@ -77,7 +77,7 @@ export class ContactCustomFieldValueService {
       }
       return this.prisma.client.contactCustomFieldValue.update({
         where: { id: existing.id },
-        data: { value: value as any },
+        data: { value: value as Prisma.InputJsonValue },
       });
     }
 
@@ -87,7 +87,7 @@ export class ContactCustomFieldValueService {
       data: {
         contactId,
         definitionId,
-        value: value as any,
+        value: value as Prisma.InputJsonValue,
       },
     });
   }
@@ -153,7 +153,7 @@ export class ContactCustomFieldValueService {
       data: values.map((v: { definitionId: string; value: unknown }) => ({
         contactId: toContactId,
         definitionId: v.definitionId,
-        value: v.value as any,
+        value: v.value as Prisma.InputJsonValue,
       })),
       skipDuplicates: true,
     });

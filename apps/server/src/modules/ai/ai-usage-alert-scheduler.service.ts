@@ -75,7 +75,7 @@ export class AiUsageAlertSchedulerService implements OnModuleInit, OnModuleDestr
           await this.dispatchAlert(alert);
           this.failureCounts.delete(alert.id);
           dispatched++;
-        } catch (err: any) {
+        } catch (err: unknown) {
           const count = (this.failureCounts.get(alert.id) ?? 0) + 1;
           this.failureCounts.set(alert.id, count);
           this.logger.error(`Failed to dispatch alert ${alert.id} (attempt ${count}): ${(err as Error).message}`);
@@ -138,7 +138,7 @@ export class AiUsageAlertSchedulerService implements OnModuleInit, OnModuleDestr
           body,
           data: { alertId: alert.id, threshold: alert.threshold, metadata: alert.metadata },
         });
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(`In-app notification failed for alert ${alert.id}: ${(err as Error).message}`);
       }
     }
@@ -155,7 +155,7 @@ export class AiUsageAlertSchedulerService implements OnModuleInit, OnModuleDestr
             text: body,
           });
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         // W5-SYSTEM-EMAIL-CALLERS (SEC-W4HK-1, 9B-D2): the sink's error text can
         // quote the recipient, so the alert id stays and any address is redacted.
         this.logger.warn(`Email notification failed for alert ${alert.id}: ${redactAddresses((err as Error).message)}`);
