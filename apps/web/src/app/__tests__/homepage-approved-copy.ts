@@ -20,11 +20,24 @@ export const APPROVED_TEXT: readonly string[] = [
   // SWP-SHELL-MINOR: the offline banner is unmounted while online, so no offline copy renders on `/` when online.
   // header
   "KeyFlowOS", "Directory", "Pricing", "Log in", "Start Free",
+  // floating KEY Control Pill (approaches with KEY dialogue box after keyhole opens)
+  "KEY Control",
   // hero (the typed word is read from APPROVED_HERO_WORDS)
   "AI-Powered Business Operating System", // P279
   "Run your business", "with",
   "KeyFlowOS is built to automate your daily operations. CRM, invoicing, bookings, marketing — managed by AI so you can focus on growth.", // P279 ("managed by AI")
   "Get Started Free", "See pricing", // R7 (D-187): the old "View Demo" went to /app; it goes to /pricing, and says so
+  // interactive KEY Command Console preview (deterministic walkthrough of shipped approval & workflow capabilities)
+  "KEY Command Console", "Interactive preview", "Human-in-the-loop approvals", "Sound off",
+  "Invoice follow-up", "Today's schedule", "Business Genome", "Cash flow view",
+  "You ask KEY",
+  "Draft a polite follow-up for unpaid TTD invoices and hold it for my approval.",
+  "Commerce Engine", "Business Genome tone applied",
+  "Prepared a reminder draft using your workspace currency (TTD) and saved client history. Nothing is sent until you approve.",
+  "Queued for your approval",
+  "Send invoice reminder draft via email or WhatsApp",
+  "KEY drafts the work and waits for your confirmation before touching clients, invoices, or bookings.",
+  "Try approval step",
   // stats and badge
   "6", "Core Engines", "TTD", "Local currency", "Caribbean-Native",
   // modules

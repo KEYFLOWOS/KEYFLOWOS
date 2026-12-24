@@ -166,8 +166,11 @@ async function setValue(el: HTMLElement, value: string) {
   });
 }
 
-/** Step 1 names, then `keystrokes` into the username field `msPerKey` apart. */
+/** Expand optional profile details, enter names, then type `keystrokes` into the username field `msPerKey` apart. */
 async function fillStepOne(keystrokes: string[], msPerKey: number) {
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: /add profile details/i }));
+  });
   await setValue(screen.getByPlaceholderText("John"), "Ada");
   await setValue(screen.getByPlaceholderText("Doe"), "Lovelace");
   const field = screen.getByPlaceholderText("johndoe");
@@ -179,13 +182,8 @@ async function fillStepOne(keystrokes: string[], msPerKey: number) {
   await elapse(1_000);
 }
 
-/** Continue to step 2, credentials, Create account; lets the submit settle. */
+/** Enter credentials and press Create account; lets the submit settle. */
 async function continueAndSubmit() {
-  const proceed = screen.getByRole("button", { name: /continue/i });
-  expect(proceed).not.toBeDisabled();
-  await act(async () => {
-    fireEvent.click(proceed);
-  });
   await setValue(screen.getByPlaceholderText("you@example.com"), "ada@example.com");
   await setValue(screen.getByPlaceholderText("Create a strong password"), "AnalyticalEngine1843");
   await act(async () => {

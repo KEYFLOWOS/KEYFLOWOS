@@ -185,8 +185,18 @@ export function middleware(req: NextRequest) {
   url.search = "";
   url.searchParams.set("from", pathname + (search || ""));
   const response = NextResponse.redirect(url);
+  // Prevent Next.js App Router / browser caches from replaying a stale 307 redirect
+  // back to /auth/login on the first navigation after signing in.
+  response.headers.set("Cache-Control", "private, no-store, no-cache, must-revalidate");
+  response.headers.set("Vary", "Cookie");
   // Clear the stale/malformed cookie so the next request doesn't carry it.
-  response.cookies.set(TOKEN_COOKIE, "", { maxAge: 0, path: "/" });
+  response.cookies.set(TOKEN_COOKIE, "", {
+    maxAge: 0,
+    path: "/",
+    httpOnly: true,
+    sameSite: "lax",
+    secure: req.nextUrl.protocol === "https:",
+  });
   return response;
 }
 

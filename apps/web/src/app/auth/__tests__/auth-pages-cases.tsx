@@ -91,6 +91,7 @@ const srv = {
   signup: "sent" as "sent" | "rate_limited" | "empty",
   resendCode: null as null | "rate_limited",
   forgot: 200 as number,
+  magic: 200 as number,
   reset: { status: 200, body: { status: "ok" } as unknown },
   token: { status: 200, body: { access_token: "p319-oauth", refresh_token: "p319r", expires_in: 3600 } as unknown },
   user: 200 as number,
@@ -122,6 +123,7 @@ async function serve(input: RequestInfo | URL, init?: RequestInit): Promise<Resp
     return json(srv.login === "rate_limited" ? 429 : 401, { code: srv.login, message: "refused" });
   }
   if (p.endsWith("/identity/forgot-password")) return json(srv.forgot, srv.forgot === 200 ? { status: "ok" } : { message: "refused" });
+  if (p.endsWith("/identity/magic-link")) return json(srv.magic, srv.magic === 200 ? { status: "sent" } : { message: "refused" });
   if (p.endsWith("/identity/reset-password")) return json(srv.reset.status, srv.reset.body);
   if (p === "/auth/v1/token") return json(srv.token.status, srv.token.body);
   if (p === "/auth/v1/user") return srv.user === 200 ? json(200, { email: "owner@p319.test", user_metadata: { full_name: "Ada Owner" }, identities: [] }) : json(srv.user, {});
@@ -134,18 +136,24 @@ const type = (placeholder: string, value: string) => act(async () => { fireEvent
 const at = (path: string) => window.history.replaceState(null, "", path);
 const WAIT = { timeout: 10_000 };
 
+async function openOptionalProfileDetails() {
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: /add profile details/i }));
+  });
+}
+
 async function signupStepOne(username = "ada_lovelace") {
   at("/auth/signup");
   render(<AuthSignup />);
   await settle();
+  await openOptionalProfileDetails();
   await type("John", "Ada");
   await type("Doe", "Lovelace");
   await type("johndoe", username);
 }
 async function signupStepTwo() {
   await signupStepOne();
-  await waitFor(() => expect(screen.getByRole("button", { name: /^continue$/i })).not.toBeDisabled(), WAIT);
-  await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^continue$/i })); });
+  await settle(600);
   await type("you@example.com", "ada@example.com");
   await type("Create a strong password", "abc"); // the strength meter and the rules show
   await settle();
@@ -171,11 +179,12 @@ async function loginSubmit(code: string) {
 /** Every screen of every auth page: [name, how it is reached, a line the state must show]. */
 type Screen = [string, () => Promise<void>, RegExp];
 
-/** P319 R4: the signup page with `value` typed in the username field, once its check has run. */
+/** P319 R4: the signup page with `value` typed in the optional username field, once its check has run. */
 async function usernameTyped(value: string) {
   at("/auth/signup");
   render(<AuthSignup />);
   await settle();
+  await openOptionalProfileDetails();
   await type("johndoe", value);
   await settle(600);
 }
@@ -304,21 +313,54 @@ export const SCREENS: Screen[] = [
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: /resend verification/i })); });
     await screen.findByText("Enter your email address first.", undefined, WAIT);
   }, /Enter your email address first\./],
-  ["signup: first name missing", async () => {
+  ["login: email sign-in link", async () => {
+    await loginWith("/auth/login");
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i })); });
+  }, /Email sign-in link/],
+  ["login: sign-in link sent", async () => {
+    await loginWith("/auth/login");
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i })); });
+    await type("you@example.com", "ada@example.com");
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText("Check your inbox", undefined, WAIT);
+  }, /We sent you a sign-in link/],
+  ["login: sign-in link rate limited", async () => {
+    srv.magic = 429;
+    await loginWith("/auth/login");
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i })); });
+    await type("you@example.com", "ada@example.com");
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText(/Too many sign-in link requests/, undefined, WAIT);
+  }, /Too many sign-in link requests/],
+  ["login: sign-in link not sent", async () => {
+    srv.magic = 500;
+    await loginWith("/auth/login");
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /email me a sign-in link/i })); });
+    await type("you@example.com", "ada@example.com");
+    await act(async () => { fireEvent.submit(document.querySelector("form")!); });
+    await screen.findByText(/Could not send the sign-in link/, undefined, WAIT);
+  }, /Could not send the sign-in link/],
+  ["login: last used badge shown", async () => {
+    window.localStorage.setItem("kf_last_auth_method", "google");
+    await loginWith("/auth/login");
+    await screen.findByText("Last used", undefined, WAIT);
+  }, /Last used/],
+  ["signup: email missing", async () => {
     at("/auth/signup");
     render(<AuthSignup />);
     await settle();
     await act(async () => { fireEvent.submit(document.querySelector("form")!); });
-    await screen.findByText("What's your first name?", undefined, WAIT);
-  }, /What's your first name\?/],
+    await screen.findByText("Enter your email address.", undefined, WAIT);
+  }, /Enter your email address\./],
   ["signup: username still being checked", async () => {
     let release = () => {};
     srv.holdUsername = new Promise<void>((r) => { release = r; });
     at("/auth/signup");
     render(<AuthSignup />);
     await settle();
-    await type("John", "Ada");
-    await type("Doe", "Lovelace");
+    await type("you@example.com", "ada@example.com");
+    await type("Create a strong password", "AnalyticalEngine1843");
+    await openOptionalProfileDetails();
     await type("johndoe", "ada_lovelace");
     await settle(600);
     await act(async () => { fireEvent.submit(document.querySelector("form")!); });
@@ -329,8 +371,9 @@ export const SCREENS: Screen[] = [
     at("/auth/signup");
     render(<AuthSignup />);
     await settle();
-    await type("John", "Ada");
-    await type("Doe", "Lovelace");
+    await type("you@example.com", "ada@example.com");
+    await type("Create a strong password", "AnalyticalEngine1843");
+    await openOptionalProfileDetails();
     await act(async () => {
       fireEvent.change(screen.getByPlaceholderText("johndoe"), { target: { value: "ada_lovelace" } });
       fireEvent.submit(document.querySelector("form")!);
@@ -454,7 +497,7 @@ const after: Array<() => void> = [];
 const AUTH = join(__dirname, "..");
 const SRV_DEFAULTS = {
   available: true, holdSignup: null, resend: "sent", login: "rate_limited", bootstrap: null,
-  signup: "sent", resendCode: null, forgot: 200, reset: { status: 200, body: { status: "ok" } },
+  signup: "sent", resendCode: null, forgot: 200, magic: 200, reset: { status: 200, body: { status: "ok" } },
   token: { status: 200, body: { access_token: "p319-oauth", refresh_token: "p319r", expires_in: 3600 } }, user: 200, holdUsername: null,
 } as const;
 function freshServer() {
@@ -490,13 +533,20 @@ export const NO_COPY_MODULES: Record<string, string> = {
   "lib/oauth-state.ts": "the OAuth state value: no text a page shows",
   "lib/safe-redirect.ts": "where to go after sign-in: a path, never shown",
   "components/ui/page-skeleton.tsx": "the loading placeholder: grey blocks, no text",
+  "components/ui/key-lattice-field.tsx": "purely decorative geometric canvas (aria-hidden): no text",
+  "components/ui/key-sigil-seal.tsx": "purely decorative sacred geometry SVG sigil (aria-hidden): no text",
+  "components/ui/key-hologram-entity.tsx": "purely decorative 4D holographic entity canvas (aria-hidden): no text",
+  "components/ui/key-hologram-3d-lazy.tsx": "purely decorative lazy 3D holographic spirit orb (aria-hidden): no text",
+  "components/ui/safe-3d-boundary.tsx": "purely structural WebGL ErrorBoundary wrapper: no text",
+  "components/ui/magnetic-surface.tsx": "3D magnetic specular glass wrapper: no text",
+  "lib/sensory/sensory-engine.ts": "haptic and Web Audio feedback primitives: no text a page shows",
 };
 /** The module an import specifier names ("@/lib/x" or a relative path), as a path under src, or null (a package). */
 export function importedModule(fromFile: string, spec: string): string | null {
   const base = spec.startsWith("@/") ? join(SRC, spec.slice(2)) : spec.startsWith(".") ? join(fromFile, "..", spec) : null;
   if (!base) return null;
   for (const candidate of [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts"), join(base, "index.tsx")]) {
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return relative(SRC, candidate);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return relative(SRC, candidate).replace(/\\/g, "/");
   }
   return null;
 }
@@ -940,8 +990,8 @@ export function defineCopyCases() {
       await SCREENS[0][1]();
       const [, spoken, ...attrs] = readings();
       for (const line of [/Create your account/, /Start building/, /Reports/, /Full CRM/]) expect(spoken).toMatch(line);
-      expect(attrs.length, "no attribute was read").toBeGreaterThan(3);
-      expect(attrs.some((a) => /John|Doe|johndoe/.test(a)), "the fields' placeholders were not read").toBe(true);
+      expect(attrs.length, "no attribute was read").toBeGreaterThan(2);
+      expect(attrs.some((a) => /you@example\.com|Create a strong password/.test(a)), "the fields' placeholders were not read").toBe(true);
     });
   });
 }

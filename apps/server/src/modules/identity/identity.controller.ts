@@ -36,7 +36,7 @@ import { keyDisabled } from '../../core/config/env';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SignupDto, ResendVerificationDto } from './dto/signup.dto';
 import { LoginDto } from './dto/login.dto';
-import { ForgotPasswordDto, ResetPasswordDto } from './dto/password-reset.dto';
+import { ForgotPasswordDto, MagicLinkDto, ResetPasswordDto } from './dto/password-reset.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { BusinessContextService } from './business-context.service';
@@ -762,6 +762,55 @@ export class IdentityController {
   }
 
   /**
+   * Server-proxied passwordless sign-in link (magic link).
+   *
+   * Mirrors `forgot-password`'s Tier-2 security invariants: rate-limited per IP
+   * and per email, validated against `allowedCorsOrigins()` so it can never be
+   * abused as an open redirect, audited in `AuthAuditLog`, and strictly
+   * anti-enumeration (returns an identical response whether or not the address
+   * has an account, with `shouldCreateUser: false` upstream).
+   */
+  @Public('Passwordless email sign-in link request (anti-enumeration, rate-limited)')
+  @Post('magic-link')
+  async requestMagicLink(
+    @Body() body: MagicLinkDto,
+    @Req() req: Request,
+  ) {
+    const ip = this.clientIp(req);
+    const ua = this.clientUa(req);
+    const email = body.email.trim().toLowerCase();
+
+    try {
+      await this.authSec.enforce(AuthSecurityService.RULES.MAGIC_LINK_IP, ip);
+      await this.authSec.enforce(AuthSecurityService.RULES.MAGIC_LINK_EMAIL, email);
+    } catch (rateErr) {
+      await this.authSec.audit({
+        event: 'rate_limited', outcome: 'rate_limited', email, ip, userAgent: ua, reason: 'magic_link',
+      });
+      throw rateErr;
+    }
+
+    const allowed = allowedCorsOrigins();
+    if (allowed.length === 0) {
+      throw new BadRequestException(
+        'No allowed origin is configured; set APP_URL or NEXT_PUBLIC_SITE_URL before using sign-in links',
+      );
+    }
+    const requested = body.redirectTo ?? `${allowed[0].replace(/\/$/, '')}/auth/callback`;
+    this.passwordSvc.assertSafeRedirect(requested, allowed);
+
+    await this.passwordSvc.requestMagicLink(email, requested);
+    await this.authSec.audit({
+      event: 'magic_link_requested', outcome: 'success', email, ip, userAgent: ua,
+    });
+
+    return {
+      status: 'sent',
+      message: 'If that email has an account, a sign-in link is on its way.',
+    };
+  }
+
+  /**
    * Complete a password reset.
    *
    * The recovery token is the only credential, so no guard applies — but the
@@ -1412,7 +1461,12 @@ export class IdentityController {
 
   @UseGuards(AuthGuard)
   @Post('bootstrap')
-  async bootstrap(@Body() body: BootstrapDto, @CurrentUser() user: AuthenticatedUser, @Req() req?: Request) {
+  async bootstrap(
+    @Body() body: BootstrapDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Req() req?: Request,
+    @Res({ passthrough: true }) res?: Response,
+  ) {
     if (!user?.id || !user?.email) {
       throw new UnauthorizedException('Missing authenticated user');
     }
@@ -1420,7 +1474,7 @@ export class IdentityController {
     const userId: string = user.id;
     const tokenEmail: string = user.email;
 
-    return this.identity.bootstrapUser({
+    const result = await this.identity.bootstrapUser({
       userId: user.id,
       // R0-SEC-01: the email comes only from the verified token. A body
       // `email` is ignored, never a 400: the web sends the address the user
@@ -1446,6 +1500,17 @@ export class IdentityController {
       // Asked only when a pending team invitation holds the token's email.
       proveEmailOwnership: () => this.tokenEmailOwnershipProven(userId, tokenEmail),
     });
+
+    // Keep the server-set HttpOnly kf_token cookie synchronized on every sign-in
+    // path (Google OAuth, Magic Link, and Password bootstrap). Without this, an
+    // expired HttpOnly kf_token cookie from a prior login cannot be overwritten by
+    // JS document.cookie (RFC 6265 §5.3), causing Next.js middleware to bounce the
+    // first navigation to /app back to /auth/login.
+    const bearer = extractAuthTokenFromRequest(req);
+    if (bearer && res) {
+      setSessionCookies(res, req, { accessToken: bearer });
+    }
+    return result;
   }
 
   /**

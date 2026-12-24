@@ -13,6 +13,7 @@ import {
 } from "@/lib/api/business-genome";
 import { createAiQualitySignal } from "@/lib/api/product-analytics";
 import { trackAiToolResultEntities } from "@/lib/telemetry/ai-draft-diff";
+import { dispatchKeySelfEmbodimentDirective } from "@/lib/key-avatar/key-self-embodiment";
 import { useKeyChat } from "./key-chat-store";
 import { useKeyStream, type FlowStreamChunk, getAttachmentType } from "./use-key-stream";
 import { useKeyCognition } from "./use-key-cognition";
@@ -23,6 +24,13 @@ const FENCED_ATTACHMENT_RE =
   /<untrusted\s+source="attachment"\s+id="[0-9a-f]{16}">[\s\S]*?<\/untrusted\s+id="[0-9a-f]{16}">/gi;
 const LEGACY_ATTACHMENT_TAIL_RE = /(?:^|\r?\n\r?\n)ATTACHMENT CONTEXT:\r?\n[\s\S]*$/;
 const ATTACHMENT_HEADER_NAME_RE = /\[Attachment:\s*([^(\]\r\n]+?)(?:\s*\(|\])/g;
+
+const EXPLICIT_EMBODIMENT_CMD_RE =
+  /^\/(embody|ui|wardrobe)\b|\b(redesign\s+(yourself|your\s+avatar|key)|dress\s+(yourself|key)|change\s+your\s+avatar|switch\s+(the\s+)?(os\s+)?ui\s+to|reshape\s+(the\s+)?ui)\b/i;
+
+export function isExplicitEmbodimentCommand(text: string): boolean {
+  return EXPLICIT_EMBODIMENT_CMD_RE.test(text.trim());
+}
 
 /**
  * FU-ATTACHMENT-PERSIST-SEPARATE: ensure a restored user turn never displays
@@ -346,6 +354,24 @@ export function useKeyChatActions() {
       // Atomic check-and-set for processing state to prevent race conditions
       if (processingRef.current) return;
       processingRef.current = true;
+
+      // BD-04: Explicit Avatar / OS UI self-embodiment commands execute deterministically live via KEY-MESH
+      if (!opts?.silent && !opts?.pendingConfirmation && messageText && isExplicitEmbodimentCommand(messageText)) {
+        const plan = dispatchKeySelfEmbodimentDirective(messageText, "key");
+        const now = Date.now();
+        chat.addMessage({ id: nanoid(), role: "user", content: messageText, timestamp: now });
+        chat.addMessage({
+          id: nanoid(),
+          role: "assistant",
+          content: plan.constitutional.valid
+            ? `**KEY Self-Embodiment Applied Live** (\`${plan.constitutional.fingerprint}\`)\n\n${plan.rationale.map((r) => `- ${r}`).join("\n")}\n\n_Synced across connected KEY-MESH devices with an automatic rollback snapshot in \`/key-studio\`._`
+            : `**Blocked by Living Constitution:** ${plan.constitutional.violations.join(" ")}`,
+          timestamp: now + 1,
+        });
+        chat.setInput("");
+        processingRef.current = false;
+        return;
+      }
 
       // Loop 1 implicit learning: detect conversational corrections immediately
       if (!opts?.silent && messageText) {
