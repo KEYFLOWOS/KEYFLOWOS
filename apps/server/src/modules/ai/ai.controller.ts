@@ -2335,6 +2335,14 @@ export class AiController {
     return this.rebalancer.rebalanceBusiness(businessId);
   }
 
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('ai', 'read')
+  @Get('businesses/:businessId/ai/fabric/status')
+  @CrmRateLimit(60, 60_000)
+  async getFabricStatus(@Param('businessId') _businessId: string) {
+    return this.gateway.getFederatedFabricStatus();
+  }
+
   @UseGuards(AuthGuard, BusinessGuard)
   @Get('businesses/:businessId/ai/agent-config')
   async getAgentConfig(@Param('businessId') businessId: string) {

@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui-v2/badge";
 import { KeyActionGrid } from "./key-action-grid";
 import { KeyGenomePreview } from "./key-genome-preview";
 import { KeyGenomeChip } from "./key-genome-chip";
+import { KeyFabricStatusBadge } from "./key-fabric-status-badge";
 import { KeyLiveVoice } from "./key-live-voice";
 import { openGenomeConversation, GENOME_SESSION_ID } from "./open-genome-conversation";
 import { fetchAiApprovals, type AiApprovalItem } from "@/lib/api/ai-approvals";
@@ -234,6 +235,7 @@ export function KeyFullChatShellV2() {
 
             <div className="flex items-center gap-2 flex-shrink-0">
               {liveVoiceAvailable && <KeyLiveVoice />}
+              <KeyFabricStatusBadge />
               <KeyGenomeChip surface="page" />
               <Badge color={inGenomeThread ? "violet" : "muted"} className="hidden sm:inline-flex">
                 {inGenomeThread ? "Genome" : mode === "general" ? "General" : mode}

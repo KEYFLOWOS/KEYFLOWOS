@@ -83,6 +83,7 @@ vi.mock("@/components/key/chat", () => {
 vi.mock("@/components/key/chat/key-action-grid", () => ({ KeyActionGrid: () => null }));
 vi.mock("@/components/key/chat/key-genome-preview", () => ({ KeyGenomePreview: () => null }));
 vi.mock("@/components/key/chat/key-genome-chip", () => ({ KeyGenomeChip: () => null }));
+vi.mock("@/components/key/chat/key-fabric-status-badge", () => ({ KeyFabricStatusBadge: () => null }));
 vi.mock("@/components/key/chat/open-genome-conversation", () => ({
   GENOME_SESSION_ID: "genome",
   openGenomeConversation: () => {},
