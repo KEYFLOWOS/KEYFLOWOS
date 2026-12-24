@@ -10,4 +10,9 @@ node --test \
   scripts/ci/constitution-ratchets.spec.mjs \
   scripts/ci/constitutional-governance-gate.spec.mjs \
   scripts/ci/constitutional-compiler.spec.mjs
+if [ -f "scripts/ci/live-map.mjs" ]; then
+  echo "[engine-1 pre-push] Verifying live codebase map & ArchJIT diff..."
+  node scripts/ci/live-map.mjs --check
+  node scripts/ci/live-map.mjs --diff HEAD~1..HEAD | head -n 40
+fi
 echo "[constitutional pre-push] Passed."

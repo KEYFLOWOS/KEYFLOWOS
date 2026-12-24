@@ -668,6 +668,15 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `DiagnosticsController.integrations` | GET | `/api/diagnostics/integrations` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 | `DiagnosticsController.modules` | GET | `/api/diagnostics/modules` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 
+### `modules/diagnostics/system-map.controller.ts` (4)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `SystemMapController.getAccounting` | GET | `/api/system/map/accounting` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
+| `SystemMapController.getDelta` | GET | `/api/system/map/delta` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
+| `SystemMapController.getHealth` | GET | `/api/system/map/health` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
+| `SystemMapController.getModule` | GET | `/api/system/map/module/:name` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
+
 ### `modules/documents/documents.controller.ts` (6)
 
 | route | verb | path | disposition | reason |
