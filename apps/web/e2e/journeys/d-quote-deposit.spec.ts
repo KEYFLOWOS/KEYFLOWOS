@@ -376,7 +376,9 @@ test.describe("journey D: quote, accept, invoice, deposit", () => {
     const openEditorFromDetail = async (p: Page, quoteNumber: string): Promise<Locator> => {
       await openQuotes(p);
       const row = await rowOf(p, quoteNumber);
-      await row.getByText(quoteNumber, { exact: true }).first().click();
+      // quotes-panel.tsx renders an sr-only quoteNumber span ahead of the checkbox label for D9 rowOf();
+      // click the visible card number so pointer events are not intercepted by the 44x44 checkbox label.
+      await row.getByText(quoteNumber, { exact: true }).last().click();
       const editFromDetail = p.getByRole("button", { name: /^edit quote$/i }).filter({ visible: true }).first();
       await expect(editFromDetail, `draft ${quoteNumber} detail offers "Edit quote"`).toBeVisible();
       await editFromDetail.click();
