@@ -8,11 +8,11 @@
     "ontologySha256": "f613bd051ee27f81da1b8a7a524928179dc7aefb4d656a5385047d9f57288282"
   },
   "outputHashes": {
-    "antigravity-instructions.md": "b7dd63a61575ceef325d11272562a1b4760c49f082f4f192b3893122725b9936",
-    "chatgpt-instructions.md": "3936aa04fa0eccffaebd818cbc8435987daf3eeab46ce40a432bcb4d33e2bc39",
-    "claude-instructions.md": "ef4017e8f9795f6d3064cf52f00a5abd9706544392fc306f28d787ae9f6d949c",
-    "key-native-constitution.json": "aecfb1219cbc63e185c690c437544038448f9d4bebfcc8bab6897e4395ead4ba",
-    "platform-projections.json": "05b20222e3c3477e84d481d1837c4a34f60d7955f73d02e7dd2e726e2627e58a"
+    "antigravity-instructions.md": "0bbcf2ba65642cc6375c012833c20a681888a0fea138000a3570635ae08ca4e8",
+    "chatgpt-instructions.md": "9f016069159de9e1382b150d2be3f92caaa3094a2d3fcd5f26a267cd8e2d0067",
+    "claude-instructions.md": "ef1264aaa59e5d7f39f0d2750c6047f1726f63c23f60b928f79639339185042d",
+    "key-native-constitution.json": "ae4a06b6e5699ec9bde3e00d81d5279f33e2123c54b8e05edfe1a5f41f908a0c",
+    "platform-projections.json": "74d2a142938b04e1754c279dbbdb705d86bee1d69c35b25a8acd1c0cc9edd789"
   },
-  "manifestSha256": "f82245245dc09bcda3aae912d15f726cddcfbaaf306fd0d20e34920e2dccb872"
+  "manifestSha256": "344a288ce1d9b2304d65c38379a9202543ebff1f1b1f9e9ea6d85d7aa1ecae87"
 }

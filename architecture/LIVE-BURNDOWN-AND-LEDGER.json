@@ -1,0 +1,260 @@
+{
+  "schema": "keyflowos.live-burndown-ledger.v1",
+  "version": "1.0.0",
+  "generator": "scripts/ci/compile-burndown-ledger.mjs",
+  "missionPillars": [
+    "Executable Constitution & Universal AI Governance (563 clauses across software + all 6 AI platforms)",
+    "Ultimate Everyday-Apps Harness & Progressive SaaS Replacement (UH-01..UH-09)",
+    "Four Interlocking Self-Governing Code Engines: Live Map, Issue/Risk Intelligence, Anti-Monolith/DAG, Talk-to-Code Verification (SE-01..SE-09)"
+  ],
+  "constitutionSnapshot": {
+    "totalClauses": 563,
+    "wiredRuntimeAppOrPkg": 312,
+    "ciOrScriptEnforced": 36,
+    "paperGreenViolations": 0,
+    "tenantScopedModels": 346,
+    "ccaEnginesProven": 15
+  },
+  "v1Programme": {
+    "available": true,
+    "done": 0,
+    "inProgress": 0,
+    "todo": 0,
+    "total": 0
+  },
+  "zeroDebtLocks": [
+    {
+      "name": "Constitution paper-green clauses",
+      "value": 0
+    },
+    {
+      "name": "Constitution unwired runtime clauses (0 callers)",
+      "value": 0
+    },
+    {
+      "name": "Constitution test/fixture-only productionFiles",
+      "value": 0
+    },
+    {
+      "name": "Unscoped tenant Prisma models (acknowledged debt)",
+      "value": 0
+    },
+    {
+      "name": "Float money columns",
+      "value": 0
+    },
+    {
+      "name": "Unmigrated mutating flow tools",
+      "value": 0
+    },
+    {
+      "name": "Unscoped off-HTTP Prisma files",
+      "value": 0
+    },
+    {
+      "name": "Inline @Body() controllers",
+      "value": 0
+    },
+    {
+      "name": "Unguarded schedulers",
+      "value": 0
+    },
+    {
+      "name": "Dead emitted domain events",
+      "value": 0
+    },
+    {
+      "name": "Fabricated web screens",
+      "value": 0
+    },
+    {
+      "name": "Unchecked tRPC routes",
+      "value": 0
+    },
+    {
+      "name": "Route shadowing allowlist",
+      "value": 0
+    }
+  ],
+  "burndownItems": [
+    {
+      "priority": "P0",
+      "domain": "Security & Tenant",
+      "metric": "auth.public_handlers",
+      "liveValue": 117,
+      "ceiling": 117,
+      "target": 0,
+      "note": "Review intentional public routes vs auth-hardening candidates"
+    },
+    {
+      "priority": "P0",
+      "domain": "Security & Tenant",
+      "metric": "tenant.skip_isolation_sites",
+      "liveValue": 20,
+      "ceiling": 20,
+      "target": 0,
+      "note": "Explicit tenant-isolation bypass sites across server"
+    },
+    {
+      "priority": "P0",
+      "domain": "Security & Tenant",
+      "metric": "tenant.named_business_allowed_hits",
+      "liveValue": 48,
+      "ceiling": 48,
+      "target": 0,
+      "note": "D-388 industry-agnostic scrub remaining allowlist hits"
+    },
+    {
+      "priority": "P1",
+      "domain": "Routes & Billing",
+      "metric": "trpc.broken_ctx_business",
+      "liveValue": 10,
+      "ceiling": 10,
+      "target": 0,
+      "note": "High-ROI P1 burn-down: fix missing ctx.business bindings"
+    },
+    {
+      "priority": "P1",
+      "domain": "Routes & Billing",
+      "metric": "routes.parity_absent",
+      "liveValue": 6,
+      "ceiling": 6,
+      "target": 0,
+      "note": "Client routes lacking backend parity"
+    },
+    {
+      "priority": "P1",
+      "domain": "Routes & Billing",
+      "metric": "billing.unpriced",
+      "liveValue": 41,
+      "ceiling": 41,
+      "target": 0,
+      "note": "Unpriced billable features in plans.ts"
+    },
+    {
+      "priority": "P1",
+      "domain": "Architecture DAG",
+      "metric": "arch.scc_max_size",
+      "liveValue": 39,
+      "ceiling": 48,
+      "target": 0,
+      "note": "Circular NestJS module SCC (tighten slack & execute MFAS cuts)"
+    },
+    {
+      "priority": "P1",
+      "domain": "Architecture DAG",
+      "metric": "arch.bidirectional_pairs",
+      "liveValue": 22,
+      "ceiling": 37,
+      "target": 0,
+      "note": "Mutually importing NestJS module pairs"
+    },
+    {
+      "priority": "P1",
+      "domain": "Architecture DAG",
+      "metric": "arch.forward_ref_count",
+      "liveValue": 160,
+      "ceiling": 217,
+      "target": 0,
+      "note": "NestJS forwardRef() workarounds across modules"
+    },
+    {
+      "priority": "P1",
+      "domain": "Monoliths",
+      "metric": "monoliths.server_over_1000L",
+      "liveValue": 61,
+      "ceiling": 61,
+      "target": 0,
+      "note": "Server prod files >1,000L (17 >2,000L; 303 >500L)"
+    },
+    {
+      "priority": "P1",
+      "domain": "Monoliths",
+      "metric": "monoliths.web_over_1000L",
+      "liveValue": 20,
+      "ceiling": 20,
+      "target": 0,
+      "note": "Web prod files >1,000L (197 >500L)"
+    },
+    {
+      "priority": "P1",
+      "domain": "Error Handling & DB",
+      "metric": "hygiene.server_bare_catches",
+      "liveValue": 405,
+      "ceiling": 405,
+      "target": 0,
+      "note": "Server swallowed catch blocks"
+    },
+    {
+      "priority": "P1",
+      "domain": "Error Handling & DB",
+      "metric": "hygiene.web_bare_catches",
+      "liveValue": 660,
+      "ceiling": 660,
+      "target": 0,
+      "note": "Web swallowed catch blocks"
+    },
+    {
+      "priority": "P1",
+      "domain": "Error Handling & DB",
+      "metric": "prisma.unused_models",
+      "liveValue": 19,
+      "ceiling": 19,
+      "target": 0,
+      "note": "Unused Prisma models in schema.prisma"
+    },
+    {
+      "priority": "P2",
+      "domain": "Typing & Lint",
+      "metric": "lint.server_max_warnings",
+      "liveValue": 3343,
+      "ceiling": 3343,
+      "target": 0,
+      "note": "Server prod ESLint warning ceiling (0 errors)"
+    },
+    {
+      "priority": "P2",
+      "domain": "Typing & Lint",
+      "metric": "lint.web_max_warnings",
+      "liveValue": 26,
+      "ceiling": 26,
+      "target": 0,
+      "note": "Web prod ESLint warning ceiling (0 errors)"
+    },
+    {
+      "priority": "P2",
+      "domain": "Verification Determinism",
+      "metric": "ci.playwright_spec_exemptions",
+      "liveValue": 47,
+      "ceiling": 47,
+      "target": 0,
+      "note": "Playwright spec census exemptions"
+    },
+    {
+      "priority": "P2",
+      "domain": "Verification Determinism",
+      "metric": "journeys.settle_calls",
+      "liveValue": 82,
+      "ceiling": 82,
+      "target": 0,
+      "note": "Fixed settle() sleeps in apps/web/e2e/journeys"
+    },
+    {
+      "priority": "P2",
+      "domain": "Verification Determinism",
+      "metric": "journeys.wait_for_timeout_calls",
+      "liveValue": 27,
+      "ceiling": 27,
+      "target": 0,
+      "note": "Fixed waitForTimeout() sleeps in apps/web/e2e/journeys"
+    }
+  ],
+  "nextActions": [
+    "Merge green CLEAN PRs waiting on human approval (D-239/D-240), starting with Self-Governing Code Engines (SE-01..SE-09), Executable Constitution (#960), and Ultimate Harness (UH-01..UH-09).",
+    "Seal un-ratcheted DAG & lint slack immediately (live SCC=39 vs ceiling 48; live forwardRefs=160 vs ceiling 217).",
+    "Burn down P1 trpc.broken_ctx_business (10 -> 0) and routes.parity_absent (6 -> 0).",
+    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (39 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (61 server / 20 web).",
+    "Replace fixed E2E waitForTimeout (27) & settle (82) calls using deterministic-wait helpers."
+  ],
+  "contentSha256": "26797bf29b64ff5aeca17007afd319aa2a9e4f8390fc625800a6e7174ba6a051"
+}

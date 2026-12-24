@@ -96,6 +96,15 @@ function renderMarkdownProjection({ platformTitle, platformId, registry, pack, s
     ``,
     `Never introduce: \`${(pack.bindingInvariants?.prohibitedSynonyms ?? []).join('`, `')}\`.`,
     ``,
+    `## 6. Universal Live Burn-Down List & Ever-Evolving Session Ledger`,
+    ``,
+    `Every session opened on **any** platform (${platformTitle} or mobile) MUST synchronize with the single live burn-down ledger before planning or editing:`,
+    `- **Canonical Markdown:** \`architecture/LIVE-BURNDOWN-AND-LEDGER.md\``,
+    `- **Canonical JSON:** \`architecture/LIVE-BURNDOWN-AND-LEDGER.json\``,
+    `- **Raw GitHub URL (Web/Mobile chats):** \`https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/main/architecture/LIVE-BURNDOWN-AND-LEDGER.md\``,
+    `- **Google Drive Mirror:** \`KEYFLOWOS Agent Coordination/\` (\`KEYFLOWOS_LIVE_BURNDOWN_AND_LEDGER.md\`)`,
+    `- **Live Recompile / Drift Check:** \`node scripts/ci/compile-burndown-ledger.mjs --write\` / \`--check\``,
+    ``,
   ].join('\n');
 }
 
@@ -173,6 +182,16 @@ export function compileConstitutionArtifacts(rootDir = ROOT) {
     },
   ];
 
+  const liveBurndownLedger = {
+    markdownPath: 'architecture/LIVE-BURNDOWN-AND-LEDGER.md',
+    jsonPath: 'architecture/LIVE-BURNDOWN-AND-LEDGER.json',
+    rawGithubUrl:
+      'https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/main/architecture/LIVE-BURNDOWN-AND-LEDGER.md',
+    driveFolder: 'KEYFLOWOS Agent Coordination',
+    compileCommand: 'node scripts/ci/compile-burndown-ledger.mjs --write',
+    checkCommand: 'node scripts/ci/compile-burndown-ledger.mjs --check',
+  };
+
   const platformProjectionsJson = JSON.stringify(
     {
       schema: 'keyflowos.constitution.compiled-projections.v2',
@@ -181,6 +200,7 @@ export function compileConstitutionArtifacts(rootDir = ROOT) {
       totalClauses: registry.totalClauses,
       ontologyLayers: onto.summary?.layers ?? 8,
       sourceHashes,
+      liveBurndownLedger,
       enforceabilityPartition: {
         deterministicEnforcedCount: deterministicEnforcedClauses.length,
         probabilisticEvalCount: probabilisticClauses.length,
@@ -203,6 +223,7 @@ export function compileConstitutionArtifacts(rootDir = ROOT) {
       sourceHashes,
       totalClauses: registry.totalClauses,
       summary: registry.summary,
+      liveBurndownLedger,
       executablePolicies: pack.executablePolicies ?? [],
       hardBans: pack.bindingInvariants?.hardBans ?? [],
       deterministicFirstLadder: pack.bindingInvariants?.deterministicFirstLadder ?? [],
