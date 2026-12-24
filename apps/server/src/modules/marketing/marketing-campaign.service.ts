@@ -1,4 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
+import type { MarketingCampaignPlan } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 export interface CampaignPlanDto {
@@ -22,15 +23,15 @@ export class MarketingCampaignService {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
   async list(businessId: string): Promise<CampaignPlanDto[]> {
-    const plans = await (this.prisma.client as any).marketingCampaignPlan.findMany({
+    const plans = await this.prisma.client.marketingCampaignPlan.findMany({
       where: { businessId },
       orderBy: { createdAt: 'desc' },
     });
-    return plans.map((p: any) => this.toDto(p));
+    return plans.map((p) => this.toDto(p));
   }
 
   async create(businessId: string, data: { name: string; goal?: string; audience?: string; offer?: string; channel?: string; budget?: number; expectedRevenue?: number; startsAt?: string; endsAt?: string }): Promise<CampaignPlanDto> {
-    const plan = await (this.prisma.client as any).marketingCampaignPlan.create({
+    const plan = await this.prisma.client.marketingCampaignPlan.create({
       data: {
         businessId,
         name: data.name,
@@ -49,9 +50,9 @@ export class MarketingCampaignService {
   }
 
   async update(businessId: string, id: string, data: Partial<{ name: string; goal: string; audience: string; offer: string; channel: string; status: string; budget: number; expectedRevenue: number; startsAt: string; endsAt: string }>): Promise<CampaignPlanDto> {
-    const existing = await (this.prisma.client as any).marketingCampaignPlan.findUnique({ where: { id } });
+    const existing = await this.prisma.client.marketingCampaignPlan.findUnique({ where: { id } });
     if (!existing || existing.businessId !== businessId) throw new Error('Not found');
-    const plan = await (this.prisma.client as any).marketingCampaignPlan.update({
+    const plan = await this.prisma.client.marketingCampaignPlan.update({
       where: { id },
       data: {
         ...(data.name !== undefined && { name: data.name }),
@@ -70,12 +71,12 @@ export class MarketingCampaignService {
   }
 
   async delete(businessId: string, id: string): Promise<void> {
-    const existing = await (this.prisma.client as any).marketingCampaignPlan.findUnique({ where: { id } });
+    const existing = await this.prisma.client.marketingCampaignPlan.findUnique({ where: { id } });
     if (!existing || existing.businessId !== businessId) throw new Error('Not found');
-    await (this.prisma.client as any).marketingCampaignPlan.delete({ where: { id } });
+    await this.prisma.client.marketingCampaignPlan.delete({ where: { id } });
   }
 
-  private toDto(p: any): CampaignPlanDto {
+  private toDto(p: MarketingCampaignPlan): CampaignPlanDto {
     return {
       id: p.id,
       name: p.name,
