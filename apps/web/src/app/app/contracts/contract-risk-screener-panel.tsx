@@ -64,11 +64,11 @@ export function ContractRiskScreenerPanel() {
   };
 
   const riskBadgeStyle =
-    evaluation.overallRisk === "HIGH"
+    evaluation.riskLevel === "HIGH"
       ? "border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400"
-      : evaluation.overallRisk === "MEDIUM"
+      : evaluation.riskLevel === "MEDIUM"
         ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-        : evaluation.overallRisk === "LOW"
+        : evaluation.riskLevel === "LOW"
           ? "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400"
           : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400";
 
@@ -143,12 +143,12 @@ export function ContractRiskScreenerPanel() {
             <span
               className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border font-semibold ${riskBadgeStyle}`}
             >
-              {evaluation.overallRisk === "CLEAR" ? (
+              {evaluation.riskLevel === "CLEAR" ? (
                 <CheckCircle2 className="w-3 h-3" />
               ) : (
                 <AlertTriangle className="w-3 h-3" />
               )}
-              Risk: {evaluation.overallRisk} ({evaluation.riskScore}/100)
+              Risk: {evaluation.riskLevel} ({evaluation.riskScore}/100)
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-border/60 bg-muted/30 text-foreground/80">
               Flags: <strong>{evaluation.flags.length}</strong>
