@@ -31,7 +31,7 @@ export class AnalyticsSchedulerService {
     try {
       const result = await this.engine.generateDailySnapshots();
       this.logger.log(`Generated ${result.count} daily snapshots`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Daily snapshot generation failed', error);
     }
   }
@@ -44,7 +44,7 @@ export class AnalyticsSchedulerService {
     try {
       const result = await this.engine.generateWeeklySnapshots();
       this.logger.log(`Generated ${result.count} weekly snapshots`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Weekly snapshot generation failed', error);
     }
   }
@@ -57,7 +57,7 @@ export class AnalyticsSchedulerService {
     try {
       const result = await this.engine.generateMonthlySnapshots();
       this.logger.log(`Generated ${result.count} monthly snapshots`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Monthly snapshot generation failed', error);
     }
   }
@@ -77,12 +77,12 @@ export class AnalyticsSchedulerService {
         try {
           await runForTenant(business.id, () => this.projection.generateRevenueProjection(business.id));
           count++;
-        } catch (error: any) {
+        } catch (error: unknown) {
           this.logger.error(`Failed projection for ${business.id}`, error);
         }
       }
       this.logger.log(`Generated ${count} projections`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Projection generation failed', error);
     }
   }
@@ -102,12 +102,12 @@ export class AnalyticsSchedulerService {
         try {
           const result = await runForTenant(business.id, () => this.intelligence.generateInsights(business.id));
           count += result.generated;
-        } catch (error: any) {
+        } catch (error: unknown) {
           this.logger.error(`Failed insights for ${business.id}`, error);
         }
       }
       this.logger.log(`Generated ${count} insights`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Insight generation failed', error);
     }
   }
@@ -127,12 +127,12 @@ export class AnalyticsSchedulerService {
         try {
           await runForTenant(business.id, () => this.maturity.assessBusiness(business.id));
           count++;
-        } catch (error: any) {
+        } catch (error: unknown) {
           this.logger.error(`Failed maturity for ${business.id}`, error);
         }
       }
       this.logger.log(`Assessed ${count} businesses`);
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Maturity assessment failed', error);
     }
   }
