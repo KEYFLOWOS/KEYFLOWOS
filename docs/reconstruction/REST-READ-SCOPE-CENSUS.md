@@ -1155,6 +1155,15 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `SupplierController.getProductCostProfile` | GET | `/supplier/businesses/:businessId/products/:productId/cost-profile` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 | `SupplierController.getProductVariants` | GET | `/supplier/businesses/:businessId/products/:productId/variants` | open | follow-up: `storefront:read` (membership-only read; no enforced module scope) |
 
+### `modules/system-convergence/system-convergence.controller.ts` (4)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `SystemConvergenceController.getConflicts` | GET | `/api/system/convergence/conflicts` | exempt-admin | guard:AdminGuard platform Super-Admin read-only convergence telemetry gated by `AuthGuard` + `AdminGuard` (`SUPER_ADMIN` + local HMAC admin sign-in, D-291) |
+| `SystemConvergenceController.getDelta` | GET | `/api/system/convergence/delta` | exempt-admin | guard:AdminGuard platform Super-Admin read-only convergence telemetry gated by `AuthGuard` + `AdminGuard` (`SUPER_ADMIN` + local HMAC admin sign-in, D-291) |
+| `SystemConvergenceController.getEpoch` | GET | `/api/system/convergence/epoch` | exempt-admin | guard:AdminGuard platform Super-Admin read-only convergence telemetry gated by `AuthGuard` + `AdminGuard` (`SUPER_ADMIN` + local HMAC admin sign-in, D-291) |
+| `SystemConvergenceController.getStreams` | GET | `/api/system/convergence/streams` | exempt-admin | guard:AdminGuard platform Super-Admin read-only convergence telemetry gated by `AuthGuard` + `AdminGuard` (`SUPER_ADMIN` + local HMAC admin sign-in, D-291) |
+
 ### `modules/task-assignments/task-assignment.controller.ts` (3)
 
 | route | verb | path | disposition | reason |
