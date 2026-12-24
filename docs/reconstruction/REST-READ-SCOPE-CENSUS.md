@@ -1065,6 +1065,13 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `RetainerController.list` | GET | `/retainers/businesses/:businessId` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 | `RetainerController.summary` | GET | `/retainers/businesses/:businessId/summary` | applied | `revenue:read` — FU-L-069 batch 2 (`RND-A-ACCESS-SIGHT`, D-100, D-234): enforced via `@RequireModuleScope('revenue', 'read')` + `ModuleScopeGuard` |
 
+### `modules/security-audit/runtime-issue-intelligence.controller.ts` (2)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `RuntimeIssueIntelligenceController.getLiveIssues` | GET | `/api/system/issues/live` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
+| `RuntimeIssueIntelligenceController.getRemediationPackets` | GET | `/api/system/issues/remediation-packets` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
+
 ### `modules/seo/seo.controller.ts` (12)
 
 | route | verb | path | disposition | reason |
