@@ -1,7 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
 
 export interface SalesRep {
   id: string;
@@ -29,11 +36,11 @@ export class SalesTeamService {
     });
     if (!contact) throw new Error('Contact not found');
 
-    const custom = (contact.custom as Record<string, any>) ?? {};
+    const custom = asRecord(contact.custom);
     await this.prisma.client.contact.update({
       where: { id: contactId },
       data: {
-        custom: { ...custom, salesRepId: salesRepId ?? undefined },
+        custom: { ...custom, salesRepId: salesRepId ?? undefined } as Prisma.InputJsonValue,
       },
     });
   }
@@ -51,9 +58,9 @@ export class SalesTeamService {
       where: { id: businessId },
       select: { metaData: true },
     });
-    const meta = (business?.metaData as Record<string, any>) ?? {};
-    const salesConfig = (meta.salesConfig as Record<string, any>) ?? {};
-    const commissionMap = (salesConfig.commissionRates as Record<string, number>) ?? {};
+    const meta = asRecord(business?.metaData);
+    const salesConfig = asRecord(meta.salesConfig);
+    const commissionMap = (salesConfig.commissionRates as Record<string, number> | undefined) ?? {};
 
     const reps: SalesRep[] = [];
     for (const s of staff) {
@@ -109,9 +116,9 @@ export class SalesTeamService {
   async setCommissionRate(businessId: string, staffId: string, rate: number) {
     await this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
-      const meta = (business?.metaData as Record<string, any>) ?? {};
-      const salesConfig = (meta.salesConfig as Record<string, any>) ?? {};
-      const commissionRates = { ...(salesConfig.commissionRates as Record<string, number> ?? {}), [staffId]: rate };
+      const meta = (business?.metaData as Record<string, unknown> | null) ?? {};
+      const salesConfig = asRecord(meta.salesConfig);
+      const commissionRates = { ...((salesConfig.commissionRates as Record<string, number> | undefined) ?? {}), [staffId]: rate };
 
       await tx.business.update({
         where: { id: businessId },
@@ -119,7 +126,7 @@ export class SalesTeamService {
           metaData: {
             ...meta,
             salesConfig: { ...salesConfig, commissionRates },
-          },
+          } as Prisma.InputJsonValue,
         },
       });
     });
@@ -151,7 +158,7 @@ export class SalesTeamService {
       const paidDeals = await this.prisma.client.invoice.count({
         where: { businessId, contactId: c.id, deletedAt: null, status: 'PAID' },
       });
-      const custom = (c.custom as Record<string, any>) ?? {};
+      const custom = asRecord(c.custom);
       result.push({
         id: c.id,
         name: [c.firstName, c.lastName].filter(Boolean).join(' ') || c.email,

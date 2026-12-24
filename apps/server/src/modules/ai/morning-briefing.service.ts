@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject, OnModuleInit, ForbiddenException, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CronSchedulerService } from './cron-scheduler.service';
@@ -9,6 +10,22 @@ import { WorkloadAggregatorService } from './workload-aggregator.service';
 import { filterVisibleActivity, type TimelineViewer } from '../timeline/timeline-visibility';
 import { resolveKeyToolSight } from './key-tool-sight';
 
+interface StoredBriefingStep {
+  order: number;
+  action: string;
+  riskTier: number;
+  inputPayload: unknown;
+  role: string | null;
+  toolName: string | null;
+  module: string | null;
+}
+
+interface StoredBriefingPlan {
+  id: string;
+  objective: string;
+  steps: StoredBriefingStep[];
+}
+
 export interface BriefingCard {
   stepOrder: number;
   title: string;
@@ -17,7 +34,7 @@ export interface BriefingCard {
   role: BusinessRole;
   suggestedAction: string;
   toolName: string;
-  args: Record<string, any>;
+  args: Record<string, unknown>;
   oneClickApprove: boolean;
   module: string;
 }
@@ -181,7 +198,7 @@ export class MorningBriefingService implements OnModuleInit {
               riskTier: this.governance.getToolTier(card.toolName),
               requiresApproval: !card.oneClickApprove,
               dependsOn: [],
-              inputPayload: card.args as any,
+              inputPayload: card.args as Prisma.InputJsonValue,
               role: card.role,
             })),
           },
@@ -201,7 +218,7 @@ export class MorningBriefingService implements OnModuleInit {
       date: today,
       totalCards: topCards.length,
       highImpactCards: topCards.filter((c) => c.impact === 'HIGH').length,
-      totalAtStake: topCards.reduce((sum, c) => sum + (c.args?.amount ?? 0), 0),
+      totalAtStake: topCards.reduce((sum, c) => sum + (typeof c.args?.amount === 'number' ? c.args.amount : 0), 0),
       cards: topCards,
     };
 
@@ -242,7 +259,9 @@ export class MorningBriefingService implements OnModuleInit {
       ...result,
       totalCards: cards.length,
       highImpactCards: cards.filter((c) => c.impact === 'HIGH').length,
-      totalAtStake: viewer.readable.has('revenue') ? cards.reduce((sum, c) => sum + (c.args?.amount ?? 0), 0) : 0,
+      totalAtStake: viewer.readable.has('revenue')
+        ? cards.reduce((sum, c) => sum + (typeof c.args?.amount === 'number' ? c.args.amount : 0), 0)
+        : 0,
       cards,
     };
   }
@@ -260,9 +279,6 @@ export class MorningBriefingService implements OnModuleInit {
       return { success: true };
     }
 
-    // Import FlowOrchestrator dynamically to avoid circular deps at module level
-    const { FlowOrchestratorService } = await import('./flow-orchestrator.service');
-    // Actually, we can't easily instantiate it here. Let's use a simpler approach:
     // The briefing plan is a normal AiPlan that gets executed by the existing plan execution pipeline.
     // This method is just a convenience to trigger execution of a single step.
 
@@ -418,7 +434,7 @@ export class MorningBriefingService implements OnModuleInit {
    * stored; a step the executor reaches (including one execute-all marks approved) goes through its step check
    * (`PlanExecutorService.evaluateStep`), which fails it.
    */
-  private async storedWithinSight(plan: any, businessId: string): Promise<BriefingResult> {
+  private async storedWithinSight(plan: StoredBriefingPlan, businessId: string): Promise<BriefingResult> {
     const result = this.formatBriefingResult(plan);
     const toolSight = await resolveKeyToolSight(this.prisma, businessId, {
       onReadFailure: (part, error) =>
@@ -429,31 +445,38 @@ export class MorningBriefingService implements OnModuleInit {
       ...result,
       totalCards: cards.length,
       highImpactCards: cards.filter((c) => c.impact === 'HIGH').length,
-      totalAtStake: cards.reduce((sum, c) => sum + (c.args?.amount ?? 0), 0),
+      totalAtStake: cards.reduce((sum, c) => sum + (typeof c.args?.amount === 'number' ? c.args.amount : 0), 0),
       cards,
     };
   }
 
-  private formatBriefingResult(plan: any): BriefingResult {
-    const cards: BriefingCard[] = plan.steps.map((step: any, idx: number) => ({
-      stepOrder: step.order,
-      title: step.action,
-      impact: step.riskTier >= 2 ? 'HIGH' : step.riskTier === 1 ? 'MEDIUM' : 'LOW',
-      impactScore: (step.riskTier * 10) + (step.inputPayload?.amount ? Math.min(step.inputPayload.amount / 100, 50) : 0),
-      role: (step.role ?? 'general') as BusinessRole,
-      suggestedAction: step.action,
-      toolName: step.toolName ?? '',
-      args: (step.inputPayload as Record<string, any>) ?? {},
-      oneClickApprove: step.riskTier <= 2,
-      module: step.module ?? 'system',
-    }));
+  private formatBriefingResult(plan: StoredBriefingPlan): BriefingResult {
+    const cards: BriefingCard[] = plan.steps.map((step) => {
+      const payload =
+        step.inputPayload && typeof step.inputPayload === 'object' && !Array.isArray(step.inputPayload)
+          ? (step.inputPayload as Record<string, unknown>)
+          : {};
+      const amount = typeof payload.amount === 'number' ? payload.amount : 0;
+      return {
+        stepOrder: step.order,
+        title: step.action,
+        impact: step.riskTier >= 2 ? 'HIGH' : step.riskTier === 1 ? 'MEDIUM' : 'LOW',
+        impactScore: (step.riskTier * 10) + (amount ? Math.min(amount / 100, 50) : 0),
+        role: (step.role ?? 'general') as BusinessRole,
+        suggestedAction: step.action,
+        toolName: step.toolName ?? '',
+        args: payload,
+        oneClickApprove: step.riskTier <= 2,
+        module: step.module ?? 'system',
+      };
+    });
 
     return {
       planId: plan.id,
       date: plan.objective.replace('Daily Briefing — ', ''),
       totalCards: cards.length,
       highImpactCards: cards.filter((c) => c.impact === 'HIGH').length,
-      totalAtStake: cards.reduce((sum, c) => sum + (c.args?.amount ?? 0), 0),
+      totalAtStake: cards.reduce((sum, c) => sum + (typeof c.args?.amount === 'number' ? c.args.amount : 0), 0),
       cards,
     };
   }
@@ -570,20 +593,6 @@ export class MorningBriefingService implements OnModuleInit {
 
   private async scanBookings(businessId: string): Promise<BriefingCard[]> {
     const cards: BriefingCard[] = [];
-
-    // Upcoming bookings today
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
-    const todayEnd = new Date();
-    todayEnd.setHours(23, 59, 59, 999);
-
-    const todayBookings = await this.prisma.client.booking.count({
-      where: {
-        businessId,
-        startTime: { gte: todayStart, lte: todayEnd },
-        status: { not: 'CANCELLED' },
-      },
-    });
 
     // Check calendar utilization for the week
     const weekStart = new Date();
