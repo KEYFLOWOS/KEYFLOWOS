@@ -119,6 +119,9 @@ export const LEDGERS = [
   // JOURNEY-SPEC-RACES (FU-L-065, RND-D G3): fixed sleeps in the live journeys, two shrink-only ceilings.
   { name: 'journeys.settle_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'SETTLE_CALLS_CEILING', kind: 'number', direction: 'shrink' },
   { name: 'journeys.wait_for_timeout_calls', file: 'scripts/ci/journey-sleep-ratchet.spec.mjs', constant: 'WAIT_FOR_TIMEOUT_CEILING', kind: 'number', direction: 'shrink' },
+  // SE-08 (Engine 4 — Top-Level E2E Determinism): waitForTimeout and skip counts in apps/web/e2e/*.spec.ts only shrink.
+  { name: 'e2e.top_level_wait_for_timeout', file: 'architecture/E2E-DETERMINISM-BASELINE.json', property: 'totals.waitForTimeoutCount', kind: 'json-number', direction: 'shrink' },
+  { name: 'e2e.top_level_skips', file: 'architecture/E2E-DETERMINISM-BASELINE.json', property: 'totals.skipCount', kind: 'json-number', direction: 'shrink' },
   // FU-E2E-LINT-FLOATING-PROMISES: line-scoped disables of the e2e floating-promise and empty-expect rules.
   { name: 'lint.e2e_rule_exceptions', file: 'apps/web/src/__tests__/e2e-lint-floating-promises.test.ts', constant: 'E2E_LINT_EXCEPTIONS_CEILING', kind: 'number', direction: 'shrink' },
   // V1-FU-CI-WINDOWS-PROOF-HANG (RND-CI-WINDOWS-HANG): spawnSync/execSync/execFileSync calls without a timeout in
