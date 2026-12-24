@@ -12,6 +12,7 @@ import { nanoid } from "./utils";
 import { toast } from "sonner";
 import { Surface } from "@/components/ui-v2/surface";
 import { Button } from "@/components/ui-v2/button";
+import { KeyModelSwitcher } from "./key-model-switcher";
 
 interface SlashCommand {
   id: string;
@@ -23,6 +24,7 @@ interface SlashCommand {
 }
 
 const SLASH_COMMANDS: SlashCommand[] = [
+  { id: "converge", label: "Converge", shortcut: "/converge", icon: Command, insert: "Converge my active streams against the Living Constitution: ", description: "Sync streams, PRs & burn-down ledger" },
   { id: "task", label: "Task", shortcut: "/task", icon: Check, insert: "Create a task: ", description: "Add a task to your queue" },
   { id: "email", label: "Email", shortcut: "/email", icon: Paperclip, insert: "Draft an email to ", description: "Compose a professional email" },
   { id: "schedule", label: "Schedule", shortcut: "/schedule", icon: Check, insert: "Schedule ", description: "Plan a meeting or event" },
@@ -304,6 +306,8 @@ export function KeyChatCommandBar({ onSend, onStop, disabled, showModeBadge = tr
               >
                 {isRecording ? <Square className="h-3.5 w-3.5" /> : <Mic className="h-4 w-4" />}
               </Button>
+
+              <KeyModelSwitcher disabled={isLoading || isUploading} />
             </div>
 
             {isLoading ? (

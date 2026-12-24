@@ -451,6 +451,21 @@ export function useKeyChatActions() {
 
       const history = buildHistory().slice(0, -1); // exclude the empty assistant placeholder
 
+      const hubHints: string[] = [...(chat.pageContext?.hints ?? [])];
+      if (chat.selectedModel.provider !== "auto") {
+        hubHints.push(`llm:provider=${chat.selectedModel.provider}`);
+        if (chat.selectedModel.modelId) {
+          hubHints.push(`llm:model=${chat.selectedModel.modelId}`);
+        }
+      }
+      if (chat.enabledTools.length > 0) {
+        hubHints.push(`tools:enabled=${chat.enabledTools.join(",")}`);
+      }
+      const enrichedPageContext =
+        hubHints.length > 0
+          ? { ...(chat.pageContext ?? {}), hints: hubHints }
+          : chat.pageContext;
+
       const fallbackToRest = async () => {
         try {
           const res = await sendFlowChat(
@@ -458,7 +473,7 @@ export function useKeyChatActions() {
             messageText,
             history,
             opts?.pendingConfirmation,
-            chat.pageContext as Record<string, unknown>,
+            enrichedPageContext as Record<string, unknown>,
             chat.activeSessionId,
             attachments.map((a) => ({
               type: getAttachmentType(a.contentType),
@@ -523,7 +538,7 @@ export function useKeyChatActions() {
           message: messageText,
           history,
           sessionId: chat.activeSessionId,
-          pageContext: chat.pageContext,
+          pageContext: enrichedPageContext,
           attachments,
           // Send a role ONLY when the user picked a specific one.
           //

@@ -6,6 +6,8 @@ import { PanelLeft, Plus, MessageSquare, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
+import { KeyConvergenceHubDrawer } from "./key-convergence-hub-drawer";
+
 interface KeyChatShellProps {
   className?: string;
 }
@@ -97,6 +99,7 @@ export function KeyChatShell({ className }: KeyChatShellProps) {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <KeyConvergenceHubDrawer />
             <Button
               variant="ghost"
               size="sm"

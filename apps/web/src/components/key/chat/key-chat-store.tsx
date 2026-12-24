@@ -17,7 +17,16 @@ import type {
   KeyChatSession,
   KeyChatStatus,
   KeyChatMode,
+  KeyModelPreference,
 } from "./types";
+
+const DEFAULT_MODEL_PREFERENCE: KeyModelPreference = {
+  provider: "auto",
+  label: "Auto (KEY Router)",
+};
+
+const DEFAULT_ENABLED_TOOLS = ["convergence", "google-drive", "whatsapp", "calendar", "mcp"];
+const MODEL_STORAGE_KEY = "kf:key-hub:selected-model";
 
 interface KeyChatContextValue {
   open: boolean;
@@ -56,6 +65,12 @@ interface KeyChatContextValue {
   chatMode?: KeyChatMode;
   setChatMode: (mode?: KeyChatMode) => void;
 
+  selectedModel: KeyModelPreference;
+  setSelectedModel: (model: KeyModelPreference) => void;
+
+  enabledTools: string[];
+  toggleTool: (toolId: string) => void;
+
   error?: string;
   setError: (error?: string) => void;
 
@@ -70,6 +85,27 @@ interface KeyChatContextValue {
 
 const KeyChatContext = createContext<KeyChatContextValue | undefined>(undefined);
 
+function readStoredModel(): KeyModelPreference {
+  if (typeof window === "undefined") return DEFAULT_MODEL_PREFERENCE;
+  try {
+    const raw = window.sessionStorage.getItem(MODEL_STORAGE_KEY);
+    if (!raw) return DEFAULT_MODEL_PREFERENCE;
+    const parsed = JSON.parse(raw) as Partial<KeyModelPreference>;
+    if (parsed && typeof parsed.provider === "string" && typeof parsed.label === "string") {
+      return {
+        provider: parsed.provider as KeyModelPreference["provider"],
+        modelId: typeof parsed.modelId === "string" ? parsed.modelId : undefined,
+        label: parsed.label,
+      };
+    }
+  } catch (err) {
+    if (err instanceof Error && process.env.NODE_ENV === "development") {
+      console.warn("[KeyChatProvider] ignoring unreadable stored model preference:", err.message);
+    }
+  }
+  return DEFAULT_MODEL_PREFERENCE;
+}
+
 export function KeyChatProvider({ children }: { children: ReactNode }) {
   const [open, setOpenState] = useState(false);
   const [activeSessionId, setActiveSessionIdState] = useState<string | null>(null);
@@ -81,8 +117,29 @@ export function KeyChatProvider({ children }: { children: ReactNode }) {
   const [currentModule, setCurrentModule] = useState<CopilotModule | undefined>(undefined);
   const [pageContext, setPageContext] = useState<KeyChatPageContext | undefined>(undefined);
   const [chatMode, setChatMode] = useState<KeyChatMode | undefined>("general");
+  const [selectedModel, setSelectedModelState] = useState<KeyModelPreference>(readStoredModel);
+  const [enabledTools, setEnabledTools] = useState<string[]>(DEFAULT_ENABLED_TOOLS);
   const [error, setErrorState] = useState<string | undefined>(undefined);
   const [showHistory, setShowHistoryState] = useState(true);
+
+  const setSelectedModel = useCallback((model: KeyModelPreference) => {
+    setSelectedModelState(model);
+    if (typeof window !== "undefined") {
+      try {
+        window.sessionStorage.setItem(MODEL_STORAGE_KEY, JSON.stringify(model));
+      } catch (err) {
+        if (err instanceof Error && process.env.NODE_ENV === "development") {
+          console.warn("[KeyChatProvider] could not persist model preference:", err.message);
+        }
+      }
+    }
+  }, []);
+
+  const toggleTool = useCallback((toolId: string) => {
+    setEnabledTools((prev) =>
+      prev.includes(toolId) ? prev.filter((id) => id !== toolId) : [...prev, toolId],
+    );
+  }, []);
 
   // P433: the store's own lifetime (it sits in the app layout and outlives the components that read through it).
   const aliveRef = useRef(true);
@@ -223,6 +280,10 @@ export function KeyChatProvider({ children }: { children: ReactNode }) {
         setPageContext,
         chatMode,
         setChatMode,
+        selectedModel,
+        setSelectedModel,
+        enabledTools,
+        toggleTool,
         error,
         setError,
         showHistory,

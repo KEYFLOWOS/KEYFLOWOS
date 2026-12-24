@@ -27,3 +27,5 @@ export { KeyFullChatShell } from "./key-full-chat-shell";
 export { useKeyVoiceQueue, KeyMessageVoice } from "./use-key-voice-queue";
 export { KeyActionChips } from "./key-action-chips";
 export { KeyGenomePreview } from "./key-genome-preview";
+export { KeyModelSwitcher, KEY_HUB_MODEL_OPTIONS } from "./key-model-switcher";
+export { KeyConvergenceHubDrawer, KEY_HUB_TOOL_OPTIONS } from "./key-convergence-hub-drawer";
