@@ -141,4 +141,84 @@ describe('Computational Capability Atlas — Phase D Compute Sidecar Client (CCA
     expect(seenHeaders['x-internal-secret']).toBe('shared-internal-token');
     expect(hasSignal).toBe(true);
   });
+
+  it('calls /v1/plan/event-cashflow with X-Internal-Secret and enforces INV-EVENT-01 & INV-EVENT-02 fail-closed guards', async () => {
+    let seenSecret = '';
+    const validResponse = {
+      status: 'OPTIMAL' as const,
+      engine: 'exact_cpm_cashflow_optimizer',
+      llm_calls: 0,
+      baseline_min_cash_cents: 4_500_000,
+      baseline_closing_cash_cents: 5_000_000,
+      max_affordable_budget_cents: 3_000_000,
+      subtotal_net_cents: 900_000,
+      total_vat_input_credit_cents: 112_500,
+      total_gross_cents: 1_012_500,
+      contingency_reserve_cents: 101_250,
+      total_committed_cents: 1_113_750,
+      post_event_min_cash_cents: 3_487_500,
+      post_event_min_cash_day: 20,
+      post_event_closing_cash_cents: 3_987_500,
+      shortfall_cents: 0,
+      project_duration_days: 5,
+      critical_path: ['venue'],
+      selected_components: [],
+      dropped_optional_components: [],
+      call_plan: [],
+      daily_cashflow: [],
+      conservation_verified: true,
+    };
+
+    const client = new ComputeSidecarClient({
+      baseUrl: 'http://compute-engine:8090',
+      internalSecret: 'event-secret-token',
+      fetcher: async (url, init) => {
+        expect(url).toBe('http://compute-engine:8090/v1/plan/event-cashflow');
+        seenSecret = init.headers['x-internal-secret'] ?? '';
+        return { ok: true, status: 200, json: async () => validResponse };
+      },
+    });
+
+    const req = {
+      horizon_days: 30,
+      opening_cash_cents: 4_500_000,
+      safety_reserve_cents: 1_500_000,
+      components: [
+        {
+          id: 'venue',
+          name: 'Venue',
+          duration_days: 5,
+          quotes: [{ vendor_id: 'v1', vendor_name: 'POS Hall', quote_cents: 900_000 }],
+        },
+      ],
+    };
+
+    const plan = await client.planEventCashflow(req);
+    expect(plan.status).toBe('OPTIMAL');
+    expect(plan.llm_calls).toBe(0);
+    expect(plan.conservation_verified).toBe(true);
+    expect(seenSecret).toBe('event-secret-token');
+
+    // Negative control 1 (INV-EVENT-01): corrupted conservation_verified=false MUST throw
+    const badConservation = new ComputeSidecarClient({
+      baseUrl: 'http://compute-engine:8090',
+      fetcher: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ ...validResponse, conservation_verified: false }),
+      }),
+    });
+    await expect(badConservation.planEventCashflow(req)).rejects.toThrow(/INV-EVENT-01/);
+
+    // Negative control 2 (INV-EVENT-02): OPTIMAL response breaching safety_reserve_cents MUST throw
+    const badReserve = new ComputeSidecarClient({
+      baseUrl: 'http://compute-engine:8090',
+      fetcher: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ ...validResponse, post_event_min_cash_cents: 1_000_000 }),
+      }),
+    });
+    await expect(badReserve.planEventCashflow(req)).rejects.toThrow(/INV-EVENT-02/);
+  });
 });
