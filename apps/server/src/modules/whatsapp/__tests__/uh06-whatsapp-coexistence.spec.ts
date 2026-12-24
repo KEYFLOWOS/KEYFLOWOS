@@ -417,48 +417,58 @@ describe('UH-06 — WhatsApp Business Cloud API Coexistence, Voice-Note Cost Pol
     });
 
     it('captures inbound WhatsApp voice notes with cost-tracked transcription policy event', async () => {
-      const voicePayload = {
-        object: 'whatsapp_business_account',
-        entry: [
-          {
-            changes: [
-              {
-                field: 'messages',
-                value: {
-                  metadata: { phone_number_id: PHONE_NUMBER_ID },
-                  contacts: [{ wa_id: '18685550142', profile: { name: 'Tessa Ali' } }],
-                  messages: [
-                    {
-                      id: 'wamid.voice.99',
-                      from: '18685550142',
-                      timestamp: '1734900200',
-                      type: 'audio',
-                      audio: { id: 'media_voice_99', mime_type: 'audio/ogg; codecs=opus', voice: true, duration: 30 },
-                    },
-                  ],
+      const prevLlmDisabled = process.env.LLM_DISABLED;
+      process.env.LLM_DISABLED = '1';
+      try {
+        const voicePayload = {
+          object: 'whatsapp_business_account',
+          entry: [
+            {
+              changes: [
+                {
+                  field: 'messages',
+                  value: {
+                    metadata: { phone_number_id: PHONE_NUMBER_ID },
+                    contacts: [{ wa_id: '18685550142', profile: { name: 'Tessa Ali' } }],
+                    messages: [
+                      {
+                        id: 'wamid.voice.99',
+                        from: '18685550142',
+                        timestamp: '1734900200',
+                        type: 'audio',
+                        audio: { id: 'media_voice_99', mime_type: 'audio/ogg; codecs=opus', voice: true, duration: 30 },
+                      },
+                    ],
+                  },
                 },
-              },
-            ],
-          },
-        ],
-      };
-      const rawBody = Buffer.from(JSON.stringify(voicePayload));
-      const res = await controller.sharedWebhook(
-        voicePayload as never,
-        undefined,
-        undefined,
-        undefined,
-        { headers: { 'x-hub-signature-256': signMeta(rawBody) }, rawBody } as never,
-      );
+              ],
+            },
+          ],
+        };
+        const rawBody = Buffer.from(JSON.stringify(voicePayload));
+        const res = await controller.sharedWebhook(
+          voicePayload as never,
+          undefined,
+          undefined,
+          undefined,
+          { headers: { 'x-hub-signature-256': signMeta(rawBody) }, rawBody } as never,
+        );
 
-      expect(res).toMatchObject({ success: true, routed: true, contactId: 'contact_tessa' });
-      const voiceEvt = emittedEvents.find((e) => e.name === 'whatsapp.voice_note.received');
-      expect(voiceEvt).toBeTruthy();
-      expect(voiceEvt?.payload.transcriptionDecision).toMatchObject({
-        allowed: false, // LLM_DISABLED=1 in test env!
-        reasonCode: 'LLM_DISABLED',
-        estimatedCostMicroUsd: 3000,
-      });
+        expect(res).toMatchObject({ success: true, routed: true, contactId: 'contact_tessa' });
+        const voiceEvt = emittedEvents.find((e) => e.name === 'whatsapp.voice_note.received');
+        expect(voiceEvt).toBeTruthy();
+        expect(voiceEvt?.payload.transcriptionDecision).toMatchObject({
+          allowed: false,
+          reasonCode: 'LLM_DISABLED',
+          estimatedCostMicroUsd: 3000,
+        });
+      } finally {
+        if (prevLlmDisabled === undefined) {
+          delete process.env.LLM_DISABLED;
+        } else {
+          process.env.LLM_DISABLED = prevLlmDisabled;
+        }
+      }
     });
 
     it('D-384 outbound lock blocks Meta API fetch fail-closed and exposes locked status on getStatus()', async () => {

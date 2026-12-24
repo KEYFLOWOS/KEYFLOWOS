@@ -9,6 +9,7 @@ import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { encryptToken, decryptToken, isTokenEncrypted } from '../../core/crypto/token-crypto';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
+import { KEY_INBOX_CHANNELS } from '../../core/communications/key-inbox.constants';
 import type { ResolvedEntity } from '../../core/connectors/entity-resolution.service';
 import { STAFF_CHAT_BRIDGE_PORT, StaffChatBridgePort } from '../../core/ports/commerce-structure-ports';
 import { schedulersDisabled } from '../../core/config/env';
