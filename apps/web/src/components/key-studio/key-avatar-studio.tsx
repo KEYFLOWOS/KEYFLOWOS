@@ -44,8 +44,11 @@ import {
   useSpatialIterations,
 } from "@/lib/key-avatar/key-spatial-snapshots";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
+import { AskKeyEmbodimentPanel, OsUiBuilderPanel } from "./key-self-embodiment-panel";
 
 type StudioTab =
+  | "ask-key"
+  | "ui-builder"
   | "presets"
   | "forge"
   | "iterations"
@@ -255,6 +258,8 @@ export function KeyAvatarStudio() {
   };
 
   const TABS: { id: StudioTab; label: string }[] = [
+    { id: "ask-key", label: "Ask KEY" },
+    { id: "ui-builder", label: "UI Builder" },
     { id: "presets", label: "Presets" },
     { id: "forge", label: `3D Forge (${forgeAssets.length})` },
     { id: "iterations", label: `Versions (${iterations.length})` },
@@ -391,6 +396,8 @@ export function KeyAvatarStudio() {
 
           {/* Tab Contents */}
           <div className="space-y-3 flex-1">
+            {tab === "ask-key" && <AskKeyEmbodimentPanel />}
+            {tab === "ui-builder" && <OsUiBuilderPanel />}
             {tab === "presets" && (
               <>
                 {/* 3 Live Taste Dials — instant thumb tuning without code edits */}
@@ -401,28 +408,25 @@ export function KeyAvatarStudio() {
                   <SliderRow
                     label="Negative Space / Line Spacing"
                     value={config.taste.negativeSpace}
-                    min={0.5}
-                    max={2.0}
+                    min={0.1}
+                    max={1.0}
                     step={0.05}
-                    suffix="×"
                     onChange={(v) => patch((c) => ({ ...c, taste: { ...c.taste, negativeSpace: v } }))}
                   />
                   <SliderRow
                     label="Dome / Aura Transparency"
                     value={config.taste.domeTransparency}
-                    min={0.15}
-                    max={1.6}
+                    min={0.1}
+                    max={1.0}
                     step={0.05}
-                    suffix="×"
                     onChange={(v) => patch((c) => ({ ...c, taste: { ...c.taste, domeTransparency: v } }))}
                   />
                   <SliderRow
                     label="Keyhole Black-Hole Contrast"
                     value={config.taste.keyholeDarkness}
-                    min={0.5}
-                    max={2.0}
+                    min={0.1}
+                    max={1.0}
                     step={0.05}
-                    suffix="×"
                     onChange={(v) => patch((c) => ({ ...c, taste: { ...c.taste, keyholeDarkness: v } }))}
                   />
                 </div>

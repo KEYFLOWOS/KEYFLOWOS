@@ -628,11 +628,15 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
       autoSpinSpeed: clampFinite(frg.autoSpinSpeed, d.forge.autoSpinSpeed, -1.5, 1.5),
     },
     taste: {
-      negativeSpace: clampFinite(tst.negativeSpace, d.taste.negativeSpace, 0.5, 2.0),
-      domeTransparency: clampFinite(tst.domeTransparency, d.taste.domeTransparency, 0.15, 1.6),
-      keyholeDarkness: clampFinite(tst.keyholeDarkness, d.taste.keyholeDarkness, 0.5, 2.0),
+      negativeSpace: clampFinite(tst.negativeSpace, d.taste.negativeSpace, 0, 1),
+      domeTransparency: clampFinite(tst.domeTransparency, d.taste.domeTransparency, 0, 1),
+      keyholeDarkness: clampFinite(tst.keyholeDarkness, d.taste.keyholeDarkness, 0, 1),
     },
   };
+}
+
+export function mergeKeyAvatarConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyAvatarConfig {
+  return mergeConfig(partial);
 }
 
 export function readKeyAvatarConfig(): KeyAvatarConfig {

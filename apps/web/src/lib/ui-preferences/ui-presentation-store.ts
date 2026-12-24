@@ -19,11 +19,36 @@ export type UiAvatarPresence = "floating-orb" | "docked-pill" | "minimal";
 
 export type UiSymbolicStyle = "sacred-electric" | "neutral-precision";
 
+export type UiSurfaceAtmosphere =
+  | "deep-void"
+  | "obsidian-glass"
+  | "celestial-aurora"
+  | "warm-sovereign";
+
+export type UiLayoutDensity = "spacious" | "balanced" | "compact";
+
+export type UiCornerGeometry = "sharp" | "sculpted" | "organic";
+
+export type UiConstellationFocus =
+  | "all"
+  | "commerce"
+  | "crm"
+  | "operations"
+  | "intelligence"
+  | "genome";
+
 export interface UiPresentationPreferences {
   version: 1;
   navigationMode: UiNavigationMode;
   avatarPresence: UiAvatarPresence;
   symbolicStyle: UiSymbolicStyle;
+  surfaceAtmosphere: UiSurfaceAtmosphere;
+  density: UiLayoutDensity;
+  cornerRadius: UiCornerGeometry;
+  glassBlur: number;
+  accentPrimary: string;
+  accentSecondary: string;
+  constellationFocus: UiConstellationFocus;
 }
 
 export const DEFAULT_UI_PREFERENCES: UiPresentationPreferences = {
@@ -31,6 +56,13 @@ export const DEFAULT_UI_PREFERENCES: UiPresentationPreferences = {
   navigationMode: "spatial-360",
   avatarPresence: "floating-orb",
   symbolicStyle: "sacred-electric",
+  surfaceAtmosphere: "deep-void",
+  density: "balanced",
+  cornerRadius: "sculpted",
+  glassBlur: 14,
+  accentPrimary: "#f97316",
+  accentSecondary: "#14b8a6",
+  constellationFocus: "all",
 };
 
 const VALID_NAV_MODES = new Set<UiNavigationMode>([
@@ -50,6 +82,45 @@ const VALID_SYMBOLIC = new Set<UiSymbolicStyle>([
   "sacred-electric",
   "neutral-precision",
 ]);
+
+const VALID_ATMOSPHERE = new Set<UiSurfaceAtmosphere>([
+  "deep-void",
+  "obsidian-glass",
+  "celestial-aurora",
+  "warm-sovereign",
+]);
+
+const VALID_DENSITY = new Set<UiLayoutDensity>([
+  "spacious",
+  "balanced",
+  "compact",
+]);
+
+const VALID_CORNER = new Set<UiCornerGeometry>([
+  "sharp",
+  "sculpted",
+  "organic",
+]);
+
+const VALID_FOCUS = new Set<UiConstellationFocus>([
+  "all",
+  "commerce",
+  "crm",
+  "operations",
+  "intelligence",
+  "genome",
+]);
+
+const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+function clampBlur(v: unknown, fallback: number): number {
+  if (typeof v !== "number" || !Number.isFinite(v)) return fallback;
+  return Math.max(0, Math.min(24, Math.round(v)));
+}
+
+function safeHex(v: unknown, fallback: string): string {
+  return typeof v === "string" && HEX_COLOR_RE.test(v.trim()) ? v.trim().toLowerCase() : fallback;
+}
 
 const STORAGE_KEY = "kf.ui-presentation.v1";
 const CHANGE_EVENT = "kf:ui-presentation-change";
@@ -78,6 +149,29 @@ export function normalizeUiPreferences(
       VALID_SYMBOLIC.has(partial.symbolicStyle as UiSymbolicStyle)
         ? (partial.symbolicStyle as UiSymbolicStyle)
         : DEFAULT_UI_PREFERENCES.symbolicStyle,
+    surfaceAtmosphere:
+      typeof partial.surfaceAtmosphere === "string" &&
+      VALID_ATMOSPHERE.has(partial.surfaceAtmosphere as UiSurfaceAtmosphere)
+        ? (partial.surfaceAtmosphere as UiSurfaceAtmosphere)
+        : DEFAULT_UI_PREFERENCES.surfaceAtmosphere,
+    density:
+      typeof partial.density === "string" &&
+      VALID_DENSITY.has(partial.density as UiLayoutDensity)
+        ? (partial.density as UiLayoutDensity)
+        : DEFAULT_UI_PREFERENCES.density,
+    cornerRadius:
+      typeof partial.cornerRadius === "string" &&
+      VALID_CORNER.has(partial.cornerRadius as UiCornerGeometry)
+        ? (partial.cornerRadius as UiCornerGeometry)
+        : DEFAULT_UI_PREFERENCES.cornerRadius,
+    glassBlur: clampBlur(partial.glassBlur, DEFAULT_UI_PREFERENCES.glassBlur),
+    accentPrimary: safeHex(partial.accentPrimary, DEFAULT_UI_PREFERENCES.accentPrimary),
+    accentSecondary: safeHex(partial.accentSecondary, DEFAULT_UI_PREFERENCES.accentSecondary),
+    constellationFocus:
+      typeof partial.constellationFocus === "string" &&
+      VALID_FOCUS.has(partial.constellationFocus as UiConstellationFocus)
+        ? (partial.constellationFocus as UiConstellationFocus)
+        : DEFAULT_UI_PREFERENCES.constellationFocus,
   };
 }
 
