@@ -2331,75 +2331,6 @@ function createCelestialHaloMaterial(
 }
 
 /**
- * Ephemeral Celestial Mist Veil Shader:
- * Whisper-soft cosmic stardust aurora halo dissolving seamlessly into infinite #000000 space
- * (alpha <= 0.22, zero hard globe rim).
- */
-function createEphemeralCelestialMistMaterial(
-  palette: KeyAvatarPaletteConfig,
-  coronaIntensity: number,
-): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    uniforms: {
-      uTime: { value: 0 },
-      uAudio: { value: 0 },
-      uPrimary: { value: new THREE.Color(palette.primary) },
-      uSecondary: { value: new THREE.Color(palette.secondary) },
-      uCore: { value: new THREE.Color(palette.core) },
-      uIvory: { value: new THREE.Color(palette.ivory) },
-      uCorona: { value: coronaIntensity },
-    },
-    vertexShader: `
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      void main() {
-        vLocalPos = position;
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      uniform float uAudio;
-      uniform vec3 uPrimary;
-      uniform vec3 uSecondary;
-      uniform vec3 uCore;
-      uniform vec3 uIvory;
-      uniform float uCorona;
-      varying vec3 vLocalPos;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-
-      void main() {
-        vec3 d = normalize(vLocalPos + vec3(0.0001));
-        float az = atan(d.z, d.x);
-        float el = asin(clamp(d.y, -1.0, 1.0));
-        float t = uTime * (0.45 + uAudio * 0.5);
-
-        float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
-        // Bell-shaped volumetric mist: zero at silhouette edge (no glass globe!) & clear at center
-        float softMist = smoothstep(0.05, 0.45, ndv) * (1.0 - smoothstep(0.5, 0.96, ndv));
-        float shimmer = pow(max(0.0, 0.5 + 0.5 * sin(az * 4.0 + sin(el * 3.0 + t) * 1.4 - t * 0.9)), 2.5);
-        float hue = clamp(0.5 + 0.5 * sin(az * 2.0 + el * 2.0 + t * 0.4), 0.0, 1.0);
-        vec3 col = mix(uSecondary, uCore, hue) + uPrimary * (1.0 - hue) * 0.45;
-        col = mix(col, uIvory, shimmer * 0.35);
-
-        float alpha = clamp(softMist * (0.12 + shimmer * 0.16), 0.0, 0.24);
-        if (alpha < 0.003) discard;
-        gl_FragColor = vec4(col * (0.7 + uCorona * 0.25), alpha);
-      }
-    `,
-  });
-}
-
-/**
  * Celestial 5D Majesty (Ephemeral Edition):
  *  - Center: Vertically-revolved 3D pitch-black Keyhole Singularity with hairline starlight corona
  *  - 5D Core: Real 32-vertex, 80-edge gossamer 5D Penteract hyper-folding through XW/YV/ZV/WV planes
@@ -2420,8 +2351,8 @@ function Celestial5DMajestyAssembly({
   const bridgeStrutsRef = useRef<THREE.InstancedMesh | null>(null);
   const verticesRef = useRef<THREE.InstancedMesh | null>(null);
   const halosGroupRef = useRef<THREE.Group | null>(null);
+  const penteractGroupRef = useRef<THREE.Group | null>(null);
   const starsInstRef = useRef<THREE.InstancedMesh | null>(null);
-  const mistRef = useRef<THREE.Mesh | null>(null);
 
   const haloMatA = useMemo(
     () => createCelestialHaloMaterial(palette.core, palette.primary, palette.ivory, sing.coronaIntensity, 0),
@@ -2434,10 +2365,6 @@ function Celestial5DMajestyAssembly({
   const haloMatC = useMemo(
     () => createCelestialHaloMaterial(palette.ivory, palette.secondary, palette.core, sing.coronaIntensity, 4.2),
     [palette.ivory, palette.secondary, palette.core, sing.coronaIntensity],
-  );
-  const mistMat = useMemo(
-    () => createEphemeralCelestialMistMaterial(palette, sing.coronaIntensity),
-    [palette, sing.coronaIntensity],
   );
 
   // 160 celestial stardust motes distributed across 3 concentric Fibonacci shells
@@ -2472,14 +2399,18 @@ function Celestial5DMajestyAssembly({
     const audio = audioEnergyRef.current;
 
     // 1. Live 5D Penteract hyper-folding (32 vertices, 64 internal 4-cube edges, 16 5D-bridge edges)
-    const foldT = t * 0.26 * (1 + audio * 0.7);
+    const foldT = t * 0.28 * (1 + audio * 0.7) + 0.55;
     const angles = {
       xw: foldT,
-      yv: foldT * 0.78,
-      zv: foldT * 0.54,
+      yv: foldT * 0.78 + 0.4,
+      zv: foldT * 0.54 + 0.25,
       wv: foldT * 0.62,
     };
-    const pentScale = sing.lensingRadius * (0.94 + ex * 0.34 + audio * 0.08);
+    const pentScale = sing.lensingRadius * (1.1 + ex * 0.34 + audio * 0.08);
+    if (penteractGroupRef.current) {
+      penteractGroupRef.current.rotation.y = t * 0.12 + 0.45;
+      penteractGroupRef.current.rotation.x = 0.28 + Math.sin(t * 0.18) * 0.12;
+    }
     for (let i = 0; i < PENTERACT_VERTS.length; i += 1) {
       const r5 = rotateVec5(PENTERACT_VERTS[i], angles);
       const [px, py, pz] = projectVec5To3D(r5, pentScale);
@@ -2563,17 +2494,6 @@ function Celestial5DMajestyAssembly({
       }
       starsInstRef.current.instanceMatrix.needsUpdate = true;
     }
-
-    // 4. Ephemeral celestial aurora mist
-    if (mistRef.current) {
-      mistRef.current.rotation.y = -t * 0.05;
-      mistRef.current.scale.setScalar(sing.lensingRadius * (1 + ex * 0.35));
-      const mat = mistRef.current.material;
-      if (mat instanceof THREE.ShaderMaterial) {
-        mat.uniforms.uTime.value = t;
-        mat.uniforms.uAudio.value = audio;
-      }
-    }
   });
 
   return (
@@ -2588,43 +2508,45 @@ function Celestial5DMajestyAssembly({
       />
 
       {/* 2. GOSSAMER 5D PENTERACT (32 Star-Vertices · 64 4-Cube Filaments · 16 5D-Bridge Filaments) */}
-      <instancedMesh
-        ref={innerStrutsRef}
-        args={[undefined, undefined, PENTERACT_INTERNAL_4CUBE_EDGES.length]}
-      >
-        <cylinderGeometry args={[1, 1, 1, 6, 1]} />
-        <meshStandardMaterial
-          color={palette.core}
-          emissive={palette.primary}
-          emissiveIntensity={1.55}
-          transparent
-          opacity={0.62}
-          toneMapped={false}
-        />
-      </instancedMesh>
-      <instancedMesh
-        ref={bridgeStrutsRef}
-        args={[undefined, undefined, PENTERACT_5D_BRIDGE_EDGES.length]}
-      >
-        <cylinderGeometry args={[1, 1, 1, 6, 1]} />
-        <meshStandardMaterial
-          color={palette.secondary}
-          emissive={palette.secondary}
-          emissiveIntensity={1.75}
-          transparent
-          opacity={0.54}
-          toneMapped={false}
-        />
-      </instancedMesh>
-      <instancedMesh ref={verticesRef} args={[undefined, undefined, PENTERACT_VERTS.length]}>
-        <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial
-          color={palette.ivory}
-          emissive={palette.ivory}
-          emissiveIntensity={2.6}
-          toneMapped={false}
-        />
-      </instancedMesh>
+      <group ref={penteractGroupRef}>
+        <instancedMesh
+          ref={innerStrutsRef}
+          args={[undefined, undefined, PENTERACT_INTERNAL_4CUBE_EDGES.length]}
+        >
+          <cylinderGeometry args={[1, 1, 1, 6, 1]} />
+          <meshStandardMaterial
+            color={palette.core}
+            emissive={palette.primary}
+            emissiveIntensity={1.6}
+            transparent
+            opacity={0.68}
+            toneMapped={false}
+          />
+        </instancedMesh>
+        <instancedMesh
+          ref={bridgeStrutsRef}
+          args={[undefined, undefined, PENTERACT_5D_BRIDGE_EDGES.length]}
+        >
+          <cylinderGeometry args={[1, 1, 1, 6, 1]} />
+          <meshStandardMaterial
+            color={palette.secondary}
+            emissive={palette.secondary}
+            emissiveIntensity={1.85}
+            transparent
+            opacity={0.6}
+            toneMapped={false}
+          />
+        </instancedMesh>
+        <instancedMesh ref={verticesRef} args={[undefined, undefined, PENTERACT_VERTS.length]}>
+          <octahedronGeometry args={[1, 0]} />
+          <meshStandardMaterial
+            color={palette.ivory}
+            emissive={palette.ivory}
+            emissiveIntensity={2.6}
+            toneMapped={false}
+          />
+        </instancedMesh>
+      </group>
 
       {/* 3. THREE MAJESTIC GOLDEN-RATIO CELESTIAL HALO RINGS */}
       <group ref={halosGroupRef}>
@@ -2649,11 +2571,6 @@ function Celestial5DMajestyAssembly({
           toneMapped={false}
         />
       </instancedMesh>
-
-      {/* 5. WHISPER-SOFT EPHEMERAL CELESTIAL AURORA MIST */}
-      <mesh ref={mistRef} material={mistMat}>
-        <sphereGeometry args={[1.76, 48, 48]} />
-      </mesh>
     </group>
   );
 }
