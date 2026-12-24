@@ -82,7 +82,7 @@ export class RevenueAttributionService {
     input: RecordRevenueInput,
     tx?: Prisma.TransactionClient,
   ): Promise<void> {
-    const db = tx ? (tx as any) : (this.prisma.client as any);
+    const db = (tx as unknown as PrismaService['client'] | undefined) ?? this.prisma.client;
     if (!Number.isFinite(input.amount) || input.amount <= 0) {
       return;
     }
@@ -101,7 +101,7 @@ export class RevenueAttributionService {
           input.referralCode,
           db,
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `[revenue-attribution] referral lookup failed code=${input.referralCode}: ${(err as Error).message}`,
         );
@@ -297,7 +297,7 @@ export class RevenueAttributionService {
   private async resolveReferralContact(
     businessId: string,
     referralCode: string,
-    db: Prisma.TransactionClient,
+    db: PrismaService['client'],
   ): Promise<string | null> {
     // CRM stores referral code in Contact.custom JSON. We use a JSON
     // path predicate so we don't have to scan + decode every contact in JS.
