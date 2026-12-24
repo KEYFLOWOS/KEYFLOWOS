@@ -1,7 +1,13 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { skipTenantIsolation } from '@keyflow/db';
+import type { Prisma } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { randomUUID } from 'crypto';
+
+interface CourseLessonEntry {
+  id: string;
+  [key: string]: unknown;
+}
 
 @Injectable()
 export class EducationService {
@@ -10,7 +16,7 @@ export class EducationService {
   ) {}
 
   async listCourses(filters?: { category?: string; difficulty?: string }) {
-    const where: any = { isPublished: true, businessId: null };
+    const where: Prisma.CourseWhereInput = { isPublished: true, businessId: null };
     if (filters?.category) where.category = filters.category;
     if (filters?.difficulty) where.difficulty = filters.difficulty;
 
@@ -39,7 +45,7 @@ export class EducationService {
     category: string;
     difficulty?: string;
     duration?: number;
-    lessons: any;
+    lessons: Prisma.InputJsonValue;
     isPublished?: boolean;
     isFree?: boolean;
     price?: number;
@@ -70,7 +76,7 @@ export class EducationService {
     category?: string;
     difficulty?: string;
     duration?: number;
-    lessons?: any;
+    lessons?: Prisma.InputJsonValue;
     isPublished?: boolean;
     isFree?: boolean;
     price?: number;
@@ -122,11 +128,16 @@ export class EducationService {
     });
     if (!enrollment) return null;
 
-    const progress: Record<string, boolean> = (enrollment.progress as any) ?? {};
+    const progress: Record<string, boolean> =
+      enrollment.progress && typeof enrollment.progress === 'object' && !Array.isArray(enrollment.progress)
+        ? { ...(enrollment.progress as Record<string, boolean>) }
+        : {};
     progress[lessonId] = completed;
 
-    const lessons = (enrollment.course.lessons as any[]) ?? [];
-    const allCompleted = lessons.length > 0 && lessons.every((l: any) => progress[l.id] === true);
+    const lessons = Array.isArray(enrollment.course.lessons)
+      ? (enrollment.course.lessons as unknown as CourseLessonEntry[])
+      : [];
+    const allCompleted = lessons.length > 0 && lessons.every((l) => progress[l.id] === true);
 
     return this.prisma.client.courseEnrollment.update({
       where: { courseId_businessId: { courseId, businessId } },
@@ -153,9 +164,14 @@ export class EducationService {
     });
     if (!enrollment) return null;
 
-    const lessons = (enrollment.course.lessons as any[]) ?? [];
-    const progress: Record<string, boolean> = (enrollment.progress as any) ?? {};
-    const allCompleted = lessons.length > 0 && lessons.every((l: any) => progress[l.id] === true);
+    const lessons = Array.isArray(enrollment.course.lessons)
+      ? (enrollment.course.lessons as unknown as CourseLessonEntry[])
+      : [];
+    const progress: Record<string, boolean> =
+      enrollment.progress && typeof enrollment.progress === 'object' && !Array.isArray(enrollment.progress)
+        ? (enrollment.progress as Record<string, boolean>)
+        : {};
+    const allCompleted = lessons.length > 0 && lessons.every((l) => progress[l.id] === true);
 
     if (!allCompleted) return { eligible: false, message: 'Not all lessons completed' };
 

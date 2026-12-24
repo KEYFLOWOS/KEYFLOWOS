@@ -1,5 +1,6 @@
 import { Inject, Injectable, BadRequestException, NotFoundException, Logger } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import type { Prisma } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { CrmService } from '../crm/crm.service';
@@ -22,6 +23,26 @@ export interface QualificationRecommendation {
   matchReasons: string[];
 }
 
+interface PackageMappingEntry {
+  productId?: string;
+  answerWeights?: Record<string, Record<string, number>>;
+}
+
+interface QualificationFlowConfig extends Record<string, unknown> {
+  enabled?: boolean;
+  questions?: unknown[];
+  title?: string;
+  subtitle?: string;
+  showBudgetQuestion?: boolean;
+  showUrgencyQuestion?: boolean;
+  showExecutionPreference?: boolean;
+  packageMappings?: PackageMappingEntry[];
+}
+
+interface QualificationMetaRecord extends Record<string, unknown> {
+  qualificationFlow?: QualificationFlowConfig;
+}
+
 @Injectable()
 export class QualificationService {
   private readonly logger = new Logger(QualificationService.name);
@@ -36,7 +57,7 @@ export class QualificationService {
       where: { id: businessId },
       select: { metaData: true },
     });
-    const meta = (business?.metaData as Record<string, any>) ?? {};
+    const meta = (business?.metaData as QualificationMetaRecord | null) ?? {};
     return meta.qualificationFlow ?? null;
   }
 
@@ -45,13 +66,13 @@ export class QualificationService {
    * (lockBusinessMeta), so a metaData write that commits meanwhile (an owner's
    * cleared payment secret) is not undone by this one's copy.
    */
-  async updateQualificationConfig(businessId: string, config: Record<string, any>) {
+  async updateQualificationConfig(businessId: string, config: Record<string, unknown>) {
     await this.prisma.client.$transaction(async (tx) => {
       const business = await lockBusinessMeta(tx, businessId);
-      const meta = (business?.metaData as Record<string, any>) ?? {};
+      const meta = (business?.metaData as QualificationMetaRecord | null) ?? {};
       await tx.business.update({
         where: { id: businessId },
-        data: { metaData: { ...meta, qualificationFlow: config } },
+        data: { metaData: { ...meta, qualificationFlow: config } as unknown as Prisma.InputJsonValue },
       });
     });
     return config;
@@ -79,7 +100,7 @@ export class QualificationService {
   async getPublicQualificationFlow(slug: string) {
     const business = await this.findPublicStore(slug);
 
-    const meta = (business.metaData as Record<string, any>) ?? {};
+    const meta = (business.metaData as QualificationMetaRecord | null) ?? {};
     const flow = meta.qualificationFlow;
     if (!flow || !flow.enabled) return { enabled: false, questions: [] };
 
@@ -110,9 +131,9 @@ export class QualificationService {
   async scoreAndRecommend(slug: string, answers: QualificationAnswer[]) {
     const business = await this.findPublicStore(slug);
 
-    const meta = (business.metaData as Record<string, any>) ?? {};
+    const meta = (business.metaData as QualificationMetaRecord | null) ?? {};
     const flow = meta.qualificationFlow ?? {};
-    const mappings: Record<string, any>[] = flow.packageMappings ?? [];
+    const mappings: PackageMappingEntry[] = flow.packageMappings ?? [];
 
     const products = await this.prisma.client.product.findMany({
       where: { businessId: business.id, deletedAt: null, isActive: true },
@@ -130,7 +151,7 @@ export class QualificationService {
 
       const productMapping = mappings.find(m => m.productId === product.id);
       if (productMapping?.answerWeights) {
-        for (const [qId, weights] of Object.entries(productMapping.answerWeights as Record<string, Record<string, number>>)) {
+        for (const [qId, weights] of Object.entries(productMapping.answerWeights)) {
           const answer = answerMap.get(qId);
           if (answer && weights[answer.answer]) {
             score += weights[answer.answer];
@@ -213,8 +234,8 @@ export class QualificationService {
         // unpredictable nor collision-safe, so it could never be used to
         // authorize access to a journey.
         sessionId: `session_${randomUUID()}`,
-        answers: answers as any,
-        scores: scored.slice(0, 5) as any,
+        answers: answers as unknown as Prisma.InputJsonValue,
+        scores: scored.slice(0, 5) as unknown as Prisma.InputJsonValue,
         recommendedProductIds: recommendations.map(r => r.productId),
         status: 'recommended',
         source: 'guided_flow',
@@ -225,7 +246,10 @@ export class QualificationService {
       journeyId: journey.id,
       recommendations,
       // The public product projection only (W10-QUALIFICATION-PUBLIC, M36).
-      allProducts: products.map(({ executionModel: _executionModel, ...publicFields }) => publicFields),
+      allProducts: products.map(({ executionModel: _executionModel, ...publicFields }) => {
+        void _executionModel;
+        return publicFields;
+      }),
     };
   }
 
@@ -316,7 +340,7 @@ export class QualificationService {
             },
           });
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
           this.logger.warn(`Silent catch: ${err instanceof Error ? err.message : err}`);
         }
     }
@@ -325,7 +349,7 @@ export class QualificationService {
   }
 
   /** SEC-W10QP-2 (CF-56): a closed or soft-deleted store's journey is the unknown journey's 404 (findPublicJourney). */
-  async submitAssetIntake(journeyId: string, intakeData: Record<string, any>) {
+  async submitAssetIntake(journeyId: string, intakeData: Record<string, unknown>) {
     await this.findPublicJourney(journeyId);
 
     // Return only what the storefront renders. The full row carries
@@ -334,7 +358,7 @@ export class QualificationService {
     return this.prisma.client.qualificationJourney.update({
       where: { id: journeyId },
       data: {
-        intakeData: intakeData as any,
+        intakeData: intakeData as Prisma.InputJsonValue,
         intakeStatus: 'submitted',
         intakeCompleted: true,
         status: 'intake_completed',
