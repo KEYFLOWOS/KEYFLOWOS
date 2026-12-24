@@ -527,8 +527,8 @@ The user is describing a calendar or scheduling task in plain English. Your job 
 3. Extract all relevant details: title, date, time, duration, attendees, priority, type
 4. Provide confidence score and alternatives
 
-Available event types: BOOKING, TASK, MILESTONE, REMINDER, MEETING, DEADLINE, FOLLOW_UP, CAMPAIGN_SEND, EXTERNAL_GOOGLE_EVENT
-Available modules: BOOKINGS, CRM, PROJECTS, MARKETING, MANUAL
+Available event types: ${CALENDAR_EVENT_TYPES.join(', ')}
+Available modules: ${CALENDAR_EVENT_MODULES.join(', ')}
 Available priorities: LOW, NORMAL, HIGH, URGENT
 
 Return ONLY valid JSON in this exact format:
@@ -539,8 +539,8 @@ Return ONLY valid JSON in this exact format:
   "confidence": 0.92,
   "proposedEvent": {
     "title": "Event title",
-    "type": "MEETING",
-    "module": "MANUAL",
+    "type": "BOOKING",
+    "module": "BOOKINGS",
     "startAt": "2026-05-20T14:00:00Z",
     "endAt": "2026-05-20T15:00:00Z",
     "allDay": false,
@@ -565,13 +565,28 @@ Return ONLY valid JSON in this exact format:
         return { success: false, error: 'Could not parse AI interpretation' };
       }
       const parsed = JSON.parse(jsonMatch[0]);
+      const rawProposed =
+        parsed.proposedEvent && typeof parsed.proposedEvent === 'object'
+          ? (parsed.proposedEvent as Record<string, unknown>)
+          : null;
+      const normalizedModule = rawProposed
+        ? normalizeKeyEventModule(typeof rawProposed.module === 'string' ? rawProposed.module : undefined)
+        : undefined;
+      const proposedEvent = rawProposed
+        ? {
+            ...rawProposed,
+            type: normalizeKeyEventType(typeof rawProposed.type === 'string' ? rawProposed.type : undefined),
+            ...(normalizedModule ? { module: normalizedModule } : { module: undefined }),
+            priority: normalizeKeyEventPriority(typeof rawProposed.priority === 'string' ? rawProposed.priority : undefined),
+          }
+        : null;
       return {
         success: true,
         interpretation: parsed.interpretation || '',
         actionType: parsed.actionType || 'CREATE_EVENT',
         recommendation: parsed.recommendation || '',
         confidence: parsed.confidence ?? 0,
-        proposedEvent: parsed.proposedEvent || null,
+        proposedEvent,
         alternatives: Array.isArray(parsed.alternatives) ? parsed.alternatives : [],
       };
     } catch (err: unknown) {
@@ -594,15 +609,18 @@ Return ONLY valid JSON in this exact format:
       if (!ev?.title || !ev?.startAt) {
         return { success: false, error: 'proposedEvent with title and startAt is required' };
       }
+      const type = normalizeKeyEventType(ev.type);
+      const module = normalizeKeyEventModule(ev.module);
+      const priority = normalizeKeyEventPriority(ev.priority);
       const row = await this.query.createManualEvent(businessId, userId, {
         title: ev.title,
         description: ev.description ?? null,
-        type: ev.type || 'MEETING',
-        module: ev.module || 'MANUAL',
+        type,
+        module,
         startAt: ev.startAt,
         endAt: ev.endAt ?? null,
         allDay: ev.allDay ?? false,
-        priority: ev.priority || 'NORMAL',
+        priority,
         color: ev.color ?? null,
         meta: ev.meta ?? { keyGenerated: true },
       });
@@ -738,4 +756,67 @@ function parseBool(value: string | undefined): boolean | undefined {
   if (value === 'true' || value === '1') return true;
   if (value === 'false' || value === '0') return false;
   return undefined;
+}
+
+const KEY_EVENT_TYPE_ALIASES: Record<string, CalendarEventType> = {
+  MEETING: 'BOOKING',
+  APPOINTMENT: 'BOOKING',
+  CALL: 'BOOKING',
+  CONSULTATION: 'BOOKING',
+  TASK: 'CONTACT_TASK',
+  TODO: 'CONTACT_TASK',
+  ACTION: 'CONTACT_TASK',
+  MILESTONE: 'PROJECT_TASK',
+  DEADLINE: 'PROJECT_TASK',
+  REMINDER: 'FOLLOW_UP',
+  CAMPAIGN_SEND: 'EMAIL_CAMPAIGN',
+  CAMPAIGN: 'EMAIL_CAMPAIGN',
+  POST: 'CONTENT_POST',
+  SOCIAL_POST: 'CONTENT_POST',
+};
+
+const KEY_EVENT_MODULE_ALIASES: Record<string, CalendarEventModule> = {
+  SALES: 'REVENUE',
+  FINANCE: 'REVENUE',
+  BILLING: 'REVENUE',
+  COMMERCE: 'REVENUE',
+  GOOGLE: 'EXTERNAL',
+  SYNC: 'EXTERNAL',
+};
+
+const KEY_EVENT_PRIORITIES = ['LOW', 'NORMAL', 'HIGH', 'URGENT'] as const;
+
+export function normalizeKeyEventType(raw?: string | null): CalendarEventType {
+  const normalized = raw?.trim().toUpperCase();
+  if (normalized) {
+    if (CALENDAR_EVENT_TYPES.includes(normalized as CalendarEventType)) {
+      return normalized as CalendarEventType;
+    }
+    if (normalized in KEY_EVENT_TYPE_ALIASES) {
+      return KEY_EVENT_TYPE_ALIASES[normalized];
+    }
+  }
+  return 'FOLLOW_UP';
+}
+
+export function normalizeKeyEventModule(raw?: string | null): CalendarEventModule | undefined {
+  const normalized = raw?.trim().toUpperCase();
+  if (!normalized || normalized === 'MANUAL') return undefined;
+  if (CALENDAR_EVENT_MODULES.includes(normalized as CalendarEventModule)) {
+    return normalized as CalendarEventModule;
+  }
+  if (normalized in KEY_EVENT_MODULE_ALIASES) {
+    return KEY_EVENT_MODULE_ALIASES[normalized];
+  }
+  return undefined;
+}
+
+export function normalizeKeyEventPriority(
+  raw?: string | null,
+): (typeof KEY_EVENT_PRIORITIES)[number] {
+  const normalized = raw?.trim().toUpperCase();
+  if (normalized && KEY_EVENT_PRIORITIES.includes(normalized as (typeof KEY_EVENT_PRIORITIES)[number])) {
+    return normalized as (typeof KEY_EVENT_PRIORITIES)[number];
+  }
+  return 'NORMAL';
 }
