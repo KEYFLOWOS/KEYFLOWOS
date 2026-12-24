@@ -21,6 +21,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { InfoBadge } from "@/components/ui/info-badge";
+import { WebhookReliabilityAndD83Panel } from "./webhook-reliability-and-d83-panel";
 import {
   fetchWebhooks,
   createWebhook,
@@ -652,6 +653,8 @@ export default function WebhooksSettingsPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <WebhookReliabilityAndD83Panel />
     </div>
   );
 }
