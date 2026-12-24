@@ -629,7 +629,7 @@ export class AuthMiddleware implements NestMiddleware {
           this.logger.warn('Bearer token provided but verification failed');
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.debug(`AuthMiddleware error: ${(err as Error).message}`);
     }
 

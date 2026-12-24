@@ -18,10 +18,12 @@ export class RedisService implements OnModuleDestroy {
   async set(key: string, value: string, ttlSeconds?: number): Promise<void>;
   async set(key: string, value: string, mode: 'EX' | 'PX', ttl: number): Promise<void>;
   async set(key: string, value: string, modeOrTtl?: number | 'EX' | 'PX', ttl?: number): Promise<void> {
-    if (modeOrTtl === 'EX' || modeOrTtl === 'PX') {
-      await (this.redis as any).set(key, value, modeOrTtl, ttl ?? 0);
+    if (modeOrTtl === 'EX') {
+      await this.redis.set(key, value, 'EX', ttl ?? 0);
+    } else if (modeOrTtl === 'PX') {
+      await this.redis.set(key, value, 'PX', ttl ?? 0);
     } else if (modeOrTtl != null) {
-      await (this.redis as any).set(key, value, 'EX', modeOrTtl);
+      await this.redis.set(key, value, 'EX', modeOrTtl);
     } else {
       await this.redis.set(key, value);
     }
@@ -40,7 +42,7 @@ export class RedisService implements OnModuleDestroy {
       throw new RangeError(`RedisService.setNx requires a finite positive ttlMs (received ${String(ttlMs)})`);
     }
     const safeTtlMs = Math.max(1, Math.floor(ttlMs));
-    const res = await (this.redis as any).set(key, value, 'PX', safeTtlMs, 'NX');
+    const res = await this.redis.set(key, value, 'PX', safeTtlMs, 'NX');
     return res === 'OK';
   }
 

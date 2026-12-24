@@ -79,7 +79,7 @@ export class ConnectorSyncSchedulerService implements OnModuleInit, OnModuleDest
       this.logger.log(
         `Nightly connector sync complete for ${dateKey}: ${result.synced} succeeded, ${result.skipped} skipped (unsupported), ${result.failed} failed across ${result.businesses} businesses (${result.attempted} attempts)`,
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(
         `Nightly connector sync run failed: ${err instanceof Error ? err.message : String(err)}`,
       );
@@ -134,7 +134,7 @@ export class ConnectorSyncSchedulerService implements OnModuleInit, OnModuleDest
             metadata: { source: 'nightly_scheduler' },
           });
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         failed += 1;
         const message = err instanceof Error ? err.message : String(err);
         this.logger.warn(

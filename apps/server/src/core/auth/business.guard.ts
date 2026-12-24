@@ -112,8 +112,10 @@ export class BusinessGuard implements CanActivate {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const req = context.switchToHttp().getRequest() as any;
-    const user = req.user as { id?: string; role?: string } | undefined;
+    const req = context.switchToHttp().getRequest<
+      BusinessGuardedRequest & { user?: { id?: string; role?: string } }
+    >();
+    const user = req.user;
     if (!user?.id) {
       throw new UnauthorizedException('Authentication required');
     }
@@ -140,7 +142,7 @@ export class BusinessGuard implements CanActivate {
         securitySignals.record('cross_business_refusal', 'business_guard');
         throw new ForbiddenException('No access to this business');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err instanceof ForbiddenException || err instanceof UnauthorizedException) {
         throw err;
       }
@@ -151,7 +153,7 @@ export class BusinessGuard implements CanActivate {
     // TenantInterceptor scopes the ambient tenant to exactly this string
     // (verifiedTenantBusinessId), so the Prisma tenant extension injects the
     // tenant checked here and nothing else.
-    (req as BusinessGuardedRequest).guardedBusinessId = businessId;
+    req.guardedBusinessId = businessId;
     return true;
   }
 }

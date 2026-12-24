@@ -130,7 +130,7 @@ function makeFileRef(bucket: string, key: string, client: S3Client): S3FileRef {
           new HeadObjectCommand({ Bucket: bucket, Key: key }),
         );
         return head.Metadata ?? {};
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(`Failed to read object metadata: ${(err as Error).message}`);
         return {};
       }
@@ -316,7 +316,7 @@ export class ObjectStorageService {
         }
       });
       body.pipe(res);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error downloading file:", error);
       if (!res.headersSent) {
         res.status(500).json({ error: "Error downloading file" });
