@@ -65,13 +65,6 @@
    "sinceUtc": "2026-12-24T21:23:13Z",
    "expiresUtc": "2026-12-25T09:23:13Z",
    "token": 3
-  },
-  "D310": {
-   "holder": "live",
-   "session": "session_live/author-D310r1",
-   "sinceUtc": "2026-12-24T21:23:13Z",
-   "expiresUtc": "2026-12-25T09:23:13Z",
-   "token": 3
   }
  },
  "fencing": {

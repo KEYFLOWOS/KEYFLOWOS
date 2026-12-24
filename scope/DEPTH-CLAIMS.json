@@ -392,14 +392,16 @@
    "by": "Claude",
    "batch": "CL-ONET-20261223-D310-r1",
    "until": "2026-12-25T09:23:37Z",
-   "status": "CLAIMED"
+   "status": "CERTIFIED",
+   "ledger": "CL-ADMIT-20261224-A637-r1"
   },
   {
    "code": "33-1091.00",
    "by": "Claude",
    "batch": "CL-ONET-20261223-D310-r1",
    "until": "2026-12-25T09:23:37Z",
-   "status": "CLAIMED"
+   "status": "CERTIFIED",
+   "ledger": "CL-ADMIT-20261224-A637-r1"
   }
  ]
 }
