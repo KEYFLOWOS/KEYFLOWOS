@@ -82,6 +82,7 @@ export interface KeyAvatarConstellationConfig {
 }
 
 export type KeyAvatarRenderStyle =
+  | "custom-glb-hybrid"
   | "sentient-brain-key-lotus"
   | "celestial-5d-majesty"
   | "omniscient-eye-keyhole"
@@ -96,6 +97,26 @@ export type KeyAvatarRenderStyle =
   | "metatron-platonic"
   | "biophysical-genome"
   | "celestial-astrolabe";
+
+export type KeyForgeMaterialMode = "pbr" | "holo-rim" | "crystal";
+export type KeyForgeAuraWrapper = "none" | "lotus" | "tesseract-dome" | "celestial-stars";
+
+export interface KeyAvatarForgeConfig {
+  assetId: string | null;
+  materialMode: KeyForgeMaterialMode;
+  auraWrapper: KeyForgeAuraWrapper;
+  modelScale: number;
+  autoSpinSpeed: number;
+}
+
+export interface KeyAvatarTasteConfig {
+  /** Multiplier for negative space between moving wave lines (0.5..2.0, default 1.0). */
+  negativeSpace: number;
+  /** Multiplier for outer dome / aura transparency (0.15..1.6, default 1.0). */
+  domeTransparency: number;
+  /** Multiplier for keyhole black-hole contrast / rim sharpness (0.5..2.0, default 1.0). */
+  keyholeDarkness: number;
+}
 
 export interface KeyAvatarSingularityConfig {
   meltAmount: number;
@@ -117,6 +138,8 @@ export interface KeyAvatarConfig {
   orbitals: KeyAvatarOrbitalsConfig;
   stage: KeyAvatarStageConfig;
   constellation: KeyAvatarConstellationConfig;
+  forge: KeyAvatarForgeConfig;
+  taste: KeyAvatarTasteConfig;
 }
 
 export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
@@ -231,6 +254,18 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
     arcBowOut: 0.85,
     arcPulseSpeed: 0.42,
     wireframeOpacity: 0.045,
+  },
+  forge: {
+    assetId: null,
+    materialMode: "pbr",
+    auraWrapper: "lotus",
+    modelScale: 1.0,
+    autoSpinSpeed: 0.28,
+  },
+  taste: {
+    negativeSpace: 1.0,
+    domeTransparency: 1.0,
+    keyholeDarkness: 1.0,
   },
 };
 
@@ -473,6 +508,8 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
   const orb = (partial.orbitals ?? {}) as Partial<KeyAvatarOrbitalsConfig>;
   const stg = (partial.stage ?? {}) as Partial<KeyAvatarStageConfig>;
   const cst = (partial.constellation ?? {}) as Partial<KeyAvatarConstellationConfig>;
+  const frg = (partial.forge ?? {}) as Partial<KeyAvatarForgeConfig>;
+  const tst = (partial.taste ?? {}) as Partial<KeyAvatarTasteConfig>;
   const d = DEFAULT_KEY_AVATAR_CONFIG;
 
   return {
@@ -482,6 +519,7 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
         ? partial.presetId.slice(0, 64)
         : d.presetId,
     renderStyle:
+      partial.renderStyle === "custom-glb-hybrid" ||
       partial.renderStyle === "sentient-brain-key-lotus" ||
       partial.renderStyle === "celestial-5d-majesty" ||
       partial.renderStyle === "omniscient-eye-keyhole" ||
@@ -569,6 +607,30 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
       arcBowOut: clampFinite(cst.arcBowOut, d.constellation.arcBowOut, 0.1, 1.8),
       arcPulseSpeed: clampFinite(cst.arcPulseSpeed, d.constellation.arcPulseSpeed, 0.05, 1.5),
       wireframeOpacity: clampFinite(cst.wireframeOpacity, d.constellation.wireframeOpacity, 0, 0.25),
+    },
+    forge: {
+      assetId:
+        typeof frg.assetId === "string" && frg.assetId.trim().length > 0
+          ? frg.assetId.slice(0, 64)
+          : d.forge.assetId,
+      materialMode:
+        frg.materialMode === "pbr" || frg.materialMode === "holo-rim" || frg.materialMode === "crystal"
+          ? frg.materialMode
+          : d.forge.materialMode,
+      auraWrapper:
+        frg.auraWrapper === "none" ||
+        frg.auraWrapper === "lotus" ||
+        frg.auraWrapper === "tesseract-dome" ||
+        frg.auraWrapper === "celestial-stars"
+          ? frg.auraWrapper
+          : d.forge.auraWrapper,
+      modelScale: clampFinite(frg.modelScale, d.forge.modelScale, 0.4, 2.2),
+      autoSpinSpeed: clampFinite(frg.autoSpinSpeed, d.forge.autoSpinSpeed, -1.5, 1.5),
+    },
+    taste: {
+      negativeSpace: clampFinite(tst.negativeSpace, d.taste.negativeSpace, 0.5, 2.0),
+      domeTransparency: clampFinite(tst.domeTransparency, d.taste.domeTransparency, 0.15, 1.6),
+      keyholeDarkness: clampFinite(tst.keyholeDarkness, d.taste.keyholeDarkness, 0.5, 2.0),
     },
   };
 }

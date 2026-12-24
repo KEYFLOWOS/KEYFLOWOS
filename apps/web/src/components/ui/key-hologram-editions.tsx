@@ -8,6 +8,7 @@ import type {
   KeyAvatarPaletteConfig,
   KeyAvatarRenderStyle,
   KeyAvatarSingularityConfig,
+  KeyAvatarTasteConfig,
 } from "@/lib/key-avatar/key-avatar-config";
 import {
   PENTERACT_5D_BRIDGE_EDGES,
@@ -175,6 +176,7 @@ export interface ExtendedEditionProps {
     | "celestial-astrolabe";
   palette: KeyAvatarPaletteConfig;
   sing: KeyAvatarSingularityConfig;
+  taste?: KeyAvatarTasteConfig;
   explodeSpread: number;
   explodeRef: React.MutableRefObject<number>;
   audioEnergyRef: React.MutableRefObject<number>;
@@ -636,16 +638,20 @@ export function RevolvedKeyholeCore({
   palette,
   scale,
   hot,
+  taste,
   onClickPortal,
   onHoverPortal,
 }: {
   palette: KeyAvatarPaletteConfig;
   scale: number;
   hot: boolean;
+  taste?: KeyAvatarTasteConfig;
   onClickPortal: () => void;
   onHoverPortal: (hovered: boolean) => void;
 }) {
   const geom = useMemo(() => buildRevolvedKeyholeGeometry(), []);
+  const darkness = taste?.keyholeDarkness ?? 0.9;
+  const rimExp = 4.5 + darkness * 12.0;
   const rimMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -654,6 +660,7 @@ export function RevolvedKeyholeCore({
           uPrimary: { value: new THREE.Color(palette.primary) },
           uSecondary: { value: new THREE.Color(palette.secondary) },
           uBoost: { value: hot ? 1.35 : 1.0 },
+          uRimExp: { value: rimExp },
         },
         vertexShader: `
           varying vec3 vNormal;
@@ -670,18 +677,19 @@ export function RevolvedKeyholeCore({
           uniform vec3 uPrimary;
           uniform vec3 uSecondary;
           uniform float uBoost;
+          uniform float uRimExp;
           varying vec3 vNormal;
           varying vec3 vViewDir;
           void main() {
             float ndv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
             // Deep pitch-black #000000 black-hole void + ultra-fine hairline event-horizon silhouette rim
-            float razorRim = pow(1.0 - ndv, 14.0);
+            float razorRim = pow(1.0 - ndv, uRimExp);
             vec3 rimCol = mix(uPrimary, uIvory, clamp(razorRim * 1.6, 0.0, 1.0)) * razorRim * 2.2;
             gl_FragColor = vec4(rimCol * uBoost, 1.0);
           }
         `,
       }),
-    [palette.ivory, palette.primary, palette.secondary, hot],
+    [palette.ivory, palette.primary, palette.secondary, hot, rimExp],
   );
 
   return (
@@ -1628,6 +1636,7 @@ function createTesseractCrystalCageMaterial(
 function CrystalGeodesicRiftAssembly({
   palette,
   sing,
+  taste,
   explodeSpread,
   explodeRef,
   audioEnergyRef,
@@ -1658,14 +1667,17 @@ function CrystalGeodesicRiftAssembly({
   const waveShellMatB = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 2.1), [palette, sing]);
   const waveShellMatC = useMemo(() => create3DDimensionalWaveShellMaterial(palette, sing, 4.2), [palette, sing]);
 
+  const domeTransparency = taste?.domeTransparency ?? 0.78;
+  const cageOpacityScale = Math.max(0.22, 1.45 - domeTransparency * 1.05);
+
   // Dual counter-folding 4D Tesseract liquid-glass cages (ultra-transparent outer + whisper-thin inner phase)
   const liquidGlassCageMatOuter = useMemo(
-    () => createTesseractCrystalCageMaterial(palette, 0, 0.78),
-    [palette],
+    () => createTesseractCrystalCageMaterial(palette, 0, 0.78 * cageOpacityScale),
+    [palette, cageOpacityScale],
   );
   const liquidGlassCageMatInner = useMemo(
-    () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.36),
-    [palette],
+    () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.36 * cageOpacityScale),
+    [palette, cageOpacityScale],
   );
 
   // Whisper-transparent polished optical-glass Fresnel shell for the central spheroid
@@ -1762,6 +1774,7 @@ function CrystalGeodesicRiftAssembly({
         palette={palette}
         scale={sing.lensingRadius * 1.12}
         hot={hot}
+        taste={taste}
         onClickPortal={onClickPortal}
         onHoverPortal={onHoverPortal}
       />

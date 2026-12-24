@@ -11,6 +11,7 @@ import {
   KeyExtendedEditionAssembly,
   RevolvedKeyholeCore,
 } from "@/components/ui/key-hologram-editions";
+import { KeyGltfHybridAssembly } from "@/components/ui/key-gltf-hybrid-assembly";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
@@ -797,6 +798,7 @@ const V1_MERIDIAN_ANGLES: readonly number[] = [
 function PureWaveRiftAssembly({
   palette,
   sing,
+  taste,
   explodeSpread,
   explodeRef,
   audioEnergyRef,
@@ -806,6 +808,7 @@ function PureWaveRiftAssembly({
 }: {
   palette: KeyAvatarPaletteConfig;
   sing: KeyAvatarSingularityConfig;
+  taste: KeyAvatarConfig["taste"];
   explodeSpread: number;
   explodeRef: React.MutableRefObject<number>;
   audioEnergyRef: React.MutableRefObject<number>;
@@ -832,6 +835,7 @@ function PureWaveRiftAssembly({
           uCorona: { value: sing.coronaIntensity },
           uAudio: { value: 0 },
           uPolar: { value: polarMode ? 1.0 : 0.0 },
+          uNegSpace: { value: taste.negativeSpace },
         },
         vertexShader: `
           varying vec2 vUv;
@@ -855,6 +859,7 @@ function PureWaveRiftAssembly({
           uniform float uCorona;
           uniform float uAudio;
           uniform float uPolar;
+          uniform float uNegSpace;
           varying vec2 vUv;
           varying vec3 vNormal;
           varying vec3 vViewDir;
@@ -903,10 +908,12 @@ function PureWaveRiftAssembly({
             float w3 = sin(angle * 4.0 - t * 1.3) * 0.024 * (0.5 + uMelt);
             float warpedD = outerD + w1 + w2 + w3;
 
-            // Wider ring spacing + razor-sharp exponents = crisp breathing negative space between moving lines
-            float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 32.0 - t * 3.4)), 14.0);
-            float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.25 + w3) * 24.0 - t * 2.6 + 1.5)), 13.0);
-            float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.5) * 40.0 - t * 4.0 + 3.1)), 16.0);
+            // Live Taste Dial: wider ring spacing + sharper exponents = breathing negative space between moving lines
+            float freqScale = 1.28 - uNegSpace * 0.52;
+            float sharp = 9.0 + uNegSpace * 9.5;
+            float ribbonA = pow(max(0.0, 0.5 + 0.5 * cos(warpedD * 32.0 * freqScale - t * 3.4)), sharp);
+            float ribbonB = pow(max(0.0, 0.5 + 0.5 * cos((outerD - w1 * 1.25 + w3) * 24.0 * freqScale - t * 2.6 + 1.5)), sharp - 1.0);
+            float ribbonC = pow(max(0.0, 0.5 + 0.5 * cos((outerD + w2 * 1.5) * 40.0 * freqScale - t * 4.0 + 3.1)), sharp + 2.0);
 
             float radialEnv = exp(-outerD * 2.55) * outsideMask;
             float flicker = 0.92 + 0.08 * sin(t * 6.0 + angle * 3.0);
@@ -931,7 +938,7 @@ function PureWaveRiftAssembly({
           }
         `,
       }),
-    [palette, sing],
+    [palette, sing, taste.negativeSpace],
   );
 
   const meridianMat = useMemo(() => createWaveSliceMaterial(false), [createWaveSliceMaterial]);
@@ -962,6 +969,7 @@ function PureWaveRiftAssembly({
         palette={palette}
         scale={sing.lensingRadius * 1.05}
         hot={hot}
+        taste={taste}
         onClickPortal={onClickPortal}
         onHoverPortal={onHoverPortal}
       />
@@ -2035,11 +2043,24 @@ export function KeySpiritCoreGroup({
       )}
 
       <group ref={hoverRootRef}>
-        {isExtendedEditionStyle(config.renderStyle) ? (
+        {config.renderStyle === "custom-glb-hybrid" ? (
+          <KeyGltfHybridAssembly
+            forge={config.forge}
+            palette={palette}
+            sing={config.singularity}
+            explodeSpread={config.stage.explodeSpread}
+            explodeRef={explodeRef}
+            audioEnergyRef={audioEnergyRef}
+            hot={hovered === "nucleus"}
+            onClickPortal={() => handleOrganClick("nucleus")}
+            onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
+          />
+        ) : isExtendedEditionStyle(config.renderStyle) ? (
           <KeyExtendedEditionAssembly
             style={config.renderStyle}
             palette={palette}
             sing={config.singularity}
+            taste={config.taste}
             explodeSpread={config.stage.explodeSpread}
             explodeRef={explodeRef}
             audioEnergyRef={audioEnergyRef}
@@ -2051,6 +2072,7 @@ export function KeySpiritCoreGroup({
           <PureWaveRiftAssembly
             palette={palette}
             sing={config.singularity}
+            taste={config.taste}
             explodeSpread={config.stage.explodeSpread}
             explodeRef={explodeRef}
             audioEnergyRef={audioEnergyRef}

@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   BookmarkPlus,
+  Box,
   Check,
   Copy,
   Download,
   Maximize2,
   Minimize2,
   RotateCcw,
+  ShieldCheck,
   Sliders,
   Sparkles,
   Trash2,
@@ -25,7 +27,16 @@ import {
   saveKeyAvatarConfig,
   useKeyAvatarConfig,
   type KeyAvatarConfig,
+  type KeyForgeAuraWrapper,
+  type KeyForgeMaterialMode,
 } from "@/lib/key-avatar/key-avatar-config";
+import {
+  deleteSpatialMesh,
+  listSpatialMeshes,
+  saveSpatialMeshGlb,
+  subscribeSpatialForgeAssets,
+  type StoredSpatialMeshMeta,
+} from "@/lib/key-avatar/key-spatial-forge";
 import {
   applySpatialIteration,
   deleteSpatialIteration,
@@ -36,6 +47,7 @@ import { fireSensory } from "@/lib/sensory/sensory-engine";
 
 type StudioTab =
   | "presets"
+  | "forge"
   | "iterations"
   | "dome"
   | "penteract"
@@ -200,8 +212,51 @@ export function KeyAvatarStudio() {
     window.setTimeout(() => setImportMsg(null), 2600);
   };
 
+  const [forgeAssets, setForgeAssets] = useState<StoredSpatialMeshMeta[]>([]);
+  const [forgeStatus, setForgeStatus] = useState<{ kind: "ok" | "warn" | "err"; text: string } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const refresh = () => {
+      void listSpatialMeshes().then((rows) => {
+        if (active) setForgeAssets(rows);
+      });
+    };
+    refresh();
+    const unsub = subscribeSpatialForgeAssets(refresh);
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, []);
+
+  const handleUploadGlb = async (file: File | null | undefined) => {
+    if (!file) return;
+    setForgeStatus(null);
+    const buffer = await file.arrayBuffer();
+    const res = await saveSpatialMeshGlb(file.name, buffer);
+    if (!res.ok) {
+      setForgeStatus({ kind: "err", text: res.error });
+      return;
+    }
+    patch((c) => ({
+      ...c,
+      presetId: "custom-glb-hybrid",
+      renderStyle: "custom-glb-hybrid",
+      forge: { ...c.forge, assetId: res.meta.id },
+    }));
+    fireSensory("confirm");
+    setForgeStatus({
+      kind: res.warning ? "warn" : "ok",
+      text:
+        res.warning ??
+        `Verified glTF 2.0 (${(res.meta.byteLength / 1024).toFixed(0)} KB · ${res.meta.meshCount} meshes) — live in 3D!`,
+    });
+  };
+
   const TABS: { id: StudioTab; label: string }[] = [
     { id: "presets", label: "Presets" },
+    { id: "forge", label: `3D Forge (${forgeAssets.length})` },
     { id: "iterations", label: `Versions (${iterations.length})` },
     { id: "dome", label: "Lotus Dome" },
     { id: "penteract", label: "5D Core" },
@@ -338,6 +393,40 @@ export function KeyAvatarStudio() {
           <div className="space-y-3 flex-1">
             {tab === "presets" && (
               <>
+                {/* 3 Live Taste Dials — instant thumb tuning without code edits */}
+                <div className="rounded-2xl border border-[hsl(24_95%_55%/0.22)] bg-[hsl(24_95%_55%/0.05)] p-3 space-y-2.5">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[hsl(24_95%_66%)]">
+                    Live Taste Dials
+                  </div>
+                  <SliderRow
+                    label="Negative Space / Line Spacing"
+                    value={config.taste.negativeSpace}
+                    min={0.5}
+                    max={2.0}
+                    step={0.05}
+                    suffix="×"
+                    onChange={(v) => patch((c) => ({ ...c, taste: { ...c.taste, negativeSpace: v } }))}
+                  />
+                  <SliderRow
+                    label="Dome / Aura Transparency"
+                    value={config.taste.domeTransparency}
+                    min={0.15}
+                    max={1.6}
+                    step={0.05}
+                    suffix="×"
+                    onChange={(v) => patch((c) => ({ ...c, taste: { ...c.taste, domeTransparency: v } }))}
+                  />
+                  <SliderRow
+                    label="Keyhole Black-Hole Contrast"
+                    value={config.taste.keyholeDarkness}
+                    min={0.5}
+                    max={2.0}
+                    step={0.05}
+                    suffix="×"
+                    onChange={(v) => patch((c) => ({ ...c, taste: { ...c.taste, keyholeDarkness: v } }))}
+                  />
+                </div>
+
                 <div className="space-y-2">
                   {KEY_AVATAR_PRESETS.map((preset) => {
                     const active = config.presetId === preset.id;
@@ -394,6 +483,193 @@ export function KeyAvatarStudio() {
                   )}
                 </div>
               </>
+            )}
+
+            {tab === "forge" && (
+              <div className="space-y-3">
+                <div className="rounded-2xl border border-[hsl(174_78%_52%/0.25)] bg-[hsl(174_78%_52%/0.06)] p-3 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <Box className="h-3.5 w-3.5 text-[hsl(174_78%_60%)]" aria-hidden="true" />
+                    <span>KEY Spatial Forge (Hybrid .GLB Runtime)</span>
+                  </div>
+                  <p className="text-[11px] text-[hsl(30_12%_68%)] leading-relaxed">
+                    Drop any sculpted 3D <code className="text-white">.glb</code> model (from Tripo3D, Rodin, Meshy, TRELLIS, or Blender). Validated for glTF 2.0 integrity &amp; zero-SSRF, auto-centered, and wrapped in live KEY shaders.
+                  </p>
+                </div>
+
+                <label className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/[0.18] bg-white/[0.02] px-4 py-5 text-center cursor-pointer hover:border-[hsl(24_95%_55%/0.55)] hover:bg-white/[0.04] transition-colors">
+                  <Upload className="h-5 w-5 text-[hsl(24_95%_66%)]" aria-hidden="true" />
+                  <span className="text-xs font-medium text-white">Tap to Import .GLB 3D Mesh</span>
+                  <span className="text-[10px] text-[hsl(30_12%_58%)]">
+                    glTF 2.0 Binary · Max 10 MB (Mobile 60fps target &le; 2 MB)
+                  </span>
+                  <input
+                    type="file"
+                    accept=".glb,model/gltf-binary"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      void handleUploadGlb(f);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+
+                {forgeStatus && (
+                  <div
+                    className={`rounded-xl border px-3 py-2 text-[11px] flex items-start gap-2 ${
+                      forgeStatus.kind === "err"
+                        ? "border-rose-500/40 bg-rose-500/10 text-rose-200"
+                        : forgeStatus.kind === "warn"
+                          ? "border-amber-500/40 bg-amber-500/10 text-amber-200"
+                          : "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
+                    }`}
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>{forgeStatus.text}</span>
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-medium text-[hsl(30_14%_74%)]">Material Mode</div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(
+                      [
+                        { id: "pbr", label: "Original PBR" },
+                        { id: "holo-rim", label: "Holo Rim" },
+                        { id: "crystal", label: "Crystal" },
+                      ] as { id: KeyForgeMaterialMode; label: string }[]
+                    ).map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => {
+                          fireSensory("detent");
+                          patch((c) => ({
+                            ...c,
+                            presetId: "custom-glb-hybrid",
+                            renderStyle: "custom-glb-hybrid",
+                            forge: { ...c.forge, materialMode: m.id },
+                          }));
+                        }}
+                        className={`rounded-xl border px-2 py-1.5 text-[11px] font-medium transition-colors ${
+                          config.forge.materialMode === m.id
+                            ? "border-[hsl(24_95%_55%/0.6)] bg-[hsl(24_95%_55%/0.16)] text-white"
+                            : "border-white/[0.08] bg-white/[0.02] text-[hsl(30_12%_65%)] hover:text-white"
+                        }`}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-medium text-[hsl(30_14%_74%)]">Live Sacred Aura Wrapper</div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(
+                      [
+                        { id: "lotus", label: "Lotus of Life" },
+                        { id: "tesseract-dome", label: "Geodesic Dome" },
+                        { id: "celestial-stars", label: "Celestial Stars" },
+                        { id: "none", label: "Pure Mesh Only" },
+                      ] as { id: KeyForgeAuraWrapper; label: string }[]
+                    ).map((a) => (
+                      <button
+                        key={a.id}
+                        type="button"
+                        onClick={() => {
+                          fireSensory("detent");
+                          patch((c) => ({
+                            ...c,
+                            presetId: "custom-glb-hybrid",
+                            renderStyle: "custom-glb-hybrid",
+                            forge: { ...c.forge, auraWrapper: a.id },
+                          }));
+                        }}
+                        className={`rounded-xl border px-2 py-1.5 text-[11px] font-medium transition-colors ${
+                          config.forge.auraWrapper === a.id
+                            ? "border-[hsl(174_78%_52%/0.6)] bg-[hsl(174_78%_52%/0.15)] text-white"
+                            : "border-white/[0.08] bg-white/[0.02] text-[hsl(30_12%_65%)] hover:text-white"
+                        }`}
+                      >
+                        {a.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <SliderRow
+                  label="Model Scale"
+                  value={config.forge.modelScale}
+                  min={0.4}
+                  max={2.0}
+                  step={0.05}
+                  suffix="×"
+                  onChange={(v) => patch((c) => ({ ...c, forge: { ...c.forge, modelScale: v } }))}
+                />
+                <SliderRow
+                  label="Auto-Spin Velocity"
+                  value={config.forge.autoSpinSpeed}
+                  min={-1.2}
+                  max={1.2}
+                  step={0.04}
+                  onChange={(v) => patch((c) => ({ ...c, forge: { ...c.forge, autoSpinSpeed: v } }))}
+                />
+
+                {forgeAssets.length > 0 && (
+                  <div className="pt-2 border-t border-white/[0.08] space-y-2">
+                    <div className="text-[11px] font-medium text-[hsl(30_14%_74%)]">Stored .GLB Library</div>
+                    {forgeAssets.map((asset) => {
+                      const active =
+                        config.renderStyle === "custom-glb-hybrid" && config.forge.assetId === asset.id;
+                      return (
+                        <div
+                          key={asset.id}
+                          className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                            active
+                              ? "border-[hsl(24_95%_55%/0.55)] bg-[hsl(24_95%_55%/0.1)]"
+                              : "border-white/[0.08] bg-white/[0.02]"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              fireSensory("confirm");
+                              patch((c) => ({
+                                ...c,
+                                presetId: "custom-glb-hybrid",
+                                renderStyle: "custom-glb-hybrid",
+                                forge: { ...c.forge, assetId: asset.id },
+                              }));
+                            }}
+                            className="flex-1 text-left min-w-0"
+                          >
+                            <div className="text-xs font-medium text-white truncate">{asset.name}</div>
+                            <div className="text-[10px] text-[hsl(30_12%_58%)]">
+                              {(asset.byteLength / 1024).toFixed(0)} KB · {asset.meshCount} meshes ·{" "}
+                              {asset.mobileOptimal ? "Mobile 60fps" : "Heavy"}
+                            </div>
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`Delete ${asset.name}`}
+                            onClick={() => {
+                              void deleteSpatialMesh(asset.id);
+                              if (config.forge.assetId === asset.id) {
+                                patch((c) => ({ ...c, forge: { ...c.forge, assetId: null } }));
+                              }
+                            }}
+                            className="rounded-lg p-1.5 text-white/40 hover:text-rose-400 hover:bg-rose-500/10"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             )}
 
             {tab === "iterations" && (
