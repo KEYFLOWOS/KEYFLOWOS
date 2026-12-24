@@ -1,0 +1,56 @@
+{
+  "schema": "keyflowos.os.bottleneck-ledger.v1",
+  "version": "1.0.0",
+  "updatedUtc": "2026-12-24T15:30:00Z",
+  "anchorCommit": "d1bf785d5",
+  "sourceRunEvidence": {
+    "ciRunId": 51590761527,
+    "workflow": "CI/CD Pipeline",
+    "measuredUtc": "2026-12-24T14:55:00Z",
+    "notes": "Baseline measured directly from live completed GitHub Actions run 51590761527 before B-Wave 2..4 optimizations."
+  },
+  "runnerCap": 20,
+  "targetUtilizationRho": 0.75,
+  "ceilings": {
+    "pr_job_fanout_max": {
+      "ceiling": 41,
+      "target": 16,
+      "unit": "jobs_per_pr",
+      "ownerWave": "B-Wave 4 (Safe-RTS PR scoping; merge_group stays 100%)"
+    },
+    "server_shard_skew_max": {
+      "ceiling": 2.3,
+      "target": 1.2,
+      "unit": "max_over_min_ratio",
+      "ownerWave": "B-Wave 2 (Graham LPT server shard rebalance)"
+    },
+    "web_api_compute_p95_sec": {
+      "ceiling": 900,
+      "target": 300,
+      "unit": "seconds",
+      "ownerWave": "B-Wave 2 (4-way Graham LPT web/api sharding)"
+    },
+    "typecheck_compute_p95_sec": {
+      "ceiling": 500,
+      "target": 180,
+      "unit": "seconds",
+      "ownerWave": "B-Wave 3 (split .tsbuildinfo + incremental test-tsc)"
+    },
+    "mq_queue_wait_ratio_p95": {
+      "ceiling": 0.99,
+      "target": 0.35,
+      "unit": "ratio_0_to_1",
+      "ownerWave": "B-Wave 1..4 (PI rho <= 0.75 + Safe-RTS + HoL guard)"
+    }
+  },
+  "latestMeasured": {
+    "pr_job_fanout_max": 41,
+    "server_shard_skew_max": 2.28,
+    "web_api_compute_p95_sec": 888,
+    "typecheck_compute_p95_sec": 478,
+    "mq_queue_wait_ratio_p95": 0.988,
+    "arrival_rate_pr_per_hr": 6,
+    "mean_job_service_sec": 240
+  },
+  "activeStrikes24h": {}
+}

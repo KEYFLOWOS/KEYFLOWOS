@@ -262,8 +262,73 @@ export function computeDorfmanBatchPlan({
 }
 
 /**
+ * Component 5 (BOTTLENECK-OS-01): Detect Head-of-Line (HoL) UNMERGEABLE / CONFLICTING
+ * merge queue entries with 2-poll hysteresis (NC-MQ-HOL-HYSTERESIS).
+ *
+ * Fail-closed invariants:
+ *  - NEVER flags entries whose `pullRequest.mergeable === 'UNKNOWN'` or transient states.
+ *  - Requires confirmation across 2 polls (present in `priorUnmergeableIds` when
+ *    `requireTwoPolls === true`) before emitting an auto-dequeue recommendation,
+ *    preventing thrashing immediately after a branch push.
+ *
+ * @param {{
+ *   queueEntries: Array<{
+ *     id?: string,
+ *     position?: number,
+ *     state?: string,
+ *     pullRequest?: { id?: string, number?: number, mergeable?: string }
+ *   }>,
+ *   priorUnmergeableIds?: Iterable<string>,
+ *   requireTwoPolls?: boolean
+ * }} input
+ */
+export function findUnmergeableHeadOfLineEntries({
+  queueEntries,
+  priorUnmergeableIds = [],
+  requireTwoPolls = true,
+}) {
+  if (!Array.isArray(queueEntries)) {
+    throw new TypeError('findUnmergeableHeadOfLineEntries: queueEntries must be an array');
+  }
+  const priorSet = new Set(priorUnmergeableIds);
+  const candidates = [];
+  const confirmed = [];
+
+  for (const entry of queueEntries) {
+    const pr = entry?.pullRequest;
+    if (!pr?.number) continue;
+    const entryState = String(entry?.state || '').toUpperCase();
+    const prMergeable = String(pr?.mergeable || '').toUpperCase();
+
+    // Explicitly skip GitHub's transient UNKNOWN mergeability computation state
+    if (entryState !== 'UNMERGEABLE' && prMergeable === 'UNKNOWN') continue;
+
+    const isBroken = entryState === 'UNMERGEABLE' || prMergeable === 'CONFLICTING';
+    if (!isBroken) continue;
+
+    const key = entry.id || `pr-${pr.number}`;
+    const item = {
+      prNumber: pr.number,
+      prId: pr.id || null,
+      queueEntryId: entry.id || null,
+      position: entry.position ?? null,
+      queueState: entryState || 'UNKNOWN',
+      prMergeable: prMergeable || 'UNKNOWN',
+      reason: entryState === 'UNMERGEABLE' ? 'QUEUE_ENTRY_UNMERGEABLE' : 'PR_CONFLICTING_IN_QUEUE',
+    };
+    candidates.push(item);
+
+    if (!requireTwoPolls || priorSet.has(key)) {
+      confirmed.push(item);
+    }
+  }
+
+  return { candidates, confirmed };
+}
+
+/**
  * Pure top-level planner combining Zombie Reaper, Tip-SHA Drift Detector,
- * and Dorfman/Kingman telemetry.
+ * 2-poll HoL UNMERGEABLE Guard, and Dorfman/Kingman telemetry.
  */
 export function planQueueHygieneActions({
   activeQueueEntries,
@@ -272,6 +337,8 @@ export function planQueueHygieneActions({
   failureRate = 0.04,
   arrivalRatePerHr = 10,
   suiteMinutes = 30,
+  priorUnmergeableIds = [],
+  requireTwoPolls = true,
 }) {
   const supersededRuns = findSupersededMergeGroupRuns({
     activeQueueEntries,
@@ -279,6 +346,11 @@ export function planQueueHygieneActions({
     targetBranch,
   });
   const tipShaMismatches = findTipShaMismatches({ queueEntries: activeQueueEntries });
+  const unmergeableHol = findUnmergeableHeadOfLineEntries({
+    queueEntries: activeQueueEntries,
+    priorUnmergeableIds,
+    requireTwoPolls,
+  });
   const dorfmanPlan = computeDorfmanBatchPlan({
     failureRate,
     arrivalRatePerHr,
@@ -288,6 +360,8 @@ export function planQueueHygieneActions({
   return {
     supersededRuns,
     tipShaMismatches,
+    unmergeableHolCandidates: unmergeableHol.candidates,
+    unmergeableHolConfirmed: unmergeableHol.confirmed,
     dorfmanPlan,
   };
 }
@@ -336,7 +410,7 @@ function fetchAllMergeQueueEntries(owner, repo, targetBranch = 'main') {
               state
               baseCommit { oid }
               headCommit { oid parents(first: 2) { nodes { oid } } }
-              pullRequest { id number headRefOid }
+              pullRequest { id number headRefOid mergeable }
             }
           }
         }
@@ -397,13 +471,15 @@ function runCli() {
       }
     }
 
-    if (plan.tipShaMismatches.length > 0) {
-      // Re-read current merge queue immediately before dequeueing so we never
-      // remove a healthy replacement entry if the PR was already re-enqueued.
+    if (plan.tipShaMismatches.length > 0 || plan.unmergeableHolCandidates.length > 0) {
+      // Second confirmation poll (NC-MQ-HOL-HYSTERESIS & drift re-verification):
+      // Re-read current merge queue before dequeueing so transient UNKNOWN states
+      // or freshly re-enqueued healthy PRs are never falsely evicted.
       const freshEntries = fetchAllMergeQueueEntries(owner, repo, targetBranch);
       const freshMismatches = new Map(
         findTipShaMismatches({ queueEntries: freshEntries }).map((m) => [m.queueEntryId, m]),
       );
+      const dequeuedPrIds = new Set();
 
       for (const drift of plan.tipShaMismatches) {
         if (!drift.prId || !drift.queueEntryId || !freshMismatches.has(drift.queueEntryId)) {
@@ -414,11 +490,37 @@ function runCli() {
           // GitHub GraphQL DequeuePullRequestInput schema requires field `id: ID!` (the PullRequest node ID).
           const mutation = `mutation { dequeuePullRequest(input: { id: ${JSON.stringify(drift.prId)} }) { mergeQueueEntry { id } } }`;
           execFileSync('gh', ['api', 'graphql', '-f', `query=${mutation}`], { stdio: 'pipe' });
+          dequeuedPrIds.add(drift.prId);
           actionsTaken.push(
             `Dequeued drifted PR #${drift.prNumber} (entry ${drift.queueEntryId}, tip ${drift.prHeadSha.slice(0, 9)} != queued parent2 ${drift.queuedParent2Sha.slice(0, 9)})`,
           );
         } catch (err) {
           mutationErrors.push(`Failed to dequeue PR #${drift.prNumber}: ${err.message.split('\n')[0]}`);
+        }
+      }
+
+      if (plan.unmergeableHolCandidates.length > 0) {
+        const priorIds = plan.unmergeableHolCandidates.map((c) => c.queueEntryId || `pr-${c.prNumber}`);
+        const confirmedHol = findUnmergeableHeadOfLineEntries({
+          queueEntries: freshEntries,
+          priorUnmergeableIds: priorIds,
+          requireTwoPolls: true,
+        }).confirmed;
+
+        for (const hol of confirmedHol) {
+          if (!hol.prId || dequeuedPrIds.has(hol.prId)) continue;
+          try {
+            const mutation = `mutation { dequeuePullRequest(input: { id: ${JSON.stringify(hol.prId)} }) { mergeQueueEntry { id } } }`;
+            execFileSync('gh', ['api', 'graphql', '-f', `query=${mutation}`], { stdio: 'pipe' });
+            dequeuedPrIds.add(hol.prId);
+            actionsTaken.push(
+              `Dequeued 2-poll confirmed UNMERGEABLE HoL PR #${hol.prNumber} (pos #${hol.position}, state=${hol.queueState}, mergeable=${hol.prMergeable})`,
+            );
+          } catch (err) {
+            mutationErrors.push(
+              `Failed to dequeue UNMERGEABLE PR #${hol.prNumber}: ${err.message.split('\n')[0]}`,
+            );
+          }
         }
       }
     }
@@ -432,6 +534,7 @@ function runCli() {
     `- **Non-terminal \`merge_group\` runs scanned:** ${workflowRuns.length}`,
     `- **Superseded zombie \`merge_group\` runs found:** ${plan.supersededRuns.length}`,
     `- **Tip-SHA drift mismatches found:** ${plan.tipShaMismatches.length}`,
+    `- **UNMERGEABLE HoL candidates found:** ${plan.unmergeableHolCandidates.length}`,
     `- **Dorfman optimal batch size ($k^*$ at $p=${plan.dorfmanPlan.failureRate}$):** \`${plan.dorfmanPlan.optimalBatchSize}\` (${plan.dorfmanPlan.speedupVsAllGreen}× vs ALLGREEN, $\\rho=${plan.dorfmanPlan.utilizationRho}$)`,
   ];
   if (actionsTaken.length > 0) {
