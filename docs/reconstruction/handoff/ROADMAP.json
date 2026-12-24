@@ -1,8 +1,8 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/roadmap.mjs",
-  "today": "2026-12-22",
-  "v1_main_sha": "b27f53f63a52a9e6c0eeb84aed5b7ddc7cfc85d1",
+  "today": "2026-12-24",
+  "v1_main_sha": "eca2e642eb536c52da0e6801f7ac898ba33ca995",
   "plan_state": "DRAFT with owner answers: cut on 2026-12-01; all 35 questions answered (D-381, D-383). Phase 6 firm packets (confidence not provisional) are released by D-403 (OWNER-DIR-POSTV1-PHASE6-001, #273 7398338492, 2026-12-04); provisional phase-6 packets and phases 7 and 8 are not released."
  },
  "speed": {
@@ -27,9 +27,9 @@
   ]
  },
  "total": {
-  "points_remaining": 1054.5,
-  "points_done": 537,
-  "pct_done": 33.7
+  "points_remaining": 1046.5,
+  "points_done": 545,
+  "pct_done": 34.2
  },
  "milestones": [
   {
@@ -62,7 +62,7 @@
     "Production runs main, deployed by owner approval on GitHub"
    ],
    "in_flight": 22,
-   "uncertain_done": 7,
+   "uncertain_done": 1,
    "owner_questions_open": 31
   },
   {
@@ -73,15 +73,15 @@
     4
    ],
    "key_stage": 1,
-   "packets_remaining": 14,
-   "packets_done": 328,
-   "points_remaining": 19.5,
+   "packets_remaining": 13,
+   "packets_done": 329,
+   "points_remaining": 18.5,
    "points_remaining_range": [
-    19.5,
-    19.5
+    18.5,
+    18.5
    ],
-   "points_done": 488.5,
-   "pct_done": 96.2,
+   "points_done": 489.5,
+   "pct_done": 96.4,
    "build_weeks": null,
    "beta_weeks": [
     0,
@@ -105,15 +105,15 @@
     5
    ],
    "key_stage": 1,
-   "packets_remaining": 196,
-   "packets_done": 32,
-   "points_remaining": 168,
+   "packets_remaining": 191,
+   "packets_done": 37,
+   "points_remaining": 161,
    "points_remaining_range": [
-    168,
-    168
+    161,
+    161
    ],
-   "points_done": 36,
-   "pct_done": 17.6,
+   "points_done": 43,
+   "pct_done": 21.1,
    "build_weeks": null,
    "beta_weeks": [
     0,
