@@ -1,5 +1,9 @@
 import { defineConfig } from 'vitest/config';
+import { BaseSequencer } from 'vitest/node';
+import { createGrahamLptSequencer } from '../../scripts/ci/graham-lpt-sequencer.mjs';
 import { serverTransform } from './vitest.transform.config';
+
+const GrahamLptSequencer = createGrahamLptSequencer(BaseSequencer);
 
 /**
  * Unit suite. 2.5x faster than it was, and the number came from measuring
@@ -101,7 +105,7 @@ export default defineConfig({
     isolate: false,
     // Catches the class of bug fixed above: a test that passes only because of
     // what ran before it. See the note on reproducing a failure by seed.
-    sequence: { shuffle: true },
+    sequence: { shuffle: true, sequencer: GrahamLptSequencer },
     // Refuses outbound network in every unit spec. See NO NETWORK above.
     setupFiles: ['./test/unit.setup.js'],
     // Vitest 3 enforces testTimeout after synchronous test bodies return; full-repo
