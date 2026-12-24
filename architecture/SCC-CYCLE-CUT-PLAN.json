@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "generator": "scripts/ci/anti-monolith-dag.mjs",
   "liveGraphSnapshot": {
-    "moduleCount": 111,
+    "moduleCount": 112,
     "totalModuleEdges": 321,
     "maxSccSize": 39,
     "cyclicModuleCount": 39,
     "bidirectionalPairCount": 22,
     "forwardRefCount": 160,
-    "lakosCcd": 4493,
+    "lakosCcd": 4494,
     "circularityIndex": 0.5016
   },
   "mfasPlan": {
