@@ -24,6 +24,7 @@ import { ExecutionHistory } from "@/components/ai/execution-history";
 import { ActionQueue } from "@/components/ai/action-queue";
 import { AiPreferencesPanel } from "@/components/ai/ai-preferences-panel";
 import { AutopilotRulesSettings } from "@/components/ai/autopilot-rules-settings";
+import { ConstitutionalLoopAndMechanismPanel } from "./constitutional-loop-and-mechanism-panel";
 
 const MODES: Array<{
   id: AiAutonomySettings["mode"];
@@ -469,6 +470,8 @@ export default function AiControlCenterPage() {
           </div>
         </div>
       )}
+
+      <ConstitutionalLoopAndMechanismPanel businessId={getStoredBusinessId()} />
     </div>
   );
 }
