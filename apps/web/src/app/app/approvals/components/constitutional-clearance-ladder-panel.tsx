@@ -47,6 +47,7 @@ export function ConstitutionalClearanceLadderPanel() {
   // APPROVAL_STATE_MACHINE transition inputs
   const [currentState, setCurrentState] = useState<ApprovalLifecycleState>("PENDING");
   const [event, setEvent] = useState<ApprovalLifecycleEvent>("APPROVE");
+  const [requesterId, setRequesterId] = useState("requester_1");
   const [actorId, setActorId] = useState("reviewer_1");
   const [actorAuthorized, setActorAuthorized] = useState(true);
   const [expired, setExpired] = useState(false);
@@ -61,11 +62,12 @@ export function ConstitutionalClearanceLadderPanel() {
   const transitionResult = useMemo(
     () =>
       APPROVAL_STATE_MACHINE.transition(currentState, event, {
+        requesterId,
         actorId,
         actorAuthorized,
         expired,
       }),
-    [currentState, event, actorId, actorAuthorized, expired],
+    [currentState, event, requesterId, actorId, actorAuthorized, expired],
   );
 
   return (
@@ -175,7 +177,7 @@ export function ConstitutionalClearanceLadderPanel() {
               Approval Lifecycle State Machine Verifier (E01)
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
               <div className="space-y-1">
                 <label htmlFor="sm-state" className="block text-[11px] text-muted-foreground">
                   Current State
@@ -209,6 +211,18 @@ export function ConstitutionalClearanceLadderPanel() {
                     </option>
                   ))}
                 </select>
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="sm-requester-id" className="block text-[11px] text-muted-foreground">
+                  Requester ID
+                </label>
+                <input
+                  id="sm-requester-id"
+                  type="text"
+                  value={requesterId}
+                  onChange={(e) => setRequesterId(e.target.value)}
+                  className="w-full rounded-md border border-border/60 bg-background px-2 py-1 text-xs"
+                />
               </div>
               <div className="space-y-1">
                 <label htmlFor="sm-actor-id" className="block text-[11px] text-muted-foreground">
