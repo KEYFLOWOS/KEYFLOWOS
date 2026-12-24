@@ -207,7 +207,7 @@ export const KEY_CAPACITY_DOMAINS: readonly KeyDomainNode[] = [
         domainId: "marketing",
         label: "Site & Storefront",
         shortDesc: "Public booking site, storefront, and brand presence",
-        href: "/app/site",
+        href: "/app/presence",
         keyPrompt: "Audit my public storefront and booking link.",
       },
       {
