@@ -56,7 +56,7 @@
 
 ## 5. Non-Negotiable Operational Rules (Every Session, Everywhere)
 
-- **D-239 / D-240:** Production deploys (`deploy-production.yml`), VPS (`37.27.27.0`), and PR merges are strictly human-only.
+- **D-239 / D-240:** Production deploys (`deploy-production.yml`), production VPS ops, and PR merges are strictly human-only.
 - **D-388:** Global reusable platform — never hardcode tenant/pilot business names.
 - **D-403:** Zero unapproved npm dependencies.
 - **LC-D40a / LC-NO-FALSE-GREEN:** Deterministic-first math/routing/policy; never weaken ratchets, ceilings, or tests.

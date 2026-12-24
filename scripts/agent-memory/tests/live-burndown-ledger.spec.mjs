@@ -4,7 +4,7 @@
  * Pure Node 22 ESM, zero external dependencies (D-403), LLM_DISABLED=1 deterministic.
  * Auto-discovered pre-install by `.github/workflows/ci-cd.yml` via `scripts/agent-memory/tests/*.spec.mjs`.
  */
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -21,7 +21,10 @@ function sha256(text) {
 }
 
 describe('SE-09 — Universal Live Burn-Down List & Ever-Evolving Session Ledger', () => {
-  const liveLedger = compileBurndownLedger(REPO_ROOT);
+  let liveLedger;
+  before(() => {
+    liveLedger = compileBurndownLedger(REPO_ROOT);
+  });
 
   it('compiles deterministic live burn-down ledger with 0 paper-green violations and all zero-debt locks at 0', () => {
     assert.equal(liveLedger.schema, BURNDOWN_SCHEMA);
