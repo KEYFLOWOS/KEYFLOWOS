@@ -1,0 +1,29 @@
+{
+  "schema": "keyflowos.decision-enforcement-ledger.v1",
+  "version": "1.0.0",
+  "generator": "scripts/ci/talk-to-code.mjs",
+  "summary": {
+    "totalDecisionsTracked": 583,
+    "computableTotal": 416,
+    "computableVerified": 416,
+    "humanJudgmentOnlyTotal": 167,
+    "paperRuleViolationCount": 0,
+    "enforceabilityCoveragePct": 100
+  },
+  "ladderBreakdown": {
+    "L1_TYPE_OR_SCHEMA": 7,
+    "L2_AST_OR_LINT": 61,
+    "L3_GRAPH_OR_DAG": 1,
+    "L4_MONOTONIC_RATCHET": 59,
+    "L5_PROPERTY_PROOF": 65,
+    "L6_RUNTIME_GUARD": 162,
+    "L7_E2E_DETERMINISTIC": 61,
+    "L8_HUMAN_JUDGMENT_ONLY": 167
+  },
+  "bySource": {
+    "livingConstitution": 563,
+    "rdDossiers": 5,
+    "ccaEngines": 15
+  },
+  "paperRuleViolations": []
+}
