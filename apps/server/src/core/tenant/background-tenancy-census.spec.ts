@@ -1021,6 +1021,14 @@ export const BACKGROUND_TENANCY_CENSUS: readonly BackgroundTenancyRow[] = [
     reason:
       'Platform-scoped (businessId: null) observational self-model snapshot & structural drift heartbeat; never reads or mutates per-tenant business rows.',
   },
+  {
+    key: 'FederatedInferenceAdapter.startHealthPolling',
+    file: 'modules/ai/federated-inference.adapter.ts',
+    kind: 'setInterval',
+    mode: 'GLOBAL',
+    reason:
+      'Platform-scoped zero-trust inference node /v1/models liveness probe (RD-DOSSIER-005); performs zero database access and never reads or mutates per-tenant rows.',
+  },
 ];
 
 describe('P148 (RR-JOB-TENANT-CONTEXT): background tenancy census', () => {
