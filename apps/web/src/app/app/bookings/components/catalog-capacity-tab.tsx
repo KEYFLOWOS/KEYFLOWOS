@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { ServiceFormDialog } from "./service-form-dialog";
 import { DependencyWarning, EmptyServicesState, ServiceDepositEditor, ServiceTimingEditor, ReminderConfig } from "./catalog-capacity/service-policy-editors";
 import { StaffAvailabilityEditor, AvailabilityHours } from "./catalog-capacity/availability-editors";
+import { DispatchSchedulerPanel } from "./dispatch-scheduler-panel";
 
 export { depositProblem, depositAmount } from "./catalog-capacity/service-policy-editors";
 export type { DepositType } from "./catalog-capacity/service-policy-editors";
@@ -500,6 +501,8 @@ export default function CatalogCapacityTab({
               })}
             </div>
           )}
+
+          <DispatchSchedulerPanel staff={staff} />
         </div>
       )}
 
