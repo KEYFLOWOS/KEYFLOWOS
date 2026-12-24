@@ -316,7 +316,7 @@ export function compileKeySelfEmbodimentDirective(
     basePalette.primary = "#f97316";
     basePalette.secondary = "#14b8a6";
     basePalette.core = "#fbbf24";
-    basePalette.useCustomPalette = true;
+    avatarPatch.useCustomPalette = true;
     avatarPatch.palette = basePalette;
     uiPatch.accentPrimary = "#f97316";
     uiPatch.accentSecondary = "#14b8a6";
@@ -325,7 +325,7 @@ export function compileKeySelfEmbodimentDirective(
     basePalette.primary = "#a855f7";
     basePalette.secondary = "#22d3ee";
     basePalette.core = "#fde68a";
-    basePalette.useCustomPalette = true;
+    avatarPatch.useCustomPalette = true;
     avatarPatch.palette = basePalette;
     uiPatch.accentPrimary = "#a855f7";
     uiPatch.accentSecondary = "#22d3ee";
@@ -334,7 +334,7 @@ export function compileKeySelfEmbodimentDirective(
     basePalette.primary = "#f59e0b";
     basePalette.secondary = "#14b8a6";
     basePalette.core = "#fef3c7";
-    basePalette.useCustomPalette = true;
+    avatarPatch.useCustomPalette = true;
     avatarPatch.palette = basePalette;
     uiPatch.accentPrimary = "#f59e0b";
     uiPatch.accentSecondary = "#14b8a6";

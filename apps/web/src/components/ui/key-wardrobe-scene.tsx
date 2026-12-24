@@ -561,13 +561,13 @@ function LatticePenteract5D({
   useFrame((clockState) => {
     const t = prefersReducedMotion() ? 0.4 : clockState.clock.getElapsedTime() * 0.32 * speed;
     const projected = PENTERACT_VERTS.map((v) => {
-      const r = rotateVec5(v, t * 0.85, t * 0.62, t * 0.45);
-      return projectVec5To3D(r, 2.75, 2.55, 0.86);
+      const r = rotateVec5(v, { xw: t * 0.85, yv: t * 0.62, zv: t * 0.45, wv: t * 0.31 });
+      return projectVec5To3D(r, 0.86, 2.75, 2.55);
     });
 
     const writeEdges = (
       mesh: THREE.InstancedMesh | null,
-      edges: readonly [number, number][],
+      edges: readonly (readonly [number, number])[],
       radius: number,
     ) => {
       if (!mesh) return;

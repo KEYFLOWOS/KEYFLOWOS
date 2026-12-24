@@ -85,14 +85,14 @@ export function UiPresentationBridge() {
       compile: (directive, actor = "key") =>
         compileKeySelfEmbodimentDirective(
           directive,
-          loadKeyAvatarConfig(),
+          readKeyAvatarConfig(),
           readUiPreferences(),
           actor,
         ),
       apply: (directive, actor = "key") => {
         const plan = compileKeySelfEmbodimentDirective(
           directive,
-          loadKeyAvatarConfig(),
+          readKeyAvatarConfig(),
           readUiPreferences(),
           actor,
         );

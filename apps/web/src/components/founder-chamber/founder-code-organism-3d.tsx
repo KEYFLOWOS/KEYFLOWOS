@@ -39,7 +39,7 @@ function OrganismScene({
 
   const modulePositions = useMemo(() => {
     const coords = fibonacciSphereOffsets(Math.max(1, visibleModules.length), 4.4);
-    const map = new Map<string, [number, number, number]>();
+    const map = new Map<string, readonly [number, number, number]>();
     visibleModules.forEach((m, i) => {
       map.set(m.id, coords[i] ?? [0, 0, 0]);
     });

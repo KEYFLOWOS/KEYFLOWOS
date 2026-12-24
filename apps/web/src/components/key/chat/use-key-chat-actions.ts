@@ -359,8 +359,8 @@ export function useKeyChatActions() {
       if (!opts?.silent && !opts?.pendingConfirmation && messageText && isExplicitEmbodimentCommand(messageText)) {
         const plan = dispatchKeySelfEmbodimentDirective(messageText, "key");
         const now = Date.now();
-        chat.addMessage({ id: nanoid(), role: "user", content: messageText, timestamp: now });
-        chat.addMessage({
+        chat.appendMessage({ id: nanoid(), role: "user", content: messageText, timestamp: now });
+        chat.appendMessage({
           id: nanoid(),
           role: "assistant",
           content: plan.constitutional.valid
