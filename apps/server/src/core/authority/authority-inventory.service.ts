@@ -74,10 +74,33 @@ export interface StaleCopyFinding {
  * `db` straight in and the tests pass a fake without either one pretending to be a
  * PrismaService.
  */
+export interface AuthorityInventoryGrantRow {
+  id: string;
+  businessId: string;
+  granteeType: string;
+  scope: string;
+  grantorId: string | null;
+}
+
+export interface AuthorityInventoryMembershipRow {
+  id: string;
+  businessId: string;
+  role: string;
+  permissionScopes: unknown;
+  maxApprovalTier: number | null;
+}
+
+export interface AuthorityInventoryOrgAssignmentRow {
+  id: string;
+  membershipId: string | null;
+  endedAt: Date | null;
+  jobRole: { id: string; permissions: unknown } | null;
+}
+
 export interface AuthorityInventoryClient {
-  authorityGrant: { findMany(args: unknown): Promise<any[]> };
-  membership: { findMany(args: unknown): Promise<any[]> };
-  orgAssignment: { findMany(args: unknown): Promise<any[]> };
+  authorityGrant: { findMany(args: unknown): Promise<AuthorityInventoryGrantRow[]> };
+  membership: { findMany(args: unknown): Promise<Array<Partial<AuthorityInventoryMembershipRow> & { id: string; role: string }>> };
+  orgAssignment: { findMany(args: unknown): Promise<AuthorityInventoryOrgAssignmentRow[]> };
 }
 
 export class AuthorityInventoryService {
@@ -133,7 +156,15 @@ export class AuthorityInventoryService {
             take: AuthorityInventoryService.PAGE,
           }),
         );
-        for (const m of found) grantorTiers.set(`${businessId}:${m.id}`, resolveMembershipApprovalTier(m).tier);
+        for (const m of found) {
+          grantorTiers.set(
+            `${businessId}:${m.id}`,
+            resolveMembershipApprovalTier({
+              role: m.role,
+              maxApprovalTier: m.maxApprovalTier ?? null,
+            }).tier,
+          );
+        }
       }
     }
 
@@ -143,7 +174,7 @@ export class AuthorityInventoryService {
         businessId: g.businessId,
         granteeType: g.granteeType,
         scope: g.scope,
-        grantorId: g.grantorId,
+        grantorId: g.grantorId ?? '',
       };
       if (!g.grantorId) {
         return { ...base, classification: 'grantor_is_empty' as const, detail: 'grantorId is empty' };
@@ -220,9 +251,10 @@ export class AuthorityInventoryService {
     }
 
     return memberships.map((m) => {
+      const businessId = m.businessId ?? '';
       const copy = asPlainObject(m.permissionScopes);
       if (!copy) {
-        return { membershipId: m.id, businessId: m.businessId, role: m.role, classification: 'no_copied_authority' as const, detail: 'no explicit scope map — role defaults apply' };
+        return { membershipId: m.id, businessId, role: m.role, classification: 'no_copied_authority' as const, detail: 'no explicit scope map — role defaults apply' };
       }
 
       const nonCanonical = Object.keys(copy).filter(
@@ -231,7 +263,7 @@ export class AuthorityInventoryService {
       if (nonCanonical.length > 0) {
         return {
           membershipId: m.id,
-          businessId: m.businessId,
+          businessId,
           role: m.role,
           classification: 'scope_map_uses_non_canonical_keys' as const,
           // This is the one that silently locks a person out: the guard reads
@@ -245,7 +277,7 @@ export class AuthorityInventoryService {
       if (live.length === 0) {
         return {
           membershipId: m.id,
-          businessId: m.businessId,
+          businessId,
           role: m.role,
           classification: 'copy_from_deleted_or_ended_position' as const,
           detail: 'an explicit scope map exists with no active position backing it',
@@ -255,7 +287,7 @@ export class AuthorityInventoryService {
       const matches = live.some((permissions) => shallowScopeEqual(asPlainObject(permissions), copy));
       return {
         membershipId: m.id,
-        businessId: m.businessId,
+        businessId,
         role: m.role,
         classification: matches ? ('copy_matches_live_jobrole' as const) : ('copy_diverged_from_live_jobrole' as const),
         detail: matches

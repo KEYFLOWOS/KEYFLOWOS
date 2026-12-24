@@ -178,7 +178,7 @@ export class ContactAuditService {
     if (tx) return this.writeOrThrow(opts, tx);
     try {
       await this.writeOrThrow(opts);
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
         `[ContactAudit] write failed action=${opts.action} contact=${opts.contactId}: ${
           err instanceof Error ? err.message : err
@@ -196,7 +196,10 @@ export class ContactAuditService {
     const client = tx ?? this.prisma.client;
     const diffed =
       opts.before !== undefined || opts.after !== undefined
-        ? this.diff(opts.before as any, opts.after as any)
+        ? this.diff(
+            (opts.before as Record<string, unknown> | null | undefined) ?? null,
+            (opts.after as Record<string, unknown> | null | undefined) ?? null,
+          )
         : { changed: [], before: {}, after: {} };
     await client.contactAuditEntry.create({
       data: {

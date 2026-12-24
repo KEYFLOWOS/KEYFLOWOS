@@ -809,7 +809,7 @@ export class TrashController {
     const existing = await this.findTrashed(model, businessId, id, contactRules?.visibility ?? null);
     if (!isTrashed(existing)) throw new NotFoundException(`Trashed ${model} not found`);
 
-    let restored: any;
+    let restored: unknown;
     if (contactRules) {
       await this.assertMayEditContact(contactRules.access, contactRules.userId, existing!);
       restored = await this.updateModel(model, id, { deletedAt: null }).catch((err: unknown) =>
@@ -829,7 +829,7 @@ export class TrashController {
     } else if (model === 'service') {
       restored = await this.catalog.restoreService(businessId, id);
     } else {
-      restored = await this.updateModel(model, id, { deletedAt: null } as any);
+      restored = await this.updateModel(model, id, { deletedAt: null });
       if (model === 'invoice' || model === 'quote') {
         this.commerceStats?.invalidateCache(businessId);
       }
@@ -954,7 +954,7 @@ export class TrashController {
     }
   }
 
-  private async updateModel(model: TrashableModel, id: string, data: any) {
+  private async updateModel(model: TrashableModel, id: string, data: { deletedAt: Date | null }) {
     switch (model) {
       case 'contact': return this.prisma.client.contact.update({ where: { id }, data });
       case 'deal': return this.prisma.client.deal.update({ where: { id }, data });

@@ -61,7 +61,6 @@ import { GenomeLearningWindowDto, GenomeRecommendationReasonDto } from './dto/ge
 import { financialExperimentFlags } from '../../key-autonomy/key-action-genome-projection';
 import type {
   CheckGenomeAutonomyGateInput,
-  CloseGenomeRecommendationObservationInput,
   CreateGenomeContentStrategyInput,
   CreateGenomeExperimentInput,
   CreateGenomeGrowthChannelInput,
@@ -457,7 +456,7 @@ export class KeyGenomeController {
   ) {
     return this.outcomeService.listOutcomes(businessId, {
       domain,
-      decision: decision as any,
+      decision: decision as NonNullable<Parameters<GenomeRecommendationOutcomeService['listOutcomes']>[1]>['decision'],
       limit: limit !== undefined ? Number(limit) : undefined,
       offset: offset !== undefined ? Number(offset) : undefined,
     });
@@ -541,9 +540,13 @@ export class KeyGenomeController {
     const rows = await this.experimentService.listExperiments(businessId, { status, limit: 1000 });
     // FU-GENOME-EVOLUTION-SURFACES (D-238): also by provenance (bridged from a FINANCIAL recommendation) and by the
     // proposal text vocabulary, fail closed.
-    const financial = await financialExperimentFlags(this.prisma, businessId, rows as any[]);
+    const financial = await financialExperimentFlags(
+      this.prisma,
+      businessId,
+      rows as unknown as Parameters<typeof financialExperimentFlags>[2],
+    );
     return firstN(
-      rows.filter((e: any, i: number) => !financial[i] && !isMoneyLabel(e.hypothesis) && !isMoneyLabel(e.action) && !isMoneyLabel(e.successMetric)),
+      rows.filter((e, i: number) => !financial[i] && !isMoneyLabel(e.hypothesis) && !isMoneyLabel(e.action) && !isMoneyLabel(e.successMetric)),
       asked,
     );
   }

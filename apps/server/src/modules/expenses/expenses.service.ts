@@ -369,7 +369,7 @@ export class ExpensesService {
       limit?: number;
     },
   ) {
-    const where: any = { businessId, deletedAt: null };
+    const where: Prisma.ExpenseWhereInput = { businessId, deletedAt: null };
 
     if (filters?.startDate || filters?.endDate || filters?.period) {
       const range = await this.resolveDateRange(businessId, filters?.period, filters?.startDate, filters?.endDate);
@@ -1446,7 +1446,7 @@ export class ExpensesService {
       date: { gte: prevStart, lte: prevEnd },
     };
 
-    const [expenses, prevExpenses, categories] = await Promise.all([
+    const [expenses, prevExpenses] = await Promise.all([
       this.prisma.client.expense.findMany({
         where,
         include: { category: true },
@@ -1455,9 +1455,6 @@ export class ExpensesService {
       this.prisma.client.expense.findMany({
         where: prevWhere,
         select: { amount: true, categoryId: true },
-      }),
-      this.prisma.client.expenseCategory.findMany({
-        where: { businessId },
       }),
     ]);
 
@@ -1598,10 +1595,10 @@ export class ExpensesService {
 
   async getVendorAnalytics(businessId: string, period?: string, customStart?: string, customEnd?: string) {
     const { start: startDate, end: endDate } = await this.resolveDateRange(businessId, period, customStart, customEnd);
-    const where = { businessId, deletedAt: null as Date | null, date: { gte: startDate, lte: endDate }, vendor: { not: null } };
+    const where: Prisma.ExpenseWhereInput = { businessId, deletedAt: null, date: { gte: startDate, lte: endDate }, vendor: { not: null } };
 
     const expenses = await this.prisma.client.expense.findMany({
-      where: where as any,
+      where,
       select: { vendor: true, amount: true, date: true, categoryId: true },
       orderBy: { date: 'asc' },
     });
@@ -1807,11 +1804,12 @@ export class ExpensesService {
 
   async exportExpensesCSV(businessId: string, filters?: { startDate?: string; endDate?: string; categoryId?: string }) {
     const tz = await this.getBusinessTimeZone(businessId);
-    const where: any = { businessId, deletedAt: null };
+    const where: Prisma.ExpenseWhereInput = { businessId, deletedAt: null };
     if (filters?.startDate || filters?.endDate) {
-      where.date = {};
-      if (filters.startDate) where.date.gte = resolveZonedRangeBound(filters.startDate, 'start', tz);
-      if (filters.endDate) where.date.lte = resolveZonedRangeBound(filters.endDate, 'end', tz);
+      const dateFilter: Prisma.DateTimeFilter = {};
+      if (filters.startDate) dateFilter.gte = resolveZonedRangeBound(filters.startDate, 'start', tz);
+      if (filters.endDate) dateFilter.lte = resolveZonedRangeBound(filters.endDate, 'end', tz);
+      where.date = dateFilter;
     }
     if (filters?.categoryId) where.categoryId = filters.categoryId;
 

@@ -6,12 +6,27 @@ import { CashPositionService, otherCurrencyCash } from '../../finance/cash-posit
 import { namedCashCurrency, notCountedCash } from '../../finance/finance-overview.service';
 import { AiUsageService } from '../ai-usage.service';
 
+export interface AiAdvisorBusinessContext {
+  business?: {
+    name?: string | null;
+    industry?: string | null;
+    archetype?: string | null;
+    revenueModel?: string | null;
+    currency?: string | null;
+    tagline?: string | null;
+    description?: string | null;
+  } | null;
+  contacts?: { total?: number; recent?: unknown[] };
+  invoices?: { totalRevenue?: number; outstandingAmount?: number; outstandingCount?: number; overdueCount?: number };
+  [key: string]: unknown;
+}
+
 export interface AiAdvisorModelingHost {
   readonly prisma: PrismaService;
   readonly logger: Logger;
   cashPosition: CashPositionService;
-  viewerBusinessContext(businessId: string, viewer: TimelineViewer): Promise<any>;
-  getBusinessContext(businessId: string): Promise<any>;
+  viewerBusinessContext(businessId: string, viewer: TimelineViewer): Promise<Record<string, unknown>>;
+  getBusinessContext(businessId: string): Promise<AiAdvisorBusinessContext>;
   readonly aiUsage: AiUsageService;
   getInteractionModeDirective(mode: string): string;
 }
@@ -153,7 +168,7 @@ export class AiAdvisorModelingDelegate {
    * row filed from connect; review SEC-W11SV-1, D-63, D-115), as the OWNER's chat and feed leave them out.
    * The 'simulation' feature, its cost accounting and the answer's shape are unchanged.
    */
-  async simulateScenario(businessId: string, scenario: string, variables?: Record<string, any>, viewer?: TimelineViewer) {
+  async simulateScenario(businessId: string, scenario: string, variables?: Record<string, unknown>, viewer?: TimelineViewer) {
     const context = viewer ? await this.host.viewerBusinessContext(businessId, viewer) : await this.host.getBusinessContext(businessId);
     const prompt = `You are a business simulation engine. Using the business context below, simulate the following scenario and provide detailed projected outcomes.
 
@@ -709,7 +724,7 @@ ALL financial figures in TTD. This plan must be of a quality suitable for presen
       };
 
       return { success: true, model: validated, usage: result.usage };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.host.logger.error(`Business model generation error: ${(error as Error).message}`);
       return { success: false, error: 'An error occurred generating your business model. Please try again.' };
     }

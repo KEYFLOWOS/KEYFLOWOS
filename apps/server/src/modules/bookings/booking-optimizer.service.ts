@@ -145,7 +145,7 @@ export class BookingOptimizerService {
       sat: { open: '09:00', close: '17:00', closed: true },
     };
 
-    return (business?.businessHours as any) ?? defaultHours;
+    return (business?.businessHours as typeof defaultHours | null) ?? defaultHours;
   }
 
   private getSlotsForDay(openMin: number, closeMin: number, slotDurationMins = 60): number {
@@ -578,7 +578,7 @@ export class BookingOptimizerService {
 
       const serviceName = completedBookings[completedBookings.length - 1].service?.name ?? 'appointment';
 
-      await (this.prisma.client as any).notification.create({
+      await this.prisma.client.notification.create({
         data: {
           businessId,
           type: 'booking.rebooking_suggestion',
@@ -597,7 +597,7 @@ export class BookingOptimizerService {
       this.logger.log(
         `Rebooking suggestion created for contact ${contactId} — next ${serviceName} in ~${Math.round(avgInterval)} days`,
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(`Failed to generate rebooking suggestion: ${(err as Error).message}`);
     }
     });

@@ -101,7 +101,7 @@ export class AgentStateMachineService {
     toState: AgentState,
     triggeredBy: string,
     reason?: string,
-    opts?: { currentStepId?: string; estimatedCompletion?: Date },
+    _opts?: { currentStepId?: string; estimatedCompletion?: Date },
   ): Promise<boolean> {
     const plan = await this.prisma.client.aiPlan.findUnique({
       where: { id: planId },
@@ -123,7 +123,7 @@ export class AgentStateMachineService {
     }
 
     // Update plan state
-    const updateData: any = {};
+    const updateData: { status?: string; startedAt?: Date; completedAt?: Date } = {};
     if (toState === 'executing') {
       updateData.status = 'executing';
       updateData.startedAt = new Date();
@@ -212,14 +212,14 @@ export class AgentStateMachineService {
     return ok;
   }
 
-  private inferStateFromPlan(plan: any): AgentState {
+  private inferStateFromPlan(plan: { status: string; steps?: Array<{ status: string }> }): AgentState {
     const status = plan.status;
     const steps = plan.steps ?? [];
 
     if (status === 'draft') return 'planning';
     if (status === 'approved') return 'idle';
     if (status === 'executing') {
-      const hasAwaiting = steps.some((s: any) => s.status === 'awaiting_approval');
+      const hasAwaiting = steps.some((s) => s.status === 'awaiting_approval');
       if (hasAwaiting) return 'awaiting_input';
       return 'executing';
     }

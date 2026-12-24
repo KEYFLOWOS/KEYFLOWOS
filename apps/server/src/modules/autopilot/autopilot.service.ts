@@ -412,7 +412,7 @@ export class AutopilotService {
 
       await tx.business.update({
         where: { id: businessId },
-        data: updateData as any,
+        data: updateData as Prisma.BusinessUpdateInput,
       });
     });
 
@@ -439,7 +439,7 @@ export class AutopilotService {
         businessId,
         contactId,
         channel === 'whatsapp' ? CONTACT_EVENT.WHATSAPP_SENT : channel === 'email' ? CONTACT_EVENT.EMAIL_SENT : CONTACT_EVENT.AUTOPILOT_EXECUTED,
-        { ...eventData as any, description: `Autopilot: ${message.slice(0, 200)}` },
+        { ...(eventData as Record<string, unknown>), description: `Autopilot: ${message.slice(0, 200)}` },
         { actorType: 'AI', actorId: 'autopilot', source: 'autopilot' },
       );
     }
@@ -447,7 +447,7 @@ export class AutopilotService {
     const realTaskId = actionId.replace(/^(auto_|pending_|overdue_inv_|checkin_|nudge_|postbooking_|autowelcome_|stalenudge_)/, '');
     try {
       await this.updateTaskStatus(realTaskId, businessId, 'AUTO_EXECUTED', 'autopilot');
-    } catch (err: any) {
+    } catch (err: unknown) {
         this.logger.warn(`Action may not correspond to an AutopilotTask (CRM flow actions use synthetic IDs): ${err instanceof Error ? err.message : err}`);
       }
 
