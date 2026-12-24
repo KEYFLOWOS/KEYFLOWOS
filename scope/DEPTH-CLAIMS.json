@@ -402,6 +402,48 @@
    "until": "2026-12-25T09:23:37Z",
    "status": "CERTIFIED",
    "ledger": "CL-ADMIT-20261224-A637-r1"
+  },
+  {
+   "code": "43-3071.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261224-D311-r1",
+   "until": "2026-12-25T10:05:39Z",
+   "status": "CLAIMED"
+  },
+  {
+   "code": "11-3013.01",
+   "by": "Claude",
+   "batch": "CL-ONET-20261224-D311-r1",
+   "until": "2026-12-25T10:05:39Z",
+   "status": "CLAIMED"
+  },
+  {
+   "code": "15-1252.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261224-D312-r1",
+   "until": "2026-12-25T10:05:39Z",
+   "status": "CLAIMED"
+  },
+  {
+   "code": "15-2051.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261224-D312-r1",
+   "until": "2026-12-25T10:05:39Z",
+   "status": "CLAIMED"
+  },
+  {
+   "code": "11-3021.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261224-D313-r1",
+   "until": "2026-12-25T10:05:39Z",
+   "status": "CLAIMED"
+  },
+  {
+   "code": "43-9041.00",
+   "by": "Claude",
+   "batch": "CL-ONET-20261224-D313-r1",
+   "until": "2026-12-25T10:05:39Z",
+   "status": "CLAIMED"
   }
  ]
 }

@@ -65,6 +65,27 @@
    "sinceUtc": "2026-12-24T21:23:13Z",
    "expiresUtc": "2026-12-25T09:23:13Z",
    "token": 3
+  },
+  "D311": {
+   "holder": "live",
+   "session": "session_live/author-D311r1",
+   "sinceUtc": "2026-12-24T22:05:39Z",
+   "expiresUtc": "2026-12-25T10:05:39Z",
+   "token": 1
+  },
+  "D312": {
+   "holder": "live",
+   "session": "session_live/author-D312r1",
+   "sinceUtc": "2026-12-24T22:05:39Z",
+   "expiresUtc": "2026-12-25T10:05:39Z",
+   "token": 1
+  },
+  "D313": {
+   "holder": "live",
+   "session": "session_live/author-D313r1",
+   "sinceUtc": "2026-12-24T22:05:39Z",
+   "expiresUtc": "2026-12-25T10:05:39Z",
+   "token": 1
   }
  },
  "fencing": {
@@ -92,6 +113,9 @@
   "D307": 3,
   "D308": 2,
   "D309": 2,
-  "D310": 3
+  "D310": 3,
+  "D311": 1,
+  "D312": 1,
+  "D313": 1
  }
 }
