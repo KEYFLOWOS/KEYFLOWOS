@@ -317,8 +317,17 @@ export class CalendarService {
       this.logger.error(`Failed to list calendars: ${res.status}`);
       throw providerFailure('google_calendar', res.status, await readProviderFailureBody(res), 'Could not load Google calendars');
     }
-    const data = await res.json();
-    const items: any[] = data.items ?? [];
+    const data = (await res.json()) as {
+      items?: Array<{
+        id: string;
+        summary?: string;
+        summaryOverride?: string;
+        primary?: boolean;
+        accessRole: string;
+        backgroundColor?: string;
+      }>;
+    };
+    const items = data.items ?? [];
     return items.map((c) => ({
       id: c.id,
       summary: c.summaryOverride ?? c.summary ?? c.id,
@@ -640,9 +649,9 @@ export class CalendarService {
         return null;
       }
 
-      const created = await res.json();
-      return created.id;
-    } catch (error: any) {
+      const created = (await res.json()) as { id?: string };
+      return created.id ?? null;
+    } catch (error: unknown) {
       this.logger.error('Error creating calendar event', error);
       return null;
     }
@@ -670,7 +679,7 @@ export class CalendarService {
       );
 
       return res.ok;
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Error updating calendar event', error);
       return false;
     }
@@ -700,7 +709,7 @@ export class CalendarService {
         this.logger.error('Failed to patch calendar event', err);
       }
       return res.ok;
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Error patching calendar event', error);
       return false;
     }
@@ -720,7 +729,7 @@ export class CalendarService {
       );
 
       return res.ok || res.status === 404;
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Error deleting calendar event', error);
       return false;
     }
@@ -851,31 +860,44 @@ export class CalendarService {
         return [];
       }
 
-      const data = await res.json();
-      const items: any[] = data.items ?? [];
+      type GoogleCalendarEventItem = {
+        id: string;
+        status?: string;
+        summary?: string;
+        description?: string;
+        start?: { date?: string; dateTime?: string };
+        end?: { date?: string; dateTime?: string };
+        htmlLink?: string;
+        location?: string;
+        organizer?: { email?: string };
+        attendees?: Array<{ email?: string; displayName?: string }>;
+      };
+
+      const data = (await res.json()) as { items?: GoogleCalendarEventItem[] };
+      const items = data.items ?? [];
 
       return items
-        .filter((item: any) => item.status !== 'cancelled')
-        .map((item: any) => {
+        .filter((item) => item.status !== 'cancelled')
+        .map((item) => {
           const allDay = !!(item.start?.date && !item.start?.dateTime);
           return {
             id: item.id,
             summary: item.summary ?? '(No title)',
             description: item.description ?? undefined,
-            start: allDay ? item.start.date : item.start.dateTime,
-            end: allDay ? item.end.date : item.end.dateTime,
+            start: (allDay ? item.start?.date : item.start?.dateTime) ?? '',
+            end: (allDay ? item.end?.date : item.end?.dateTime) ?? '',
             allDay,
             htmlLink: item.htmlLink ?? undefined,
             location: item.location ?? undefined,
             organizer: item.organizer?.email ?? undefined,
             attendees: Array.isArray(item.attendees)
               ? item.attendees
-                  .filter((a: any) => a?.email)
-                  .map((a: any) => ({ email: a.email as string, displayName: a.displayName }))
+                  .filter((a): a is { email: string; displayName?: string } => typeof a?.email === 'string' && a.email.length > 0)
+                  .map((a) => ({ email: a.email, displayName: a.displayName }))
               : undefined,
           };
         });
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Error listing calendar events', error);
       return [];
     }

@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { channelRecipients } from '../../core/communications/channel-audience';
 import { CrmTimelineService } from './crm-timeline.service';
@@ -33,10 +34,40 @@ type EnrollmentMeta = {
       clickedAt?: string;
       repliedAt?: string;
       convertedAt?: string;
+      notDeliveredReason?: string;
     }
   >;
   branchEnteredAt?: Record<string, string>;
   baselineHealth?: string | null;
+};
+
+type DueEnrollment = {
+  id: string;
+  sequenceId: string;
+  contactId: string;
+  currentNodeId: string | null;
+  metadata: Prisma.JsonValue | null;
+  businessId?: string;
+  sequence: {
+    businessId: string;
+    name: string;
+    steps: Prisma.JsonValue;
+    graph: Prisma.JsonValue | null;
+  };
+  contact: {
+    id: string;
+    firstName: string | null;
+    lastName: string | null;
+    email: string | null;
+    phone: string | null;
+    relationshipHealth: string | null;
+    bestChannel: string | null;
+  } | null;
+};
+
+type EnrollmentMetadataHolder = {
+  id: string;
+  metadata: Prisma.JsonValue | null;
 };
 
 @Injectable()
@@ -52,7 +83,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
   ) {}
 
   private get db() {
-    return this.prisma.client as any;
+    return this.prisma.client;
   }
 
   onModuleInit() {
@@ -89,7 +120,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
   private async processDueEnrollmentsInner() {
     const now = new Date();
 
-    const dueEnrollments = await this.db.crmSequenceEnrollment.findMany({
+    const dueEnrollments: DueEnrollment[] = await this.db.crmSequenceEnrollment.findMany({
       where: {
         status: 'active',
         nextStepAt: { lte: now },
@@ -122,13 +153,13 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
         } else {
           await this.processEnrollmentWithRetry(enrollment);
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Failed to process enrollment ${enrollment.id}`, err);
       }
     }
   }
 
-  private getRetryMeta(enrollment: any): { retries: number; lastError: string | null } {
+  private getRetryMeta(enrollment: Pick<DueEnrollment, 'metadata'>): { retries: number; lastError: string | null } {
     const meta = (enrollment.metadata ?? {}) as EnrollmentMeta;
     return {
       retries: typeof meta.retries === 'number' ? meta.retries : 0,
@@ -136,7 +167,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
     };
   }
 
-  private async processEnrollmentWithRetry(enrollment: any) {
+  private async processEnrollmentWithRetry(enrollment: DueEnrollment) {
     try {
       await this.processEnrollment(enrollment);
 
@@ -145,11 +176,11 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
         await this.db.crmSequenceEnrollment.update({
           where: { id: enrollment.id },
           data: {
-            metadata: { ...currentMeta, retries: 0, lastError: null },
+            metadata: { ...currentMeta, retries: 0, lastError: null } as unknown as Prisma.InputJsonValue,
           },
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : String(err);
       const { retries } = this.getRetryMeta(enrollment);
       const newRetries = retries + 1;
@@ -170,7 +201,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
           data: {
             status: 'failed',
             nextStepAt: null,
-            metadata: { ...currentMeta, retries: newRetries, lastError: errorMessage },
+            metadata: { ...currentMeta, retries: newRetries, lastError: errorMessage } as unknown as Prisma.InputJsonValue,
           },
         });
 
@@ -204,7 +235,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
         await this.db.crmSequenceEnrollment.update({
           where: { id: enrollment.id },
           data: {
-            metadata: { ...currentMeta, retries: newRetries, lastError: errorMessage },
+            metadata: { ...currentMeta, retries: newRetries, lastError: errorMessage } as unknown as Prisma.InputJsonValue,
           },
         });
 
@@ -237,7 +268,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
           status: 'completed',
           completedAt: new Date(),
           nextStepAt: null,
-          ...(opts.metadata ? { metadata: opts.metadata as any } : {}),
+          ...(opts.metadata ? { metadata: opts.metadata as unknown as Prisma.InputJsonValue } : {}),
         },
       });
       return;
@@ -251,7 +282,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
           completedAt: new Date(),
           nextStepAt: null,
           currentNodeId: nodeId,
-          ...(opts.metadata ? { metadata: opts.metadata as any } : {}),
+          ...(opts.metadata ? { metadata: opts.metadata as unknown as Prisma.InputJsonValue } : {}),
         },
       });
       return;
@@ -264,12 +295,12 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
       data: {
         currentNodeId: nodeId,
         nextStepAt,
-        ...(opts.metadata ? { metadata: opts.metadata as any } : {}),
+        ...(opts.metadata ? { metadata: opts.metadata as unknown as Prisma.InputJsonValue } : {}),
       },
     });
   }
 
-  private async processEnrollment(enrollment: any) {
+  private async processEnrollment(enrollment: DueEnrollment) {
     const graph = ensureGraph({ graph: enrollment.sequence.graph, steps: enrollment.sequence.steps });
     const currentNodeId = enrollment.currentNodeId ?? getStartNodeId(graph);
     if (!currentNodeId) {
@@ -324,7 +355,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
         const next = new Date(Date.now() + BRANCH_RECHECK_INTERVAL_MS);
         await this.db.crmSequenceEnrollment.update({
           where: { id: enrollment.id },
-          data: { nextStepAt: next, metadata: meta as any },
+          data: { nextStepAt: next, metadata: meta as unknown as Prisma.InputJsonValue },
         });
         return;
       }
@@ -367,7 +398,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
       // method stays a straight line to read.
       const dispatch = await this.dispatchSendNode(
         businessId,
-        enrollment as never,
+        enrollment,
         node,
         payload,
         variantId,
@@ -428,7 +459,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
    * Returns 'yes' | 'no' | 'pending' (still waiting for the wait window).
    */
   private async evaluateBranch(
-    enrollment: any,
+    enrollment: DueEnrollment,
     node: SequenceNode,
     meta: EnrollmentMeta,
   ): Promise<'yes' | 'no' | 'pending'> {
@@ -509,7 +540,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
    * accidentally satisfy a sequence branch condition.
    */
   private hasEngagementEvent(
-    enrollment: any,
+    enrollment: Pick<DueEnrollment, 'metadata'>,
     kinds: Array<'opened' | 'clicked'>,
     since: Date,
   ): boolean {
@@ -522,7 +553,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
     return false;
   }
 
-  private hasReplyEvent(enrollment: any, since: Date): boolean {
+  private hasReplyEvent(enrollment: Pick<DueEnrollment, 'metadata'>, since: Date): boolean {
     const meta = (enrollment.metadata ?? {}) as EnrollmentMeta;
     const stepEvents = meta.stepEvents ?? {};
     for (const ev of Object.values(stepEvents)) {
@@ -585,7 +616,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
       const snap = (delivery.resultSnapshot ?? null) as { sequenceEnrollmentId?: string } | null;
       const enrollmentId = snap?.sequenceEnrollmentId ?? null;
       await this.markEngagementOnEnrollment(delivery.contactId, field, { enrollmentId });
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`Failed to mark ${field} engagement: ${(err as Error).message}`);
     }
   }
@@ -644,7 +675,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
     });
     if (enrollments.length === 0) return;
 
-    type Candidate = { enr: any; nodeId: string; sentAtMs: number };
+    type Candidate = { enr: EnrollmentMetadataHolder; nodeId: string; sentAtMs: number };
     const candidates: Candidate[] = [];
     const cutoff = Date.now() - CrmSequenceSchedulerService.ENGAGEMENT_LOOKBACK_MS;
     for (const enr of enrollments) {
@@ -677,7 +708,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
       meta.stepEvents = stepEvents;
       await this.db.crmSequenceEnrollment.update({
         where: { id: c.enr.id },
-        data: { metadata: meta as any },
+        data: { metadata: meta as unknown as Prisma.InputJsonValue },
       });
     }
   }
@@ -799,7 +830,7 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
         actorType: 'system',
         source: 'sequence_scheduler',
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`Failed to log event ${type} for contact ${contactId}`, err);
     }
   }
