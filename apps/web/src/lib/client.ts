@@ -10577,7 +10577,7 @@ export async function updateCrossModuleWorkflow(input: {
 }): Promise<ApiResult<unknown>> {
   const businessId = input.businessId ?? selectedBusinessId();
   try {
-    const res = await fetchWithAuthRetry(`${API_BASE}/flow/businesses/${encodeURIComponent(businessId)}/cross-module-workflows/${encodeURIComponent(input.workflowKey)}`, {
+    const res = await fetchWithAuthRetry(`${API_BASE}/api/flows/businesses/${encodeURIComponent(businessId)}/cross-module-workflows/${encodeURIComponent(input.workflowKey)}`, {
       method: "PATCH",
       headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
       body: JSON.stringify({ enabled: input.enabled, config: input.config }),
