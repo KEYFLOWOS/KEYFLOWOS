@@ -31,6 +31,11 @@ export class BusinessIntelligenceService {
     @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
   ) {}
 
+  /**
+   * `reader` (FU-GENOME-EVOLUTION-SURFACES, D-233/D-238): who the brief is read for. Given (a request's user, or null
+   * for none), the pending genome-evolution proposals it counts and quotes are the ones that reader may see
+   * (GenomeEvolutionService.listForReader). Left out, the internal callers are unchanged.
+   */
   async generateExecutiveBrief(
     businessId: string,
     reader?: GenomeReader | null,
@@ -38,7 +43,9 @@ export class BusinessIntelligenceService {
     const readsRevenue = await readsRevenueFor(this.prisma, businessId, reader);
     const [rawBlueprint, rawProposals, temporalAnalysis, assets] = await Promise.all([
       this.blueprint.getBlueprint(businessId),
-      this.genomeEvolution.list(businessId, { status: 'PENDING' }),
+      reader === undefined
+        ? this.genomeEvolution.list(businessId, { status: 'PENDING' })
+        : this.genomeEvolution.listForReader(businessId, { status: 'PENDING' }, reader),
       analyzeTemporalForReader(this.temporal, businessId, reader, readsRevenue),
       this.businessAssets.list(businessId),
     ]);

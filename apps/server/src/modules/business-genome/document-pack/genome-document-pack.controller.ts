@@ -38,6 +38,7 @@ export class GenomeDocumentPackController {
     @Req() req?: DocPackRequest,
   ) {
     const exportFormat = this.parseFormat(format);
+    // FU-GENOME-EVOLUTION-SURFACES (D-238): the brief is read for the request's reader.
     const result = await this.service.exportExecutiveBrief(businessId, exportFormat, this.readerOf(req));
     this.send(res, result);
   }

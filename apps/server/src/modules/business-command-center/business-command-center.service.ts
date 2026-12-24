@@ -323,7 +323,10 @@ export class BusinessCommandCenterService {
         () => analyzeTemporalForReader(this.temporal, businessId, reader, readsRevenue),
         { summary: '', urgentItems: [], opportunities: [], risks: [], genomeProposalCandidates: [] } as TemporalFlowAnalysis,
       ),
-      this.safeResolve(sources, 'genomeProposals', businessId, () => this.genomeEvolution.list(businessId, { status: 'PENDING' }), []),
+      // FU-GENOME-EVOLUTION-SURFACES (D-238): the pending evolution proposals the reader may see (financial ones withheld).
+      this.safeResolve(sources, 'genomeProposals', businessId, () => (reader === undefined
+        ? this.genomeEvolution.list(businessId, { status: 'PENDING' })
+        : this.genomeEvolution.listForReader(businessId, { status: 'PENDING' }, reader)), []),
       this.safeResolve(
         sources,
         'genome',

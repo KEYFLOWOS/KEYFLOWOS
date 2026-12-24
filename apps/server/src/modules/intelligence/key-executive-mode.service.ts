@@ -62,6 +62,7 @@ export class KeyExecutiveModeService {
     return KEY_EXECUTIVE_MODE_LIST;
   }
 
+  /** `reader` (FU-GENOME-EVOLUTION-SURFACES, D-238): as BusinessIntelligenceService.generateExecutiveBrief's. */
   async generateModeBrief(
     businessId: string,
     mode: string,
@@ -80,13 +81,20 @@ export class KeyExecutiveModeService {
       this.intelligence.generateExecutiveBrief(businessId, reader),
       this.blueprint.getBlueprint(businessId),
       analyzeTemporalForReader(this.temporal, businessId, reader, readsRevenue),
-      this.genomeEvolution.list(businessId, { status: 'PENDING' }),
+      reader === undefined
+        ? this.genomeEvolution.list(businessId, { status: 'PENDING' })
+        : this.genomeEvolution.listForReader(businessId, { status: 'PENDING' }, reader),
       this.businessAssets.list(businessId),
     ]);
     const blueprint = blueprintForReader(
       rawBlueprint as unknown as Record<string, unknown>,
       readsRevenue,
     ) as unknown as BlueprintData;
+
+    // Round 2 (FU-GENOME-EVOLUTION-SURFACES, review MAJOR-1): the genome-update candidates the reader may be shown.
+    temporalAnalysis.genomeProposalCandidates = await this.genomeEvolution.candidatesForReader(
+      businessId, temporalAnalysis.genomeProposalCandidates ?? [], reader,
+    );
 
     const findings: KeyModeFinding[] = [
       ...this.fromExecutiveBrief(keyMode, config.focusDomains, executiveBrief),
