@@ -6,6 +6,16 @@ import { GenomeSignalService } from '../business-genome/key-genome/genome-signal
 import { runGuarded } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
 
+interface TemporalFlowPayloadLike {
+  intent?: unknown;
+  sentiment?: unknown;
+  topic?: unknown;
+}
+
+function asPayloadRecord(payload: unknown): TemporalFlowPayloadLike | null {
+  return payload && typeof payload === 'object' ? (payload as TemporalFlowPayloadLike) : null;
+}
+
 const PATTERNS = [
   {
     key: 'whatsapp_lead_channel',
@@ -32,7 +42,7 @@ const PATTERNS = [
     field: 'common_request_type',
     signalType: 'REVENUE_PATTERN',
     sourceFilter: (source: string, type: string, payload: unknown) =>
-      source === 'email' && (type.includes('invoice') || (payload && typeof payload === 'object' && (payload as any).intent === 'invoice_request')),
+      source === 'email' && (type.includes('invoice') || asPayloadRecord(payload)?.intent === 'invoice_request'),
     threshold: 3,
   },
   {
@@ -42,7 +52,7 @@ const PATTERNS = [
     field: 'booking_intent_source',
     signalType: 'OPERATIONS_PATTERN',
     sourceFilter: (source: string, type: string, payload: unknown) =>
-      type.includes('booking') || (payload && typeof payload === 'object' && (payload as any).intent === 'booking_request'),
+      type.includes('booking') || asPayloadRecord(payload)?.intent === 'booking_request',
     threshold: 5,
   },
   {
@@ -52,7 +62,7 @@ const PATTERNS = [
     field: 'complaint_volume',
     signalType: 'RISK_PATTERN',
     sourceFilter: (source: string, type: string, payload: unknown) =>
-      type.includes('complaint') || (payload && typeof payload === 'object' && (payload as any).intent === 'complaint'),
+      type.includes('complaint') || asPayloadRecord(payload)?.intent === 'complaint',
     threshold: 2,
   },
   {
@@ -62,7 +72,7 @@ const PATTERNS = [
     field: 'invoice_complaint_pattern',
     signalType: 'RISK_PATTERN',
     sourceFilter: (_source: string, type: string, payload: unknown) =>
-      type.includes('invoice') && (type.includes('complaint') || (payload && typeof payload === 'object' && (payload as any).sentiment === 'negative')),
+      type.includes('invoice') && (type.includes('complaint') || asPayloadRecord(payload)?.sentiment === 'negative'),
     threshold: 2,
   },
   {
@@ -72,7 +82,7 @@ const PATTERNS = [
     field: 'booking_request_volume',
     signalType: 'OPERATIONS_PATTERN',
     sourceFilter: (_source: string, type: string, payload: unknown) =>
-      type.includes('booking_request') || (payload && typeof payload === 'object' && (payload as any).intent === 'booking_request'),
+      type.includes('booking_request') || asPayloadRecord(payload)?.intent === 'booking_request',
     threshold: 5,
   },
   {
@@ -82,7 +92,7 @@ const PATTERNS = [
     field: 'late_payment_pattern',
     signalType: 'REVENUE_PATTERN',
     sourceFilter: (_source: string, type: string, payload: unknown) =>
-      type.includes('overdue') || type.includes('late_payment') || (payload && typeof payload === 'object' && (payload as any).topic === 'collections'),
+      type.includes('overdue') || type.includes('late_payment') || asPayloadRecord(payload)?.topic === 'collections',
     threshold: 3,
   },
 ];
@@ -134,8 +144,8 @@ export class TemporalFlowGenomeBridgeService implements OnModuleInit {
             })),
             confidence,
           });
-        } catch (err: any) {
-          this.logger.warn(`Failed to create genome signal ${pattern.key}: ${(err as Error).message}`);
+        } catch (err: unknown) {
+          this.logger.warn(`Failed to create genome signal ${pattern.key}: ${err instanceof Error ? err.message : String(err)}`);
         }
       }
     }

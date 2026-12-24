@@ -3,8 +3,6 @@ import {
   Logger,
   NotFoundException,
   BadRequestException,
-  forwardRef,
-  Inject,
 } from '@nestjs/common';
 import { db } from '@keyflow/db';
 import {
@@ -16,7 +14,6 @@ import {
   AiGatewayResult,
   ConnectorAuditEntry,
   ConnectionStatus,
-  SyncStatus,
 } from './key-connector.types';
 import { ProviderRegistryService } from './providers/provider-registry.service';
 import { HealthCheckService } from './health/health-check.service';
@@ -84,11 +81,11 @@ export class KeyConnectorService {
         return {
           provider: def,
           connection: dbConn
-            ? this.mapDbToConnection(dbConn as any)
+            ? this.mapDbToConnection(dbConn)
             : undefined,
         };
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error(
         `getProviders failed: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -187,7 +184,7 @@ export class KeyConnectorService {
       );
 
       return this.mapDbToConnection(connection);
-    } catch (error: any) {
+    } catch (error: unknown) {
       await this.audit(
         businessId,
         userId,
@@ -236,7 +233,7 @@ export class KeyConnectorService {
       this.logger.log(
         `Business ${businessId} disconnected provider ${connection.providerKey} (connection: ${connectionId})`,
       );
-    } catch (error: any) {
+    } catch (error: unknown) {
       await this.audit(
         businessId,
         userId,
@@ -263,7 +260,7 @@ export class KeyConnectorService {
       });
 
       return rows.map((r) => this.mapDbToConnection(r));
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error(
         `getConnections failed: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -410,7 +407,7 @@ export class KeyConnectorService {
         details: r.details ? JSON.parse(r.details as string) : undefined,
         createdAt: r.createdAt,
       }));
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error(
         `getAuditLog failed: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -476,7 +473,7 @@ export class KeyConnectorService {
           createdAt: new Date(),
         },
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.warn(
         `Audit log write failed: ${error instanceof Error ? error.message : String(error)}`,
       );

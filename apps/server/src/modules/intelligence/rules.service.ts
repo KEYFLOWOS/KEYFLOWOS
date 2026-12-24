@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 export interface RuleCondition {
@@ -147,8 +148,8 @@ export class RulesService {
         description: input.description,
         module: input.module,
         triggerType: input.triggerType,
-        condition: input.condition as any,
-        action: input.action as any,
+        condition: input.condition as Prisma.InputJsonValue,
+        action: input.action as Prisma.InputJsonValue,
         severity: input.severity ?? 'INFO',
         enabled: input.enabled ?? true,
         isSystem: false,
@@ -166,8 +167,8 @@ export class RulesService {
         description: input.description,
         module: input.module,
         triggerType: input.triggerType,
-        condition: input.condition as any,
-        action: input.action as any,
+        condition: input.condition as Prisma.InputJsonValue | undefined,
+        action: input.action as Prisma.InputJsonValue | undefined,
         severity: input.severity,
         enabled: input.enabled,
       },
@@ -193,8 +194,8 @@ export class RulesService {
           description: rule.description,
           module: rule.module,
           triggerType: rule.triggerType,
-          condition: rule.condition as any,
-          action: rule.action as any,
+          condition: rule.condition as unknown as Prisma.InputJsonValue,
+          action: rule.action as unknown as Prisma.InputJsonValue,
           severity: rule.severity,
           enabled: true,
           isSystem: true,

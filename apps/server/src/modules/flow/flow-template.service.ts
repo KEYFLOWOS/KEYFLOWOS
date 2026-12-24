@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger, OnModuleInit } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 export interface FlowTemplateSeed {
@@ -161,8 +162,8 @@ export class FlowTemplateService implements OnModuleInit {
             name: t.name,
             description: t.description,
             category: t.category,
-            nodes: t.nodes as any,
-            edges: t.edges as any,
+            nodes: t.nodes as Prisma.InputJsonValue,
+            edges: t.edges as Prisma.InputJsonValue,
             businessTypes: t.businessTypes ?? [],
             requiredConnectors: t.requiredConnectors ?? [],
             estimatedImpact: t.estimatedImpact ?? null,
@@ -209,7 +210,7 @@ export class FlowTemplateService implements OnModuleInit {
           triggerSummary: null,
           riskTier: template.riskTier,
           createdBy,
-          blueprintTags: template.businessTypes as any,
+          blueprintTags: template.businessTypes as Prisma.InputJsonValue,
         },
       });
 
@@ -217,9 +218,9 @@ export class FlowTemplateService implements OnModuleInit {
         data: {
           flowId: flow.id,
           version: 1,
-          nodes: template.nodes as any,
-          edges: template.edges as any,
-          settings: template.requiredConnectors as any,
+          nodes: template.nodes as Prisma.InputJsonValue,
+          edges: template.edges as Prisma.InputJsonValue,
+          settings: template.requiredConnectors as Prisma.InputJsonValue,
           status: 'DRAFT',
         },
       });

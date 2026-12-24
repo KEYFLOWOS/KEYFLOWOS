@@ -19,11 +19,35 @@ export interface SendReplyResult {
   sentVia?: string;
 }
 
+interface WhatsAppReplySender {
+  sendMessage(
+    businessId: string,
+    payload: { to: string; body: string },
+  ): Promise<{ success: boolean; error?: string }>;
+}
+
+interface GmailReplySender {
+  sendReply(params: {
+    businessId: string;
+    threadId: string;
+    inReplyTo: string;
+    to: string;
+    subject: string;
+    htmlBody: string;
+  }): Promise<{ messageId?: string; threadId?: string } | undefined>;
+  sendEmail(params: {
+    businessId: string;
+    to: string;
+    subject: string;
+    htmlBody: string;
+  }): Promise<{ messageId?: string; threadId?: string } | undefined>;
+}
+
 @Injectable()
 export class KeyInboxReplySenderService {
   private readonly logger = new Logger(KeyInboxReplySenderService.name);
-  private whatsappServiceCache: any = null;
-  private gmailServiceCache: any = null;
+  private whatsappServiceCache: WhatsAppReplySender | null = null;
+  private gmailServiceCache: GmailReplySender | null = null;
 
   constructor(
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
@@ -143,7 +167,7 @@ export class KeyInboxReplySenderService {
         result,
       );
       return result;
-    } catch (err: any) {
+    } catch (err: unknown) {
       const error = err instanceof Error ? err.message : String(err);
       this.logger.error(`WhatsApp reply failed for message ${message.id}: ${error}`);
       const result: SendReplyResult = { success: false, status: 'FAILED', error, sentVia: 'whatsapp' };
@@ -219,7 +243,7 @@ export class KeyInboxReplySenderService {
       await this.persistSendResult(message.id, result, userId);
       this.emitReplyEvent(businessId, thread.id, message.id, 'key_inbox.reply_sent', userId, result);
       return result;
-    } catch (err: any) {
+    } catch (err: unknown) {
       const raw = err instanceof Error ? err.message : String(err);
       this.logger.error(`Gmail reply failed for message ${message.id}: ${raw}`);
       // D-82: an email reply leaves only from the business's own Gmail; it never
@@ -259,26 +283,26 @@ export class KeyInboxReplySenderService {
     });
   }
 
-  private async getWhatsAppService(): Promise<any | null> {
+  private async getWhatsAppService(): Promise<WhatsAppReplySender | null> {
     if (this.whatsappServiceCache) return this.whatsappServiceCache;
     try {
       const mod = await import('../whatsapp/whatsapp.service');
-      this.whatsappServiceCache = this.moduleRef.get(mod.WhatsAppService, { strict: false });
+      this.whatsappServiceCache = this.moduleRef.get(mod.WhatsAppService, { strict: false }) as WhatsAppReplySender | null;
       return this.whatsappServiceCache;
-    } catch (err: any) {
-      this.logger.warn(`Unable to resolve WhatsAppService: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.warn(`Unable to resolve WhatsAppService: ${err instanceof Error ? err.message : String(err)}`);
       return null;
     }
   }
 
-  private async getGmailService(): Promise<any | null> {
+  private async getGmailService(): Promise<GmailReplySender | null> {
     if (this.gmailServiceCache) return this.gmailServiceCache;
     try {
       const mod = await import('../commerce/gmail.service');
-      this.gmailServiceCache = this.moduleRef.get(mod.GmailService, { strict: false });
+      this.gmailServiceCache = this.moduleRef.get(mod.GmailService, { strict: false }) as GmailReplySender | null;
       return this.gmailServiceCache;
-    } catch (err: any) {
-      this.logger.warn(`Unable to resolve GmailService: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.warn(`Unable to resolve GmailService: ${err instanceof Error ? err.message : String(err)}`);
       return null;
     }
   }

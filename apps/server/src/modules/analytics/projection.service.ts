@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 interface ProjectionPoint {
@@ -61,9 +62,9 @@ export class ProjectionService {
         startDate: new Date(now.getFullYear(), now.getMonth() + 1, 1),
         endDate: new Date(now.getFullYear(), now.getMonth() + months, 1),
         baselineValue: avgBaseline,
-        baselinePeriods: baselineValues as any,
-        projectedValues: projectedValues as any,
-        confidenceInterval: { growthRate, volatility } as any,
+        baselinePeriods: baselineValues as unknown as Prisma.InputJsonValue,
+        projectedValues: projectedValues as unknown as Prisma.InputJsonValue,
+        confidenceInterval: { growthRate, volatility } as unknown as Prisma.InputJsonValue,
         growthAssumption: growthRate,
       },
     });
@@ -116,9 +117,9 @@ export class ProjectionService {
         startDate: new Date(now.getFullYear(), now.getMonth() + 1, 1),
         endDate: new Date(now.getFullYear(), now.getMonth() + months, 1),
         baselineValue: avgNew,
-        baselinePeriods: baselineNew as any,
-        projectedValues: projectedValues as any,
-        confidenceInterval: { growthRate } as any,
+        baselinePeriods: baselineNew as unknown as Prisma.InputJsonValue,
+        projectedValues: projectedValues as unknown as Prisma.InputJsonValue,
+        confidenceInterval: { growthRate } as unknown as Prisma.InputJsonValue,
         growthAssumption: growthRate,
       },
     });
