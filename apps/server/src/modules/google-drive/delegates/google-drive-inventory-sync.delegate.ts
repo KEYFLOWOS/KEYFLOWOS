@@ -2,6 +2,20 @@ import { BadRequestException, Logger } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { providerFailure } from '../../../core/connectors/provider-failure';
 
+export type SheetCellValue = string | number | boolean | null | undefined;
+
+export interface InventoryDiffConflict {
+  sku: string;
+  productName: string;
+  warehouseName: string;
+  systemQty: number | null;
+  sheetQty: number;
+  systemReorderAt: number | null;
+  sheetReorderAt: number | null;
+  hasConflict: boolean;
+  isNew: boolean;
+}
+
 export interface GoogleDriveInventorySyncHost {
   readonly prisma: PrismaService;
   getValidAccessToken(businessId: string): Promise<string>;
@@ -65,7 +79,7 @@ export class GoogleDriveInventorySyncDelegate {
       throw providerFailure('drive', res.status, err, 'Failed to create Google Sheet — check Drive permissions');
     }
 
-    const file = await res.json();
+    const file = (await res.json()) as { id: string; webViewLink: string; name: string };
 
     const headers = [['SKU', 'Product Name', 'Warehouse', 'Quantity On Hand', 'Reserved', 'Available', 'Reorder Level', 'Cost Per Unit', 'Currency', 'Status', 'Last Updated']];
     await this.writeSheetValues(accessToken, file.id, 'Sheet1', 'A1', headers);
@@ -79,7 +93,7 @@ export class GoogleDriveInventorySyncDelegate {
     return { fileId: file.id, webViewLink: file.webViewLink, name: file.name };
   }
 
-  async writeSheetValues(accessToken: string, spreadsheetId: string, sheetName: string, range: string, values: any[][]) {
+  async writeSheetValues(accessToken: string, spreadsheetId: string, sheetName: string, range: string, values: SheetCellValue[][]) {
     const fullRange = `${sheetName}!${range}`;
     const res = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(fullRange)}?valueInputOption=USER_ENTERED`,
@@ -112,7 +126,7 @@ export class GoogleDriveInventorySyncDelegate {
     }
   }
 
-  async readSheetValues(accessToken: string, spreadsheetId: string, range: string): Promise<any[][]> {
+  async readSheetValues(accessToken: string, spreadsheetId: string, range: string): Promise<SheetCellValue[][]> {
     const res = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${encodeURIComponent(range)}`,
       { headers: { Authorization: `Bearer ${accessToken}` } },
@@ -122,7 +136,7 @@ export class GoogleDriveInventorySyncDelegate {
       this.host.logger.error('Failed to read sheet values', err);
       throw providerFailure('drive', res.status, err, 'Failed to read from Google Sheet — check sheet ID and permissions');
     }
-    const data = await res.json();
+    const data = (await res.json()) as { values?: SheetCellValue[][] };
     return data.values || [];
   }
 
@@ -133,7 +147,7 @@ export class GoogleDriveInventorySyncDelegate {
     });
     if (!business?.inventoryLinkedSheetId) throw new BadRequestException('No linked inventory sheet. Please link a Google Sheet first.');
 
-    const [inventory, products, warehouses] = await Promise.all([
+    const [inventory] = await Promise.all([
       this.host.prisma.client.inventoryStock.findMany({
         where: { businessId },
         include: { product: true, warehouse: true },
@@ -146,7 +160,7 @@ export class GoogleDriveInventorySyncDelegate {
     const sheetId = business.inventoryLinkedSheetId;
 
     const now = new Date().toISOString();
-    const rows: any[][] = [
+    const rows: SheetCellValue[][] = [
       ['SKU', 'Product Name', 'Warehouse', 'Quantity On Hand', 'Reserved', 'Available', 'Reorder Level', 'Cost Per Unit', 'Currency', 'Status', 'Last Updated'],
     ];
 
@@ -195,8 +209,8 @@ export class GoogleDriveInventorySyncDelegate {
 
     if (values.length < 2) return { rows: [], headers: [] };
 
-    const headers = values[0].map((h: string) => String(h).trim());
-    const rows = values.slice(1).map((row: any[]) => {
+    const headers = values[0].map((h) => String(h ?? '').trim());
+    const rows = values.slice(1).map((row) => {
       const obj: Record<string, string> = {};
       headers.forEach((h, i) => { obj[h] = row[i] !== undefined ? String(row[i]) : ''; });
       return obj;
@@ -211,12 +225,7 @@ export class GoogleDriveInventorySyncDelegate {
   }
 
   async generateInventorySheetDiff(businessId: string): Promise<{
-    conflicts: Array<{
-      sku: string; productName: string; warehouseName: string;
-      systemQty: number | null; sheetQty: number;
-      systemReorderAt: number | null; sheetReorderAt: number | null;
-      hasConflict: boolean; isNew: boolean;
-    }>;
+    conflicts: InventoryDiffConflict[];
     unchanged: number;
   }> {
     const business = await this.host.prisma.client.business.findUnique({
@@ -229,26 +238,26 @@ export class GoogleDriveInventorySyncDelegate {
     const values = await this.readSheetValues(accessToken, business.inventoryLinkedSheetId, 'Sheet1');
     if (values.length < 2) return { conflicts: [], unchanged: 0 };
 
-    const headers = values[0].map((h: string) => String(h).trim());
-    const sheetRows = values.slice(1).map((row: any[]) => {
+    const headers = values[0].map((h) => String(h ?? '').trim());
+    const sheetRows = values.slice(1).map((row) => {
       const obj: Record<string, string> = {};
       headers.forEach((h, i) => { obj[h] = row[i] !== undefined ? String(row[i]) : ''; });
       return obj;
     });
 
-    const [systemInventory, products, warehouses] = await Promise.all([
+    const [systemInventory] = await Promise.all([
       this.host.prisma.client.inventoryStock.findMany({ where: { businessId }, include: { product: true, warehouse: true } }),
       this.host.prisma.client.product.findMany({ where: { businessId, deletedAt: null }, select: { id: true, name: true, sku: true } }),
       this.host.prisma.client.warehouse.findMany({ where: { businessId, isActive: true } }),
     ]);
 
-    const systemMap: Record<string, any> = {};
+    const systemMap: Record<string, (typeof systemInventory)[number]> = {};
     for (const inv of systemInventory) {
       const key = `${inv.product?.sku || inv.product?.name}|${inv.warehouse?.name}`.toLowerCase();
       systemMap[key] = inv;
     }
 
-    const conflicts: Array<any> = [];
+    const conflicts: InventoryDiffConflict[] = [];
     let unchanged = 0;
 
     for (const row of sheetRows) {
@@ -289,9 +298,9 @@ export class GoogleDriveInventorySyncDelegate {
     const warehouses = await this.host.prisma.client.warehouse.findMany({ where: { businessId, isActive: true } });
     const products = await this.host.prisma.client.product.findMany({ where: { businessId, deletedAt: null }, select: { id: true, name: true, sku: true } });
 
-    const whByName = Object.fromEntries(warehouses.map((w: any) => [w.name.toLowerCase(), w]));
-    const prodBySku = Object.fromEntries(products.filter((p: any) => p.sku).map((p: any) => [p.sku!.toLowerCase(), p]));
-    const prodByName = Object.fromEntries(products.map((p: any) => [p.name.toLowerCase(), p]));
+    const whByName = Object.fromEntries(warehouses.map((w) => [w.name.toLowerCase(), w]));
+    const prodBySku = Object.fromEntries(products.filter((p) => p.sku).map((p) => [p.sku!.toLowerCase(), p]));
+    const prodByName = Object.fromEntries(products.map((p) => [p.name.toLowerCase(), p]));
 
     const results = { applied: 0, skipped: 0, errors: [] as string[] };
 
@@ -360,8 +369,8 @@ export class GoogleDriveInventorySyncDelegate {
         }
 
         results.applied++;
-      } catch (err: any) {
-        results.errors.push(err.message);
+      } catch (err: unknown) {
+        results.errors.push(err instanceof Error ? err.message : String(err));
         results.skipped++;
       }
     }

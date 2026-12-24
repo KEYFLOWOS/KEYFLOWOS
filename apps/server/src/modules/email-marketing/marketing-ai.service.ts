@@ -1,7 +1,29 @@
 import { Injectable, Inject, Logger, forwardRef } from '@nestjs/common';
+import type { Prisma } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { MarketingStrategyService } from './marketing-strategy.service';
+
+interface MarketingNlSearchFilters {
+  search?: string;
+  isActive?: boolean | null;
+  sortBy?: string;
+  minSubmissions?: number | string;
+  status?: string;
+  dateFrom?: string;
+  dateTo?: string;
+  hasRecipients?: boolean;
+}
+
+interface MarketingNlSearchPayload {
+  type?: string;
+  filters?: MarketingNlSearchFilters;
+}
+
+interface FormFieldLike {
+  name?: string;
+  label?: string;
+}
 
 @Injectable()
 export class MarketingAiService {
@@ -44,7 +66,7 @@ export class MarketingAiService {
     const start = Date.now();
     const sanitized = this.sanitizeAiInput(query, 500);
 
-    const [campaigns, forms] = await Promise.all([
+    const [campaigns] = await Promise.all([
       this.db.emailCampaign.findMany({
         where: { businessId, deletedAt: null },
         select: {
@@ -124,15 +146,15 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     }
   }
 
-  private async executeNlSearch(businessId: string, parsed: any) {
+  private async executeNlSearch(businessId: string, parsed: MarketingNlSearchPayload) {
     const { type, filters } = parsed;
     if (!filters) return [];
 
     if (type === 'forms') {
-      const where: any = { businessId, deletedAt: null };
+      const where: Prisma.LeadFormWhereInput = { businessId, deletedAt: null };
       if (filters.search) where.name = { contains: filters.search, mode: 'insensitive' };
       if (filters.isActive !== undefined && filters.isActive !== null) where.isActive = filters.isActive;
-      const orderBy: any = {};
+      const orderBy: Prisma.LeadFormOrderByWithRelationInput = {};
       if (filters.sortBy === 'oldest') orderBy.createdAt = 'asc';
       else if (filters.sortBy === 'submissions') orderBy.submissions = { _count: 'desc' };
       else orderBy.createdAt = 'desc';
@@ -143,12 +165,12 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
         include: { _count: { select: { submissions: true } } },
       });
       if (filters.minSubmissions) {
-        return results.filter((f: any) => f._count.submissions >= Number(filters.minSubmissions));
+        return results.filter((f) => f._count.submissions >= Number(filters.minSubmissions));
       }
       return results;
     }
 
-    const where: any = { businessId, deletedAt: null };
+    const where: Prisma.EmailCampaignWhereInput = { businessId, deletedAt: null };
     if (filters.search) {
       where.OR = [
         { name: { contains: filters.search, mode: 'insensitive' } },
@@ -157,12 +179,13 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     }
     if (filters.status) where.status = filters.status;
     if (filters.dateFrom || filters.dateTo) {
-      where.createdAt = {};
-      if (filters.dateFrom) where.createdAt.gte = new Date(filters.dateFrom);
-      if (filters.dateTo) where.createdAt.lte = new Date(filters.dateTo);
+      const createdAtFilter: Prisma.DateTimeFilter = {};
+      if (filters.dateFrom) createdAtFilter.gte = new Date(filters.dateFrom);
+      if (filters.dateTo) createdAtFilter.lte = new Date(filters.dateTo);
+      where.createdAt = createdAtFilter;
     }
     if (filters.hasRecipients) where.totalRecipients = { gt: 0 };
-    const orderBy: any = {};
+    const orderBy: Prisma.EmailCampaignOrderByWithRelationInput = {};
     if (filters.sortBy === 'oldest') orderBy.createdAt = 'asc';
     else if (filters.sortBy === 'openRate') orderBy.openCount = 'desc';
     else if (filters.sortBy === 'clickRate') orderBy.clickCount = 'desc';
@@ -512,8 +535,9 @@ Respond in valid JSON:
     });
 
     const formContext = forms.map((f) => {
-      const fieldCount = Array.isArray(f.fields) ? (f.fields as any[]).length : 0;
-      const fieldNames = Array.isArray(f.fields) ? (f.fields as any[]).map((field: any) => field.name || field.label).join(', ') : 'Unknown';
+      const fields = Array.isArray(f.fields) ? (f.fields as unknown as FormFieldLike[]) : [];
+      const fieldCount = fields.length;
+      const fieldNames = fields.length > 0 ? fields.map((field) => field.name || field.label).join(', ') : 'Unknown';
       return `  - "${f.name}" | ${f.isActive ? 'Active' : 'Inactive'} | Fields: ${fieldCount} (${fieldNames}) | Submissions: ${f._count.submissions} [ID: ${f.id}]`;
     }).join('\n');
 
