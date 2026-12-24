@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Check, Cpu, Download, Layers, RefreshCw, RotateCcw, ShieldCheck, Smartphone, Sparkles, Undo2, Upload, Wand2 } from "lucide-react";
-import { useKeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
+import { mergeKeyAvatarConfig, useKeyAvatarConfig, type KeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
+import type { KeyAvatarWardrobeConfig } from "@/lib/key-avatar/key-avatar-wardrobe";
 import type {
   KeyMeshStatus,
   MeshRoutingDecision,
@@ -15,10 +16,12 @@ import {
   listEmbodimentSnapshots,
   rollbackEmbodimentSnapshot,
   saveEmbodimentSnapshot,
+  validateMetaphysicalEmbodiment,
   type MetaphysicalEmbodimentPlan,
   type MetaphysicalOsSnapshot,
 } from "@/lib/key-avatar/key-self-embodiment";
 import {
+  normalizeUiPreferences,
   resetUiPreferences,
   saveUiPreferences,
   useUiPreferences,
@@ -27,6 +30,7 @@ import {
   type UiCornerGeometry,
   type UiLayoutDensity,
   type UiNavigationMode,
+  type UiPresentationPreferences,
   type UiSurfaceAtmosphere,
   type UiSymbolicStyle,
 } from "@/lib/ui-preferences/ui-presentation-store";
@@ -188,19 +192,51 @@ export function AskKeyEmbodimentPanel() {
           directive: text,
           routingMode,
           preferredLocalModel: selectedModel || null,
-          currentAvatar: avatar,
-          currentUi: ui,
+          currentRenderStyle: avatar.renderStyle,
+          currentWardrobe: avatar.wardrobe,
         }),
       });
       if (res.ok) {
         const data = (await res.json()) as {
-          plan: MetaphysicalEmbodimentPlan;
+          aiPatch: {
+            rationale: string[];
+            wardrobe: KeyAvatarWardrobeConfig;
+            palette?: Partial<KeyAvatarConfig["palette"]>;
+            ui?: Partial<UiPresentationPreferences>;
+          } | null;
           routing: MeshRoutingDecision & { latencyMs?: number; fallbackUsed?: boolean };
           hostStatus: KeyMeshStatus;
         };
-        compiled = data.plan;
         setLastRouting(data.routing);
         setMeshStatus(data.hostStatus);
+
+        if (data.aiPatch) {
+          const nextAvatar = mergeKeyAvatarConfig({
+            ...avatar,
+            presetId: "key-local-ai-design",
+            palette: { ...avatar.palette, ...(data.aiPatch.palette ?? {}) },
+            wardrobe: data.aiPatch.wardrobe,
+          });
+          const nextUi = normalizeUiPreferences({ ...ui, ...(data.aiPatch.ui ?? {}) });
+          const constitutional = validateMetaphysicalEmbodiment(nextAvatar, nextUi);
+          compiled = constitutional.valid
+            ? {
+                id: `mesh-plan-${Date.now().toString(36)}`,
+                directive: text,
+                actor: "key",
+                createdAt: new Date().toISOString(),
+                summary: data.aiPatch.rationale[0] ?? "Local AI compiled design",
+                rationale: data.aiPatch.rationale,
+                avatarPatch: { wardrobe: data.aiPatch.wardrobe, palette: nextAvatar.palette },
+                uiPatch: data.aiPatch.ui ?? {},
+                nextAvatar,
+                nextUi,
+                constitutional,
+              }
+            : compileKeySelfEmbodimentDirective(text, avatar, ui, "key");
+        } else {
+          compiled = compileKeySelfEmbodimentDirective(text, avatar, ui, "key");
+        }
       } else {
         compiled = compileKeySelfEmbodimentDirective(text, avatar, ui, "key");
       }
