@@ -175,8 +175,8 @@ export class TemporalFlowMemoryService {
     if (existing) {
       try {
         await this.semanticMemory.deleteBySource?.(record.businessId, 'temporal_memory', record.id);
-      } catch (err: any) {
-        this.logger.warn(`Embedding cleanup failed for memory ${record.id}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Embedding cleanup failed for memory ${record.id}: ${this.formatError(err)}`);
       }
     }
 
@@ -197,8 +197,8 @@ export class TemporalFlowMemoryService {
           dataClass: effective.dataClass,
           moduleScope: effective.moduleScope,
         });
-      } catch (err: any) {
-        this.logger.warn(`Embedding failed for memory ${record.id}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Embedding failed for memory ${record.id}: ${this.formatError(err)}`);
       }
     }
 
@@ -406,8 +406,8 @@ export class TemporalFlowMemoryService {
     if (count > 0) {
       try {
         await this.semanticMemory.deleteBySource?.(businessId, 'temporal_memory', memoryId);
-      } catch (err: any) {
-        this.logger.warn(`Embedding cleanup failed on delete for memory ${memoryId}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Embedding cleanup failed on delete for memory ${memoryId}: ${this.formatError(err)}`);
       }
     }
     return count > 0;
@@ -512,8 +512,8 @@ export class TemporalFlowMemoryService {
     // then re-embed if the updated row still meets the embedding confidence threshold.
     try {
       await this.semanticMemory.deleteBySource?.(businessId, 'temporal_memory', memoryId);
-    } catch (err: any) {
-      this.logger.warn(`Embedding cleanup failed on update for memory ${memoryId}: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.warn(`Embedding cleanup failed on update for memory ${memoryId}: ${this.formatError(err)}`);
     }
     if (updated.confidence >= EMBEDDING_CONFIDENCE_THRESHOLD) {
       try {
@@ -536,8 +536,8 @@ export class TemporalFlowMemoryService {
             ? ((updated as { moduleScope?: string[] }).moduleScope ?? null)
             : null,
         });
-      } catch (err: any) {
-        this.logger.warn(`Embedding refresh failed for updated memory ${memoryId}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Embedding refresh failed for updated memory ${memoryId}: ${this.formatError(err)}`);
       }
     }
 
@@ -690,7 +690,7 @@ export class TemporalFlowMemoryService {
     const leadLike = events.filter(
       (e) =>
         e.type?.includes('lead') ||
-        (e.payload && typeof e.payload === 'object' && (e.payload as any).intent === 'lead_inquiry'),
+        (e.payload && typeof e.payload === 'object' && (e.payload as Record<string, unknown>).intent === 'lead_inquiry'),
     ).length;
 
     const content = [
@@ -734,8 +734,8 @@ export class TemporalFlowMemoryService {
       try {
         await this.summarizeThread(businessId, threadId);
         results.threads++;
-      } catch (err: any) {
-        this.logger.warn(`Thread compaction failed ${threadId}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Thread compaction failed ${threadId}: ${this.formatError(err)}`);
       }
     }
 
@@ -743,8 +743,8 @@ export class TemporalFlowMemoryService {
       try {
         await this.summarizeContact(businessId, contactId);
         results.contacts++;
-      } catch (err: any) {
-        this.logger.warn(`Contact compaction failed ${contactId}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Contact compaction failed ${contactId}: ${this.formatError(err)}`);
       }
     }
 
@@ -752,8 +752,8 @@ export class TemporalFlowMemoryService {
       try {
         await this.summarizeChannel(businessId, channel);
         results.channels++;
-      } catch (err: any) {
-        this.logger.warn(`Channel compaction failed ${channel}: ${(err as Error).message}`);
+      } catch (err: unknown) {
+        this.logger.warn(`Channel compaction failed ${channel}: ${this.formatError(err)}`);
       }
     }
 
@@ -819,5 +819,9 @@ export class TemporalFlowMemoryService {
     const genome = events.filter((e) => e.genomeImpactPotential).length;
     const base = Math.min(0.5 + events.length / 50, 0.9);
     return Math.min(base + critical * 0.05 + genome * 0.05, 0.98);
+  }
+
+  private formatError(err: unknown): string {
+    return err instanceof Error ? err.message : String(err);
   }
 }
