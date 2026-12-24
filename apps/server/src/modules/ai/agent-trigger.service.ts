@@ -237,7 +237,7 @@ export interface TriggerMatch {
   objective: string;
   autoExecute: boolean;
   maxRiskTier: number;
-  condition?: Record<string, any>;
+  condition?: Record<string, unknown>;
 }
 
 @Injectable()
@@ -257,7 +257,10 @@ export class AgentTriggerService implements OnModuleInit {
 
   onModuleInit() {
     // Listen to all events via onAny
-    (this.events as any).onAny?.((eventName: string, payload: any) => {
+    const emitterWithOnAny = this.events as unknown as {
+      onAny?: (listener: (eventName: string, payload: unknown) => void) => void;
+    };
+    emitterWithOnAny.onAny?.((eventName: string, payload: unknown) => {
       if (typeof eventName === 'string' && !eventName.startsWith('plan.')) {
         this.handleEvent(eventName, payload).catch((e: unknown) => {
           this.logger.error(`Trigger handler error for ${eventName}: ${e instanceof Error ? e.message : String(e)}`);
@@ -267,8 +270,12 @@ export class AgentTriggerService implements OnModuleInit {
     this.logger.log('Agent trigger service initialized — listening to all events');
   }
 
-  async handleEvent(eventName: string, payload: any): Promise<void> {
-    const businessId = payload?.businessId;
+  async handleEvent(eventName: string, payload: unknown): Promise<void> {
+    const payloadObj =
+      payload && typeof payload === 'object' && !Array.isArray(payload)
+        ? (payload as Record<string, unknown>)
+        : null;
+    const businessId = typeof payloadObj?.businessId === 'string' ? payloadObj.businessId : undefined;
     if (!businessId) return;
 
     // Find matching triggers
@@ -282,8 +289,8 @@ export class AgentTriggerService implements OnModuleInit {
 
     // Also trigger journeys for this event
     try {
-      await this.journeyOrchestrator.handleEvent(eventName, payload);
-    } catch (err: any) {
+      await this.journeyOrchestrator.handleEvent(eventName, payloadObj ?? {});
+    } catch (err: unknown) {
       this.logger.error(`Journey orchestration failed for ${eventName}: ${(err as Error).message}`);
     }
 
@@ -292,7 +299,7 @@ export class AgentTriggerService implements OnModuleInit {
     for (const trigger of triggers) {
       try {
         // Evaluate condition if present
-        if (trigger.condition && !this.evaluateCondition(trigger.condition as Record<string, any>, payload)) {
+        if (trigger.condition && !this.evaluateCondition(trigger.condition as Record<string, unknown>, payload)) {
           this.logger.debug(`Trigger ${trigger.id} condition not met for ${eventName}`);
           continue;
         }
@@ -344,7 +351,7 @@ export class AgentTriggerService implements OnModuleInit {
             actionCandidates: [],
             missingInfo: [],
             clarificationNeeded: false,
-          } as any,
+          } as unknown as Parameters<PlannerService['createPlan']>[1],
           member,
         );
         const plan = planResult ?? null;
@@ -410,7 +417,7 @@ export class AgentTriggerService implements OnModuleInit {
         }).catch(() => {});
 
         this.logger.log(`Trigger ${trigger.id} created plan ${plan.id} for ${eventName}`);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.error(`Trigger ${trigger.id} failed: ${(err as Error).message}`);
       }
     }
@@ -420,7 +427,7 @@ export class AgentTriggerService implements OnModuleInit {
   async createTrigger(businessId: string, data: {
     name: string;
     eventPattern: string;
-    condition?: Record<string, any>;
+    condition?: Record<string, unknown>;
     objective: string;
     autoExecute?: boolean;
     maxRiskTier?: number;
@@ -454,22 +461,23 @@ export class AgentTriggerService implements OnModuleInit {
     });
   }
 
-  private evaluateCondition(condition: Record<string, any>, payload: any): boolean {
+  private evaluateCondition(condition: Record<string, unknown>, payload: unknown): boolean {
     try {
       for (const [key, expected] of Object.entries(condition)) {
         // W5-AGENT-TRIGGERS-AUTHORITY (D-73) & RULE-D-380: metadata keys are not event filters.
         if (key === TRIGGER_RULE_CREATOR_KEY || key === '_approvalEnvelope') continue;
         const actual = this.getNestedValue(payload, key);
         if (expected !== null && expected !== undefined) {
-          if (typeof expected === 'object' && expected.op) {
+          if (typeof expected === 'object' && 'op' in expected && (expected as { op?: unknown }).op) {
             // Advanced condition: { total: { op: 'gt', value: 5000 } }
-            const op = expected.op as string;
-            const value = expected.value;
+            const expr = expected as { op: string; value: unknown };
+            const op = expr.op;
+            const value = expr.value;
             switch (op) {
-              case 'gt': if (!(actual > value)) return false; break;
-              case 'gte': if (!(actual >= value)) return false; break;
-              case 'lt': if (!(actual < value)) return false; break;
-              case 'lte': if (!(actual <= value)) return false; break;
+              case 'gt': if (!(typeof actual === 'number' && typeof value === 'number' && actual > value)) return false; break;
+              case 'gte': if (!(typeof actual === 'number' && typeof value === 'number' && actual >= value)) return false; break;
+              case 'lt': if (!(typeof actual === 'number' && typeof value === 'number' && actual < value)) return false; break;
+              case 'lte': if (!(typeof actual === 'number' && typeof value === 'number' && actual <= value)) return false; break;
               case 'eq': if (actual !== value) return false; break;
               case 'ne': if (actual === value) return false; break;
               case 'in': if (!Array.isArray(value) || !value.includes(actual)) return false; break;
@@ -486,8 +494,13 @@ export class AgentTriggerService implements OnModuleInit {
     }
   }
 
-  private getNestedValue(obj: any, path: string): any {
-    return path.split('.').reduce((o, p) => o?.[p], obj);
+  private getNestedValue(obj: unknown, path: string): unknown {
+    return path.split('.').reduce<unknown>((o, p) => {
+      if (o && typeof o === 'object') {
+        return (o as Record<string, unknown>)[p];
+      }
+      return undefined;
+    }, obj);
   }
 
   /**
