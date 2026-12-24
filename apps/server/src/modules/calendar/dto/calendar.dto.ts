@@ -113,9 +113,22 @@ export class KeyCalendarIntentDto {
   intent!: string;
 }
 
+export interface KeyProposedCalendarEvent {
+  title?: string;
+  description?: string | null;
+  type?: string;
+  module?: string;
+  startAt?: string;
+  endAt?: string | null;
+  allDay?: boolean;
+  priority?: string;
+  color?: string | null;
+  meta?: Record<string, unknown> | null;
+}
+
 export class KeyBuildCalendarEventDto {
   @IsObject()
-  proposedEvent!: any;
+  proposedEvent!: KeyProposedCalendarEvent;
 }
 
 export class KeyExecuteCalendarEventDto {
