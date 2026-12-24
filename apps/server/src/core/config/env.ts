@@ -32,12 +32,6 @@ const requiredNonEmpty = z
   .trim()
   .min(1, 'must be a non-empty string');
 
-const urlString = z
-  .string()
-  .trim()
-  .min(1)
-  .refine((s) => /^https?:\/\//i.test(s), 'must start with http:// or https://');
-
 const RequiredSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
