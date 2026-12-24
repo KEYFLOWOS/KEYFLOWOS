@@ -509,7 +509,7 @@ export class CalendarController {
     if (!body.intent?.trim()) {
       return { success: false, error: 'Intent is required' };
     }
-    const userId = requireUser(req);
+    requireUser(req);
     try {
       const response = await this.aiUsage.trackAndComplete(
         businessId,
@@ -574,9 +574,9 @@ Return ONLY valid JSON in this exact format:
         proposedEvent: parsed.proposedEvent || null,
         alternatives: Array.isArray(parsed.alternatives) ? parsed.alternatives : [],
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger?.error?.('KEY calendar interpretation failed', err);
-      return { success: false, error: err?.message || 'Interpretation failed' };
+      return { success: false, error: err instanceof Error ? err.message : 'Interpretation failed' };
     }
   }
 
@@ -611,9 +611,9 @@ Return ONLY valid JSON in this exact format:
         eventId: row.id,
         event: row,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger?.error?.('KEY calendar build failed', err);
-      return { success: false, error: err?.message || 'Build failed' };
+      return { success: false, error: err instanceof Error ? err.message : 'Build failed' };
     }
   }
 
@@ -639,9 +639,9 @@ Return ONLY valid JSON in this exact format:
           status: event.status,
         },
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger?.error?.('KEY calendar execution failed', err);
-      return { success: false, error: err?.message || 'Execution failed' };
+      return { success: false, error: err instanceof Error ? err.message : 'Execution failed' };
     }
   }
 

@@ -1,4 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
 export interface WebhookIngressLogEntry {
@@ -62,15 +63,15 @@ export class WebhookIngressLoggerService {
         data: {
           businessId: entry.businessId,
           connectorType: entry.connectorType,
-          payload: entry.payload as any,
-          headers: this.redactHeaders(entry.headers) as any,
+          payload: entry.payload as Prisma.InputJsonValue,
+          headers: this.redactHeaders(entry.headers) as Prisma.InputJsonValue,
           statusCode: entry.statusCode ?? null,
           responseBody: entry.responseBody ?? null,
           errorMessage: entry.errorMessage ?? null,
           retryCount: entry.retryCount ?? 0,
         },
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       this.logger.warn(`Failed to persist webhook delivery log: ${message}`);
     }

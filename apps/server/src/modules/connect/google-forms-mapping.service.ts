@@ -521,7 +521,7 @@ export class GoogleFormsMappingService {
             },
           });
           opportunityCreated = true;
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.logger.warn(
             `Failed to create opportunity from form ${mapping.formId}: ${(err as Error).message}`,
           );
@@ -618,7 +618,7 @@ export class GoogleFormsMappingService {
           if (out.contactCreated) result.contactsCreated += 1;
           if (out.opportunityCreated) result.opportunitiesCreated += 1;
           newlyProcessed.push(response.responseId);
-        } catch (err: any) {
+        } catch (err: unknown) {
           result.errors.push(`${response.responseId}: ${(err as Error).message}`);
         }
         if (submitted) {
@@ -676,7 +676,7 @@ export class GoogleFormsMappingService {
           continue;
         }
         await this.runProcess(mapping, { onlyNew: true });
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `Auto-process failed for form ${record.formId} (business ${payload.businessId}): ${(err as Error).message}`,
         );

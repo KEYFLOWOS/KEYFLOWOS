@@ -81,7 +81,7 @@ export class CrmNetworkService {
     const note = input.note?.trim() || null;
     const inverseType = CONTACT_RELATIONSHIP_INVERSE[type];
 
-    const [primary, _inverse] = await this.db.$transaction([
+    const [primary] = await this.db.$transaction([
       this.db.contactRelationship.upsert({
         where: {
           fromContactId_toContactId_type: {
@@ -395,7 +395,7 @@ export class CrmNetworkService {
         const next = Math.max(0, Math.min(100, (locked[0].lead_score ?? 0) + by));
         await tx.contact.update({ where: { id: contactId }, data: { leadScore: next } });
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`bumpLeadScore failed for ${contactId}: ${(err as Error).message}`);
     }
   }
@@ -438,11 +438,11 @@ export class CrmNetworkService {
       if (edges > 0) {
         try {
           await this.reputation.recalculate(businessId);
-        } catch (err: any) {
+        } catch (err: unknown) {
           this.logger.warn(`reputation.recalculate failed: ${(err as Error).message}`);
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`onInvoicePaid handler failed: ${(err as Error).message}`);
     }
     });
