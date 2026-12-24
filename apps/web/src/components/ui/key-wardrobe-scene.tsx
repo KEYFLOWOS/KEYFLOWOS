@@ -146,6 +146,7 @@ function WardrobeSlotFrame({
 
 function CoreSentientBrainKey({
   palette,
+  sing,
   taste,
   speed,
   hot,
@@ -153,6 +154,7 @@ function CoreSentientBrainKey({
   onHoverPortal,
 }: {
   palette: KeyAvatarPaletteConfig;
+  sing: KeyAvatarConfig["singularity"];
   taste: KeyAvatarConfig["taste"];
   speed: number;
   hot: boolean;
@@ -160,7 +162,14 @@ function CoreSentientBrainKey({
   onHoverPortal: (h: boolean) => void;
 }) {
   const brainRef = useRef<THREE.Group | null>(null);
-  const brainMat = useMemo(() => createSentientBrainMaterial(palette), [palette]);
+  const leftBrainMat = useMemo(
+    () => createSentientBrainMaterial(palette, sing.coronaIntensity, -1),
+    [palette, sing.coronaIntensity],
+  );
+  const rightBrainMat = useMemo(
+    () => createSentientBrainMaterial(palette, sing.coronaIntensity, 1),
+    [palette, sing.coronaIntensity],
+  );
 
   useFrame((clockState) => {
     if (!brainRef.current) return;
@@ -176,10 +185,10 @@ function CoreSentientBrainKey({
   return (
     <group ref={brainRef}>
       {/* Left & Right Sculpted Neural Brain Hemispheres */}
-      <mesh position={[-0.3, 0.52, 0]} scale={[0.92, 0.98, 1.08]} material={brainMat}>
+      <mesh position={[-0.3, 0.52, 0]} scale={[0.92, 0.98, 1.08]} material={leftBrainMat}>
         <sphereGeometry args={[0.42, 48, 48]} />
       </mesh>
-      <mesh position={[0.3, 0.52, 0]} scale={[0.92, 0.98, 1.08]} material={brainMat}>
+      <mesh position={[0.3, 0.52, 0]} scale={[0.92, 0.98, 1.08]} material={rightBrainMat}>
         <sphereGeometry args={[0.42, 48, 48]} />
       </mesh>
       {/* Pineal Keyhole Core */}
@@ -232,15 +241,17 @@ function CoreSentientBrainKey({
 
 function CoreOmniscientEye({
   palette,
+  sing,
   speed,
   audioEnergyRef,
 }: {
   palette: KeyAvatarPaletteConfig;
+  sing: KeyAvatarConfig["singularity"];
   speed: number;
   audioEnergyRef: React.MutableRefObject<number>;
 }) {
   const meshRef = useRef<THREE.Mesh | null>(null);
-  const mat = useMemo(() => createOmniscientEyeIrisMaterial(palette), [palette]);
+  const mat = useMemo(() => createOmniscientEyeIrisMaterial(palette, sing), [palette, sing]);
 
   useFrame((clockState) => {
     if (!meshRef.current) return;
@@ -343,6 +354,7 @@ function CoreSlotContent({
       return (
         <CoreSentientBrainKey
           palette={palette}
+          sing={config.singularity}
           taste={config.taste}
           speed={speed}
           hot={hot}
@@ -365,6 +377,7 @@ function CoreSlotContent({
       return (
         <CoreOmniscientEye
           palette={palette}
+          sing={config.singularity}
           speed={speed}
           audioEnergyRef={audioEnergyRef}
         />
@@ -394,6 +407,7 @@ function CoreSlotContent({
         <KeyGltfHybridAssembly
           forge={config.forge}
           palette={palette}
+          sing={config.singularity}
           explodeSpread={config.stage.explodeSpread}
           explodeRef={explodeRef}
           audioEnergyRef={audioEnergyRef}
@@ -840,8 +854,14 @@ function DomeSlotContent({
     () => createTesseractCrystalCageMaterial(palette, Math.PI, 0.36 * cageScale),
     [palette, cageScale],
   );
-  const haloMatA = useMemo(() => createCelestialHaloMaterial(palette.core, palette.ivory), [palette.core, palette.ivory]);
-  const haloMatB = useMemo(() => createCelestialHaloMaterial(palette.secondary, palette.ivory), [palette.secondary, palette.ivory]);
+  const haloMatA = useMemo(
+    () => createCelestialHaloMaterial(palette.core, palette.primary, palette.ivory, 1.35 * opacity, 0),
+    [palette.core, palette.primary, palette.ivory, opacity],
+  );
+  const haloMatB = useMemo(
+    () => createCelestialHaloMaterial(palette.secondary, palette.core, palette.ivory, 1.35 * opacity, Math.PI * 0.7),
+    [palette.secondary, palette.core, palette.ivory, opacity],
+  );
 
   const lotusAngles = useMemo(() => Array.from({ length: 18 }, (_, i) => (i * Math.PI * 2) / 18), []);
   const seedAngles = useMemo(() => Array.from({ length: 6 }, (_, i) => (i * Math.PI * 2) / 6), []);
