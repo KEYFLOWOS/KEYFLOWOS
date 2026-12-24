@@ -18,13 +18,6 @@ interface ChatDigestRuleProposalsPanelProps {
   businessId?: string | null;
 }
 
-const SAMPLE_TRANSCRIPT = [
-  "Owner: Going forward, always require dual approval on every supplier purchase order above $1,000.",
-  "OpsLead: Noted — we decided to check stock expiry dates before every weekly dispatch.",
-  "Owner: Policy: Never allow PHI or clinical diagnosis notes in supplier emails or order forms.",
-  "SalesLead: Just confirming the client received their quote.",
-].join("\n");
-
 function parseTranscriptLines(raw: string): TranscriptEntry[] {
   const lines = raw
     .split(/\r?\n/)
@@ -49,8 +42,8 @@ export function ChatDigestRuleProposalsPanel({
   businessId,
 }: ChatDigestRuleProposalsPanelProps) {
   const [expanded, setExpanded] = useState(false);
-  const [threadId, setThreadId] = useState("daily-ops-digest");
-  const [transcript, setTranscript] = useState(SAMPLE_TRANSCRIPT);
+  const [threadId, setThreadId] = useState("");
+  const [transcript, setTranscript] = useState("");
 
   const result = useMemo(
     () =>
@@ -106,17 +99,11 @@ export function ChatDigestRuleProposalsPanel({
                 type="text"
                 value={threadId}
                 onChange={(e) => setThreadId(e.target.value)}
+                placeholder="e.g. daily-ops-digest"
                 className="w-full rounded-md border border-border/60 bg-background px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
               />
             </div>
             <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setTranscript(SAMPLE_TRANSCRIPT)}
-                className="h-8 px-2.5 rounded-md border border-border text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/30"
-              >
-                Load Sample Thread
-              </button>
               <button
                 type="button"
                 onClick={() => setTranscript("")}

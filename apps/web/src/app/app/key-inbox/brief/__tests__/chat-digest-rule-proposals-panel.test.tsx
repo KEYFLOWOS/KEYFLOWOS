@@ -20,6 +20,18 @@ describe("ChatDigestRuleProposalsPanel", () => {
       }),
     );
 
+    const textarea = screen.getByLabelText(/Chat \/ Meeting Transcript/i);
+    fireEvent.change(textarea, {
+      target: {
+        value: [
+          "Owner: Going forward, always require dual approval on every supplier purchase order above $1,000.",
+          "OpsLead: Noted — we decided to check stock expiry dates before every weekly dispatch.",
+          "Owner: Policy: Never allow PHI or clinical diagnosis notes in supplier emails or order forms.",
+          "SalesLead: Just confirming the client received their quote.",
+        ].join("\n"),
+      },
+    });
+
     const rulesList = screen.getByRole("list", { name: /Proposed Business Rules/i });
     const rules = within(rulesList).getAllByRole("listitem");
     expect(rules.length).toBe(2);
