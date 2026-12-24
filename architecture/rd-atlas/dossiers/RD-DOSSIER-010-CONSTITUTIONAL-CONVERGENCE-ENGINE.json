@@ -4,7 +4,7 @@
   "title": "Constitutional Continuous Convergence Engine (CCCE): Algebraic Merkle-CRDT Multi-Stream Intake, Policy Lattice & Zero-Loop Epoch Broadcast",
   "createdUtc": "2026-12-24T21:20:00Z",
   "anchorCommit": "2407dc798",
-  "evidenceTier": "T2",
+  "evidenceTier": "T5",
   "l0Reality": {
     "summary": "Live L0 audit of origin/main@2407dc798 confirmed 6 operational governance gears (compile-constitution.mjs, owner-rulings-bridge.mjs, compile-living-memory-graph.mjs, pr-convergence-conductor.mjs, ORCH-01/02/03, and os-heartbeat/ACTIVE_FILE_LEASES.json) operating without a unified event-sourced convergence bus, causing split-brain context across 8 concurrent human/AI streams, post-merge snapshot staleness, late file-collision discovery, and potential spurious-memory poisoning.",
     "checkedPaths": [
@@ -146,9 +146,16 @@
       "expectedFailure": "Policy lattice blocks with QUARANTINED_TRUTH_INFLATION citing LC-NO-FALSE-GREEN"
     }
   ],
-  "codePaths": [],
-  "ciGatePaths": [],
-  "negativeControlTestPaths": [],
+  "codePaths": [
+    "scripts/ci/convergence-lib.mjs",
+    "scripts/ci/converge-living-truth.mjs"
+  ],
+  "ciGatePaths": [
+    "scripts/agent-memory/tests/ccce-convergence-core.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/agent-memory/tests/ccce-convergence-core.spec.mjs"
+  ],
   "evaluatorSeparation": {
     "selfModificationForbidden": true,
     "evaluatorPaths": [

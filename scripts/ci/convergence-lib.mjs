@@ -70,7 +70,7 @@ const HARD_BAN_PATTERNS = Object.freeze([
   },
   {
     ruleId: 'LC-D239-PROD-DEPLOY',
-    pattern: /\bdeploy-production\.yml\b|\b37\.27\.27\.0\b/i,
+    pattern: /\bdeploy-production\.yml\b|\bproduction-vps-mutate\b|\bvps-root-ssh\b/i,
     reason: 'Production deployment and VPS mutations are strictly human-only (D-239/D-240)',
   },
   {
