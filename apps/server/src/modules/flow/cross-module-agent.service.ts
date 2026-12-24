@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger, Optional, NotFoundException, BadRequestException, OnModuleDestroy } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ActivityService } from './activity.service';
 import { CrmService } from '../crm/crm.service';
@@ -30,6 +31,19 @@ const FOLLOW_UP_OPEN_QUOTE_STATUSES: ReadonlySet<string> = new Set(['SENT', 'VIE
  */
 const CROSS_MODULE_JOB_TYPES = ['quote_followup', 'post_purchase_review_request', 'post_purchase_reorder_prompt'] as const;
 
+export interface WorkflowConfig {
+  firstFollowUpDays?: number;
+  secondFollowUpDays?: number;
+  autoSendEmail?: boolean;
+  defaultTag?: string;
+  autoEnrollCampaign?: boolean;
+  followUpDelayDays?: number;
+  createContactOnOrder?: boolean;
+  reviewDelayDays?: number;
+  reorderDelayDays?: number;
+  [key: string]: unknown;
+}
+
 export interface WorkflowDefinition {
   key: string;
   name: string;
@@ -37,7 +51,7 @@ export interface WorkflowDefinition {
   category: string;
   triggerEvent: string;
   defaultEnabled: boolean;
-  configSchema: { key: string; label: string; type: string; default: any }[];
+  configSchema: { key: string; label: string; type: string; default: string | number | boolean }[];
 }
 
 export const WORKFLOW_DEFINITIONS: WorkflowDefinition[] = [
@@ -315,7 +329,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     }
   }
 
-  private async executeScheduledJob(job: { id: string; businessId: string; jobType: string; entityId: string; checkpoint: string; payload: any }) {
+  private async executeScheduledJob(job: { id: string; businessId: string; jobType: string; entityId: string; checkpoint: string; payload: unknown }) {
     if (job.jobType === 'quote_followup') {
       await this.executeQuoteFollowUpJob(job);
     } else if (job.jobType === 'post_purchase_review_request') {
@@ -327,7 +341,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     }
   }
 
-  private async executePostPurchaseReviewRequestJob(job: { businessId: string; entityId: string; payload: any }) {
+  private async executePostPurchaseReviewRequestJob(job: { businessId: string; entityId: string; payload: unknown }) {
     const { businessId, entityId: orderId, payload } = job;
     const p = payload as {
       contactId?: string;
@@ -378,7 +392,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     }
   }
 
-  private async executePostPurchaseReorderPromptJob(job: { businessId: string; entityId: string; payload: any }) {
+  private async executePostPurchaseReorderPromptJob(job: { businessId: string; entityId: string; payload: unknown }) {
     const { businessId, entityId: orderId, payload } = job;
     const p = payload as {
       contactId?: string;
@@ -433,7 +447,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     }
   }
 
-  private async executeQuoteFollowUpJob(job: { businessId: string; entityId: string; checkpoint: string; payload: any }) {
+  private async executeQuoteFollowUpJob(job: { businessId: string; entityId: string; checkpoint: string; payload: unknown }) {
     const { businessId, entityId: quoteId, checkpoint, payload } = job;
     const p = payload as { contactId: string; quoteRef: string; days: number; autoSendEmail: boolean; contactName: string; contactEmail: string | null };
 
@@ -508,7 +522,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     await this.recordWorkflowRun(businessId, 'quote_followup');
   }
 
-  private async isWorkflowEnabled(businessId: string, workflowKey: string): Promise<{ enabled: boolean; config: any }> {
+  private async isWorkflowEnabled(businessId: string, workflowKey: string): Promise<{ enabled: boolean; config: WorkflowConfig }> {
     const record = await this.prisma.client.crossModuleWorkflow.findUnique({
       where: { businessId_workflowKey: { businessId, workflowKey } },
     });
@@ -518,7 +532,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
       return { enabled: def?.defaultEnabled ?? false, config: {} };
     }
 
-    return { enabled: record.enabled, config: record.config ?? {} };
+    return { enabled: record.enabled, config: (record.config as WorkflowConfig | null) ?? {} };
   }
 
   private async recordWorkflowRun(businessId: string, workflowKey: string) {
@@ -571,14 +585,18 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     });
   }
 
-  async updateWorkflow(businessId: string, workflowKey: string, updates: { enabled?: boolean; config?: any }) {
+  async updateWorkflow(businessId: string, workflowKey: string, updates: { enabled?: boolean; config?: unknown }) {
     const def = WORKFLOW_DEFINITIONS.find((d) => d.key === workflowKey);
     if (!def) throw new NotFoundException(`Unknown workflow: ${workflowKey}`);
 
-    if (updates.config && def.configSchema.length > 0) {
+    const configObj =
+      updates.config && typeof updates.config === 'object' && !Array.isArray(updates.config)
+        ? (updates.config as WorkflowConfig)
+        : null;
+    if (configObj && def.configSchema.length > 0) {
       for (const field of def.configSchema) {
-        if (field.key in updates.config) {
-          const val = updates.config[field.key];
+        if (field.key in configObj) {
+          const val = configObj[field.key];
           if (field.type === 'number' && (typeof val !== 'number' || val < 0)) {
             throw new BadRequestException(`Config "${field.key}" must be a non-negative number`);
           }
@@ -596,13 +614,13 @@ export class CrossModuleAgentService implements OnModuleDestroy {
       where: { businessId_workflowKey: { businessId, workflowKey } },
       update: {
         ...(updates.enabled !== undefined && { enabled: updates.enabled }),
-        ...(updates.config !== undefined && { config: updates.config }),
+        ...(updates.config !== undefined && { config: updates.config as Prisma.InputJsonValue }),
       },
       create: {
         businessId,
         workflowKey,
         enabled: updates.enabled ?? def.defaultEnabled,
-        config: updates.config ?? {},
+        config: (updates.config ?? {}) as Prisma.InputJsonValue,
       },
     });
 

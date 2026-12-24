@@ -1,4 +1,5 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 export interface KeyAgentConfigInput {
@@ -48,13 +49,13 @@ export class KeyAgentConfigService {
         ...(input.name !== undefined && { name: input.name }),
         ...(input.agentType !== undefined && { agentType: input.agentType }),
         ...(input.status !== undefined && { status: input.status }),
-        ...(input.channels !== undefined && { channels: input.channels as any }),
-        ...(input.goals !== undefined && { goals: input.goals as any }),
-        ...(input.allowedTools !== undefined && { allowedTools: input.allowedTools as any }),
-        ...(input.approvalPolicy !== undefined && { approvalPolicy: input.approvalPolicy as any }),
+        ...(input.channels !== undefined && { channels: input.channels as Prisma.InputJsonValue }),
+        ...(input.goals !== undefined && { goals: input.goals as Prisma.InputJsonValue }),
+        ...(input.allowedTools !== undefined && { allowedTools: input.allowedTools as Prisma.InputJsonValue }),
+        ...(input.approvalPolicy !== undefined && { approvalPolicy: input.approvalPolicy as Prisma.InputJsonValue }),
         ...(input.memoryScope !== undefined && { memoryScope: input.memoryScope }),
-        ...(input.knowledgeSources !== undefined && { knowledgeSources: input.knowledgeSources as any }),
-        ...(input.kpis !== undefined && { kpis: input.kpis as any }),
+        ...(input.knowledgeSources !== undefined && { knowledgeSources: input.knowledgeSources as Prisma.InputJsonValue }),
+        ...(input.kpis !== undefined && { kpis: input.kpis as Prisma.InputJsonValue }),
       },
     });
   }

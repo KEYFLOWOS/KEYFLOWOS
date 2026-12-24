@@ -308,12 +308,12 @@ export class CrmImportService {
             actorUserId: params.actorUserId,
           });
           processed += 1;
-        } catch (error: any) {
+        } catch (error: unknown) {
           await this.prisma.client.contactImportContact.update({
             where: { id: record.id },
             data: {
               status: 'FAILED',
-              error: (error as Error)?.message,
+              error: error instanceof Error ? error.message : String(error),
             },
           });
         }
@@ -334,12 +334,12 @@ export class CrmImportService {
       );
 
       return this.prisma.client.contactImport.findUnique({ where: { id: importJob.id } });
-    } catch (err: any) {
+    } catch (err: unknown) {
       await this.prisma.client.contactImport.update({
         where: { id: importJob.id },
         data: {
           status: 'FAILED',
-          error: (err as Error).message,
+          error: err instanceof Error ? err.message : String(err),
         },
       });
       throw err;
@@ -455,7 +455,6 @@ export class CrmImportService {
         throw new Error(`Failed to fetch URL: ${response.status} ${response.statusText}`);
       }
       
-      const contentType = response.headers.get('content-type') || '';
       const text = await response.text();
       
       let rows: ParsedRow[] = [];
@@ -539,12 +538,12 @@ export class CrmImportService {
       });
 
       return this.prisma.client.contactImport.findUnique({ where: { id: importRecord.id } });
-    } catch (err: any) {
+    } catch (err: unknown) {
       await this.prisma.client.contactImport.update({
         where: { id: importRecord.id },
         data: {
           status: 'FAILED',
-          error: (err as Error).message || 'Unknown error',
+          error: (err instanceof Error ? err.message : String(err)) || 'Unknown error',
         },
       });
       throw err;
@@ -659,7 +658,7 @@ Only return the JSON object, no markdown or explanation.`,
         address: parsed.address || undefined,
         website: parsed.website || undefined,
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error('Failed to extract contact from image', error as Error);
       throw error;
     }
@@ -767,7 +766,7 @@ Only return the JSON object, no markdown or explanation.`,
 
   private inferFieldMapping(headers: string[]): FieldMapping {
     const mapping: FieldMapping = { custom: [] };
-    const knownFields: (keyof Omit<FieldMapping, 'custom'>)[] = [
+    const knownFields: ReadonlySet<keyof Omit<FieldMapping, 'custom'>> = new Set([
       'firstName', 'lastName', 'displayName', 'email', 'secondaryEmail',
       'phone', 'secondaryPhone', 'whatsappNumber', 'status', 'tags',
       'addressLine1', 'addressLine2', 'city', 'state', 'postalCode',
@@ -775,12 +774,12 @@ Only return the JSON object, no markdown or explanation.`,
       'industry', 'segment', 'preferredChannel', 'language',
       'lifecycleStage', 'marketingOptIn', 'doNotContact', 'notesInternal',
       'ageGroup',
-    ];
+    ]);
     for (const header of headers) {
       const normalized = header.toLowerCase().replace(/[^a-z0-9]/g, '_');
-      const match = this.synonymMap[normalized];
-      if (match && knownFields.includes(match as any)) {
-        (mapping as any)[match] = header;
+      const match = this.synonymMap[normalized] as keyof Omit<FieldMapping, 'custom'> | undefined;
+      if (match && knownFields.has(match)) {
+        mapping[match] = header;
       } else if (!match) {
         mapping.custom?.push(header);
       }

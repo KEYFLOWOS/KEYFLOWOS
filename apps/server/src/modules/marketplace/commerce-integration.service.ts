@@ -9,8 +9,38 @@ import { roundMoney } from '../commerce/money';
 import { CrmService } from '../crm/crm.service';
 import { ExpensesService } from '../expenses/expenses.service';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
+import type { Prisma, SocialPost } from '@keyflow/db';
 import { StoreOrderCreatedPayload, StoreOrderPaidPayload, StoreOrderShippedPayload, StoreOrderDeliveredPayload, StoreOrderCancelledPayload, StoreOrderRefundedPayload, InventoryLowPayload, InventoryOutPayload, PurchaseOrderReceivedPayload, PreorderDelayedPayload } from '../../core/event-bus/events.types';
-import { CommerceIntegrationLifecycleDelegate, type CommerceIntegrationLifecycleHost } from './delegates/commerce-integration-lifecycle.delegate';
+import {
+  CommerceIntegrationLifecycleDelegate,
+  type CommerceIntegrationLifecycleHost,
+  type LifecycleOrderLike,
+  type PostPurchaseEmailPayload,
+} from './delegates/commerce-integration-lifecycle.delegate';
+
+interface OrderResolveContactLike {
+  metadata?: unknown;
+  customerEmail?: string | null;
+  customerPhone?: string | null;
+}
+
+interface OrderRevenueItemLike {
+  name?: string | null;
+  product?: { name?: string | null } | null;
+  unitPrice?: Prisma.Decimal | number | string | null;
+  quantity?: number | null;
+  total?: Prisma.Decimal | number | string | null;
+}
+
+interface OrderRevenueInputLike extends OrderResolveContactLike {
+  id: string;
+  orderNumber?: string | null;
+  items?: OrderRevenueItemLike[];
+  taxAmount?: Prisma.Decimal | number | string | null;
+  discountAmount?: Prisma.Decimal | number | string | null;
+  total?: Prisma.Decimal | number | string | null;
+  currency?: string | null;
+}
 
 /** MarketplaceOrder.type of an order placed through the public storefront (StoreOrderService.createOrder). */
 const STOREFRONT_ORDER_TYPE = 'STOREFRONT';
@@ -82,9 +112,9 @@ export class CommerceIntegrationService {
    * Resolve a contactId for an order using metadata links first, then falling
    * back to an email/phone lookup against the business's contacts.
    */
-  private async resolveContactId(businessId: string, order: any): Promise<string | null> {
-    const meta = (order.metadata as Record<string, any>) ?? {};
-    const metaContactId = (meta.links as Record<string, any>)?.contactId as string | undefined;
+  private async resolveContactId(businessId: string, order: OrderResolveContactLike): Promise<string | null> {
+    const meta = (order.metadata as Record<string, unknown> | null) ?? {};
+    const metaContactId = (meta.links as Record<string, unknown> | undefined)?.contactId as string | undefined;
     if (metaContactId) return metaContactId;
 
     if (order.customerEmail) {
@@ -369,7 +399,7 @@ export class CommerceIntegrationService {
    */
   private async createRevenueRecord(
     businessId: string,
-    order: any,
+    order: OrderRevenueInputLike,
     stored: {
       type: string;
       status: string;
@@ -410,7 +440,7 @@ export class CommerceIntegrationService {
       });
       if (existing) return;
 
-      const items = (order.items ?? []).map((item: any) => {
+      const items = (order.items ?? []).map((item: OrderRevenueItemLike) => {
         const unitPrice = Number(item.unitPrice ?? 0);
         const qty = item.quantity ?? 1;
         return {
@@ -421,7 +451,7 @@ export class CommerceIntegrationService {
         };
       });
 
-      const computedSubtotal = items.reduce((s: number, i: any) => s + i.total, 0);
+      const computedSubtotal = items.reduce((s, i) => s + i.total, 0);
       const rawSubtotal = items.length > 0 ? computedSubtotal : Number(stored.subtotal ?? 0);
       const rawTaxAmount = Number(stored.taxAmount ?? order.taxAmount ?? 0);
       const rawDiscountAmount = Number(stored.discountAmount ?? order.discountAmount ?? 0);
@@ -658,11 +688,11 @@ export class CommerceIntegrationService {
     return this.lifecycleDelegate.handleOrderDelivered(payload);
   }
 
-  private async scheduleReorderPrompt(businessId: string, order: any, contactId: string | null) {
+  private async scheduleReorderPrompt(businessId: string, order: LifecycleOrderLike, contactId: string | null) {
     return this.lifecycleDelegate.scheduleReorderPrompt(businessId, order, contactId);
   }
 
-  private async scheduleReviewRequest(businessId: string, order: any, contactId: string | null) {
+  private async scheduleReviewRequest(businessId: string, order: LifecycleOrderLike, contactId: string | null) {
     return this.lifecycleDelegate.scheduleReviewRequest(businessId, order, contactId);
   }
 
@@ -700,7 +730,7 @@ export class CommerceIntegrationService {
     return this.lifecycleDelegate.sendPreorderDelayNotice(payload);
   }
 
-  async promoteProductToContent(businessId: string, productId: string): Promise<{ post: any; message: string }> {
+  async promoteProductToContent(businessId: string, productId: string): Promise<{ post: SocialPost; message: string }> {
     return this.lifecycleDelegate.promoteProductToContent(businessId, productId);
   }
 
@@ -734,11 +764,11 @@ export class CommerceIntegrationService {
     return this.lifecycleDelegate.addCrmTaskIfAbsent(businessId, contactId, _dedupeKey, title);
   }
 
-  private async sendReviewRequestEmail(businessId: string, p: any) {
+  private async sendReviewRequestEmail(businessId: string, p: PostPurchaseEmailPayload) {
     return this.lifecycleDelegate.sendReviewRequestEmail(businessId, p);
   }
 
-  private async sendReorderPromptEmail(businessId: string, p: any) {
+  private async sendReorderPromptEmail(businessId: string, p: PostPurchaseEmailPayload) {
     return this.lifecycleDelegate.sendReorderPromptEmail(businessId, p);
   }
 }
