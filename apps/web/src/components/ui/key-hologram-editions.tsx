@@ -2618,13 +2618,12 @@ function createSentientBrainMaterial(
 
       void main() {
         vec3 p = position;
-        // Organic cerebral hemisphere shaping (slightly elongated front-to-back & flat along medial fissure)
-        p.x *= 0.84;
-        p.y *= 1.02;
+        // Organic cerebral hemisphere shaping: cohesive symmetrical brain tightly hugging the Pineal Keyhole
+        p.x *= 0.96;
+        p.y *= 1.04;
         p.z *= 1.12;
-        // Flatten inner medial fissure where the two hemispheres meet around the Pineal Keyhole
         if (p.x * uHemi < 0.0) {
-          p.x *= 0.32;
+          p.x *= 0.42;
         }
         float fold = gyriPattern(p * 1.55);
         vFold = fold;
@@ -2787,19 +2786,19 @@ function SentientBrainKeyLotusAssembly({
     <group>
       {/* 1. SENTIENT 3D NEURAL BRAIN BOW + PINEAL KEYHOLE CORE */}
       <group ref={brainGroupRef}>
-        {/* Left & Right 3D Sculpted Cerebral Hemispheres */}
-        <mesh position={[-0.36, 0.44, 0]} material={leftBrainMat}>
-          <sphereGeometry args={[0.52, 48, 48]} />
+        {/* Left & Right 3D Sculpted Cerebral Hemispheres tightly hugging the Pineal Keyhole */}
+        <mesh position={[-0.25, 0.46, 0]} material={leftBrainMat}>
+          <sphereGeometry args={[0.5, 48, 48]} />
         </mesh>
-        <mesh position={[0.36, 0.44, 0]} material={rightBrainMat}>
-          <sphereGeometry args={[0.52, 48, 48]} />
+        <mesh position={[0.25, 0.46, 0]} material={rightBrainMat}>
+          <sphereGeometry args={[0.5, 48, 48]} />
         </mesh>
 
         {/* Pineal Keyhole Singularity nestled directly at the brain's center */}
-        <group position={[0, 0.44, 0.22]}>
+        <group position={[0, 0.46, 0.34]}>
           <RevolvedKeyholeCore
             palette={palette}
-            scale={0.62}
+            scale={0.56}
             hot={hot}
             onClickPortal={onClickPortal}
             onHoverPortal={onHoverPortal}
@@ -2883,16 +2882,16 @@ function SentientBrainKeyLotusAssembly({
         {lotusAngles.map((angle, idx) => (
           <mesh
             key={idx}
-            position={[Math.cos(angle) * 0.72, -0.12, Math.sin(angle) * 0.72]}
-            rotation={[0, -angle, Math.PI / 10]}
+            position={[Math.cos(angle) * 0.84, -0.14, Math.sin(angle) * 0.84]}
+            rotation={[0, -angle, Math.PI / 9]}
             material={idx % 2 === 0 ? lotusPetalMatA : lotusPetalMatB}
           >
-            <torusGeometry args={[1.04, 0.0052, 8, 96]} />
+            <torusGeometry args={[0.98, 0.005, 8, 96]} />
           </mesh>
         ))}
-        {/* Outer Equatorial Sacred Halo Ring */}
-        <mesh position={[0, -0.12, 0]} material={lotusPetalMatA}>
-          <torusGeometry args={[1.76, 0.006, 10, 128]} />
+        {/* Outer Framing Sacred Halo Ring */}
+        <mesh position={[0, -0.14, 0]} material={lotusPetalMatA}>
+          <torusGeometry args={[1.82, 0.006, 10, 128]} />
         </mesh>
         {/* 12 Sparkling Lotus Intersection Star-Nodes */}
         {lotusStars.map(([x, y, z], idx) => (
