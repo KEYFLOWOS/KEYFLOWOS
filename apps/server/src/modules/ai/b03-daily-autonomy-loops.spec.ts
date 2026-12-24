@@ -70,13 +70,29 @@ describe('B03: Native Deterministic Evening Sweep, Bottleneck Diagnostics & Gmai
               id: 'thr_chs_1',
               subject: 'Hearing aid ITE enquiry',
               lastMessageAt: staleMsgAt,
+              lastInboundAt: staleMsgAt,
+              lastOutboundAt: null,
               contact: { id: 'c_new', doNotContact: false },
+            },
+            {
+              id: 'thr_replied',
+              subject: 'Already answered thread',
+              lastMessageAt: staleMsgAt,
+              lastInboundAt: staleMsgAt,
+              lastOutboundAt: new Date('2026-12-18T16:00:00Z'),
+              contact: { id: 'c_replied', doNotContact: false },
             },
           ]),
         },
         reviewTask: {
           findMany: vi.fn().mockResolvedValue([
-            { id: 'rev_ite_1', title: 'Approve ITE Order Form', createdAt: staleMsgAt },
+            {
+              id: 'rev_ite_1',
+              reviewType: 'DOCUMENT_APPROVAL',
+              sectionKey: 'order_form',
+              createdAt: staleMsgAt,
+              instance: { title: 'Approve ITE Order Form' },
+            },
           ]),
         },
         booking: {
@@ -118,6 +134,10 @@ describe('B03: Native Deterministic Evening Sweep, Bottleneck Diagnostics & Gmai
     expect(report.summary.totalActionableBottlenecks).toBe(4);
     expect(report.bottlenecks[0].entityId).toBe('inv_1');
     expect(report.bottlenecks[0].requiresApproval).toBe(true);
+    expect(report.bottlenecks.find((b) => b.entityId === 'rev_ite_1')?.title).toBe(
+      'Pending approval: Approve ITE Order Form',
+    );
+    expect(report.bottlenecks.find((b) => b.entityId === 'thr_replied')).toBeUndefined();
     expect(report.carryOverForMorningBrief.length).toBeGreaterThan(0);
 
     expect(report.weeklyRollup).not.toBeNull();
@@ -125,6 +145,18 @@ describe('B03: Native Deterministic Evening Sweep, Bottleneck Diagnostics & Gmai
     expect(report.weeklyRollup?.cancelledOrNoShowBookings).toBe(1);
     expect(report.weeklyRollup?.bookingCompletionRatePct).toBe(75);
     expect(report.weeklyRollup?.paidRevenueCents).toBe(350_000);
+
+    // Negative control (IMMUNE-OS-01 Incident-to-Invariant): never query non-existent schema columns
+    // that triggered HTTP 500 PrismaClientValidationError in live E2E (AK-01, H8, H9, H10).
+    const threadQuery = (prismaStub.client.keyInboxThread.findMany as ReturnType<typeof vi.fn>).mock
+      .calls[0]?.[0] as { where?: Record<string, unknown> };
+    expect(threadQuery?.where).not.toHaveProperty('unreadCount');
+    expect(threadQuery?.where).toHaveProperty('lastInboundAt');
+
+    const reviewQuery = (prismaStub.client.reviewTask.findMany as ReturnType<typeof vi.fn>).mock
+      .calls[0]?.[0] as { select?: Record<string, unknown> };
+    expect(reviewQuery?.select).not.toHaveProperty('title');
+    expect(reviewQuery?.select).toHaveProperty('instance');
   });
 
   it('classifies Gmail connector as incremental PULL_SYNC matching gmail-ingestion.service.syncInbox', () => {

@@ -146,36 +146,9 @@ export class EveningSweepService {
     const sevenDaysAgo = new Date(asOf.getTime() - 7 * 24 * 60 * 60 * 1000);
     const wantWeekly = options.includeWeeklyRollup ?? asOf.getUTCDay() === 5;
 
-    const db = this.prisma.client as unknown as {
-      invoice?: { findMany?: (args: unknown) => Promise<Array<{
-        id: string;
-        invoiceNumber?: string | null;
-        total?: unknown;
-        dueDate?: Date | null;
-        status?: string;
-        contact?: { id: string; doNotContact?: boolean | null } | null;
-      }>> };
-      keyInboxThread?: { findMany?: (args: unknown) => Promise<Array<{
-        id: string;
-        subject?: string | null;
-        lastMessageAt?: Date | null;
-        contact?: { id: string; doNotContact?: boolean | null } | null;
-      }>> };
-      reviewTask?: { findMany?: (args: unknown) => Promise<Array<{
-        id: string;
-        title?: string | null;
-        createdAt?: Date | null;
-      }>> };
-      booking?: { findMany?: (args: unknown) => Promise<Array<{
-        id: string;
-        status: string;
-        startTime: Date;
-        service?: { name?: string | null; price?: unknown } | null;
-        contact?: { id: string; doNotContact?: boolean | null } | null;
-      }>> };
-    };
+    const db = this.prisma.client;
 
-    const [overdueInvoices, staleThreads, pendingReviews, nextDayBookings] = await Promise.all([
+    const [overdueInvoices, candidateThreads, pendingReviews, nextDayBookings] = await Promise.all([
       typeof db.invoice?.findMany === 'function'
         ? db.invoice.findMany({
             where: {
@@ -200,13 +173,14 @@ export class EveningSweepService {
             where: {
               businessId,
               status: 'OPEN',
-              unreadCount: { gt: 0 },
-              lastMessageAt: { lte: fourHoursAgo },
+              lastInboundAt: { lte: fourHoursAgo },
             },
             select: {
               id: true,
               subject: true,
               lastMessageAt: true,
+              lastInboundAt: true,
+              lastOutboundAt: true,
               contact: { select: { id: true, doNotContact: true } },
             },
             take: 50,
@@ -215,7 +189,13 @@ export class EveningSweepService {
       typeof db.reviewTask?.findMany === 'function'
         ? db.reviewTask.findMany({
             where: { businessId, status: 'PENDING' },
-            select: { id: true, title: true, createdAt: true },
+            select: {
+              id: true,
+              reviewType: true,
+              sectionKey: true,
+              createdAt: true,
+              instance: { select: { title: true } },
+            },
             take: 50,
           })
         : Promise.resolve([]),
@@ -238,6 +218,12 @@ export class EveningSweepService {
           })
         : Promise.resolve([]),
     ]);
+
+    const staleThreads = candidateThreads.filter((thr) => {
+      if (!thr.lastOutboundAt) return true;
+      const inboundAt = thr.lastInboundAt ?? thr.lastMessageAt;
+      return inboundAt != null && new Date(thr.lastOutboundAt).getTime() < new Date(inboundAt).getTime();
+    });
 
     const bottlenecks: OperationalBottleneck[] = [];
     let overdueTotalCents = 0;
@@ -263,9 +249,8 @@ export class EveningSweepService {
     }
 
     for (const thr of staleThreads) {
-      const ageHours = thr.lastMessageAt
-        ? (asOf.getTime() - new Date(thr.lastMessageAt).getTime()) / 3_600_000
-        : 4;
+      const refAt = thr.lastInboundAt ?? thr.lastMessageAt;
+      const ageHours = refAt ? (asOf.getTime() - new Date(refAt).getTime()) / 3_600_000 : 4;
       bottlenecks.push(
         diagnoseOperationalBottleneck({
           id: `bn_enq_${thr.id}`,
@@ -284,12 +269,16 @@ export class EveningSweepService {
       const ageHours = rev.createdAt
         ? (asOf.getTime() - new Date(rev.createdAt).getTime()) / 3_600_000
         : 0;
+      const reviewLabel =
+        rev.instance?.title ??
+        (rev.sectionKey ? `${rev.reviewType}: ${rev.sectionKey}` : rev.reviewType) ??
+        rev.id;
       bottlenecks.push(
         diagnoseOperationalBottleneck({
           id: `bn_rev_${rev.id}`,
           entityType: 'approval',
           entityId: rev.id,
-          title: `Pending approval: ${rev.title ?? rev.id}`,
+          title: `Pending approval: ${reviewLabel}`,
           commercialImpactCents: 0,
           ageHours,
           doNotContact: false,
