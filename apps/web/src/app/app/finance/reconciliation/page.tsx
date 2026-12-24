@@ -27,6 +27,7 @@ import {
 } from "@/lib/client";
 import { SkeletonGrid } from "../_overview-client";
 import { moduleReadRefusal } from "@/lib/module-access";
+import { ReconciliationAnomalyScreenerPanel } from "./reconciliation-anomaly-panel";
 
 export default function FinanceReconciliationPage() {
   const [businessId] = useState<string | null>(() => getStoredBusinessId());
@@ -421,6 +422,14 @@ function ReconciliationBody({ businessId }: { businessId: string }) {
           </div>
         )}
       </Panel>
+
+      <ReconciliationAnomalyScreenerPanel
+        bankTransactions={split?.bankTransactions ?? []}
+        ledgerOpen={ledgerOpen}
+        reconciliations={recons}
+        currency={account?.currency ?? "TTD"}
+        onSelectBankRow={(id) => setSelectedBankId(id)}
+      />
     </div>
   );
 }
