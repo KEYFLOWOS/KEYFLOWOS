@@ -59,13 +59,6 @@
    "expiresUtc": "2026-12-10T16:08:40Z",
    "token": 1
   },
-  "D307": {
-   "holder": "live",
-   "session": "session_live/author-D307r1",
-   "sinceUtc": "2026-12-24T21:23:13Z",
-   "expiresUtc": "2026-12-25T09:23:13Z",
-   "token": 3
-  },
   "D311": {
    "holder": "live",
    "session": "session_live/author-D311r1",
