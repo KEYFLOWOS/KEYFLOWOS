@@ -148,25 +148,63 @@ export function dimensionToCsv(title: string, rows: DimensionRow[]): string {
   return toCsv(out);
 }
 
-export function arAgingToCsv(r: any): string {
+export interface ArAgingCustomerRow {
+  contactId?: string;
+  contactName?: string | null;
+  total: number;
+  current: number;
+  d1to30: number;
+  d31to60: number;
+  d61to90: number;
+  d90plus: number;
+}
+
+export interface ArAgingReportInput {
+  asOf: string;
+  currency: string;
+  totalOutstanding: number;
+  totalOverdue: number;
+  ledgerArBalance?: number;
+  ledgerReconciled?: boolean;
+  customers?: readonly ArAgingCustomerRow[];
+}
+
+export interface ApAgingVendorRow {
+  label: string;
+  total: number;
+  current: number;
+  d1to30: number;
+  d31to60: number;
+  d61to90: number;
+  d90plus: number;
+}
+
+export interface ApAgingReportInput {
+  asOf: string;
+  currency: string;
+  total: number;
+  vendors?: readonly ApAgingVendorRow[];
+}
+
+export function arAgingToCsv(r: ArAgingReportInput): string {
   const rows: Array<Array<string | number>> = [
     ['A/R Aging'],
     ['As of', r.asOf],
     ['Currency', r.currency],
     ['Total Outstanding', r.totalOutstanding],
     ['Total Overdue', r.totalOverdue],
-    ['Ledger AR Balance', r.ledgerArBalance],
+    ['Ledger AR Balance', r.ledgerArBalance ?? 0],
     ['Ledger Reconciled', r.ledgerReconciled ? 'YES' : 'NO'],
     [],
     ['Customer', 'Total', 'Current', '1-30', '31-60', '61-90', '90+'],
   ];
   for (const c of r.customers ?? []) {
-    rows.push([c.contactName ?? c.contactId, c.total, c.current, c.d1to30, c.d31to60, c.d61to90, c.d90plus]);
+    rows.push([c.contactName ?? c.contactId ?? '', c.total, c.current, c.d1to30, c.d31to60, c.d61to90, c.d90plus]);
   }
   return toCsv(rows);
 }
 
-export function apAgingToCsv(r: any): string {
+export function apAgingToCsv(r: ApAgingReportInput): string {
   const rows: Array<Array<string | number>> = [
     ['A/P Aging'],
     ['As of', r.asOf],
@@ -280,9 +318,9 @@ export function taxSummaryToHtml(r: TaxSummaryReport): string {
   return baseHtml('Tax Summary', body);
 }
 
-export function arAgingToHtml(r: any): string {
+export function arAgingToHtml(r: ArAgingReportInput): string {
   const rows = (r.customers ?? [])
-    .map((c: any) => `<tr><td>${esc(c.contactName ?? c.contactId)}</td>${num(c.total, r.currency)}${num(c.current, r.currency)}${num(c.d1to30, r.currency)}${num(c.d31to60, r.currency)}${num(c.d61to90, r.currency)}${num(c.d90plus, r.currency)}</tr>`)
+    .map((c) => `<tr><td>${esc(c.contactName ?? c.contactId ?? '')}</td>${num(c.total, r.currency)}${num(c.current, r.currency)}${num(c.d1to30, r.currency)}${num(c.d31to60, r.currency)}${num(c.d61to90, r.currency)}${num(c.d90plus, r.currency)}</tr>`)
     .join('');
   const body = `
     <h1>A/R Aging</h1>
@@ -295,9 +333,9 @@ export function arAgingToHtml(r: any): string {
   return baseHtml('A/R Aging', body);
 }
 
-export function apAgingToHtml(r: any): string {
+export function apAgingToHtml(r: ApAgingReportInput): string {
   const rows = (r.vendors ?? [])
-    .map((v: any) => `<tr><td>${esc(v.label)}</td>${num(v.total, r.currency)}${num(v.current, r.currency)}${num(v.d1to30, r.currency)}${num(v.d31to60, r.currency)}${num(v.d61to90, r.currency)}${num(v.d90plus, r.currency)}</tr>`)
+    .map((v) => `<tr><td>${esc(v.label)}</td>${num(v.total, r.currency)}${num(v.current, r.currency)}${num(v.d1to30, r.currency)}${num(v.d31to60, r.currency)}${num(v.d61to90, r.currency)}${num(v.d90plus, r.currency)}</tr>`)
     .join('');
   const body = `
     <h1>A/P Aging</h1>
