@@ -272,7 +272,7 @@ export class CrmDealsController {
   createDeal(
     @Param('businessId') businessId: string,
     @Body() body: CreateDealDto,
-    @Req() req: any,
+    @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.deals.createDeal({ ...body, businessId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
@@ -297,7 +297,7 @@ export class CrmDealsController {
     @Param('businessId') businessId: string,
     @Param('dealId') dealId: string,
     @Body() body: UpdateDealDto,
-    @Req() req: any,
+    @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.deals.updateDeal({ ...body, businessId, dealId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
@@ -309,7 +309,7 @@ export class CrmDealsController {
   deleteDeal(
     @Param('businessId') businessId: string,
     @Param('dealId') dealId: string,
-    @Req() req: any,
+    @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.deals.deleteDeal({ businessId, dealId, actorId: req?.user?.id });
   }
@@ -332,7 +332,7 @@ export class CrmDealsController {
   bulkMoveStage(
     @Param('businessId') businessId: string,
     @Body() body: BulkMoveDealsStageDto,
-    @Req() req: any,
+    @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.deals.bulkMoveStage({ businessId, dealIds: body.dealIds, stageId: body.stageId, actorId: req?.user?.id });
   }
@@ -345,7 +345,7 @@ export class CrmDealsController {
     @Param('businessId') businessId: string,
     @Param('dealId') dealId: string,
     @Body() body: MoveDealStageDto,
-    @Req() req: any,
+    @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.deals.moveStage({ businessId, dealId, stageId: body.stageId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
@@ -358,7 +358,7 @@ export class CrmDealsController {
     @Param('businessId') businessId: string,
     @Param('dealId') dealId: string,
     @Body() body: WinDealDto,
-    @Req() req: any,
+    @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.deals.winDeal({ ...body, businessId, dealId, actorId: req?.user?.id ?? undefined, actor: req?.user ?? null });
   }
@@ -371,7 +371,7 @@ export class CrmDealsController {
     @Param('businessId') businessId: string,
     @Param('dealId') dealId: string,
     @Body() body: LoseDealDto,
-    @Req() req: any,
+    @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.deals.loseDeal({ ...body, businessId, dealId, actorId: req?.user?.id, actor: req?.user ?? null });
   }
