@@ -2,9 +2,9 @@ import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import type { GatewayMessage, TaskCategory } from '../ai/model-gateway.service';
+import type { GatewayMessage, GatewayToolCall, TaskCategory } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
-import { KeyCortexToolRegistryService } from './key-cortex-tool-registry.service';
+import { KeyCortexToolRegistryService, type KeyCortexToolContext } from './key-cortex-tool-registry.service';
 import { KeyCortexLifecycleService } from './key-cortex-lifecycle.service';
 import { RouteDecision } from './adaptive-router.service';
 import { CortexQuery, CortexActionResult, CortexActionType } from './key-cortex.types';
@@ -15,6 +15,30 @@ import { v1ToolRefusalReasonForInvocation } from '../ai/v1-tool-allowlist';
 import { isReadOnlyTool } from '../ai/flow-tool-registry';
 import { keySafeMode, KEY_SAFE_MODE_REFUSAL } from '../../core/config/env';
 import { createKeyRunBudget, toolCallBudgetExceededMessage } from '../ai/key-run-budget';
+
+export interface ToolLoopCallEntry {
+  id: string;
+  type?: 'function';
+  function?: { name?: string; arguments?: string | null };
+}
+
+export interface ToolLoopCompletionInput {
+  toolCalls?: ToolLoopCallEntry[];
+}
+
+export interface ToolLoopPersonalityConfig {
+  temperature?: number;
+}
+
+interface ToolExecutionOutcome {
+  success: boolean;
+  data?: unknown;
+  error?: string;
+  notExecuted?: boolean;
+  requiresApproval?: boolean;
+  proposalId?: string;
+  costTtd?: number;
+}
 
 /**
  * Executes the LLM ↔ tool-call loop.
@@ -75,11 +99,11 @@ export class KeyCortexToolLoopService {
   ) {}
 
   async handleToolCalls(
-    completionResult: any,
+    completionResult: ToolLoopCompletionInput,
     messages: GatewayMessage[],
     query: CortexQuery,
     routeDecision: RouteDecision,
-    personalityConfig: any,
+    personalityConfig: ToolLoopPersonalityConfig,
     taskCategory: TaskCategory,
     turnIdentity?: { correlationId: string; sessionId: string; commandId: string; businessId: string; userId?: string | null },
     maxContextTokens = 4000,
@@ -90,9 +114,9 @@ export class KeyCortexToolLoopService {
     }
 
     const autonomyLevel = await this.resolveAutonomyLevel(query.businessId);
-    const ctx: any = {
+    const ctx: KeyCortexToolContext = {
       businessId: query.businessId,
-      userId: query.userId ?? null,
+      userId: query.userId ?? undefined,
       autonomyLevel,
       commandId: turnIdentity?.commandId,
       sessionId: turnIdentity?.sessionId,
@@ -105,9 +129,9 @@ export class KeyCortexToolLoopService {
     let toolCallsUsed = 0;
 
     for (const tc of toolCalls) {
-      const toolName = tc.function?.name;
+      const toolName = tc.function?.name ?? '';
       const startedAt = Date.now();
-      let result: any;
+      let result: ToolExecutionOutcome;
 
       // RR-KEY-RUN-BUDGET: cap the number of tool calls executed from a single
       // model response. Over-budget calls are not run and return a visible
@@ -227,8 +251,8 @@ export class KeyCortexToolLoopService {
       }
 
       try {
-        result = await this.toolRegistry.execute(toolName, ctx, args);
-      } catch (err: any) {
+        result = (await this.toolRegistry.execute(toolName, ctx, args)) as ToolExecutionOutcome;
+      } catch (err: unknown) {
         result = { success: false, error: err instanceof Error ? err.message : String(err) };
       }
 
@@ -277,17 +301,21 @@ export class KeyCortexToolLoopService {
     }
 
     // Re-call LLM with tool results to get final answer
+    const assistantToolCalls: GatewayToolCall[] = toolCalls.map((tc) => ({
+      id: tc.id,
+      type: tc.type ?? 'function',
+      function: {
+        name: tc.function?.name ?? '',
+        arguments: tc.function?.arguments ?? '',
+      },
+    }));
     const finalMessages: GatewayMessage[] = [
       ...messages,
       {
         role: 'assistant',
         content: null,
-        tool_calls: toolCalls.map((tc: any) => ({
-          id: tc.id,
-          type: tc.type,
-          function: tc.function,
-        })),
-      } as any,
+        tool_calls: assistantToolCalls,
+      },
       ...toolMessages,
     ];
 
@@ -304,7 +332,7 @@ export class KeyCortexToolLoopService {
         content: finalResult.content ?? '',
         actions: executedActions,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(
         `[handleToolCalls] Final LLM call failed: ${err instanceof Error ? err.message : String(err)}`,
       );
@@ -338,7 +366,7 @@ export class KeyCortexToolLoopService {
 
   private buildActionResult(
     toolName: string,
-    result: any,
+    result: ToolExecutionOutcome,
   ): CortexActionResult {
     const status = result.success
       ? 'success'
@@ -346,7 +374,7 @@ export class KeyCortexToolLoopService {
         ? 'pending_approval'
         : 'error';
     return {
-      actionType: (toolName?.toUpperCase()?.replace(/\./g, '_') ?? 'EXECUTE_TOOL') as CortexActionType,
+      actionType: ((toolName || 'EXECUTE_TOOL').toUpperCase().replace(/\./g, '_')) as CortexActionType,
       status,
       description: result.success
         ? `Executed ${toolName}`
@@ -358,7 +386,7 @@ export class KeyCortexToolLoopService {
     };
   }
 
-  private buildToolMessage(tc: any, result: any): GatewayMessage {
+  private buildToolMessage(tc: ToolLoopCallEntry, result: ToolExecutionOutcome): GatewayMessage {
     return {
       role: 'tool',
       tool_call_id: tc.id,
