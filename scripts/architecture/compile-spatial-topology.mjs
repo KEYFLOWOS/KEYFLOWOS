@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 /**
- * SPATIAL-01 (KEY-GENESIS-001) — Deterministic Monorepo Spatial Topology &
- * Omnidirectional Constellation Compiler.
+ * SPATIAL-01 / SPATIAL-02B (KEY-GENESIS-001) — Deterministic Monorepo Spatial
+ * Topology, Code-Outline, Constitutional-Binding & Temporal Atlas Compiler.
  *
  * Scans the KEYFLOWOS monorepo without external dependencies (D-403) and emits
  * a compact, content-hashed manifest at:
  *   packages/shared/self-model/SPATIAL-TOPOLOGY-MANIFEST.json
  *
- * Captures all 7 interconnected architectural layers:
- *   1. Folders & Files (11 monorepo zones with line counts and roles)
+ * Captures all 7 interconnected architectural layers + file-level code outlines:
+ *   1. Folders & Files (11 monorepo zones, symbols, imports, decorators, codeLayout, constitutionClauses)
  *   2. NestJS Modules (dependency graph, Tarjan SCC cycles, Lakos NCCD, forwardRefs)
  *   3. KEY AI Tools (FLOW_TOOLS registry: family, effectClass, riskTier, route, module)
  *   4. External & Internal Connectors (provider catalogs: authType, category, capabilities)
  *   5. Specialist Engines E01-E10 (CCA-REGISTRY.json capabilities & codePaths)
  *   6. Next.js UI Routes & API Routes (apps/web/src/app)
  *   7. Prisma Data Models (packages/db/prisma/schema.prisma with tenant businessId flag)
+ *   + Temporal Git Timeline (recent commits & commit SHA when .git is present)
  *
  * Usage:
  *   node scripts/architecture/compile-spatial-topology.mjs            # write manifest
@@ -22,6 +23,7 @@
  *   node scripts/architecture/compile-spatial-topology.mjs --out path # custom output
  */
 
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, posix, relative, resolve, sep } from 'node:path';
@@ -59,10 +61,6 @@ const ALLOWED_EXTENSIONS = new Set([
   '.sh',
 ]);
 
-/**
- * Curated spatial roots present in BOTH local dev checkouts and the Docker
- * `builder` context (see `.dockerignore`). Order is deterministic.
- */
 const SPATIAL_ZONES = [
   { zone: 'server', root: 'apps/server/src' },
   { zone: 'web-app', root: 'apps/web/src/app' },
@@ -112,21 +110,128 @@ function classifyFileRole(relPath) {
   return 'source';
 }
 
-function countLines(filePath) {
+function loadConstitutionalFileBindings(repoRoot) {
+  const bindings = new Map();
+  const regPath = resolve(
+    repoRoot,
+    'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json',
+  );
+  if (!existsSync(regPath)) return bindings;
   try {
-    const buf = readFileSync(filePath, 'utf8');
-    if (buf.length === 0) return 0;
-    let lines = 1;
-    for (let i = 0; i < buf.length; i++) {
-      if (buf.charCodeAt(i) === 10) lines++;
+    const raw = JSON.parse(readFileSync(regPath, 'utf8'));
+    const clauses = Array.isArray(raw.clauses)
+      ? raw.clauses
+      : Array.isArray(raw.entries)
+        ? raw.entries
+        : [];
+    for (const c of clauses) {
+      const ruleId = typeof c.ruleId === 'string' ? c.ruleId : null;
+      if (!ruleId) continue;
+      const paths = [
+        ...(Array.isArray(c.productionFiles) ? c.productionFiles : []),
+        ...(Array.isArray(c.proofSpecFiles) ? c.proofSpecFiles : []),
+      ];
+      for (const rawPath of paths) {
+        const norm = toPosix(String(rawPath).trim()).replace(/^\.\//, '');
+        if (!norm) continue;
+        let set = bindings.get(norm);
+        if (!set) {
+          set = new Set();
+          bindings.set(norm, set);
+        }
+        set.add(ruleId);
+      }
     }
-    return lines;
   } catch {
-    return 0;
+    // Graceful degradation if registry is unreadable
   }
+  return bindings;
 }
 
-function scanZoneFolders(repoRoot, zoneName, zoneRelRoot) {
+const CODE_OUTLINE_EXTS = new Set(['.ts', '.tsx', '.mjs', '.js', '.jsx', '.cjs', '.prisma']);
+
+function extractCodeOutline(rawContent, ext, role) {
+  const lines = rawContent.split(/\r?\n/);
+  const lineCount = rawContent.length === 0 ? 0 : lines.length;
+  if (!CODE_OUTLINE_EXTS.has(ext) || role === 'registry-json') {
+    return { lineCount };
+  }
+
+  const imports = [];
+  const runtimeSymbols = [];
+  const typeSymbols = [];
+  const decorators = [];
+  const previewLines = [];
+  const wantPreview = role !== 'test' && role !== 'sql-migration';
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    const lineNo = i + 1;
+
+    if (imports.length < 8) {
+      const impMatch = trimmed.match(/^import\s+[\s\S]*?from\s+['"]([^'"]+)['"]/);
+      if (impMatch) {
+        imports.push(impMatch[1]);
+      }
+    }
+
+    if (decorators.length < 8) {
+      const decMatch = trimmed.match(/^@(Controller|Injectable|UseGuards|Get|Post|Patch|Put|Delete|Module)\s*\(([^)]*)\)/);
+      if (decMatch) {
+        const arg = decMatch[2].trim().slice(0, 48);
+        decorators.push(`@${decMatch[1]}(${arg})`);
+      }
+    }
+
+    if (runtimeSymbols.length < 14) {
+      const cls = trimmed.match(/^(?:export\s+)?(?:default\s+)?(?:abstract\s+)?class\s+([A-Za-z_][A-Za-z0-9_]*)/);
+      const fn = trimmed.match(/^(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)/);
+      const mdl = ext === '.prisma' ? trimmed.match(/^model\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{/) : null;
+      if (cls) runtimeSymbols.push({ kind: 'class', name: cls[1], line: lineNo });
+      else if (fn) runtimeSymbols.push({ kind: 'function', name: fn[1], line: lineNo });
+      else if (mdl) runtimeSymbols.push({ kind: 'model', name: mdl[1], line: lineNo });
+    }
+
+    if (typeSymbols.length < 6) {
+      const iface = trimmed.match(/^export\s+interface\s+([A-Za-z_][A-Za-z0-9_]*)/);
+      const typ = trimmed.match(/^export\s+type\s+([A-Za-z_][A-Za-z0-9_]*)/);
+      const cst = trimmed.match(/^export\s+const\s+([A-Z][A-Z0-9_]{2,}|[a-z][A-Za-z0-9_]*)\s*(?::|=)/);
+      if (iface) typeSymbols.push({ kind: 'interface', name: iface[1], line: lineNo });
+      else if (typ) typeSymbols.push({ kind: 'type', name: typ[1], line: lineNo });
+      else if (cst) typeSymbols.push({ kind: 'const', name: cst[1], line: lineNo });
+    }
+
+    if (wantPreview && previewLines.length < 10) {
+      const isStructuralLine =
+        trimmed.startsWith('export ') ||
+        trimmed.startsWith('@Controller(') ||
+        trimmed.startsWith('@UseGuards(') ||
+        trimmed.startsWith('@Get(') ||
+        trimmed.startsWith('@Post(') ||
+        trimmed.startsWith('@Patch(') ||
+        trimmed.startsWith('@Delete(') ||
+        trimmed.startsWith('class ') ||
+        trimmed.startsWith('function ') ||
+        trimmed.startsWith('async ') ||
+        (ext === '.prisma' && trimmed.startsWith('model '));
+      if (isStructuralLine) {
+        const clipped = line.length > 100 ? `${line.slice(0, 97)}...` : line;
+        previewLines.push(`${String(lineNo).padStart(4, ' ')} | ${clipped}`);
+      }
+    }
+  }
+
+  const symbols = [...runtimeSymbols, ...typeSymbols].slice(0, 16);
+  const result = { lineCount };
+  if (imports.length > 0) result.imports = imports;
+  if (symbols.length > 0) result.symbols = symbols;
+  if (decorators.length > 0) result.decorators = decorators;
+  if (previewLines.length > 0) result.codeLayout = previewLines.join('\n');
+  return result;
+}
+
+function scanZoneFolders(repoRoot, zoneName, zoneRelRoot, constitutionBindings) {
   const absRoot = resolve(repoRoot, zoneRelRoot);
   if (!existsSync(absRoot)) return [];
 
@@ -159,15 +264,35 @@ function scanZoneFolders(repoRoot, zoneName, zoneRelRoot) {
         const fileRel = toPosix(relative(repoRoot, fileAbs));
         if (fileRel === DEFAULT_OUT_REL) continue;
 
-        const lines = ext === '.json' ? 0 : countLines(fileAbs);
-        directLines += lines;
-        files.push({
+        const role = classifyFileRole(fileRel);
+        let outline = { lineCount: 0 };
+        if (ext !== '.json') {
+          try {
+            const raw = readFileSync(fileAbs, 'utf8');
+            outline = extractCodeOutline(raw, ext, role);
+          } catch {
+            outline = { lineCount: 0 };
+          }
+        }
+        directLines += outline.lineCount;
+
+        const clausesSet = constitutionBindings.get(fileRel);
+        const fileEntry = {
           name: entry.name,
           path: fileRel,
           ext,
-          lines,
-          role: classifyFileRole(fileRel),
-        });
+          lines: outline.lineCount,
+          role,
+        };
+        if (outline.imports) fileEntry.imports = outline.imports;
+        if (outline.symbols) fileEntry.symbols = outline.symbols;
+        if (outline.decorators) fileEntry.decorators = outline.decorators;
+        if (outline.codeLayout) fileEntry.codeLayout = outline.codeLayout;
+        if (clausesSet && clausesSet.size > 0) {
+          fileEntry.constitutionClauses = Array.from(clausesSet).sort().slice(0, 12);
+        }
+
+        files.push(fileEntry);
       }
     }
 
@@ -517,6 +642,45 @@ function extractSpecialistEngines(repoRoot) {
     .sort((a, b) => a.ccaId.localeCompare(b.ccaId));
 }
 
+function extractTemporalTimeline(repoRoot) {
+  const fallbackSha = (process.env.GIT_COMMIT ?? '').trim() || 'unknown';
+  try {
+    const headCommitSha = execFileSync('git', ['rev-parse', '--short=10', 'HEAD'], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    const rawLog = execFileSync(
+      'git',
+      ['log', '-n', '15', '--format=%H%x1f%aI%x1f%s'],
+      {
+        cwd: repoRoot,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      },
+    ).trim();
+    const recentCommits = rawLog
+      ? rawLog.split(/\r?\n/).map((line) => {
+          const [sha, dateIso, subject] = line.split('\x1f');
+          return {
+            sha: (sha ?? '').slice(0, 10),
+            dateIso: dateIso ?? '',
+            subject: (subject ?? '').slice(0, 140),
+          };
+        })
+      : [];
+    return {
+      headCommitSha: headCommitSha || fallbackSha,
+      recentCommits,
+    };
+  } catch {
+    return {
+      headCommitSha: fallbackSha,
+      recentCommits: [],
+    };
+  }
+}
+
 function buildModuleEntries(repoRoot) {
   const modulesRoot = resolve(repoRoot, 'apps/server/src/modules');
   if (!existsSync(modulesRoot)) {
@@ -573,9 +737,10 @@ function buildModuleEntries(repoRoot) {
 }
 
 export function compileSpatialTopology(repoRoot = DEFAULT_REPO_ROOT) {
+  const constitutionBindings = loadConstitutionalFileBindings(repoRoot);
   const folders = [];
   for (const { zone, root } of SPATIAL_ZONES) {
-    folders.push(...scanZoneFolders(repoRoot, zone, root));
+    folders.push(...scanZoneFolders(repoRoot, zone, root, constitutionBindings));
   }
   folders.sort((a, b) => a.path.localeCompare(b.path));
 
@@ -586,6 +751,7 @@ export function compileSpatialTopology(repoRoot = DEFAULT_REPO_ROOT) {
   const keyTools = extractKeyTools(repoRoot, knownModules);
   const connectors = extractConnectors(repoRoot, knownModules);
   const engines = extractSpecialistEngines(repoRoot);
+  const temporal = extractTemporalTimeline(repoRoot);
 
   let totalFiles = 0;
   let totalLines = 0;
@@ -625,8 +791,11 @@ export function compileSpatialTopology(repoRoot = DEFAULT_REPO_ROOT) {
     webRoutes,
     prismaModels,
     folders,
+    temporal,
   };
 
+  // Structural fingerprint intentionally excludes volatile git timeline so Docker builds
+  // (where .git is ignored) and --check runs stay 100% deterministic.
   const fingerprintInput = JSON.stringify({
     schema: body.schema,
     summary: body.summary,

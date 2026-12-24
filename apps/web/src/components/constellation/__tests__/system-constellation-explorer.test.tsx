@@ -172,6 +172,8 @@ function buildFixtureManifest(): SpatialTopologyManifest {
             ext: ".ts",
             lines: 80,
             role: "source",
+            symbols: [{ kind: "function", name: "bootstrap", line: 12 }],
+            codeLayout: "  12 | async function bootstrap() {",
           },
         ],
       },
@@ -191,6 +193,11 @@ function buildFixtureManifest(): SpatialTopologyManifest {
             ext: ".ts",
             lines: 180,
             role: "service",
+            imports: ["@nestjs/common"],
+            symbols: [{ kind: "class", name: "CrmService", line: 10 }],
+            decorators: ["@Injectable()"],
+            constitutionClauses: ["RULE-D-101"],
+            codeLayout: "  10 | export class CrmService {",
           },
           {
             name: "crm.controller.ts",
@@ -221,6 +228,16 @@ function buildFixtureManifest(): SpatialTopologyManifest {
         ],
       },
     ],
+    temporal: {
+      headCommitSha: "5ba59b31ee",
+      recentCommits: [
+        {
+          sha: "5ba59b31ee",
+          dateIso: "2026-12-24T14:50:00Z",
+          subject: "feat(constellation): 3D omnidirectional atlas",
+        },
+      ],
+    },
   };
   return {
     ...base,
@@ -228,8 +245,8 @@ function buildFixtureManifest(): SpatialTopologyManifest {
   };
 }
 
-describe("SPATIAL-02: SystemConstellationExplorer UI", () => {
-  it("renders all 7 spatial layers, omnidirectional canvas, and search across connectors and tools", () => {
+describe("SPATIAL-02B: 3D SystemConstellationExplorer UI", () => {
+  it("renders 3D constellation, orbits camera, searches connectors, and runs SYNTH-01 synthesis", () => {
     const manifest = buildFixtureManifest();
     render(<SystemConstellationExplorer manifest={manifest} />);
 
@@ -237,6 +254,10 @@ describe("SPATIAL-02: SystemConstellationExplorer UI", () => {
     expect(
       screen.getByRole("img", { name: /Omnidirectional constellation centered on key-cortex/i }),
     ).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Orbit 3D right" }));
+    fireEvent.click(screen.getByRole("button", { name: /Run SYNTH-01 Context Synthesis/i }));
+    expect(screen.getByText("SYNTH-01 Replicable Context Dossier")).toBeTruthy();
 
     const searchInput = screen.getByLabelText(
       /Search constellation nodes, tools, connectors, files, and models/i,
@@ -254,22 +275,19 @@ describe("SPATIAL-02: SystemConstellationExplorer UI", () => {
     ).toBeTruthy();
   });
 
-  it("supports switching omnidirectional traversal direction and browsing folders & files", () => {
+  it("drills down to a single file to display Code & Symbol Layout, clauses, and Temporal Pulse", () => {
     const manifest = buildFixtureManifest();
     render(<SystemConstellationExplorer manifest={manifest} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Incoming" }));
-    fireEvent.click(screen.getByRole("button", { name: "Outgoing" }));
-    fireEvent.click(screen.getByRole("button", { name: "Omnidirectional" }));
-
     fireEvent.click(screen.getByRole("button", { name: /Folders & Files/i }));
     expect(screen.getByText(/Monorepo Spatial Folder & File Tree/i)).toBeTruthy();
-    expect(screen.getByText("main.ts")).toBeTruthy();
 
-    const focusBtn = screen.getByRole("button", { name: "Focus Star" });
-    fireEvent.click(focusBtn);
-    expect(
-      screen.getByRole("img", { name: /Omnidirectional constellation centered on crm/i }),
-    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /main\.ts/i }));
+    const drawer = screen.getByLabelText(/Code layout inspector for main\.ts/i);
+    expect(within(drawer).getByText("bootstrap")).toBeTruthy();
+    expect(within(drawer).getByText(/async function bootstrap/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Temporal Pulse/i }));
+    expect(screen.getByText(/feat\(constellation\): 3D omnidirectional atlas/i)).toBeTruthy();
   });
 });

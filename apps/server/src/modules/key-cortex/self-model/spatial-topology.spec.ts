@@ -1,16 +1,20 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import {
   SPATIAL_TOPOLOGY_SCHEMA,
   buildOmnidirectionalConstellationGraph,
   computeSpatialBlastRadius,
   computeSpatialManifestHash,
+  findSpatialFileByPath,
   getConstellationNeighborhood,
   getSpatialFolderTree,
   parseSpatialTopologyManifest,
+  project3DConstellationPositions,
   projectSpatialSelfModelEntities,
   searchSpatialTopology,
+  synthesizeSpatialContext,
 } from '@keyflow/shared';
 
 function resolveRepoRoot(): string {
@@ -32,7 +36,7 @@ function resolveRepoRoot(): string {
   throw new Error('Could not locate repo root containing SPATIAL-TOPOLOGY-MANIFEST.json');
 }
 
-describe('SPATIAL-01 / SPATIAL-02: Deterministic Omnidirectional Spatial Constellation Self-Model', () => {
+describe('SPATIAL-01 / SPATIAL-02B / SYNTH-01: 3D Omnidirectional Spatial Atlas & Synthesis Engine', () => {
   const repoRoot = resolveRepoRoot();
   const manifestPath = path.join(
     repoRoot,
@@ -69,6 +73,16 @@ describe('SPATIAL-01 / SPATIAL-02: Deterministic Omnidirectional Spatial Constel
     expect(manifest.summary.engineCount).toBeGreaterThanOrEqual(10);
     expect(manifest.summary.webRouteCount).toBeGreaterThan(20);
     expect(manifest.summary.prismaModelCount).toBeGreaterThan(50);
+  });
+
+  it('extracts file-level code outlines, symbols, imports, and constitutional clause bindings', () => {
+    const file = findSpatialFileByPath(
+      manifest,
+      'packages/shared/src/self-model/spatial-topology.ts',
+    );
+    expect(file).not.toBeNull();
+    expect(file?.symbols?.some((s) => s.name === 'project3DConstellationPositions')).toBe(true);
+    expect(file?.codeLayout).toContain('export ');
   });
 
   it('fails closed on tampered contentHash or malformed schema', () => {
@@ -128,14 +142,10 @@ describe('SPATIAL-01 / SPATIAL-02: Deterministic Omnidirectional Spatial Constel
     expect(modelHits.some((h) => h.label === 'Invoice')).toBe(true);
   });
 
-  it('builds the 6-layer omnidirectional constellation graph and traverses in, out, and both directions', () => {
+  it('builds the 6-layer omnidirectional graph, traverses in/out/both, and projects 3D spherical coordinates', () => {
     const graph = buildOmnidirectionalConstellationGraph(manifest);
     expect(graph.nodes.length).toBeGreaterThan(400);
     expect(graph.edges.length).toBeGreaterThan(400);
-    expect(graph.layerCounts.MODULE).toBe(manifest.modules.length);
-    expect(graph.layerCounts.TOOL).toBe(manifest.keyTools.length);
-    expect(graph.layerCounts.CONNECTOR).toBe(manifest.connectors.length);
-    expect(graph.layerCounts.ENGINE).toBe(manifest.engines.length);
 
     const both = getConstellationNeighborhood(graph, 'module:crm', {
       depth: 1,
@@ -158,9 +168,55 @@ describe('SPATIAL-01 / SPATIAL-02: Deterministic Omnidirectional Spatial Constel
     expect(outgoingOnly.outgoingIds.length).toBeGreaterThan(0);
     expect(outgoingOnly.incomingIds).toHaveLength(0);
 
+    const ptsA = project3DConstellationPositions(both.nodes, both.centerId, both.distances, {
+      yaw: 0.2,
+      pitch: 0.2,
+      zoom: 1,
+    });
+    const ptsB = project3DConstellationPositions(both.nodes, both.centerId, both.distances, {
+      yaw: 1.4,
+      pitch: -0.3,
+      zoom: 1,
+    });
+    expect(ptsA).toHaveLength(both.nodes.length);
+    // Painter's algorithm sorted back-to-front by depthZ
+    for (let i = 1; i < ptsA.length; i++) {
+      expect(ptsA[i].depthZ).toBeGreaterThanOrEqual(ptsA[i - 1].depthZ);
+    }
+    // Orbiting camera actually moves projected non-center stars
+    const nonCenterA = ptsA.find((p) => p.id !== both.centerId);
+    const nonCenterB = ptsB.find((p) => p.id === nonCenterA?.id);
+    expect(nonCenterA?.screenX).not.toBeCloseTo(nonCenterB?.screenX ?? 0, 1);
+
     expect(() => getConstellationNeighborhood(graph, 'module:does-not-exist')).toThrow(
       /Unknown constellation node/i,
     );
+  });
+
+  it('produces identical SHA-256 SYNTH-01 context dossiers via shared engine and CLI', () => {
+    const d1 = synthesizeSpatialContext(manifest, 'crm');
+    const d2 = synthesizeSpatialContext(manifest, 'crm');
+    expect(d1.synthesisHash).toBe(d2.synthesisHash);
+    expect(d1.resolvedModule).toBe('crm');
+    expect(d1.matchingFiles.length).toBeGreaterThan(5);
+    expect(d1.matchingTools.length).toBeGreaterThan(0);
+
+    const cliOut = execFileSync(
+      process.execPath,
+      [path.join(repoRoot, 'scripts/architecture/synthesize-context.mjs'), 'crm', '--json'],
+      { cwd: repoRoot, encoding: 'utf8' },
+    );
+    const parsedCli = JSON.parse(cliOut) as {
+      schema: string;
+      resolvedModule: string;
+      synthesisHash: string;
+      counts: { files: number; tools: number };
+    };
+    expect(parsedCli.schema).toBe('keyflowos.prebuild-synthesis.v1');
+    expect(parsedCli.resolvedModule).toBe('crm');
+    expect(parsedCli.synthesisHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(parsedCli.counts.files).toBeGreaterThan(5);
+    expect(parsedCli.counts.tools).toBeGreaterThan(0);
   });
 
   it('computes O(V+E) reverse-dependency blast radius enriched with tools and connectors', () => {

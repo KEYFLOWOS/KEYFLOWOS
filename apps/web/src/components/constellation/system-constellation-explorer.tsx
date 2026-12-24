@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -9,6 +9,9 @@ import {
   Boxes,
   ChevronDown,
   ChevronRight,
+  Clock,
+  Code2,
+  Compass,
   Cpu,
   Database,
   FileCode2,
@@ -19,21 +22,27 @@ import {
   Layers,
   Network,
   Plug,
+  RotateCcw,
   Search,
+  ShieldCheck,
   Sparkles,
   Wrench,
+  X,
   ZoomIn,
   ZoomOut,
-  RotateCcw,
 } from "lucide-react";
 import {
   buildOmnidirectionalConstellationGraph,
   computeSpatialBlastRadius,
+  findSpatialFileByPath,
   getConstellationNeighborhood,
   getSpatialFolderTree,
+  listSpatialFilesUnderPath,
+  project3DConstellationPositions,
   searchSpatialTopology,
-  type ConstellationNode,
+  synthesizeSpatialContext,
   type ConstellationNodeLayer,
+  type SpatialFileEntry,
   type SpatialTopologyManifest,
   type SpatialTreeNode,
   type TraversalDirection,
@@ -98,16 +107,163 @@ function shortLabel(text: string, maxLen = 22): string {
   return text.length <= maxLen ? text : `${text.slice(0, maxLen - 1)}…`;
 }
 
+function FileCodeLayoutDrawer({
+  file,
+  onClose,
+  onFocusModule,
+}: {
+  file: SpatialFileEntry;
+  onClose: () => void;
+  onFocusModule?: (moduleName: string) => void;
+}) {
+  const modMatch = file.path.match(/^apps\/server\/src\/modules\/([^/]+)\//);
+
+  return (
+    <section
+      aria-label={`Code layout inspector for ${file.name}`}
+      className="rounded-2xl border border-primary/40 bg-slate-950/95 p-4 space-y-3 shadow-2xl"
+    >
+      <div className="flex items-start justify-between gap-2 border-b border-border/50 pb-2.5">
+        <div className="min-w-0 space-y-0.5">
+          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-primary">
+            <Code2 className="h-3.5 w-3.5" />
+            <span>File Code &amp; Symbol Layout</span>
+            <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">{file.role}</span>
+            <span className="text-muted-foreground">{file.lines} lines</span>
+          </div>
+          <h3 className="text-sm font-bold text-foreground break-all">{file.name}</h3>
+          <div className="font-mono text-[11px] text-sky-300/90 break-all">{file.path}</div>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {modMatch && onFocusModule && (
+            <button
+              type="button"
+              onClick={() => onFocusModule(modMatch[1])}
+              className="rounded-lg border border-sky-500/40 bg-sky-500/10 px-2 py-1 text-[11px] text-sky-300 hover:bg-sky-500/20"
+            >
+              Focus 3D Star
+            </button>
+          )}
+          <button
+            type="button"
+            aria-label="Close file code inspector"
+            onClick={onClose}
+            className="rounded-lg border border-border/60 p-1 hover:bg-slate-800"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Constitutional Clauses Bound to This File */}
+      {file.constitutionClauses && file.constitutionClauses.length > 0 && (
+        <div className="space-y-1">
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Enforced / Proven Constitutional Clauses ({file.constitutionClauses.length})
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {file.constitutionClauses.map((clause) => (
+              <span
+                key={clause}
+                className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300"
+              >
+                {clause}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Decorators / Routes */}
+      {file.decorators && file.decorators.length > 0 && (
+        <div className="space-y-1">
+          <div className="text-[11px] font-semibold text-amber-300">Decorators &amp; Guards</div>
+          <div className="flex flex-wrap gap-1">
+            {file.decorators.map((dec, idx) => (
+              <code
+                key={`${dec}-${idx}`}
+                className="rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-200"
+              >
+                {dec}
+              </code>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Exported Symbols */}
+      {file.symbols && file.symbols.length > 0 && (
+        <div className="space-y-1">
+          <div className="text-[11px] font-semibold text-violet-300">
+            Exported Symbols ({file.symbols.length})
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+            {file.symbols.map((sym) => (
+              <div
+                key={`${sym.kind}-${sym.name}-${sym.line}`}
+                className="flex items-center justify-between gap-2 rounded-lg border border-border/50 bg-slate-900/70 px-2 py-1 text-[11px]"
+              >
+                <span className="font-mono truncate">
+                  <span className="text-violet-300">{sym.kind}</span>{" "}
+                  <span className="text-foreground font-semibold">{sym.name}</span>
+                </span>
+                <span className="text-[10px] text-muted-foreground tabular-nums">L{sym.line}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Imports */}
+      {file.imports && file.imports.length > 0 && (
+        <div className="space-y-1">
+          <div className="text-[11px] font-semibold text-sky-300">
+            Imports ({file.imports.length})
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {file.imports.map((imp) => (
+              <code
+                key={imp}
+                className="rounded bg-slate-900 border border-border/50 px-1.5 py-0.5 text-[10px] text-slate-300"
+              >
+                {imp}
+              </code>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Structured Code Layout Preview */}
+      <div className="space-y-1">
+        <div className="text-[11px] font-semibold text-foreground">Code Structure Layout</div>
+        {file.codeLayout ? (
+          <pre className="overflow-x-auto rounded-xl border border-border/60 bg-black/70 p-3 font-mono text-[11px] leading-relaxed text-slate-200 max-h-60">
+            {file.codeLayout}
+          </pre>
+        ) : (
+          <p className="text-xs text-muted-foreground">
+            Compiled metadata entry ({file.ext}, {file.lines} lines). No structural declarations
+            extracted.
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function FolderTreeBranch({
   node,
   expanded,
   onToggle,
   onSelectModule,
+  onSelectFile,
 }: {
   node: SpatialTreeNode;
   expanded: Set<string>;
   onToggle: (path: string) => void;
   onSelectModule: (moduleName: string) => void;
+  onSelectFile: (file: SpatialFileEntry) => void;
 }) {
   const isOpen = expanded.has(node.path);
   const modMatch = node.path.match(/^apps\/server\/src\/modules\/([^/]+)$/);
@@ -154,18 +310,26 @@ function FolderTreeBranch({
               expanded={expanded}
               onToggle={onToggle}
               onSelectModule={onSelectModule}
+              onSelectFile={onSelectFile}
             />
           ))}
           {node.files.map((file) => (
-            <div
+            <button
               key={file.path}
-              className="flex items-center justify-between gap-2 pl-6 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
+              type="button"
+              onClick={() => onSelectFile(file)}
+              className="w-full flex items-center justify-between gap-2 pl-6 pr-2 py-1 rounded-md text-left text-[11px] text-muted-foreground hover:text-foreground hover:bg-slate-800/70 transition-colors"
             >
               <span className="inline-flex items-center gap-1.5 font-mono truncate">
-                <FileCode2 className="h-3 w-3 shrink-0 text-slate-400" />
+                <FileCode2 className="h-3 w-3 shrink-0 text-sky-400/80" />
                 <span className="truncate">{file.name}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 shrink-0">
+                {file.constitutionClauses && file.constitutionClauses.length > 0 && (
+                  <span className="rounded px-1 bg-emerald-500/15 text-[9px] text-emerald-300">
+                    {file.constitutionClauses.length} rules
+                  </span>
+                )}
                 <span className="rounded px-1.5 py-0.2 bg-slate-800/80 text-[10px] text-slate-300">
                   {file.role}
                 </span>
@@ -173,7 +337,7 @@ function FolderTreeBranch({
                   <span className="text-[10px] tabular-nums">{file.lines}L</span>
                 )}
               </span>
-            </div>
+            </button>
           ))}
         </div>
       )}
@@ -190,11 +354,17 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
     return graph.nodes[0]?.id ?? "";
   }, [graph]);
 
-  const [activeTab, setActiveTab] = useState<"constellation" | "files">("constellation");
+  const [activeTab, setActiveTab] = useState<"constellation" | "files" | "temporal">(
+    "constellation",
+  );
   const [selectedId, setSelectedId] = useState<string>(defaultCenterId);
+  const [selectedFile, setSelectedFile] = useState<SpatialFileEntry | null>(null);
+  const [showSynthesis, setShowSynthesis] = useState<boolean>(false);
   const [direction, setDirection] = useState<TraversalDirection>("both");
   const [depth, setDepth] = useState<number>(1);
   const [zoom, setZoom] = useState<number>(1);
+  const [yaw, setYaw] = useState<number>(0.35);
+  const [pitch, setPitch] = useState<number>(0.22);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [enabledLayers, setEnabledLayers] = useState<Set<ConstellationNodeLayer>>(
     () => new Set(ALL_LAYERS),
@@ -202,6 +372,12 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
     () => new Set(["apps/server/src", "apps/server/src/modules", "apps/web/src/app"]),
   );
+
+  const dragRef = useRef<{ active: boolean; x: number; y: number }>({
+    active: false,
+    x: 0,
+    y: 0,
+  });
 
   const toggleLayer = (layer: ConstellationNodeLayer) => {
     setEnabledLayers((prev) => {
@@ -254,43 +430,21 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
     );
   }, [neighborhood, visibleNodeSet]);
 
-  // Deterministic omnidirectional radial layout:
-  // Center star at (440, 310), hop-1 nodes on orbital rings grouped by layer, hop-2/3 on outer ring.
-  const layout = useMemo(() => {
-    const cx = 440;
-    const cy = 310;
-    const positions = new Map<string, { x: number; y: number }>();
-    if (!neighborhood) return { cx, cy, positions };
-
-    positions.set(neighborhood.centerId, { x: cx, y: cy });
-
-    const ring1 = visibleNodes.filter(
-      (n) => n.id !== neighborhood.centerId && (neighborhood.distances[n.id] ?? 1) === 1,
+  // True 3D spherical omnidirectional perspective projection
+  const projected3D = useMemo(() => {
+    if (!neighborhood) return [];
+    return project3DConstellationPositions(
+      visibleNodes,
+      neighborhood.centerId,
+      neighborhood.distances,
+      { yaw, pitch, zoom, width: 880, height: 620 },
     );
-    const ring2 = visibleNodes.filter(
-      (n) => n.id !== neighborhood.centerId && (neighborhood.distances[n.id] ?? 2) >= 2,
-    );
+  }, [neighborhood, visibleNodes, yaw, pitch, zoom]);
 
-    const placeRing = (items: ConstellationNode[], radius: number, angleOffset: number) => {
-      const sorted = [...items].sort(
-        (a, b) => a.layer.localeCompare(b.layer) || b.degree - a.degree || a.id.localeCompare(b.id),
-      );
-      const count = sorted.length;
-      if (count === 0) return;
-      for (let i = 0; i < count; i++) {
-        const angle = angleOffset + (2 * Math.PI * i) / count;
-        positions.set(sorted[i].id, {
-          x: cx + Math.cos(angle) * radius,
-          y: cy + Math.sin(angle) * radius,
-        });
-      }
-    };
-
-    placeRing(ring1, 175, -Math.PI / 2);
-    placeRing(ring2, 265, -Math.PI / 2 + 0.25);
-
-    return { cx, cy, positions };
-  }, [neighborhood, visibleNodes]);
+  const pointById = useMemo(
+    () => new Map(projected3D.map((p) => [p.id, p])),
+    [projected3D],
+  );
 
   const selectedNode = selectedId ? graph.nodeById[selectedId] ?? null : null;
 
@@ -303,19 +457,48 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
     }
   }, [manifest, selectedNode]);
 
+  const selectedModuleFiles = useMemo(() => {
+    if (!selectedNode) return [];
+    if (selectedNode.layer === "MODULE") {
+      return listSpatialFilesUnderPath(manifest, selectedNode.sourcePath, 30);
+    }
+    const single = findSpatialFileByPath(manifest, selectedNode.sourcePath);
+    return single ? [single] : [];
+  }, [manifest, selectedNode]);
+
+  const synthesisDossier = useMemo(() => {
+    if (!showSynthesis || !selectedNode) return null;
+    try {
+      return synthesizeSpatialContext(manifest, selectedNode.label);
+    } catch {
+      return null;
+    }
+  }, [manifest, selectedNode, showSynthesis]);
+
   const folderRoots = useMemo(
     () => getSpatialFolderTree(manifest, { maxDepth: 4, includeFiles: true }),
     [manifest],
   );
 
   const handleSearchPick = (hitKey: string, hitPath: string, hitKind: string) => {
+    if (hitKind === "FILE") {
+      const f = findSpatialFileByPath(manifest, hitPath);
+      if (f) {
+        setSelectedFile(f);
+        const modMatch = hitPath.match(/apps\/server\/src\/modules\/([^/]+)/);
+        if (modMatch && graph.nodeById[`module:${modMatch[1]}`]) {
+          setSelectedId(`module:${modMatch[1]}`);
+        }
+        setSearchQuery("");
+        return;
+      }
+    }
     if (graph.nodeById[hitKey]) {
       setSelectedId(hitKey);
       setActiveTab("constellation");
       setSearchQuery("");
       return;
     }
-    // Map a file/folder inside apps/server/src/modules/<mod> directly to its module star!
     const m = hitPath.match(/apps\/server\/src\/modules\/([^/]+)/);
     if (m && graph.nodeById[`module:${m[1]}`]) {
       setSelectedId(`module:${m[1]}`);
@@ -323,7 +506,7 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
       setSearchQuery("");
       return;
     }
-    if (hitKind === "FOLDER" || hitKind === "FILE") {
+    if (hitKind === "FOLDER") {
       const parts = hitPath.split("/");
       const nextExpanded = new Set(expandedFolders);
       let acc = "";
@@ -343,14 +526,18 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
         <div>
           <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-primary">
             <Network className="h-4 w-4" />
-            <span>KEY-GENESIS-001 · SPATIAL-01 / SPATIAL-02</span>
+            <span>KEY-GENESIS-001 · 3D LIVING ATLAS (SPATIAL-02B + SYNTH-01)</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight">
             Omnidirectional System Constellation
           </h1>
           <p className="text-sm text-muted-foreground">
-            Live deterministic map of every folder, file, NestJS module, KEY AI tool, external &amp;
-            internal connector, specialist engine, UI route, and Prisma model — SHA-256{" "}
+            3D multi-bidirectional map of every folder, file, NestJS module, KEY AI tool,
+            connector, specialist engine, UI route, and Prisma model — HEAD{" "}
+            <code className="text-xs text-emerald-300">
+              {manifest.temporal?.headCommitSha ?? "compiled"}
+            </code>{" "}
+            · SHA-256{" "}
             <code className="text-xs text-primary">{manifest.contentHash.slice(0, 12)}</code>.
           </p>
         </div>
@@ -366,7 +553,7 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Constellation Graph
+            3D Constellation
           </button>
           <button
             type="button"
@@ -379,6 +566,18 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
           >
             <FolderOpen className="h-3.5 w-3.5" />
             Folders &amp; Files ({manifest.summary.fileCount.toLocaleString()})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("temporal")}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium border transition-colors ${
+              activeTab === "temporal"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-card/70 text-muted-foreground border-border hover:text-foreground"
+            }`}
+          >
+            <Clock className="h-3.5 w-3.5" />
+            Temporal Pulse ({manifest.temporal?.recentCommits.length ?? 0})
           </button>
           <Link
             href="/admin/evolution-studio"
@@ -456,7 +655,7 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
           aria-label="Search constellation nodes, tools, connectors, files, and models"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search any module, KEY tool, connector (e.g. whatsapp_business, stripe), UI route, Prisma model, or file…"
+          placeholder="Search any module, KEY tool, connector (e.g. whatsapp_business, stripe), UI route, Prisma model, or file to inspect code…"
           className="w-full rounded-xl border border-border bg-slate-950/70 pl-10 pr-4 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
         />
         {searchHits.length > 0 && (
@@ -487,11 +686,26 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
         )}
       </div>
 
+      {/* Active Click-to-Code File Layout Inspector */}
+      {selectedFile && (
+        <FileCodeLayoutDrawer
+          file={selectedFile}
+          onClose={() => setSelectedFile(null)}
+          onFocusModule={(modName) => {
+            const id = `module:${modName}`;
+            if (graph.nodeById[id]) {
+              setSelectedId(id);
+              setActiveTab("constellation");
+            }
+          }}
+        />
+      )}
+
       {activeTab === "constellation" ? (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-          {/* Left + Center: Constellation Canvas */}
+          {/* Left + Center: 3D Perspective Constellation Canvas */}
           <div className="xl:col-span-8 rounded-2xl border border-border/70 bg-slate-950/80 overflow-hidden flex flex-col">
-            {/* Layer Filter & Omnidirectional Controls */}
+            {/* Layer Filter & 3D Orbit / Omnidirectional Controls */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 px-4 py-3 bg-slate-900/50">
               <div className="flex flex-wrap items-center gap-1.5">
                 {ALL_LAYERS.map((layer) => {
@@ -517,7 +731,7 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                 })}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <div
                   role="group"
                   aria-label="Traversal direction"
@@ -557,6 +771,22 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                 <div className="inline-flex items-center gap-1">
                   <button
                     type="button"
+                    aria-label="Orbit 3D left"
+                    onClick={() => setYaw((v) => Number((v - 0.35).toFixed(2)))}
+                    className="rounded-lg border border-border/60 px-1.5 py-1 text-[10px] hover:bg-slate-800 inline-flex items-center gap-0.5"
+                  >
+                    <Compass className="h-3 w-3" /> 3D ⟲
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Orbit 3D right"
+                    onClick={() => setYaw((v) => Number((v + 0.35).toFixed(2)))}
+                    className="rounded-lg border border-border/60 px-1.5 py-1 text-[10px] hover:bg-slate-800"
+                  >
+                    3D ⟳
+                  </button>
+                  <button
+                    type="button"
                     aria-label="Zoom in"
                     onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))))}
                     className="rounded-lg border border-border/60 p-1 hover:bg-slate-800"
@@ -573,8 +803,12 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                   </button>
                   <button
                     type="button"
-                    aria-label="Reset zoom"
-                    onClick={() => setZoom(1)}
+                    aria-label="Reset 3D camera"
+                    onClick={() => {
+                      setZoom(1);
+                      setYaw(0.35);
+                      setPitch(0.22);
+                    }}
                     className="rounded-lg border border-border/60 p-1 hover:bg-slate-800"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
@@ -583,8 +817,33 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
               </div>
             </div>
 
-            {/* Interactive SVG Constellation Canvas */}
-            <div className="relative flex-1 min-h-[540px] bg-[radial-gradient(ellipse_at_center,_rgba(56,189,248,0.08)_0%,_rgba(2,6,23,0.98)_72%)] overflow-auto">
+            {/* Interactive 3D Drag-to-Orbit SVG Canvas */}
+            <div
+              className="relative flex-1 min-h-[540px] bg-[radial-gradient(ellipse_at_center,_rgba(56,189,248,0.10)_0%,_rgba(2,6,23,0.99)_74%)] overflow-hidden cursor-grab active:cursor-grabbing"
+              onPointerDown={(e) => {
+                dragRef.current = { active: true, x: e.clientX, y: e.clientY };
+              }}
+              onPointerMove={(e) => {
+                if (!dragRef.current.active) return;
+                const dx = e.clientX - dragRef.current.x;
+                const dy = e.clientY - dragRef.current.y;
+                dragRef.current = { active: true, x: e.clientX, y: e.clientY };
+                setYaw((prev) => prev + dx * 0.008);
+                setPitch((prev) => Math.max(-1.25, Math.min(1.25, prev + dy * 0.008)));
+              }}
+              onPointerUp={() => {
+                dragRef.current.active = false;
+              }}
+              onPointerLeave={() => {
+                dragRef.current.active = false;
+              }}
+            >
+              <div className="pointer-events-none absolute top-2.5 left-3.5 z-10 text-[10px] text-muted-foreground bg-slate-950/75 border border-border/50 rounded-full px-2.5 py-0.5">
+                Drag to orbit 3D · Yaw {(yaw * 57.3).toFixed(0)}° · Pitch{" "}
+                {(pitch * 57.3).toFixed(0)}° · {visibleNodes.length} stars · {visibleEdges.length}{" "}
+                edges
+              </div>
+
               <svg
                 role="img"
                 aria-label={`Omnidirectional constellation centered on ${selectedNode?.label ?? "system"}`}
@@ -616,106 +875,118 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                   </marker>
                 </defs>
 
-                <g
-                  transform={`translate(${layout.cx}, ${layout.cy}) scale(${zoom}) translate(${-layout.cx}, ${-layout.cy})`}
-                >
-                  {/* Orbital guide rings */}
-                  <circle
-                    cx={layout.cx}
-                    cy={layout.cy}
-                    r={175}
-                    fill="none"
-                    stroke="rgba(148,163,184,0.14)"
-                    strokeDasharray="4 6"
-                  />
-                  <circle
-                    cx={layout.cx}
-                    cy={layout.cy}
-                    r={265}
-                    fill="none"
-                    stroke="rgba(148,163,184,0.09)"
-                    strokeDasharray="3 8"
-                  />
+                {/* 3D Equatorial & Meridian Sphere Wireframes */}
+                <ellipse
+                  cx={440}
+                  cy={310}
+                  rx={195 * zoom}
+                  ry={Math.max(22, Math.abs(Math.sin(pitch)) * 195 * zoom)}
+                  fill="none"
+                  stroke="rgba(148,163,184,0.14)"
+                  strokeDasharray="4 6"
+                />
+                <circle
+                  cx={440}
+                  cy={310}
+                  r={195 * zoom}
+                  fill="none"
+                  stroke="rgba(56,189,248,0.12)"
+                  strokeDasharray="3 7"
+                />
+                <circle
+                  cx={440}
+                  cy={310}
+                  r={295 * zoom}
+                  fill="none"
+                  stroke="rgba(148,163,184,0.08)"
+                  strokeDasharray="2 9"
+                />
 
-                  {/* Edges */}
-                  {visibleEdges.map((edge) => {
-                    const p1 = layout.positions.get(edge.from);
-                    const p2 = layout.positions.get(edge.to);
-                    if (!p1 || !p2) return null;
-                    const isOutgoing = edge.from === selectedId;
-                    const isIncoming = edge.to === selectedId;
-                    const stroke = isOutgoing
-                      ? "rgba(52,211,153,0.72)"
-                      : isIncoming
-                        ? "rgba(56,189,248,0.72)"
-                        : "rgba(148,163,184,0.22)";
-                    return (
-                      <line
-                        key={edge.id}
-                        x1={p1.x}
-                        y1={p1.y}
-                        x2={p2.x}
-                        y2={p2.y}
-                        stroke={stroke}
-                        strokeWidth={isOutgoing || isIncoming ? 1.8 : 1}
-                        markerEnd={
-                          isOutgoing ? "url(#arrow-out)" : isIncoming ? "url(#arrow-in)" : undefined
-                        }
-                      />
-                    );
-                  })}
+                {/* Multi-Bidirectional Edges */}
+                {visibleEdges.map((edge) => {
+                  const p1 = pointById.get(edge.from);
+                  const p2 = pointById.get(edge.to);
+                  if (!p1 || !p2) return null;
+                  const isOutgoing = edge.from === selectedId;
+                  const isIncoming = edge.to === selectedId;
+                  const avgOpacity = Math.min(1, (p1.opacity + p2.opacity) / 2);
+                  const stroke = isOutgoing
+                    ? "rgba(52,211,153,0.78)"
+                    : isIncoming
+                      ? "rgba(56,189,248,0.78)"
+                      : "rgba(148,163,184,0.22)";
+                  return (
+                    <line
+                      key={edge.id}
+                      x1={p1.screenX}
+                      y1={p1.screenY}
+                      x2={p2.screenX}
+                      y2={p2.screenY}
+                      stroke={stroke}
+                      strokeOpacity={avgOpacity}
+                      strokeWidth={isOutgoing || isIncoming ? 1.8 : 1}
+                      markerEnd={
+                        isOutgoing ? "url(#arrow-out)" : isIncoming ? "url(#arrow-in)" : undefined
+                      }
+                    />
+                  );
+                })}
 
-                  {/* Nodes */}
-                  {visibleNodes.map((node) => {
-                    const pos = layout.positions.get(node.id);
-                    if (!pos) return null;
-                    const isCenter = node.id === selectedId;
-                    const meta = LAYER_META[node.layer];
-                    const r = isCenter ? 18 : node.layer === "MODULE" ? 10 : 8;
-                    return (
-                      <g
-                        key={node.id}
-                        transform={`translate(${pos.x}, ${pos.y})`}
-                        onClick={() => setSelectedId(node.id)}
-                        className="cursor-pointer"
-                      >
-                        {node.highlight === "cycle" && (
-                          <circle
-                            r={r + 5}
-                            fill="none"
-                            stroke="#f59e0b"
-                            strokeWidth={1.5}
-                            strokeDasharray="3 2"
-                          />
-                        )}
-                        {isCenter && (
-                          <circle
-                            r={r + 8}
-                            fill="none"
-                            stroke={meta.color}
-                            strokeOpacity={0.35}
-                            strokeWidth={3}
-                          />
-                        )}
+                {/* Depth-Sorted 3D Stars */}
+                {projected3D.map((pt) => {
+                  const node = graph.nodeById[pt.id];
+                  if (!node) return null;
+                  const isCenter = node.id === selectedId;
+                  const meta = LAYER_META[node.layer];
+                  const baseR = isCenter ? 18 : node.layer === "MODULE" ? 10 : 8;
+                  const r = Math.max(4, baseR * Math.min(1.35, Math.max(0.65, pt.scale)));
+                  return (
+                    <g
+                      key={node.id}
+                      transform={`translate(${pt.screenX.toFixed(1)}, ${pt.screenY.toFixed(1)})`}
+                      opacity={pt.opacity}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedId(node.id);
+                      }}
+                      className="cursor-pointer"
+                    >
+                      {node.highlight === "cycle" && (
                         <circle
-                          r={r}
-                          fill={meta.color}
-                          stroke={isCenter ? "#ffffff" : meta.stroke}
-                          strokeWidth={isCenter ? 2.5 : 1.5}
+                          r={r + 5}
+                          fill="none"
+                          stroke="#f59e0b"
+                          strokeWidth={1.5}
+                          strokeDasharray="3 2"
                         />
-                        <text
-                          y={r + 13}
-                          textAnchor="middle"
-                          fill={isCenter ? "#f8fafc" : "#cbd5e1"}
-                          fontSize={isCenter ? 12 : 10}
-                          fontWeight={isCenter ? 700 : 500}
-                        >
-                          {shortLabel(node.label, isCenter ? 28 : 18)}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </g>
+                      )}
+                      {isCenter && (
+                        <circle
+                          r={r + 8}
+                          fill="none"
+                          stroke={meta.color}
+                          strokeOpacity={0.35}
+                          strokeWidth={3}
+                        />
+                      )}
+                      <circle
+                        r={r}
+                        fill={meta.color}
+                        stroke={isCenter ? "#ffffff" : meta.stroke}
+                        strokeWidth={isCenter ? 2.5 : 1.5}
+                      />
+                      <text
+                        y={r + 13}
+                        textAnchor="middle"
+                        fill={isCenter ? "#f8fafc" : "#cbd5e1"}
+                        fontSize={isCenter ? 12 : Math.max(8, Math.round(10 * pt.scale))}
+                        fontWeight={isCenter ? 700 : 500}
+                      >
+                        {shortLabel(node.label, isCenter ? 28 : 18)}
+                      </text>
+                    </g>
+                  );
+                })}
               </svg>
 
               {/* Quick Hub Switcher */}
@@ -778,9 +1049,40 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                   <div className="font-mono text-[11px] text-sky-300/90 break-all">
                     {selectedNode.sourcePath}
                   </div>
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowSynthesis((s) => !s)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary hover:bg-primary/20"
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      {showSynthesis ? "Hide SYNTH-01 Dossier" : "Run SYNTH-01 Context Synthesis"}
+                    </button>
+                  </div>
                 </div>
 
-                {/* Blast Radius Card (for NestJS modules) */}
+                {/* SYNTH-01 Deterministic Synthesis Dossier */}
+                {synthesisDossier && (
+                  <div className="rounded-xl border border-primary/40 bg-slate-950/80 p-3 space-y-1.5 text-[11px]">
+                    <div className="flex items-center justify-between font-semibold text-primary">
+                      <span>SYNTH-01 Replicable Context Dossier</span>
+                      <code className="text-[10px]">
+                        sha256:{synthesisDossier.synthesisHash.slice(0, 10)}
+                      </code>
+                    </div>
+                    <div className="text-muted-foreground">
+                      {synthesisDossier.matchingFiles.length} files ·{" "}
+                      {synthesisDossier.matchingTools.length} tools ·{" "}
+                      {synthesisDossier.matchingConnectors.length} connectors ·{" "}
+                      {synthesisDossier.boundConstitutionClauses.length} constitutional clauses
+                    </div>
+                    <code className="block rounded bg-black/60 px-2 py-1 text-[10px] text-emerald-300 break-all">
+                      node scripts/architecture/synthesize-context.mjs {selectedNode.label}
+                    </code>
+                  </div>
+                )}
+
+                {/* Blast Radius Card */}
                 {blastRadius && (
                   <div className="rounded-xl border border-border/60 bg-slate-950/60 p-3 space-y-2">
                     <div className="flex items-center justify-between text-xs font-semibold">
@@ -809,6 +1111,31 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                         <div className="text-muted-foreground">forwardRef</div>
                         <div className="font-bold text-amber-300">{blastRadius.forwardRefs}</div>
                       </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Clickable Files Inside This Node -> Code Layout Viewer */}
+                {selectedModuleFiles.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                      <Code2 className="h-3.5 w-3.5 text-primary" />
+                      Click File to Inspect Code ({selectedModuleFiles.length})
+                    </div>
+                    <div className="max-h-40 overflow-y-auto space-y-1 pr-1">
+                      {selectedModuleFiles.map((file) => (
+                        <button
+                          key={file.path}
+                          type="button"
+                          onClick={() => setSelectedFile(file)}
+                          className="w-full flex items-center justify-between gap-2 rounded-lg border border-border/50 bg-slate-950/60 px-2.5 py-1.5 text-left text-[11px] hover:border-primary/50 hover:bg-slate-900 transition-colors"
+                        >
+                          <span className="font-mono truncate">{file.name}</span>
+                          <span className="text-[10px] text-muted-foreground shrink-0">
+                            {file.role} · {file.lines}L
+                          </span>
+                        </button>
+                      ))}
                     </div>
                   </div>
                 )}
@@ -885,12 +1212,12 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
               </>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Select any star in the constellation to inspect its omnidirectional relationships.
+                Select any star in the 3D constellation to inspect its omnidirectional relationships.
               </p>
             )}
           </aside>
         </div>
-      ) : (
+      ) : activeTab === "files" ? (
         /* Interactive Folders & Files Spatial Tree Tab */
         <div className="rounded-2xl border border-border/70 bg-slate-950/80 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
@@ -899,9 +1226,8 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                 Monorepo Spatial Folder &amp; File Tree ({manifest.summary.zoneCount} Zones)
               </h2>
               <p className="text-xs text-muted-foreground">
-                Every folder, file, line count, and architectural role compiled directly from the
-                codebase. Click <strong>Focus Star</strong> on any server module to jump into its
-                omnidirectional constellation.
+                Click any file to open its structured Code &amp; Symbol Layout Inspector, or click{" "}
+                <strong>Focus Star</strong> on any server module to jump into 3D space.
               </p>
             </div>
             <div className="text-xs text-muted-foreground">
@@ -919,6 +1245,7 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
                 node={root}
                 expanded={expandedFolders}
                 onToggle={toggleFolder}
+                onSelectFile={(file) => setSelectedFile(file)}
                 onSelectModule={(modName) => {
                   const id = `module:${modName}`;
                   if (graph.nodeById[id]) {
@@ -929,6 +1256,53 @@ export function SystemConstellationExplorer({ manifest }: SystemConstellationExp
               />
             ))}
           </div>
+        </div>
+      ) : (
+        /* Temporal Pulse Tab */
+        <div className="rounded-2xl border border-border/70 bg-slate-950/80 p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
+            <div>
+              <h2 className="text-sm font-semibold">
+                Temporal Commit Pulse &amp; Living Self-Representation Provenance
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Compiled automatically on every commit &amp; Docker build. Manifest SHA-256:{" "}
+                <code>{manifest.contentHash}</code>
+              </p>
+            </div>
+            <Link
+              href="/admin/cognition"
+              className="rounded-lg border border-border px-2.5 py-1 text-xs text-primary hover:bg-slate-800"
+            >
+              Open Bitemporal Snapshot Ledger →
+            </Link>
+          </div>
+          {manifest.temporal && manifest.temporal.recentCommits.length > 0 ? (
+            <div className="divide-y divide-border/40">
+              {manifest.temporal.recentCommits.map((commit) => (
+                <div
+                  key={`${commit.sha}-${commit.dateIso}`}
+                  className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <code className="rounded bg-primary/15 px-1.5 py-0.5 text-primary shrink-0">
+                      {commit.sha}
+                    </code>
+                    <span className="text-foreground truncate">{commit.subject}</span>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground shrink-0 tabular-nums">
+                    {commit.dateIso}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              Container runtime build anchored to commit{" "}
+              <code>{manifest.temporal?.headCommitSha ?? "unknown"}</code>. Full bitemporal snapshot
+              history is available in Cognition Centre.
+            </p>
+          )}
         </div>
       )}
     </div>

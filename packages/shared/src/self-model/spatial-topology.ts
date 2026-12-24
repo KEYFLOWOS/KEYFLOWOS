@@ -1,6 +1,7 @@
 /**
- * SPATIAL-01 / SPATIAL-02 (KEY-GENESIS-001) — Pure Deterministic Spatial Topology,
- * Omnidirectional Constellation Graph & Self-Model Projection Engine.
+ * SPATIAL-01 / SPATIAL-02B / SYNTH-01 (KEY-GENESIS-001) — Pure Deterministic
+ * 3D Omnidirectional Constellation Graph, Code-Outline Lookup, Context Synthesis
+ * & Self-Model Projection Engine.
  *
  * Browser + Node safe (zero Node stdlib imports, zero third-party deps, zero LLM calls).
  * Consumes `SPATIAL-TOPOLOGY-MANIFEST.json` produced by
@@ -31,12 +32,23 @@ export type SpatialFileRole =
   | 'test'
   | 'source';
 
+export interface SpatialFileSymbol {
+  kind: 'class' | 'function' | 'interface' | 'type' | 'const' | 'model';
+  name: string;
+  line: number;
+}
+
 export interface SpatialFileEntry {
   name: string;
   path: string;
   ext: string;
   lines: number;
   role: SpatialFileRole;
+  imports?: string[];
+  symbols?: SpatialFileSymbol[];
+  decorators?: string[];
+  codeLayout?: string;
+  constitutionClauses?: string[];
 }
 
 export interface SpatialFolderNode {
@@ -109,6 +121,17 @@ export interface SpatialEngineEntry {
   proofPaths: string[];
 }
 
+export interface SpatialTemporalCommit {
+  sha: string;
+  dateIso: string;
+  subject: string;
+}
+
+export interface SpatialTemporalProvenance {
+  headCommitSha: string;
+  recentCommits: SpatialTemporalCommit[];
+}
+
 export interface SpatialGraphMetrics {
   moduleCount: number;
   totalModuleEdges: number;
@@ -153,6 +176,7 @@ export interface SpatialTopologyManifest {
   webRoutes: SpatialWebRouteEntry[];
   prismaModels: SpatialPrismaModelEntry[];
   folders: SpatialFolderNode[];
+  temporal?: SpatialTemporalProvenance;
 }
 
 export interface SpatialTreeNode {
@@ -280,6 +304,31 @@ export interface ConstellationNeighborhood {
   distances: Record<string, number>;
 }
 
+export interface Projected3DPoint {
+  id: string;
+  screenX: number;
+  screenY: number;
+  depthZ: number;
+  scale: number;
+  opacity: number;
+}
+
+export interface SpatialSynthesisDossier {
+  schema: 'keyflowos.context-synthesis.v1';
+  target: string;
+  manifestHash: string;
+  synthesisHash: string;
+  resolvedModule: string | null;
+  blastRadius: SpatialBlastRadiusResult | null;
+  matchingFiles: SpatialFileEntry[];
+  matchingTools: SpatialKeyToolEntry[];
+  matchingConnectors: SpatialConnectorEntry[];
+  matchingEngines: SpatialEngineEntry[];
+  matchingRoutes: SpatialWebRouteEntry[];
+  matchingPrismaModels: SpatialPrismaModelEntry[];
+  boundConstitutionClauses: string[];
+}
+
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -366,6 +415,44 @@ function normalizePosixPath(input: string): string {
     .replace(/\\/g, '/')
     .replace(/^\/+/, '')
     .replace(/\/+$/, '');
+}
+
+/**
+ * Looks up a single compiled file entry (including its extracted code layout,
+ * symbols, imports, decorators, and constitutional clauses) by repo-relative path.
+ */
+export function findSpatialFileByPath(
+  manifest: SpatialTopologyManifest,
+  filePath: string,
+): SpatialFileEntry | null {
+  const norm = normalizePosixPath(filePath).replace(/:\d+$/, '');
+  for (const folder of manifest.folders) {
+    for (const file of folder.files) {
+      if (file.path === norm) return file;
+    }
+  }
+  return null;
+}
+
+/**
+ * Returns all files belonging to a given folder prefix (e.g. `apps/server/src/modules/crm`).
+ */
+export function listSpatialFilesUnderPath(
+  manifest: SpatialTopologyManifest,
+  folderPrefix: string,
+  limit = 60,
+): SpatialFileEntry[] {
+  const norm = normalizePosixPath(folderPrefix);
+  const out: SpatialFileEntry[] = [];
+  for (const folder of manifest.folders) {
+    if (folder.path === norm || folder.path.startsWith(`${norm}/`)) {
+      for (const f of folder.files) {
+        out.push(f);
+        if (out.length >= limit) return out;
+      }
+    }
+  }
+  return out;
 }
 
 /**
@@ -785,7 +872,6 @@ export function buildOmnidirectionalConstellationGraph(
     nodeById[to].degree += 1;
   };
 
-  // 1. NestJS Modules
   for (const mod of manifest.modules) {
     addNode({
       id: `module:${mod.name}`,
@@ -808,7 +894,6 @@ export function buildOmnidirectionalConstellationGraph(
     }
   }
 
-  // 2. Next.js UI Routes
   const routeByPath = new Map<string, string>();
   for (const route of manifest.webRoutes) {
     const id = `route:${route.kind}:${route.route}`;
@@ -824,7 +909,6 @@ export function buildOmnidirectionalConstellationGraph(
     });
   }
 
-  // 3. KEY AI Tools (link Tool -> Target Module AND Tool -> Manual UI Route)
   for (const tool of manifest.keyTools) {
     const id = `tool:${tool.name}`;
     addNode({
@@ -833,7 +917,10 @@ export function buildOmnidirectionalConstellationGraph(
       label: tool.name,
       subtitle: `${tool.effectClass} · Tier ${tool.riskTier} (${tool.family})`,
       sourcePath: tool.sourcePath,
-      highlight: tool.riskTier >= 3 || tool.effectClass === 'MONEY' || tool.effectClass === 'DESTRUCTIVE' ? 'high-risk' : 'normal',
+      highlight:
+        tool.riskTier >= 3 || tool.effectClass === 'MONEY' || tool.effectClass === 'DESTRUCTIVE'
+          ? 'high-risk'
+          : 'normal',
       metadata: {
         family: tool.family,
         effectClass: tool.effectClass,
@@ -853,7 +940,6 @@ export function buildOmnidirectionalConstellationGraph(
     }
   }
 
-  // 4. External & Internal Connectors
   for (const conn of manifest.connectors) {
     const id = `connector:${conn.key}`;
     addNode({
@@ -878,7 +964,6 @@ export function buildOmnidirectionalConstellationGraph(
     }
   }
 
-  // 5. Specialist Engines E01-E10
   for (const eng of manifest.engines) {
     const id = `engine:${eng.ccaId}`;
     addNode({
@@ -906,7 +991,6 @@ export function buildOmnidirectionalConstellationGraph(
     }
   }
 
-  // 6. Prisma Data Models (link to matching NestJS domain modules)
   const moduleNames = manifest.modules.map((m) => m.name);
   for (const model of manifest.prismaModels) {
     const id = `prisma:${model.name}`;
@@ -937,7 +1021,6 @@ export function buildOmnidirectionalConstellationGraph(
     }
   }
 
-  // Link Next.js UI routes to matching NestJS domain modules by URL segment
   for (const route of manifest.webRoutes) {
     const routeId = `route:${route.kind}:${route.route}`;
     const segs = route.route.toLowerCase().split('/').filter(Boolean);
@@ -965,7 +1048,6 @@ export function buildOmnidirectionalConstellationGraph(
 
 /**
  * Omnidirectional BFS neighborhood query from any Constellation node.
- * Supports `direction: 'both' | 'in' | 'out'` and bounded `depth` (1..3).
  */
 export function getConstellationNeighborhood(
   graph: OmnidirectionalConstellationGraph,
@@ -1042,6 +1124,204 @@ export function getConstellationNeighborhood(
     incomingIds: Array.from(incomingSet).sort(),
     outgoingIds: Array.from(outgoingSet).sort(),
     distances,
+  };
+}
+
+/**
+ * Pure deterministic 3D Fibonacci-sphere omnidirectional perspective projection.
+ * Places the focused center star at (0,0,0), hop-1 neighbors on inner 3D sphere
+ * (radius R1), and hop-2/3 neighbors on outer 3D sphere (radius R2), rotates by
+ * camera (yaw, pitch), and returns painter-sorted 2D perspective coordinates.
+ */
+export function project3DConstellationPositions(
+  nodes: readonly ConstellationNode[],
+  centerId: string,
+  distances: Record<string, number>,
+  camera: { yaw: number; pitch: number; zoom: number; width?: number; height?: number },
+): Projected3DPoint[] {
+  const cx = (camera.width ?? 880) / 2;
+  const cy = (camera.height ?? 620) / 2;
+  const focal = 720;
+  const cosY = Math.cos(camera.yaw);
+  const sinY = Math.sin(camera.yaw);
+  const cosP = Math.cos(camera.pitch);
+  const sinP = Math.sin(camera.pitch);
+
+  const ring1 = nodes
+    .filter((n) => n.id !== centerId && (distances[n.id] ?? 1) === 1)
+    .sort((a, b) => a.layer.localeCompare(b.layer) || b.degree - a.degree || a.id.localeCompare(b.id));
+  const ring2 = nodes
+    .filter((n) => n.id !== centerId && (distances[n.id] ?? 2) >= 2)
+    .sort((a, b) => a.layer.localeCompare(b.layer) || b.degree - a.degree || a.id.localeCompare(b.id));
+
+  const coords3D = new Map<string, { x: number; y: number; z: number }>();
+  coords3D.set(centerId, { x: 0, y: 0, z: 0 });
+
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  const placeFibonacciSphere = (items: ConstellationNode[], radius: number, phaseOffset: number) => {
+    const n = items.length;
+    if (n === 0) return;
+    for (let i = 0; i < n; i++) {
+      const yNorm = n === 1 ? 0 : 1 - (i / (n - 1)) * 1.68 - 0.16;
+      const clampedY = Math.max(-0.92, Math.min(0.92, yNorm));
+      const rAtY = Math.sqrt(Math.max(0.01, 1 - clampedY * clampedY));
+      const theta = goldenAngle * i + phaseOffset;
+      coords3D.set(items[i].id, {
+        x: Math.cos(theta) * rAtY * radius,
+        y: clampedY * radius,
+        z: Math.sin(theta) * rAtY * radius,
+      });
+    }
+  };
+
+  placeFibonacciSphere(ring1, 195, 0);
+  placeFibonacciSphere(ring2, 295, 0.75);
+
+  const projected: Projected3DPoint[] = [];
+  for (const node of nodes) {
+    const p = coords3D.get(node.id) ?? { x: 0, y: 0, z: 0 };
+    // Rotate around Y (yaw) then X (pitch)
+    const x1 = p.x * cosY - p.z * sinY;
+    const z1 = p.x * sinY + p.z * cosY;
+    const y2 = p.y * cosP - z1 * sinP;
+    const z2 = p.y * sinP + z1 * cosP;
+
+    const perspective = (focal / Math.max(180, focal - z2)) * camera.zoom;
+    const depthNorm = Math.max(0.32, Math.min(1, (z2 + 340) / 680));
+
+    projected.push({
+      id: node.id,
+      screenX: cx + x1 * perspective,
+      screenY: cy + y2 * perspective,
+      depthZ: z2,
+      scale: perspective,
+      opacity: node.id === centerId ? 1 : Number(depthNorm.toFixed(3)),
+    });
+  }
+
+  // Painter's algorithm: farthest first (lowest depthZ), closest last
+  projected.sort((a, b) => a.depthZ - b.depthZ || a.id.localeCompare(b.id));
+  return projected;
+}
+
+/**
+ * SYNTH-01: Hard, repeatable context synthesis over the compiled Spatial Atlas.
+ * Given any module name, path, or topic, returns a SHA-256-anchored dossier of
+ * matching files, blast radius, KEY tools, connectors, specialist engines,
+ * UI routes, Prisma models, and bound constitutional clauses.
+ */
+export function synthesizeSpatialContext(
+  manifest: SpatialTopologyManifest,
+  target: string,
+  options?: { maxFiles?: number },
+): SpatialSynthesisDossier {
+  const maxFiles = Math.max(5, Math.min(options?.maxFiles ?? 40, 150));
+  const trimmed = target.trim();
+  if (!trimmed) {
+    throw new Error('Synthesis target must be non-empty');
+  }
+
+  let blastRadius: SpatialBlastRadiusResult | null = null;
+  let resolvedModule: string | null = null;
+  try {
+    blastRadius = computeSpatialBlastRadius(manifest, trimmed);
+    resolvedModule = blastRadius.resolvedModule;
+  } catch {
+    const modHits = searchSpatialTopology(manifest, trimmed, { kind: 'MODULE', limit: 1 });
+    if (modHits[0]) {
+      try {
+        blastRadius = computeSpatialBlastRadius(manifest, modHits[0].label);
+        resolvedModule = blastRadius.resolvedModule;
+      } catch {
+        blastRadius = null;
+      }
+    }
+  }
+
+  const fileMap = new Map<string, SpatialFileEntry>();
+  if (resolvedModule) {
+    for (const f of listSpatialFilesUnderPath(
+      manifest,
+      `apps/server/src/modules/${resolvedModule}`,
+      maxFiles,
+    )) {
+      fileMap.set(f.path, f);
+    }
+  }
+  for (const hit of searchSpatialTopology(manifest, trimmed, { kind: 'FILE', limit: maxFiles })) {
+    if (fileMap.size >= maxFiles) break;
+    const entry = findSpatialFileByPath(manifest, hit.path);
+    if (entry) fileMap.set(entry.path, entry);
+  }
+  const matchingFiles = Array.from(fileMap.values()).sort((a, b) => a.path.localeCompare(b.path));
+
+  const clauseSet = new Set<string>();
+  for (const f of matchingFiles) {
+    for (const c of f.constitutionClauses ?? []) clauseSet.add(c);
+  }
+
+  const lower = trimmed.toLowerCase();
+  const matchingTools = blastRadius
+    ? blastRadius.relatedTools
+    : manifest.keyTools.filter(
+        (t) =>
+          t.name.toLowerCase().includes(lower) ||
+          (t.targetModule?.toLowerCase().includes(lower) ?? false),
+      );
+
+  const matchingConnectors = blastRadius
+    ? blastRadius.relatedConnectors
+    : manifest.connectors.filter(
+        (c) =>
+          c.key.toLowerCase().includes(lower) ||
+          c.name.toLowerCase().includes(lower) ||
+          (c.targetModule?.toLowerCase().includes(lower) ?? false),
+      );
+
+  const matchingEngines = manifest.engines.filter(
+    (e) =>
+      e.name.toLowerCase().includes(lower) ||
+      e.engineId.toLowerCase() === lower ||
+      e.ccaId.toLowerCase() === lower ||
+      (resolvedModule !== null && e.codePaths.some((p) => p.includes(`/${resolvedModule}/`))),
+  );
+
+  const matchingRoutes = blastRadius
+    ? blastRadius.relatedWebRoutes
+    : manifest.webRoutes.filter((r) => r.route.toLowerCase().includes(lower));
+
+  const matchingPrismaModels = blastRadius
+    ? blastRadius.relatedPrismaModels
+    : manifest.prismaModels.filter((m) => m.name.toLowerCase().includes(lower));
+
+  const boundConstitutionClauses = Array.from(clauseSet).sort();
+
+  const synthesisHash = sha256Hex(
+    JSON.stringify({
+      target: trimmed,
+      manifestHash: manifest.contentHash,
+      resolvedModule,
+      files: matchingFiles.map((f) => f.path),
+      tools: matchingTools.map((t) => t.name),
+      connectors: matchingConnectors.map((c) => c.key),
+      clauses: boundConstitutionClauses,
+    }),
+  );
+
+  return {
+    schema: 'keyflowos.context-synthesis.v1',
+    target: trimmed,
+    manifestHash: manifest.contentHash,
+    synthesisHash,
+    resolvedModule,
+    blastRadius,
+    matchingFiles,
+    matchingTools,
+    matchingConnectors,
+    matchingEngines,
+    matchingRoutes,
+    matchingPrismaModels,
+    boundConstitutionClauses,
   };
 }
 
