@@ -37,7 +37,6 @@ import { SectionCard } from "@/components/ui/section-card";
 import { apiGet, apiPost } from "@/lib/api";
 import { fetchAiExecutionLogs, type AiExecutionLogEntry } from "@/lib/client";
 import { fetchAgentConfig, updateAgentConfig, type KeyAgentConfig } from "@/lib/api/key-agent";
-import { DormantFeatureGate } from "@/components/dormant-feature-gate";
 
 interface KeyCommand {
   id: string;

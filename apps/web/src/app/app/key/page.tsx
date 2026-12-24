@@ -1,6 +1,6 @@
 "use client";
 
-import { DormantFeatureGate } from "@/components/ui/dormant-feature-gate";
+import { DormantFeatureGate } from "@/components/dormant-feature-gate";
 import { KeyWorkerPageContent } from "./key-worker-page-content";
 
 export default function KeyWorkerPage() {
