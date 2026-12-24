@@ -214,4 +214,18 @@ describe('MEM-CONSOLIDATION-CHECKPOINT: durable nightly checkpoint and replica d
     expect(checkpoints.has('biz_tt_1::memory-consolidation:2026-12-23')).toBe(true);
     expect(checkpoints.has('biz_tt_1::memory-consolidation:2026-12-24')).toBe(true);
   });
+
+  it('formats canonical checkpoint keys and degrades safely when durable checkpoint upsert rejects', async () => {
+    const { prisma, redis } = makeInMemoryStores();
+    prisma.client.idempotencyKey.upsert.mockRejectedValueOnce(new Error('transient upsert lock'));
+
+    const proc = createService(prisma, redis);
+    expect(proc.service.checkpointKeyForDay('2026-12-23')).toBe('memory-consolidation:2026-12-23');
+
+    await expect(proc.service.scheduledConsolidation(NIGHT_DAY_1)).resolves.toBeUndefined();
+    expect(proc.runSpy).toHaveBeenCalledTimes(1);
+    // In-memory L1 fallback prevents hammering the same replica within the same night
+    await proc.service.scheduledConsolidation(NIGHT_DAY_1_LATER);
+    expect(proc.runSpy).toHaveBeenCalledTimes(1);
+  });
 });

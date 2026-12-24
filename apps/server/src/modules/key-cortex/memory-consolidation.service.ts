@@ -154,10 +154,11 @@ export class MemoryConsolidationService {
       try {
         const result = await runForTenant(business.id, () => this.run(business.id));
         this.consolidatedOn.set(business.id, localDay);
-        await this.recordDurableCheckpoint(business.id, localDay, result);
+        const checkpointRecorded = await this.recordDurableCheckpoint(business.id, localDay, result);
         this.logger.log(
           `[consolidation] ${business.id}: promoted ${result.promoted}, ` +
-            `withdrawn ${result.withdrawn} (copies ${result.withdrawnCopies}), resolved ${result.conflictsResolved}`,
+            `withdrawn ${result.withdrawn} (copies ${result.withdrawnCopies}), resolved ${result.conflictsResolved}` +
+            ` (checkpoint=${checkpointRecorded ? 'persisted' : 'fallback-memory'})`,
         );
       } catch (err: unknown) {
         // Release the Redis occurrence claim on failure so the next hourly sweep
@@ -175,15 +176,60 @@ export class MemoryConsolidationService {
     }
   }
 
+  /** Canonical per-business local-day checkpoint key in Postgres `IdempotencyKey` (MEM-CONSOLIDATION-CHECKPOINT). */
+  checkpointKeyForDay(localDay: string): string {
+    return `${MemoryConsolidationService.CHECKPOINT_PREFIX}${localDay}`;
+  }
+
+  private getIdempotencyRepo():
+    | {
+        findUnique?: (args: {
+          where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+          select: { status: true };
+        }) => Promise<{ status?: string } | null>;
+        upsert?: (args: {
+          where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+          create: {
+            businessId: string;
+            idempotencyKey: string;
+            status: string;
+            response: Record<string, unknown>;
+          };
+          update: { status: string; response: Record<string, unknown> };
+        }) => Promise<unknown>;
+      }
+    | undefined {
+    return (
+      this.prisma.client as unknown as {
+        idempotencyKey?: {
+          findUnique?: (args: {
+            where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+            select: { status: true };
+          }) => Promise<{ status?: string } | null>;
+          upsert?: (args: {
+            where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+            create: {
+              businessId: string;
+              idempotencyKey: string;
+              status: string;
+              response: Record<string, unknown>;
+            };
+            update: { status: string; response: Record<string, unknown> };
+          }) => Promise<unknown>;
+        };
+      }
+    )?.idempotencyKey;
+  }
+
   private async hasDurableCheckpoint(businessId: string, localDay: string): Promise<boolean> {
-    const repo = (this.prisma.client as any)?.idempotencyKey;
+    const repo = this.getIdempotencyRepo();
     if (typeof repo?.findUnique !== 'function') return false;
     try {
       const row = await repo.findUnique({
         where: {
           businessId_idempotencyKey: {
             businessId,
-            idempotencyKey: `${MemoryConsolidationService.CHECKPOINT_PREFIX}${localDay}`,
+            idempotencyKey: this.checkpointKeyForDay(localDay),
           },
         },
         select: { status: true },
@@ -198,10 +244,10 @@ export class MemoryConsolidationService {
     businessId: string,
     localDay: string,
     summary: { promoted: number; withdrawn: number; withdrawnCopies: number; conflictsResolved: number },
-  ): Promise<void> {
-    const repo = (this.prisma.client as any)?.idempotencyKey;
-    if (typeof repo?.upsert !== 'function') return;
-    const idempotencyKey = `${MemoryConsolidationService.CHECKPOINT_PREFIX}${localDay}`;
+  ): Promise<boolean> {
+    const repo = this.getIdempotencyRepo();
+    if (typeof repo?.upsert !== 'function') return false;
+    const idempotencyKey = this.checkpointKeyForDay(localDay);
     try {
       await repo.upsert({
         where: { businessId_idempotencyKey: { businessId, idempotencyKey } },
@@ -216,10 +262,12 @@ export class MemoryConsolidationService {
           response: summary as unknown as Record<string, unknown>,
         },
       });
+      return true;
     } catch (err: unknown) {
       this.logger.warn(
         `[consolidation] checkpoint write failed for ${businessId} (${localDay}): ${err instanceof Error ? err.message : String(err)}`,
       );
+      return false;
     }
   }
 
