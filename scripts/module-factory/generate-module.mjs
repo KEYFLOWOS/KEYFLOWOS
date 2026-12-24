@@ -230,6 +230,92 @@ export function generateModuleArtifacts(spec) {
   };
 }
 
+/**
+ * SE-06 (Engine 3 — P1): Acyclic-by-Construction NestJS Module Scaffold Generator.
+ * Emits focused, <=250 LOC files with zero forwardRef(), a module-agnostic port interface,
+ * typed domain events, and AuthGuard + BusinessGuard controller placement.
+ */
+export function generateAcyclicModuleScaffold(spec) {
+  validateModuleSpec(spec);
+  const base = generateModuleArtifacts(spec);
+  const modelName = spec.moduleName;
+  const tableName = spec.tableName;
+  const kebab = toSnakeCase(modelName).replace(/_/g, '-');
+  const upperConst = toSnakeCase(modelName).toUpperCase();
+
+  const portTs = [
+    `// Acyclic module-agnostic port contract (may be placed in core/ports/${kebab}.port.ts).`,
+    `// Must remain strictly leaf-scoped with zero cross-feature imports (INV-DAG-01).`,
+    `import type { ${modelName}Event, ${modelName}State } from './lifecycle-and-policy';`,
+    ``,
+    `export const ${upperConst}_PORT = Symbol('${upperConst}_PORT');`,
+    ``,
+    `export interface ${modelName}Port {`,
+    `  transition(businessId: string, actorRole: string, current: ${modelName}State, event: ${modelName}Event): { allowed: boolean };`,
+    `}`,
+    ``,
+  ].join('\n');
+
+  const eventsTs = [
+    `// Typed domain events for event-inverted cross-module communication (zero circular imports).`,
+    `export const ${upperConst}_EVENTS = Object.freeze({`,
+    `  TRANSITIONED: '${tableName}.transitioned',`,
+    `} as const);`,
+    ``,
+    `export interface ${modelName}TransitionedEvent {`,
+    `  readonly businessId: string;`,
+    `  readonly entityId: string;`,
+    `  readonly nextState: string;`,
+    `}`,
+    ``,
+  ].join('\n');
+
+  const controllerTs = [
+    `import { Controller, Get, Inject, Param, UseGuards } from '@nestjs/common';`,
+    `import { AuthGuard } from '../../core/auth/auth.guard';`,
+    `import { BusinessGuard } from '../../core/auth/business.guard';`,
+    `import { ${modelName}GovernedService } from './service.scaffold';`,
+    ``,
+    `@Controller('api/${kebab}')`,
+    `@UseGuards(AuthGuard, BusinessGuard)`,
+    `export class ${modelName}Controller {`,
+    `  constructor(@Inject(${modelName}GovernedService) private readonly service: ${modelName}GovernedService) {}`,
+    ``,
+    `  @Get('health/:businessId')`,
+    `  health(@Param('businessId') businessId: string) {`,
+    `    return { module: '${kebab}', businessId, serviceReady: Boolean(this.service) };`,
+    `  }`,
+    `}`,
+    ``,
+  ].join('\n');
+
+  const moduleTs = [
+    `import { Module } from '@nestjs/common';`,
+    `import { ${modelName}Controller } from './${kebab}.controller';`,
+    `import { ${modelName}GovernedService } from './service.scaffold';`,
+    `import { ${upperConst}_PORT } from './${kebab}.port';`,
+    ``,
+    `@Module({`,
+    `  controllers: [${modelName}Controller],`,
+    `  providers: [`,
+    `    ${modelName}GovernedService,`,
+    `    { provide: ${upperConst}_PORT, useExisting: ${modelName}GovernedService },`,
+    `  ],`,
+    `  exports: [${upperConst}_PORT],`,
+    `})`,
+    `export class ${modelName}Module {}`,
+    ``,
+  ].join('\n');
+
+  return {
+    ...base,
+    [`${kebab}.port.ts`]: portTs,
+    [`${kebab}.events.ts`]: eventsTs,
+    [`${kebab}.controller.ts`]: controllerTs,
+    [`${kebab}.module.ts`]: moduleTs,
+  };
+}
+
 // CLI execution: node tools/module-factory/generate-module.mjs <spec.json> [outDir]
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const specFile = process.argv[2];

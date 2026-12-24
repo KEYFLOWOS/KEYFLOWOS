@@ -1,0 +1,1590 @@
+{
+  "schema": "keyflowos.monolith-decomposition-blueprints.v1",
+  "version": "1.0.0",
+  "generator": "scripts/ci/monolith-splitter.mjs",
+  "algorithm": "Hitz & Montazeri (1995) LCOM4 Connected-Component Method Cohesion + Prefix Clustering",
+  "blueprintCount": 10,
+  "blueprints": [
+    {
+      "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+      "className": "FlowOrchestratorService",
+      "totalLines": 9947,
+      "methodCount": 123,
+      "lcom4": 33,
+      "cohesionVerdict": "MULTI_RESPONSIBILITY_SPLITTABLE",
+      "recommendedDelegateCount": 28,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-on-1170.delegate.ts",
+          "methodCount": 83,
+          "estimatedLines": 345,
+          "requiredDependencies": [
+            "executeToolAction",
+            "governance",
+            "logger",
+            "moduleRef",
+            "prisma"
+          ],
+          "methods": [
+            "onModuleInit",
+            "getContentRequest",
+            "getActionBoundary",
+            "getCallLog",
+            "getCallScript",
+            "getTriage",
+            "getEvidence",
+            "getDeals",
+            "getMarketplace",
+            "getPaymentsOps",
+            "getContracts",
+            "getReports",
+            "getPlanner",
+            "getDealForecast",
+            "getDealVelocity",
+            "getSeo",
+            "getSeoContent",
+            "getReceivables",
+            "getLedgerReporting",
+            "getAssets",
+            "getSuppliers",
+            "getGovernance",
+            "getRetainers",
+            "getPortal",
+            "assetWithinBusiness",
+            "getBankMatching",
+            "getStatementSources",
+            "getApprovalRequest",
+            "getFinanceAccounts",
+            "getSafeToSpend",
+            "getCashflowForecast",
+            "getMoneyMoves",
+            "getFinanceCoa",
+            "getPosting",
+            "getContractClauses",
+            "getHelpdeskService",
+            "getCommandService",
+            "getCommunications",
+            "getKeyInbox",
+            "getMcp",
+            "getCodeExecutor",
+            "getJobRolePolicy",
+            "serverEnvelope",
+            "getPayroll",
+            "getStaffPerformance",
+            "getCrmSequences",
+            "getCrmDeals",
+            "getCrmDuplicates",
+            "getSocialAnalytics",
+            "getDrive",
+            "getTaskAssignment",
+            "getTransactionalEmail",
+            "getStructure",
+            "getAssignmentRecommender",
+            "getCrm",
+            "getCommerce",
+            "customerInvoiceUrl",
+            "getBookings",
+            "getWaitlist",
+            "getProjects",
+            "getProcurement",
+            "getActivityLog",
+            "getEmailMarketing",
+            "getDelegationLoop",
+            "getUnifiedMemory",
+            "getSocial",
+            "getFlow",
+            "getExpenses",
+            "getTimeEntry",
+            "getHelpdesk",
+            "getCalendarQuery",
+            "getDocumentIntelligence",
+            "getKeyflowNotes",
+            "getOnboardingConcierge",
+            "getOnboardingState",
+            "getBusinessGenesis",
+            "triageForViewer",
+            "enforceDoNotSay",
+            "resolveToolSight",
+            "toolSightFor",
+            "toolSightOptions",
+            "v1SightRefusal",
+            "v1BlockedDecision"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-reader.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 106,
+          "requiredDependencies": [
+            "blueprint",
+            "genomeFacts",
+            "prisma"
+          ],
+          "methods": [
+            "readerReadsRevenue",
+            "buildBlueprintSection"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-partition.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 74,
+          "requiredDependencies": [],
+          "methods": [
+            "partitionUserContent"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-contact.delegate.ts",
+          "methodCount": 4,
+          "estimatedLines": 57,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "contactBindMember",
+            "assertStatementSourceOwner",
+            "callLogViewer",
+            "contactWithinBusiness"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-session.delegate.ts",
+          "methodCount": 6,
+          "estimatedLines": 53,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "sessionScope",
+            "storageId",
+            "clientSessionId",
+            "listSessions",
+            "clearSession",
+            "deleteSession"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-replay.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 41,
+          "requiredDependencies": [
+            "buildAttachmentContextSync"
+          ],
+          "methods": [
+            "replayUserHistoryMessages"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-separate.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 25,
+          "requiredDependencies": [],
+          "methods": [
+            "separatePersistedUserMessage"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-onboarding.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 21,
+          "requiredDependencies": [],
+          "methods": [
+            "onboardingCardTitle"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-booking.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 20,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "bookingWithinBusiness"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-redact.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 18,
+          "requiredDependencies": [],
+          "methods": [
+            "redactPortalAccess",
+            "redactForCortexHistory"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-budget.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 15,
+          "requiredDependencies": [],
+          "methods": [
+            "budgetExceededToolResult"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/flow-orchestrator-refused.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 15,
+          "requiredDependencies": [],
+          "methods": [
+            "refusedToolResult"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/ai/flow-tool-registry.ts",
+      "className": null,
+      "totalLines": 8283,
+      "methodCount": 0,
+      "lcom4": 0,
+      "cohesionVerdict": "NON_CLASS_MODULE",
+      "recommendedDelegateCount": 12,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-closejsonschemaobject.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "closeJsonSchemaObject"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-compiledprovidertoolschema.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "CompiledProviderToolSchema"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-cortex.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "CORTEX_TOOL_BRIDGE"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-flow.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "FLOW_TOOLS"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-flowtool.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "FlowTool"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-getmanualequivalentroute.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "getManualEquivalentRoute"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-getopenaitooldefinitions.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "getOpenAiToolDefinitions"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-gettoolbyname.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "getToolByName"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-gettoolcount.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "getToolCount"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-gettoolfamilies.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "getToolFamilies"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-gettoolsbyfamily.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "getToolsByFamily"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/parts/flow-tool-registry-iscortexbridgedtool.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 251,
+          "requiredDependencies": [],
+          "methods": [
+            "isCortexBridgedTool"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/commerce/commerce.service.ts",
+      "className": "CommerceService",
+      "totalLines": 7137,
+      "methodCount": 73,
+      "lcom4": 36,
+      "cohesionVerdict": "MULTI_RESPONSIBILITY_SPLITTABLE",
+      "recommendedDelegateCount": 29,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-products-586.delegate.ts",
+          "methodCount": 23,
+          "estimatedLines": 588,
+          "requiredDependencies": [
+            "catalog",
+            "crm",
+            "decorateQuote",
+            "events",
+            "invoiceWorkflow",
+            "logQuoteMoveOnTimeline",
+            "logger",
+            "moveQuoteStatus",
+            "prisma",
+            "publicEvents",
+            "statsCache"
+          ],
+          "methods": [
+            "listProducts",
+            "listPublicProducts",
+            "deleteProduct",
+            "bulkUpdateProducts",
+            "bulkUpdateInvoices",
+            "bulkUpdateQuotes",
+            "deleteInvoice",
+            "bulkDeleteInvoices",
+            "softDeleteInvoiceRow",
+            "undoInvoice",
+            "assertActorMayWriteRevenue",
+            "markInvoicePaymentFailed",
+            "listQuotes",
+            "getStaleQuotes",
+            "getQuote",
+            "getQuoteForBusiness",
+            "getQuoteByToken",
+            "markQuoteViewedByToken",
+            "deleteQuote",
+            "retryPayment",
+            "markReceiptSent",
+            "recordInvoiceView",
+            "issuePublicBookingDeposit"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-invoice-1879.delegate.ts",
+          "methodCount": 5,
+          "estimatedLines": 330,
+          "requiredDependencies": [
+            "events",
+            "prisma"
+          ],
+          "methods": [
+            "getInvoicePublicView",
+            "getPaymentLinkByToken",
+            "getPayPageByToken",
+            "recordPaymentIntentByToken",
+            "recordPublicPaymentIntent"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-payment.delegate.ts",
+          "methodCount": 4,
+          "estimatedLines": 143,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "paymentLinkExpiry",
+            "getPaymentLinkBalance",
+            "listPaymentLinks",
+            "listPaymentClaims"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-any.delegate.ts",
+          "methodCount": 6,
+          "estimatedLines": 85,
+          "requiredDependencies": [
+            "prisma",
+            "reissueLink"
+          ],
+          "methods": [
+            "findAnyPaymentLink",
+            "publicInvoiceUrl",
+            "automatedInvoiceUrl",
+            "createPaymentLink",
+            "issuePaymentLink",
+            "issueReceiptLink"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-read.delegate.ts",
+          "methodCount": 6,
+          "estimatedLines": 72,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "readOperatorInvoice",
+            "getInvoiceWithBusiness",
+            "getInvoiceForBusiness",
+            "getInvoiceForViewer",
+            "isBareIdAccessOpen",
+            "viewerMayReadRevenueOf"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-quote.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 50,
+          "requiredDependencies": [
+            "prisma",
+            "updateQuoteStatus"
+          ],
+          "methods": [
+            "sendQuoteWithViewToken"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-invoices.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 49,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "listInvoices"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-dismiss.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 46,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "dismissPaymentClaim"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-replay.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 46,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "replayRecordedPayment"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-repair.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 44,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "repairSentQuoteViewToken",
+            "getQuotePublicLink"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-payments.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 35,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "listPayments"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/commerce/delegates/commerce-campaign.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 33,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "getCampaignRevenue"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/payments/payments.service.ts",
+      "className": "PaymentsService",
+      "totalLines": 4513,
+      "methodCount": 47,
+      "lcom4": 15,
+      "cohesionVerdict": "MULTI_RESPONSIBILITY_SPLITTABLE",
+      "recommendedDelegateCount": 10,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-payment-408.delegate.ts",
+          "methodCount": 32,
+          "estimatedLines": 1238,
+          "requiredDependencies": [
+            "assertPaypalOrderForInvoice",
+            "checkoutAmountOf",
+            "commerceService",
+            "createRefundWithPosting",
+            "createRefundWithPostingByInvoice",
+            "invoiceWorkflow",
+            "keepInvoiceVoidRefusal",
+            "listGateways",
+            "logger",
+            "maybeCompleteStorefrontOrder",
+            "paypalConnector",
+            "paypalStoreRefundToRecord",
+            "paypalStorefrontSettlementOf",
+            "platformRefundOriginal",
+            "prisma",
+            "refuseVoidInvoicePayment",
+            "refuseWipayCurrency",
+            "refuseWipayForVoidInvoice",
+            "refuseWipayPlatformAccount",
+            "revenuePosting",
+            "storeOrderService",
+            "stripeConnector",
+            "stripeRefundToRecord",
+            "stripeStoreOrderPaymentByOrderId",
+            "stripeStorefrontSettlementOf",
+            "wipayConnector"
+          ],
+          "methods": [
+            "createPaymentWithPosting",
+            "releaseProviderEvent",
+            "underProviderEventClaim",
+            "paymentRecorded",
+            "refundAlreadyRecorded",
+            "getPaypalClient",
+            "payLinkInvoice",
+            "assertBareIdInvoiceOpen",
+            "getInvoicePaymentStatusByToken",
+            "getGatewaysByToken",
+            "getGatewaysForInvoice",
+            "capturePaypalOrderByToken",
+            "getAvailableGateways",
+            "getStorefrontGateways",
+            "assertInvoicePayable",
+            "processStripeRefund",
+            "resolvePaypalBusinessCreds",
+            "paypalAppOfInvoice",
+            "resolvePaypalStorefrontCreds",
+            "processPaypalOrderCompleted",
+            "resolvePaypalInvoiceId",
+            "processPaypalCaptureCompleted",
+            "processPaypalRefund",
+            "getInvoicePaymentStatus",
+            "invoicePaymentStatus",
+            "createWipayCheckout",
+            "keepWipayRequestedAmount",
+            "wipayRequestedInvoiceTotals",
+            "handleWipayCallback",
+            "createPaypalOrder",
+            "capturePaypalOrder",
+            "resolveMassCommInvoiceId"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-resolve.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 45,
+          "requiredDependencies": [
+            "legacyModules",
+            "logger",
+            "prisma"
+          ],
+          "methods": [
+            "resolveLegacyModules",
+            "assertStoreCheckoutOffered"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-wipay.delegate.ts",
+          "methodCount": 4,
+          "estimatedLines": 32,
+          "requiredDependencies": [],
+          "methods": [
+            "wipayResponseHash",
+            "wipayApiKey",
+            "wipayTakesCurrency",
+            "wipayCheckoutTarget"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-assert.delegate.ts",
+          "methodCount": 3,
+          "estimatedLines": 30,
+          "requiredDependencies": [],
+          "methods": [
+            "assertWipayCurrency",
+            "assertPaypalCurrency",
+            "assertWipayReturnUrl"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-stripe.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 20,
+          "requiredDependencies": [],
+          "methods": [
+            "stripeRefundLookupIds"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-verify.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 17,
+          "requiredDependencies": [],
+          "methods": [
+            "verifyStripeSignature"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-capped.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 13,
+          "requiredDependencies": [
+            "logger"
+          ],
+          "methods": [
+            "cappedAtWhatIsLeft"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-on.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 10,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "onPlatformAccount"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-paypal.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 7,
+          "requiredDependencies": [],
+          "methods": [
+            "getPaypalClientToken"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/payments/delegates/payments-lock.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 3,
+          "requiredDependencies": [],
+          "methods": [
+            "lockInvoice"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/key-cortex/key-cortex.controller.ts",
+      "className": "CortexMemberAuthorityGuard",
+      "totalLines": 4190,
+      "methodCount": 1,
+      "lcom4": 1,
+      "cohesionVerdict": "TIGHTLY_COUPLED_GOD_CLASS",
+      "recommendedDelegateCount": 1,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/key-cortex/delegates/key-cortex-can.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 24,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "canActivate"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/ai/model-gateway.service.ts",
+      "className": "ModelGatewayService",
+      "totalLines": 4125,
+      "methodCount": 33,
+      "lcom4": 7,
+      "cohesionVerdict": "MULTI_RESPONSIBILITY_SPLITTABLE",
+      "recommendedDelegateCount": 7,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/model-gateway-encrypt-914.delegate.ts",
+          "methodCount": 23,
+          "estimatedLines": 605,
+          "requiredDependencies": [
+            "budgetCapExceeded",
+            "byokCircuitBreakers",
+            "circuitBreakers",
+            "encryptionKey",
+            "executeWithRetries",
+            "filterCandidatesByBudget",
+            "filterRetiredCandidates",
+            "langfuse",
+            "logger",
+            "mergeWithDefaults",
+            "noProviderAvailable",
+            "opensourceAliasWarned",
+            "preferencesCache",
+            "prisma",
+            "providerClients",
+            "providerMetrics",
+            "recordCostFromResponse",
+            "resolveStrategy",
+            "routingTable",
+            "routingTableLoaded",
+            "validateContract"
+          ],
+          "methods": [
+            "encryptSecret",
+            "decryptSecret",
+            "complete",
+            "keyDisabledRefusal",
+            "hasBudgetCaps",
+            "getProviderBudgetCap",
+            "getCurrentMonthSpend",
+            "getBudgetStatus",
+            "isProviderAvailable",
+            "byokKeyFor",
+            "byokCircuitId",
+            "isProviderConfigured",
+            "resolveOpensourceAlias",
+            "isCircuitOpen",
+            "getPreferences",
+            "safeDecrypt",
+            "getProviderHealth",
+            "route",
+            "healthCheck",
+            "getRoutingConfig",
+            "loadRoutingConfig",
+            "recordProviderSuccess",
+            "recordContractViolation"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/model-gateway-sanitize-2771.delegate.ts",
+          "methodCount": 4,
+          "estimatedLines": 167,
+          "requiredDependencies": [
+            "mergeAnthropicMessages",
+            "toAnthropicContent"
+          ],
+          "methods": [
+            "sanitizeAnthropicToolObject",
+            "formatUnparseableToolArgs",
+            "parseAnthropicToolArguments",
+            "buildAnthropicMessages"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/model-gateway-normalize.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 16,
+          "requiredDependencies": [],
+          "methods": [
+            "normalizeMessages"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/model-gateway-anthropic.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 6,
+          "requiredDependencies": [],
+          "methods": [
+            "buildAnthropicToolSchema"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/model-gateway-lifecycle.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 6,
+          "requiredDependencies": [
+            "lifecycleCatalog"
+          ],
+          "methods": [
+            "getLifecycleCatalog",
+            "isCandidateRetired"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/model-gateway-delay.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 3,
+          "requiredDependencies": [],
+          "methods": [
+            "delay"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/ai/delegates/model-gateway-is.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 3,
+          "requiredDependencies": [],
+          "methods": [
+            "isRetryable"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/crm/crm.service.ts",
+      "className": "CrmService",
+      "totalLines": 3459,
+      "methodCount": 49,
+      "lcom4": 11,
+      "cohesionVerdict": "MULTI_RESPONSIBILITY_SPLITTABLE",
+      "recommendedDelegateCount": 10,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-audit-336.delegate.ts",
+          "methodCount": 33,
+          "estimatedLines": 853,
+          "requiredDependencies": [
+            "businessPhoneCountry",
+            "contactAudit",
+            "events",
+            "flow",
+            "logger",
+            "phoneHoldersUnderAnotherKey",
+            "prisma",
+            "rejectContactIdentityTaken",
+            "stats",
+            "syncPhoneFlag",
+            "timeline"
+          ],
+          "methods": [
+            "auditContact",
+            "auditEntry",
+            "eventActor",
+            "memberAuditContext",
+            "listContacts",
+            "listContactRows",
+            "searchContactIdsByTsvector",
+            "softDeleteContact",
+            "bulkDeleteContacts",
+            "mergeContacts",
+            "getContactsPollState",
+            "getContactStats",
+            "contactDetail",
+            "findDuplicates",
+            "segmentSummary",
+            "flowHighlights",
+            "toggleFavorite",
+            "getFavorites",
+            "addNote",
+            "updateNote",
+            "deleteNote",
+            "updateTask",
+            "deleteTask",
+            "completeTask",
+            "reopenTask",
+            "listContactEvents",
+            "listContactEventsPage",
+            "listContactNotes",
+            "listContactTasks",
+            "getContactTimeline",
+            "dueTasks",
+            "approveAutopilotAction",
+            "denyAutopilotAction"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-next.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 56,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "listNextActions"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-contact.delegate.ts",
+          "methodCount": 7,
+          "estimatedLines": 21,
+          "requiredDependencies": [
+            "lists"
+          ],
+          "methods": [
+            "listContactLists",
+            "createContactList",
+            "updateContactList",
+            "deleteContactList",
+            "getContactListContacts",
+            "addContactsToList",
+            "removeContactFromList"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-assert.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 16,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "assertContact",
+            "assertCanCreateContacts"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-editable.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 10,
+          "requiredDependencies": [],
+          "methods": [
+            "editableContactClause"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-count.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 7,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "countContacts"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-date.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 5,
+          "requiredDependencies": [],
+          "methods": [
+            "parseDateOrNull"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-normalize.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 4,
+          "requiredDependencies": [],
+          "methods": [
+            "normalizeTags"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-reach.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 4,
+          "requiredDependencies": [],
+          "methods": [
+            "reachLimitedToOwned"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/crm/delegates/crm-health.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 3,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "healthPing"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/marketplace/marketplace.service.ts",
+      "className": "MarketplaceService",
+      "totalLines": 3411,
+      "methodCount": 70,
+      "lcom4": 37,
+      "cohesionVerdict": "MULTI_RESPONSIBILITY_SPLITTABLE",
+      "recommendedDelegateCount": 20,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-store-256.delegate.ts",
+          "methodCount": 28,
+          "estimatedLines": 981,
+          "requiredDependencies": [
+            "emailService",
+            "events",
+            "fulfillmentRoutingService",
+            "logger",
+            "moduleRef",
+            "prisma",
+            "recordPaymentThroughDoor",
+            "refundThroughDoor",
+            "sendFulfillmentNotification",
+            "serializeOrder"
+          ],
+          "methods": [
+            "storeOrders",
+            "quickSales",
+            "bookShippingExpenseOnce",
+            "generateOrderNumber",
+            "createOrder",
+            "orderAmount",
+            "autoRouteOrder",
+            "sendSellerNewOrderNotification",
+            "getOrders",
+            "getOrder",
+            "moneyOnTheDoors",
+            "assertNotPayingDoorOrder",
+            "assertNoDoorPaymentFields",
+            "assertNotRefundingThroughStatus",
+            "assertWritablePaymentStatus",
+            "assertNotPaidAndCancelled",
+            "assertPlainStatusBody",
+            "updateOrderStatus",
+            "updatePurchaseOrder",
+            "getFulfillmentRoutes",
+            "updateFulfillmentRoute",
+            "routeOrder",
+            "activatePreorderRoute",
+            "getInventoryAlerts",
+            "fulfillOrder",
+            "expenseRefundAmount",
+            "commerceRefundDoor",
+            "emitOrderLifecycleEvent"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-upsert-588.delegate.ts",
+          "methodCount": 5,
+          "estimatedLines": 210,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "upsertInventory",
+            "setInventoryStock",
+            "importInventoryExcel",
+            "cellValueToPrimitive",
+            "sheetToObjects"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-inventory.delegate.ts",
+          "methodCount": 4,
+          "estimatedLines": 117,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "getInventory",
+            "getInventorySummary",
+            "getInventoryMovements",
+            "getInventoryExcelTemplate"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-transfer.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 97,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "transferInventory"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-pre.delegate.ts",
+          "methodCount": 3,
+          "estimatedLines": 94,
+          "requiredDependencies": [
+            "events",
+            "prisma"
+          ],
+          "methods": [
+            "createPreOrder",
+            "getPreOrders",
+            "updatePreOrder"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-generate.delegate.ts",
+          "methodCount": 4,
+          "estimatedLines": 86,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "generatePONumber",
+            "createPurchaseOrder",
+            "generateOrderToken",
+            "getOrderToken"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-order.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 82,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "getOrderByToken"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-customs.delegate.ts",
+          "methodCount": 3,
+          "estimatedLines": 76,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "createCustomsDeclaration",
+            "getCustomsDeclarations",
+            "updateCustomsDeclaration"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-listing.delegate.ts",
+          "methodCount": 3,
+          "estimatedLines": 71,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "createListing",
+            "updateListing",
+            "deleteListing"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-shipment.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 56,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "createShipment",
+            "updateShipment"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-shipping.delegate.ts",
+          "methodCount": 4,
+          "estimatedLines": 52,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "createShippingZone",
+            "getShippingZones",
+            "updateShippingZone",
+            "deleteShippingZone"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/marketplace/delegates/marketplace-dashboard.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 50,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "getDashboard"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/site/store-order.service.ts",
+      "className": "CheckoutInFlightException",
+      "totalLines": 2894,
+      "methodCount": 0,
+      "lcom4": 0,
+      "cohesionVerdict": "NON_CLASS_MODULE",
+      "recommendedDelegateCount": 11,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-checkout.part.ts",
+          "methodCount": 2,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "CHECKOUT_IN_FLIGHT_WAIT_MS",
+            "CHECKOUT_IN_FLIGHT_RETRY_AFTER_S"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-isclosedstorefrontorder.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "isClosedStorefrontOrder"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-membermayrecordpayments.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "memberMayRecordPayments"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-quicksalecheckoutinput.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "QuickSaleCheckoutInput"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-quicksalecommittedresult.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "QuickSaleCommittedResult"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-quicksaleinvoicesummary.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "QuickSaleInvoiceSummary"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-quicksalepaymentsummary.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "QuickSalePaymentSummary"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-redactorderforfulfilment.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "redactOrderForFulfilment"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-redactordermetadataforfulfilment.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "redactOrderMetadataForFulfilment"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-site.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "SITE_FULFILMENT_STATUSES"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/site/parts/store-order-stock.part.ts",
+          "methodCount": 1,
+          "estimatedLines": 263,
+          "requiredDependencies": [],
+          "methods": [
+            "STOCK_NOT_DECREMENTED_NOTIFICATION"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    },
+    {
+      "file": "apps/server/src/modules/bookings/bookings.service.ts",
+      "className": "BookingsService",
+      "totalLines": 2783,
+      "methodCount": 23,
+      "lcom4": 12,
+      "cohesionVerdict": "MULTI_RESPONSIBILITY_SPLITTABLE",
+      "recommendedDelegateCount": 10,
+      "delegates": [
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-assert-1349.delegate.ts",
+          "methodCount": 6,
+          "estimatedLines": 275,
+          "requiredDependencies": [
+            "claimSlot",
+            "crm",
+            "events",
+            "logger",
+            "prisma",
+            "warnedZones",
+            "writeBookingStatus"
+          ],
+          "methods": [
+            "assertSlotFree",
+            "businessZone",
+            "rescheduleBooking",
+            "confirmBooking",
+            "confirmBookingForPaidInvoice",
+            "announceConfirmed"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-invoice-892.delegate.ts",
+          "methodCount": 5,
+          "estimatedLines": 163,
+          "requiredDependencies": [
+            "assertLinkedFinalKeepsDepositCurrency",
+            "commerce",
+            "events",
+            "logger",
+            "prisma"
+          ],
+          "methods": [
+            "createInvoiceFromBooking",
+            "issueFinalInvoice",
+            "withdrawDraftInvoices",
+            "issueDepositInvoice",
+            "customerInvoiceUrl"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-on-368.delegate.ts",
+          "methodCount": 3,
+          "estimatedLines": 124,
+          "requiredDependencies": [
+            "emailService",
+            "emailWarnedBusinesses",
+            "logger",
+            "prisma",
+            "reminderInterval",
+            "waitlist"
+          ],
+          "methods": [
+            "onModuleInit",
+            "onModuleDestroy",
+            "processBookingReminders"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-booking.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 45,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "updateBookingNotes",
+            "getBookingStats"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-raise.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 38,
+          "requiredDependencies": [
+            "events"
+          ],
+          "methods": [
+            "raiseRebookObligation"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-reminder.delegate.ts",
+          "methodCount": 2,
+          "estimatedLines": 20,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "getReminderSettings",
+            "updateReminderSettings"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-bookings.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 13,
+          "requiredDependencies": [
+            "prisma"
+          ],
+          "methods": [
+            "listBookings"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-settle.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 10,
+          "requiredDependencies": [
+            "events"
+          ],
+          "methods": [
+            "settleRebookObligation"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-assert.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 9,
+          "requiredDependencies": [],
+          "methods": [
+            "assertLeadTime"
+          ],
+          "hasBackEdgesToFacade": false
+        },
+        {
+          "suggestedFile": "apps/server/src/modules/bookings/delegates/bookings-request.delegate.ts",
+          "methodCount": 1,
+          "estimatedLines": 5,
+          "requiredDependencies": [],
+          "methods": [
+            "requestActor"
+          ],
+          "hasBackEdgesToFacade": false
+        }
+      ]
+    }
+  ]
+}
