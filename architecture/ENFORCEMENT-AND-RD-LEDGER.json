@@ -1,9 +1,9 @@
 {
   "schema": "keyflowos.canonical.enforcement-and-rd-ledger.v1",
   "version": "1.0.0",
-  "auditAnchorCommit": "31c1ce2af",
+  "auditAnchorCommit": "6c60aeba0",
   "liveProductionCommit": "fe0e6a609",
-  "updatedUtc": "2026-12-17T19:18:00Z",
+  "updatedUtc": "2026-12-24T16:23:00Z",
   "auditCommand": "node scripts/ci/audit-enforcement-truth.mjs --json",
   "constitution529Truth": {
     "sourceRegistry": "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
@@ -11,9 +11,9 @@
     "totalClauses": 563,
     "enforcedInCodeClaimed": 348,
     "verifiedBreakdown": {
-      "wiredRuntimeAppOrPkg": 310,
-      "schemaOrSqlEnforced": 1,
-      "ciOrScriptEnforced": 37,
+      "wiredRuntimeAppOrPkg": 312,
+      "schemaOrSqlEnforced": 0,
+      "ciOrScriptEnforced": 36,
       "jsonOnlyPaperGreen": 0,
       "unwiredRegistryOnlyRuntimeFiles": 0,
       "testOrFixtureOnlyProductionFiles": 0
@@ -38,10 +38,10 @@
       "unguardedSchedulerFiles": 0
     },
     "openStructuralDebt": {
-      "moduleDagMaxSccSize": 58,
-      "moduleDagCyclicModules": 58,
-      "moduleDagBidirectionalPairs": 48,
-      "moduleDagForwardRefCount": 219,
+      "moduleDagMaxSccSize": 39,
+      "moduleDagCyclicModules": 39,
+      "moduleDagBidirectionalPairs": 22,
+      "moduleDagForwardRefCount": 160,
       "directModelGatewayCallers": 6
     }
   },

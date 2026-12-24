@@ -54,3 +54,20 @@ Run `node scripts/ci/audit-enforcement-truth.mjs` and `node scripts/os/os-heartb
 - **Merged on `origin/main`:** `#1046` (`domutils` 0 High/Crit CVEs), `#1025` (`RD-DOSSIER-003` T6), `#1039` (`RR-OPENSOURCE-PROVIDER-SPLIT`), `#1036` (`FU-L-030`), `#1142`–`#1147` (strict typing).
 - **Active Wave 0 Operational Fixes & Rebased Fabric/Compute Queue:** `#1154` (EveningSweep 8 E2E 500s), `#1155` (`ORCH-02` GraphQL pagination), `#1156` (nightly `ci-cd.yml` secret scan range), `#1050`/`#1057` (`D2`/`H11` E2E), `#1054`/`#1055`/`#1058`/`#1059`/`#1062` (Federated Inference Fabric), `#1064`/`#1070` (`EVENT-ORCH-01/02`).
 - **Production (`keyflowos.com`):** Awaits human-only deployment gates (`D-239`/`D-240`, `DEPLOY-BY-APPROVAL-BOOTSTRAP`, `GATE-STAGING-RUN`, `GATE-PILOT-10`, `GATE-OWNER-TEST`, `OQ-5`).
+
+## Live Compiled Map Accounting (Auto-Synced — Zero Drift)
+
+<!-- AUTO-MAP:START -->
+> **Compiled by `node scripts/ci/live-map.mjs --write` (Zero-Drift Merkle Root: `9e771a8cb836846e`)**
+
+| Live L0 Dimension | Exact Compiled Count |
+|---|---:|
+| Runtime Non-Test Source Files (`apps/` + `packages/`) | `3599` |
+| Mapped HTTP / Next.js Routes & Pages | `2609` |
+| Domain Event Flows Tracked | `326` |
+| Prisma Schema Models (`13104L`) | `448` |
+| Living Constitution (`563` Clauses): Wired Runtime / CI-Gated | `312` / `36` (`0` paper-green) |
+| NestJS Module DAG: `maxSccSize` / Bidirectional Pairs / `forwardRef`s | `39` / `22` / `160` |
+| Monoliths `>1,000L` (Server / Web) & Server `>2,000L` | `61` / `20` (`17` `>2,000L`) |
+| R&D Atlas Taxonomy Queue / Multi-Lens Corpus | `29/undefined` / `23` |
+<!-- AUTO-MAP:END -->

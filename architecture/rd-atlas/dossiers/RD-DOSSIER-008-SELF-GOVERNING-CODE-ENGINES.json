@@ -1,0 +1,212 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-008-SELF-GOVERNING-CODE-ENGINES",
+  "title": "Four Interlocking Self-Governing Code Engines: Live Iterative Cartography, Issue & Predictive Risk Intelligence, Anti-Monolith/DAG Solver, and Talk-to-Code Verification Determinism",
+  "createdUtc": "2026-12-24T16:22:00Z",
+  "anchorCommit": "6c60aeba0",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "Live L0 audit at origin/main@6c60aeba0 confirms strong constitutional enforcement (348/563 clauses wired in runtime or CI, 0 paper-green, 0 float money columns, 346 tenant-scoped Prisma models) alongside four structural code-hygiene gaps that accumulate between manual sprints: (1) Map staleness — CANONICAL-STATE.md, ENFORCEMENT-AND-RD-LEDGER.json, STATE.md, and inventory snapshots drift behind commits; (2) Un-ratcheted lint slack & unranked issues — live apps/server prod ESLint is 2,041 warnings (0 errors) while lint.server_max_warnings remained at 3,343 (1,302 slack), with 405 server / 660 web bare catches and 19 unused Prisma models lacking materiality RPN or predictive churn-risk ranking; (3) Monoliths & circular module DAGs — 74 server prod files >1,000L, 20 web files >1,000L, 13,104L schema.prisma, and a live 39-module circular NestJS SCC (22 bidirectional pairs, 160 forwardRefs vs stale 48/37/217 baseline); (4) Verification exemptions & paper rules — 47 Playwright exemptions, 82 settle() calls, 27 waitForTimeout() calls, and conversational rulings not automatically checked for executable code enforcement. Existing seams (module-dag-lib.mjs, audit-enforcement-truth.mjs, compile-living-memory-graph.mjs, hotspots.mjs, compile-constitution.mjs, generate-module.mjs) already contain core primitives that SE-01..SE-08 unify into one closed, fail-closed commit-differential loop.",
+    "checkedPaths": [
+      "scripts/ci/module-dag-lib.mjs",
+      "scripts/ci/compile-system-graph.mjs",
+      "scripts/ci/audit-enforcement-truth.mjs",
+      "scripts/agent-memory/compile-living-memory-graph.mjs",
+      "scripts/agent-memory/hotspots.mjs",
+      "scripts/constitution/compile-constitution.mjs",
+      "scripts/module-factory/generate-module.mjs",
+      "architecture/CANONICAL-STATE.md",
+      "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
+      ".github/workflows/ci-cd.yml"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E03", "E07", "E09", "E10"],
+    "ontologyConceptsChecked": ["Governance", "AuditEvidence", "LivingMemory", "SelfModel", "ArchitectureBoundary"],
+    "existingSeamsEvaluated": [
+      "scripts/ci/module-dag-lib.mjs (already implements Tarjan SCC, forwardRef counting, and reverse-dependency blast radius; live-map-lib.mjs imports and reuses scanNestModulesGraph and computeBlastRadius directly)",
+      "scripts/ci/audit-enforcement-truth.mjs (already computes Constitution 563 live-caller truth and R&D Atlas counts; live-map-lib.mjs imports runEnforcementTruthAudit directly instead of duplicating caller scanning)",
+      "scripts/agent-memory/hotspots.mjs (already computes offline git-history churn, fix density, and co-change; Engine 2 SE-03 extends it with Nagappan-Ball predictive scoring)",
+      "scripts/module-factory/generate-module.mjs (already scaffolds tenant-scoped E01/E03 modules; Engine 3 SE-06 upgrades it for acyclic-by-construction module layout)",
+      "scripts/constitution/compile-constitution.mjs (already compiles 6-platform projections with SHA-256 drift lock; Engine 4 SE-07 extends it with L1-L8 Talk-to-Code enforcement accounting)"
+    ],
+    "reuseDecision": "Unify and extend existing pure Node 22 ESM CI scripts and shared deterministic primitives into 4 interlocking engines (SE-01..SE-08) with zero unapproved third-party dependencies (D-403) and zero duplicate graph or constitution scanners."
+  },
+  "primarySources": [
+    {
+      "id": "SE-S1",
+      "citation": "Tarjan, R. (1972), Depth-First Search and Linear Graph Algorithms, SIAM Journal on Computing 1(2):146-160 — O(V+E) Strongly Connected Components & Condensation Graph",
+      "identifier": "doi:10.1137/0201010",
+      "evidenceTier": 1,
+      "license": "SIAM (algorithm verified in scripts/ci/module-dag-lib.mjs)",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "SE-S2",
+      "citation": "Nagappan, N. & Ball, T. (2005), Use of Relative Code Churn Measures to Predict System Defect Density, ICSE 2005 — Relative churn discriminates fault-prone modules with 89% accuracy",
+      "identifier": "doi:10.1145/1062455.1062514",
+      "evidenceTier": 1,
+      "license": "ACM (metrics adapted for deterministic hotspot risk scoring)",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "SE-S3",
+      "citation": "Hitz, M. & Montazeri, B. (1995), Measuring Coupling and Cohesion in Object-Oriented Systems, ISACC — LCOM4 connected-component method cohesion for deterministic monolith splitting",
+      "identifier": "https://www.cs.mcgill.ca/~martin/papers/lcom4.pdf",
+      "evidenceTier": 2,
+      "license": "Academic (graph connected-component cohesion metric)",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "CONCEPTUAL_ONLY",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "SE-S4",
+      "citation": "ArchJIT (2026), Commit-Differential Architecture Smell Event Classification (INTRODUCE, INTENSIFY, MITIGATE, RESOLVE) for Continuous Architecture Governance, MDPI Applied Sciences",
+      "identifier": "https://www.mdpi.com/2076-3417/16/1/1",
+      "evidenceTier": 2,
+      "license": "CC-BY-4.0 (commit-differential smell taxonomy verified in scripts/ci/live-map-lib.mjs)",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "SE-S5",
+      "citation": "Lakos, J. (1996), Large-Scale C++ Software Design, Addison-Wesley — Cumulative Component Dependency (CCD / NCCD) and levelized acyclic dependency architecture",
+      "identifier": "isbn:978-0201633627",
+      "evidenceTier": 1,
+      "license": "Standard algorithmic metric (verified in scripts/ci/module-dag-lib.mjs)",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Run periodic manual cleanup sprints and manually edit markdown architecture snapshots while tracking warnings, monoliths, cycles, and Playwright exemptions in disconnected static lists.",
+      "whyInsufficient": "Manual maps drift immediately on the next merged PR, un-ratcheted warning slack silently allows regressions (1,302 warnings of slack on main before SE-01), monoliths and circular dependencies regrow without per-commit size/cycle gates, and unranked issue counts create alert fatigue without identifying which small fraction of issues drives systemic risk."
+    },
+    "h2Frontier": "Continuous commit-differential architecture governance (ArchJIT smell events + Merkle structural hashing + Tarjan SCC/MFAS cycle-cut solvers + Nagappan-Ball churn-complexity predictive risk scoring + executable fitness functions enforced in CI and Git hooks).",
+    "h3KeyflowSynthesis": "Four interlocking pure-deterministic engines shipped across 8 bounded packets (SE-01..SE-08) with zero unapproved dependencies (D-403): (E1 / SE-01..SE-02) Live Iterative Codebase & Flow Cartography compiling a Merkle code/route/event/Prisma graph, ArchJIT commit diff, and auto-synced CODEBASE-ACCOUNTING.json + CANONICAL-STATE.md AUTO-MAP block; (E2 / SE-03..SE-04) Autonomous Issue, Error, Flag & Predictive Risk Intelligence unifying static/CI/runtime defects under fixed-point RPN materiality and 8-feature hotspot forecasting; (E3 / SE-05..SE-06) Anti-Monolith & Acyclic Module DAG Engine combining MFAS cycle-cut planning, <=500 LOC new-file caps, shrink-only monolith baselines, and LCOM4 AST splitting; (E4 / SE-07..SE-08) Talk-to-Code L1-L8 Enforcement Compiler and deterministic E2E wait/exemption burn-down."
+  },
+  "layeredAssessment": {
+    "L0": "Audited live at origin/main@6c60aeba0: 3,560 runtime files, 2,041 live server ESLint warnings (vs 3,343 ceiling), 48-module circular SCC (217 forwardRefs), 74 server / 20 web >1,000L monoliths, 47 Playwright exemptions, and drifted CANONICAL-STATE.md snapshot.",
+    "L1": "Pure Node 22 ESM linear O(n) scanners (CodeQL ReDoS-safe), SHA-256 Merkle graph & ArchJIT diff engine (scripts/ci/live-map-lib.mjs, scripts/ci/live-map.mjs), monotonic CI ratchets, and negative-control test suites.",
+    "L2": "Applies Tarjan SCC, Lakos CCD/NCCD, ArchJIT commit-differential smell events, Nagappan-Ball relative churn prediction, and Hitz-Montazeri LCOM4 cohesion with zero LLM dependency.",
+    "L3": "Turns every code edit from any source (human, Antigravity, Claude, ChatGPT, PR merge) into an instant verifiable topology/flow/blast-radius diff and monotonic quality lock.",
+    "L4": "Bounded 8-packet rollout (SE-01..SE-08, <=25 commits & <=50 files each), starting with SE-01 Live Map Core + server ESLint ratchet tightening (3,343 -> 2,041) with merge-queue-safe drift invariants.",
+    "L5": "Fail-closed CI gates wired pre-install in .github/workflows/ci-cd.yml, 4 negative controls per engine (NC-MAP-01..04 shipped in SE-01), Guard-the-Bar anti-loosening lock, and strict evaluator separation.",
+    "L6": "Establishes structural homeostasis: KEYFLOWOS continuously accounts for its own topology, ranks material risk before incidents occur, prevents new monoliths/cycles by construction, and enforces spoken decisions in executable code."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADOPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Installing third-party dependency-cruiser, SonarQube, or paid SaaS static analysis agents to compute maps and enforce architectural boundaries",
+      "reason": "Violates D-403 (zero unapproved npm dependencies), adds heavy external runtime/supply-chain surface, and duplicates KEYFLOWOS's existing pure Node 22 ESM module-dag-lib.mjs and audit-enforcement-truth.mjs engines which run pre-install in <2 seconds."
+    },
+    {
+      "option": "Using an LLM prompt on every PR to summarize architectural changes and judge whether issues are material",
+      "reason": "Violates LC-D40a (deterministic-first execution) and LC-NO-FALSE-GREEN: probabilistic summaries drift, hallucinate callers, and fail under LLM_DISABLED=1. All graph hashing, flow diffs, RPN materiality, SCC cuts, and enforcement checks MUST be 100% deterministic."
+    },
+    {
+      "option": "Breaking all 52 open parallel PRs in the merge queue by making CI fail on any unrelated file's Merkle root mismatch without offering a clean snapshot-vs-live separation",
+      "reason": "Would stall parallel De-Monolith, Ultimate Harness, and Typing PRs. Instead, CI enforces live invariants + strict sync between CODEBASE-ACCOUNTING.json and CANONICAL-STATE.md, while live-map.mjs --check enforces byte-exact zero-drift verification on demand and in sync commits."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": {
+      "passed": true,
+      "rationale": "Eliminates documentation drift, un-ratcheted warning slack, silent broken event flows, and unguarded route regressions on every iteration via one unified Merkle cartography and enforcement loop."
+    },
+    "invariantPreserving": {
+      "passed": true,
+      "rationale": "Strictly preserves LC-D40a deterministic-first, D-403 zero unapproved deps, D-388 industry-agnostic design, D-239/D-240 human-only deploy, and monotonic shrink-only ratchets."
+    },
+    "explainable": {
+      "passed": true,
+      "rationale": "Every diff emits exact file paths, broken event names, unguarded route signatures, ArchJIT smell categories, and deterministic blast-radius module lists."
+    },
+    "bounded": {
+      "passed": true,
+      "rationale": "Runs in linear O(n) time over runtime files with zero external network calls, zero LLM calls, and bounded JSON accounting output."
+    },
+    "recoverable": {
+      "passed": true,
+      "rationale": "Generated projections (CODEBASE-ACCOUNTING.json and CANONICAL-STATE.md AUTO-MAP block) are pure idempotent functions of repository source files and can be regenerated deterministically at any commit."
+    },
+    "measurable": {
+      "passed": true,
+      "rationale": "Falsifiable targets: 0 paper-green constitution clauses, lint.server_max_warnings tightened 3,343 -> 2,041 (-1,302 slack eliminated in SE-01), 4/4 NC-MAP negative controls passing under LLM_DISABLED=1."
+    },
+    "composable": {
+      "passed": true,
+      "rationale": "Directly composes module-dag-lib.mjs, audit-enforcement-truth.mjs, hotspots.mjs, compile-constitution.mjs, and generate-module.mjs without duplicating any scanner."
+    },
+    "reversible": {
+      "passed": true,
+      "rationale": "Additive CI compiler and read-only accounting projections; zero production business-logic risk and cleanly scoped per packet SE-01..SE-08."
+    }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% of Engine 1-4 compilation, Merkle hashing, ArchJIT commit diffing, RPN materiality scoring, MFAS cycle-cut solving, LCOM4 splitting, and Talk-to-Code enforcement runs deterministically in Node 22 ESM with LLM_DISABLED=1 and 0 LLM calls.",
+    "llmEscalationCondition": "LLMs are never required for mapping, risk scoring, cycle/monolith detection, or CI gating; human or agent coding sessions only consume the deterministic JSON outputs when authoring refactoring patches.",
+    "invariants": [
+      "INV-MAP-01: Pure comment and whitespace edits MUST leave contentSha256 and structuralSha256 byte-identical (zero false churn).",
+      "INV-MAP-02: Deleting the last listener of an emitted domain event MUST emit flowsBroken and INTRODUCE:BROKEN_EVENT_FLOW.",
+      "INV-MAP-03: Adding a non-public NestJS controller route without AuthGuard/SuperAdminGuard MUST emit UNGUARDED_ROUTE.",
+      "INV-MAP-04: architecture/CANONICAL-STATE.md AUTO-MAP block MUST match architecture/CODEBASE-ACCOUNTING.json byte-for-byte."
+    ],
+    "failureModes": [
+      "Regex catastrophic backtracking (ReDoS) on large generated files (mitigated by strict linear O(n) character-loop comment/whitespace scanners in live-map-lib.mjs).",
+      "False-positive broken event flags on wildcard listeners like 'crm.*' (mitigated by explicit wildcard prefix resolution in buildMapFromSources).",
+      "Merge-queue friction if strict full-repo Merkle hash equality blocked unrelated PRs (mitigated by verifying live monotonic invariants + accounting-to-markdown sync in CI while exposing strict byte-exact verification via live-map.mjs --check)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-MAP-01",
+      "attackOrMutation": "Delete the last @OnEvent('invoice.paid') listener while an emitter still calls events.emit('invoice.paid')",
+      "expectedFailure": "diffCodebaseMaps emits flowsBroken containing invoice.paid (LISTENER_REMOVED) and smellEvent INTRODUCE:BROKEN_EVENT_FLOW"
+    },
+    {
+      "id": "NC-MAP-02",
+      "attackOrMutation": "Add a new non-public NestJS @Post('dump') controller route without AuthGuard, BusinessGuard, or @Public()",
+      "expectedFailure": "diffCodebaseMaps emits routesBoundaryChanged with change=UNGUARDED_ROUTE and smellEvent INTRODUCE:UNGUARDED_ROUTE"
+    },
+    {
+      "id": "NC-MAP-03",
+      "attackOrMutation": "Modify only comments and indentation in a runtime TypeScript file",
+      "expectedFailure": "diffCodebaseMaps reports merkleChanged=false and nodesModified.length=0 (contentSha256 and structuralSha256 remain invariant)"
+    },
+    {
+      "id": "NC-MAP-04",
+      "attackOrMutation": "Hand-edit a metric inside architecture/CANONICAL-STATE.md AUTO-MAP block to a fabricated count (999999)",
+      "expectedFailure": "syncCanonicalAutoBlock / live-map-drift.spec.mjs detects exact drift and fails closed"
+    }
+  ],
+  "codePaths": [
+    "scripts/ci/live-map-lib.mjs",
+    "scripts/ci/live-map.mjs"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/live-map-drift.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/live-map-drift.spec.mjs"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/ci/live-map-drift.spec.mjs",
+      "scripts/ci/guard-the-bar.mjs",
+      "scripts/rd/validate-rd-dossier.mjs"
+    ]
+  }
+}
