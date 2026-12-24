@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -44,9 +44,20 @@ import {
   useSpatialIterations,
 } from "@/lib/key-avatar/key-spatial-snapshots";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
+import {
+  WARDROBE_SLOT_ORDER,
+  WARDROBE_SLOTS_REGISTRY,
+  getWardrobeRecipeForRenderStyle,
+  normalizeKeyAvatarWardrobe,
+  type WardrobeSlotId,
+} from "@/lib/key-avatar/key-avatar-wardrobe";
 import { AskKeyEmbodimentPanel, OsUiBuilderPanel } from "./key-self-embodiment-panel";
+import { KeyWardrobePanel } from "./key-wardrobe-panel";
+
+type SculptMode = "orbit" | "size" | "rotate" | "move";
 
 type StudioTab =
+  | "wardrobe"
   | "ask-key"
   | "ui-builder"
   | "presets"
@@ -166,7 +177,10 @@ function ColorRow({
 export function KeyAvatarStudio() {
   const config = useKeyAvatarConfig();
   const iterations = useSpatialIterations();
-  const [tab, setTab] = useState<StudioTab>("presets");
+  const [tab, setTab] = useState<StudioTab>("wardrobe");
+  const [selectedSlot, setSelectedSlot] = useState<WardrobeSlotId>("core");
+  const [sculptTarget, setSculptTarget] = useState<WardrobeSlotId | null>(null);
+  const [sculptMode, setSculptMode] = useState<SculptMode>("orbit");
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [exploded, setExploded] = useState(false);
   const [npcState, setNpcState] = useState<KeyNpcState>("idle");
@@ -176,6 +190,112 @@ export function KeyAvatarStudio() {
   const [iterStatus, setIterStatus] = useState<string | null>(null);
   const [importText, setImportText] = useState("");
   const [importMsg, setImportMsg] = useState<string | null>(null);
+
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchStartDistRef = useRef<number | null>(null);
+  const pinchStartScaleRef = useRef<number>(1.0);
+  const dragPrevRef = useRef<{ x: number; y: number } | null>(null);
+
+  const wardrobe = normalizeKeyAvatarWardrobe(config.wardrobe, config.renderStyle);
+  const isSculpting = sculptTarget !== null && sculptMode !== "orbit";
+
+  const updateSculptSlot = (
+    slotId: WardrobeSlotId,
+    updater: (prev: (typeof wardrobe)[WardrobeSlotId]) => (typeof wardrobe)[WardrobeSlotId],
+  ) => {
+    const curWardrobe = normalizeKeyAvatarWardrobe(config.wardrobe, config.renderStyle);
+    const nextSlot = updater(curWardrobe[slotId]);
+    saveKeyAvatarConfig({
+      ...config,
+      presetId: "custom-wardrobe",
+      wardrobe: { ...curWardrobe, [slotId]: nextSlot },
+    });
+  };
+
+  const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isSculpting || !sculptTarget) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointersRef.current.size === 1) {
+      dragPrevRef.current = { x: e.clientX, y: e.clientY };
+    } else if (pointersRef.current.size === 2) {
+      const pts = Array.from(pointersRef.current.values());
+      pinchStartDistRef.current = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      pinchStartScaleRef.current = wardrobe[sculptTarget].scale;
+      dragPrevRef.current = null;
+    }
+  };
+
+  const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isSculpting || !sculptTarget || !pointersRef.current.has(e.pointerId)) return;
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    // Two-finger pinch ALWAYS scales the selected component directly!
+    if (pointersRef.current.size === 2 && pinchStartDistRef.current && pinchStartDistRef.current > 8) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const ratio = dist / pinchStartDistRef.current;
+      const nextScale = Math.max(0.2, Math.min(2.5, Number((pinchStartScaleRef.current * ratio).toFixed(2))));
+      updateSculptSlot(sculptTarget, (prev) => ({ ...prev, scale: nextScale }));
+      return;
+    }
+
+    // One-finger drag in Size / Rotate / Move mode
+    if (pointersRef.current.size === 1 && dragPrevRef.current) {
+      const dx = e.clientX - dragPrevRef.current.x;
+      const dy = e.clientY - dragPrevRef.current.y;
+      dragPrevRef.current = { x: e.clientX, y: e.clientY };
+
+      if (sculptMode === "size") {
+        const delta = -dy * 0.008 + dx * 0.004;
+        updateSculptSlot(sculptTarget, (prev) => ({
+          ...prev,
+          scale: Math.max(0.2, Math.min(2.5, Number((prev.scale + delta).toFixed(2)))),
+        }));
+      } else if (sculptMode === "rotate") {
+        updateSculptSlot(sculptTarget, (prev) => ({
+          ...prev,
+          rotation: [
+            Math.max(-Math.PI, Math.min(Math.PI, Number((prev.rotation[0] + dy * 0.012).toFixed(3)))),
+            Math.max(-Math.PI, Math.min(Math.PI, Number((prev.rotation[1] + dx * 0.012).toFixed(3)))),
+            prev.rotation[2],
+          ],
+        }));
+      } else if (sculptMode === "move") {
+        updateSculptSlot(sculptTarget, (prev) => ({
+          ...prev,
+          position: [
+            Math.max(-1.5, Math.min(1.5, Number((prev.position[0] + dx * 0.006).toFixed(3)))),
+            Math.max(-1.5, Math.min(1.5, Number((prev.position[1] - dy * 0.006).toFixed(3)))),
+            prev.position[2],
+          ],
+        }));
+      }
+    }
+  };
+
+  const handleStagePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) {
+      pinchStartDistRef.current = null;
+    }
+    if (pointersRef.current.size === 1) {
+      const remaining = Array.from(pointersRef.current.values())[0];
+      dragPrevRef.current = { x: remaining.x, y: remaining.y };
+    } else {
+      dragPrevRef.current = null;
+    }
+  };
+
+  const handleStageWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!isSculpting || !sculptTarget) return;
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.06 : -0.06;
+    updateSculptSlot(sculptTarget, (prev) => ({
+      ...prev,
+      scale: Math.max(0.2, Math.min(2.5, Number((prev.scale + delta).toFixed(2)))),
+    }));
+  };
 
   const patch = (updater: (prev: KeyAvatarConfig) => KeyAvatarConfig) => {
     saveKeyAvatarConfig(updater(config));
@@ -258,15 +378,12 @@ export function KeyAvatarStudio() {
   };
 
   const TABS: { id: StudioTab; label: string }[] = [
+    { id: "wardrobe", label: "Wardrobe" },
     { id: "ask-key", label: "Ask KEY" },
     { id: "ui-builder", label: "UI Builder" },
     { id: "presets", label: "Presets" },
     { id: "forge", label: `3D Forge (${forgeAssets.length})` },
     { id: "iterations", label: `Versions (${iterations.length})` },
-    { id: "dome", label: "Lotus Dome" },
-    { id: "penteract", label: "5D Core" },
-    { id: "portal", label: "Keyhole" },
-    { id: "orbitals", label: "Orbitals" },
     { id: "constellation", label: "360° Sphere" },
     { id: "stage", label: "Bloom" },
     { id: "json", label: "JSON" },
@@ -304,6 +421,92 @@ export function KeyAvatarStudio() {
 
       {/* Live 3D Stage — pure infinite deep space (#000000), zero muddy backdrop spotlight */}
       <div className="relative flex-1 min-h-[54dvh] lg:min-h-dvh flex items-center justify-center bg-[#000000]">
+        {/* Floating Layer Selection & Touch-Sculpt Bar */}
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 max-w-[96vw]">
+          <div className="flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-white/[0.1] bg-[hsl(20_14%_6%/0.86)] px-2 py-1.5 backdrop-blur-xl">
+            <button
+              type="button"
+              onClick={() => {
+                fireSensory("tick");
+                setSculptTarget(null);
+                setSculptMode("orbit");
+              }}
+              className={`rounded-xl px-2 py-1 text-[10px] font-mono transition-colors ${
+                !isSculpting
+                  ? "bg-white/15 text-white"
+                  : "text-[hsl(30_12%_62%)] hover:text-white"
+              }`}
+            >
+              Orbit 360°
+            </button>
+            {WARDROBE_SLOT_ORDER.map((slotId) => {
+              const meta = WARDROBE_SLOTS_REGISTRY[slotId];
+              const s = wardrobe[slotId];
+              const active = sculptTarget === slotId && isSculpting;
+              const enabled = s.enabled && s.variant !== "none";
+              return (
+                <button
+                  key={slotId}
+                  type="button"
+                  onClick={() => {
+                    fireSensory("detent");
+                    setSelectedSlot(slotId);
+                    setSculptTarget(slotId);
+                    if (sculptMode === "orbit") setSculptMode("size");
+                  }}
+                  className={`inline-flex items-center gap-1 rounded-xl px-2 py-1 text-[10px] font-medium transition-colors ${
+                    active
+                      ? "bg-[hsl(24_95%_53%)] text-white"
+                      : "text-[hsl(30_14%_72%)] hover:text-white"
+                  }`}
+                >
+                  <span>{meta.shortLabel}</span>
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      enabled ? (active ? "bg-white" : "bg-emerald-400") : "bg-white/20"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {isSculpting && sculptTarget && (
+            <div className="flex items-center gap-1.5 rounded-full border border-[hsl(24_95%_55%/0.45)] bg-[hsl(20_14%_6%/0.92)] px-2.5 py-1 text-[10px] backdrop-blur-xl">
+              <span className="font-mono text-[hsl(24_95%_68%)]">
+                {WARDROBE_SLOTS_REGISTRY[sculptTarget].shortLabel}: {wardrobe[sculptTarget].scale.toFixed(2)}×
+              </span>
+              {(["size", "rotate", "move"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    fireSensory("tick");
+                    setSculptMode(m);
+                  }}
+                  className={`rounded-full px-2 py-0.5 capitalize font-medium ${
+                    sculptMode === m
+                      ? "bg-[hsl(24_95%_53%)] text-white"
+                      : "text-[hsl(30_14%_72%)] hover:text-white"
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  const def = getWardrobeRecipeForRenderStyle(config.renderStyle)[sculptTarget];
+                  updateSculptSlot(sculptTarget, () => def);
+                  fireSensory("detent");
+                }}
+                className="rounded-full border border-white/15 px-2 py-0.5 text-[hsl(30_14%_78%)] hover:text-white"
+              >
+                Reset
+              </button>
+            </div>
+          )}
+        </div>
 
         <div className="relative h-[54dvh] w-full lg:h-dvh">
           <KeyHologram3DLazy
@@ -315,10 +518,32 @@ export function KeyAvatarStudio() {
             outputLevel={voiceSim * 0.7}
             exploded={exploded}
             config={config}
+            selectedSlot={isSculpting ? sculptTarget : null}
+            disableOrbitControls={isSculpting}
+            onSelectSlot={(slotId) => {
+              setSelectedSlot(slotId);
+              setSculptTarget(slotId);
+              setSculptMode("size");
+              fireSensory("detent");
+            }}
             onSelectOrgan={(organ) => {
               if (organ === "nucleus") setExploded((prev) => !prev);
             }}
           />
+
+          {/* Multi-Touch Finger Sculpting Gesture Overlay (active only when a layer is selected) */}
+          {isSculpting && (
+            <div
+              onPointerDown={handleStagePointerDown}
+              onPointerMove={handleStagePointerMove}
+              onPointerUp={handleStagePointerUp}
+              onPointerCancel={handleStagePointerUp}
+              onWheel={handleStageWheel}
+              style={{ touchAction: "none" }}
+              className="absolute inset-0 z-10 cursor-ns-resize"
+              aria-label="Touch sculpt selected 3D component"
+            />
+          )}
         </div>
 
         {/* Bottom Stage Quick Bar (Explode + State + Voice Simulator) */}
@@ -396,6 +621,16 @@ export function KeyAvatarStudio() {
 
           {/* Tab Contents */}
           <div className="space-y-3 flex-1">
+            {tab === "wardrobe" && (
+              <KeyWardrobePanel
+                config={config}
+                selectedSlot={selectedSlot}
+                onSelectSlot={(slotId) => {
+                  setSelectedSlot(slotId);
+                  setSculptTarget(slotId);
+                }}
+              />
+            )}
             {tab === "ask-key" && <AskKeyEmbodimentPanel />}
             {tab === "ui-builder" && <OsUiBuilderPanel />}
             {tab === "presets" && (
@@ -440,7 +675,10 @@ export function KeyAvatarStudio() {
                         type="button"
                         onClick={() => {
                           fireSensory("confirm");
-                          saveKeyAvatarConfig(preset.config);
+                          saveKeyAvatarConfig({
+                            ...preset.config,
+                            wardrobe: getWardrobeRecipeForRenderStyle(preset.config.renderStyle),
+                          });
                         }}
                         className={`w-full rounded-2xl border p-3 text-left transition-all ${
                           active

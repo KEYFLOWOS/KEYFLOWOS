@@ -68,4 +68,19 @@ describe("KEY Self-Embodiment & Metaphysical UI Compiler", () => {
     const b = fingerprintEmbodiment(DEFAULT_KEY_AVATAR_CONFIG, DEFAULT_UI_PREFERENCES);
     expect(a).toBe(b);
   });
+
+  it("supports mix-and-match 6-slot Wardrobe self-dressing from natural language", () => {
+    const plan = compileKeySelfEmbodimentDirective(
+      "Use sentient brain-key with fullerene crystal dome, add 4 sacred rune orbitals, and bigger dome",
+      DEFAULT_KEY_AVATAR_CONFIG,
+      DEFAULT_UI_PREFERENCES,
+      "key",
+    );
+    expect(plan.constitutional.valid).toBe(true);
+    expect(plan.nextAvatar.wardrobe?.core.variant).toBe("sentient-brain-key");
+    expect(plan.nextAvatar.wardrobe?.dome.variant).toBe("fullerene-tesseract-crystal");
+    expect(plan.nextAvatar.wardrobe?.dome.scale).toBeGreaterThan(1.0);
+    expect(plan.nextAvatar.wardrobe?.orbitals.enabled).toBe(true);
+    expect(plan.nextAvatar.wardrobe?.orbitals.count).toBe(4);
+  });
 });

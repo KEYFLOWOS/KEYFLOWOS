@@ -1,6 +1,11 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import {
+  DEFAULT_KEY_WARDROBE,
+  normalizeKeyAvatarWardrobe,
+  type KeyAvatarWardrobeConfig,
+} from "./key-avatar-wardrobe";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 
 /**
@@ -140,6 +145,8 @@ export interface KeyAvatarConfig {
   constellation: KeyAvatarConstellationConfig;
   forge: KeyAvatarForgeConfig;
   taste: KeyAvatarTasteConfig;
+  /** Composable 6-slot Modular Wardrobe (all components independently swappable & sculptable). */
+  wardrobe?: KeyAvatarWardrobeConfig;
 }
 
 export const MOOD_PALETTES: Record<LatticeMood, KeyAvatarPaletteConfig> = {
@@ -263,10 +270,11 @@ export const DEFAULT_KEY_AVATAR_CONFIG: KeyAvatarConfig = {
     autoSpinSpeed: 0.28,
   },
   taste: {
-    negativeSpace: 1.0,
-    domeTransparency: 1.0,
-    keyholeDarkness: 1.0,
+    negativeSpace: 0.72,
+    domeTransparency: 0.78,
+    keyholeDarkness: 0.9,
   },
+  wardrobe: DEFAULT_KEY_WARDROBE,
 };
 
 export interface KeyAvatarPreset {
@@ -632,6 +640,10 @@ function mergeConfig(partial: Partial<KeyAvatarConfig> | null | undefined): KeyA
       domeTransparency: clampFinite(tst.domeTransparency, d.taste.domeTransparency, 0, 1),
       keyholeDarkness: clampFinite(tst.keyholeDarkness, d.taste.keyholeDarkness, 0, 1),
     },
+    wardrobe: normalizeKeyAvatarWardrobe(
+      partial.wardrobe,
+      typeof partial.renderStyle === "string" ? partial.renderStyle : d.renderStyle,
+    ),
   };
 }
 

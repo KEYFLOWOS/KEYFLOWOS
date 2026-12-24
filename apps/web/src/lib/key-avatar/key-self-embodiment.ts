@@ -21,6 +21,10 @@ import {
   type KeyAvatarRenderStyle,
 } from "./key-avatar-config";
 import {
+  getWardrobeRecipeForRenderStyle,
+  normalizeKeyAvatarWardrobe,
+} from "./key-avatar-wardrobe";
+import {
   DEFAULT_UI_PREFERENCES,
   normalizeUiPreferences,
   readUiPreferences,
@@ -208,7 +212,10 @@ export function compileKeySelfEmbodimentDirective(
   const avatarPatch: Partial<KeyAvatarConfig> = {};
   const uiPatch: Partial<UiPresentationPreferences> = {};
 
-  // 1. Avatar Edition Matching
+  // 1. Avatar Edition Matching (populates 6-slot Wardrobe base recipe)
+  let nextWardrobe = normalizeKeyAvatarWardrobe(currentAvatar.wardrobe, currentAvatar.renderStyle);
+  let wardrobeMutated = false;
+
   for (const rule of AVATAR_STYLE_RULES) {
     if (rule.keywords.test(text)) {
       const matchingPreset = KEY_AVATAR_PRESETS.find((p) => p.config.renderStyle === rule.renderStyle);
@@ -217,9 +224,57 @@ export function compileKeySelfEmbodimentDirective(
       } else {
         avatarPatch.renderStyle = rule.renderStyle;
       }
+      nextWardrobe = getWardrobeRecipeForRenderStyle(rule.renderStyle);
+      wardrobeMutated = true;
       rationale.push(`Embodiment form → ${rule.label}`);
       break;
     }
+  }
+
+  // 1b. Modular Wardrobe Slot Self-Dressing (mix-and-match any organ across editions!)
+  if (/\b(remove|hide|no)\s+(outer\s+)?dome\b/i.test(text)) {
+    nextWardrobe.dome = { ...nextWardrobe.dome, enabled: false, variant: "none" };
+    wardrobeMutated = true;
+    rationale.push("Wardrobe Dome → Removed (open deep space)");
+  } else if (/\b(fullerene|crystal\s*dome|tesseract\s*dome)\b/i.test(text)) {
+    nextWardrobe.dome = { ...nextWardrobe.dome, enabled: true, variant: "fullerene-tesseract-crystal" };
+    wardrobeMutated = true;
+    rationale.push("Wardrobe Dome → 90-Edge Fullerene 4D Crystal Cage");
+  } else if (/\b(lotus\s*dome|lotus\s*of\s*life)\b/i.test(text)) {
+    nextWardrobe.dome = { ...nextWardrobe.dome, enabled: true, variant: "lotus-of-life-18" };
+    wardrobeMutated = true;
+    rationale.push("Wardrobe Dome → 18-Meridian Lotus of Life");
+  }
+
+  if (/\b(remove|hide|no)\s+orbitals?\b/i.test(text)) {
+    nextWardrobe.orbitals = { ...nextWardrobe.orbitals, enabled: false, variant: "none" };
+    wardrobeMutated = true;
+    rationale.push("Wardrobe Orbitals → Hidden");
+  } else if (/\b(add|with|enable)\s+(?:(\d)\s+)?(?:sacred\s*)?(?:rune\s*)?orbitals?\b/i.test(text)) {
+    const countMatch = text.match(/\b(\d)\s+(?:sacred\s*)?(?:rune\s*)?orbitals?\b/i);
+    const count = countMatch ? Math.max(1, Math.min(6, Number(countMatch[1]))) : 3;
+    nextWardrobe.orbitals = {
+      ...nextWardrobe.orbitals,
+      enabled: true,
+      variant: /classic|orb/i.test(text) ? "classic-sentinel-orbitals" : "sacred-rune-orbitals",
+      count,
+    };
+    wardrobeMutated = true;
+    rationale.push(`Wardrobe Orbitals → ${count} Sacred Rune Rings`);
+  }
+
+  if (/\b(bigger|larger)\s+dome\b/i.test(text)) {
+    nextWardrobe.dome = { ...nextWardrobe.dome, scale: Math.min(2.5, Number((nextWardrobe.dome.scale + 0.25).toFixed(2))) };
+    wardrobeMutated = true;
+    rationale.push(`Scaled Dome up to ${nextWardrobe.dome.scale}×`);
+  } else if (/\b(smaller|tighter)\s+dome\b/i.test(text)) {
+    nextWardrobe.dome = { ...nextWardrobe.dome, scale: Math.max(0.3, Number((nextWardrobe.dome.scale - 0.2).toFixed(2))) };
+    wardrobeMutated = true;
+    rationale.push(`Scaled Dome down to ${nextWardrobe.dome.scale}×`);
+  }
+
+  if (wardrobeMutated) {
+    avatarPatch.wardrobe = nextWardrobe;
   }
 
   // 2. Avatar Taste Dials

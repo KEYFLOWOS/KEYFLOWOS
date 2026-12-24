@@ -2964,3 +2964,18 @@ export function KeyExtendedEditionAssembly(props: ExtendedEditionProps) {
       return <CelestialAstrolabeAssembly {...props} />;
   }
 }
+
+export {
+  SculptedKeyholeCore,
+  LatticeStruts,
+  buildRevolvedKeyholeGeometry,
+  buildInfallingToroidalStreamGeometry,
+  createInfallingMagneticStreamMaterial,
+  createGlassAuroraFieldMaterial,
+  buildFullereneLiquidGlassDomeGeometry,
+  create3DDimensionalWaveShellMaterial,
+  createTesseractCrystalCageMaterial,
+  createOmniscientEyeIrisMaterial,
+  createCelestialHaloMaterial,
+  createSentientBrainMaterial,
+};

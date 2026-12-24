@@ -12,6 +12,8 @@ import {
   RevolvedKeyholeCore,
 } from "@/components/ui/key-hologram-editions";
 import { KeyGltfHybridAssembly } from "@/components/ui/key-gltf-hybrid-assembly";
+import { KeyWardrobeScene } from "@/components/ui/key-wardrobe-scene";
+import type { WardrobeSlotId } from "@/lib/key-avatar/key-avatar-wardrobe";
 import type { LatticeMood } from "@/components/ui/key-lattice-field";
 import type { KeyNpcState } from "@/components/ui/key-hologram-entity";
 import { fireSensory } from "@/lib/sensory/sensory-engine";
@@ -64,6 +66,12 @@ export interface KeyHologram3DProps {
   exploded?: boolean;
   /** Optional explicit config override (defaults to live stored KeyAvatarConfig layer). */
   config?: KeyAvatarConfig;
+  /** Currently selected Wardrobe Slot in `/key-studio` (renders luminous selection ring). */
+  selectedSlot?: WardrobeSlotId | null;
+  /** Fired when user taps a 3D Wardrobe Slot in `/key-studio`. */
+  onSelectSlot?: (slot: WardrobeSlotId) => void;
+  /** Temporarily disables OrbitControls while user is finger-sculpting a selected slot. */
+  disableOrbitControls?: boolean;
   /** Callback when a user clicks the Keyhole Portal epicenter or an orbital sentinel node. */
   onSelectOrgan?: (organ: KeyOrganId) => void;
   /** Additional container classes. */
@@ -1920,6 +1928,8 @@ export function KeySpiritCoreGroup({
   config,
   syncCamera = true,
   showPedestal = true,
+  selectedSlot = null,
+  onSelectSlot,
   onSelectOrgan,
 }: {
   state: KeyNpcState;
@@ -1930,6 +1940,8 @@ export function KeySpiritCoreGroup({
   config: KeyAvatarConfig;
   syncCamera?: boolean;
   showPedestal?: boolean;
+  selectedSlot?: WardrobeSlotId | null;
+  onSelectSlot?: (slot: WardrobeSlotId) => void;
   onSelectOrgan?: (organ: KeyOrganId) => void;
 }) {
   const palette: KeyAvatarPaletteConfig = config.useCustomPalette
@@ -2043,7 +2055,19 @@ export function KeySpiritCoreGroup({
       )}
 
       <group ref={hoverRootRef}>
-        {config.renderStyle === "custom-glb-hybrid" ? (
+        {config.wardrobe ? (
+          <KeyWardrobeScene
+            config={config}
+            palette={palette}
+            explodeRef={explodeRef}
+            audioEnergyRef={audioEnergyRef}
+            hot={hovered === "nucleus"}
+            selectedSlot={selectedSlot}
+            onSelectSlot={onSelectSlot}
+            onClickPortal={() => handleOrganClick("nucleus")}
+            onHoverPortal={(h) => setHovered(h ? "nucleus" : null)}
+          />
+        ) : config.renderStyle === "custom-glb-hybrid" ? (
           <KeyGltfHybridAssembly
             forge={config.forge}
             palette={palette}
@@ -2291,6 +2315,9 @@ export function KeyHologram3D({
   outputLevel = 0,
   exploded = false,
   config: configOverride,
+  selectedSlot = null,
+  onSelectSlot,
+  disableOrbitControls = false,
   onSelectOrgan,
   className = "",
 }: KeyHologram3DProps) {
@@ -2332,9 +2359,12 @@ export function KeyHologram3D({
           outputLevel={outputLevel}
           exploded={exploded}
           config={activeConfig}
+          selectedSlot={selectedSlot}
+          onSelectSlot={onSelectSlot}
           onSelectOrgan={onSelectOrgan}
         />
         <OrbitControls
+          enabled={!disableOrbitControls}
           enablePan={false}
           enableZoom={enableZoom}
           enableRotate
