@@ -7,6 +7,7 @@ import { GeneratedReport } from "@/lib/client";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency } from "./report-types";
 import { MetricCard, DataTable, NarrativeSection, StatusBadge, CollapsibleSection } from "./shared-components";
+import { PnlHealthScorecard } from "./pnl-health-scorecard";
 
 export function PnlView({ report }: { report: GeneratedReport }) {
   const router = useRouter();
@@ -121,6 +122,16 @@ export function PnlView({ report }: { report: GeneratedReport }) {
           </div>
         </div>
       </div>
+
+      <PnlHealthScorecard
+        metrics={{
+          revenueTotal: m.revenue.total,
+          revenueOutstanding: m.revenue.outstanding,
+          overdueCount: m.revenue.overdueCount,
+          expensesTotal: m.expenses.total,
+          profitMarginPct: m.profitability.profitMargin,
+        }}
+      />
     </div>
   );
 }
