@@ -124,8 +124,8 @@ BUSINESS CONTEXT:
 - Revenue Model: ${business.revenueModel || 'N/A'}
 - Currency: ${business.currency}
 - Description: ${business.description || 'N/A'}
-${blueprintCtx ? `- Blueprint Completeness: ${(blueprintCtx as any).completeness || 'N/A'}%` : ''}
-${workloadSnapshot ? `- Team Utilization: ${(workloadSnapshot as any).utilizationPercent || 'N/A'}%` : ''}
+${blueprintCtx ? `- Blueprint Completeness: ${(blueprintCtx as { completeness?: number }).completeness || 'N/A'}%` : ''}
+${workloadSnapshot ? `- Team Utilization: ${(workloadSnapshot as { utilizationPercent?: number }).utilizationPercent || 'N/A'}%` : ''}
 
 ACTIVE GOALS:
 ${goals.map(g => `- ${g.title} (${g.category}): ${g.currentValue ?? 0}/${g.targetValue ?? '?'} ${g.unit || ''}`).join('\n')}
@@ -187,8 +187,8 @@ RULES:
     let parsed: PlanGenerationResult;
     try {
       parsed = JSON.parse(result.content);
-    } catch (err: any) {
-      this.logger.warn(`Plan generation JSON parse failed, attempting repair: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.warn(`Plan generation JSON parse failed, attempting repair: ${err instanceof Error ? err.message : String(err)}`);
       const jsonMatch = result.content.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         parsed = JSON.parse(jsonMatch[0]);
@@ -339,8 +339,8 @@ Respond with JSON only:
     let parsed: ImpactAnalysisResult;
     try {
       parsed = JSON.parse(result.content);
-    } catch (err: any) {
-      this.logger.warn(`Impact analysis JSON parse failed: ${(err as Error).message}`);
+    } catch (err: unknown) {
+      this.logger.warn(`Impact analysis JSON parse failed: ${err instanceof Error ? err.message : String(err)}`);
       parsed = {
         canProceed: true,
         dependencyViolations: [],
@@ -502,7 +502,7 @@ Respond with JSON only:
     return null;
   }
 
-  private buildToolPayload(toolName: string, event: any): Record<string, unknown> | null {
+  private buildToolPayload(toolName: string, _event: unknown): Record<string, unknown> | null {
     // Build minimal payload based on tool name — executor will fill in gaps
     const basePayload: Record<string, unknown> = {};
     if (toolName.includes('commerce')) {

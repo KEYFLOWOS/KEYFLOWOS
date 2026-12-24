@@ -39,7 +39,7 @@ export class ProcurementController {
   @Post('businesses/:businessId')
   @UseGuards(BusinessGuard, ModuleScopeGuard)
   @CrmRateLimit(30, 60_000)
-  async create(@Param('businessId') businessId: string, @Req() req: any, @Body() dto: CreateProcurementRequestDto) {
+  async create(@Param('businessId') businessId: string, @Req() req: ActorRequest, @Body() dto: CreateProcurementRequestDto) {
     return this.service.create(businessId, dto, req.user?.id);
   }
 
@@ -97,7 +97,7 @@ export class ProcurementController {
   @Post('businesses/:businessId/:id/approve')
   @UseGuards(BusinessGuard, ModuleScopeGuard)
   @CrmRateLimit(30, 60_000)
-  async approve(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
+  async approve(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: ActorRequest) {
     return this.service.updateStatus(businessId, id, 'APPROVED', req.user?.id);
   }
 
@@ -105,7 +105,7 @@ export class ProcurementController {
   @Post('businesses/:businessId/:id/reject')
   @UseGuards(BusinessGuard, ModuleScopeGuard)
   @CrmRateLimit(30, 60_000)
-  async reject(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any, @Body() body: RejectProcurementRequestDto) {
+  async reject(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: ActorRequest, @Body() body: RejectProcurementRequestDto) {
     return this.service.updateStatus(businessId, id, 'REJECTED', req.user?.id, body.reason);
   }
 
@@ -121,7 +121,7 @@ export class ProcurementController {
   @Post('businesses/:businessId/:id/issue-po')
   @UseGuards(BusinessGuard, ModuleScopeGuard)
   @CrmRateLimit(30, 60_000)
-  async issuePO(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any) {
+  async issuePO(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: ActorRequest) {
     return this.service.issuePO(businessId, id, req.user?.id);
   }
 
