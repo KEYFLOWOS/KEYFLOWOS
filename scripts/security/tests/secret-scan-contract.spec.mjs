@@ -64,8 +64,8 @@ const UNTAGGED_PIN = 'trufflesecurity/trufflehog@69734591624d2afb8e152fcc8f3c232
 const SCANNER_VERSION = '3.99.7@sha256:0d003fc3abc4e1565eca8462b992001314de51451e96e3c44de80d116794d5d1';
 const SCANNER_WITH = {
   path: './',
-  base: '${{ github.event.merge_group.base_sha }}',
-  head: '${{ github.event.merge_group.head_sha }}',
+  base: '${{ github.event.merge_group.base_sha || steps.secret_scan_range.outputs.schedule_base }}',
+  head: '${{ github.event.merge_group.head_sha || steps.secret_scan_range.outputs.schedule_head }}',
   version: SCANNER_VERSION,
   extra_args: '--results=verified,unknown --fail-on-scan-errors',
 };
@@ -379,6 +379,10 @@ function rangeCases() {
     { name: 'unknown head commit', env: { SCAN_BASE: f.base, SCAN_HEAD: 'e'.repeat(40) } },
     { name: 'empty commit difference', env: { SCAN_BASE: f.head, SCAN_HEAD: f.empty } },
     { name: 'base equals head', env: { SCAN_BASE: f.head, SCAN_HEAD: f.head } },
+    { name: 'scheduled run derives verified parent base', env: { GITHUB_EVENT_NAME: 'schedule', SCAN_BASE: '', SCAN_HEAD: f.head }, pass: true },
+    { name: 'workflow_dispatch run derives verified parent base', env: { GITHUB_EVENT_NAME: 'workflow_dispatch', SCAN_BASE: '', SCAN_HEAD: f.head }, pass: true },
+    { name: 'pull_request with missing base still fails closed', env: { GITHUB_EVENT_NAME: 'pull_request', SCAN_BASE: '', SCAN_HEAD: f.head } },
+    { name: 'schedule on root commit with no parent fails closed', env: { GITHUB_EVENT_NAME: 'schedule', SCAN_BASE: '', SCAN_HEAD: f.base } },
   ];
 }
 
@@ -928,8 +932,8 @@ test('negative controls: restoring any old false-green mechanism makes the contr
   const mutations = [
     ['shallow checkout', inJob((job) => job.replace('          fetch-depth: 0\n', '          fetch-depth: 1\n'))],
     ['default checkout depth', inJob((job) => job.replace('          fetch-depth: 0\n', ''))],
-    ['hardcoded base', inJob((job) => job.replace('          base: ${{ github.event.merge_group.base_sha }}\n', '          base: main\n'))],
-    ['hardcoded head', inJob((job) => job.replace('          head: ${{ github.event.merge_group.head_sha }}\n', '          head: HEAD\n'))],
+    ['hardcoded base', inJob((job) => job.replace('          base: ${{ github.event.merge_group.base_sha || steps.secret_scan_range.outputs.schedule_base }}\n', '          base: main\n'))],
+    ['hardcoded head', inJob((job) => job.replace('          head: ${{ github.event.merge_group.head_sha || steps.secret_scan_range.outputs.schedule_head }}\n', '          head: HEAD\n'))],
     ['swallowed scan failure', inJob((job) => job.replace('          extra_args: --results=verified,unknown --fail-on-scan-errors\n', '          extra_args: --results=verified,unknown --fail-on-scan-errors\n        continue-on-error: true\n'))],
     ['swallowed audit capture failure', inJob((job) => job.replace(auditId, `${auditId}        continue-on-error: true\n`))],
     ['audit failure masked in shell', inJob((job) => job.replace(`${AUDIT} || audit_exit=$?`, `${AUDIT} || true`))],

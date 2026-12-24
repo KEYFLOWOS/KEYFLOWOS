@@ -69,11 +69,11 @@ export function mergeQueueProblems(workflowTexts) {
   if (!ciText.includes('SCAN_HEAD: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}')) {
     problems.push('ci-cd.yml SCAN_HEAD must fall back to github.event.merge_group.head_sha');
   }
-  if (!ciText.includes('base: ${{ github.event.merge_group.base_sha }}')) {
-    problems.push('ci-cd.yml TruffleHog step must pass base: ${{ github.event.merge_group.base_sha }}');
+  if (!ciText.includes('base: ${{ github.event.merge_group.base_sha || steps.secret_scan_range.outputs.schedule_base }}')) {
+    problems.push('ci-cd.yml TruffleHog step must pass base: ${{ github.event.merge_group.base_sha || steps.secret_scan_range.outputs.schedule_base }}');
   }
-  if (!ciText.includes('head: ${{ github.event.merge_group.head_sha }}')) {
-    problems.push('ci-cd.yml TruffleHog step must pass head: ${{ github.event.merge_group.head_sha }}');
+  if (!ciText.includes('head: ${{ github.event.merge_group.head_sha || steps.secret_scan_range.outputs.schedule_head }}')) {
+    problems.push('ci-cd.yml TruffleHog step must pass head: ${{ github.event.merge_group.head_sha || steps.secret_scan_range.outputs.schedule_head }}');
   }
 
   const workerText = workflowTexts['.github/workflows/agent-control-worker-proof.yml'] || '';
@@ -288,7 +288,7 @@ test('MQ-05 (D-278 / P317a): negative controls reject missing merge_group trigge
   const noTruffleBase = {
     ...baseline,
     '.github/workflows/ci-cd.yml': baseline['.github/workflows/ci-cd.yml'].replace(
-      'base: ${{ github.event.merge_group.base_sha }}',
+      'base: ${{ github.event.merge_group.base_sha || steps.secret_scan_range.outputs.schedule_base }}',
       '',
     ),
   };
