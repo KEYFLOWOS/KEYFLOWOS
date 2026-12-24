@@ -1,17 +1,5 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
-const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import {
-  BadRequestException,
-  ConflictException,
-  ForbiddenException,
-  Inject,
-  Injectable,
-  Logger,
-  NotFoundException,
-  Optional,
-  ServiceUnavailableException,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, Optional, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { timingSafeStringEqual } from '../../core/security/timing-safe-equal';
 import { createHmac, randomBytes } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -19,8 +7,11 @@ import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { GmailConnector } from '../../core/connectors/implementations/gmail.connector';
 import { decryptToken, encryptToken } from '../../core/crypto/token-crypto';
 import { getCurrentBusinessId } from '../../core/tenant/tenant-context';
-import { providerFailure, readProviderFailureBody } from '../../core/connectors/provider-failure';
 import type { Prisma } from '@prisma/client';
+import { GmailMailboxOpsDelegate, type GmailMailboxOpsHost } from './delegates/gmail-mailbox-ops.delegate';
+import { GmailOAuthConnectorDelegate, type GmailOAuthConnectorHost } from './delegates/gmail-oauth-connector.delegate';
+
+const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 /**
  * R0-CMF5-GMAIL-CONNECT-BINDING (COST-LEDGER-001 section 7 items 4 and 5;
@@ -29,18 +20,23 @@ import type { Prisma } from '@prisma/client';
  * disconnecting it is OWNER only (owner ruling D-11).
  */
 export const GMAIL_OWNER_ONLY = 'GMAIL_OWNER_ONLY';
+
 const GMAIL_OWNER_ONLY_MESSAGE = 'Only the business owner can connect, replace or disconnect the business mailbox';
+
 export const GMAIL_PENDING_NOT_FOUND = 'GMAIL_PENDING_NOT_FOUND';
+
 /**
  * R0-CMF5 review ST-CMF5-2: the confirmation names the mailbox the owner was
  * shown (GET .../gmail/pending/:id), and it must be the staged one.
  */
 export const GMAIL_PENDING_EMAIL_MISMATCH = 'GMAIL_PENDING_EMAIL_MISMATCH';
+
 /**
  * R0-CMF5 review ST-CMF5-3: the request's tenant (TenantInterceptor) is not the
  * business the verified OAuth state names, so nothing is staged.
  */
 export const GMAIL_STATE_TENANT_MISMATCH = 'GMAIL_STATE_TENANT_MISMATCH';
+
 /**
  * R0-CMF5 review 2 SEC-CMF5-R3: the consent returned no refresh token, so the
  * staged mailbox could never send once its hour-long access token expires, and
@@ -69,7 +65,7 @@ const PENDING_WINDOW_MS = 15 * 60 * 1000;
  * ConnectorAccount, so a PENDING row is never taken for a live connection:
  * sendEmail and every inbox read use Business.gmail* only.
  */
-const PENDING_ROW = { provider: 'GOOGLE', service: 'GMAIL', status: 'PENDING' } as const;
+export const PENDING_ROW = { provider: 'GOOGLE', service: 'GMAIL', status: 'PENDING' } as const;
 
 /** The live Gmail check the Google Suite callback made with the fresh access token (no token in it). */
 export interface GmailLiveCheck {
@@ -92,7 +88,7 @@ export interface PendingGmailOrigin {
 }
 
 /** What a staged connection is bound to (connector_accounts.settings). */
-interface PendingBinding {
+export interface PendingBinding {
   purpose: 'gmail-connect';
   userId: string;
   nonce: string;
@@ -121,7 +117,7 @@ export interface StagedGmailTokens {
 }
 
 /** A pending row is expired once its window has passed, by either clock it carries. */
-function isPendingExpired(row: { createdAt: Date | null; settings: unknown }, now: number): boolean {
+export function isPendingExpired(row: { createdAt: Date | null; settings: unknown }, now: number): boolean {
   const created = row.createdAt instanceof Date ? row.createdAt.getTime() : NaN;
   if (!(created > now - PENDING_WINDOW_MS)) return true;
   const binding = (row.settings ?? {}) as Partial<PendingBinding>;
@@ -129,7 +125,7 @@ function isPendingExpired(row: { createdAt: Date | null; settings: unknown }, no
   return !(expiresAt > now);
 }
 
-function gmailPendingNotFound(): NotFoundException {
+export function gmailPendingNotFound(): NotFoundException {
   return new NotFoundException({
     code: GMAIL_PENDING_NOT_FOUND,
     message: 'No pending Gmail connection of yours with this id for this business; start the connection again',
@@ -157,7 +153,7 @@ function gmailPendingNotFound(): NotFoundException {
  * sites (exchangeCodeForTokens, getUserInfo, the pending-connection steps)
  * keep their 400.
  */
-function gmailNotConfigured(message: string): ServiceUnavailableException {
+export function gmailNotConfigured(message: string): ServiceUnavailableException {
   return new ServiceUnavailableException({
     code: 'provider_not_configured',
     service: 'gmail',
@@ -166,14 +162,14 @@ function gmailNotConfigured(message: string): ServiceUnavailableException {
   });
 }
 
-interface GoogleToken {
+export interface GoogleToken {
   access_token: string;
   refresh_token?: string;
   expires_in?: number;
   token_type?: string;
 }
 
-interface OAuthState {
+export interface OAuthState {
   businessId: string;
   /**
    * R0-CMF5: the user who asked for the auth URL. Only this user can confirm
@@ -186,18 +182,32 @@ interface OAuthState {
   purpose: 'gmail';
 }
 
-interface UserInfo {
+export interface UserInfo {
   email: string;
   name?: string;
+}
+
+/** Minimal shape of a Gmail MIME part — only the fields the walk above reads. */
+export interface GmailPart {
+  filename?: string;
+  mimeType?: string;
+  headers?: Array<{ name: string; value: string }>;
+  body?: { attachmentId?: string; size?: number };
+  parts?: GmailPart[];
 }
 
 @Injectable()
 export class GmailService {
   private readonly logger = new Logger(GmailService.name);
+
   private readonly clientId = process.env.GOOGLE_CLIENT_ID;
+
   private readonly clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
   private readonly redirectUri = process.env.GMAIL_REDIRECT_URI || process.env.GOOGLE_REDIRECT_URI?.replace('/api/crm/google/callback', '/api/commerce/gmail/callback');
+
   private readonly stateSecret = process.env.GOOGLE_STATE_SECRET;
+
   /**
    * Nonces of OAuth states this process has accepted, with their expiry (R0-07
    * review ST-2): a signed state is good for one callback, so a captured or
@@ -216,6 +226,16 @@ export class GmailService {
     if (!this.stateSecret) {
       this.logger.warn('GOOGLE_STATE_SECRET not configured - Gmail OAuth will not be secure');
     }
+  }
+
+  private _mailboxOpsDelegate?: GmailMailboxOpsDelegate;
+  private get mailboxOpsDelegate(): GmailMailboxOpsDelegate {
+    return (this._mailboxOpsDelegate ??= new GmailMailboxOpsDelegate(this as unknown as GmailMailboxOpsHost));
+  }
+
+  private _oauthConnectorDelegate?: GmailOAuthConnectorDelegate;
+  private get oauthConnectorDelegate(): GmailOAuthConnectorDelegate {
+    return (this._oauthConnectorDelegate ??= new GmailOAuthConnectorDelegate(this as unknown as GmailOAuthConnectorHost));
   }
 
   private ensureStateSecret(): string {
@@ -485,103 +505,19 @@ export class GmailService {
    * GOOGLE_STATE_SECRET. The caller has already passed assertConnectAuthority.
    */
   getAuthUrl(businessId: string, userId: string): string {
-    if (!this.clientId) {
-      throw gmailNotConfigured('Google OAuth not configured');
-    }
-
-    const state: OAuthState = {
-      businessId,
-      userId,
-      nonce: randomBytes(16).toString('hex'),
-      exp: Date.now() + 10 * 60 * 1000,
-      purpose: 'gmail',
-    };
-    
-    const signedState = this.signState(state);
-    
-    const scopes = [
-      'https://www.googleapis.com/auth/gmail.modify',
-      'https://www.googleapis.com/auth/gmail.send',
-      'https://www.googleapis.com/auth/userinfo.email',
-      'https://www.googleapis.com/auth/userinfo.profile',
-    ];
-    
-    const params = new URLSearchParams({
-      client_id: this.clientId,
-      redirect_uri: this.redirectUri ?? '',
-      response_type: 'code',
-      scope: scopes.join(' '),
-      access_type: 'offline',
-      prompt: 'consent',
-      state: signedState,
-    });
-    
-    return `https://accounts.google.com/o/oauth2/auth?${params.toString()}`;
+    return this.oauthConnectorDelegate.getAuthUrl(businessId, userId);
   }
 
   async exchangeCodeForTokens(code: string): Promise<GoogleToken> {
-    if (!this.clientId || !this.clientSecret || !this.redirectUri) {
-      throw gmailNotConfigured('Google OAuth not configured');
-    }
-
-    const response = await fetch('https://oauth2.googleapis.com/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        client_id: this.clientId,
-        client_secret: this.clientSecret,
-        grant_type: 'authorization_code',
-        code,
-        redirect_uri: this.redirectUri,
-      }),
-    });
-
-    if (!response.ok) {
-      const error = await response.text();
-      this.logger.error(`Token exchange failed: ${error}`);
-      throw new BadRequestException('Failed to exchange authorization code');
-    }
-
-    return response.json();
+    return this.oauthConnectorDelegate.exchangeCodeForTokens(code);
   }
 
   async refreshAccessToken(refreshToken: string): Promise<GoogleToken> {
-    if (!this.clientId || !this.clientSecret) {
-      throw gmailNotConfigured('Google OAuth not configured');
-    }
-
-    const response = await fetch('https://oauth2.googleapis.com/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        client_id: this.clientId,
-        client_secret: this.clientSecret,
-        grant_type: 'refresh_token',
-        refresh_token: refreshToken,
-      }),
-    });
-
-    if (!response.ok) {
-      // W11-PROVIDER-OUTAGE-503: a 400/401 (invalid_grant: a revoked or expired
-      // grant, which needs a reconnect) stays 400; a 5xx or 429 is 503.
-      throw providerFailure('gmail', response.status, await readProviderFailureBody(response), 'Failed to refresh access token');
-    }
-
-    return response.json();
+    return this.oauthConnectorDelegate.refreshAccessToken(refreshToken);
   }
 
   async getUserInfo(accessToken: string): Promise<UserInfo> {
-    const response = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    });
-
-    if (!response.ok) {
-      throw new BadRequestException('Failed to get user info');
-    }
-
-    return response.json();
+    return this.oauthConnectorDelegate.getUserInfo(accessToken);
   }
 
   /**
@@ -595,20 +531,7 @@ export class GmailService {
    * nothing and calls no Google endpoint.
    */
   async stagePendingConnection(state: OAuthState, code: string): Promise<{ pendingId: string }> {
-    if (typeof state?.userId !== 'string' || state.userId.length === 0) {
-      throw new BadRequestException('OAuth state names no user');
-    }
-    if (typeof code !== 'string' || code.length === 0) {
-      throw new BadRequestException('Authorization code is required');
-    }
-    this.assertStateTenant(state.businessId);
-    const tokens = await this.exchangeCodeForTokens(code);
-    const userInfo = await this.getUserInfo(tokens.access_token);
-    return this.stagePendingTokens(
-      { businessId: state.businessId, userId: state.userId, nonce: state.nonce },
-      userInfo.email,
-      tokens,
-    );
+    return this.oauthConnectorDelegate.stagePendingConnection(state, code);
   }
 
   /**
@@ -695,18 +618,7 @@ export class GmailService {
    * of the business are swept first.
    */
   private async findOwnPending(businessId: string, actorId: string, pendingId: string) {
-    const now = Date.now();
-    await this.sweepExpiredPending(businessId, now);
-    const row = await this.prisma.client.connectorAccount.findFirst({
-      where: { id: pendingId, businessId, ...PENDING_ROW },
-    });
-    if (!row) throw gmailPendingNotFound();
-    const binding = (row.settings ?? {}) as Partial<PendingBinding>;
-    if (binding.purpose !== 'gmail-connect' || binding.userId !== actorId) throw gmailPendingNotFound();
-    if (isPendingExpired(row, now) || typeof row.accountEmail !== 'string' || row.accountEmail.length === 0) {
-      throw gmailPendingNotFound();
-    }
-    return { row, email: row.accountEmail, expiresAt: binding.pendingExpiresAt as string };
+    return this.oauthConnectorDelegate.findOwnPending(businessId, actorId, pendingId);
   }
 
   /**
@@ -719,9 +631,7 @@ export class GmailService {
     actor: GmailConnectActor | undefined,
     pendingId: string,
   ): Promise<{ pendingId: string; email: string; expiresAt: string }> {
-    await this.assertConnectAuthority(businessId, actor);
-    const { row, email, expiresAt } = await this.findOwnPending(businessId, (actor as GmailConnectActor).id, pendingId);
-    return { pendingId: row.id, email, expiresAt };
+    return this.oauthConnectorDelegate.previewPendingConnection(businessId, actor, pendingId);
   }
 
   /**
@@ -959,25 +869,7 @@ export class GmailService {
     subject: string;
     htmlBody: string;
   }): string {
-    const boundary = 'boundary_' + Date.now();
-    
-    const message = [
-      `From: ${params.from}`,
-      `To: ${params.to}`,
-      `Subject: ${params.subject}`,
-      'MIME-Version: 1.0',
-      `Content-Type: multipart/alternative; boundary="${boundary}"`,
-      '',
-      `--${boundary}`,
-      'Content-Type: text/html; charset=UTF-8',
-      'Content-Transfer-Encoding: base64',
-      '',
-      Buffer.from(params.htmlBody).toString('base64'),
-      '',
-      `--${boundary}--`,
-    ].join('\r\n');
-
-    return Buffer.from(message).toString('base64url');
+    return this.mailboxOpsDelegate.createMimeMessage(params);
   }
 
   async sendEmail(params: {
@@ -986,53 +878,7 @@ export class GmailService {
     subject: string;
     htmlBody: string;
   }): Promise<{ messageId: string }> {
-    const accessToken = await this.getValidAccessToken(params.businessId);
-    
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: params.businessId },
-      select: { gmailEmail: true, name: true },
-    });
-
-    if (!business?.gmailEmail) {
-      throw gmailNotConfigured('Gmail not connected');
-    }
-
-    const from = business.name
-      ? `${business.name} <${business.gmailEmail}>`
-      : business.gmailEmail;
-
-    const raw = this.createMimeMessage({
-      from,
-      to: params.to,
-      subject: params.subject,
-      htmlBody: params.htmlBody,
-    });
-
-    const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ raw }),
-    });
-
-    if (!response.ok) {
-      const error = await response.text();
-      this.logger.error(`Failed to send email: ${error}`);
-      throw providerFailure('gmail', response.status, error, 'Failed to send email');
-    }
-
-    const result = await response.json();
-    this.logger.log(`Email sent: ${result.id}`);
-
-    this.gmailConnector?.emitMessageSent(params.businessId, {
-      to: params.to,
-      subject: params.subject,
-      externalId: result.id,
-    }).catch((e) => this.logger.warn(`Gmail connector event emission failed: ${e.message}`));
-
-    return { messageId: result.id };
+    return this.mailboxOpsDelegate.sendEmail(params);
   }
 
   // ----- Full inbox CRUD -----
@@ -1041,29 +887,11 @@ export class GmailService {
     businessId: string,
     opts: { q?: string; labelIds?: string[]; maxResults?: number; pageToken?: string } = {},
   ) {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const params = new URLSearchParams();
-    if (opts.q) params.set('q', opts.q);
-    if (opts.labelIds) for (const l of opts.labelIds) params.append('labelIds', l);
-    params.set('maxResults', String(opts.maxResults ?? 25));
-    if (opts.pageToken) params.set('pageToken', opts.pageToken);
-
-    const res = await fetch(
-      `https://gmail.googleapis.com/gmail/v1/users/me/threads?${params.toString()}`,
-      { headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail API error ${res.status}`);
-    return res.json();
+    return this.mailboxOpsDelegate.listThreads(businessId, opts);
   }
 
   async getThread(businessId: string, threadId: string) {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(
-      `https://gmail.googleapis.com/gmail/v1/users/me/threads/${encodeURIComponent(threadId)}?format=full`,
-      { headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail API error ${res.status}`);
-    return res.json();
+    return this.mailboxOpsDelegate.getThread(businessId, threadId);
   }
 
   async modifyMessageLabels(
@@ -1072,57 +900,35 @@ export class GmailService {
     add: string[] = [],
     remove: string[] = [],
   ) {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(
-      `https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(messageId)}/modify`,
-      {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ addLabelIds: add, removeLabelIds: remove }),
-      },
-    );
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail API error ${res.status}`);
-    return res.json();
+    return this.mailboxOpsDelegate.modifyMessageLabels(businessId, messageId, add, remove);
   }
 
   markRead(businessId: string, messageId: string) {
-    return this.modifyMessageLabels(businessId, messageId, [], ['UNREAD']);
+    return this.mailboxOpsDelegate.markRead(businessId, messageId);
   }
 
   markUnread(businessId: string, messageId: string) {
-    return this.modifyMessageLabels(businessId, messageId, ['UNREAD'], []);
+    return this.mailboxOpsDelegate.markUnread(businessId, messageId);
   }
 
   star(businessId: string, messageId: string) {
-    return this.modifyMessageLabels(businessId, messageId, ['STARRED'], []);
+    return this.mailboxOpsDelegate.star(businessId, messageId);
   }
 
   unstar(businessId: string, messageId: string) {
-    return this.modifyMessageLabels(businessId, messageId, [], ['STARRED']);
+    return this.mailboxOpsDelegate.unstar(businessId, messageId);
   }
 
   archive(businessId: string, messageId: string) {
-    return this.modifyMessageLabels(businessId, messageId, [], ['INBOX']);
+    return this.mailboxOpsDelegate.archive(businessId, messageId);
   }
 
   async trash(businessId: string, messageId: string) {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(
-      `https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(messageId)}/trash`,
-      { method: 'POST', headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail API error ${res.status}`);
-    return res.json();
+    return this.mailboxOpsDelegate.trash(businessId, messageId);
   }
 
   async untrash(businessId: string, messageId: string) {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(
-      `https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(messageId)}/untrash`,
-      { method: 'POST', headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail API error ${res.status}`);
-    return res.json();
+    return this.mailboxOpsDelegate.untrash(businessId, messageId);
   }
 
   async sendReply(params: {
@@ -1133,57 +939,11 @@ export class GmailService {
     subject: string;
     htmlBody: string;
   }): Promise<{ messageId: string; threadId: string }> {
-    const accessToken = await this.getValidAccessToken(params.businessId);
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: params.businessId },
-      select: { gmailEmail: true, name: true },
-    });
-    if (!business?.gmailEmail) throw gmailNotConfigured('Gmail not connected');
-
-    const from = business.name ? `${business.name} <${business.gmailEmail}>` : business.gmailEmail;
-    const boundary = 'boundary_' + Date.now();
-    const headers = [
-      `From: ${from}`,
-      `To: ${params.to}`,
-      `Subject: ${params.subject.startsWith('Re:') ? params.subject : 'Re: ' + params.subject}`,
-      `In-Reply-To: ${params.inReplyTo}`,
-      `References: ${params.inReplyTo}`,
-      'MIME-Version: 1.0',
-      `Content-Type: multipart/alternative; boundary="${boundary}"`,
-    ];
-    const body = [
-      '',
-      `--${boundary}`,
-      'Content-Type: text/html; charset=UTF-8',
-      'Content-Transfer-Encoding: base64',
-      '',
-      Buffer.from(params.htmlBody).toString('base64'),
-      '',
-      `--${boundary}--`,
-    ];
-    const raw = Buffer.from([...headers, ...body].join('\r\n')).toString('base64url');
-
-    const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ raw, threadId: params.threadId }),
-    });
-    if (!res.ok) {
-      const error = await res.text();
-      this.logger.error(`Reply failed: ${error}`);
-      throw providerFailure('gmail', res.status, error, 'Failed to send reply');
-    }
-    const result = (await res.json()) as { id: string; threadId: string };
-    return { messageId: result.id, threadId: result.threadId };
+    return this.mailboxOpsDelegate.sendReply(params);
   }
 
   async listLabels(businessId: string) {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/labels', {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail API error ${res.status}`);
-    return res.json();
+    return this.mailboxOpsDelegate.listLabels(businessId);
   }
 
   /* ══ READ ═══════════════════════════════════════════════════════════════
@@ -1206,15 +966,7 @@ export class GmailService {
     query: string,
     maxResults = 25,
   ): Promise<Array<{ id: string; threadId: string }>> {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const url = new URL('https://gmail.googleapis.com/gmail/v1/users/me/messages');
-    url.searchParams.set('q', query);
-    url.searchParams.set('maxResults', String(Math.min(maxResults, 100)));
-
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail search failed (${res.status})`);
-    const body = (await res.json()) as { messages?: Array<{ id: string; threadId: string }> };
-    return body.messages ?? [];
+    return this.mailboxOpsDelegate.searchMessages(businessId, query, maxResults);
   }
 
   /**
@@ -1234,45 +986,7 @@ export class GmailService {
     date: Date | null;
     attachments: Array<{ attachmentId: string; filename: string; mimeType: string; size: number }>;
   }> {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(
-      `https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(messageId)}?format=full`,
-      { headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail message fetch failed (${res.status})`);
-
-    const msg = (await res.json()) as {
-      id: string;
-      internalDate?: string;
-      payload?: GmailPart;
-    };
-
-    const headers = msg.payload?.headers ?? [];
-    const header = (name: string) =>
-      headers.find((h) => h.name.toLowerCase() === name.toLowerCase())?.value ?? '';
-
-    const attachments: Array<{ attachmentId: string; filename: string; mimeType: string; size: number }> = [];
-    const walk = (part?: GmailPart) => {
-      if (!part) return;
-      if (part.body?.attachmentId && part.filename) {
-        attachments.push({
-          attachmentId: part.body.attachmentId,
-          filename: part.filename,
-          mimeType: part.mimeType ?? 'application/octet-stream',
-          size: part.body.size ?? 0,
-        });
-      }
-      (part.parts ?? []).forEach(walk);
-    };
-    walk(msg.payload);
-
-    return {
-      id: msg.id,
-      subject: header('Subject'),
-      from: header('From'),
-      date: msg.internalDate ? new Date(Number(msg.internalDate)) : null,
-      attachments,
-    };
+    return this.mailboxOpsDelegate.getMessageWithAttachments(businessId, messageId);
   }
 
   /** Fetch one attachment's bytes. Gmail returns base64url, not base64. */
@@ -1281,24 +995,6 @@ export class GmailService {
     messageId: string,
     attachmentId: string,
   ): Promise<Buffer> {
-    const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(
-      `https://gmail.googleapis.com/gmail/v1/users/me/messages/${encodeURIComponent(messageId)}/attachments/${encodeURIComponent(attachmentId)}`,
-      { headers: { Authorization: `Bearer ${accessToken}` } },
-    );
-    if (!res.ok) throw providerFailure('gmail', res.status, await readProviderFailureBody(res), `Gmail attachment fetch failed (${res.status})`);
-    const body = (await res.json()) as { data?: string };
-    // base64url: '-' and '_' replace '+' and '/'. Decoding as plain base64
-    // silently corrupts any attachment whose bytes happen to produce them.
-    return Buffer.from((body.data ?? '').replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+    return this.mailboxOpsDelegate.getAttachment(businessId, messageId, attachmentId);
   }
-}
-
-/** Minimal shape of a Gmail MIME part — only the fields the walk above reads. */
-interface GmailPart {
-  filename?: string;
-  mimeType?: string;
-  headers?: Array<{ name: string; value: string }>;
-  body?: { attachmentId?: string; size?: number };
-  parts?: GmailPart[];
 }
