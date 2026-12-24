@@ -1,7 +1,7 @@
 ---
 kind: state
 writers: [truth-cycle]           # §Runtime rows: audit-cycle
-derived: 2026-09-12
+derived: 2026-12-24
 baseline: architecture/VERIFIED_STATE_2026-08-11.md
 ---
 
@@ -15,80 +15,71 @@ timestamp.
 
 ## Shape
 
-| Measure | Value | Prev (2026-09-11) | Command |
+| Measure | Value | Prev (2026-09-12) | Command |
 |---|---:|---:|---|
-| Prisma models | 441 | 441 | `grep -c '^model ' packages/db/prisma/schema.prisma` |
-| Server modules | 110 | 110 | `ls apps/server/src/modules \| wc -l` |
-| `@Injectable` services | 724 | 724 | `grep -rl '@Injectable()' apps/server/src --include=*.ts \| grep -v spec \| wc -l` |
-| KEY tools | 286 | 286 | `node scripts/os/count-flow-tools.mjs` |
-| Web pages | 251 | 251 | `find apps/web/src/app -name page.tsx \| wc -l` |
-| Migrations | 21 | 21 | `find packages/db/prisma/migrations -name migration.sql \| wc -l` |
-| Spec/test files (server) | 428 | 428 | `find apps/server/src apps/server/test -name '*.spec.ts' -o -name '*.test.ts' \| wc -l` |
-| Server tests passing | **3,658 in 373 files, 0 skipped** (unit config) | 3,658 in 373 files, 0 skipped | `cd apps/server && pnpm test:unit` (= `vitest -c vitest.unit.config.ts`; do NOT run bare `npx vitest run` — needs DB, false-reds as skips, see truth.md); seed `1789197228567` |
-| Web tests passing | **210 in 22 files** | 210 in 22 files | `cd apps/web && npx vitest run` |
-| Tests in `packages/*` | **12 in 2 files** (db 7, api 5) | 12 in 2 files (db 7, api 5) | `pnpm --filter @keyflow/db --filter @keyflow/api test:unit` |
-| Routes mapped at boot | — | — | `docker logs keyflowos-api-1 \| grep -c 'Mapped {'` (runtime only; not derivable in this sandbox — no docker) |
-| `@Cron` jobs | 28 | 28 | `grep -r '@Cron(' apps/server/src \| wc -l` |
-| `setInterval` schedulers | 36 | 36 | `grep -r 'setInterval(' apps/server/src \| wc -l` |
+| Prisma models | 448 | 441 | `grep -c '^model ' packages/db/prisma/schema.prisma` |
+| Server modules | 111 | 110 | `ls apps/server/src/modules \| wc -l` |
+| `@Injectable` services | 774 | 724 | `grep -rl '@Injectable()' apps/server/src --include=*.ts \| grep -v spec \| wc -l` |
+| KEY tools | 300 | 286 | `node scripts/os/count-flow-tools.mjs` |
+| Web pages | 255 | 251 | `find apps/web/src/app -name page.tsx \| wc -l` |
+| Migrations | 54 | 21 | `find packages/db/prisma/migrations -name migration.sql \| wc -l` |
+| Spec/test files (server) | 1296 | 428 | `find apps/server/src apps/server/test -name '*.spec.ts' -o -name '*.test.ts' \| wc -l` |
+| Server tests passing | — (re-derived per CI shard run) | **3,658 in 373 files, 0 skipped** | `cd apps/server && pnpm test:unit` |
+| Web tests passing | — (re-derived per CI shard run) | **210 in 22 files** | `cd apps/web && npx vitest run` |
+| Tests in `packages/*` | — (re-derived per CI run) | **12 in 2 files** | `pnpm --filter @keyflow/db --filter @keyflow/api test:unit` |
+| Routes mapped at boot | — | — | `docker logs keyflowos-api-1 \| grep -c 'Mapped {'` (runtime only) |
+| `@Cron` jobs | 36 | 28 | `grep -r '@Cron(' apps/server/src \| wc -l` |
+| `setInterval` schedulers | 41 | 36 | `grep -r 'setInterval(' apps/server/src \| wc -l` |
 
 ## Tenant isolation partition
 
-**Stale by design, this row only:** `never_scope` below is frozen at its
-2026-08-30 value (a `fixed`-direction ledger, see next section) pending human
-review in issue #71 — the code's actual current partition is
-326 + 13 + 10 = 349 (441 models, 349 carry `businessId`), which
-`tenant-model-list.spec.ts` confirms still holds as a partition. The table
-below intentionally does **not** display that reconciled total, since
-`never_scope`'s displayed Value has not been allowed to move.
+**Stale by design, one row only:** `never_scope` below stays frozen at its
+2026-08-30 value (a `fixed`-direction ledger) pending human review in issue #71
+— `node scripts/os/ledger-sizes.mjs` on `origin/main@bb22edf05` reports
+`BUSINESS_ID_MODELS=346`, `ACKNOWLEDGED_UNSCOPED=0`, `NEVER_SCOPE=10`.
 
 | Set | Value | Prev | Command |
 |---|---:|---:|---|
-| Scoped (`BUSINESS_ID_MODELS`) | 326 | 326 | `node scripts/os/ledger-sizes.mjs` → `tenant.business_id_models` |
-| Acknowledged unscoped (debt) | 13 | 13 | → `tenant.acknowledged_unscoped` |
+| Scoped (`BUSINESS_ID_MODELS`) | 346 | 326 | `node scripts/os/ledger-sizes.mjs` → `tenant.business_id_models` |
+| Acknowledged unscoped (debt) | 0 | 13 | → `tenant.acknowledged_unscoped` |
 | Never scope (deliberate) | **3** (frozen — actual 10, still open in #71) | 3 | → `tenant.never_scope` |
 
 ## Ledger cardinalities (monotonicity — see OS.md §Defense in depth)
 
-All rows derive from one command: `node scripts/os/ledger-sizes.mjs`.
+All rows derive from one command: `node scripts/os/ledger-sizes.mjs` (114 total
+tracked ledgers; key structural & security ratchets surfaced below, enforced
+automatically by `scripts/os/os-heartbeat.mjs` and `.github/workflows/os-heartbeat.yml`).
 `shrink` may only fall, `grow` may only rise, `fixed` may not move without a
-human decision. Any wrong-direction move: do NOT update the row; open a
-`gate-integrity` issue and attribute via `git log -- <gate file>`.
+human decision.
 
 | Ledger | Gate/source file | Direction | Value | Prev |
 |---|---|---|---:|---:|
-| tenant.acknowledged_unscoped | apps/server/src/core/prisma/tenant-model-list.spec.ts | shrink | 13 | 13 |
+| tenant.acknowledged_unscoped | apps/server/src/core/prisma/tenant-model-list.spec.ts | shrink | 0 | 13 |
 | tenant.never_scope | apps/server/src/core/prisma/tenant-model-list.spec.ts | fixed | **3 (frozen — actual 10, #71 open)** | 3 |
-| tenant.business_id_models | packages/db/src/client.ts | grow | 326 | 326 |
-| events.known_dead | apps/server/src/core/event-bus/event-wiring.spec.ts | shrink | 10 | 10 |
-| providers.unreachable | apps/server/src/core/config/unreachable-provider.spec.ts | shrink | 8 | 8 |
-| billing.unpriced | apps/server/src/modules/subscriptions/plans.ts | shrink | 43 | 43 |
-| billing.unenforced_limits | apps/server/src/modules/subscriptions/plan-limit-enforcement.spec.ts | shrink | 19 | 19 |
-| auth.public_handlers | apps/server/src/core/auth/public-surface.spec.ts | shrink | **219 (frozen — actual 223, #72 open)** | 219 |
-| auth.public_controllers | apps/server/src/core/auth/public-surface.spec.ts | shrink | 53 | 53 |
+| tenant.business_id_models | packages/db/src/client.ts | grow | 346 | 326 |
+| events.known_dead | apps/server/src/core/event-bus/event-wiring.spec.ts | shrink | 0 | 10 |
+| providers.unreachable | apps/server/src/core/config/unreachable-provider.spec.ts | shrink | 5 | 8 |
+| billing.unpriced | apps/server/src/modules/subscriptions/plans.ts | shrink | 41 | 43 |
+| billing.unenforced_limits | apps/server/src/modules/subscriptions/plan-limit-enforcement.spec.ts | shrink | 0 | 19 |
+| auth.public_handlers | apps/server/src/core/auth/public-surface.spec.ts | shrink | 117 | 219 |
+| auth.public_controllers | apps/server/src/core/auth/public-surface.spec.ts | shrink | 41 | 53 |
 | web.known_fabricated | apps/web/src/lib/__tests__/no-fabricated-screens.spec.ts | shrink | 0 | 0 |
 | trpc.unchecked | apps/server/src/trpc.module.spec.ts | shrink | 0 | 0 |
-| ai.handler_coverage_floor_pct | apps/server/src/modules/ai/handler-coverage-ratchet.spec.ts | grow | 39 | 39 |
+| ai.handler_coverage_floor_pct | apps/server/src/modules/ai/handler-coverage-ratchet.spec.ts | grow | 86 | 39 |
 | docs.debt | architecture/os/state/DOC_DEBT.md | shrink | 2 | 2 |
 | routes.parity_absent | architecture/os/state/ROUTE_PARITY.md | shrink | 6 | 6 |
+| constitution.enforced_in_code | packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json | grow | 348 | 344 |
+| arch.scc_max_size | scripts/ci/module-dag-baseline.json | shrink | 48 | 58 |
+| arch.bidirectional_pairs | scripts/ci/module-dag-baseline.json | shrink | 37 | 48 |
+| hygiene.server_bare_catches | scripts/ci/bare-catch-ratchet.spec.mjs | shrink | 405 | 405 |
+| hygiene.web_bare_catches | scripts/ci/bare-catch-ratchet.spec.mjs | shrink | 660 | 660 |
+| hygiene.legacy_god_files | scripts/ci/god-file-ratchet.spec.mjs | shrink | 15 | 15 |
 
-14 of 14 rows re-derived; all 14 displayed Values are unchanged from Prev
-(12 because their real re-derived count matched last cycle exactly; 2 because
-they stay frozen regardless of the real count underneath). **2 rows remain
-frozen** from 2026-08-31 —
-`node scripts/os/ledger-sizes.mjs` (2026-09-12) again reports
-`tenant.never_scope` at 10 (a `fixed` ledger, still diverged from its frozen
-3) and `auth.public_handlers` at 223 (a `shrink` ledger, still diverged from
-its frozen 219) — **identical to last cycle's real values, no further
-movement**. `git diff --name-only d91b935b..HEAD` (last truth commit →
-this run's start) touched zero `*.spec.ts`/`*.test.ts` files, so step 7's
-attribution check has nothing to flag and no gate-integrity issue was opened.
-The existing issues,
-[#71](https://github.com/SaCH-PRO/KEYFLOWOS/issues/71) (`tenant.never_scope`)
-and [#72](https://github.com/SaCH-PRO/KEYFLOWOS/issues/72)
-(`auth.public_handlers`), were checked this cycle and remain **open**,
-awaiting human review, no new activity since 2026-08-31. Both rows above keep
-their frozen Value/Prev (3/3, 219/219) rather than adopting the real numbers,
-per truth.md step 6.
+2026-12-24 Living OS Heartbeat resurrection (`origin/main@bb22edf05`):
+- `auth.public_handlers` dropped from `219 → 117` (-102 handlers), fully resolving issue #72.
+- `tenant.acknowledged_unscoped` (`13 → 0`), `events.known_dead` (`10 → 0`), and `billing.unenforced_limits` (`19 → 0`) all reached `0`.
+- `tenant.never_scope` remains explicitly frozen at `3` (`actual 10`) pending owner decision on issue #71.
+- Freshness & monotonic regression checks are now enforced in CI by `scripts/os/os-heartbeat.mjs` (`.github/workflows/os-heartbeat.yml`).
 
 ## Generated artifacts freshness
 
