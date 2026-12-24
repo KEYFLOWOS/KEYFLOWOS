@@ -206,7 +206,7 @@ export class StatementSourceService {
         });
         result.results.push(imported);
         result.imported += imported.inserted;
-      } catch (err: any) {
+      } catch (err: unknown) {
         result.errors.push(`${file.name ?? file.id}: ${(err as Error).message}`);
       }
     }
@@ -254,7 +254,7 @@ export class StatementSourceService {
           result.results.push(imported);
           result.imported += imported.inserted;
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         result.errors.push(`message ${m.id}: ${(err as Error).message}`);
       }
     }
@@ -371,7 +371,7 @@ export class StatementSourceService {
           },
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`[sweep] could not record health for ${account.id}: ${(err as Error).message}`);
     }
   }
@@ -418,7 +418,7 @@ export class StatementSourceService {
           const r = await runForTenant(a.businessId, () => this.sweepGmail(a.businessId, a.id));
           imported += r.imported;
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         // One business's expired Gmail token must not stop the estate.
         const message = (err as Error).message;
         this.logger.warn(`[sweep] ${a.businessId}/${a.id} failed: ${message}`);

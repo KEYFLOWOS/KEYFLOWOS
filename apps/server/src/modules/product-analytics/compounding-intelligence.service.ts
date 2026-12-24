@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Injectable, Inject, Logger, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
@@ -377,7 +378,7 @@ export class CompoundingIntelligenceService {
       update: {
         weight: 0.9,
         evidenceCount: { increment: 1 },
-        examples: [ruleText] as any,
+        examples: [ruleText] as Prisma.InputJsonValue,
       },
       create: {
         businessId,
@@ -385,7 +386,7 @@ export class CompoundingIntelligenceService {
         source: 'compounding_approved',
         weight: 0.9,
         evidenceCount: 3,
-        examples: [ruleText] as any,
+        examples: [ruleText] as Prisma.InputJsonValue,
       },
     });
 
@@ -421,7 +422,7 @@ export class CompoundingIntelligenceService {
         source: 'compounding_dismissed',
         weight: 0,
         evidenceCount: 1,
-        examples: ['dismissed_by_user'] as any,
+        examples: ['dismissed_by_user'] as Prisma.InputJsonValue,
       },
     });
 
@@ -553,7 +554,7 @@ export class CompoundingIntelligenceService {
               impactEvidence: [
                 ...(Array.isArray(row.impactEvidence) ? (row.impactEvidence as string[]) : []),
                 `verified_outcome:${outcomeLabel}${entityId ? `:${entityId}` : ''}`,
-              ] as any,
+              ],
             },
           }),
         ),

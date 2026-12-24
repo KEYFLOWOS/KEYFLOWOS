@@ -39,7 +39,7 @@ export class GamificationListener {
   async handleInvoicePaid(payload: InvoicePaidPayload) {
     if (!payload?.businessId) return;
     return runForTenant(payload.businessId, async () => {
-      this.logger.debug(`Gamification observed invoice.paid`, payload as any);
+      this.logger.debug(`Gamification observed invoice.paid`, payload);
       if (!(await this.needsFlag(payload.businessId, 'firstSaleMade'))) return;
       const marked = await this.prisma.client.$transaction(async (tx) => {
         const business = await lockBusinessMeta(tx, payload.businessId);
@@ -60,7 +60,7 @@ export class GamificationListener {
   async handlePostPublished(payload: PostPublishedPayload) {
     if (!payload?.businessId) return;
     return runForTenant(payload.businessId, async () => {
-      this.logger.debug(`Gamification observed post.published`, payload as any);
+      this.logger.debug(`Gamification observed post.published`, payload);
       if (!(await this.needsFlag(payload.businessId, 'firstPostPublished'))) return;
       const marked = await this.prisma.client.$transaction(async (tx) => {
         const business = await lockBusinessMeta(tx, payload.businessId);
@@ -81,7 +81,7 @@ export class GamificationListener {
   async handleFirstBooking(payload: BookingCreatedPayload) {
     if (!payload?.businessId) return;
     return runForTenant(payload.businessId, async () => {
-      this.logger.debug(`Gamification observed booking.created`, payload as any);
+      this.logger.debug(`Gamification observed booking.created`, payload);
       if (!(await this.needsFlag(payload.businessId, 'firstBooking'))) return;
       const marked = await this.prisma.client.$transaction(async (tx) => {
         const business = await lockBusinessMeta(tx, payload.businessId);
@@ -102,7 +102,7 @@ export class GamificationListener {
   async handleProductCreated(payload: ProductCreatedPayload) {
     if (!payload?.businessId) return;
     return runForTenant(payload.businessId, async () => {
-      this.logger.debug(`Gamification observed product.created`, payload as any);
+      this.logger.debug(`Gamification observed product.created`, payload);
       if (!(await this.needsFlag(payload.businessId, 'firstProductCreated'))) return;
       const marked = await this.prisma.client.$transaction(async (tx) => {
         const business = await lockBusinessMeta(tx, payload.businessId);

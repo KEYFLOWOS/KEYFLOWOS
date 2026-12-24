@@ -15,7 +15,7 @@ import type {
   BlueprintRegistrationProfile,
   DnaSectionKey,
 } from '../blueprint/blueprint.types';
-import { matchIndustryTemplate, getTemplateById, IndustryTemplate, INDUSTRY_TEMPLATES } from './industry-templates';
+import { matchIndustryTemplate, getTemplateById, INDUSTRY_TEMPLATES } from './industry-templates';
 
 function isPopulated(value: unknown): boolean {
   if (value === null || value === undefined) return false;
@@ -602,7 +602,7 @@ export class OnboardingConciergeService {
           },
           tx,
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.debug(`Blueprint inference failed: ${(err as Error).message}`);
       }
     });
@@ -721,7 +721,7 @@ export class OnboardingConciergeService {
         this.logger.warn(`Intake persistence failed: ${(err as Error).message}`);
       }
       return parsed;
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.error(`Concierge AI error: ${(error as Error).message}`);
       return this.getFallbackResponse(setupStatus);
     }
@@ -1422,7 +1422,7 @@ EXTRACTED: archetype=service_provider`;
       // write its values over a change another writer committed since.
       await this.blueprint.updateBlueprint(businessId, { legalProfile: { disclaimerAcceptedAt } }, tx);
       return disclaimerAcceptedAt;
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`Failed to record legal disclaimer acceptance: ${(err as Error).message}`);
       return null;
     }
@@ -1456,7 +1456,7 @@ EXTRACTED: archetype=service_provider`;
           },
         });
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       this.logger.warn(`Failed to award milestone ${milestone}: ${(error as Error).message}`);
     }
   }

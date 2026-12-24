@@ -7,7 +7,7 @@ import { KeyInboxAnalysisService } from './key-inbox-analysis.service';
 import { KeyInboxTemporalEmitterService } from './key-inbox-temporal-emitter.service';
 import { KeyInboxReplySenderService } from './key-inbox-reply-sender.service';
 import { GenomeSignalService } from '../business-genome/key-genome/genome-signal.service';
-import { KEY_INBOX_CHANNELS, normalizeKeyInboxChannel } from './key-inbox.constants';
+import { normalizeKeyInboxChannel } from './key-inbox.constants';
 import type { CreateInboxMessageInput, CreateInboxThreadInput, InboxAnalysis } from './key-inbox.types';
 
 @Injectable()
@@ -53,7 +53,7 @@ export class KeyInboxService {
           metadata: input.metadata ?? {},
         },
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (input.externalThreadId && this.isUniqueConstraintError(err)) {
         const thread = await this.prisma.client.keyInboxThread.findFirst({
           where: { businessId: input.businessId, channel, externalThreadId: input.externalThreadId },
@@ -146,13 +146,13 @@ export class KeyInboxService {
       try {
         await this.analyzeMessage(input.businessId, message.id);
         await this.analyzeThread(input.businessId, thread.id);
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(`Background analysis failed for message ${message.id}: ${(err as Error).message}`);
       }
     }
 
       return { thread: updatedThread, message };
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (input.externalMessageId && this.isUniqueConstraintError(err)) {
         const existingMessage = await this.prisma.client.keyInboxMessage.findFirst({
           where: { businessId: input.businessId, channel, externalMessageId: input.externalMessageId },
@@ -457,7 +457,7 @@ Return ONLY valid JSON:
         taskSuggestions: Array.isArray(parsed.taskSuggestions) ? parsed.taskSuggestions.map(String) : [],
         metrics: parsed.metrics && typeof parsed.metrics === 'object' ? (parsed.metrics as Record<string, number>) : {},
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(`Brief generation failed: ${(err as Error).message}`);
       brief = {
         summary: `Inbox brief for ${scope.toLowerCase()} period.`,

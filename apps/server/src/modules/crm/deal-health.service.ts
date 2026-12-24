@@ -1,4 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ConversationAiService } from './conversation-ai.service';
 import { DealVelocityService } from './deal-velocity.service';
@@ -64,7 +65,7 @@ export class DealHealthService {
       data: {
         healthScore: result.score,
         healthScoreAt: new Date(),
-        healthBreakdown: result.breakdown as any,
+        healthBreakdown: result.breakdown as unknown as Prisma.InputJsonValue,
       },
     });
     return { dealId: deal.id, score: result.score, breakdown: result.breakdown };
@@ -101,11 +102,11 @@ export class DealHealthService {
           data: {
             healthScore: result.score,
             healthScoreAt: new Date(),
-            healthBreakdown: result.breakdown as any,
+            healthBreakdown: result.breakdown as unknown as Prisma.InputJsonValue,
           },
         });
         updated += 1;
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(`Health recompute failed for deal=${deal.id}: ${(err as Error).message}`);
       }
     }
@@ -219,6 +220,6 @@ export class DealHealthService {
       where: { businessId, deletedAt: null, value: { gt: 0 } },
       _avg: { value: true },
     });
-    return new Map(rows.map((r: any) => [r.stageId as string, Number(r._avg.value ?? 0)]));
+    return new Map(rows.map((r) => [r.stageId ?? '', Number(r._avg.value ?? 0)]));
   }
 }

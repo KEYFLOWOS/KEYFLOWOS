@@ -1,4 +1,5 @@
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 @Injectable()
@@ -40,8 +41,8 @@ export class FlowEngineService {
         data: {
           flowId: flow.id,
           version: 1,
-          nodes: (data.nodes ?? []) as any,
-          edges: (data.edges ?? []) as any,
+          nodes: (data.nodes ?? []) as Prisma.InputJsonValue,
+          edges: (data.edges ?? []) as Prisma.InputJsonValue,
           status: 'DRAFT',
         },
       });
@@ -111,7 +112,7 @@ export class FlowEngineService {
   }
 
   async publishFlow(businessId: string, flowId: string) {
-    const flow = await this.findOne(businessId, flowId);
+    await this.findOne(businessId, flowId);
     const latest = await this.prisma.client.flowVersion.findFirst({
       where: { flowId },
       orderBy: { version: 'desc' },
@@ -168,8 +169,8 @@ export class FlowEngineService {
         data: {
           flowId,
           version: nextVersion,
-          nodes: (data.nodes ?? latest?.nodes ?? []) as any,
-          edges: (data.edges ?? latest?.edges ?? []) as any,
+          nodes: (data.nodes ?? latest?.nodes ?? []) as Prisma.InputJsonValue,
+          edges: (data.edges ?? latest?.edges ?? []) as Prisma.InputJsonValue,
           status: 'DRAFT',
         },
       });

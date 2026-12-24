@@ -1,4 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { activityPrefilter, readVisibleActivityPage, type TimelineViewer } from '../timeline/timeline-visibility';
 
@@ -34,7 +35,7 @@ export class ActivityService {
 
   async log(input: CreateActivityInput) {
     try {
-      return await (this.prisma.client as any).activity.create({
+      return await this.prisma.client.activity.create({
         data: {
           businessId: input.businessId,
           module: input.module,
@@ -45,7 +46,7 @@ export class ActivityService {
           detail: input.detail,
           icon: input.icon,
           tone: input.tone,
-          data: input.data as any,
+          data: input.data as Prisma.InputJsonValue | undefined,
           contactId: input.contactId,
           category: input.category,
           actorType: input.actorType ?? 'SYSTEM',
@@ -73,14 +74,14 @@ export class ActivityService {
     opts: { module?: string; limit?: number; cursor?: string },
     viewer: TimelineViewer,
   ) {
-    const where: any = { businessId };
+    const where: Prisma.ActivityWhereInput = { businessId };
     if (opts.module) where.module = opts.module;
     if (opts.cursor) where.createdAt = { lt: new Date(opts.cursor) };
     const prefilter = activityPrefilter(viewer);
     if (prefilter.length) where.AND = prefilter;
 
     return readVisibleActivityPage(this.prisma, viewer, opts.limit ?? 50, (skip, take) =>
-      (this.prisma.client as any).activity.findMany({
+      this.prisma.client.activity.findMany({
         where,
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         skip,

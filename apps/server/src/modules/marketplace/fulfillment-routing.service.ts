@@ -4,7 +4,7 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { ExpensePostingService } from '../finance/expense-posting.service';
-import { appendOrderTimeline, appendOrderTimelineAdvancingStatus } from './order-metadata';
+import { appendOrderTimelineAdvancingStatus } from './order-metadata';
 import { isLostTransactionConflict, lockStockRowsInOrder } from '../../core/inventory/stock-lock-order';
 import {
   claimOrderRouting,
@@ -23,7 +23,6 @@ import {
   type OrderItemShape,
   type OrderMetadata,
   type OrderStatusTimelineEntry,
-  type RouteMetadata,
   type RoutingTx,
 } from './fulfillment-routing.domain';
 import { FulfillmentExecutionDelegate } from './fulfillment-execution.delegate';
@@ -115,7 +114,7 @@ export class FulfillmentRoutingService {
    * serialization failure anyway is run once more (ROUTING_CLAIM_ATTEMPTS);
    * the work an aborted attempt queued for after commit is dropped with it.
    */
-  async routeOrder(businessId: string, orderId: string): Promise<any[]> {
+  async routeOrder(businessId: string, orderId: string) {
     const { routes, afterCommit } = await this.claimAndRouteOrder(businessId, orderId);
     for (const work of afterCommit) {
       await work().catch((err) =>
@@ -895,7 +894,7 @@ export class FulfillmentRoutingService {
     return route as unknown as FulfillmentRouteShape;
   }
 
-  async getFulfillmentRoutes(businessId: string, orderId: string): Promise<any[]> {
+  async getFulfillmentRoutes(businessId: string, orderId: string) {
     return this.executionDelegate.getFulfillmentRoutes(businessId, orderId);
   }
 
@@ -957,11 +956,11 @@ export class FulfillmentRoutingService {
     businessId: string,
     poId: string,
     targetStatus: 'SUBMITTED' | 'ACKNOWLEDGED' | 'SHIPPED' | 'RECEIVED',
-  ): Promise<any> {
+  ) {
     return this.poInventoryDelegate.advancePurchaseOrderStatus(businessId, poId, targetStatus);
   }
 
-  async activatePreorderRoute(businessId: string, routeId: string): Promise<any> {
+  async activatePreorderRoute(businessId: string, routeId: string) {
     return this.poInventoryDelegate.activatePreorderRoute(businessId, routeId);
   }
 
