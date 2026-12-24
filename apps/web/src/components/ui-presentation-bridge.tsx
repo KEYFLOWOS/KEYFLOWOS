@@ -13,6 +13,7 @@ import {
 } from "@/lib/key-avatar/key-self-embodiment";
 import { readKeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
 import { readUiPreferences } from "@/lib/ui-preferences/ui-presentation-store";
+import { useKeyMeshSync } from "@/lib/key-mesh/use-key-mesh-sync";
 
 interface KeyflowEmbodimentRuntimeHandle {
   compile: (directive: string, actor?: EmbodimentActor) => MetaphysicalEmbodimentPlan;
@@ -37,6 +38,7 @@ declare global {
  */
 export function UiPresentationBridge() {
   const ui = useUiPreferences();
+  useKeyMeshSync();
 
   useEffect(() => {
     const root = document.documentElement;

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Cpu, Layers, RefreshCw, RotateCcw, ShieldCheck, Sparkles, Undo2, Wand2 } from "lucide-react";
+import { Check, Cpu, Download, Layers, RefreshCw, RotateCcw, ShieldCheck, Smartphone, Sparkles, Undo2, Upload, Wand2 } from "lucide-react";
 import { useKeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
 import type {
   KeyMeshStatus,
   MeshRoutingDecision,
   MeshRoutingMode,
 } from "@/lib/key-mesh/key-mesh-orchestrator";
+import type { MeshConnectedDevice } from "@/lib/key-mesh/server-mesh-bus";
 import {
   applyMetaphysicalEmbodimentPlan,
   compileKeySelfEmbodimentDirective,
@@ -103,6 +104,7 @@ export function AskKeyEmbodimentPanel() {
   const [lastRollbackId, setLastRollbackId] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [meshStatus, setMeshStatus] = useState<KeyMeshStatus | null>(null);
+  const [connectedDevices, setConnectedDevices] = useState<MeshConnectedDevice[]>([]);
   const [routingMode, setRoutingMode] = useState<MeshRoutingMode>("auto");
   const [selectedModel, setSelectedModel] = useState<string>("");
   const [lastRouting, setLastRouting] = useState<(MeshRoutingDecision & { latencyMs?: number; fallbackUsed?: boolean }) | null>(null);
@@ -110,12 +112,20 @@ export function AskKeyEmbodimentPanel() {
 
   const refreshMesh = async () => {
     try {
-      const res = await fetch("/api/key-mesh/status", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = (await res.json()) as KeyMeshStatus;
-      setMeshStatus(data);
-      const firstModel = data.localRuntimes.find((r) => r.online && r.models.length > 0)?.models[0];
-      if (firstModel && !selectedModel) setSelectedModel(firstModel);
+      const [statusRes, devRes] = await Promise.all([
+        fetch("/api/key-mesh/status", { cache: "no-store" }),
+        fetch("/api/key-mesh/devices", { cache: "no-store" }),
+      ]);
+      if (statusRes.ok) {
+        const data = (await statusRes.json()) as KeyMeshStatus;
+        setMeshStatus(data);
+        const firstModel = data.localRuntimes.find((r) => r.online && r.models.length > 0)?.models[0];
+        if (firstModel && !selectedModel) setSelectedModel(firstModel);
+      }
+      if (devRes.ok) {
+        const devData = (await devRes.json()) as { devices?: MeshConnectedDevice[] };
+        if (Array.isArray(devData.devices)) setConnectedDevices(devData.devices);
+      }
     } catch {
       // Offline / dev fallback
     }
@@ -123,13 +133,18 @@ export function AskKeyEmbodimentPanel() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/key-mesh/status", { cache: "no-store" })
-      .then((res) => (res.ok ? (res.json() as Promise<KeyMeshStatus>) : null))
-      .then((data) => {
-        if (!active || !data) return;
-        setMeshStatus(data);
-        const firstModel = data.localRuntimes.find((r) => r.online && r.models.length > 0)?.models[0];
-        if (firstModel) setSelectedModel((prev) => prev || firstModel);
+    Promise.all([
+      fetch("/api/key-mesh/status", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<KeyMeshStatus>) : null)),
+      fetch("/api/key-mesh/devices", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<{ devices?: MeshConnectedDevice[] }>) : null)),
+    ])
+      .then(([data, devData]) => {
+        if (!active) return;
+        if (data) {
+          setMeshStatus(data);
+          const firstModel = data.localRuntimes.find((r) => r.online && r.models.length > 0)?.models[0];
+          if (firstModel) setSelectedModel((prev) => prev || firstModel);
+        }
+        if (devData?.devices) setConnectedDevices(devData.devices);
       })
       .catch(() => {
         // Offline fallback
@@ -138,6 +153,26 @@ export function AskKeyEmbodimentPanel() {
       active = false;
     };
   }, []);
+
+  const handleImportBundle = async (file: File | null | undefined) => {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const res = await fetch("/api/key-mesh/bundle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: text,
+      });
+      if (res.ok) {
+        setStatus({ kind: "ok", text: "Imported KEY-MESH bundle live across all connected devices!" });
+        fireSensory("confirm");
+      } else {
+        setStatus({ kind: "err", text: "Invalid KEY-MESH bundle file." });
+      }
+    } catch {
+      setStatus({ kind: "err", text: "Could not read bundle file." });
+    }
+  };
 
   const runCompile = async (text: string, autoApply = false) => {
     setBusy(true);
@@ -317,6 +352,34 @@ export function AskKeyEmbodimentPanel() {
             {lastRouting.latencyMs ?? 0}ms · ${lastRouting.estimatedCostUsd}
           </div>
         )}
+
+        {/* Connected Devices + Bidirectional Export/Import Bundle */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-white/[0.08]">
+          <div className="inline-flex items-center gap-1 text-[10px] font-mono text-[hsl(30_14%_72%)]">
+            <Smartphone className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+            <span>{Math.max(1, connectedDevices.length)} device{connectedDevices.length === 1 ? "" : "s"} live-synced</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <a
+              href="/api/key-mesh/bundle"
+              download="keyflowos-mesh-bundle.json"
+              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-[hsl(30_14%_76%)] hover:text-white"
+            >
+              <Download className="h-2.5 w-2.5" aria-hidden="true" />
+              <span>Export</span>
+            </a>
+            <label className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-[hsl(30_14%_76%)] hover:text-white cursor-pointer">
+              <Upload className="h-2.5 w-2.5" aria-hidden="true" />
+              <span>Import</span>
+              <input
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                onChange={(e) => void handleImportBundle(e.target.files?.[0])}
+              />
+            </label>
+          </div>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-[hsl(24_95%_55%/0.28)] bg-[hsl(24_95%_55%/0.06)] p-3 space-y-2">
