@@ -1,8 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Layers, RotateCcw, ShieldCheck, Sparkles, Undo2, Wand2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Cpu, Layers, RefreshCw, RotateCcw, ShieldCheck, Sparkles, Undo2, Wand2 } from "lucide-react";
 import { useKeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
+import type {
+  KeyMeshStatus,
+  MeshRoutingDecision,
+  MeshRoutingMode,
+} from "@/lib/key-mesh/key-mesh-orchestrator";
 import {
   applyMetaphysicalEmbodimentPlan,
   compileKeySelfEmbodimentDirective,
@@ -97,12 +102,80 @@ export function AskKeyEmbodimentPanel() {
   const [plan, setPlan] = useState<MetaphysicalEmbodimentPlan | null>(null);
   const [lastRollbackId, setLastRollbackId] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  const [meshStatus, setMeshStatus] = useState<KeyMeshStatus | null>(null);
+  const [routingMode, setRoutingMode] = useState<MeshRoutingMode>("auto");
+  const [selectedModel, setSelectedModel] = useState<string>("");
+  const [lastRouting, setLastRouting] = useState<(MeshRoutingDecision & { latencyMs?: number; fallbackUsed?: boolean }) | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const runCompile = (text: string, autoApply = false) => {
-    const compiled = compileKeySelfEmbodimentDirective(text, avatar, ui, "key");
-    setPlan(compiled);
+  const refreshMesh = async () => {
+    try {
+      const res = await fetch("/api/key-mesh/status", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as KeyMeshStatus;
+      setMeshStatus(data);
+      const firstModel = data.localRuntimes.find((r) => r.online && r.models.length > 0)?.models[0];
+      if (firstModel && !selectedModel) setSelectedModel(firstModel);
+    } catch {
+      // Offline / dev fallback
+    }
+  };
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/key-mesh/status", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<KeyMeshStatus>) : null))
+      .then((data) => {
+        if (!active || !data) return;
+        setMeshStatus(data);
+        const firstModel = data.localRuntimes.find((r) => r.online && r.models.length > 0)?.models[0];
+        if (firstModel) setSelectedModel((prev) => prev || firstModel);
+      })
+      .catch(() => {
+        // Offline fallback
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const runCompile = async (text: string, autoApply = false) => {
+    setBusy(true);
     setStatus(null);
     fireSensory("detent");
+
+    let compiled: MetaphysicalEmbodimentPlan;
+    try {
+      const res = await fetch("/api/key-mesh/orchestrate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          directive: text,
+          routingMode,
+          preferredLocalModel: selectedModel || null,
+          currentAvatar: avatar,
+          currentUi: ui,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          plan: MetaphysicalEmbodimentPlan;
+          routing: MeshRoutingDecision & { latencyMs?: number; fallbackUsed?: boolean };
+          hostStatus: KeyMeshStatus;
+        };
+        compiled = data.plan;
+        setLastRouting(data.routing);
+        setMeshStatus(data.hostStatus);
+      } else {
+        compiled = compileKeySelfEmbodimentDirective(text, avatar, ui, "key");
+      }
+    } catch {
+      compiled = compileKeySelfEmbodimentDirective(text, avatar, ui, "key");
+    } finally {
+      setBusy(false);
+    }
+
+    setPlan(compiled);
 
     if (autoApply) {
       const res = applyMetaphysicalEmbodimentPlan(compiled);
@@ -143,8 +216,109 @@ export function AskKeyEmbodimentPanel() {
     }
   };
 
+  const ollamaRuntime = meshStatus?.localRuntimes.find((r) => r.id === "ollama");
+  const localModels = meshStatus?.localRuntimes.flatMap((r) => r.models) ?? [];
+
   return (
     <div className="space-y-3">
+      {/* Live KEY-MESH Hardware & 4-Tier Model Switcher HUD */}
+      <div className="rounded-2xl border border-[hsl(173_60%_45%/0.28)] bg-[hsl(173_60%_45%/0.05)] p-3 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[hsl(173_65%_62%)]">
+            <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>KEY-MESH Orchestrator</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void refreshMesh()}
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-[hsl(30_14%_74%)] hover:text-white"
+          >
+            <RefreshCw className="h-2.5 w-2.5" aria-hidden="true" />
+            <span>Probe</span>
+          </button>
+        </div>
+
+        {meshStatus ? (
+          <div className="text-[10px] font-mono text-[hsl(30_14%_74%)] space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <span>
+                {meshStatus.host.hostname} · {meshStatus.host.cpuCores}c · {meshStatus.host.freeRamGB}/
+                {meshStatus.host.totalRamGB}GB free
+              </span>
+              <span
+                className={
+                  ollamaRuntime?.online
+                    ? "text-emerald-300"
+                    : "text-amber-300"
+                }
+              >
+                {ollamaRuntime?.online
+                  ? `Ollama Online (${ollamaRuntime.models.length} models)`
+                  : "Ollama Offline · Tier 0 Ready"}
+              </span>
+            </div>
+            <div className="text-[hsl(30_12%_56%)]">
+              Self-Capacity: {meshStatus.selfCapacity.wardrobeSlots} slots ·{" "}
+              {meshStatus.selfCapacity.wardrobeVariants} 3D parts ·{" "}
+              {meshStatus.selfCapacity.constellationRoutes} OS routes
+            </div>
+          </div>
+        ) : (
+          <div className="text-[10px] font-mono text-[hsl(30_12%_58%)]">
+            Reading host capacity & local AI runtimes…
+          </div>
+        )}
+
+        {/* 4-Tier Routing Mode Switcher */}
+        <div className="flex flex-wrap gap-1 pt-0.5">
+          {(
+            [
+              { id: "auto", label: "Auto (Smart)" },
+              { id: "tier-0-deterministic", label: "Tier 0 · 0ms" },
+              { id: "tier-1-local-ai", label: "Local AI · $0" },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => {
+                fireSensory("tick");
+                setRoutingMode(opt.id);
+              }}
+              className={`rounded-lg px-2 py-1 text-[10px] font-medium transition-colors ${
+                routingMode === opt.id
+                  ? "bg-[hsl(173_60%_38%)] text-white"
+                  : "border border-white/[0.08] bg-white/[0.03] text-[hsl(30_14%_72%)] hover:text-white"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
+        {localModels.length > 0 && (
+          <select
+            value={selectedModel || localModels[0]}
+            onChange={(e) => setSelectedModel(e.target.value)}
+            className="w-full rounded-xl border border-white/[0.12] bg-black/50 px-2.5 py-1.5 text-[11px] font-mono text-white"
+            aria-label="Select local AI model"
+          >
+            {localModels.map((m) => (
+              <option key={m} value={m}>
+                Local Model: {m}
+              </option>
+            ))}
+          </select>
+        )}
+
+        {lastRouting && (
+          <div className="rounded-lg border border-white/[0.08] bg-black/35 px-2 py-1 text-[10px] font-mono text-[hsl(30_14%_76%)]">
+            Routed → <span className="text-[hsl(24_95%_68%)]">{lastRouting.engine}</span> ({lastRouting.model}) ·{" "}
+            {lastRouting.latencyMs ?? 0}ms · ${lastRouting.estimatedCostUsd}
+          </div>
+        )}
+      </div>
+
       <div className="rounded-2xl border border-[hsl(24_95%_55%/0.28)] bg-[hsl(24_95%_55%/0.06)] p-3 space-y-2">
         <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[hsl(24_95%_68%)]">
           <Wand2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -166,19 +340,21 @@ export function AskKeyEmbodimentPanel() {
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={() => runCompile(directive, false)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.06] px-3 py-2 text-xs font-medium text-white hover:bg-white/[0.12] transition-colors"
+            disabled={busy}
+            onClick={() => void runCompile(directive, false)}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.06] px-3 py-2 text-xs font-medium text-white hover:bg-white/[0.12] disabled:opacity-50 transition-colors"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Preview Plan</span>
+            <span>{busy ? "Thinking…" : "Preview Plan"}</span>
           </button>
           <button
             type="button"
-            onClick={() => runCompile(directive, true)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[hsl(24_95%_53%)] px-3 py-2 text-xs font-semibold text-white hover:bg-[hsl(24_95%_48%)] transition-colors"
+            disabled={busy}
+            onClick={() => void runCompile(directive, true)}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[hsl(24_95%_53%)] px-3 py-2 text-xs font-semibold text-white hover:bg-[hsl(24_95%_48%)] disabled:opacity-50 transition-colors"
           >
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>KEY Build Live</span>
+            <span>{busy ? "Orchestrating…" : "KEY Build Live"}</span>
           </button>
         </div>
       </div>
