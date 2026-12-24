@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
@@ -269,7 +270,7 @@ export class BusinessEventService {
       // Also fan out to the EventEmitter2 bridge so KEY FLOWS roles can
       // subscribe to this signal. Fire-and-forget; never block audit emit.
       this.events?.emit('business_event.created', input);
-    } catch (err: any) {
+    } catch (err: unknown) {
       // Ids only: never the snapshots or metadata (RR-BUSINESS-EVENT-REDACT).
       this.logger.error(
         `Failed to emit business event: ${(err as Error).message}`,
@@ -318,7 +319,7 @@ export class BusinessEventService {
           }),
         ),
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.error(
         `Failed to emit ${inputs.length} business events: ${(err as Error).message}`,
       );
@@ -394,7 +395,7 @@ export class BusinessEventService {
     filters: AuditFilter = {},
     readerContext?: MemoryReaderContext,
   ) {
-    const where: any = { businessId };
+    const where: Prisma.BusinessEventWhereInput = { businessId };
 
     if (filters.eventTypes?.length) {
       where.eventType = { in: filters.eventTypes };

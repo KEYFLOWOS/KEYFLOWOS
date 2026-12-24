@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { Injectable, Inject, Logger, Optional, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { getRequestTrace, type RequestTraceEntry } from '../../core/interceptors/request-trace-buffer';
@@ -393,7 +394,7 @@ export class FrictionLedgerService {
         feedbackType: input.category === 'ai_wrong' ? 'ai_quality' : input.category,
         rating: severity === 'critical' ? 1 : severity === 'high' ? 2 : 3,
         message: cleanNote,
-        context: context as any,
+        context: context as Prisma.InputJsonValue,
         status: 'NEW',
       },
     });
@@ -418,7 +419,7 @@ export class FrictionLedgerService {
               query: candidateEvalFixture?.query ?? null,
               actualResponse: candidateEvalFixture?.actualResponse ?? null,
               candidateEvalFixture,
-            } as any,
+            } as Prisma.InputJsonValue,
           },
         });
       } catch (err) {
@@ -814,7 +815,7 @@ export class FrictionLedgerService {
       where: { id: existing.id },
       data: {
         status,
-        context: nextCtx as any,
+        context: nextCtx as Prisma.InputJsonValue,
       },
     });
   }

@@ -167,7 +167,7 @@ export class PublicEventsService {
             data: { custom: merged as Prisma.InputJsonValue },
           });
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(
           `[public-events] attach first-touch failed contact=${input.contactId}: ${(err as Error).message}`,
         );
@@ -242,7 +242,7 @@ export class PublicEventsService {
           visitorId,
         });
         contactId = contact?.id ?? null;
-      } catch (err: any) {
+      } catch (err: unknown) {
         this.logger.warn(`[public-events] contact upsert failed: ${(err as Error).message}`);
       }
     }
@@ -375,7 +375,7 @@ export class PublicEventsService {
         source: STOREFRONT_SOURCE,
       });
       return true;
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.logger.warn(
         `[public-events] timeline log failed type=${type} contact=${contactId}: ${(err as Error).message}`,
       );
