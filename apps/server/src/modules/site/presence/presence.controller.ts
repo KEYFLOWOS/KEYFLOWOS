@@ -9,8 +9,10 @@ import { PublicRateLimitGuard, PublicRateLimit } from '../../../core/guards/publ
 import { SavePresenceDraftDto } from './dto/save-presence-draft.dto';
 import { Public } from '../../../core/auth/public.decorator';
 
+type PresenceRequest = { user?: { id?: unknown; role?: unknown } };
+
 /** The authenticated caller AuthMiddleware attached (id and platform role), or undefined. */
-function presenceActor(req: { user?: { id?: unknown; role?: unknown } } | undefined): PresenceActor | undefined {
+function presenceActor(req: PresenceRequest | undefined): PresenceActor | undefined {
   const user = req?.user;
   if (typeof user?.id !== 'string' || !user.id) return undefined;
   return { id: user.id, role: typeof user.role === 'string' ? user.role : undefined };
@@ -42,7 +44,7 @@ export class PresenceController {
   saveDraft(
     @Param('businessId') businessId: string,
     @Body() body: SavePresenceDraftDto,
-    @Req() req: any,
+    @Req() req: PresenceRequest,
   ) {
     return this.presence.saveDraft(businessId, body?.payload, presenceActor(req));
   }
@@ -68,7 +70,7 @@ export class PresenceController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('content', 'write')
   @Post('businesses/:businessId/publish')
-  publish(@Param('businessId') businessId: string, @Req() req: any) {
+  publish(@Param('businessId') businessId: string, @Req() req: PresenceRequest) {
     return this.presence.publish(businessId, presenceActor(req));
   }
 
@@ -89,7 +91,7 @@ export class PresenceController {
   @Get('businesses/:businessId/overview')
   getOverview(
     @Param('businessId') businessId: string,
-    @Req() req: any,
+    @Req() req: PresenceRequest,
     @Query('days') days?: string,
   ) {
     const d = days ? Math.min(Math.max(parseInt(days, 10) || 30, 1), 365) : 30;
@@ -107,7 +109,7 @@ export class PresenceController {
   @Get('businesses/:businessId/leads')
   listLeads(
     @Param('businessId') businessId: string,
-    @Req() req: any,
+    @Req() req: PresenceRequest,
     @Query('limit') limit?: string,
   ) {
     return this.overview.listStorefrontLeads(
@@ -121,7 +123,7 @@ export class PresenceController {
   @Get('businesses/:businessId/orders')
   listOrders(
     @Param('businessId') businessId: string,
-    @Req() req: any,
+    @Req() req: PresenceRequest,
     @Query('limit') limit?: string,
   ) {
     return this.overview.listStorefrontOrders(
@@ -154,7 +156,7 @@ export class PresenceController {
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Get('businesses/:businessId/today-stats')
-  getTodayStats(@Param('businessId') businessId: string, @Req() req: any) {
+  getTodayStats(@Param('businessId') businessId: string, @Req() req: PresenceRequest) {
     return this.overview.getTodayStats(businessId, presenceActor(req) ?? null);
   }
 

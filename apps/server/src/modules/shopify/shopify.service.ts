@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { CatalogService } from '../catalog/catalog.service';
@@ -104,8 +105,11 @@ export class ShopifyService {
     });
 
     if (!status?.metadata || status.status === 'disconnected') return null;
-    const meta = status.metadata as any;
-    if (!meta.shopDomain || !meta.accessToken) return null;
+    const meta =
+      typeof status.metadata === 'object' && !Array.isArray(status.metadata)
+        ? (status.metadata as Partial<ShopifyCredentials>)
+        : null;
+    if (!meta?.shopDomain || !meta?.accessToken) return null;
 
     return {
       shopDomain: meta.shopDomain,
@@ -121,7 +125,7 @@ export class ShopifyService {
     creds: ShopifyCredentials,
     endpoint: string,
     method: 'GET' | 'POST' = 'GET',
-    body?: any,
+    body?: Record<string, unknown>,
   ): Promise<T> {
     const domain = String(creds.shopDomain || '')
       .trim()
@@ -162,8 +166,8 @@ export class ShopifyService {
 
       const data = await this.shopifyRequest<{ shop: { name: string; domain: string } }>(creds, 'shop.json');
       return { success: true, shopName: data.shop.name };
-    } catch (err: any) {
-      return { success: false, error: (err as Error).message };
+    } catch (err: unknown) {
+      return { success: false, error: err instanceof Error ? err.message : String(err) };
     }
   }
 
@@ -186,7 +190,7 @@ export class ShopifyService {
           where: { businessId, sku: shopifyVariantId },
         });
 
-        const productData: any = {
+        const productData: Parameters<CatalogService['createProduct']>[0] = {
           businessId,
           name: `${product.title}${product.variants.length > 1 ? ` — ${variant.title}` : ''}`,
           description: product.body_html?.replace(/<[^>]+>/g, '') ?? '',
@@ -206,9 +210,9 @@ export class ShopifyService {
 
         if (existing) {
           await this.catalog.updateProduct({
+            ...productData,
             businessId,
             productId: existing.id,
-            ...productData,
           });
           updated++;
         } else {
@@ -234,7 +238,6 @@ export class ShopifyService {
     let updated = 0;
 
     for (const order of data.orders) {
-      const shopifyOrderId = `shopify:${order.id}`;
       const existing = await this.prisma.client.marketplaceOrder.findFirst({
         where: { businessId, metadata: { path: ['shopifyOrderId'], equals: order.id } },
       });
@@ -272,7 +275,14 @@ export class ShopifyService {
         }
       }
 
-      const orderData: any = {
+      const metadataPatch: Record<string, unknown> = {
+        shopifyOrderId: order.id,
+        lineItems: order.line_items,
+        financialStatus: order.financial_status,
+        fulfillmentStatus: order.fulfillment_status,
+        source: 'shopify',
+      };
+      const columnData = {
         businessId,
         orderNumber: order.name,
         customerName,
@@ -280,17 +290,9 @@ export class ShopifyService {
         total: parseFloat(order.total_price) || 0,
         currency: order.currency,
         paymentStatus: this.mapPaymentStatus(order.financial_status),
-        metadata: {
-          shopifyOrderId: order.id,
-          lineItems: order.line_items,
-          financialStatus: order.financial_status,
-          fulfillmentStatus: order.fulfillment_status,
-          source: 'shopify',
-        },
       };
 
       if (existing) {
-        const { metadata: metadataPatch, ...columnData } = orderData;
         await this.prisma.client.$transaction(async (tx) => {
           await tx.marketplaceOrder.update({
             where: { id: existing.id },
@@ -300,7 +302,12 @@ export class ShopifyService {
         });
         updated++;
       } else {
-        await this.prisma.client.marketplaceOrder.create({ data: orderData });
+        await this.prisma.client.marketplaceOrder.create({
+          data: {
+            ...columnData,
+            metadata: metadataPatch as Prisma.InputJsonValue,
+          },
+        });
         imported++;
       }
     }
@@ -331,7 +338,7 @@ export class ShopifyService {
         },
       });
 
-      const contactData: any = {
+      const contactData = {
         businessId,
         firstName: customer.first_name || 'Shopify',
         lastName: customer.last_name || 'Customer',
@@ -345,7 +352,7 @@ export class ShopifyService {
           shopifyCustomerId: customer.id,
           shopifyTotalSpent: customer.total_spent,
           shopifyOrdersCount: customer.orders_count,
-        },
+        } as Prisma.InputJsonValue,
       };
 
       // CF-49: Shopify maps a NEW contact into the canonical vocabulary and
