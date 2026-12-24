@@ -1,0 +1,375 @@
+/**
+ * KEY Genome type contracts.
+ *
+ * These types define the shape of the central intelligence kernel:
+ * facts, evidence, signals, readiness, recommendations, and experiments.
+ * They are intentionally database-agnostic at this layer so the Prisma
+ * schema and service implementations can evolve independently.
+ */
+
+export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+
+export type VerificationStatus = 'INFERRED' | 'USER_VERIFIED' | 'UNVERIFIED_IMPORTED' | 'STALE' | 'DISPUTED';
+
+export type SignalStatus = 'NEW' | 'REVIEWED' | 'ACCEPTED' | 'REJECTED' | 'MERGED';
+
+export type RecommendationStatus =
+  | 'ACTIVE'
+  | 'ACCEPTED'
+  | 'DISMISSED'
+  | 'APPLIED'
+  | 'IGNORED'
+  | 'ESCALATED'
+  | 'EXPIRED';
+
+export type ExperimentStatus = 'PROPOSED' | 'RUNNING' | 'COMPLETED' | 'FAILED' | 'CANCELLED';
+
+export type FactValueType = 'STRING' | 'NUMBER' | 'BOOLEAN' | 'DATE' | 'JSON' | 'LIST';
+
+
+export type GenomeOutcome = 'SUCCESS' | 'FAILURE' | 'MIXED' | 'UNKNOWN';
+
+
+export type GenomeMemorySourceType =
+  | 'GENOME_RECOMMENDATION'
+  | 'GENOME_EXPERIMENT'
+  | 'GENOME_SIGNAL'
+  | 'KEY_ACTION_PROPOSAL'
+  | 'GENOME_FACT'
+  | 'MODULE_READINESS'
+  | 'GOVERNANCE_DECISION'
+  | 'FINANCE_GENOME'
+  | 'CUSTOMER_SALES_GENOME'
+  | 'OPERATIONS_GENOME'
+  | 'MARKETING_GROWTH_GENOME'
+  | 'CROSS_DOMAIN_GENOME'
+  | 'MANUAL';
+
+
+export type GenomeMemoryEventType =
+  | 'RECOMMENDATION_ACCEPTED'
+  | 'RECOMMENDATION_DISMISSED'
+  | 'RECOMMENDATION_APPLIED'
+  | 'RECOMMENDATION_OUTCOME_TRACKED'
+  | 'EXPERIMENT_STARTED'
+  | 'EXPERIMENT_COMPLETED'
+  | 'EXPERIMENT_FAILED'
+  | 'EXPERIMENT_CANCELLED'
+  | 'SIGNAL_REVIEWED'
+  | 'SIGNAL_ACCEPTED'
+  | 'SIGNAL_REJECTED'
+  | 'SIGNAL_MERGED'
+  | 'ACTION_PROPOSED'
+  | 'ACTION_EXECUTED'
+  | 'ACTION_BLOCKED'
+  | 'READINESS_IMPROVED'
+  | 'READINESS_DEGRADED'
+  | 'FACT_CONFIDENCE_CHANGED'
+  | 'FINANCE_SNAPSHOT_COMPUTED'
+  | 'FINANCE_SIGNAL_GENERATED'
+  | 'FINANCE_RECOMMENDATION_GENERATED'
+  | 'FINANCE_METRIC_RECORDED'
+  | 'FINANCE_RISK_DETECTED'
+  | 'FINANCE_RISK_IMPROVED'
+  | 'CUSTOMER_SALES_SNAPSHOT_COMPUTED'
+  | 'CUSTOMER_SALES_SIGNAL_GENERATED'
+  | 'CUSTOMER_SALES_RECOMMENDATION_GENERATED'
+  | 'CUSTOMER_SALES_RISK_DETECTED'
+  | 'CUSTOMER_SALES_SEGMENT_RECORDED'
+  | 'CUSTOMER_SALES_MOTION_RECORDED'
+  | 'OPERATIONS_PROCESS_RECORDED'
+  | 'OPERATIONS_CAPABILITY_RECORDED'
+  | 'OPERATIONS_SNAPSHOT_COMPUTED'
+  | 'OPERATIONS_RISK_DETECTED'
+  | 'OPERATIONS_RECOMMENDATION_GENERATED'
+  | 'OPERATIONS_READINESS_IMPROVED'
+  | 'OPERATIONS_READINESS_DEGRADED'
+  | 'MARKETING_GROWTH_SNAPSHOT_COMPUTED'
+  | 'MARKETING_GROWTH_SIGNAL_GENERATED'
+  | 'MARKETING_GROWTH_RECOMMENDATION_GENERATED'
+  | 'MARKETING_GROWTH_CHANNEL_RECORDED'
+  | 'MARKETING_GROWTH_CONTENT_STRATEGY_RECORDED'
+  | 'MARKETING_GROWTH_RISK_DETECTED'
+  | 'CROSS_DOMAIN_SNAPSHOT_COMPUTED'
+  | 'CROSS_DOMAIN_RECOMMENDATIONS_RANKED'
+  | 'CROSS_DOMAIN_OPPORTUNITIES_DETECTED'
+  | 'AUTONOMY_GATE_DECISION_RECORDED'
+  | 'MANUAL_LESSON';
+
+
+export type GenomeSignalType =
+  | 'NEW_FACT'
+  | 'FACT_UPDATE'
+  | 'FACT_CONFLICT'
+  | 'MISSING_FACT'
+  | 'STALE_FACT'
+  | 'LOW_CONFIDENCE_FACT'
+  | 'READINESS_BLOCKER'
+  | 'CUSTOMER_PATTERN'
+  | 'REVENUE_PATTERN'
+  | 'OPERATIONS_PATTERN'
+  | 'RISK_PATTERN'
+  | 'MARKET_PATTERN';
+
+
+export type GenomeSignalSourceModule =
+  | 'temporal_flow'
+  | 'key_inbox'
+  | 'executive_mode'
+  | 'command_center'
+  | 'key_autonomy'
+  | 'blueprint'
+  | 'commerce'
+  | 'crm'
+  | 'finance'
+  | 'marketing'
+  | 'operations'
+  | 'manual';
+
+
+export interface GenomeFactValue {
+  raw: unknown;
+  type: FactValueType;
+}
+
+
+export interface GenomeFactScore {
+  completeness: number;
+  quality: number;
+  confidence: number;
+  freshness: number;
+  operationalReadiness: number;
+  riskPenalty: number;
+  overall: number;
+}
+
+
+export interface GenomeFactData {
+  id: string;
+  businessId: string;
+  section: string;
+  domain: string;
+  field: string;
+  value: GenomeFactValue;
+  sourceModule?: string | null;
+  sourceType: string;
+  sourceEntityType?: string | null;
+  sourceEntityId?: string | null;
+  score: GenomeFactScore;
+  verificationStatus: VerificationStatus;
+  riskIfWrong: RiskLevel;
+  lastVerifiedAt?: string | null;
+  expiresAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+
+export interface GenomeEvidenceData {
+  id: string;
+  businessId: string;
+  factId?: string | null;
+  sourceModule: string;
+  sourceEntityType: string;
+  sourceEntityId?: string | null;
+  summary: string;
+  evidenceStrength: number;
+  occurredAt?: string | null;
+  createdAt: string;
+}
+
+
+export interface GenomeSignalData {
+  id: string;
+  businessId: string;
+  sourceModule: string;
+  sourceEntityType?: string | null;
+  sourceEntityId?: string | null;
+  signalType: string;
+  section: string;
+  domain: string;
+  field?: string | null;
+  proposedValue?: unknown;
+  reason: string;
+  evidence: GenomeEvidenceData[];
+  confidence: number;
+  status: SignalStatus;
+  createdAt: string;
+  reviewedAt?: string | null;
+}
+
+
+export interface MissingGenomeFact {
+  section: string;
+  domain: string;
+  field: string;
+  reason: string;
+  impact: 'BLOCKING' | 'DEGRADED' | 'OPTIONAL';
+}
+
+
+export interface ModuleReadinessData {
+  businessId: string;
+  module: string;
+  readinessScore: number;
+  requiredFacts: MissingGenomeFact[];
+  missingFacts: MissingGenomeFact[];
+  optionalFacts: MissingGenomeFact[];
+  blockedReasons: string[];
+  recommendedSetupActions: string[];
+  automationAllowed: boolean;
+  riskLevel: RiskLevel;
+  lastComputedAt: string;
+}
+
+
+export interface GenomeRecommendationData {
+  id: string;
+  businessId: string;
+  domain: string;
+  title: string;
+  insight: string;
+  diagnosis: string;
+  recommendation: string;
+  expectedGain?: string | null;
+  expectedGainScore: number;
+  riskLevel: RiskLevel;
+  effortLevel: 'LOW' | 'MEDIUM' | 'HIGH';
+  confidence: number;
+  evidenceIds: string[];
+  suggestedExperimentId?: string | null;
+  status: RecommendationStatus;
+  createdAt: string;
+  reviewedAt?: string | null;
+  outcomeTrackedAt?: string | null;
+}
+
+
+export interface GenomeExperimentData {
+  id: string;
+  businessId: string;
+  hypothesis: string;
+  action: string;
+  successMetric: string;
+  baselineValue?: number | null;
+  targetValue?: number | null;
+  durationDays: number;
+  riskLevel: RiskLevel;
+  status: ExperimentStatus;
+  result?: Record<string, unknown> | null;
+  createdAt: string;
+  startedAt?: string | null;
+  endedAt?: string | null;
+}
+
+
+export interface SectionGenomeScore {
+  section: string;
+  weight: number;
+  score: GenomeFactScore;
+}
+
+
+export interface KeyGenomeScore {
+  businessId: string;
+  overall: number;
+  integrity: number;
+  readiness: number;
+  confidence: number;
+  sections: SectionGenomeScore[];
+  computedAt: string;
+}
+
+
+export interface UpsertGenomeFactInput {
+  businessId: string;
+  section: string;
+  domain: string;
+  field: string;
+  value: GenomeFactValue;
+  sourceModule?: string;
+  sourceType: string;
+  sourceEntityType?: string;
+  sourceEntityId?: string;
+  verificationStatus?: VerificationStatus;
+  confidenceScore?: number;
+}
+
+
+export interface AttachGenomeEvidenceInput {
+  businessId: string;
+  factId?: string;
+  sourceModule: string;
+  sourceEntityType: string;
+  sourceEntityId?: string;
+  summary: string;
+  evidenceStrength?: number;
+  occurredAt?: string;
+}
+
+
+export interface GenomeSignalEvidenceInput {
+  sourceModule: string;
+  sourceEntityType: string;
+  sourceEntityId?: string | null;
+  summary: string;
+  evidenceStrength?: number;
+  occurredAt?: string | null;
+}
+
+
+export interface CreateGenomeSignalInput {
+  businessId: string;
+  sourceModule: GenomeSignalSourceModule | string;
+  sourceEntityType?: string | null;
+  sourceEntityId?: string | null;
+  signalType: GenomeSignalType | string;
+  section: string;
+  domain: string;
+  field?: string | null;
+  proposedValue?: unknown;
+  reason: string;
+  evidence?: GenomeSignalEvidenceInput[];
+  confidence?: number;
+}
+
+
+/** @deprecated use CreateGenomeSignalInput */
+export type EmitGenomeSignalInput = CreateGenomeSignalInput;
+
+
+export interface ListGenomeSignalsQuery {
+  status?: SignalStatus | string;
+  sourceModule?: string;
+  section?: string;
+  signalType?: string;
+  minConfidence?: number;
+  limit?: number;
+}
+
+
+export interface GenomeSignalCluster {
+  section: string;
+  domain: string;
+  field?: string | null;
+  signalCount: number;
+  averageConfidence: number;
+  latestSignalAt: string;
+  suggestedAction: 'UPDATE_FACT' | 'CREATE_PROPOSAL' | 'CREATE_RECOMMENDATION' | 'REQUEST_REVIEW';
+}
+
+
+export interface RecommendationOutcome {
+  success: boolean;
+  notes?: string;
+  measuredValue?: number;
+}
+
+
+export interface GenomePolicyBlock {
+  module: string;
+  actionType: string;
+  reason: string;
+  missingFacts: MissingGenomeFact[];
+  riskLevel: RiskLevel;
+}
