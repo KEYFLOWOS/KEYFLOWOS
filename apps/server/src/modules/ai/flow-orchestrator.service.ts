@@ -29,17 +29,8 @@ import { AiOversightService, type GovernanceDecision } from './ai-oversight.serv
 import { ConversationGenomeExtractorService } from './conversation-genome-extractor.service';
 import { describeFlowToolCall, formatFlowToolSuccess } from './flow-tool-presentation.helpers';
 import { createKeyRunBudget, toolCallBudgetExceededMessage } from './key-run-budget';
-import {
-  parseAccountingBasis,
-  parsePortalSettingsArgs,
-  parseReportDateRange,
-  redactPortalAccessRow,
-  requireEnumArg,
-  requireIsoDateArg,
-  requireStringArrayArg,
-  validateFlowToolInput,
-  validateFlowToolObjectSchema,
-} from './flow-tool-validation.helpers';
+import { resolveKeyHubProviderOverride, stripKeyHubRoutingHints } from './key-hub-provider-hints';
+import { parseAccountingBasis, parsePortalSettingsArgs, parseReportDateRange, redactPortalAccessRow, requireEnumArg, requireIsoDateArg, requireStringArrayArg, validateFlowToolInput, validateFlowToolObjectSchema } from './flow-tool-validation.helpers';
 import { FinanceAccountsService } from '../finance/finance-accounts.service';
 import { SafeToSpendService } from '../finance/safe-to-spend.service';
 import { CashflowForecastService } from '../finance/cashflow-forecast.service';
@@ -848,9 +839,10 @@ function formatPageContextSection(ctx?: FlowPageContext): string {
       lines.push(`- ${head}${n.body.slice(0, 200)}`);
     }
   }
-  if (ctx.hints?.length) {
+  const cleanHints = stripKeyHubRoutingHints(ctx.hints);
+  if (cleanHints.length) {
     lines.push('Operator hints:');
-    for (const h of ctx.hints.slice(0, 6)) lines.push(`- ${h}`);
+    for (const h of cleanHints.slice(0, 6)) lines.push(`- ${h}`);
   }
   return '\n' + lines.join('\n');
 }
@@ -3025,6 +3017,7 @@ ${triage.standingContext}`;
           // NOT overridden — see CognitiveTriageService.categoryFor.
           maxTokens: triage?.maxTokens ?? 1000,
           temperature: triage?.temperature ?? 0.7,
+          ...resolveKeyHubProviderOverride(pageContext?.hints),
         },
       );
 
@@ -3187,6 +3180,7 @@ ${triage.standingContext}`;
             messages: withUntrustedContentRuleWhereFenced(followUpMessages),
             maxTokens: 500,
             temperature: 0.7,
+            ...resolveKeyHubProviderOverride(pageContext?.hints),
           },
         );
       } catch (followUpError: unknown) {
@@ -3540,6 +3534,7 @@ ${triage.standingContext}`;
           // NOT overridden — see CognitiveTriageService.categoryFor.
           maxTokens: triage?.maxTokens ?? 1000,
           temperature: triage?.temperature ?? 0.7,
+          ...resolveKeyHubProviderOverride(pageContext?.hints),
         },
       );
 
@@ -3783,6 +3778,7 @@ ${triage.standingContext}`;
             messages: withUntrustedContentRuleWhereFenced(followUpMessages),
             maxTokens: 500,
             temperature: 0.7,
+            ...resolveKeyHubProviderOverride(pageContext?.hints),
           },
         );
 
