@@ -62,16 +62,16 @@
   "D307": {
    "holder": "live",
    "session": "session_live/author-D307r1",
-   "sinceUtc": "2026-12-23T14:47:38Z",
-   "expiresUtc": "2026-12-24T02:47:38Z",
-   "token": 2
+   "sinceUtc": "2026-12-24T21:23:13Z",
+   "expiresUtc": "2026-12-25T09:23:13Z",
+   "token": 3
   },
   "D310": {
    "holder": "live",
    "session": "session_live/author-D310r1",
-   "sinceUtc": "2026-12-23T14:47:38Z",
-   "expiresUtc": "2026-12-24T02:47:38Z",
-   "token": 2
+   "sinceUtc": "2026-12-24T21:23:13Z",
+   "expiresUtc": "2026-12-25T09:23:13Z",
+   "token": 3
   }
  },
  "fencing": {
@@ -96,9 +96,9 @@
   "D304": 1,
   "D305": 1,
   "D306": 1,
-  "D307": 2,
+  "D307": 3,
   "D308": 2,
   "D309": 2,
-  "D310": 2
+  "D310": 3
  }
 }
