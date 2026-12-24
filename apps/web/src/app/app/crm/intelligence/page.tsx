@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ContactAvatar } from "@/components/contacts/contact-avatar";
+import { HybridBm25SearchPanel } from "./hybrid-bm25-search-panel";
 
 interface Contact {
   id: string;
@@ -164,7 +165,7 @@ export default function ContactIntelligencePage() {
       : 0;
     const hot = contacts.filter((c) => c.relationshipHealth === "HOT").length;
     const atRiskCount = contacts.filter((c) => c.relationshipHealth === "AT_RISK" || c.relationshipHealth === "DORMANT").length;
-    return { total: contacts.length, avgScore, hot, atRiskCount };
+    return { total: contacts.length, avgScore, hot, atRiskCount, contacts };
   }, [atRisk, topOpportunities, neglected]);
 
   if (loading) {
@@ -298,6 +299,12 @@ export default function ContactIntelligencePage() {
           </div>
         </SectionCard>
       </div>
+
+      <HybridBm25SearchPanel
+        businessId={businessId}
+        contacts={stats.contacts}
+        onSelectContact={(id) => router.push(`/app/crm/contacts/${id}`)}
+      />
     </div>
   );
 }
