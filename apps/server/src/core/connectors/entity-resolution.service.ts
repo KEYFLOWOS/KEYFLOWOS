@@ -1,4 +1,5 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
+import { runForTenant } from '../tenant/tenant-context';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import {
   buildEntityBlockingKeys,
@@ -644,10 +645,12 @@ export class EntityResolutionService {
     reviewCandidates?: readonly EntityPairScore[];
     blockingKeys?: readonly string[];
   }): void {
-    const candidateCount = payload.reviewCandidates?.length ?? 0;
-    const topScore = payload.reviewCandidates?.[0]?.posterior ?? 0;
-    this.logger.warn(
-      `[UH-03] Entity resolution review required for business=${payload.businessId} source=${payload.source} candidates=${candidateCount} topPosterior=${topScore.toFixed(4)}`,
-    );
+    runForTenant(payload.businessId, () => {
+      const candidateCount = payload.reviewCandidates?.length ?? 0;
+      const topScore = payload.reviewCandidates?.[0]?.posterior ?? 0;
+      this.logger.warn(
+        `[UH-03] Entity resolution review required for business=${payload.businessId} source=${payload.source} candidates=${candidateCount} topPosterior=${topScore.toFixed(4)}`,
+      );
+    });
   }
 }
