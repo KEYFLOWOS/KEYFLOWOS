@@ -1,0 +1,630 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useState } from "react";
+import {
+  AlertTriangle,
+  Check,
+  Copy,
+  Cpu,
+  FileCode2,
+  KeyRound,
+  Lock,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Unlock,
+} from "lucide-react";
+import { getStoredToken } from "@/lib/workspace";
+import type {
+  CodeLayerCategory,
+  FileInspectionReport,
+  FounderChamberGraph,
+} from "@/lib/founder-chamber/codebase-scanner";
+import type { KeyMeshStatus } from "@/lib/key-mesh/key-mesh-orchestrator";
+
+const DynamicOrganism3D = dynamic(
+  () => import("./founder-code-organism-3d").then((m) => m.FounderCodeOrganism3D),
+  { ssr: false },
+);
+
+interface GovernedProposalResponse {
+  engine: string;
+  model: string;
+  costUsd: number;
+  explanation: string;
+  risks: string[];
+  governedProposal: {
+    title: string;
+    readOnlyNotice: string;
+    steps: string[];
+  };
+}
+
+type FilterMode = "all" | "hotspots" | CodeLayerCategory;
+
+export function FounderChamberShell() {
+  const [unlocked, setUnlocked] = useState<boolean | null>(null);
+  const [passkey, setPasskey] = useState("");
+  const [authErr, setAuthErr] = useState<string | null>(null);
+  const [unlocking, setUnlocking] = useState(false);
+
+  const [graph, setGraph] = useState<FounderChamberGraph | null>(null);
+  const [mesh, setMesh] = useState<KeyMeshStatus | null>(null);
+  const [filter, setFilter] = useState<FilterMode>("all");
+  const [search, setSearch] = useState("");
+  const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<FileInspectionReport | null>(null);
+  const [startLine, setStartLine] = useState(1);
+  const [endLine, setEndLine] = useState(100);
+  const [question, setQuestion] = useState("");
+  const [proposal, setProposal] = useState<GovernedProposalResponse | null>(null);
+  const [proposing, setProposing] = useState(false);
+  const [copiedProposal, setCopiedProposal] = useState(false);
+
+  const loadChamberGraph = async () => {
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch("/api/founder-chamber/graph", { headers, cache: "no-store" });
+    if (res.ok) {
+      const data = (await res.json()) as { graph: FounderChamberGraph; mesh: KeyMeshStatus };
+      setGraph(data.graph);
+      setMesh(data.mesh);
+      setUnlocked(true);
+      if (!selectedModuleId && data.graph.modules.length > 0) {
+        setSelectedModuleId(data.graph.modules[0].id);
+      }
+      return true;
+    }
+    setUnlocked(false);
+    return false;
+  };
+
+  useEffect(() => {
+    let active = true;
+    const token = getStoredToken();
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    fetch("/api/founder-chamber/graph", { headers, cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<{ graph: FounderChamberGraph; mesh: KeyMeshStatus }>) : null))
+      .then((data) => {
+        if (!active) return;
+        if (data) {
+          setGraph(data.graph);
+          setMesh(data.mesh);
+          setUnlocked(true);
+          if (data.graph.modules.length > 0) setSelectedModuleId(data.graph.modules[0].id);
+        } else {
+          setUnlocked(false);
+        }
+      })
+      .catch(() => {
+        if (active) setUnlocked(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleUnlock = async (useJwtOnly = false) => {
+    setUnlocking(true);
+    setAuthErr(null);
+    try {
+      const token = getStoredToken();
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch("/api/founder-chamber/unlock", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(useJwtOnly ? {} : { passkey }),
+      });
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        setAuthErr(err.error || "Access denied.");
+        return;
+      }
+      setPasskey("");
+      await loadChamberGraph();
+    } finally {
+      setUnlocking(false);
+    }
+  };
+
+  const handleLock = async () => {
+    await fetch("/api/founder-chamber/lock", { method: "POST" });
+    setGraph(null);
+    setSelectedFile(null);
+    setProposal(null);
+    setUnlocked(false);
+  };
+
+  const handleInspectFile = async (relPath: string, s = 1, e = 100) => {
+    setProposal(null);
+    const token = getStoredToken();
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch("/api/founder-chamber/inspect", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ relPath, startLine: s, endLine: e }),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as { report: FileInspectionReport };
+      setSelectedFile(data.report);
+      setStartLine(data.report.snippet.startLine);
+      setEndLine(data.report.snippet.endLine);
+    }
+  };
+
+  const handlePropose = async (useLocalAi: boolean) => {
+    if (!selectedFile) return;
+    setProposing(true);
+    try {
+      const token = getStoredToken();
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch("/api/founder-chamber/propose", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          relPath: selectedFile.relPath,
+          startLine,
+          endLine,
+          question,
+          useLocalAi,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { analysis: GovernedProposalResponse };
+        setProposal(data.analysis);
+      }
+    } finally {
+      setProposing(false);
+    }
+  };
+
+  const visibleModules = useMemo(() => {
+    if (!graph) return [];
+    const q = search.trim().toLowerCase();
+    return graph.modules.filter((m) => {
+      if (filter === "hotspots" && m.health === "healthy") return false;
+      if (filter !== "all" && filter !== "hotspots" && m.category !== filter) return false;
+      if (!q) return true;
+      return (
+        m.label.toLowerCase().includes(q) ||
+        m.rootPath.toLowerCase().includes(q) ||
+        m.files.some((f) => f.name.toLowerCase().includes(q) || f.relPath.toLowerCase().includes(q))
+      );
+    });
+  }, [graph, filter, search]);
+
+  const activeModule = useMemo(
+    () => visibleModules.find((m) => m.id === selectedModuleId) ?? visibleModules[0] ?? null,
+    [visibleModules, selectedModuleId],
+  );
+
+  // ── LOCKED SOVEREIGN GATE ──
+  if (unlocked === false) {
+    return (
+      <div className="min-h-dvh w-full bg-[#000000] text-white flex items-center justify-center p-4">
+        <div className="w-full max-w-md rounded-3xl border border-[hsl(24_95%_55%/0.3)] bg-[hsl(20_14%_5%/0.95)] p-6 space-y-5 shadow-2xl">
+          <div className="flex items-center gap-3">
+            <div className="h-11 w-11 rounded-2xl bg-[hsl(24_95%_53%/0.15)] border border-[hsl(24_95%_55%/0.35)] flex items-center justify-center text-[hsl(24_95%_64%)]">
+              <KeyRound className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-base font-bold tracking-wide">Private Founder Chamber</h1>
+              <p className="text-[11px] font-mono text-[hsl(30_12%_60%)]">
+                Dual-Lock Sovereign 3D Code Organism · Founder Only
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs text-[hsl(30_14%_74%)] leading-relaxed">
+            This 360° self-accounting codebase &amp; Living Constitution chamber is strictly locked.
+            Authenticate with your Founder Chamber Passkey or signed-in <code className="text-white">SUPER_ADMIN</code> session.
+          </p>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleUnlock(false);
+            }}
+            className="space-y-3"
+          >
+            <input
+              type="password"
+              value={passkey}
+              onChange={(e) => setPasskey(e.target.value)}
+              placeholder="Enter Founder Chamber Passkey"
+              autoFocus
+              className="w-full rounded-xl border border-white/[0.14] bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-[hsl(30_10%_48%)] focus:border-[hsl(24_95%_55%)] focus:outline-none"
+            />
+            {authErr && (
+              <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                {authErr}
+              </div>
+            )}
+            <button
+              type="submit"
+              disabled={unlocking || !passkey.trim()}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[hsl(24_95%_53%)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[hsl(24_95%_48%)] disabled:opacity-50"
+            >
+              <Unlock className="h-4 w-4" />
+              <span>{unlocking ? "Verifying…" : "Unlock Sovereign Chamber"}</span>
+            </button>
+          </form>
+
+          <button
+            type="button"
+            disabled={unlocking}
+            onClick={() => void handleUnlock(true)}
+            className="w-full rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2 text-xs text-[hsl(30_14%_80%)] hover:text-white"
+          >
+            Use Active SUPER_ADMIN Session
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!graph) {
+    return (
+      <div className="min-h-dvh w-full bg-[#000000] text-white flex items-center justify-center text-xs font-mono text-[hsl(30_12%_60%)]">
+        Scanning KEYFLOWOS 5-Layer Self-Accounting Code Organism…
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative min-h-dvh w-full bg-[#000000] text-[hsl(30_20%_96%)] flex flex-col lg:flex-row overflow-hidden">
+      {/* Top Founder Telemetry Bar */}
+      <header className="fixed top-2.5 left-2.5 right-2.5 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[hsl(24_95%_55%/0.35)] bg-[hsl(20_14%_6%/0.9)] px-3 py-1.5 text-[11px] font-mono backdrop-blur-xl">
+          <ShieldCheck className="h-3.5 w-3.5 text-[hsl(24_95%_66%)]" />
+          <span className="text-white font-semibold">FOUNDER CHAMBER</span>
+          <span className="text-[hsl(30_12%_58%)] hidden sm:inline">
+            · {graph.totals.modules} modules · {graph.totals.files} files · {graph.constitution.runtimeWired}/
+            {graph.constitution.totalClauses} constitution wired
+          </span>
+        </div>
+
+        <div className="pointer-events-auto flex items-center gap-1.5">
+          {mesh && (
+            <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[hsl(173_60%_45%/0.3)] bg-[hsl(20_14%_6%/0.9)] px-3 py-1.5 text-[10px] font-mono text-[hsl(173_65%_64%)] backdrop-blur-xl">
+              <Cpu className="h-3 w-3" />
+              <span>
+                {mesh.host.hostname} ·{" "}
+                {mesh.localRuntimes.filter((r) => r.online && r.models.length > 0).length} Local AI online
+              </span>
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => void handleLock()}
+            className="inline-flex items-center gap-1 rounded-full border border-white/[0.14] bg-[hsl(20_14%_6%/0.9)] px-3 py-1.5 text-[11px] text-[hsl(30_14%_80%)] hover:text-white backdrop-blur-xl"
+          >
+            <Lock className="h-3 w-3" />
+            <span>Lock</span>
+          </button>
+        </div>
+      </header>
+
+      {/* 360° Living 3D Code Organism Stage */}
+      <div className="relative flex-1 min-h-[50dvh] lg:min-h-dvh bg-[#000000]">
+        <div className="h-[50dvh] lg:h-dvh w-full">
+          <DynamicOrganism3D
+            graph={graph}
+            visibleModules={visibleModules}
+            selectedModuleId={activeModule?.id ?? null}
+            onSelectModule={(id) => {
+              setSelectedModuleId(id);
+              setSelectedFile(null);
+              setProposal(null);
+            }}
+          />
+        </div>
+
+        {/* Bottom Floating Conflict & Layer Radar Pills */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-white/[0.1] bg-[hsl(20_14%_6%/0.9)] px-2.5 py-1.5 backdrop-blur-xl max-w-[95vw]">
+          {(
+            [
+              { id: "all", label: `All (${graph.totals.modules})` },
+              { id: "hotspots", label: `Conflicts & Monoliths (${graph.totals.conflicts + graph.totals.monoliths})` },
+              { id: "server", label: "Server" },
+              { id: "web", label: "Web" },
+              { id: "mesh-io", label: "Mesh & I/O" },
+              { id: "packages", label: "DB" },
+              { id: "constitution", label: "Constitution" },
+              { id: "memory", label: "Memory" },
+            ] as const
+          ).map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setFilter(f.id)}
+              className={`rounded-xl px-2 py-1 text-[10px] font-medium transition-colors ${
+                filter === f.id
+                  ? "bg-[hsl(24_95%_53%)] text-white"
+                  : "text-[hsl(30_14%_72%)] hover:text-white"
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Right-Hand Omnidirectional Code, I/O, Conflict & Governed Proposal Inspector */}
+      <aside className="relative z-20 w-full lg:w-[440px] lg:h-dvh lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[hsl(20_14%_5%/0.97)] p-4 pt-4 lg:pt-16 flex flex-col gap-3">
+        {/* Search across all modules & files */}
+        <div className="relative">
+          <Search className="h-3.5 w-3.5 text-[hsl(30_12%_55%)] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search module, file, or I/O path…"
+            className="w-full rounded-xl border border-white/[0.1] bg-black/50 pl-8 pr-3 py-2 text-xs text-white placeholder:text-[hsl(30_10%_48%)]"
+          />
+        </div>
+
+        {/* 5-Layer Constitutional & Memory Health Strip */}
+        <div className="grid grid-cols-3 gap-1.5 text-center font-mono">
+          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2">
+            <div className="text-[10px] text-[hsl(30_12%_56%)]">Monoliths</div>
+            <div className="text-xs font-bold text-amber-400">{graph.totals.monoliths}</div>
+          </div>
+          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2">
+            <div className="text-[10px] text-[hsl(30_12%_56%)]">Conflicts</div>
+            <div className="text-xs font-bold text-rose-400">{graph.totals.conflicts}</div>
+          </div>
+          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2">
+            <div className="text-[10px] text-[hsl(30_12%_56%)]">Memory</div>
+            <div className="text-xs font-bold text-emerald-300">{graph.memory.graphSizeKB} KB</div>
+          </div>
+        </div>
+
+        {/* Module Selector Pills */}
+        <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto">
+          {visibleModules.map((mod) => (
+            <button
+              key={mod.id}
+              type="button"
+              onClick={() => {
+                setSelectedModuleId(mod.id);
+                setSelectedFile(null);
+                setProposal(null);
+              }}
+              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-medium ${
+                activeModule?.id === mod.id
+                  ? "bg-[hsl(24_95%_53%)] text-white"
+                  : "border border-white/[0.08] bg-white/[0.03] text-[hsl(30_14%_74%)] hover:text-white"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  mod.health === "conflict"
+                    ? "bg-rose-400"
+                    : mod.health === "warning"
+                      ? "bg-amber-400"
+                      : "bg-emerald-400"
+                }`}
+              />
+              <span>{mod.label.replace(/^[^·]+·\s*/, "")}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Selected File Deep Computational Inspector OR Module File List */}
+        {selectedFile ? (
+          <div className="space-y-3 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedFile(null);
+                  setProposal(null);
+                }}
+                className="text-[11px] text-[hsl(24_95%_66%)] hover:underline"
+              >
+                ← Back to {activeModule?.label}
+              </button>
+              <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded-full border border-white/15 bg-white/[0.05]">
+                {selectedFile.boundary} · {selectedFile.lines}L
+              </span>
+            </div>
+
+            <div className="rounded-2xl border border-white/[0.1] bg-white/[0.03] p-3 space-y-2">
+              <div className="text-xs font-mono font-semibold text-white break-all">
+                {selectedFile.relPath}
+              </div>
+
+              {selectedFile.ioSignals.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {selectedFile.ioSignals.map((sig) => (
+                    <span
+                      key={sig}
+                      className="rounded-md bg-[hsl(173_60%_40%/0.18)] border border-[hsl(173_60%_45%/0.35)] px-1.5 py-0.5 text-[10px] text-[hsl(173_70%_70%)]"
+                    >
+                      {sig}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {selectedFile.flags.length > 0 && (
+                <div className="space-y-1">
+                  {selectedFile.flags.map((flag, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-500/10 px-2 py-1 text-[10px] text-amber-200"
+                    >
+                      <AlertTriangle className="h-3 w-3 shrink-0" />
+                      <span>{flag}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="text-[10px] text-[hsl(30_12%_62%)]">
+                <strong className="text-white">Exports ({selectedFile.exports.length}):</strong>{" "}
+                {selectedFile.exports.slice(0, 8).join(", ") || "none"}
+              </div>
+              <div className="text-[10px] text-[hsl(30_12%_62%)]">
+                <strong className="text-white">Imports ({selectedFile.imports.length}):</strong>{" "}
+                {selectedFile.imports.slice(0, 6).join(", ") || "none"}
+              </div>
+            </div>
+
+            {/* Segment Range Controls + Source Code Preview */}
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-mono">
+                <span className="text-[hsl(30_12%_58%)]">Lines:</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={selectedFile.lines}
+                  value={startLine}
+                  onChange={(e) => setStartLine(Number(e.target.value))}
+                  className="w-16 rounded-lg border border-white/10 bg-black/50 px-1.5 py-0.5 text-white"
+                />
+                <span>–</span>
+                <input
+                  type="number"
+                  min={startLine}
+                  max={selectedFile.lines}
+                  value={endLine}
+                  onChange={(e) => setEndLine(Number(e.target.value))}
+                  className="w-16 rounded-lg border border-white/10 bg-black/50 px-1.5 py-0.5 text-white"
+                />
+                <button
+                  type="button"
+                  onClick={() => void handleInspectFile(selectedFile.relPath, startLine, endLine)}
+                  className="rounded-lg border border-white/15 bg-white/[0.06] px-2 py-0.5 text-white hover:bg-white/[0.12]"
+                >
+                  Load
+                </button>
+              </div>
+              <pre className="max-h-48 overflow-auto rounded-xl border border-white/[0.08] bg-black/70 p-2.5 text-[10px] font-mono leading-relaxed text-[hsl(30_16%_84%)]">
+                {selectedFile.snippet.content}
+              </pre>
+            </div>
+
+            {/* Ask KEY to Explain & Draft Read-Only Governed Proposal */}
+            <div className="rounded-2xl border border-[hsl(24_95%_55%/0.28)] bg-[hsl(24_95%_55%/0.05)] p-3 space-y-2">
+              <input
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="Ask KEY about this file/segment or conflict…"
+                className="w-full rounded-xl border border-white/[0.12] bg-black/50 px-2.5 py-1.5 text-xs text-white placeholder:text-[hsl(30_10%_48%)]"
+              />
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  disabled={proposing}
+                  onClick={() => void handlePropose(false)}
+                  className="rounded-xl border border-white/[0.14] bg-white/[0.06] px-2.5 py-2 text-[11px] font-medium text-white hover:bg-white/[0.12] disabled:opacity-50"
+                >
+                  Tier 0 Audit (0ms)
+                </button>
+                <button
+                  type="button"
+                  disabled={proposing}
+                  onClick={() => void handlePropose(true)}
+                  className="inline-flex items-center justify-center gap-1 rounded-xl bg-[hsl(24_95%_53%)] px-2.5 py-2 text-[11px] font-semibold text-white hover:bg-[hsl(24_95%_48%)] disabled:opacity-50"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>{proposing ? "Analyzing…" : "Local AI ($0)"}</span>
+                </button>
+              </div>
+            </div>
+
+            {proposal && (
+              <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/[0.06] p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono text-emerald-300">
+                    {proposal.engine} ({proposal.model})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const md = `# ${proposal.governedProposal.title}\n\n${proposal.explanation}\n\n## Risks\n${proposal.risks.map((r) => `- ${r}`).join("\n")}\n\n## Governed Steps\n${proposal.governedProposal.steps.map((s) => `- ${s}`).join("\n")}`;
+                      void navigator.clipboard.writeText(md);
+                      setCopiedProposal(true);
+                      window.setTimeout(() => setCopiedProposal(false), 1800);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] text-white"
+                  >
+                    {copiedProposal ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                    <span>{copiedProposal ? "Copied" : "Copy MD"}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-white/90 leading-relaxed">{proposal.explanation}</p>
+                <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase text-amber-300">Flagged Risks</div>
+                  <ul className="list-disc pl-4 text-[11px] text-amber-100/90 space-y-0.5">
+                    {proposal.risks.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase text-emerald-300">
+                    Governed Proposal (Read-Only)
+                  </div>
+                  <ul className="list-disc pl-4 text-[11px] text-emerald-100/90 space-y-0.5">
+                    {proposal.governedProposal.steps.map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-2 flex-1">
+            <div className="text-xs font-semibold text-white">
+              {activeModule ? `${activeModule.label} (${activeModule.fileCount} files)` : "Select a module"}
+            </div>
+            <div className="space-y-1.5 max-h-[54dvh] overflow-y-auto pr-0.5">
+              {activeModule?.files.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => void handleInspectFile(f.relPath, 1, 100)}
+                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-left hover:border-[hsl(24_95%_55%/0.5)] hover:bg-white/[0.05] transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white truncate">
+                      <FileCode2 className="h-3.5 w-3.5 text-[hsl(30_14%_62%)] shrink-0" />
+                      <span className="truncate">{f.name}</span>
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-mono ${
+                        f.health === "conflict"
+                          ? "bg-rose-500/20 text-rose-300"
+                          : f.health === "warning"
+                            ? "bg-amber-500/20 text-amber-300"
+                            : "bg-emerald-500/15 text-emerald-300"
+                      }`}
+                    >
+                      {f.lines}L · {f.ioKind}
+                    </span>
+                  </div>
+                  {f.flags.length > 0 && (
+                    <div className="text-[10px] text-amber-300/90 mt-1 truncate">
+                      ⚠ {f.flags[0]}
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}
