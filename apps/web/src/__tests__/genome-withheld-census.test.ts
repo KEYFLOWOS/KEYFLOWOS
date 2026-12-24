@@ -115,6 +115,8 @@ const ALLOWLIST: Record<string, string> = {
     "the finance snapshot route needs revenue read whole (D-100, D-128); a non-revenue reader gets no snapshot",
   "app/app/profile/components/business-genome/key-genome-operations-panel.tsx":
     "the operations snapshot's overall risk is operational, not a money field; the server does not withhold it",
+  "app/app/contracts/contract-risk-screener-panel.tsx":
+    "contract legal-risk screener renders @keyflow/shared evaluateContractRisk().overallRisk, not a genome revenue composite",
 };
 
 const files = walk(WEB_SRC_ROOT).map((file) => ({ file: rel(file), source: stripComments(fs.readFileSync(file, "utf8")) }));
