@@ -153,7 +153,10 @@ class Box:
 
     def depth_canonical(self, admitted=False):
         s = self.state()
-        c = [i for i in s["depthCertifiedIds"] if not admitted or i in s["admittedIds"]][0]
+        # The test reverses this code's depth/breadth ledger and expects it certified nowhere afterwards, so it must not
+        # also be lean-certified or alias-covered (a later D69 batch can depth-certify a lean code; keep the fixture hermetic).
+        other = set(s.get("leanCertifiedIds") or []) | set(s.get("aliasCoveredIds") or [])
+        c = [i for i in s["depthCertifiedIds"] if (not admitted or i in s["admittedIds"]) and i not in other][0]
         led = None
         for ent in load(self.p("ledgers", "MANIFEST.json"))["order"]:
             if c in [x.get("id") for x in (load(self.p("ledgers", ent["file"])).get("depthCertified") or [])]:

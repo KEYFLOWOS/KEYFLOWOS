@@ -1,0 +1,27 @@
+{
+ "verdict": "PASS",
+ "reviewerModel": "claude-sonnet-5-6",
+ "patchSha256": "47b7f101e5fa1544f79d337cb04e06401929e98f3722df5d00a1c899dbd28a56",
+ "findings": [
+  {
+   "severity": "medium",
+   "text": "Not a patch defect: recorder-stash/MANIFEST-with-A640.json and tracked-changes.diff are stale. HEAD e651055 already lists A641 and A642, the diff no longer applies there, and copying that manifest would drop both entries. Re-derive against HEAD (add the A640 entry, then rebuild derived files) before recording."
+  },
+  {
+   "severity": "info",
+   "text": "The patch is already applied, uncommitted, in the /home/claude/keyflowos working tree; its git diff HEAD hashes to patchSha256."
+  },
+  {
+   "severity": "nit",
+   "text": "depth_canonical raises IndexError if no depth-certified code is outside lean and alias coverage. It does not exclude a code by reason of earlier certificate history; no failure from this seen."
+  }
+ ],
+ "checksRun": [
+  "Patch sha256 matches; only tests/test_lc_d66.py differs from HEAD; no change under tools/ or .github",
+  "Scenario 1 (commit 94acfac, where tracked-changes.diff applies, plus stashed ledger, reviews, authoring; manifest byte-identical to MANIFEST-with-A640): test_lc_d66.py 36/36 OK, tools/prepush.sh PREPUSH_OK",
+  "Scenario 2 (HEAD e651055, A640 entry inserted before A641, plus stashed ledger, reviews, authoring): test_lc_d66.py 36/36 OK, PREPUSH_OK (prepush rebuilt derived files in the copy)",
+  "Scenario 1, patch removed: the drop test fails in both classes on 15-2051.00, which is lean- and depth-certified",
+  "Scenario 1, patched: fixture picks admitted code 29-1123.00",
+  "Scenario 1, mutation removing the canonical-certified condition in alias_holding: the drop test fails in both classes; tool restored"
+ ]
+}
