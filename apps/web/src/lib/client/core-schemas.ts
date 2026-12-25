@@ -369,8 +369,9 @@ export type Invoice = {
   business?: { id?: string; name?: string | null; vatNumber?: string | null } | null;
   items?: InvoiceItem[];
   payments?: PaymentRecord[];
-  /** Served by the tenant-bound detail route: derived from the SUCCESSFUL payment rows. */
+  /** Served by tenant-bound list & detail routes (FU-LIST-CREDIT-AWARE-REMAINING): credit-aware balance fields. */
   paidAmount?: number;
+  creditedAmount?: number;
   remaining?: number;
 };
 
